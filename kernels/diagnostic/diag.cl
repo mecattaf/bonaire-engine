@@ -41,6 +41,7 @@ void checksum_u32(global const uint *data,global uint *out,uint n) {
  * On Bonaire each dependent wave64 v_add_f32 has four core-cycle latency.
  * The caller must cross-check the compiled loop and EOP/monotonic calibration;
  * the driver-reported counter rate is not an achieved-clock measurement. */
+#ifndef BONAIRE_LAB_NO_CLOCK
 kernel __attribute__((reqd_work_group_size(64,1,1)))
 void clock_chain(global ulong *out,uint loops) {
     float value=0;
@@ -55,3 +56,4 @@ void clock_chain(global ulong *out,uint loops) {
     ulong stop=__builtin_amdgcn_s_memtime();
     if(!LID){out[0]=start;out[1]=stop;out[2]=(ulong)value;}
 }
+#endif

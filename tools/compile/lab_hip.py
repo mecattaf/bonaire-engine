@@ -99,11 +99,11 @@ def make_z(x):
     return z
 
 
-def ptq_case(hip,rows,columns,metadata):
+def ptq_case(hip,rows,columns,metadata,scale_bits=0x3400):
     rng=np.random.default_rng(rows+columns)
     nb=columns//128
     raw=rng.integers(0,256,(rows*nb,28),dtype=np.uint8)
-    raw[:,26]=0;raw[:,27]=0x34 # exactly 0.25
+    raw[:,26]=scale_bits&255;raw[:,27]=scale_bits>>8
     x=rng.uniform(-1,1,(nb,128)).astype(np.float32)
     z=make_z(x)
     xsum=x.sum(axis=1,dtype=np.float32)
@@ -133,7 +133,7 @@ def ptq_case(hip,rows,columns,metadata):
         hip.read(output,actual)
         delta=actual.astype(np.float64)-reference
         nmse=float(np.sum(delta*delta)/max(np.sum(reference*reference),1e-30))
-        cases.append(dict(kernel=name,rows=rows,columns=columns,nmse=nmse,
+        cases.append(dict(kernel=name,rows=rows,columns=columns,scale_bits=scale_bits,nmse=nmse,
                           max_abs_error=float(np.max(np.abs(delta))),pass_gate=nmse<=1e-7))
     hip.release_buffers()
     return cases
@@ -175,6 +175,39 @@ def basic_cases(hip,metadata):
     return cases
 
 
+def diagnostic_cases(hip):
+    cases=[]
+    for n in (1,255,256,257,16387,262147):
+        rng=np.random.default_rng(n)
+        original=rng.integers(0,1<<32,n+16,dtype=np.uint32)
+        actual=original.copy();data=hip.buffer(actual)
+        salt=np.uint32(0x1234abcd)
+        hip.launch('xor_u32',(n+255)//256,256,[data,c.c_uint(n),c.c_uint(int(salt))])
+        hip.read(data,actual)
+        expected=original.copy()
+        expected[:n]^=salt+np.arange(n,dtype=np.uint32)*np.uint32(0x9e3779b9)
+        cases.append(dict(kernel='xor_u32',elements=n,
+                          output_mismatches=int(np.count_nonzero(actual[:n]!=expected[:n])),
+                          tail_mismatches=int(np.count_nonzero(actual[n:]!=original[n:])),
+                          pass_gate=bool(np.array_equal(actual,expected))))
+        hip.release_buffers()
+        data=hip.buffer(original)
+        sums=np.full(144,0xdecafbad,dtype=np.uint32)
+        output=hip.buffer(sums)
+        hip.launch('checksum_u32',64,256,[data,output,c.c_uint(n)])
+        hip.read(output,sums)
+        sum_expected=int(original[:n].astype(np.uint64).sum())&0xffffffff
+        xor_expected=int(np.bitwise_xor.reduce(original[:n]^(np.arange(n,dtype=np.uint32)*np.uint32(0x85ebca6b))))
+        sum_actual=int(sums[:128:2].astype(np.uint64).sum())&0xffffffff
+        xor_actual=int(np.bitwise_xor.reduce(sums[1:128:2]))
+        tail=int(np.count_nonzero(sums[128:]!=np.uint32(0xdecafbad)))
+        cases.append(dict(kernel='checksum_u32',elements=n,groups=64,output_bytes=512,
+                          sum_matches=sum_actual==sum_expected,xor_matches=xor_actual==xor_expected,
+                          tail_mismatches=tail,pass_gate=sum_actual==sum_expected and xor_actual==xor_expected and tail==0))
+        hip.release_buffers()
+    return cases
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--module',type=Path,required=True)
@@ -182,7 +215,7 @@ def main():
     p.add_argument('--hip-library',default=HIP)
     p.add_argument('--output',type=Path,required=True)
     p.add_argument('--real-shapes',action='store_true')
-    p.add_argument('--suite',choices=['ptq','basics'],default='ptq')
+    p.add_argument('--suite',choices=['ptq','basics','diagnostics'],default='ptq')
     a=p.parse_args()
     if socket.gethostname()!='strix-coordinator':p.exit(30,'lab runs only on Strix\n')
     metadata=json.loads(a.manifest.read_text())
@@ -190,7 +223,7 @@ def main():
         p.exit(20,'wrong lab target\n')
     if hashlib.sha256(a.module.read_bytes()).hexdigest()!=metadata['module_sha256']:
         p.exit(20,'lab module hash mismatch\n')
-    result=dict(schema_version=1,gate='B3-R3' if a.suite=='ptq' else 'B3-R2/R3-basics',evidence_location='gfx1151-wave64-lab',
+    result=dict(schema_version=1,gate={'ptq':'B3-R3','basics':'B3-R2/R3-basics','diagnostics':'A2-diagnostic-source-lab'}[a.suite],evidence_location='gfx1151-wave64-lab',
                 input='synthetic deterministic, no model weights',criterion=dict(nmse_max=1e-7),
                 source_sha256=metadata['source_sha256'],module_sha256=metadata['module_sha256'],cases=[],status='running')
     a.output.parent.mkdir(parents=True,exist_ok=True)
@@ -205,8 +238,12 @@ def main():
             for rows,columns in shapes:
                 result['cases'].extend(ptq_case(hip,rows,columns,metadata))
                 a.output.write_text(json.dumps(result,indent=2)+'\n')
-        else:
+            for bits in (1,0x3ff,0x400):
+                result['cases'].extend(ptq_case(hip,64,128,metadata,scale_bits=bits))
+        elif a.suite=='basics':
             result['cases'].extend(basic_cases(hip,metadata))
+        else:
+            result['cases'].extend(diagnostic_cases(hip))
         result['status']='pass' if all(r['pass_gate'] for r in result['cases']) else 'fail'
     finally:
         hip.close()

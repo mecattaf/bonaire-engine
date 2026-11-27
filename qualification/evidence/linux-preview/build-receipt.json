@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "provenance": "strix-lab-build",
+  "console_qualified": false,
+  "ready_for_c1": false,
+  "engine_commit": "fe7dd9d9be5ee8cb642c9e82569d384546887b24",
+  "static_derivation": "/nix/store/sw8dq56jfy4sd098h4gcv7p3ilvscmdh-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0.drv",
+  "static_output": "/nix/store/p1w2rp3j9l0m1jl0zzvfvclsiznfylwz-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0",
+  "nix_build_exit_code": 0,
+  "free_nix_space_before_build_gib": 379,
+  "static_ctest": {"passed": 12, "failed": 0},
+  "restricted_qemu_integration": {"passed": 4, "failed": 0},
+  "jaguar_instruction_audit": "no forbidden AVX2/FMA/BMI2/AVX512 instructions in either installed executable",
+  "static_checks_log_sha256": "d95e0aa3b4286b7bcd73e27fb88f823a0daf7b06b368a05cfe52559bfae23ef6",
+  "offline_fixtures": {
+    "source_commit": "102bb08a5bdf05f783a77aca9b44046a515ff483",
+    "derivation": "/nix/store/cmap38rqnaim7ncy6vn4b8nr48qa5vjw-bonaire-offline-fixtures.drv",
+    "passed": 67,
+    "failed": 0,
+    "suites": {"kernel_package": 9, "codec": 8, "conventions": 4, "kquant": 2, "package_pipeline": 7, "tuning": 5, "benchmark": 32},
+    "later_changes": "fe7dd9d adds packaging permissions, operator directory instructions and lab receipts; fixture implementation and inputs are unchanged",
+    "log_sha256": "f4fe8bbb102fb4a42d7b70e4c351ba96a482e337bddfa47c57fb19815a775653"
+  },
+  "archive": "bonaire-console-fe7dd9d9be5e.tar.zst",
+  "archive_bytes": 775544,
+  "archive_sha256": "1cd8ebacb31d61ff3de3030b890d768e710df5cba595120a73e374a2ae3a8b7c",
+  "verification_script_sha256": "755dbb0068183cd06384694f110077ba7c97fa221251298979502c93ce2a0503",
+  "archive_verification_sha256": "ac378dadd562af82b5b2b822600c4c019cd8dec30950350f3ff07ef23614fc5a",
+  "negative_control": "102bb08 binary prefix paired with c4c1ca2 source revision was rejected before output with binary engine_commit mismatch",
+  "notes": [
+    "Static fixup emitted expected patchelf no-dynamic-section messages; archive readelf checks independently confirm no PT_INTERP or DT_NEEDED.",
+    "The first staging attempt exposed read-only Nix directory modes. Packaging now makes only its private copied directories owner-writable.",
+    "No GPU PM4 was submitted on Strix; QEMU and CPU mocks do not qualify PS4 execution.",
+    "Preview includes diagnostics and governor, run cards, prompts, pinned bundles, corresponding engine source and dependency notices. No inference server or weights are included."
+  ]
+}

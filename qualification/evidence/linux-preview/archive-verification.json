@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "provenance": "lab-archive-verification",
+  "console_qualified": false,
+  "engine_commit": "fe7dd9d9be5ee8cb642c9e82569d384546887b24",
+  "archive_sha256": "1cd8ebacb31d61ff3de3030b890d768e710df5cba595120a73e374a2ae3a8b7c",
+  "archive_bytes": 775544,
+  "manifest_files_verified": 27,
+  "source_tar_commit_verified": true,
+  "static_no_interp_or_needed": true,
+  "licenses_present": true,
+  "restricted_qemu_identity": {
+    "schema_version": 1,
+    "platform": "mock",
+    "provenance": "mock",
+    "dry_run": true,
+    "passed_gate": false,
+    "probe": "identity",
+    "started_utc": "2026-11-27T13:37:45Z",
+    "started_monotonic_ns": 148845239597775,
+    "finished_monotonic_ns": 148845253703239,
+    "exit_code": 0,
+    "gate_verdict": "dry_run",
+    "message": "",
+    "unit": {
+      "hostname": "strix-coordinator",
+      "cuh_model": null,
+      "southbridge": null,
+      "firmware": null,
+      "active_cu_number": 16,
+      "boot_config": null,
+      "cmdline": "initrd=\\EFI\\nixos\\8zlpfxnac111zrfqqxw9jq54pv304rf1-initrd-linux-7.3.4-initrd.efi init=/nix/store/lh0ndjgcmdfw5fl99b7ljrw482a6jmmv-nixos-system-strix-coordinator-26.11.20260723.e2587ca/init amd_pstate=active amdgpu.gttsize=126976 amd_iommu=off ttm.pages_limit=33554432 watchdog.stop_on_reboot=0 boot.panic_on_fail panic=30 root=fstab splash loglevel=4 lsm=landlock,yama,bpf",
+      "kernel_release": "7.3.4"
+    },
+    "artifacts": {
+      "engine_commit": "fe7dd9d9be5ee8cb642c9e82569d384546887b24",
+      "runtime_sha256": "cbb7e857e4d0b957e9c607457638f7da567dd80bd243badbe2b2cd97e0873b64",
+      "kernels_sha256": null,
+      "text_sha256": null,
+      "model_package_hashes": {},
+      "prompt_sha256": null
+    },
+    "settings": {
+      "kv_codec": null,
+      "context_cap": null,
+      "mtp": false,
+      "tokens_per_submission": 0,
+      "temperature": 0,
+      "seed": 1
+    }
+  },
+  "archive": "bonaire-console-fe7dd9d9be5e.tar.zst"
+}

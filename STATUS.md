@@ -16,15 +16,21 @@ Primary reference: Garlic upstream e8263d9cea086297d826092b668d5c86a89a793a. Orb
 
 Console gates A1-A5, STAGE 0, M1 and STAGES 1-3 remain open. The first console artifact is a preview, with abort conditions and prerequisites in qualification/run-cards/linux-preview.md. It does not qualify the full C1 drop or any throughput comparison.
 
-Active work: immutable-revision release build, independent integration review, long-state diagnosis, full-history attention fixtures and console-drop assembly. Source checkpoints are bundled in the PS4 journal; all model weights stay on Strix outside Git.
+Preserved Linux preview: `/home/tom/today/ps4/drops/linux-fe7dd9d9be5e/bonaire-console-fe7dd9d9be5e.tar.zst`, source `fe7dd9d9be5ee8cb642c9e82569d384546887b24`, SHA256 `1cd8ebacb31d61ff3de3030b890d768e710df5cba595120a73e374a2ae3a8b7c`. Static build passes 12 host tests, Jaguar ISA audit and four restricted-QEMU integration tests. All 27 archive manifest entries, embedded source revision, binary revision/hash, static linkage and dependency notices verify after extraction. The unchanged offline fixture snapshot at `102bb08` passes 67 tests. See qualification/evidence/linux-preview/ for raw logs and receipts.
 
-Next build command runs on Strix after a fresh /nix free-space check:
+Preserved Orbis instrumentation: default package SHA256 `d6c75514afaf2520c6c313048d27cb33866450add3b7bdaa67dc5360ebd8970c` under `ps4/drops/orbis-d6c75514afaf/`; optional raw-clock candidate SHA256 `614bdbeff135ad5c808030108e84e3147009991c0e2c5ec0ec049d223eccbda0` under `ps4/drops/orbis-clocks-614bdbeff135/`. Each builds and passes 29 file/package checks; hardware behavior remains unverified. Both preserve the canonical control bundle. Their full corresponding source archive is beside the drops. Control weights are hash/index-verified on Strix only, and are transferred separately by the operator.
+
+Active work: recurrent numerical diagnosis, full-history attention fixtures and reusable GPU weight-visibility adapter. Source checkpoints are bundled in the PS4 journal; all model weights stay on Strix outside Git. Preview rollback point is `fe7dd9d`; later model work does not change that immutable drop.
+
+Rebuild the immutable preview on Strix after a fresh /nix free-space check:
 
 ```sh
 fleet-exec strix-coordinator --cwd /tmp/bonaire-engine -- df -h /nix
 fleet-exec strix-coordinator --cwd /tmp/bonaire-engine -- \
-  nix build .#static .#checks.x86_64-linux.offline-fixtures
+  nix build 'git+file:///tmp/bonaire-engine?rev=fe7dd9d9be5ee8cb642c9e82569d384546887b24#static'
 ```
+
+Next operator action is to verify the preserved archives and read the Orbis and Linux preview run cards, then collect Orbis golden inputs and Linux A1 evidence in their prescribed order. The developer has no console connection. Keep the node up and return evidence after an abort; never retry a hang, restart live services or change submission/job-timeout limits.
 
 ## Unknowns and proposed defaults
 

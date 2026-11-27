@@ -1,0 +1,42 @@
+{
+  "kind": "static-whole-function-counts",
+  "note": "Not weighted by loop trip counts.",
+  "kernels": {
+    "xor_u32": {
+      "SMEM": 2,
+      "SALU": 10,
+      "VALU": 7,
+      "VMEM": 2
+    },
+    "__clang_ocl_kern_imp_xor_u32": {
+      "SALU": 13,
+      "VALU": 10,
+      "VMEM": 2
+    },
+    "checksum_u32": {
+      "SMEM": 2,
+      "SALU": 86,
+      "VALU": 46,
+      "VMEM": 2,
+      "LDS": 35
+    },
+    "__clang_ocl_kern_imp_checksum_u32": {
+      "SALU": 97,
+      "VALU": 44,
+      "VMEM": 2,
+      "SMEM": 3,
+      "LDS": 36
+    },
+    "clock_chain": {
+      "SMEM": 2,
+      "SALU": 15,
+      "VALU": 76,
+      "VMEM": 2
+    },
+    "__clang_ocl_kern_imp_clock_chain": {
+      "SALU": 22,
+      "VALU": 81,
+      "VMEM": 2
+    }
+  }
+}

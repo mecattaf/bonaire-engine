@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "format": "PKRN",
+  "target": "gfx704",
+  "bundle_sha256": "48414c7ceddef9ac7bc4377df8552de37f0c6e69fa5251b42030d547d835f8c1",
+  "text_sha256": "9cda3ec85ce7821d8877dd836430237710e9ba76efad0f2d6e7f90276b587f6b",
+  "text_bytes": 3668,
+  "kernel_count": 3,
+  "compiler": {
+    "version": "clang version 21.1.8",
+    "executable": "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
+    "executable_sha256": "d7ac76f0c6bf05109d918cadd3b8e813ba19463290e3f88c622c6a09dfbbb4c9",
+    "target": "bonaire",
+    "commands": [
+      [
+        "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
+        "-x",
+        "cl",
+        "-cl-std=CL1.2",
+        "-cl-no-stdinc",
+        "-target",
+        "amdgcn-amd-amdhsa",
+        "-mcpu=bonaire",
+        "-nogpulib",
+        "-O3",
+        "-ffast-math",
+        "-Xclang",
+        "-target-feature",
+        "-Xclang",
+        "-flat-for-global",
+        "-Xclang",
+        "-target-feature",
+        "-Xclang",
+        "-enable-ds128",
+        "-S",
+        "/tmp/bonaire-engine/kernels/diagnostic/diag.cl",
+        "-o",
+        "/tmp/bonaire-engine/artifacts/diag-kernels/kernels.s"
+      ],
+      [
+        "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
+        "-x",
+        "cl",
+        "-cl-std=CL1.2",
+        "-cl-no-stdinc",
+        "-target",
+        "amdgcn-amd-amdhsa",
+        "-mcpu=bonaire",
+        "-nogpulib",
+        "-O3",
+        "-ffast-math",
+        "-Xclang",
+        "-target-feature",
+        "-Xclang",
+        "-flat-for-global",
+        "-Xclang",
+        "-target-feature",
+        "-Xclang",
+        "-enable-ds128",
+        "-c",
+        "/tmp/bonaire-engine/kernels/diagnostic/diag.cl",
+        "-o",
+        "/tmp/bonaire-engine/artifacts/diag-kernels/kernels.o"
+      ]
+    ]
+  },
+  "status": "builds",
+  "evidence_location": "lab",
+  "kernels": [
+    {
+      "name": "checksum_u32",
+      "entry_offset": 256,
+      "rsrc1": 11272257,
+      "rsrc2": 131212,
+      "user_sgprs": 6,
+      "kernarg_sgpr": 4,
+      "lds_allocation_bytes": 2048,
+      "scratch_bytes": 0,
+      "kernarg_size": 20,
+      "declared_lds_bytes": 2048,
+      "entry_text_bytes": 876,
+      "descriptor_sha256": "edf90f3f4f9536dc8b60a3471dd353d5740086c8eff78f811d9d55fa97e698a4",
+      "kernarg_schema": [
+        {
+          "offset": 0,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "uint*",
+          "address_space": "global"
+        },
+        {
+          "offset": 8,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "uint*",
+          "address_space": "global"
+        },
+        {
+          "offset": 16,
+          "size": 4,
+          "value_kind": "by_value",
+          "type_name": "uint",
+          "address_space": null
+        }
+      ],
+      "local_dims": [
+        256,
+        1,
+        1
+      ],
+      "wavefront_size": 64,
+      "sgpr_count": 16,
+      "vgpr_count": 8,
+      "interface": "control.checksum_u32/garlic-native/garlic-native.v1",
+      "status": "builds"
+    },
+    {
+      "name": "clock_chain",
+      "entry_offset": 2304,
+      "rsrc1": 11272257,
+      "rsrc2": 140,
+      "user_sgprs": 6,
+      "kernarg_sgpr": 4,
+      "lds_allocation_bytes": 0,
+      "scratch_bytes": 0,
+      "kernarg_size": 12,
+      "declared_lds_bytes": 0,
+      "entry_text_bytes": 660,
+      "descriptor_sha256": "91fb9af7b78fa91deec5d5c2cd160023cac61d4c5adefe587a4468672deba21c",
+      "kernarg_schema": [
+        {
+          "offset": 0,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "ulong*",
+          "address_space": "global"
+        },
+        {
+          "offset": 8,
+          "size": 4,
+          "value_kind": "by_value",
+          "type_name": "uint",
+          "address_space": null
+        }
+      ],
+      "local_dims": [
+        64,
+        1,
+        1
+      ],
+      "wavefront_size": 64,
+      "sgpr_count": 11,
+      "vgpr_count": 6,
+      "interface": "control.clock_chain/garlic-native/garlic-native.v1",
+      "status": "builds"
+    },
+    {
+      "name": "xor_u32",
+      "entry_offset": 0,
+      "rsrc1": 11272256,
+      "rsrc2": 140,
+      "user_sgprs": 6,
+      "kernarg_sgpr": 4,
+      "lds_allocation_bytes": 0,
+      "scratch_bytes": 0,
+      "kernarg_size": 16,
+      "declared_lds_bytes": 0,
+      "entry_text_bytes": 108,
+      "descriptor_sha256": "da8547f6c59d89f152b17a2de63e23618ecca59d31d006e7907c3fdbd5567da6",
+      "kernarg_schema": [
+        {
+          "offset": 0,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "uint*",
+          "address_space": "global"
+        },
+        {
+          "offset": 8,
+          "size": 4,
+          "value_kind": "by_value",
+          "type_name": "uint",
+          "address_space": null
+        },
+        {
+          "offset": 12,
+          "size": 4,
+          "value_kind": "by_value",
+          "type_name": "uint",
+          "address_space": null
+        }
+      ],
+      "local_dims": [
+        256,
+        1,
+        1
+      ],
+      "wavefront_size": 64,
+      "sgpr_count": 10,
+      "vgpr_count": 4,
+      "interface": "control.xor_u32/garlic-native/garlic-native.v1",
+      "status": "builds"
+    }
+  ],
+  "audit": {
+    "forbidden_instruction_count": 0,
+    "assembly_sha256": "d221e17045fb0d2a7cd49394c37ba60acc58b78a2b7a344cfa499d35e3c27820"
+  },
+  "source_sha256": "9a3fbbabd7f1a30d7fad7ee649f1903a3f8664f747c413eaf3d3ff4c29f4481b",
+  "source_tree": {
+    "diag.cl": "9a3fbbabd7f1a30d7fad7ee649f1903a3f8664f747c413eaf3d3ff4c29f4481b"
+  }
+}

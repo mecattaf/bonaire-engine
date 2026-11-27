@@ -82,7 +82,9 @@ int bnr_bo_alloc(bnr_device *d,uint64_t bytes,uint64_t alignment,
         return bnr_error_set(e,BNR_GATE_FAILED,0,"readback requires cached GTT");
     if (alignment<4096) alignment=4096;
     bytes=align_up(bytes,4096);
-    if (d->gated && (d->allocated_bytes>d->gate.memtotal_bytes-d->gate.os_reserve_bytes ||
+    if (d->gated && (d->allocated_bytes>d->gate.package_bytes ||
+        bytes>d->gate.package_bytes-d->allocated_bytes ||
+        d->allocated_bytes>d->gate.memtotal_bytes-d->gate.os_reserve_bytes ||
         bytes>d->gate.memtotal_bytes-d->gate.os_reserve_bytes-d->allocated_bytes))
         return bnr_error_set(e,BNR_GATE_FAILED,ENOMEM,"BO allocation exceeds runtime ledger budget");
     const uint64_t available=domain==BNR_VRAM?d->caps.vram_total:d->caps.gtt_total;
@@ -299,7 +301,14 @@ int bnr_submit(bnr_device *d,const bnr_pm4 *ib,bnr_bo *const *resources,size_t n
     rc=d->ops->submit(d->backend,handles[n],p->ib->gpu_va,(uint32_t)(padded/4),handles,n+1,&f->sequence);
     free(handles);
     if (rc) {
-        bnr_bo_free(p->ib,NULL); free(p->resources); free(p);
+        bnr_error cleanup_error={0};
+        int cleanup=bnr_bo_free(p->ib,&cleanup_error);
+        free(p->resources); free(p);
+        if (cleanup) {
+            d->poisoned=true;
+            return bnr_error_set(e,BNR_INFRA,rc,
+                "GFX submission failed (%d); IB cleanup also failed: %s",rc,cleanup_error.message);
+        }
         return bnr_error_set(e,BNR_INFRA,rc,"GFX submission failed (%d)",rc);
     }
     p->count=n; p->device=d;

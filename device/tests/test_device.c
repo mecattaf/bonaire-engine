@@ -111,6 +111,7 @@ static void ledger_and_bindings(void) {
     bnr_bo *b=NULL;
     CHECK(bnr_bo_alloc(d,4096,256,BNR_GTT_CACHED,BNR_WEIGHTS,&b,&e)==10);
     CHECK(bnr_bo_alloc(d,(UINT64_C(256)<<20)+1,256,BNR_GTT_USWC,BNR_WEIGHTS,&b,&e)==10);
+    CHECK(bnr_bo_alloc(d,(UINT64_C(8)<<20)+4096,4096,BNR_GTT_USWC,BNR_WEIGHTS,&b,&e)==10);
     b=bo(d,BNR_WEIGHTS); uint64_t address=0;
     CHECK(bnr_bo_address(b,128,32,&address,&e)==0); CHECK(address==b->gpu_va+128);
     CHECK(bnr_bo_address(b,b->size,1,&address,&e)==10);

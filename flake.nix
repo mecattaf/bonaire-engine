@@ -16,9 +16,10 @@
         pname = "bonaire-engine";
         version = "0.1.0";
         src = self;
-        nativeBuildInputs = [ pkgs.cmake pkgs.pkg-config ];
+        nativeBuildInputs = [ pkgs.cmake pkgs.pkg-config pkgs.python3 ];
         buildInputs = [ (drm p) ];
-        cmakeFlags = [ "-DBONAIRE_JAGUAR=ON" "-DBUILD_TESTING=ON" ];
+        cmakeFlags = [ "-DBONAIRE_JAGUAR=ON" "-DBUILD_TESTING=ON" ]
+          ++ pkgs.lib.optional (self ? rev) "-DBONAIRE_ENGINE_COMMIT=${self.rev}";
         doCheck = true;
         checkPhase = "ctest --output-on-failure";
         meta.license = pkgs.lib.licenses.gpl3Only;
@@ -30,7 +31,7 @@
         kernel-compiler = pkgs.llvmPackages_21.clang;
       };
       devShells.${system}.default = pkgs.mkShell {
-        packages = [ pkgs.cmake pkgs.ninja pkgs.pkg-config pkgs.gcc (drm pkgs) pkgs.python3 pkgs.binutils pkgs.qemu pkgs.llvmPackages_21.clang ];
+        packages = [ pkgs.cmake pkgs.ninja pkgs.pkg-config pkgs.gcc (drm pkgs) pkgs.python3 pkgs.binutils pkgs.qemu pkgs.zstd pkgs.llvmPackages_21.clang ];
       };
     };
 }

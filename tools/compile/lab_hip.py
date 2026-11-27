@@ -1,0 +1,177 @@
+#!/usr/bin/env python3
+"""Small HIP module correctness lab. No hand-built PM4 or service mutation.
+
+Run inside runtime-test --allow-gpu on strix-coordinator. Synthetic PTQ inputs
+qualify the source algorithm; the resulting RDNA ISA is not Bonaire execution.
+"""
+import argparse
+import ctypes as c
+import hashlib
+import json
+import os
+from pathlib import Path
+import socket
+import sys
+
+os.environ.setdefault('OPENBLAS_NUM_THREADS','1')
+import numpy as np
+
+ROOT=Path(__file__).resolve().parents[2]
+sys.path.insert(0,str(ROOT))
+from references.ptq_codec import decode_numpy,repack_numpy
+
+HIP='/nix/store/v3d00ng6wksn9ygxzbbn1nshxbnsxfq5-clr-7.2.3/lib/libamdhip64.so'
+
+
+class Hip:
+    def __init__(self,path):
+        self.api=c.CDLL(path)
+        self.api.hipGetErrorString.restype=c.c_char_p
+        signatures={
+            'hipGetDeviceCount':[c.POINTER(c.c_int)],'hipSetDevice':[c.c_int],
+            'hipDeviceGetName':[c.c_char_p,c.c_int,c.c_int],
+            'hipMalloc':[c.POINTER(c.c_void_p),c.c_size_t],
+            'hipFree':[c.c_void_p],
+            'hipMemcpy':[c.c_void_p,c.c_void_p,c.c_size_t,c.c_int],
+            'hipModuleLoad':[c.POINTER(c.c_void_p),c.c_char_p],
+            'hipModuleUnload':[c.c_void_p],
+            'hipModuleGetFunction':[c.POINTER(c.c_void_p),c.c_void_p,c.c_char_p],
+            'hipModuleLaunchKernel':[c.c_void_p,*([c.c_uint]*7),c.c_void_p,c.POINTER(c.c_void_p),c.POINTER(c.c_void_p)],
+            'hipStreamCreate':[c.POINTER(c.c_void_p)],
+            'hipStreamSynchronize':[c.c_void_p],'hipStreamDestroy':[c.c_void_p]}
+        for name,args in signatures.items():
+            getattr(self.api,name).argtypes=args
+            getattr(self.api,name).restype=c.c_int
+        count=c.c_int()
+        self.call('hipGetDeviceCount',c.byref(count))
+        if count.value!=1:raise RuntimeError('lab requires exactly one selected GPU')
+        self.call('hipSetDevice',0)
+        name=c.create_string_buffer(256)
+        self.call('hipDeviceGetName',name,256,0)
+        self.name=name.value.decode()
+        self.buffers=[]
+        self.module=c.c_void_p();self.stream=c.c_void_p()
+        self.call('hipStreamCreate',c.byref(self.stream))
+
+    def call(self,name,*args):
+        result=getattr(self.api,name)(*args)
+        if result:
+            message=self.api.hipGetErrorString(result)
+            raise RuntimeError(f'{name}: HIP {result}: {message.decode() if message else "unknown"}')
+
+    def load(self,path):
+        self.call('hipModuleLoad',c.byref(self.module),os.fsencode(path))
+
+    def buffer(self,array):
+        p=c.c_void_p()
+        self.call('hipMalloc',c.byref(p),array.nbytes)
+        self.buffers.append(p)
+        self.call('hipMemcpy',p,array.ctypes.data,array.nbytes,1)
+        return p
+
+    def read(self,p,array):
+        self.call('hipMemcpy',array.ctypes.data,p,array.nbytes,2)
+
+    def launch(self,name,groups,local,args):
+        f=c.c_void_p()
+        self.call('hipModuleGetFunction',c.byref(f),self.module,name.encode())
+        params=(c.c_void_p*len(args))(*[c.cast(c.byref(arg),c.c_void_p) for arg in args])
+        self.call('hipModuleLaunchKernel',f,groups,1,1,local,1,1,0,self.stream,params,None)
+        self.call('hipStreamSynchronize',self.stream)
+
+    def release_buffers(self):
+        for p in reversed(self.buffers):self.call('hipFree',p)
+        self.buffers=[]
+
+    def close(self):
+        self.release_buffers()
+        if self.module.value:self.call('hipModuleUnload',self.module)
+        self.call('hipStreamDestroy',self.stream)
+
+
+def make_z(x):
+    z=x.copy()
+    for begin,width,levels in ((0,16,5),(80,8,5),(120,2,4)):
+        for level in range(levels-1):
+            offset=begin+level*width
+            z[:,offset:offset+width]=x[:,offset:offset+width]-np.float32(3)*x[:,offset+width:offset+2*width]
+    return z
+
+
+def ptq_case(hip,rows,columns,metadata):
+    rng=np.random.default_rng(rows+columns)
+    nb=columns//128
+    raw=rng.integers(0,256,(rows*nb,28),dtype=np.uint8)
+    raw[:,26]=0;raw[:,27]=0x34 # exactly 0.25
+    x=rng.uniform(-1,1,(nb,128)).astype(np.float32)
+    z=make_z(x)
+    xsum=x.sum(axis=1,dtype=np.float32)
+    expected=np.empty(rows,dtype=np.float64)
+    expected_parts=np.empty((nb,rows),dtype=np.float64)
+    for row in range(0,rows,64):
+        codes,d=decode_numpy(raw[row*nb:(row+64)*nb].tobytes())
+        weights=(codes.astype(np.int16)-1).astype(np.float64)*d.view('<f2').astype(np.float64)[:,None]
+        products=(weights.reshape(64,nb,128)*x.astype(np.float64)).sum(axis=2)
+        expected[row:row+64]=products.sum(axis=1)
+        expected_parts[:,row:row+64]=products.T
+    packed=np.frombuffer(repack_numpy(raw.tobytes(),rows,columns),dtype=np.uint8).copy()
+    w=hip.buffer(packed);a=hip.buffer(x);zs=hip.buffer(z);sums=hip.buffer(xsum)
+    out=np.zeros(rows,dtype=np.float32);o=hip.buffer(out)
+    part=np.zeros((nb,rows),dtype=np.float32);p=hip.buffer(part)
+    cases=[]
+    for name,act,output,groups,reference in (
+        ('ta_mv',a,o,rows//64,expected),('ta2_mv',zs,o,rows//64,expected),
+        ('tb_mv',a,p,nb,expected_parts)):
+        record=metadata['kernels'][name]
+        if record['local_dims']!=[256,1,1] or record['wavefront_size']!=64:
+            raise ValueError('lab kernel dimensions/wave contract differs')
+        args=[w,act,sums,output,c.c_uint(nb)]
+        if name=='tb_mv':args.append(c.c_uint(rows//64))
+        hip.launch(name,groups,256,args)
+        actual=out if name!='tb_mv' else part
+        hip.read(output,actual)
+        delta=actual.astype(np.float64)-reference
+        nmse=float(np.sum(delta*delta)/max(np.sum(reference*reference),1e-30))
+        cases.append(dict(kernel=name,rows=rows,columns=columns,nmse=nmse,
+                          max_abs_error=float(np.max(np.abs(delta))),pass_gate=nmse<=1e-7))
+    hip.release_buffers()
+    return cases
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--module',type=Path,required=True)
+    p.add_argument('--manifest',type=Path,required=True)
+    p.add_argument('--hip-library',default=HIP)
+    p.add_argument('--output',type=Path,required=True)
+    p.add_argument('--real-shapes',action='store_true')
+    a=p.parse_args()
+    if socket.gethostname()!='strix-coordinator':p.exit(30,'lab runs only on Strix\n')
+    metadata=json.loads(a.manifest.read_text())
+    if metadata['target']!='gfx1151' or metadata['wavefront_size']!=64:
+        p.exit(20,'wrong lab target\n')
+    if hashlib.sha256(a.module.read_bytes()).hexdigest()!=metadata['module_sha256']:
+        p.exit(20,'lab module hash mismatch\n')
+    result=dict(schema_version=1,gate='B3-R3',evidence_location='gfx1151-wave64-lab',
+                input='synthetic deterministic, no model weights',criterion=dict(nmse_max=1e-7),
+                source_sha256=metadata['source_sha256'],module_sha256=metadata['module_sha256'],cases=[],status='running')
+    a.output.parent.mkdir(parents=True,exist_ok=True)
+    a.output.write_text(json.dumps(result,indent=2)+'\n')
+    hip=Hip(a.hip_library)
+    result['device_name']=hip.name
+    try:
+        hip.load(a.module)
+        shapes=[(64,128),(512,4096)]
+        if a.real_shapes:shapes.extend([(4096,4096),(12288,4096),(4096,12288)])
+        for rows,columns in shapes:
+            result['cases'].extend(ptq_case(hip,rows,columns,metadata))
+            a.output.write_text(json.dumps(result,indent=2)+'\n')
+        result['status']='pass' if all(r['pass_gate'] for r in result['cases']) else 'fail'
+    finally:
+        hip.close()
+        a.output.write_text(json.dumps(result,indent=2)+'\n')
+    print(json.dumps(result))
+    raise SystemExit(0 if result['status']=='pass' else 10)
+
+
+if __name__=='__main__':main()

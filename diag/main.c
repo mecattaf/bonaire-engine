@@ -43,7 +43,8 @@ static int write_run(const options *o,int code,const char *verdict,const char *m
     FILE *f=fopen(tmp,"w");if(!f)return 20;
     fputs("{\n\"schema_version\":1,\"platform\":",f);quoted(f,o->dry?"mock":"linux");
     fputs(",\"provenance\":",f);quoted(f,o->dry?"mock":"console");
-    fprintf(f,",\"dry_run\":%s,\"passed_gate\":false,\"probe\":",o->dry?"true":"false");quoted(f,o->probe);
+    bool passed=!o->dry&&code==0&&!strcmp(o->probe,"selftest")&&o->cuh&&o->southbridge&&o->firmware&&o->config&&o->caps.active_cu;
+    fprintf(f,",\"dry_run\":%s,\"passed_gate\":%s,\"probe\":",o->dry?"true":"false",passed?"true":"false");quoted(f,o->probe);
     fputs(",\"exit_code\":",f);if(code<0)fputs("null",f);else fprintf(f,"%d",code);
     fputs(",\"gate_verdict\":",f);quoted(f,verdict);fputs(",\"message\":",f);quoted(f,message);
     fputs(",\"unit\":{\"hostname\":",f);quoted(f,o->hostname[0]?o->hostname:NULL);
@@ -120,16 +121,16 @@ int main(int argc,char **argv){
             bnr_gate gate={.expected_gtt_bytes=o.expected_gtt,.memtotal_bytes=o.memtotal,.os_reserve_bytes=UINT64_C(400)<<20,.package_bytes=UINT64_C(8)<<20,.lease_check=callback,.lease_userdata=&o};
             bnr_device *d=NULL;rc=bnr_device_open(o.render,&gate,&d,&e);
             if(!rc){o.caps=*bnr_device_caps(d);bnr_selftest_result r={0};rc=bnr_selftest_run(d,&o.kernels,&r,&e);
-                fprintf(f,"\"checked_elements\":%" PRIu64 ",\"mismatches\":%" PRIu64 ",\"addresses_differ\":%s,\"chained_add_pass\":%s,\"rewrite_pass\":%s,\"copy_pass\":%s,\"rmsnorm_qualified\":false,\"q4s_qualified\":false,",r.checked_elements,r.mismatches,r.addresses_differ?"true":"false",r.chained_add_pass?"true":"false",r.rewrite_pass?"true":"false",r.copy_pass?"true":"false");
+                fprintf(f,"\"checked_elements\":%" PRIu64 ",\"mismatches\":%" PRIu64 ",\"addresses_differ\":%s,\"chained_add_pass\":%s,\"rewrite_pass\":%s,\"copy_pass\":%s,\"rmsnorm_pass\":%s,\"q4s_pass\":%s,",r.checked_elements,r.mismatches,r.addresses_differ?"true":"false",r.chained_add_pass?"true":"false",r.rewrite_pass?"true":"false",r.copy_pass?"true":"false",r.rmsnorm_pass?"true":"false",r.q4s_pass?"true":"false");
                 bnr_error close_e={0};int close=bnr_device_close(d,&close_e);if(close){fprintf(stderr,"device close: %s\n",close_e.message);if(!rc){rc=close;e=close_e;}}
-                if(!rc){rc=30;snprintf(e.message,sizeof(e.message),"copy and chained-add passed; A2 still requires RMSNorm and q4s fixtures");}
+                if(!rc)snprintf(e.message,sizeof(e.message),"unchanged control copy, chained-add, rewrite, RMSNorm and Q4S fixtures passed");
             }
         }
-        fputs("\"gate_complete\":false",f);
+        fprintf(f,"\"selftest_complete\":%s",rc==0?"true":"false");
     }else{fputs("\"implemented\":false,\"gpu_dispatched\":false",f);snprintf(e.message,sizeof(e.message),"probe not implemented; no hardware work performed");}
     fputs(",\"exit_code\":",f);fprintf(f,"%d,\"message\":",rc);quoted(f,e.message);fputs("}\n",f);
     int write_error=ferror(f);if(fflush(f)||fsync(fileno(f)))write_error=1;if(fclose(f))write_error=1;if(write_error)rc=20;
-    const char *verdict=o.dry?(rc?"infrastructure-error":"dry_run"):(rc==30?"unsupported":rc==40?"governor-stop":rc==10?"failed":"infrastructure-error");
+    const char *verdict=o.dry?(rc?"infrastructure-error":"dry_run"):(rc==0?"probe_pass":rc==30?"unsupported":rc==40?"governor-stop":rc==10?"failed":"infrastructure-error");
     if(write_run(&o,rc,verdict,e.message))rc=20;
     bnr_bundle_free(&o.kernels);if(e.message[0])fprintf(stderr,"%s\n",e.message);return rc;
 }

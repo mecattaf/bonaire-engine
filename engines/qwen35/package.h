@@ -3,6 +3,8 @@
 #define BONAIRE_QWEN35_PACKAGE_H
 #include "control.h"
 #include "load.h"
+#include "prompt.h"
+#include "stream.h"
 #include "tuning.h"
 typedef struct {
     uint32_t context_cap, prefill_rows;
@@ -52,6 +54,18 @@ const char *bq_package_tuning_sha256(const bq_package *package);
 int bq_package_decode(bq_package *package, uint32_t token, uint32_t position,
                       float inverse_temperature, uint32_t seed, uint64_t estimated_gpu_ns,
                       uint32_t *next_token, bnr_error *error);
+typedef struct {
+    char cost_profile_sha256[65];
+    uint32_t original_batches, committed_input_tokens;
+    bne_stream_stats stream;
+} bq_run_receipt;
+/* Raw token IDs only. Preserves native batching/kernel choices, with calibrated
+ * drains between dispatches. No MTP, tokenizer, prompt cache or server wrapper.
+ * A failure after any dispatch of an unfinished batch poisons model state. */
+int bq_package_run(bq_package *package, const uint32_t *tokens, uint32_t count,
+                   uint32_t first_position, float inverse_temperature, uint32_t seed,
+                   const bne_cost_profile *profile, uint32_t *next_token, bq_run_receipt *receipt,
+                   bnr_error *error);
 int bq_package_free(bq_package *package, bnr_error *error);
 const bq_package_plan *bq_package_memory_plan(const bq_package *package);
 const bne_load_receipt *bq_package_load_receipt(const bq_package *package);

@@ -116,7 +116,7 @@ def convert(raw, expected_source_sha256, kernel_manifest):
                "binary_sha256": hashlib.sha256(binary).hexdigest(), "binary_bytes": len(binary),
                "swar_entries": len(obj["swar"]), "mm_entries": len(obj["mm"]),
                "swar_fixed": fixed, "pf_rows": pf_rows, "yp_rows": partial,
-               "provenance": "converted Orbis fixture; no execution", "console_qualified": False}
+               "provenance": "converted hash-pinned tuning JSON; no execution", "console_qualified": False}
     return binary, receipt
 
 def main():

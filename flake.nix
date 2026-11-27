@@ -22,6 +22,7 @@
         cmakeFlags = [ "-DBONAIRE_JAGUAR=ON" "-DBUILD_TESTING=ON" ]
           ++ pkgs.lib.optional (self ? rev) "-DBONAIRE_ENGINE_COMMIT=${self.rev}";
         doCheck = true;
+        dontPatchELF = p.stdenv.hostPlatform.isMusl;
         checkPhase = "ctest --output-on-failure";
         # pkgsStatic is a musl cross stdenv; these x86_64 binaries execute on
         # the Linux build host, so run checks explicitly when Nix skips them.
@@ -61,6 +62,7 @@
         for fixture in test_kernel_package.py test_codec.py test_codec_conventions.py test_codec_kquant.py test_package_pipeline.py; do
           python3 -m unittest discover -s ${self}/tests -p "$fixture" -v
         done
+        python3 -m unittest discover -s ${self}/engines/qwen35/tests -p test_tuning.py -v
         python3 -m unittest discover -s ${self}/bench/tests -v
         touch "$out"
       '';

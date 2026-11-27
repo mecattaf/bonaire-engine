@@ -47,8 +47,8 @@ uint32_t bne_checksum_rotate(uint32_t value, uint32_t index) {
 }
 static void checksum_bytes(piece_state *state, bne_piece_receipt *r, const unsigned char *p,
                            size_t n) {
-    size_t i=0;
-    while(i<n && state->pending_bytes){
+    size_t i = 0;
+    while (i < n && state->pending_bytes) {
         state->pending |= (uint32_t)p[i] << (8 * state->pending_bytes);
         state->pending_bytes++;
         state->written++;
@@ -62,12 +62,19 @@ static void checksum_bytes(piece_state *state, bne_piece_receipt *r, const unsig
             state->pending_bytes = 0;
         }
     }
-    for(;n-i>=4;i+=4){
-        uint32_t value=(uint32_t)p[i]|(uint32_t)p[i+1]<<8|(uint32_t)p[i+2]<<16|(uint32_t)p[i+3]<<24;
-        uint32_t index=(uint32_t)(state->written/4),mixed=bne_checksum_mix(value,index);
-        r->mixed_sum+=mixed;r->mixed_xor^=bne_checksum_rotate(mixed,index);state->written+=4;
+    for (; n - i >= 4; i += 4) {
+        uint32_t value = (uint32_t)p[i] | (uint32_t)p[i + 1] << 8 | (uint32_t)p[i + 2] << 16 |
+                         (uint32_t)p[i + 3] << 24;
+        uint32_t index = (uint32_t)(state->written / 4), mixed = bne_checksum_mix(value, index);
+        r->mixed_sum += mixed;
+        r->mixed_xor ^= bne_checksum_rotate(mixed, index);
+        state->written += 4;
     }
-    for(;i<n;++i){state->pending|=(uint32_t)p[i]<<(8*state->pending_bytes);state->pending_bytes++;state->written++;}
+    for (; i < n; ++i) {
+        state->pending |= (uint32_t)p[i] << (8 * state->pending_bytes);
+        state->pending_bytes++;
+        state->written++;
+    }
 }
 int bne_load_fd(int fd, uint64_t expected_bytes, const char *expected_sha256,
                 const bne_load_piece *pieces, size_t count, bne_piece_receipt *per_piece,
@@ -139,8 +146,13 @@ int bne_load_fd(int fd, uint64_t expected_bytes, const char *expected_sha256,
             bnr_sha256_update(&states[i].sha, src, bytes);
             checksum_bytes(&states[i], &per_piece[i], src, bytes);
         }
-        int advice=posix_fadvise(fd,(off_t)offset,(off_t)n,POSIX_FADV_DONTNEED);
-        if(advice){rc=failure(e,20,"weights page-cache release hint failed");if(e)e->system_errno=advice;break;}
+        int advice = posix_fadvise(fd, (off_t)offset, (off_t)n, POSIX_FADV_DONTNEED);
+        if (advice) {
+            rc = failure(e, 20, "weights page-cache release hint failed");
+            if (e)
+                e->system_errno = advice;
+            break;
+        }
         offset = end;
     }
     if (!rc && (fstat(fd, &after) || before.st_size != after.st_size ||

@@ -1,0 +1,49 @@
+{
+  "provenance": "lab-recording-only",
+  "source_pin": "e8263d9cea086297d826092b668d5c86a89a793a",
+  "cases": 173,
+  "trace_cases": 161,
+  "unsupported_context_cases": 12,
+  "dispatches_compared": 116167,
+  "mismatches": 0,
+  "negative_control_detected": true,
+  "gpu_executed": false,
+  "mtp_replay_parity": false,
+  "schema_version": 1,
+  "criteria_commit": "aa5a81224309543f0d3b47f950ae6ca3546c9c2c",
+  "compiler": "GCC 15.3.0",
+  "host_target": "btver2",
+  "build_flags": [
+    "-march=btver2",
+    "-mtune=btver2",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-Werror"
+  ],
+  "libdrm": "2.4.125",
+  "execution_host": "strix-coordinator",
+  "runtime_isolated": true,
+  "source_hashes": {
+    "device/runtime.c": "a95bb50604457f02a9d3ce9f29ffd7a32078ad929dd4e0c217ecacb010264e92",
+    "device/bonaire_device.h": "e33a4f7a78cfe179d93ceae7523e08e04d18bdeb80d3833e72d780bc9ee78f34",
+    "device/mock.c": "f31c1ca4b6c0a71bcd4f1a3073d533bec21203d24526b2c16992ba1c49262400",
+    "device/tests/test_spans.c": "24a207291e7d594151f418087df60626354719907075b40a1e7564e9f31b4bf0",
+    "engines/common/engine.c": "728b490069004be55105e7b6d23d60f2d1e329c7a36d625c5a9cec2fe6fc6f19",
+    "engines/common/load.c": "53ca8af63647af2cad634bb719a1869dcf4b9ae43f70ce4429dbb5ec5b489413",
+    "engines/qwen35/control.c": "1b3e5402fb1b976d1abf5572d84d615dbf95ed566f2d76ac58e8826775d43a1c",
+    "engines/qwen35/control_manifest.h": "ebf4b51c0a525086c95399690a03b10023ffa6ffb40f01b16c156366100f53e8",
+    "engines/qwen35/package.c": "2543aa4e3a91fc1f648ec6037b26f06f20b035851662987b507f5ec3e77fd974",
+    "engines/qwen35/plan.c": "d15e5d9adee41fa70975b85f8b715b0a44c79b33094ddcb76fd0d4505cb5c73b",
+    "engines/qwen35/tests/test_schedule.c": "cba8f565b08c3489b3de26e19a61f98f8e9105c8274d2f71530175936db60482",
+    "engines/qwen35/tests/test_package.c": "bd75dafa53163583920cfbb8ae2f3663df047b37545982162454022da5af9cfd",
+    "engines/qwen35/tests/donor/provenance.json": "6b5ec52598872bf326b8b6c97ba87be11b411cf193cb3264d83bde5fb0d2767a",
+    "kernels/garlic-control/manifest.json": "0ebf42e043009568c17666aa6bae139ae68335ad7110b8c5a22b556c9d1b03fc"
+  },
+  "scope": "kernel names, typed kernarg fields, geometry and dependency schedule; no model data, token/logit or GPU numerical parity",
+  "supersedes": {
+    "synthetic_case_count": 173,
+    "synthetic_dispatch_count": 122563,
+    "reason": "initial recording double invented names for four absent optional q3w16 kernels; current suite follows canonical availability and rejects unsupported cache contexts"
+  }
+}

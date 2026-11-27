@@ -8,6 +8,7 @@
 #include "probes.h"
 #include "selftest.h"
 #include <errno.h>
+#include <ctype.h>
 #include <inttypes.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -28,6 +29,8 @@ typedef struct {
     unsigned rounds;
     enum bnr_domain domain;
     char hostname[256], cmdline[8192], kernel[256], runtime_hash[65], boot_id[64];
+    char started_utc[32];
+    uint64_t started_monotonic_ns;
     bnr_caps caps;
     bnr_bundle kernels;
 } options;
@@ -47,6 +50,14 @@ static void quoted(FILE *f, const char *s) {
             fputc(*p, f);
     }
     fputc('"', f);
+}
+static bool nonblank(const char *s) {
+    if (!s)
+        return false;
+    for (; *s; ++s)
+        if (!isspace((unsigned char)*s))
+            return true;
+    return false;
 }
 static int read_text(const char *path, char *out, size_t size) {
     FILE *f = fopen(path, "r");
@@ -117,11 +128,18 @@ static int write_run(const options *o, int code, const char *verdict, const char
     quoted(f, o->dry ? "mock" : "linux");
     fputs(",\"provenance\":", f);
     quoted(f, o->dry ? "mock" : "console");
-    bool passed = !o->dry && code == 0 && !strcmp(o->probe, "selftest") && o->cuh &&
-                  o->southbridge && o->firmware && o->config && o->caps.active_cu;
+    bool passed = !o->dry && code == 0 && !strcmp(o->probe, "selftest") && nonblank(o->cuh) &&
+                  nonblank(o->southbridge) && nonblank(o->firmware) && o->config && o->caps.active_cu &&
+                  o->hostname[0] && o->cmdline[0] && o->kernel[0] &&
+                  strlen(BNR_ENGINE_COMMIT) == 40;
     fprintf(f, ",\"dry_run\":%s,\"passed_gate\":%s,\"probe\":", o->dry ? "true" : "false",
             passed ? "true" : "false");
     quoted(f, o->probe);
+    fputs(",\"started_utc\":", f);
+    quoted(f, o->started_utc[0] ? o->started_utc : NULL);
+    fprintf(f, ",\"started_monotonic_ns\":%" PRIu64, o->started_monotonic_ns);
+    if (code >= 0)
+        fprintf(f, ",\"finished_monotonic_ns\":%" PRIu64, bnr_monotonic_ns());
     fputs(",\"exit_code\":", f);
     if (code < 0)
         fputs("null", f);
@@ -391,6 +409,11 @@ int main(int argc, char **argv) {
         return 20;
     }
     gethostname(o.hostname, sizeof(o.hostname) - 1);
+    o.started_monotonic_ns = bnr_monotonic_ns();
+    time_t now_utc = time(NULL);
+    struct tm utc;
+    if (now_utc != (time_t)-1 && gmtime_r(&now_utc, &utc))
+        strftime(o.started_utc, sizeof(o.started_utc), "%Y-%m-%dT%H:%M:%SZ", &utc);
     struct utsname u;
     if (!uname(&u))
         snprintf(o.kernel, sizeof(o.kernel), "%s", u.release);
@@ -485,6 +508,15 @@ int main(int argc, char **argv) {
                                                              : 0),
                              .lease_check = callback,
                              .lease_userdata = &o};
+            if (o.domain == BNR_VRAM && strcmp(o.probe, "clocks")) {
+                gate.placement_aware = true;
+                gate.gtt_package_bytes = UINT64_C(32) << 20;
+                gate.vram_package_bytes = !strcmp(o.probe, "capacity")
+                                              ? o.target_mib * (UINT64_C(1) << 20)
+                                              : UINT64_C(1) << 20;
+                gate.vram_reserve_bytes = UINT64_C(64) << 20;
+                gate.package_bytes = gate.gtt_package_bytes + gate.vram_package_bytes;
+            }
             bnr_device *d = NULL;
             rc = bnr_device_open(o.render, &gate, &d, &e);
             if (!rc) {

@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "criteria_commit": "aa5a81224309543f0d3b47f950ae6ca3546c9c2c",
+  "provenance": "cpu-mock",
+  "execution_host": "strix-coordinator",
+  "runtime_isolated": true,
+  "command": [
+    "fleet-exec",
+    "strix-coordinator",
+    "--cwd",
+    "/tmp/bonaire-common-engine",
+    "--",
+    "nix",
+    "develop",
+    "path:/tmp/bonaire-engine",
+    "--command",
+    "/home/tom/.local/bin/runtime-test",
+    "--",
+    "./build-gcc/qwen35/qwen35_package_test",
+    "--allocate"
+  ],
+  "exit_code": 0,
+  "control_sized_allocation": true,
+  "physical_mock_bos": 93,
+  "gpu_va_reservations": 78,
+  "weights_opened": false,
+  "gpu_executed": false,
+  "console_qualified": false,
+  "all_mock_resources_released": true,
+  "scope": "full control-shaped constructor, canonical metadata binding, GPU-VA topology and cleanup only; CPU RAM backs the mock BOs",
+  "source_sha256": "bd75dafa53163583920cfbb8ae2f3663df047b37545982162454022da5af9cfd"
+}

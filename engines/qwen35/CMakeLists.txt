@@ -1,4 +1,4 @@
-add_library(bonaire_qwen35 STATIC control.c plan.c package.c tuning.c)
+add_library(bonaire_qwen35 STATIC control.c plan.c package.c tuning.c prompt.c)
 target_include_directories(bonaire_qwen35 PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(bonaire_qwen35 PUBLIC bonaire_engine_common bonaire_hash bonaire_pkrn m)
 if(BUILD_TESTING)

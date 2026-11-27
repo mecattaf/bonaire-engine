@@ -4,6 +4,7 @@
  */
 #include "control.h"
 #include "donor/engine.h"
+#include "prompt.h"
 #include <inttypes.h>
 #include <math.h>
 #include <stdarg.h>
@@ -30,8 +31,20 @@ typedef struct {
 } recording;
 static recording old_trace, new_trace;
 static uint64_t carry;
+static uint32_t oracle_last;
 uint64_t spec_carry(void) {
     return carry;
+}
+int spec_active(const Engine *e) {
+    (void)e;
+    return 0;
+}
+static void spec_prefill(Engine *e, uint64_t stage, uint32_t count, uint32_t first) {
+    (void)e;
+    (void)stage;
+    (void)count;
+    (void)first;
+    CHECK(false);
 }
 static void begin(Engine *e) {
     e->kargs_used = 0;
@@ -40,6 +53,29 @@ static void begin(Engine *e) {
 static int submit(Engine *e) {
     (void)e;
     return 0;
+}
+static int submit_go(Engine *e) {
+    return submit(e);
+}
+static int submit_wait(Engine *e) {
+    (void)e;
+    return 0;
+}
+static int fetch_row(Engine *e, uint32_t token, float *destination) {
+    (void)e;
+    (void)token;
+    (void)destination;
+    return 0;
+}
+static int fail(Engine *e, const char *format, ...) {
+    (void)e;
+    (void)format;
+    CHECK(false);
+    return -1;
+}
+uint32_t engine_token_of(const Engine *e, uint32_t row) {
+    (void)e;
+    return row;
 }
 static void dispatch(Engine *e, const GpuKernel *k, uint64_t address, uint32_t groups,
                      uint32_t threads) {
@@ -56,8 +92,11 @@ static void dispatch(Engine *e, const GpuKernel *k, uint64_t address, uint32_t g
     memcpy(v->bytes, (const void *)(uintptr_t)address, v->size);
 }
 #define ATT_BLOCK 64
+#define STEPS_PER_SUBMIT 40
 #include "donor/schedule.inc"
 static uint64_t address(bne_ref r) {
+    if (r.buffer == 2 + BQ_LAST)
+        return (uint64_t)(uintptr_t)&oracle_last + r.offset;
     return r.buffer ? ((uint64_t)r.buffer << 36) + r.offset : 0;
 }
 static int resolve(void *userdata, bne_ref r, uint64_t *out, bnr_error *e) {
@@ -118,6 +157,7 @@ static void setup(Engine *e, bq_control *c, const bq_descriptor *d, bne_kernel *
     e->head_dim = d->head_dim;
     e->vocab = d->vocab;
     e->max_seq = d->context_cap;
+    e->ctx_limit = d->context_cap;
     e->eps = d->epsilon;
     e->n_kh = d->key_heads;
     e->n_vh = d->value_heads;
@@ -184,6 +224,7 @@ static void setup(Engine *e, bq_control *c, const bq_descriptor *d, bne_kernel *
     e->conv_n = 2ull * d->key_heads * d->key_dim + (uint64_t)d->value_heads * d->value_dim;
     e->state_bytes = (uint64_t)d->value_heads * d->key_dim * d->value_dim * 4;
     e->pf_rows = c->prefill_rows;
+    e->pf = 1;
     e->yp_rows = c->partial_rows;
     e->tq_split = c->tq_split;
     e->kv_split = c->kv_split;
@@ -360,6 +401,37 @@ int main(void) {
     control.tuning = NULL;
     control.tuning_count = 0;
     old.swar_n = 0;
+    old.ctx_limit = descriptor.context_cap;
+    const uint32_t prompt_counts[] = {1, 2, 3, 4, 8, 9, 40, 41, 73};
+    uint32_t prompt_tokens[73];
+    for (unsigned i = 0; i < 73; ++i)
+        prompt_tokens[i] = 100 + i;
+    unsigned prompt_cases = 0;
+    for (unsigned test = 0; test < sizeof(prompt_counts) / sizeof(prompt_counts[0]); ++test) {
+        clear(&old);
+        uint32_t n = prompt_counts[test], next;
+        CHECK(!engine_run(&old, prompt_tokens, (int)n, 8189, 0.8f, 123, &next));
+        for (uint32_t offset = 0; offset < n;) {
+            bq_prompt_chunk chunk;
+            CHECK(!bq_prompt_next(n, offset, control.prefill_rows, &chunk, &error));
+            if (n == 73) {
+                unsigned batch = offset ? 1 + (offset - 8) / 32 : 0;
+                const uint32_t sizes[] = {8, 32, 32, 1};
+                CHECK(batch < 4 && chunk.count == sizes[batch] &&
+                      chunk.staging_row == (batch & 1) * 32);
+            }
+            CHECK(!bq_emit_prompt_chunk(&control, &chunk, prompt_tokens, 8189, 1.25f, 123, &error));
+            offset += chunk.count;
+        }
+        CHECK(!compare(true));
+        total += new_trace.count;
+        ++cases;
+        ++trace_cases;
+        ++prompt_cases;
+    }
+    bq_prompt_chunk invalid_chunk;
+    CHECK(bq_prompt_next(73, 9, 32, &invalid_chunk, &error) == 10);
+    CHECK(bq_prompt_next(73, 0, 4, &invalid_chunk, &error) == 10);
     for (unsigned has_carry = 0; has_carry < 2; ++has_carry)
         for (unsigned save = 0; save < 2; ++save) {
             bne_ref snapshot = {300, 0},
@@ -388,10 +460,11 @@ int main(void) {
     printf(
         "{\"provenance\":\"lab-recording-only\",\"source_pin\":"
         "\"e8263d9cea086297d826092b668d5c86a89a793a\",\"cases\":%u,\"trace_cases\":%u,"
-        "\"unsupported_context_cases\":%u,\"dispatches_compared\":%" PRIu64
+        "\"unsupported_context_cases\":%u,\"native_prompt_cases\":%u,\"dispatches_compared\":"
+        "%" PRIu64
         ",\"mismatches\":0,\"negative_control_detected\":true,\"gpu_executed\":false,\"mtp_replay_"
         "parity\":false}\n",
-        cases, trace_cases, unsupported_context_cases, total);
+        cases, trace_cases, unsupported_context_cases, prompt_cases, total);
     free(old.t);
     free(old.layer_base);
     free(old.kc);

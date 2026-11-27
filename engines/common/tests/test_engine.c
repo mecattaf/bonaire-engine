@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
 #include "bonaire_mock.h"
 #include "engine.h"
+#include "stream.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -33,6 +34,12 @@ static int fake_address(void *unused, bne_ref r, uint64_t *address, bnr_error *e
     (void)unused;
     (void)e;
     *address = ((uint64_t)r.buffer << 36) + r.offset;
+    return 0;
+}
+static int synthetic_cost(void *userdata, const bne_call *call, uint64_t *cost, bnr_error *e) {
+    (void)call;
+    (void)e;
+    *cost = *(const uint64_t *)userdata;
     return 0;
 }
 static int typed_args(void) {
@@ -91,8 +98,8 @@ static int executor(void) {
     CHECK(bne_resolve_buffer(&table, (bne_ref){3, 0}, &address, &e) == 10);
     policy_context p = {.level = 0, .cap = 16};
     bne_executor x;
-    uint32_t ib[4096];
-    CHECK(!bne_executor_init(&x, d, table, resources[1], resources[2], resources, 5, ib, 4096,
+    uint32_t ib[8192];
+    CHECK(!bne_executor_init(&x, d, table, resources[1], resources[2], resources, 5, ib, 8192,
                              policy, &p, &e));
     bne_kernel k = {.symbol = "add",
                     .argument_spec = "ppu",
@@ -132,6 +139,64 @@ static int executor(void) {
     p.level = 0;
     p.stop_after_gap = false;
     p.gap = 0;
+    uint64_t cost = 200000000;
+    const char *profile_hash = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
+    bne_cost_profile profile = {profile_hash, synthetic_cost, &cost, 100000000};
+    bne_stream_options options = {500000000, 1000000, 8, 1};
+    bne_stream planned, streamed;
+    CHECK(!bne_stream_init(&planned, &x, &profile, &options, true, &e));
+    bne_sink plan_sink = {bne_stream_emit, &planned};
+    for (unsigned i = 0; i < 5; ++i)
+        CHECK(!bne_call_emit(plan_sink, &k, 0, i, 1, 256, a, 3, &e));
+    CHECK(!bne_stream_finish(&planned, &e));
+    CHECK(planned.stats.calls == 5 && planned.stats.submissions == 3 &&
+          planned.stats.max_submission_ns == 500000000 && !x.active);
+    CHECK(!bne_stream_init(&streamed, &x, &profile, &options, false, &e));
+    bne_sink stream_sink = {bne_stream_emit, &streamed};
+    for (unsigned i = 0; i < 5; ++i)
+        CHECK(!bne_call_emit(stream_sink, &k, 0, i, 1, 256, a, 3, &e));
+    CHECK(!bne_stream_finish(&streamed, &e));
+    CHECK(!memcmp(&planned.stats, &streamed.stats, sizeof(planned.stats)));
+    CHECK(!bnr_mock_get_stats(d, &stats) && stats.submissions == 4);
+    cost = 500000001;
+    CHECK(!bne_stream_init(&planned, &x, &profile, &options, true, &e));
+    CHECK(bne_call_emit(plan_sink, &k, 0, 0, 1, 256, a, 3, &e) == 30);
+    cost = 0;
+    CHECK(bne_call_emit(plan_sink, &k, 0, 0, 1, 256, a, 3, &e) == 30);
+    profile.sha256 = "missing";
+    CHECK(bne_stream_init(&planned, &x, &profile, &options, true, &e) == 30);
+    profile.sha256 = profile_hash;
+    cost = 1;
+    /* IB capacity can require drains independently of the GPU cost. */
+    x.ib.capacity_dw = 256;
+    CHECK(!bne_stream_init(&planned, &x, &profile, &options, true, &e));
+    for (unsigned i = 0; i < 5; ++i)
+        CHECK(!bne_call_emit(plan_sink, &k, 0, i, 1, 256, a, 3, &e));
+    CHECK(!bne_stream_finish(&planned, &e));
+    CHECK(planned.stats.submissions == 3);
+    x.ib.capacity_dw = 8192;
+    /* Sixty-five aligned argument records exceed the actual 4KiB arena. */
+    CHECK(!bne_stream_init(&planned, &x, &profile, &options, true, &e));
+    for (unsigned i = 0; i < 65; ++i)
+        CHECK(!bne_call_emit(plan_sink, &k, 0, i, 1, 256, a, 3, &e));
+    CHECK(!bne_stream_finish(&planned, &e));
+    CHECK(planned.stats.submissions == 2);
+    CHECK(!bne_stream_init(&streamed, &x, &profile, &options, false, &e));
+    for (unsigned i = 0; i < 65; ++i)
+        CHECK(!bne_call_emit(stream_sink, &k, 0, i, 1, 256, a, 3, &e));
+    CHECK(!bne_stream_finish(&streamed, &e));
+    CHECK(!memcmp(&planned.stats, &streamed.stats, sizeof(planned.stats)));
+    /* A policy stop after one drain retains the partial-transition evidence. */
+    cost = 200000000;
+    p.calls = 0;
+    p.stop_after_gap = true;
+    CHECK(!bne_stream_init(&streamed, &x, &profile, &options, false, &e));
+    for (unsigned i = 0; i < 4; ++i)
+        CHECK(!bne_call_emit(stream_sink, &k, 0, i, 1, 256, a, 3, &e));
+    CHECK(bne_call_emit(stream_sink, &k, 0, 4, 1, 256, a, 3, &e) == 40);
+    CHECK(streamed.stats.submissions == 1 && x.active && !x.fence.private_data);
+    CHECK(!bne_executor_discard(&x, &e));
+    p.stop_after_gap = false;
     CHECK(!bne_executor_begin(&x, &e));
     k.device.kernarg_size = 24;
     CHECK(bne_call_emit(sink, &k, 0, 1, 1, 256, a, 3, &e) == 10);

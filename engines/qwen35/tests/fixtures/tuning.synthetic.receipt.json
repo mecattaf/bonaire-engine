@@ -9,6 +9,6 @@
   "swar_fixed": -1,
   "pf_rows": 32,
   "yp_rows": 12416,
-  "provenance": "synthetic parser fixture; never an Orbis golden input",
+  "provenance": "converted hash-pinned tuning JSON; no execution",
   "console_qualified": false
 }

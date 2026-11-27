@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "criteria_commit": "021795fac37ac6cac2686fd54137158ef8000a94",
+  "provenance": "synthetic host fixture only",
+  "execution_host": "strix-coordinator",
+  "compiler": "GCC 15.3.0",
+  "flags": [
+    "-march=btver2",
+    "-mtune=btver2",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-Werror"
+  ],
+  "runtime_isolated_c_test": true,
+  "c_tests": 1,
+  "python_tests": 5,
+  "status": "pass",
+  "whole_lane_c_tests": 8,
+  "source_hashes": {
+    "engines/qwen35/tuning.py": "8c55633e64bd849d91919b830b2c2cadee22055e3c699de6395a5865b922f82d",
+    "engines/qwen35/tuning.c": "3aaab3f0f38b1bf784cf0ff304b93d20e43cd16063dabc96aead1506d6bb2af8",
+    "engines/qwen35/tuning.h": "9565c02c41c63d1d4d8c12212d3ddc2d52080d7b4de267782c05ca9bcc44a411",
+    "engines/qwen35/package.c": "bfb74fed555531084dded4277eaad0ca954006aa9f3286a04c6edcd93ff8a29a",
+    "engines/qwen35/tests/test_tuning.py": "4c21eaeb11c5967c656ce01e06deb25518b98374dd07b6eb575af0e6a8c15040",
+    "engines/qwen35/tests/test_tuning_reader.c": "2ac3d441ae08c14a18848cd0b0ae811ed3f73385850d60ad6aa391f6d2850da5",
+    "engines/qwen35/tests/fixtures/tuning.synthetic.json": "a79674875c51f1051b76ecb57b52def0e9a7fe756631447cfbc216235f5e6da8",
+    "engines/qwen35/tests/fixtures/tuning.synthetic.btun": "c623d97f5a46e3131dd677d10087ef9da3281e16ce750d70809ea1428eafe2cb"
+  },
+  "source_fixture": "synthetic; no console tuning export has been collected",
+  "gpu_executed": false,
+  "orbis_golden": false,
+  "console_qualified": false,
+  "scope": "bounded conversion/import, source and binary identity, codec/provider/geometry/duplicate validation; no inference or tuning parity",
+  "commands": [
+    "runtime-test -- ./build-gcc/qwen35/qwen35_tuning_test",
+    "python3 -m unittest discover -s engines/qwen35/tests -p test_tuning.py -v"
+  ]
+}

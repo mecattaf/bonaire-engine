@@ -599,6 +599,107 @@ int bq_package_decode(bq_package *p, uint32_t token, uint32_t position, float in
     *next = bq_package_token_of_row(p, row);
     return 0;
 }
+static void add_stream_stats(bne_stream_stats *total, const bne_stream_stats *part) {
+    total->calls += part->calls;
+    total->submissions += part->submissions;
+    total->estimated_ns += part->estimated_ns;
+    if (part->max_submission_ns > total->max_submission_ns)
+        total->max_submission_ns = part->max_submission_ns;
+}
+int bq_package_run(bq_package *p, const uint32_t *tokens, uint32_t n, uint32_t first, float inv,
+                   uint32_t seed, const bne_cost_profile *profile, uint32_t *next,
+                   bq_run_receipt *receipt, bnr_error *e) {
+    if (!receipt)
+        return failure(e, 10, "control prompt requires a run receipt");
+    memset(receipt, 0, sizeof(*receipt));
+    int rc = bq_package_ready(p, e);
+    if (rc)
+        return rc;
+    if (!tokens || !next || !n || first != p->session.committed ||
+        first >= p->descriptor.context_cap || n > p->descriptor.context_cap - first ||
+        !isfinite(inv) || inv < 0)
+        return failure(e, 10, "control prompt token bounds/frontier or sampling invalid");
+    for (uint32_t i = 0; i < n; ++i)
+        if (tokens[i] >= p->descriptor.tensors[0].rows)
+            return failure(e, 10, "control prompt token exceeds embedding vocabulary");
+    /* Every native batch is preflighted before any of its state is changed.
+     * Call costs must be stable for this hash-identified qualified profile. */
+    for (uint32_t offset = 0; offset < n;) {
+        bq_prompt_chunk chunk;
+        rc = bq_prompt_next(n, offset, p->plan.options.prefill_rows, &chunk, e);
+        if (rc)
+            return rc;
+        bne_stream_options options = {UINT64_C(500000000), UINT64_C(2000000000),
+                                      chunk.batched ? chunk.count : 0, chunk.sample ? 1 : 0};
+        bne_stream planned;
+        rc = bne_stream_init(&planned, &p->executor, profile, &options, true, e);
+        if (rc)
+            return rc;
+        memcpy(receipt->cost_profile_sha256, profile->sha256, 65);
+        bq_control control = p->control;
+        control.sink = (bne_sink){bne_stream_emit, &planned};
+        rc = bq_emit_prompt_chunk(&control, &chunk, tokens, first, inv, seed, e);
+        if (!rc)
+            rc = bne_stream_finish(&planned, e);
+        if (rc)
+            return rc;
+        for (uint32_t i = 0; i < chunk.count; ++i) {
+            rc = stage_row(p, tokens[offset + i], chunk.staging_row + i, e);
+            if (rc)
+                return rc;
+        }
+        rc = bne_session_begin(&p->session, first + offset, chunk.count, e);
+        if (rc)
+            return rc;
+        bne_stream actual;
+        rc = bne_stream_init(&actual, &p->executor, profile, &options, false, e);
+        if (rc) {
+            p->session.in_flight = false;
+            p->session.pending = 0;
+            return rc;
+        }
+        control.sink = (bne_sink){bne_stream_emit, &actual};
+        rc = bq_emit_prompt_chunk(&control, &chunk, tokens, first, inv, seed, e);
+        if (!rc)
+            rc = bne_stream_finish(&actual, e);
+        add_stream_stats(&receipt->stream, &actual.stats);
+        if (!rc && memcmp(&actual.stats, &planned.stats, sizeof(actual.stats)))
+            rc = failure(e, 10, "qualified profile changed between preflight and execution");
+        if (rc) {
+            if (p->executor.fence.private_data) {
+                p->session.poisoned = true;
+                return rc;
+            }
+            bnr_error cleanup_error = {0};
+            int cleanup = bne_executor_discard(&p->executor, &cleanup_error);
+            if (actual.stats.submissions || p->executor.poisoned) {
+                bnr_error state_error = {0};
+                (void)bne_session_commit(&p->session, rc, &state_error);
+            } else {
+                p->session.in_flight = false;
+                p->session.pending = 0;
+            }
+            if (cleanup && e)
+                *e = cleanup_error;
+            return cleanup ? cleanup : rc;
+        }
+        rc = bne_session_commit(&p->session, 0, e);
+        if (rc)
+            return rc;
+        ++receipt->original_batches;
+        receipt->committed_input_tokens += chunk.count;
+        offset += chunk.count;
+    }
+    uint32_t row;
+    memcpy(&row, workspace_bo(p, BQ_LAST)->cpu, 4);
+    if (row >= p->descriptor.vocab) {
+        p->session.poisoned = true;
+        return failure(e, 10, "control GPU sampler returned invalid prompt row");
+    }
+    p->last_row = row;
+    *next = bq_package_token_of_row(p, row);
+    return 0;
+}
 int bq_package_free(bq_package *p, bnr_error *e) {
     if (!p)
         return 0;

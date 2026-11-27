@@ -317,3 +317,70 @@ int engine_state_copy(Engine* e, uint64_t buf, int save) {
     return submit(e);
 }
 
+int engine_run(Engine* e, const uint32_t* tokens, int n, int pos0, float temperature, uint32_t seed, uint32_t* next) {
+    if (pos0 + n > (int)e->max_seq || pos0 + n > (int)e->ctx_limit) {
+        fail(e, "context full (%d tokens)", pos0 + n);
+        return -1;
+    }
+    float inv_temp = temperature > 0.0f ? 1.0f / temperature : 0.0f;
+    double gpu = 0.0;
+    // 16K: positions past lend_ctx are in kv_hi, so S3Gen's weights, if they were kept there after voice mode, are
+    // about to be overwritten (voice mode reads them again when it starts)
+    if (e->tq_split && pos0 + n > (int)e->lend_ctx && e->s3.loaded) e->s3.loaded = 0;
+    int batched = e->pf && !e->pf_off && n >= 4;
+#ifdef GARLIC_SPEC
+    if (spec_active(e)) batched = 1;   // (the MTP head needs the pairs of every position: engine_spec.inc)
+#endif
+    if (batched) {   // the prompt in batches of PF_ROWS tokens, one submission each
+        // two halves of staging: the CPU reads the next batch's embedding rows (from the disk when they are not
+        // cached, about as long per row as the GPU takes for a token) while the GPU runs this batch. The first batch
+        // is of 8 tokens, so that even a short prompt (voice mode: 20-30 tokens) has most of its rows read meanwhile;
+        // with the r8 products a batch of 8 costs about the same per token as one of 32.
+#define PF_FIRST 8
+#define PF_SIZE(i) ((i) == 0 && n > PF_FIRST ? PF_FIRST : n - (i) < (int)e->pf_rows ? n - (i) : (int)e->pf_rows)
+        uint64_t rowb = (uint64_t)e->hidden * 4;
+        for (int i = 0; e->cpu_embed && i < PF_SIZE(0); i++)
+            if (fetch_row(e, tokens[i], (float*)(uintptr_t)(e->staging + (uint64_t)i * rowb))) return -1;
+        for (int i0 = 0, c = 0, k; i0 < n; i0 += k, c ^= 1) {
+            k = PF_SIZE(i0);
+            int i1 = i0 + k, k1 = i1 < n ? PF_SIZE(i1) : 0;
+            begin(e);
+            prefill(e, e->staging + (uint64_t)c * e->pf_rows * rowb, tokens + i0, (uint32_t)k, (uint32_t)(pos0 + i0),
+                    i0 + k == n, inv_temp, seed);
+#ifdef GARLIC_SPEC
+            if (spec_active(e)) spec_prefill(e, e->staging + (uint64_t)c * e->pf_rows * rowb, (uint32_t)k, (uint32_t)(pos0 + i0));
+#endif
+            if (submit_go(e)) return -1;
+            uint64_t next_stage = e->staging + (uint64_t)(c ^ 1) * e->pf_rows * rowb;
+            for (int i = 0; e->cpu_embed && i < k1; i++)
+                if (fetch_row(e, tokens[i1 + i], (float*)(uintptr_t)(next_stage + (uint64_t)i * rowb))) {
+                    submit_wait(e);
+                    return -1;
+                }
+            if (submit_wait(e)) return -1;
+            gpu += e->last_gpu_seconds;
+        }
+#undef PF_SIZE
+#undef PF_FIRST
+        e->last_gpu_seconds = e->pf_seconds = gpu;
+        e->last_row = *(volatile uint32_t*)(uintptr_t)e->last;
+        *next = engine_token_of(e, e->last_row);
+        return 0;
+    }
+    for (int i0 = 0; i0 < n; i0 += STEPS_PER_SUBMIT) {
+        int i1 = i0 + STEPS_PER_SUBMIT < n ? i0 + STEPS_PER_SUBMIT : n;
+        begin(e);
+        if (e->cpu_embed)
+            for (int i = i0; i < i1; i++)
+                if (fetch_row(e, tokens[i], (float*)(uintptr_t)(e->staging + (uint64_t)(i - i0) * e->hidden * 4)))
+                    return -1;
+        for (int i = i0; i < i1; i++) step(e, pos0 + i, tokens[i], (uint32_t)(i - i0), i == n - 1, inv_temp, seed);
+        if (submit(e)) return -1;
+        gpu += e->last_gpu_seconds;
+    }
+    e->last_gpu_seconds = gpu;
+    e->last_row = *(volatile uint32_t*)(uintptr_t)e->last;
+    *next = engine_token_of(e, e->last_row);
+    return 0;
+}
+

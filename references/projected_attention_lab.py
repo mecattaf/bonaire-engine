@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Complete actual-weight Bonsai9B attention block3 and FFN, T1/64.
+"""Complete actual-weight Bonsai9B attention block3 and FFN, T1/64/16384.
 
 Predeclared gate: every checkpoint projection/Q/FP16-KV/attention/final-output
 NMSE<=1e-7 against NP64. Shared source R1/R2 prerequisite. F16 cache rounds
@@ -87,7 +87,7 @@ class AttentionLayer(Layer):
         for name,count in [('x',4096),('norm',4096),('rot',12288),('sums',96),('projected',8192),
                            ('k',1024),('v',1024),('q',4096),('attn_gate',4096),('attention',4096),
                            ('gated',4096),('mix',4096),('gate',12288),('up',12288),('act',12288),('down',4096),
-                           ('partial',4096),('stats',32)]:
+                           ('partial',((a.steps+127)//128)*4096),('stats',((a.steps+127)//128)*32)]:
             self.buffers[name]=self.hip.buffer(np.zeros(count,dtype=np.float32))
         self.kcache=np.zeros((a.steps,4,256),dtype=np.float16);self.vcache=self.kcache.copy()
         self.kdev=self.hip.buffer(self.kcache);self.vdev=self.hip.buffer(self.vcache)
@@ -124,15 +124,17 @@ class AttentionLayer(Layer):
         self.launch('prepare','qk_rope_f16',20,256,[b['projected'],b['k'],b['v'],self.devices['attn_q_norm.weight'],
                     self.devices['attn_k_norm.weight'],self.ropedev,b['q'],self.kdev,self.vdev,b['attn_gate'],c.c_uint(position),c.c_float(self.eps)])
         sequence=position+1
-        self.launch('attention','attn_part_f16_r4',4,256,[b['q'],self.kdev,self.vdev,b['partial'],b['stats'],
+        parts=(sequence+127)//128
+        self.launch('attention','attn_part_f16_r4',4*parts,256,[b['q'],self.kdev,self.vdev,b['partial'],b['stats'],
                     c.c_uint(sequence),c.c_uint(4),c.c_uint(128)])
-        self.launch('attention','attn_merge_f16',16,64,[b['partial'],b['stats'],b['attention'],c.c_uint(16),c.c_uint(1)])
+        self.launch('attention','attn_merge_f16',16,64,[b['partial'],b['stats'],b['attention'],c.c_uint(16),c.c_uint(parts)])
         self.launch('prepare','sigmoid_gate_f32',16,256,[b['attention'],b['attn_gate'],b['gated'],c.c_uint(4096)])
         expected_attn=np.empty((16,256),dtype=np.float64)
-        for head in range(16):
-            kv=head//4;keys=self.kcache[:sequence,kv].astype(np.float64);values=self.vcache[:sequence,kv].astype(np.float64)
-            scores=(keys@q[head].astype(np.float64))/16;prob=np.exp(scores-np.max(scores));prob/=prob.sum()
-            expected_attn[head]=prob@values
+        for kv in range(4):
+            keys=self.kcache[:sequence,kv].astype(np.float64);values=self.vcache[:sequence,kv].astype(np.float64)
+            scores=(keys@q[kv*4:kv*4+4].astype(np.float64).T)/16
+            prob=np.exp(scores-np.max(scores,axis=0,keepdims=True));prob/=prob.sum(axis=0,keepdims=True)
+            expected_attn[kv*4:kv*4+4]=prob.T@values
         gated=(expected_attn/(1+np.exp(-qg[:,256:].astype(np.float64)))).astype(np.float32).reshape(-1)
         self.rotate(b['gated'],4096);self.matvec('attn_output.weight',b['mix'])
         self.launch('layer','residual_f32',16,256,[b['x'],b['mix'],c.c_uint(4096)])
@@ -164,13 +166,15 @@ def main():
     p.add_argument('--inventory',type=Path,default=ROOT/'packages/inventories/bonsai-9b.json')
     p.add_argument('--descriptor',type=Path,default=ROOT/'engines/qwen35/descriptors/ternary-bonsai-2-9b.json')
     p.add_argument('--r1',type=Path,required=True);p.add_argument('--r2',type=Path,required=True)
-    p.add_argument('--artifacts',type=Path,default=ROOT/'artifacts');p.add_argument('--steps',type=int,choices=[1,64],default=64)
+    p.add_argument('--artifacts',type=Path,default=ROOT/'artifacts');p.add_argument('--steps',type=int,choices=[1,64,16384],default=64)
     p.add_argument('--position-base',type=int,choices=[0,16320],default=0)
     p.add_argument('--output',type=Path,required=True);a=p.parse_args()
     if socket.gethostname()!='strix-coordinator':p.exit(30,'Strix only\n')
+    if a.position_base+a.steps>16384:p.exit(20,'fixture positions must remain within16K\n')
     result=dict(schema_version=1,gate='B1-R4-attention-layer',status='running',evidence_location='gfx1151-wave64-lab',
                 package='ternary-bonsai-2-9b',layer=3,steps_requested=a.steps,position_base=a.position_base,
-                scope='complete actual-weight attention block with F16 KV; no full-model or16K-history claim',
+                scope='complete actual-weight attention block with F16 KV; full-model not qualified',
+                cache_history_tokens=a.steps,
                 criterion=dict(nmse_max=1e-7,half_bit_mismatches='reported; NMSE gate includes mandatory F16 rounding'),checkpoints=[])
     a.output.parent.mkdir(parents=True,exist_ok=True);a.output.write_text(json.dumps(result,indent=2)+'\n')
     layer=AttentionLayer(a);result.update(source=layer.source,modules=layer.module_records,imports=layer.imports)
@@ -178,7 +182,7 @@ def main():
     try:
         for position in range(a.steps):
             x=rng.standard_normal(4096).astype(np.float32)*np.float32(0.2)
-            metrics=layer.step(x,position,position in (0,63) or position==a.steps-1)
+            metrics=layer.step(x,position,position in (0,63,16383) or position==a.steps-1)
             if metrics:
                 passed=all(v<=1e-7 for k,v in metrics.items() if k.endswith('_nmse'))
                 result['checkpoints'].append(dict(steps=position+1,absolute_position=a.position_base+position,**metrics,pass_gate=passed))

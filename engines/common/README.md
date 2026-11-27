@@ -12,6 +12,8 @@ Ordinary BO bindings and contiguous GPU VA span bindings share this boundary. A 
 
 The executor honors the governor's prefill cap and level-2 idle gap, then checks policy again. The device still independently checks the fresh lease before every submission. Failure after a device transition poisons the session; there is no hidden rewind or automatic device restart.
 
+`stream.h` preserves dispatch order while draining before the qualified cost cap, kernarg arena or command-buffer limit is reached. Its owner supplies a hash-identified profile with positive per-call and submission-overhead upper bounds. Missing costs and individual calls exceeding the cap are refused. A plan-only walk validates the same ABI, resources, geometry and limits without writing BOs. Real drains wait before reusing command or argument storage; intermediate submissions complete zero output tokens. The model owns the distinction between a partly executed state transition and a completed batch. Synthetic profiles in host tests exercise this machinery and provide no hardware calibration.
+
 Session snapshots here are identity/frontier guards only. A model provider must copy its actual state bytes, establish fence completion, and then apply those metadata guards. The model owns state layout and bytes; Gufo owns cache/admission policy.
 
 ## Unknowns and proposed defaults

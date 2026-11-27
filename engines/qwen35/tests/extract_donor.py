@@ -13,7 +13,7 @@ import subprocess
 
 PIN = "e8263d9cea086297d826092b668d5c86a89a793a"
 FUNCTIONS = ("args_v", "W", "swar_variant", "swar_chunk", "swar_mm", "matvec", "step",
-             "mm_with", "mmr", "prefill", "engine_state_size", "engine_state_copy")
+             "mm_with", "mmr", "prefill", "engine_state_size", "engine_state_copy", "engine_run")
 
 def function(source, name):
     pattern = re.compile(r"(?m)^(?:static\s+)?(?:const\s+)?[\w* ]+\b" + re.escape(name) + r"\([^;{]*\)\s*\{")

@@ -8,6 +8,10 @@ The first package is the unchanged Garlic Qwen3.5-9B control. Published-precisio
 
 This repository is under implementation. No console qualification has been performed. See STATUS.md for the measured frontier and exact next commands.
 
+Source, tests, donor provenance, numerical receipts and the adaptation map live in this public repository. Compiled diagnostic drops are preserved as release assets. Prepared model packages are intended for the `mecattaf` Hugging Face namespace after their package gates pass; weights stay outside this Git repository.
+
+The [initial lab preview release](https://github.com/mecattaf/bonaire-engine/releases/tag/lab-preview-2026-11-27) preserves compiled drops, source and checksums. It is unqualified on PS4 and is not a complete model-inference release.
+
 ## Unknowns and proposed defaults
 
-The GitHub repository is an owner decision. Until then, source checkpoints are Git bundles in the PS4 journal. Device execution and performance require operator-returned results.
+Whole-model inference and publication remain open. Device execution and performance require operator-returned results. Existing PS4-journal Git bundles remain recovery snapshots.

@@ -200,8 +200,10 @@ precision/continuation contract.
 
 No PS4 has been contacted. Whole-model published inference, lightweight native
 serving and Hugging Face publication remain open. Gufo integration is outside
-the required implementation. GitHub repo ownership/visibility is
-D1; source is preserved as journal Git bundles. Hugging Face namespace and
-visibility must be selected when a concrete release candidate is reviewable.
+the required implementation. D1 is resolved to public
+`mecattaf/bonaire-engine`; source/history and evidence live there, with existing
+journal bundles retained for recovery. Hugging Face CLI authentication and
+model-write access are confirmed for `mecattaf`; each release name and visibility
+must be selected when its concrete candidate is reviewable.
 Boot D2 and per-unit qualification remain operator work. Current code and
 receipts, rather than a planned row in this map, determine readiness.

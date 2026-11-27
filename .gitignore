@@ -4,6 +4,9 @@ __pycache__/
 /result*
 *.gguf
 *.safetensors
+weights.bin
+qwen3.5-*-q4s.bin
+qwen3.5-*-mtp.bin
 *.pkg
 *.core
 /qualification/runs/

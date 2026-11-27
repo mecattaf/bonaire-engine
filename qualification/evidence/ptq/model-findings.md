@@ -23,9 +23,17 @@ Its folded `ssm_out` weights already expect grouped inputs when
 Both Bonsai headers set that flag. A second output-column permutation would
 corrupt their basis. [Pinned importer](https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-mlx-2bit/blob/aa432fd0e17612f6684e728d4d3c42b6656bcabb/runtime/runtime.py).
 
+MEASURED: actual Bonsai9B recurrent block0 and attention block3 pass the
+declared full-block endpoint checks at1/64/16384 with external independent
+input vectors. The attention fixture writes all16384FP16 cache positions.
+The recurrent source needed a stable softplus/expm1/FMA correction: its
+original16K state-drift failure remains retained. The fixed formal state NMSE
+is4.1036226127998834e-13 against the unchanged1e-12 drift ceiling. These
+are selected layer fixtures, with complete source/module/Git bindings.
+
 ## Unknowns and proposed defaults
 
-B1 complete recurrent/attention-layer trajectories, B2 whole-model logits and
-console qualification remain open. Strix operator parity measures source
-correctness, and supplies no PS4 performance claim. Package recipes remain
-blocked until their explicit missing providers and proofs arrive.
+B1 coverage beyond these9B fixtures, B2 whole-model logits, R5 quality and
+console qualification remain open. Strix source parity supplies no PS4
+performance claim. Package recipes remain blocked until their explicit
+missing providers and proofs arrive.

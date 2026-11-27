@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "gate": "B1-R4-recurrent-layer",
+  "status": "pass",
+  "evidence_location": "gfx1151-wave64-lab",
+  "package": "ternary-bonsai-2-9b",
+  "layer": 0,
+  "steps_requested": 16384,
+  "scope": "complete actual-weight recurrent block; attention layer/full model not qualified",
+  "output_schedule": "checkpoints-only; recurrent state updated everytoken",
+  "criterion_snapshot": {
+    "schema_version": 1,
+    "criterion_commit": "775b886b39fb3495d79b9099fea186327b348110",
+    "source_files": {
+      "references/projected_layer_lab.py": "22330526d077e842661783b2b8e6f8351cf6f0b6f8f3e1c0272bbc625a200427",
+      "references/fwht.py": "8c90cd6f293482255a4a96cfb3454d5f3d930eccfa94df1d957396587ae7e8b0",
+      "references/ptq_codec.py": "329f41c26ef206bd12020655c0d7aaebffeea8ecec149d2d10ebd6990f878a6f",
+      "references/deltanet_lab.py": "10e107892b7c13caaa7acf1bcf591ef315cc5123c4e2f92dee2579c46d423199",
+      "references/kquant_codec.py": "d1b6522fda81854fa7ea5fb461d52bd641e241044c09b4f429181de02d010825",
+      "packages/build_package.py": "7a70aca5fb0efb9d9b7f8d1c9143a5eac45da364edb0913e207e85e7561db5b3",
+      "engines/qwen35/conventions.py": "7a11eeeb7da82110068f898f97b7cc13658f42948fb5aaf51b41740860e5b309",
+      "engines/qwen35/descriptors/ternary-bonsai-2-9b.json": "8c195c245deaf190f8ad68733abf231db51cf8c13223d6bd2f00bd87b4811c0b",
+      "packages/inventories/bonsai-9b.json": "64f085e98118819b954c4b428c3ac08ebdc9a0732a362d8ff56882af05034144",
+      "tools/compile/lab_hip.py": "e89a6c4753721321c9a6e53f38b1ebd7c47fc5d8f44eb4f8b5b6525d74a83deb",
+      "tools/compile/pkrn.py": "dd5f0015e02fd50509191780380d2a7ac359bc9402bff88db9ade46873ecf588",
+      "kernels/ptq1_0/kernels.bin": "3692f94d22a7cbe986b838c434a1212be2597f49efc6df4251c78b29e12060e1",
+      "kernels/ptq1_0/manifest.json": "f09095391693d7a44333d7416f1e75658bde4bd7b5ff255eaf63014d76edb3d9",
+      "kernels/ptq1_0/cost.json": "9b60bf97c7d6592492d775db232031d4c660ed8b2951d1d0cb03755bda4800a9",
+      "kernels/ptq1_0/count2.json": "ce565365f4e540ee8f9f8aaf8443085c1b0b0fb7eff2f0029bb8e49e855e630f",
+      "kernels/ptq1_0/bonaire.cl": "775b4017efe905e9a40e6c7772c17cd962c367802542d5800bcc56b06ac9bce7",
+      "kernels/qwen35/kernels.bin": "25f6c11732b017a9df6bebb7b3b45576fc4e2e064fc3d286bedc6f0ff1524a9d",
+      "kernels/qwen35/manifest.json": "d2f5f8eff9039db8104d1a5ea42c347e072699ca24aaa79cb15f06cafe749339",
+      "kernels/qwen35/cost.json": "d3af393fc2369b0bd16b6dfe4f10830a783f9fa4ce897264d6979a9315d1f09b",
+      "kernels/qwen35/count2.json": "4e74037451ca4c14abe2b41f55259d4d8402ed7cf07f10df7f1d6b010787b5b7",
+      "kernels/qwen35/basics.cl": "e1980e2c39cb0327354505980a694d6703ce7c5be5f6e3deea46961b743a15a0",
+      "kernels/qwen35/layer/kernels.bin": "e0b314b85a32c6d31f5ae3ad42deb1d01214e5f1d9fe08ca0913a4a0f2dcced2",
+      "kernels/qwen35/layer/manifest.json": "a92bc1fc66ef3930363258dc5dad95677c35aaf64b3c43b7f1a4d714d537a0d5",
+      "kernels/qwen35/layer/cost.json": "1320af92cb0800d40286edf0ab5ba7c091ea6add195f73a6d2475caf98ff8b7f",
+      "kernels/qwen35/layer/count2.json": "24513dec3bc4bb8a79d2642855863ed5d4c0ddca201aa7bcb21448bf34923725",
+      "kernels/deltanet/kernels.bin": "eb642d391c20b850f73e5c434c1f28959923d606fcbf6b7590b627f1af234800",
+      "kernels/deltanet/manifest.json": "0353ce681705cf1a707bf12ca49dff991085398db16f89c2beeba52e523ead59",
+      "kernels/deltanet/cost.json": "37eeefc49fe0e6c07b7bcf06bb46f9791829dac40ff7c88408c26c31900bb192",
+      "kernels/deltanet/count2.json": "c92bef8c53674a5c419bfae5f9bc01f208d1bfcf30b936214048a259dd79da4d",
+      "kernels/deltanet/prism.cl": "2c9b840502025e20c367b87cecc984fe491a5783dd5e28b2a8ec2c90a7c1fc1d",
+      "kernels/qwen35/layer.cl": "b6ea5aab6f04784154b6b6bb6ac934a3c67d636815671aed5517e4544aaf9335",
+      "artifacts/ptq-lab/manifest.json": "634546c946b2863630154d41e14c9a37da6b4394ef9f4116ace3267e549d7184",
+      "artifacts/qwen35-basics-lab/manifest.json": "09c02fca19a3beffce05d649a8a5f8aab789f848f09a4db165e3bc82cfecb922",
+      "artifacts/layer-primitives-lab/manifest.json": "1f2e3b2ea274e70f86789e72df5b7f474d4a461af31784a52aaba165ff35a6d8",
+      "artifacts/deltanet-lab/manifest.json": "dcee48c2e959263ceb367de3cfd85600cfbf39671275c7824f2bd3db0b989d47",
+      "artifacts/r1-bonsai-9b.json": "a6ca3ab16f97f04f6411534f399e71e264e3e30887496f62b9683d0d6884b666",
+      "artifacts/r2-bonsai-9b.json": "5c18641f60ca203ba6ae270b2b437e77fb96fa8f896e2d879d8ca27980060026"
+    },
+    "git_origins": {
+      "references/projected_layer_lab.py": "references/projected_layer_lab.py",
+      "references/fwht.py": "references/fwht.py",
+      "references/ptq_codec.py": "references/ptq_codec.py",
+      "references/deltanet_lab.py": "references/deltanet_lab.py",
+      "references/kquant_codec.py": "references/kquant_codec.py",
+      "packages/build_package.py": "packages/build_package.py",
+      "engines/qwen35/conventions.py": "engines/qwen35/conventions.py",
+      "engines/qwen35/descriptors/ternary-bonsai-2-9b.json": "engines/qwen35/descriptors/ternary-bonsai-2-9b.json",
+      "packages/inventories/bonsai-9b.json": "packages/inventories/bonsai-9b.json",
+      "tools/compile/lab_hip.py": "tools/compile/lab_hip.py",
+      "tools/compile/pkrn.py": "tools/compile/pkrn.py",
+      "kernels/ptq1_0/kernels.bin": "kernels/ptq1_0/kernels.bin",
+      "kernels/ptq1_0/manifest.json": "kernels/ptq1_0/manifest.json",
+      "kernels/ptq1_0/cost.json": "kernels/ptq1_0/cost.json",
+      "kernels/ptq1_0/count2.json": "kernels/ptq1_0/count2.json",
+      "kernels/ptq1_0/bonaire.cl": "kernels/ptq1_0/bonaire.cl",
+      "kernels/qwen35/kernels.bin": "kernels/qwen35/kernels.bin",
+      "kernels/qwen35/manifest.json": "kernels/qwen35/manifest.json",
+      "kernels/qwen35/cost.json": "kernels/qwen35/cost.json",
+      "kernels/qwen35/count2.json": "kernels/qwen35/count2.json",
+      "kernels/qwen35/basics.cl": "kernels/qwen35/basics.cl",
+      "kernels/qwen35/layer/kernels.bin": "kernels/qwen35/layer/kernels.bin",
+      "kernels/qwen35/layer/manifest.json": "kernels/qwen35/layer/manifest.json",
+      "kernels/qwen35/layer/cost.json": "kernels/qwen35/layer/cost.json",
+      "kernels/qwen35/layer/count2.json": "kernels/qwen35/layer/count2.json",
+      "kernels/deltanet/kernels.bin": "kernels/deltanet/kernels.bin",
+      "kernels/deltanet/manifest.json": "kernels/deltanet/manifest.json",
+      "kernels/deltanet/cost.json": "kernels/deltanet/cost.json",
+      "kernels/deltanet/count2.json": "kernels/deltanet/count2.json",
+      "kernels/deltanet/prism.cl": "kernels/deltanet/prism.cl",
+      "kernels/qwen35/layer.cl": "kernels/qwen35/layer.cl",
+      "artifacts/ptq-lab/manifest.json": "qualification/evidence/layer-lab/ptq-manifest.json",
+      "artifacts/qwen35-basics-lab/manifest.json": "qualification/evidence/layer-lab/basics-manifest.json",
+      "artifacts/layer-primitives-lab/manifest.json": "qualification/evidence/layer-lab/layer-manifest.json",
+      "artifacts/deltanet-lab/manifest.json": "qualification/evidence/layer-lab/state-manifest-v2.json",
+      "artifacts/r1-bonsai-9b.json": "qualification/evidence/ptq/r1-bonsai-9b.json",
+      "artifacts/r2-bonsai-9b.json": "qualification/evidence/ptq/r2-bonsai-9b.json"
+    },
+    "scope": "Actual block0; recurrent update every16384token; completeblockoutputs1/64/16K; independent external tokeninputs; nofullmodel"
+  },
+  "criterion": {
+    "nmse_max": 1e-07,
+    "state_16k_vs64": "<=max(1e-12,2*state_nmse64)",
+    "alpha_beta_input": "unsigned unrotated norm; signs only in FWHT"
+  },
+  "checkpoints": [
+    {
+      "steps": 1,
+      "qkv_nmse": 9.854077597200042e-14,
+      "z_nmse": 1.0373981347215789e-13,
+      "beta_unsigned_norm_nmse": 3.467116836769166e-14,
+      "alpha_unsigned_norm_nmse": 5.987265467291321e-14,
+      "output_nmse": 1.3136612488132327e-13,
+      "state_nmse": 2.3585714094138516e-13,
+      "conv_history_nmse": 9.85407832311526e-14,
+      "pass_gate": true
+    },
+    {
+      "steps": 64,
+      "qkv_nmse": 9.181063985495752e-14,
+      "z_nmse": 9.804325853916137e-14,
+      "beta_unsigned_norm_nmse": 2.3942236077467146e-14,
+      "alpha_unsigned_norm_nmse": 1.993182807724533e-14,
+      "output_nmse": 5.304615378260906e-13,
+      "state_nmse": 2.8940524140008384e-13,
+      "conv_history_nmse": 1.1067292518911646e-13,
+      "pass_gate": true
+    },
+    {
+      "steps": 16384,
+      "qkv_nmse": 9.486969094557788e-14,
+      "z_nmse": 9.234164909921958e-14,
+      "beta_unsigned_norm_nmse": 1.7701288078065642e-14,
+      "alpha_unsigned_norm_nmse": 3.039935006930168e-14,
+      "output_nmse": 3.987027757962728e-13,
+      "state_nmse": 4.1036226127998834e-13,
+      "conv_history_nmse": 9.464856490530481e-14,
+      "state_drift_limit": 1e-12,
+      "pass_gate": true
+    }
+  ],
+  "source": {
+    "repo": "prism-ml/Ternary-Bonsai-2-9B-gguf",
+    "revision": "82265ccc78ddaac4700286a35e9badcc32376dd9",
+    "file": "Ternary-Bonsai-2-9B-PTQ1_0.gguf",
+    "published_sha256": "3561df7ac7d26a71ffa991ac2db740b10841c3a350aa2676ccd3ff5d428b4e8b",
+    "published_file_bytes": 1997486976,
+    "whole_file_digest_verified": false
+  },
+  "modules": {
+    "ptq": {
+      "module_sha256": "dd18209071a2150f4e6791d2822efc86b3ec88e425381edc8f0ce3f7069e4af9",
+      "source_sha256": "775b4017efe905e9a40e6c7772c17cd962c367802542d5800bcc56b06ac9bce7"
+    },
+    "basics": {
+      "module_sha256": "36eac2eb50eae0771649c81c667acdc627d305641aa90ee2a1eac00bfbdb2286",
+      "source_sha256": "e1980e2c39cb0327354505980a694d6703ce7c5be5f6e3deea46961b743a15a0"
+    },
+    "state": {
+      "module_sha256": "6158b9d8c14a4f8c94fe5fe6b9ee8527866a311b31c55ccde6e47e188e72172b",
+      "source_sha256": "2c9b840502025e20c367b87cecc984fe491a5783dd5e28b2a8ec2c90a7c1fc1d"
+    },
+    "layer": {
+      "module_sha256": "3eb93963b30f296e822e7e45ebc4e4ee70a97f500af6f0ec5f81f62b731b59a6",
+      "source_sha256": "b6ea5aab6f04784154b6b6bb6ac934a3c67d636815671aed5517e4544aaf9335"
+    }
+  },
+  "imports": [
+    {
+      "name": "blk.0.attn_norm.weight",
+      "codec": "F32",
+      "source_sha256": "6635557307500ba33baeb08ac360463b92a014696e6dbac31562f7c212369001",
+      "action": "identity"
+    },
+    {
+      "name": "blk.0.post_attention_norm.weight",
+      "codec": "F32",
+      "source_sha256": "d7e3166943efc77d12ae14503023569d12182b38027eced5da85bf69e19055b3",
+      "action": "identity"
+    },
+    {
+      "name": "blk.0.attn_qkv.weight",
+      "codec": "PTQ1_0",
+      "source_sha256": "0b5966b9775871658a8fd0dd9edc0488785cd4f6506fd3f19c1112cf12bccef3",
+      "action": "tiled_to_grouped_once"
+    },
+    {
+      "name": "blk.0.attn_gate.weight",
+      "codec": "PTQ1_0",
+      "source_sha256": "7af8ea67f1e640d481e044b44ee4ae77985f6833d267f1565a722e7d01268645",
+      "action": "tiled_to_grouped_once"
+    },
+    {
+      "name": "blk.0.ssm_alpha.weight",
+      "codec": "F32",
+      "source_sha256": "072f2b52650f990c19f4c6a478b02cb3ef2d6ac4eb0b71c3f92223980d1fdab5",
+      "action": "tiled_to_grouped_once"
+    },
+    {
+      "name": "blk.0.ssm_beta.weight",
+      "codec": "F32",
+      "source_sha256": "1892a2b0e41d2a96c0e2d749d19c98312e75c919acc848e479f5e77aabf107b9",
+      "action": "tiled_to_grouped_once"
+    },
+    {
+      "name": "blk.0.ssm_conv1d.weight",
+      "codec": "F32",
+      "source_sha256": "8e7bba58a51dc333ee91f7d0ef9d5d9191301980ceb6023b32e2b103a539ac56",
+      "action": "tiled_to_grouped_once"
+    },
+    {
+      "name": "blk.0.ssm_a",
+      "codec": "F32",
+      "source_sha256": "73a19617ac5299215b66519257552f467758d10d43525400b2153a40895fc9de",
+      "action": "tiled_to_grouped_once"
+    },
+    {
+      "name": "blk.0.ssm_dt.bias",
+      "codec": "F32",
+      "source_sha256": "33b8a793946a09115b775cb5ada221331670f8f7d980c9defdfa95be03ca151c",
+      "action": "tiled_to_grouped_once"
+    },
+    {
+      "name": "blk.0.ssm_norm.weight",
+      "codec": "F32",
+      "source_sha256": "e5863b4f17d76562f7d22c89fa8bedb4fb67ea0c698c4353eced62552901da8a",
+      "action": "identity"
+    },
+    {
+      "name": "blk.0.ssm_out.weight",
+      "codec": "PTQ1_0",
+      "source_sha256": "f0baeda151ae490f6298e20d1d6088ac78826c2d596a173113c7d9d5d8ed69b0",
+      "action": "already_grouped_folded_columns"
+    },
+    {
+      "name": "blk.0.ffn_gate.weight",
+      "codec": "PTQ1_0",
+      "source_sha256": "97fc052f021c27d3b584a57b1f75f2ca04e817e0010059a08daee19d865cddc2",
+      "action": "identity"
+    },
+    {
+      "name": "blk.0.ffn_up.weight",
+      "codec": "PTQ1_0",
+      "source_sha256": "ce3c46a66ae197c5e34939f693169df16ca0cdb59a0b97c4f4293b9ae0584372",
+      "action": "identity"
+    },
+    {
+      "name": "blk.0.ffn_down.weight",
+      "codec": "PTQ1_0",
+      "source_sha256": "fc95bd094c1a687d7208c4a41a137409bcf7fe59cde44dc6b7c4d9dca682a6cc",
+      "action": "identity"
+    }
+  ]
+}

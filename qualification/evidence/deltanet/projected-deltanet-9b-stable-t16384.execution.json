@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "kind": "execution-binding",
+  "criterion_commit": "775b886b39fb3495d79b9099fea186327b348110",
+  "raw_receipt": {
+    "path": "qualification/evidence/deltanet/projected-deltanet-9b-stable-t16384.json",
+    "sha256": "822843ff068737f4796e9335f9d0b994865326bae12f52c2c533101e94100c46"
+  },
+  "source_snapshot": {
+    "path": "qualification/evidence/deltanet/criterion-775b886b.json",
+    "sha256": "ae32d5ed760c4f0646657f027d5aeb08ea7d012ad181d48d2cabc7265944c053"
+  },
+  "host": "strix-coordinator",
+  "cwd": "/tmp/bonaire-kernel-codec",
+  "observed_completion_utc": "2026-11-27 14:01:00 UTC",
+  "command": [
+    "/home/tom/.local/bin/runtime-test",
+    "--allow-gpu",
+    "/dev/dri/renderD128",
+    "--",
+    "env",
+    "OMP_NUM_THREADS=4",
+    "OPENBLAS_NUM_THREADS=4",
+    "python3",
+    "references/projected_layer_lab.py",
+    "--r1",
+    "artifacts/r1-bonsai-9b.json",
+    "--r2",
+    "artifacts/r2-bonsai-9b.json",
+    "--steps",
+    "16384",
+    "--output-checkpoints-only",
+    "--criterion-snapshot",
+    "artifacts/criterion-recurrent-775b886b.json",
+    "--output",
+    "artifacts/projected-deltanet-9b-stable-t16384.json"
+  ],
+  "validation": "Raw receipt passed; embedded snapshot equals retained snapshot; every hash checked against its Git origin; checkpoints1/64/16384 and unchanged non-growing state criterion passed.",
+  "source_verification": "R0 inventory historical verification flag remains false; named B0-R1 passing receipt verifies complete file SHA and each imported tensor digest.",
+  "scope": "One actual Bonsai9B recurrent block; state updated everytoken; full block outputs at1/64/16384; independent external input vectors. No full-model quality or console-performance claim."
+}

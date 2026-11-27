@@ -73,3 +73,12 @@ projected-layer result. The promoted native rebuild has no scratch/FLAT/ds128,
 The fresh gfx1151 module is byte-identical to the measured candidate2 module.
 The original failed formal receipt and failed candidate1 diagnostic remain
 immutable.
+
+The formal projected rerun under complete source criterion
+775b886b39fb3495d79b9099fea186327b348110 passes at1/64/16384. At16K,
+state NMSE4.1036226127998834e-13 stays below the unchanged1e-12 drift
+ceiling; complete block output NMSE is3.987027757962728e-13. Its raw
+receipt, Git-based source/module/native snapshot and execution binding are
+retained separately from the original failure. This proves the selected
+actual-weight recurrent layer endpoints with external independent inputs;
+full-model logits, quality, packaging and physical console gates remain open.

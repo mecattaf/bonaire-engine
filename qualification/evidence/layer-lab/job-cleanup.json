@@ -1,0 +1,7 @@
+{
+  "host": "strix-coordinator",
+  "remaining_owned_numerical_jobs": [],
+  "status": "complete",
+  "observed_utc": "2026-11-27 14:01:42 UTC",
+  "scope": "Only owned numerical fixture processes; live services untouched"
+}

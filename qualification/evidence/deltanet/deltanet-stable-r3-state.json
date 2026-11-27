@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "gate": "B3-R3-recurrent-state",
+  "status": "pass",
+  "evidence_location": "gfx1151-wave64-lab",
+  "source_sha256": "2c9b840502025e20c367b87cecc984fe491a5783dd5e28b2a8ec2c90a7c1fc1d",
+  "module_sha256": "6158b9d8c14a4f8c94fe5fe6b9ee8527866a311b31c55ccde6e47e188e72172b",
+  "scope": "conv plus recurrent operator; not complete model layer",
+  "cases": [
+    {
+      "value_heads": 32,
+      "key_heads": 16,
+      "near_zero_qk": true,
+      "state_dtype": "f32",
+      "checkpoints": [
+        {
+          "steps": 1,
+          "output_nmse": 2.9589508436026965e-14,
+          "state_nmse": 5.179832434941582e-15,
+          "conv_history_nmse": 0.0,
+          "pass_gate": true
+        }
+      ],
+      "non_growing_drift": true,
+      "pass_gate": true
+    },
+    {
+      "value_heads": 32,
+      "key_heads": 16,
+      "near_zero_qk": false,
+      "state_dtype": "f32",
+      "checkpoints": [
+        {
+          "steps": 1,
+          "output_nmse": 3.2254906435409065e-14,
+          "state_nmse": 5.348796931795139e-15,
+          "conv_history_nmse": 0.0,
+          "pass_gate": true
+        },
+        {
+          "steps": 64,
+          "output_nmse": 4.1604350110209126e-14,
+          "state_nmse": 1.674602813835891e-14,
+          "conv_history_nmse": 0.0,
+          "pass_gate": true
+        }
+      ],
+      "non_growing_drift": true,
+      "pass_gate": true
+    },
+    {
+      "value_heads": 48,
+      "key_heads": 16,
+      "near_zero_qk": true,
+      "state_dtype": "f32",
+      "checkpoints": [
+        {
+          "steps": 1,
+          "output_nmse": 3.120395299971217e-14,
+          "state_nmse": 4.360934513600148e-15,
+          "conv_history_nmse": 0.0,
+          "pass_gate": true
+        }
+      ],
+      "non_growing_drift": true,
+      "pass_gate": true
+    },
+    {
+      "value_heads": 48,
+      "key_heads": 16,
+      "near_zero_qk": false,
+      "state_dtype": "f32",
+      "checkpoints": [
+        {
+          "steps": 1,
+          "output_nmse": 3.279222966069993e-14,
+          "state_nmse": 4.546631686077229e-15,
+          "conv_history_nmse": 0.0,
+          "pass_gate": true
+        },
+        {
+          "steps": 64,
+          "output_nmse": 4.835388277079731e-14,
+          "state_nmse": 1.695404582233542e-14,
+          "conv_history_nmse": 0.0,
+          "pass_gate": true
+        }
+      ],
+      "non_growing_drift": true,
+      "pass_gate": true
+    }
+  ]
+}

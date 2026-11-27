@@ -10,4 +10,11 @@ if(BUILD_TESTING)
   target_link_libraries(qwen35_plan_test PRIVATE bonaire_qwen35)
   target_compile_definitions(qwen35_plan_test PRIVATE BQ_ORACLE_INDEX="${CMAKE_CURRENT_SOURCE_DIR}/tests/donor/model.idx")
   add_test(NAME qwen35_control_allocation_plan COMMAND qwen35_plan_test)
+  add_executable(qwen35_package_test tests/test_package.c)
+  target_link_libraries(qwen35_package_test PRIVATE bonaire_qwen35 bonaire_mock)
+  target_compile_definitions(qwen35_package_test PRIVATE
+    BQ_ORACLE_INDEX="${CMAKE_CURRENT_SOURCE_DIR}/tests/donor/model.idx"
+    BQ_TEST_BUNDLE="${CMAKE_CURRENT_SOURCE_DIR}/../../kernels/garlic-control/kernels.bin"
+    BQ_TEST_MANIFEST="${CMAKE_CURRENT_SOURCE_DIR}/../../kernels/garlic-control/manifest.json")
+  add_test(NAME qwen35_control_load_failure_cleanup COMMAND qwen35_package_test)
 endif()

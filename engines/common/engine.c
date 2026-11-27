@@ -1,0 +1,166 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+#define _POSIX_C_SOURCE 200809L
+#include "engine.h"
+#include <string.h>
+#include <errno.h>
+#include <time.h>
+#include <inttypes.h>
+#include <limits.h>
+
+static int failure(bnr_error *e,int status,const char *message){
+    if(e){memset(e,0,sizeof(*e));e->status=status;snprintf(e->message,sizeof(e->message),"%s",message);}return status;
+}
+bne_ref bne_ref_add(bne_ref r,uint64_t bytes){if(UINT64_MAX-r.offset<bytes)return (bne_ref){0,UINT64_MAX};r.offset+=bytes;return r;}
+bne_arg bne_ptr(bne_ref r){return (bne_arg){.kind=BNE_POINTER,.value.ref=r};}
+bne_arg bne_nullable_ptr(bne_ref r){return (bne_arg){.kind=BNE_POINTER,.allow_null=true,.value.ref=r};}
+bne_arg bne_u32(uint32_t v){return (bne_arg){.kind=BNE_U32,.value.u32=v};}
+bne_arg bne_u64(uint64_t v){return (bne_arg){.kind=BNE_U64,.value.u64=v};}
+bne_arg bne_f32(float v){return (bne_arg){.kind=BNE_F32,.value.f32=v};}
+static unsigned arg_width(enum bne_arg_kind kind){return kind==BNE_POINTER||kind==BNE_U64?8:kind==BNE_U32||kind==BNE_F32?4:0;}
+int bne_call_size(const bne_call *c,size_t *bytes,bnr_error *e){
+    if(!c||!c->kernel||!bytes||c->argument_count>BNE_MAX_ARGS||!memchr(c->kernel->symbol,0,BNE_SYMBOL_BYTES)
+       ||!c->kernel->symbol[0]||!memchr(c->kernel->argument_spec,0,BNE_MAX_ARGS+1)
+       ||strlen(c->kernel->argument_spec)!=c->argument_count||c->dependency!=BNE_GARLIC_FLUSH_ACQUIRE)
+        return failure(e,BNR_GATE_FAILED,"invalid bound call or kernel argument schema");
+    size_t off=0;
+    for(unsigned i=0;i<c->argument_count;++i){unsigned width=arg_width(c->arguments[i].kind);
+        if(!width||c->kernel->argument_spec[i]!=(char)c->arguments[i].kind)
+            return failure(e,BNR_GATE_FAILED,"typed argument differs from package schema");
+        off=(off+width-1)&~(size_t)(width-1);off+=width;
+    }
+    if(off>BNE_MAX_KERNARG_BYTES)return failure(e,BNR_GATE_FAILED,"kernel argument block exceeds policy");
+    for(unsigned i=0;i<3;++i)if(!c->groups[i]||!c->local[i])return failure(e,BNR_GATE_FAILED,"zero dispatch dimension");
+    *bytes=off;return 0;
+}
+int bne_call_emit(bne_sink sink,const bne_kernel *k,int32_t layer,uint32_t pos,uint32_t groups,uint32_t threads,
+                  const bne_arg *args,unsigned count,bnr_error *e){
+    if(!sink.emit||count>BNE_MAX_ARGS||(count&&!args))return failure(e,BNR_INFRA,"missing schedule sink or arguments");
+    bne_call c={.kernel=k,.groups={groups,1,1},.local={threads,1,1},.position=pos,.layer=layer,
+        .dependency=BNE_GARLIC_FLUSH_ACQUIRE,.argument_count=count};
+    if(count)memcpy(c.arguments,args,count*sizeof(*args));size_t bytes;int rc=bne_call_size(&c,&bytes,e);
+    return rc?rc:sink.emit(sink.userdata,&c,e);
+}
+static void store(unsigned char *p,uint64_t v,unsigned width){for(unsigned i=0;i<width;++i)p[i]=(unsigned char)(v>>(8*i));}
+int bne_call_pack(const bne_call *c,bne_resolve_fn resolve,void *userdata,unsigned char *out,size_t capacity,size_t *used,bnr_error *e){
+    size_t required;int rc=bne_call_size(c,&required,e);if(rc)return rc;
+    if(!out||capacity<required||!used)return failure(e,BNR_INFRA,"kernel argument output too small");
+    memset(out,0,required);size_t off=0;
+    for(unsigned i=0;i<c->argument_count;++i){const bne_arg *a=&c->arguments[i];unsigned width=arg_width(a->kind);
+        off=(off+width-1)&~(size_t)(width-1);uint64_t value=0;
+        if(a->kind==BNE_POINTER){
+            if(!a->value.ref.buffer){if(a->value.ref.offset||!a->allow_null)return failure(e,BNR_GATE_FAILED,"missing required buffer reference");}
+            else {if(!resolve)return failure(e,BNR_INFRA,"pointer resolver required");rc=resolve(userdata,a->value.ref,&value,e);if(rc)return rc;}
+        }else if(a->kind==BNE_U64)value=a->value.u64;
+        else if(a->kind==BNE_U32)value=a->value.u32;
+        else {uint32_t bits;memcpy(&bits,&a->value.f32,4);value=bits;}
+        store(out+off,value,width);off+=width;
+    }*used=required;return 0;
+}
+int bne_resolve_buffer(void *userdata,bne_ref r,uint64_t *address,bnr_error *e){
+    const bne_buffer_table *t=userdata;if(!t||!address||!r.buffer)return failure(e,BNR_INFRA,"invalid symbolic buffer binding");
+    for(size_t i=0;i<t->count;++i){const bne_buffer *b=&t->buffers[i];if(b->id!=r.buffer)continue;
+        if(!b->bo||r.offset>=b->bytes||b->offset>b->bo->size||b->bytes>b->bo->size-b->offset)
+            return failure(e,BNR_GATE_FAILED,"buffer reference outside declared span");
+        return bnr_bo_address(b->bo,b->offset+r.offset,1,address,e);
+    }return failure(e,BNR_GATE_FAILED,"buffer ID has no BO binding");
+}
+static void quote(FILE *f,const char *s){fputc('"',f);for(const unsigned char *p=(const unsigned char*)s;*p;++p){
+    if(*p=='"'||*p=='\\')fputc('\\',f);if(*p<32)fprintf(f,"\\u%04x",*p);else fputc(*p,f);}fputc('"',f);}
+int bne_trace_json(FILE *f,const bne_call *c,bnr_error *e){
+    size_t bytes;int rc=bne_call_size(c,&bytes,e);if(rc)return rc;if(!f)return failure(e,20,"missing trace stream");
+    fputs("{\"symbol\":",f);quote(f,c->kernel->symbol);fputs(",\"interface\":",f);quote(f,c->kernel->interface_name);
+    fprintf(f,",\"layer\":%d,\"position\":%u,\"groups\":[%u,%u,%u],\"local\":[%u,%u,%u],\"barrier\":\"CS_PARTIAL_FLUSH+ACQUIRE_MEM(TCL1,KCACHE)\",\"kernarg_bytes\":%zu,\"arguments\":[",
+        c->layer,c->position,c->groups[0],c->groups[1],c->groups[2],c->local[0],c->local[1],c->local[2],bytes);
+    for(unsigned i=0;i<c->argument_count;++i){if(i)fputc(',',f);const bne_arg *a=&c->arguments[i];
+        if(a->kind==BNE_POINTER)fprintf(f,"{\"type\":\"buffer\",\"id\":%u,\"offset\":%" PRIu64 ",\"nullable\":%s}",a->value.ref.buffer,a->value.ref.offset,a->allow_null?"true":"false");
+        else if(a->kind==BNE_U64)fprintf(f,"{\"type\":\"u64\",\"value\":%" PRIu64 "}",a->value.u64);
+        else if(a->kind==BNE_U32)fprintf(f,"{\"type\":\"u32\",\"value\":%u}",a->value.u32);
+        else {uint32_t bits;memcpy(&bits,&a->value.f32,4);fprintf(f,"{\"type\":\"f32\",\"bits\":%u}",bits);}
+    }fputs("]}\n",f);return ferror(f)?failure(e,20,"dispatch trace write failed"):0;
+}
+static bool contains(bnr_bo *const *resources,size_t count,bnr_bo *bo){for(size_t i=0;i<count;++i)if(resources[i]==bo)return true;return false;}
+int bne_executor_init(bne_executor *x,bnr_device *d,bne_buffer_table table,bnr_bo *args,bnr_bo *readback,
+                      bnr_bo *const *resources,size_t count,uint32_t *storage,size_t capacity,
+                      bne_policy_fn policy,void *userdata,bnr_error *e){
+    if(!x||!d||!args||!readback||!resources||!count||!storage||!capacity||!policy||!args->cpu||!readback->cpu
+        ||args->usage!=BNR_KERNARGS||readback->usage!=BNR_READBACK||readback->size<24
+        ||!contains(resources,count,args)||!contains(resources,count,readback))return failure(e,20,"invalid executor ownership or policy");
+    for(size_t i=0;i<table.count;++i){if(!table.buffers||!table.buffers[i].id||!contains(resources,count,table.buffers[i].bo))return failure(e,10,"executor binding omitted from resource list");
+        for(size_t j=0;j<i;++j)if(table.buffers[j].id==table.buffers[i].id)return failure(e,10,"duplicate portable buffer ID");}
+    memset(x,0,sizeof(*x));x->device=d;x->table=table;x->kernargs=args;x->readback=readback;x->resources=resources;x->resource_count=count;
+    x->policy=policy;x->policy_userdata=userdata;bnr_pm4_init(&x->ib,storage,capacity);return 0;
+}
+int bne_executor_begin(bne_executor *x,bnr_error *e){
+    if(!x||x->active||x->fence.private_data||x->poisoned)return failure(e,20,"executor is busy or poisoned");
+    x->ib.used_dw=0;x->ib.begun=false;x->ib.finished=false;x->kernargs_used=0;
+    int rc=bnr_pm4_begin(&x->ib,x->readback->gpu_va,e);if(!rc)x->active=true;return rc;
+}
+int bne_executor_emit(void *userdata,const bne_call *c,bnr_error *e){
+    bne_executor *x=userdata;if(!x||!x->active||x->fence.private_data||x->poisoned)return failure(e,20,"executor has no writable submission");
+    unsigned char packed[BNE_MAX_KERNARG_BYTES];size_t bytes;int rc=bne_call_pack(c,bne_resolve_buffer,&x->table,packed,sizeof(packed),&bytes,e);if(rc)return rc;
+    if(c->kernel->device.kernarg_size!=bytes||memcmp(c->local,c->kernel->device.local,sizeof(c->local)))return failure(e,10,"compiled kernel arguments/local dimensions differ from call");
+    size_t off=(x->kernargs_used+63)&~(size_t)63;
+    if(off>x->kernargs->size||bytes>x->kernargs->size-off)return failure(e,10,"submission kernarg BO exhausted");
+    uint64_t gpu;rc=bnr_bo_address(x->kernargs,off,bytes,&gpu,e);if(rc)return rc;
+    memcpy((unsigned char*)x->kernargs->cpu+off,packed,bytes);
+    rc=bnr_pm4_dispatch(&x->ib,&c->kernel->device,gpu,c->groups,e);if(!rc)x->kernargs_used=off+bytes;return rc;
+}
+static int policy(bne_executor *x,uint32_t prefill,bnr_error *e){
+    bne_submission_policy p={0};int rc=x->policy(x->policy_userdata,&p,e);if(rc)return rc;
+    if(p.level>=3||!p.max_prefill_tokens||prefill>p.max_prefill_tokens)return failure(e,40,"governor rejects submission or prefill chunk");
+    if(p.level==2&&p.idle_gap_ms){
+        if(p.idle_gap_ms>60000)return failure(e,40,"governor gap exceeds bounded policy");
+        struct timespec delay={(time_t)(p.idle_gap_ms/1000),(long)(p.idle_gap_ms%1000)*1000000};
+        while(nanosleep(&delay,&delay)){if(errno!=EINTR)return failure(e,20,"governor idle gap failed");}
+        /* The governor can die or change level while the host yields. */
+        rc=x->policy(x->policy_userdata,&p,e);if(rc)return rc;
+        if(p.level>=3||!p.max_prefill_tokens||prefill>p.max_prefill_tokens)return failure(e,40,"governor changed during idle gap");
+    }return 0;
+}
+int bne_executor_submit(bne_executor *x,uint32_t tokens,uint32_t prefill,uint64_t cost,bnr_error *e){
+    if(!x||!x->active||x->poisoned||x->fence.private_data)return failure(e,20,"executor submission state invalid");
+    int rc=policy(x,prefill,e);if(rc)return rc;
+    rc=bnr_pm4_finish(&x->ib,x->readback->gpu_va+8,x->readback->gpu_va+16,0x600df00d,e);if(rc)return rc;
+    bnr_cpu_write_complete();rc=bnr_submit(x->device,&x->ib,x->resources,x->resource_count,tokens,cost,&x->fence,e);
+    if(!rc)x->active=false;else x->ib.finished=false;
+    return rc;
+}
+int bne_executor_wait(bne_executor *x,uint64_t timeout,bnr_error *e){
+    if(!x||!x->fence.private_data)return failure(e,20,"executor has no outstanding fence");
+    int rc=bnr_wait(x->device,&x->fence,timeout,e);
+    if(rc)x->poisoned=true;
+    if(x->fence.complete){bnr_error release_error={0};int released=bnr_fence_release(x->device,&x->fence,&release_error);
+        if(released){if(!rc&&e)*e=release_error;return rc?rc:released;}if(!rc)bnr_cpu_read_begin();}
+    return rc;
+}
+int bne_executor_discard(bne_executor *x,bnr_error *e){
+    if(!x||x->fence.private_data)return failure(e,20,"cannot discard GPU-owned submission");
+    x->active=false;x->kernargs_used=0;x->ib.used_dw=0;x->ib.begun=x->ib.finished=false;return 0;
+}
+static bool digest(const char *s){if(!s||strlen(s)!=64)return false;for(unsigned i=0;i<64;++i)if(!((s[i]>='0'&&s[i]<='9')||(s[i]>='a'&&s[i]<='f')))return false;return true;}
+int bne_session_init(bne_session *s,const char *hash,uint32_t cap,uint64_t bytes,bnr_error *e){
+    if(!s||!digest(hash)||!cap||cap>24576||!bytes)return failure(e,10,"invalid model/state identity or context cap");
+    memset(s,0,sizeof(*s));memcpy(s->package_sha256,hash,65);s->context_cap=cap;s->state_bytes=bytes;return 0;
+}
+int bne_session_begin(bne_session *s,uint32_t first,uint32_t count,bnr_error *e){
+    if(!s||s->in_flight||s->poisoned||first!=s->committed||!count||count>s->context_cap-s->committed)return failure(e,10,"state frontier, capacity or ownership mismatch");
+    s->pending=count;s->in_flight=true;return 0;
+}
+int bne_session_commit(bne_session *s,int completion,bnr_error *e){
+    if(!s||!s->in_flight)return failure(e,20,"state has no pending transition");
+    s->in_flight=false;if(completion){s->poisoned=true;s->pending=0;return failure(e,completion,"failed device transition poisons recurrent state");}
+    s->committed+=s->pending;s->pending=0;return 0;
+}
+int bne_session_snapshot(const bne_session *s,bne_snapshot *snapshot,bnr_error *e){
+    if(!s||!snapshot||s->in_flight||s->poisoned)return failure(e,10,"snapshot requires quiescent committed state");
+    memcpy(snapshot->package_sha256,s->package_sha256,65);snapshot->state_bytes=s->state_bytes;snapshot->committed=s->committed;return 0;
+}
+int bne_session_restore(bne_session *s,const bne_snapshot *snapshot,bnr_error *e){
+    if(!s||!snapshot||s->in_flight||s->poisoned||strcmp(s->package_sha256,snapshot->package_sha256)
+       ||s->state_bytes!=snapshot->state_bytes||snapshot->committed>s->context_cap)return failure(e,10,"snapshot identity/layout/frontier mismatch");
+    s->committed=snapshot->committed;return 0;
+}
+int bne_session_reset(bne_session *s,bnr_error *e){
+    if(!s||s->in_flight)return failure(e,20,"cannot reset GPU-owned model state");
+    s->committed=s->pending=0;s->poisoned=false;return 0;
+}

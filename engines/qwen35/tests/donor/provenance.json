@@ -1,0 +1,23 @@
+{
+  "source_repo": "https://github.com/leonardo-alegria/garlic-llm",
+  "source_pin": "e8263d9cea086297d826092b668d5c86a89a793a",
+  "license": "GPL-3.0-only",
+  "purpose": "recording-only schedule oracle",
+  "source_sha256": "d709664ebe149c27328ddfd48a7761b83425a627f11f5b7d1c2b861c4ef763ee",
+  "functions": {
+    "args_v": "c4bf12e72e6505647024d51daaa8111a523ded3890727701173ec84ce0e10771",
+    "W": "7e33ee4a3ad5a07ad794efe175b6feb5bc32b98ea4bcab701fb958ecbb815823",
+    "swar_variant": "ce07e5bfec675584959a119a876e2f2b81225c46c7be5f25374c1e46350b5285",
+    "swar_chunk": "9b3e97a1cb4a69c0799baf9b52284d7276835ef955e765d1cbfc59a15a5921f6",
+    "swar_mm": "c9595f314fc108911b5b7bd9505aba01dfff1f3db9ac4a4d5ea054c3d524f1c7",
+    "matvec": "cca3f822d94b9287b468a2603c46bf6326bcd1c384a1bc87eaca7d0c7117aca4",
+    "step": "e806fc736a79a346d9258b77313fca4e1025bb1184346f8b9b5f226025c38a75",
+    "mm_with": "063c982c57d5b4fb426233e1069dab56549bcbc96f131c941891c51aba75bc67",
+    "mmr": "d4cc9bc448e8937a8681beabeff157871e3e3620641b2939afc4ac276ce7ca66",
+    "prefill": "215ad6d12067b709cb6507ebafc6a57d68ac0f8d4e526e9918c64a934a8ed118",
+    "engine_state_size": "fe932283bd3102840104ad5ed51f4cbcb730236e8050cb36f2cae316e00fccd0",
+    "engine_state_copy": "93ff9be1d3c7570e41f766a884919dde737ef09da5047d29460970e2bbf97917"
+  },
+  "output_sha256": "af919219f3a4a335d074eb8f62fe98f8f333d6dbe2aa11204c0af6f9d3b9922c",
+  "executed_gpu_code": false
+}

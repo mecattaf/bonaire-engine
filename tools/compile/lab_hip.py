@@ -19,6 +19,7 @@ import numpy as np
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT))
 from references.ptq_codec import decode_numpy,repack_numpy
+from references.fwht import transform
 
 HIP='/nix/store/v3d00ng6wksn9ygxzbbn1nshxbnsxfq5-clr-7.2.3/lib/libamdhip64.so'
 
@@ -138,6 +139,42 @@ def ptq_case(hip,rows,columns,metadata):
     return cases
 
 
+def basic_cases(hip,metadata):
+    cases=[]
+    for n in (1024,4096):
+        rng=np.random.default_rng(n)
+        signs=rng.choice([-1,1],n).astype(np.float32)
+        fixtures=[np.zeros(n,dtype=np.float32),np.eye(1,n,17,dtype=np.float32).reshape(-1),
+                  rng.standard_normal(n).astype(np.float32)]
+        for fi,x in enumerate(fixtures):
+            a=hip.buffer(x);s=hip.buffer(signs)
+            for inverse in (False,True):
+                name=('ifwht_' if inverse else 'fwht_')+str(n)
+                out=np.full(n,np.nan,dtype=np.float32);o=hip.buffer(out)
+                hip.launch(name,1,256,[a,s,o,c.c_uint(n)])
+                hip.read(o,out)
+                expected=np.array(transform(x.tolist(),signs.tolist(),inverse=inverse),dtype=np.float32)
+                mismatches=int(np.count_nonzero(out.view(np.uint32)!=expected.view(np.uint32)))
+                cases.append(dict(kernel=name,fixture=fi,block=n,bit_mismatches=mismatches,
+                                  pass_gate=mismatches==0))
+            hip.release_buffers()
+    for rows,columns in ((32,4096),(48,5120)):
+        rng=np.random.default_rng(rows+columns)
+        w=rng.standard_normal((rows,columns)).astype(np.float32)
+        x=rng.standard_normal(columns).astype(np.float32)
+        out=np.full(rows,np.nan,dtype=np.float32)
+        a=hip.buffer(w);b=hip.buffer(x);o=hip.buffer(out)
+        hip.launch('f32_gate',rows,64,[a,b,o,c.c_uint(rows),c.c_uint(columns)])
+        hip.read(o,out)
+        expected=w.astype(np.float64)@x.astype(np.float64)
+        delta=out.astype(np.float64)-expected
+        nmse=float(np.sum(delta*delta)/max(np.sum(expected*expected),1e-30))
+        cases.append(dict(kernel='f32_gate',rows=rows,columns=columns,nmse=nmse,
+                          max_abs_error=float(np.max(np.abs(delta))),pass_gate=nmse<=1e-7))
+        hip.release_buffers()
+    return cases
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--module',type=Path,required=True)
@@ -145,6 +182,7 @@ def main():
     p.add_argument('--hip-library',default=HIP)
     p.add_argument('--output',type=Path,required=True)
     p.add_argument('--real-shapes',action='store_true')
+    p.add_argument('--suite',choices=['ptq','basics'],default='ptq')
     a=p.parse_args()
     if socket.gethostname()!='strix-coordinator':p.exit(30,'lab runs only on Strix\n')
     metadata=json.loads(a.manifest.read_text())
@@ -152,7 +190,7 @@ def main():
         p.exit(20,'wrong lab target\n')
     if hashlib.sha256(a.module.read_bytes()).hexdigest()!=metadata['module_sha256']:
         p.exit(20,'lab module hash mismatch\n')
-    result=dict(schema_version=1,gate='B3-R3',evidence_location='gfx1151-wave64-lab',
+    result=dict(schema_version=1,gate='B3-R3' if a.suite=='ptq' else 'B3-R2/R3-basics',evidence_location='gfx1151-wave64-lab',
                 input='synthetic deterministic, no model weights',criterion=dict(nmse_max=1e-7),
                 source_sha256=metadata['source_sha256'],module_sha256=metadata['module_sha256'],cases=[],status='running')
     a.output.parent.mkdir(parents=True,exist_ok=True)
@@ -161,11 +199,14 @@ def main():
     result['device_name']=hip.name
     try:
         hip.load(a.module)
-        shapes=[(64,128),(512,4096)]
-        if a.real_shapes:shapes.extend([(4096,4096),(12288,4096),(4096,12288)])
-        for rows,columns in shapes:
-            result['cases'].extend(ptq_case(hip,rows,columns,metadata))
-            a.output.write_text(json.dumps(result,indent=2)+'\n')
+        if a.suite=='ptq':
+            shapes=[(64,128),(512,4096)]
+            if a.real_shapes:shapes.extend([(4096,4096),(12288,4096),(4096,12288)])
+            for rows,columns in shapes:
+                result['cases'].extend(ptq_case(hip,rows,columns,metadata))
+                a.output.write_text(json.dumps(result,indent=2)+'\n')
+        else:
+            result['cases'].extend(basic_cases(hip,metadata))
         result['status']='pass' if all(r['pass_gate'] for r in result['cases']) else 'fail'
     finally:
         hip.close()

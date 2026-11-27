@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "references": [
+    {
+      "item": "Garlic fork (control, Garlic Server)",
+      "source": "https://github.com/Fanom2813/garlic-llm",
+      "pin": "0dbdb782c57c2e686d8e2320cbd1dc78231a48ee",
+      "reference_location": "`garlic-llm` \u2713"
+    },
+    {
+      "item": "Garlic upstream (**primary reference**)",
+      "source": "https://github.com/leonardo-alegria/garlic-llm",
+      "pin": "e8263d9cea086297d826092b668d5c86a89a793a",
+      "reference_location": "remote `upstream` in `garlic-llm` \u2713"
+    },
+    {
+      "item": "Garlic package (control weights)",
+      "source": "https://huggingface.co/garlic-llm/garlic-llm-ps4",
+      "pin": "b822be026e37053bf2000ff31a759028e650f59b",
+      "reference_location": "\u2014"
+    },
+    {
+      "item": "Prism llama.cpp",
+      "source": "https://github.com/PrismML-Eng/llama.cpp",
+      "pin": "43f31f400c66dd44ce52a044119db77c271fed06",
+      "reference_location": "`prism-llama.cpp` \u2713"
+    },
+    {
+      "item": "Bonsai 2.5 27B GGUF",
+      "source": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+      "pin": "28a7093cc25bc151cc2b284c5570f12ce343fdcf",
+      "reference_location": "\u2014"
+    },
+    {
+      "item": "Bonsai 2.5 MLX (codec oracle)",
+      "source": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-mlx-2bit",
+      "pin": "aa432fd0e17612f6684e728d4d3c42b6656bcabb",
+      "reference_location": "\u2014"
+    },
+    {
+      "item": "Ternary-Bonsai-2-9B GGUF",
+      "source": "https://huggingface.co/prism-ml/Ternary-Bonsai-2-9B-gguf",
+      "pin": "82265ccc78ddaac4700286a35e9badcc32376dd9",
+      "reference_location": "\u2014"
+    },
+    {
+      "item": "Ornith-1.5-9B GGUF / BF16",
+      "source": "https://huggingface.co/ornith-ai/Ornith-1.5-9B-GGUF / https://huggingface.co/ornith-ai/Ornith-1.5-9B",
+      "pin": "abdd624b12ebf020b767fff532ff44fe552b28c3 / 489cb97981b8654bcfcf30ce1f94ed1b62e07b53",
+      "reference_location": "\u2014"
+    },
+    {
+      "item": "psX (kernel in the boot images)",
+      "source": "https://github.com/meerzulee/linux-psx",
+      "pin": "886e35141787c26c2eb5df0558109d3ac35d38ad",
+      "reference_location": "`linux-psx` \u2713"
+    },
+    {
+      "item": "Strawberry kernel (source of the study's `K` citations)",
+      "source": "https://gitlab.com/rmuxnet/linux",
+      "pin": "88f8f4308079fa3b542988816b18f2510ad8ce37",
+      "reference_location": "`rmuxnet-linux` \u2713"
+    },
+    {
+      "item": "ps4-linux-loader",
+      "source": "https://github.com/ArabPixel/ps4-linux-loader",
+      "pin": "de22b91e58ecbb7151cb622047e2786f9a9b9965",
+      "reference_location": "`ps4-linux-loader` \u2713"
+    },
+    {
+      "item": "ps4-rocm (pm4bridge, route table)",
+      "source": "https://github.com/Scottcjn/ps4-rocm",
+      "pin": "dc8658f054ee74992e33fbb001d98e32bf5e8ef9",
+      "reference_location": "`ps4-rocm` \u2713"
+    },
+    {
+      "item": "ps4-ai-benchmarks (`t_vrambw`)",
+      "source": "https://github.com/Scottcjn/ps4-ai-benchmarks",
+      "pin": "c224542c2528f9bff36117d79df7dfe2adde0cbd",
+      "reference_location": "`ps4-ai-benchmarks` \u2713"
+    },
+    {
+      "item": "JUPI",
+      "source": "https://github.com/kamdog6414/jupi",
+      "pin": "e76750add3f25514e75c0a045f67545fa6af9c35",
+      "reference_location": "`jupi` \u2713"
+    },
+    {
+      "item": "Raw PM4 libdrm example (Renoir)",
+      "source": "https://github.com/allbilly/amdgpu",
+      "pin": "d0f11604a305eccc262e05fd60330e85095f941c",
+      "reference_location": "\u2014"
+    },
+    {
+      "item": "libdrm",
+      "source": "https://gitlab.freedesktop.org/mesa/drm",
+      "pin": "tag libdrm-2.4.125",
+      "reference_location": "\u2014"
+    },
+    {
+      "item": "Gufo (extension donor)",
+      "source": "https://github.com/gufo-org/gufo",
+      "pin": "9faf2a84717aeb80930f9305f675f3c0c8dd3f40",
+      "reference_location": "`/home/tom/mecattaf/gufo` is `12effe36`, read-only reference"
+    },
+    {
+      "item": "FastFlowLM",
+      "source": "https://github.com/ROCm/FastFlowLM",
+      "pin": "c0d6198c38d107b42ab5f2896979ea0e8497dac6",
+      "reference_location": "\u2014"
+    },
+    {
+      "item": "Strixflerp",
+      "source": "https://github.com/TheBeaninator/strixflerp",
+      "pin": "229b1538b8354ef61af62d571bb32fa5a024f09e",
+      "reference_location": "`strixflerp` \u2713"
+    },
+    {
+      "item": "Boot prep (PR #819)",
+      "source": "https://github.com/mecattaf/dotfiles/pull/819",
+      "pin": "326941685e1fb58938da82341ca357afdb8fc2a7 on feat/ps4-dummy",
+      "reference_location": "`/tmp/ps4-dummy-dotfiles` \u2713, read-only for you"
+    },
+    {
+      "item": "shadPS4 / guest tests (optional probe only)",
+      "source": "https://github.com/shadps4-emu/shadPS4 / https://github.com/kaaburgh/shadps4-open-test",
+      "pin": "340f07801568b0923fd3ffcd4b26374632e37510 / eb1f2fefb1afc01baa2e2fa15265c81135b1c8e9",
+      "reference_location": "\u2014"
+    }
+  ]
+}

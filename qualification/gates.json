@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "policy": "Commit criteria before collecting qualification evidence. Mock and lab evidence never pass console gates.",
+  "S1-control-package": {
+    "bundle_sha256": "5e06cd28a07f37ed858bf77c9e1feee079a5d5cf8f953f93c053a62cee8e20fa",
+    "text_sha256": "1bfafc89262aecd93ea02e2465ba562cf4c650c12f59c604e36abb28bd10873d",
+    "kernel_count": 130,
+    "text_bytes": 411460,
+    "user_sgprs": 6,
+    "kernarg_sgpr": 4,
+    "entry_alignment": 256,
+    "scratch_bytes": 0,
+    "compiler_version": "21.1.8",
+    "forbidden_assembly": ["flat_*", "ds_read_b128", "ds_write_b128"]
+  },
+  "R1": {"code_mismatches": 0, "scale_bit_mismatches": 0, "repack_byte_mismatches": 0, "coverage": "all blocks; Prism CPU, MLX transcode, independent decoder"},
+  "R2": {"blocks": [1024, 4096], "contract": "same butterfly order; bit identity or separately declared ulp criterion"},
+  "A1": {"memtotal_tolerance_bytes": 10485760, "gtt_total": "pages_limit * 4096", "sensors_required": ["ps4_fan", "k10temp"], "eop_hz": 100000000},
+  "A2": {"control_copy_mismatches": 0, "control_rmsnorm_mismatches": 0, "control_q4s_mismatches": 0, "chained_add_elements": 16384, "chained_add_submissions": 2, "cpu_and_gpu_addresses_differ": true},
+  "A3": {"uswc_target_gib": 6.9, "minimum_mem_available_bytes": 134217728, "ooms": 0, "ttm_swapouts": 0, "gpu_resets": 0},
+  "A4": {"minimum_vram_read_gbs": 120, "design_a_min_uswc_vram_ratio": 0.85, "design_b_min_uswc_vram_ratio": 0.5},
+  "A5": {"coherence_rounds": 1000, "coherence_mismatches": 0, "submissions": 100000, "unexpected_timeouts": 0, "sclk_mhz": 800, "sclk_tolerance_percent": 3, "reset_recovery_required_before_longer_chains": true},
+  "STAGE0": {"greedy_token_identity": true, "pass_time_tolerance_percent": 5, "decode_tokens_per_second": [17, 25], "v_g_matrix_tolerance_percent": 3},
+  "R3": {"nmse_max": 1e-7},
+  "R5": {"top1_agreement_min": 0.99, "kl_max": "Prism-CPU versus NP64 spread"},
+  "R-1": {"model_split_across_consoles": false, "maximum_context": 24576}
+}

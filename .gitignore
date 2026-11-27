@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+/build/
+/result*
+*.gguf
+*.safetensors
+*.pkg
+*.core
+/qualification/runs/
+/artifacts/

@@ -1,0 +1,23 @@
+Bonaire engine donor provenance
+
+Garlic upstream: https://github.com/leonardo-alegria/garlic-llm
+Revision: e8263d9cea086297d826092b668d5c86a89a793a
+License: GPL-3.0 (preserve upstream notices). Primary kernels, numerics,
+dispatch scheduling and API contract donor.
+
+Garlic headless fork: https://github.com/Fanom2813/garlic-llm
+Revision: 0dbdb782c57c2e686d8e2320cbd1dc78231a48ee
+License: GPL-3.0. Orbis instrumentation and GRW1 donor.
+
+FastFlowLM: https://github.com/ROCm/FastFlowLM
+Revision: c0d6198c38d107b42ab5f2896979ea0e8497dac6
+Orchestration license: MIT; separately licensed NPU binaries are not included.
+Layering/packaging reference only unless explicitly recorded otherwise.
+
+Gufo: https://github.com/gufo-org/gufo
+Revision: 9faf2a84717aeb80930f9305f675f3c0c8dd3f40
+License: MIT. Non-HIP extension API reference; live service is outside scope.
+
+Model weights and reference runtimes retain their own licenses. No model
+weights are distributed in this repository. File-specific derivative notices
+and source pins accompany harvested artifacts.

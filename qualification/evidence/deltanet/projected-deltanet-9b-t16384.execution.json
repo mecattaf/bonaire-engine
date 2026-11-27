@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "kind": "execution-binding",
+  "criterion_commit": "021795fac37ac6cac2686fd54137158ef8000a94",
+  "raw_receipt": "qualification/evidence/deltanet/projected-deltanet-9b-t16384.json",
+  "raw_receipt_sha256": "75c46ebb6e940a5b5f8ae971081d7a79029dee330b88ee8c3a5b51aa42a1f4d2",
+  "raw_status": "fail",
+  "host": "strix-coordinator",
+  "cwd": "/tmp/bonaire-kernel-codec",
+  "command": [
+    "/home/tom/.local/bin/runtime-test",
+    "--allow-gpu",
+    "/dev/dri/renderD128",
+    "--",
+    "env",
+    "OPENBLAS_NUM_THREADS=4",
+    "python3",
+    "references/projected_layer_lab.py",
+    "--r1",
+    "artifacts/r1-bonsai-9b.json",
+    "--r2",
+    "artifacts/r2-bonsai-9b.json",
+    "--steps",
+    "16384",
+    "--output",
+    "artifacts/projected-deltanet-9b-t16384.json"
+  ],
+  "source_files_at_criterion": {
+    "references/projected_layer_lab.py": "37c740b927c76ef3b13e6976c6f91415a312db10e38073da5db8644d6779ef9b",
+    "references/fwht.py": "8c90cd6f293482255a4a96cfb3454d5f3d930eccfa94df1d957396587ae7e8b0",
+    "references/deltanet_lab.py": "10e107892b7c13caaa7acf1bcf591ef315cc5123c4e2f92dee2579c46d423199",
+    "references/ptq_codec.py": "329f41c26ef206bd12020655c0d7aaebffeea8ecec149d2d10ebd6990f878a6f",
+    "packages/build_package.py": "7dbcac08d622afbfaf51ec92d1bc1486851bfa7f16797ecce46069960847582b"
+  },
+  "modules": {
+    "ptq": {
+      "module_sha256": "dd18209071a2150f4e6791d2822efc86b3ec88e425381edc8f0ce3f7069e4af9",
+      "source_sha256": "775b4017efe905e9a40e6c7772c17cd962c367802542d5800bcc56b06ac9bce7",
+      "manifest": "qualification/evidence/layer-lab/ptq-manifest.json",
+      "manifest_sha256": "634546c946b2863630154d41e14c9a37da6b4394ef9f4116ace3267e549d7184"
+    },
+    "basics": {
+      "module_sha256": "36eac2eb50eae0771649c81c667acdc627d305641aa90ee2a1eac00bfbdb2286",
+      "source_sha256": "e1980e2c39cb0327354505980a694d6703ce7c5be5f6e3deea46961b743a15a0",
+      "manifest": "qualification/evidence/layer-lab/basics-manifest.json",
+      "manifest_sha256": "09c02fca19a3beffce05d649a8a5f8aab789f848f09a4db165e3bc82cfecb922"
+    },
+    "state": {
+      "module_sha256": "067e44f2b2f3f5a7d064c5f42cf326aa438e98f514fe5c6eb21fa9a24dda8523",
+      "source_sha256": "4bdd9194907f6201b9681a18b6c7669eaa165a24afa155fdf212a2133ad4487f",
+      "manifest": "qualification/evidence/layer-lab/state-manifest.json",
+      "manifest_sha256": "4f2bb16dfffd0e1d4917e54f8305ed386d6c043162ec10acfe7f365d95fa87f0"
+    },
+    "layer": {
+      "module_sha256": "3eb93963b30f296e822e7e45ebc4e4ee70a97f500af6f0ec5f81f62b731b59a6",
+      "source_sha256": "b6ea5aab6f04784154b6b6bb6ac934a3c67d636815671aed5517e4544aaf9335",
+      "manifest": "qualification/evidence/layer-lab/layer-manifest.json",
+      "manifest_sha256": "1f2e3b2ea274e70f86789e72df5b7f474d4a461af31784a52aaba165ff35a6d8"
+    }
+  },
+  "descriptor_sha256": "00c4b1a3613502d96c981b6589e1422307d9a499136f8a9618da86347ffb72ce",
+  "inventory_sha256": "072fd694da6109021f797ef064e315de87fd24237f06e87cedd9c699e9c8b501",
+  "prerequisite_receipts": {
+    "qualification/evidence/ptq/r1-bonsai-9b.json": "a6ca3ab16f97f04f6411534f399e71e264e3e30887496f62b9683d0d6884b666",
+    "qualification/evidence/ptq/r2-bonsai-9b.json": "5c18641f60ca203ba6ae270b2b437e77fb96fa8f896e2d879d8ca27980060026"
+  },
+  "model_source_verification": {
+    "repo": "prism-ml/Ternary-Bonsai-2-9B-gguf",
+    "revision": "82265ccc78ddaac4700286a35e9badcc32376dd9",
+    "file": "Ternary-Bonsai-2-9B-PTQ1_0.gguf",
+    "bytes": 1997486976,
+    "sha256": "3561df7ac7d26a71ffa991ac2db740b10841c3a350aa2676ccd3ff5d428b4e8b",
+    "verified": true
+  },
+  "inventory_verification_field_explanation": "Inventory is the immutable R0 HTTP-header snapshot and retains whole_file_digest_verified=false. The named passing R1 receipt separately verifies the complete published file SHA, and every imported tensor in this run matches its R1 tensor digest.",
+  "oracle_limitations": [
+    "F32 state is compared with an unrounded FP64 recurrent state; the failed drift ceiling is preserved.",
+    "NP64 weights are CPU oracle-only; GPU weights remain published PTQ/F32."
+  ],
+  "observed_completion_utc": "2026-11-27 13:31:16 UTC"
+}

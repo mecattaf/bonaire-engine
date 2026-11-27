@@ -10,6 +10,7 @@ import io
 import json
 from pathlib import Path
 import shutil
+import stat
 import struct
 import subprocess
 import tarfile
@@ -67,6 +68,10 @@ def main():
     with tempfile.TemporaryDirectory(prefix="bonaire-drop-") as temporary:
         root = Path(temporary) / "bonaire"
         shutil.copytree(a.prefix, root, symlinks=False)
+        # Nix output directories are read-only. The staging copy must accept
+        # its source archive and receipts without altering the store output.
+        for directory in [root, *(p for p in root.rglob("*") if p.is_dir())]:
+            directory.chmod(stat.S_IMODE(directory.stat().st_mode) | stat.S_IWUSR)
         for name in ("bonaire-diag", "bonaire-governor"):
             require_static(root / "bin" / name)
         identity = verify_revision(root / "bin/bonaire-diag", revision,

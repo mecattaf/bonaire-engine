@@ -13,6 +13,16 @@ name with its actual UTC timestamp. Every diagnostic output directory must be
 new. Use the console's PR #819 runtime-test, which supports `--allow-render`.
 Do not substitute the NAS wrapper's older options.
 
+Keep installed binaries owned by root. Make only the new result directories
+writable by the console's `tom` account:
+
+```sh
+sudo install -d -m 0750 -o tom -g users \
+  /var/lib/bonaire/qualification \
+  /var/lib/bonaire/qualification/runs \
+  /var/lib/bonaire/qualification/runs/ps4-dummy
+```
+
 Start the governor in its own attended terminal. Replace SETPOINT with the recorded fan setpoint; the governor does not change it:
 
 ```sh

@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "kind": "execution-binding",
+  "criterion_commit": "c4c1ca28df66ad2388983fbe26c7321cc812fd70",
+  "raw_receipt": "qualification/evidence/attention/projected-attention-9b-crope-t64.json",
+  "raw_receipt_sha256": "604d63f28eb340b0eed0f5b0123b2cb82d828721d570c5dc4f2e762ea13b9359",
+  "raw_status": "pass",
+  "host": "strix-coordinator",
+  "cwd": "/tmp/bonaire-kernel-codec",
+  "command": [
+    "/home/tom/.local/bin/runtime-test",
+    "--allow-gpu",
+    "/dev/dri/renderD128",
+    "--",
+    "env",
+    "OMP_NUM_THREADS=4",
+    "OPENBLAS_NUM_THREADS=4",
+    "python3",
+    "references/projected_attention_lab.py",
+    "--r1",
+    "artifacts/r1-bonsai-9b.json",
+    "--r2",
+    "artifacts/r2-bonsai-9b.json",
+    "--steps",
+    "64",
+    "--output",
+    "artifacts/projected-attention-9b-crope-t64.json"
+  ],
+  "source_files_at_criterion": {
+    "references/projected_layer_lab.py": "37c740b927c76ef3b13e6976c6f91415a312db10e38073da5db8644d6779ef9b",
+    "references/fwht.py": "8c90cd6f293482255a4a96cfb3454d5f3d930eccfa94df1d957396587ae7e8b0",
+    "references/deltanet_lab.py": "10e107892b7c13caaa7acf1bcf591ef315cc5123c4e2f92dee2579c46d423199",
+    "references/ptq_codec.py": "329f41c26ef206bd12020655c0d7aaebffeea8ecec149d2d10ebd6990f878a6f",
+    "packages/build_package.py": "7a70aca5fb0efb9d9b7f8d1c9143a5eac45da364edb0913e207e85e7561db5b3",
+    "references/projected_attention_lab.py": "5224a4803326e3d6a7772152418b9c9d30c823eb37a119375175613b90012e7b",
+    "references/prism/rope_oracle.c": "23a4c2caddee68d33d534b4f90f246c31453934ca78b12a988f0c22029d75235",
+    "references/prism/build_rope.py": "c7ecad71de2dd402e93f92ddc57f0f7ca129d8f0031a2a20727626423ab4d9d5"
+  },
+  "modules": {
+    "ptq": {
+      "module_sha256": "dd18209071a2150f4e6791d2822efc86b3ec88e425381edc8f0ce3f7069e4af9",
+      "source_sha256": "775b4017efe905e9a40e6c7772c17cd962c367802542d5800bcc56b06ac9bce7",
+      "manifest": "qualification/evidence/layer-lab/ptq-manifest.json",
+      "manifest_sha256": "634546c946b2863630154d41e14c9a37da6b4394ef9f4116ace3267e549d7184"
+    },
+    "basics": {
+      "module_sha256": "36eac2eb50eae0771649c81c667acdc627d305641aa90ee2a1eac00bfbdb2286",
+      "source_sha256": "e1980e2c39cb0327354505980a694d6703ce7c5be5f6e3deea46961b743a15a0",
+      "manifest": "qualification/evidence/layer-lab/basics-manifest.json",
+      "manifest_sha256": "09c02fca19a3beffce05d649a8a5f8aab789f848f09a4db165e3bc82cfecb922"
+    },
+    "attention": {
+      "module_sha256": "efe6f5bc5e6c7ed1ca22a89fedbf7ed9134996a85ccf5c971b2030b9583694a9",
+      "source_sha256": "ac670cd9394d97fe9f0ad8d74e049a68f97cc607c457c44efddf45cdf4276e54",
+      "manifest": "qualification/evidence/layer-lab/attention-manifest.json",
+      "manifest_sha256": "7e75cb7b54b0f977781ab393a03db08bce03013a5fadbd81fad1e14b4f6d8555"
+    },
+    "prepare": {
+      "module_sha256": "2c5d44c3ac68add06f384969c512f1ef84143a25e6de7d9dc0ff6478f31b1d40",
+      "source_sha256": "9a714d8a3670d36369152b2ff16fc296c41ac35cd46a3581fa46a99556fbc672",
+      "manifest": "qualification/evidence/layer-lab/prepare-manifest.json",
+      "manifest_sha256": "5e72ffa3bee4e9f2830e785f6bfc037eeb72af9139b7fa8c8a1ccc3853df938b"
+    },
+    "layer": {
+      "module_sha256": "3eb93963b30f296e822e7e45ebc4e4ee70a97f500af6f0ec5f81f62b731b59a6",
+      "source_sha256": "b6ea5aab6f04784154b6b6bb6ac934a3c67d636815671aed5517e4544aaf9335",
+      "manifest": "qualification/evidence/layer-lab/layer-manifest.json",
+      "manifest_sha256": "1f2e3b2ea274e70f86789e72df5b7f474d4a461af31784a52aaba165ff35a6d8"
+    }
+  },
+  "descriptor_sha256": "00c4b1a3613502d96c981b6589e1422307d9a499136f8a9618da86347ffb72ce",
+  "inventory_sha256": "072fd694da6109021f797ef064e315de87fd24237f06e87cedd9c699e9c8b501",
+  "prerequisite_receipts": {
+    "qualification/evidence/ptq/r1-bonsai-9b.json": "a6ca3ab16f97f04f6411534f399e71e264e3e30887496f62b9683d0d6884b666",
+    "qualification/evidence/ptq/r2-bonsai-9b.json": "5c18641f60ca203ba6ae270b2b437e77fb96fa8f896e2d879d8ca27980060026"
+  },
+  "model_source_verification": {
+    "repo": "prism-ml/Ternary-Bonsai-2-9B-gguf",
+    "revision": "82265ccc78ddaac4700286a35e9badcc32376dd9",
+    "file": "Ternary-Bonsai-2-9B-PTQ1_0.gguf",
+    "bytes": 1997486976,
+    "sha256": "3561df7ac7d26a71ffa991ac2db740b10841c3a350aa2676ccd3ff5d428b4e8b",
+    "verified": true
+  },
+  "inventory_verification_field_explanation": "Inventory is the immutable R0 HTTP-header snapshot and retains whole_file_digest_verified=false. The named passing R1 receipt separately verifies the complete published file SHA, and every imported tensor in this run matches its R1 tensor digest.",
+  "oracle_limitations": [
+    "C table is a source-pinned text-only specialization, independently checked against Python; GPU and NP64 attention share this validated table.",
+    "Only64 cached tokens in this receipt; full16K history is a separate run."
+  ],
+  "observed_completion_utc": "2026-11-27 13:32:41 UTC"
+}

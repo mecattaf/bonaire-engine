@@ -70,7 +70,7 @@ native gfx704 execution evidence. Complete model qualification remains open.
 | Published identity, dimensions, 64-layer schedule | Pinned inventories and generated descriptors; tests cover the 64-bit attention mask, ratio 6 and full vocabulary. | Execute the published 64-layer graph. Descriptors alone do not implement it. |
 | PTQ codes/scales and lossless packed layout | Complete 9B/27B R1 CPU C/MLX/numpy and repack checks pass; half subnormals are preserved. | Bind verified import and consumption to each assembled package and actual device. |
 | Forward/inverse signed FWHT | Ordered implementations and R2 receipts cover actual signs, 9B block 4096 and 27B block 1024 with widths 5120/6144/17408. | Production transform reuse must key on input identity/frontier, signs, axis and block. |
-| Original versus transformed projection input / R10 | Separate F32 gates; synthetic wrong-sign negative control; actual 9B unsigned alpha/beta checks. | Actual 27B 48-by-5120 gates with signed/rotated/wrong-fold negative controls, then assembled-model proof. |
+| Original versus transformed projection input / R10 | Separate F32 gates; actual 27B proof covers all 48 recurrent layers, 576 CPU cases and 36 GPU cases. All 1920 required wrong-basis/refold controls are detected; compensated-fold identities are bit-exact. | Bind this gate-only proof into assembled-model conventions; it does not establish full-block or full-model execution. |
 | Norm multipliers, negative A and head import | Exact F32 copying; reversible tiled-to-grouped row maps; double permutation of already-folded `ssm_out` is rejected. | Bind the complete model-specific convention/import proof to B4. |
 | Embedding gather, inverse transform and row cache | Inverse FWHT exists; the control has its original CPU embedding cache. | Published PTQ embedding gather/cache and qualified streaming recipe. Existing published recipes refuse unqualified streaming. |
 | Full head and sampling | Descriptors retain all 248320 rows; generic PTQ GEMV and control sampler exist. | Published full-head execution, logits/top-k proof and sampler binding. Preserve full row identity and packed head. |
@@ -80,7 +80,7 @@ native gfx704 execution evidence. Complete model qualification remains open.
 | Four-tap convolution and history | Primitive 32/48-value-head fixtures and actual 9B block coverage. | Scalar versus chunked published-prefill history/frontier equality. |
 | Canonical L2 and gated recurrence | Near-zero fixtures and adapted register-resident recurrence; preserve `1/max(sqrt(sum),eps)`. | Keep model-specific raw/activated gate semantics; test trained slow-decay heads. |
 | FP32 recurrent state and long drift | Synthetic 32/48-head trajectories pass. Original actual-9B 16K state criterion fails and is preserved. A stable-math candidate passes diagnostic checks; formal rebuilt-source qualification is separate. | Formal actual-weight block proof at 1/64/16384; then actual 27B block and complete graph. Never relax a frozen threshold to promote a result. |
-| Q/gate views, head norm, RoPE, FP16 cache | Explicit deinterleave; source-pinned C text-RoPE oracle; exact store/frontier fixtures; actual 9B T64 block passes NMSE checks. | Full 16384-token cache history; actual 27B block. Half-bit differences are reported separately. Text-only RoPE proof does not qualify multimodal positioning. |
+| Q/gate views, head norm, RoPE, FP16 cache | Explicit deinterleave; source-pinned C text-RoPE oracle; exact store/frontier fixtures; actual 9B full-history fixture writes all 16384 cache positions and passes checkpoint output NMSE checks. | Actual 27B block. Half-bit differences are reported separately; no cache bit-identity claim. Text-only RoPE proof does not qualify multimodal positioning. |
 | Ratio-4/6 blocked attention and merge | All-head lab tests cover tails, subnormal KV and lengths through 16384. Ratio 6 shares each KV read across all six query heads. | Actual-weight ratio-6 full block, native resource/performance proof and whole-model use. |
 | RMSNorm, sigmoid gate, SwiGLU, residuals | Native primitives and actual 9B full-block composition. | All-layer integration, full logits and graph-equivalent fusion proofs. |
 | Named tensor roles and graph execution | Typed interfaces, descriptors, provider-bound recipes and blocked package plans exist. | The executable C family path currently implements the Garlic control; published Bonsai/Ornith graphs remain to implement. |
@@ -167,6 +167,20 @@ Agent work should split by a concrete slice with exclusive source ownership,
 an independent reviewer and a common fixture/ABI. Source/build/lab/console
 states remain distinct. Preserve failures unchanged, append execution bindings,
 and commit/bundle at stopping points. No project CLI is used.
+
+The next implementation sequence is concrete:
+
+| Slice | Prerequisite | Reviewable completion |
+| --- | --- | --- |
+| Published input/head path | R1/R2 and convention import | PTQ embedding gather with inverse FWHT; full 248320-row logits/head; exact tokenizer/template; greedy sampling compared with the same packed reference. |
+| Executable published graph | Passing block/state slices and input/head path | Named tensor binding and a complete 9B decode graph first; then actual 27B blocks and the 64-layer graph. Preserve original/transformed views and FP16/FP32 state contracts. |
+| Bounded prefill and state ownership | Correct single-sequence decode | FP32 batched PTQ path, scalar/chunk equivalence, committed frontier, physical reset/restore, then guarded prefix sharing and cancellation. |
+| Gufo provider | Retained-logit/frontier/slot APIs and explicit health | Static HIP-off metadata probe/factory; serial runner; separate selection/advance; bounded claims and synchronous completed-fence cache operations. Enable each extra capability only after its proof. |
+| Prepared model release | Complete providers, graph/conventions/logits and packaging identities | Reproducible candidate payload, model card and licenses; PS4 operator qualification promotes its evidence state. |
+
+Operator platform work can proceed independently using the immutable preview.
+Measured-cost optimization follows passing inference. Optional MTP and speech
+retain their own recipes and qualification gates.
 
 ## Prepared Hugging Face artifact
 

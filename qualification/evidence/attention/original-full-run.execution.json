@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "kind": "execution-binding",
+  "execution_status": "interrupted-after-equivalent-endpoint-run-passed",
+  "qualification_claim": false,
+  "criterion_commit": "c4c1ca28df66ad2388983fbe26c7321cc812fd70",
+  "host": "strix-coordinator",
+  "pid": 1122673,
+  "signal": "SIGINT",
+  "exit_code": 130,
+  "observed_stop_utc": "2026-11-27 13:57:03 UTC",
+  "cwd": "/tmp/bonaire-kernel-codec",
+  "command": [
+    "/home/tom/.local/bin/runtime-test",
+    "--allow-gpu",
+    "/dev/dri/renderD128",
+    "--",
+    "env",
+    "OMP_NUM_THREADS=4",
+    "OPENBLAS_NUM_THREADS=4",
+    "python3",
+    "references/projected_attention_lab.py",
+    "--r1",
+    "artifacts/r1-bonsai-9b.json",
+    "--r2",
+    "artifacts/r2-bonsai-9b.json",
+    "--steps",
+    "16384",
+    "--output",
+    "artifacts/projected-attention-9b-crope-t16384.json"
+  ],
+  "partial_before_stop": {
+    "path": "qualification/evidence/attention/projected-attention-9b-crope-t16384.partial-before-stop.json",
+    "sha256": "745a7c47f3f3edf299274828a5a84873887c9d7a844130cc5b8b414c5238907f"
+  },
+  "finally_written_raw": {
+    "path": "qualification/evidence/attention/projected-attention-9b-crope-t16384.interrupted.json",
+    "sha256": "745a7c47f3f3edf299274828a5a84873887c9d7a844130cc5b8b414c5238907f"
+  },
+  "runtime_source_archive": "qualification/evidence/attention/projected-attention-c4c1ca2-source.py",
+  "replacement_passed": {
+    "path": "qualification/evidence/attention/projected-attention-9b-crope-t16384-endpoints.json",
+    "sha256": "59d1a6364e7a09d94a2c86ccb3bd0debce75a261c938b739aff20c29e7f03925",
+    "criterion_commit": "1b36f356451cc3cf709c78b7da1ddfdfe2027dc2"
+  },
+  "stop_log": "qualification/evidence/attention/original-full-run-interrupt.log",
+  "traceback_note": "Python traceback line text came from the then-current on-disk source after optional flag additions. The running process had loaded the archived c4c1ca2 source; raw checkpoints and imported modules are retained.",
+  "reason": "The equivalent schedule wrote all16384actualKVpositions and passed the same full-block endpoint checks. The redundant every-output run was stopped by the orchestrator after preserving its partial receipt. This interrupted run makes no16K pass claim."
+}

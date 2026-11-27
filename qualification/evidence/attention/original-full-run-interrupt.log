@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/tmp/bonaire-kernel-codec/references/projected_attention_lab.py", line 227, in <module>
+    descriptor_sha256=canonical(layer.desc),inventory_sha256=canonical(layer.info),
+                           ^^^^^^
+  File "/tmp/bonaire-kernel-codec/references/projected_attention_lab.py", line 216, in main
+    cache_history_tokens=a.steps,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/bonaire-kernel-codec/references/projected_attention_lab.py", line 156, in step
+    self.launch('prepare','sigmoid_gate_f32',16,256,[b['attention'],b['attn_gate'],b['gated'],c.c_uint(4096)])
+                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

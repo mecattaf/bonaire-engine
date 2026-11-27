@@ -1,0 +1,31 @@
+{
+  "status": "pass",
+  "criterion_commit": "63c786aee91826dd0ee48744165415d7d8ca7ef4",
+  "cases": 576,
+  "layers": 48,
+  "gates": [
+    "ssm_alpha.weight",
+    "ssm_beta.weight"
+  ],
+  "fixtures": [
+    "alternating_quarter",
+    "gaussian_seed_20261127",
+    "gaussian_seed_20261128",
+    "near_zero_seed_20261129_scale_1e-12",
+    "negative_sign_impulse",
+    "zero"
+  ],
+  "cpu_f32_max_nmse": 5.546170718309555e-13,
+  "gpu_max_nmse": 6.140063943402101e-14,
+  "negative_controls_required": 1920,
+  "negative_controls_detected": 1920,
+  "negative_min_nmse": 0.6237199274933821,
+  "gpu_negative_min_nmse": 0.6597175385269255,
+  "all_input_basis_bits_exact": true,
+  "all_np64_compensation_bits_exact": true,
+  "all_gpu_compensation_bits_exact": true,
+  "result_bytes": 1012361,
+  "result_sha256": "fd50efe095d149d5f6473147f41f63be232550afeb144d25c69e23fc61727f2a",
+  "console_qualified": false,
+  "scope": "actual F32 gate-basis slice only; no full-block/model/state/performance proof"
+}

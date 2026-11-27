@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "kind": "execution-binding",
+  "criterion_commit": "1b36f356451cc3cf709c78b7da1ddfdfe2027dc2",
+  "raw_receipt": {
+    "path": "qualification/evidence/attention/projected-attention-9b-crope-t16384-endpoints.json",
+    "sha256": "59d1a6364e7a09d94a2c86ccb3bd0debce75a261c938b739aff20c29e7f03925"
+  },
+  "source_snapshot": {
+    "path": "qualification/evidence/attention/criterion-1b36f35.json",
+    "sha256": "d01fb2b072c8b6387c39a4d3c0d645766274c727e1c0b4606d2c306f7fc6fa4a"
+  },
+  "host": "strix-coordinator",
+  "cwd": "/tmp/bonaire-kernel-codec",
+  "observed_completion_utc": "2026-11-27 13:56:25 UTC",
+  "command": [
+    "/home/tom/.local/bin/runtime-test",
+    "--allow-gpu",
+    "/dev/dri/renderD128",
+    "--",
+    "env",
+    "OMP_NUM_THREADS=4",
+    "OPENBLAS_NUM_THREADS=4",
+    "python3",
+    "references/projected_attention_lab.py",
+    "--r1",
+    "artifacts/r1-bonsai-9b.json",
+    "--r2",
+    "artifacts/r2-bonsai-9b.json",
+    "--steps",
+    "16384",
+    "--output-checkpoints-only",
+    "--criterion-snapshot",
+    "artifacts/criterion-attention-1b36f35.json",
+    "--output",
+    "artifacts/projected-attention-9b-crope-t16384-endpoints.json"
+  ],
+  "validation": "Raw receipt passed; embedded snapshot equals retained snapshot; every hash checked against its named Git origin at criterion commit;16384KV positions and checkpoints1/64/16384 present.",
+  "source_verification": "R0 inventory historical verification flag remains false; named passing B0-R1 receipt verifies complete file SHA and each imported tensor digest.",
+  "scope": "One actual Bonsai9B attention block with external independent input vectors; full16384KV history; full block output checked only at1/64/16384. No autoregressive/full-model quality or console-performance claim."
+}

@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "provenance": "Strix CPU and gfx1151 wave64 correctness lab",
+  "console_qualified": false,
+  "criterion_commit": "63c786aee91826dd0ee48744165415d7d8ca7ef4",
+  "criterion_sha256": "a260e56d038674f6d996340aa93cd36dac0f32e69fc73d4031698c816f5afd21",
+  "command": [
+    "python3",
+    "references/r10_alpha_beta.py",
+    "--model",
+    "/tmp/bonaire-models/Ternary-Bonsai-2.5-27B-PTQ1_0.gguf",
+    "--criterion-snapshot",
+    "qualification/evidence/ptq/r10-27b-criterion.json",
+    "--gpu-module-dir",
+    "/tmp/bonaire-kernel-codec/artifacts/qwen35-basics-lab",
+    "--output",
+    "qualification/evidence/ptq/r10-27b-actual.json"
+  ],
+  "runtime_wrapper": [
+    "runtime-test",
+    "--allow-gpu",
+    "/dev/dri/renderD128"
+  ],
+  "environment": {
+    "OMP_NUM_THREADS": "4",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "source_before": {
+    "references/r10_alpha_beta.py": "b7150a45cf6c63f718334e8f47559985cf10af5756517783f5823cb0ef5f0831",
+    "references/fwht.py": "8c90cd6f293482255a4a96cfb3454d5f3d930eccfa94df1d957396587ae7e8b0",
+    "packages/inventories/bonsai-27b.json": "0f6fb745da467f51a0b6d5e0a273924f9a990a9b1e02bdf7c02748bb42cc3324",
+    "qualification/evidence/ptq/r1-bonsai-27b.json": "64d87117f84c0b7668e85b0b670c36d4b02ad6d26b2d3fd303cf6d0ab886cee2",
+    "tools/compile/lab_hip.py": "e89a6c4753721321c9a6e53f38b1ebd7c47fc5d8f44eb4f8b5b6525d74a83deb",
+    "kernels/qwen35/basics.cl": "e1980e2c39cb0327354505980a694d6703ce7c5be5f6e3deea46961b743a15a0",
+    "qualification/evidence/ptq/basics-lab-manifest.json": "09c02fca19a3beffce05d649a8a5f8aab789f848f09a4db165e3bc82cfecb922",
+    "references/ptq_codec.py": "329f41c26ef206bd12020655c0d7aaebffeea8ecec149d2d10ebd6990f878a6f",
+    "references/kquant_codec.py": "d1b6522fda81854fa7ea5fb461d52bd641e241044c09b4f429181de02d010825"
+  },
+  "started_utc": "2026-11-27T13:59:27.312051+00:00",
+  "state": "complete",
+  "exit_code": 0,
+  "elapsed_seconds": 0.8735170370200649,
+  "finished_utc": "2026-11-27T13:59:28.185686+00:00",
+  "source_after": {
+    "references/r10_alpha_beta.py": "b7150a45cf6c63f718334e8f47559985cf10af5756517783f5823cb0ef5f0831",
+    "references/fwht.py": "8c90cd6f293482255a4a96cfb3454d5f3d930eccfa94df1d957396587ae7e8b0",
+    "packages/inventories/bonsai-27b.json": "0f6fb745da467f51a0b6d5e0a273924f9a990a9b1e02bdf7c02748bb42cc3324",
+    "qualification/evidence/ptq/r1-bonsai-27b.json": "64d87117f84c0b7668e85b0b670c36d4b02ad6d26b2d3fd303cf6d0ab886cee2",
+    "tools/compile/lab_hip.py": "e89a6c4753721321c9a6e53f38b1ebd7c47fc5d8f44eb4f8b5b6525d74a83deb",
+    "kernels/qwen35/basics.cl": "e1980e2c39cb0327354505980a694d6703ce7c5be5f6e3deea46961b743a15a0",
+    "qualification/evidence/ptq/basics-lab-manifest.json": "09c02fca19a3beffce05d649a8a5f8aab789f848f09a4db165e3bc82cfecb922",
+    "references/ptq_codec.py": "329f41c26ef206bd12020655c0d7aaebffeea8ecec149d2d10ebd6990f878a6f",
+    "references/kquant_codec.py": "d1b6522fda81854fa7ea5fb461d52bd641e241044c09b4f429181de02d010825"
+  },
+  "source_unchanged": true,
+  "raw_result_sha256": "fd50efe095d149d5f6473147f41f63be232550afeb144d25c69e23fc61727f2a",
+  "log_sha256": "fa1a00394c540f1aff05437e6b7d991c0d6906a4235352ba025cee36c91a2a08"
+}

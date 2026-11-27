@@ -64,8 +64,8 @@
       ]
     ]
   },
-  "status": "builds",
-  "evidence_location": "lab",
+  "status": "parity",
+  "evidence_location": "gfx1151-wave64-lab",
   "kernels": [
     {
       "name": "attn_merge_f16",
@@ -126,7 +126,14 @@
       "sgpr_count": 22,
       "vgpr_count": 17,
       "interface": "attn.merge/kv-f16/f32.prism",
-      "status": "builds"
+      "status": "parity",
+      "parity": {
+        "level": "R3",
+        "location": "gfx1151-wave64-lab",
+        "receipt_sha256": "61fa0676d497f4d6b046b8a00bbb09ce4133fc3b4db7c2786555c882c60d8915",
+        "receipt_path": "qualification/evidence/attention/attn-r3-extended.json",
+        "input": "synthetic source correctness; no Bonaire execution"
+      }
     },
     {
       "name": "attn_part_f16_r4",
@@ -208,7 +215,14 @@
       "sgpr_count": 34,
       "vgpr_count": 28,
       "interface": "attn.decode/kv-f16/f32.ratio4",
-      "status": "builds"
+      "status": "parity",
+      "parity": {
+        "level": "R3",
+        "location": "gfx1151-wave64-lab",
+        "receipt_sha256": "61fa0676d497f4d6b046b8a00bbb09ce4133fc3b4db7c2786555c882c60d8915",
+        "receipt_path": "qualification/evidence/attention/attn-r3-extended.json",
+        "input": "synthetic source correctness; no Bonaire execution"
+      }
     },
     {
       "name": "attn_part_f16_r6",
@@ -290,7 +304,14 @@
       "sgpr_count": 42,
       "vgpr_count": 44,
       "interface": "attn.decode/kv-f16/f32.ratio6",
-      "status": "builds"
+      "status": "parity",
+      "parity": {
+        "level": "R3",
+        "location": "gfx1151-wave64-lab",
+        "receipt_sha256": "61fa0676d497f4d6b046b8a00bbb09ce4133fc3b4db7c2786555c882c60d8915",
+        "receipt_path": "qualification/evidence/attention/attn-r3-extended.json",
+        "input": "synthetic source correctness; no Bonaire execution"
+      }
     }
   ],
   "audit": {

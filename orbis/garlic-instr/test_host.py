@@ -32,6 +32,10 @@ static int engine_instr_export_inputs(MockEngine *e) { (void)e;return 0; }
 static int engine_instr_profile_idle(const MockEngine *e) { (void)e;return 1; }
 static volatile uint64_t* engine_instr_profile_open(MockEngine *e) { (void)e;return NULL; }
 static void engine_instr_profile_close(MockEngine *e) { (void)e; }
+static int engine_instr_clocks(MockEngine *e,const char *phase) {
+    (void)phase;if (!(garlic_instr_flags() & GI_CLOCKS)) return 0;
+    strcpy(e->error,"unsupported SCLK fixture not present in API-only mock");return -1;
+}
 static int mock_kmax=2;
 static int spec_kmax(int k) { int old=mock_kmax; if(k>=0) { mock_kmax=k;spec_on=k>0; } return old; }
 static int spec_instr_ready(void) { return 1; }

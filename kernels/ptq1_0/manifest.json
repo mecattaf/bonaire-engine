@@ -131,7 +131,8 @@
         "level": "R3",
         "location": "gfx1151-wave64-lab",
         "receipt_sha256": "f5eae4f7cfacc7de7cf2f5b0468cfb66d634b214e3bdae3497001e854958734b",
-        "input": "synthetic fixtures; actual shapes; no Bonaire console execution"
+        "input": "synthetic fixtures; actual shapes; no Bonaire console execution",
+        "receipt_path": "qualification/evidence/ptq/ptq-r3-with-subnormals.json"
       }
     },
     {
@@ -198,7 +199,8 @@
         "level": "R3",
         "location": "gfx1151-wave64-lab",
         "receipt_sha256": "f5eae4f7cfacc7de7cf2f5b0468cfb66d634b214e3bdae3497001e854958734b",
-        "input": "synthetic fixtures; actual shapes; no Bonaire console execution"
+        "input": "synthetic fixtures; actual shapes; no Bonaire console execution",
+        "receipt_path": "qualification/evidence/ptq/ptq-r3-with-subnormals.json"
       }
     },
     {
@@ -272,7 +274,8 @@
         "level": "R3",
         "location": "gfx1151-wave64-lab",
         "receipt_sha256": "f5eae4f7cfacc7de7cf2f5b0468cfb66d634b214e3bdae3497001e854958734b",
-        "input": "synthetic fixtures; actual shapes; no Bonaire console execution"
+        "input": "synthetic fixtures; actual shapes; no Bonaire console execution",
+        "receipt_path": "qualification/evidence/ptq/ptq-r3-with-subnormals.json"
       }
     }
   ],

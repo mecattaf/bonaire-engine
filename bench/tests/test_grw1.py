@@ -81,6 +81,23 @@ class WireTests(unittest.TestCase):
         response.digests[0]["dump_file"]="/data/garlic_instr/00000011/logits.1.f32"
         response.validate(request)
 
+    def test_profile_stream_does_not_retain_dispatch_dictionaries(self):
+        row={"kernel":"copy_f32","layer":-1,"position":0,"position_count":0,"phase":"state-copy",
+             "submission":1,"dispatch":0,"groups":[1,1,1],"local":[256,1,1],
+             "start_ticks":100,"end_ticks":120,"tick_hz":100000000,"calibrated":False}
+        seen=0
+        def consume(record):
+            nonlocal seen
+            self.assertEqual(record["dispatch"],seen);seen+=1
+        response=grw1.Response(dispatch_sink=consume)
+        for ordinal in range(10000):
+            row["dispatch"]=ordinal
+            response.ingest(("x "+json.dumps(row)+"\n").encode())
+        self.assertEqual(response.dispatch_count,10000)
+        self.assertEqual(seen,10000)
+        self.assertEqual(response.dispatches,[])
+        with self.assertRaises(grw1.ProtocolError):response.ingest(("x "+json.dumps(row)+"\n").encode())
+
     def test_http_mock_and_unsupported_negotiation(self):
         class Handler(http.server.BaseHTTPRequestHandler):
             def do_POST(self):
@@ -101,5 +118,28 @@ class WireTests(unittest.TestCase):
                 grw1.exchange(url, dataclasses.replace(req, flags=req.flags | grw1.CLOCKS))
         finally:
             server.shutdown(); server.server_close(); thread.join()
+
+    def test_clock_candidates_require_raw_pinned_before_and_after(self):
+        import copy
+        samples=[]
+        for i,loops in enumerate((32768,65536,131072)):
+            ticks=loops*32
+            samples.append(dict(loops=loops,dependent_adds=loops*64,eop_start=1000,eop_end=1000+ticks,
+                                wall_ns=ticks*10,s_memtime_start=2000,s_memtime_end=2000+ticks*8))
+        event=dict(phase="before",kernel="clock_chain",bundle_sha256="fcabd3b377c3dcdda3be23233270d5dc0b63cac4267a0181468c971459c877a5",
+                   wall_clock="tsc_calibrated_at_startup",tsc_hz=1600000000,eop_hz_candidate=1e8,
+                   sclk_counter_mhz_candidate=800,sclk_chain_mhz_candidate=800,calibrated=False,mclk_qualified=False,samples=samples)
+        response=grw1.Response();response.ingest(("k "+json.dumps(event)+"\n").encode())
+        with self.assertRaises(grw1.ProtocolError):response.ingest(("k "+json.dumps(event)+"\n").encode())
+        for key,value in (("calibrated",True),("bundle_sha256","0"*64),("sclk_counter_mhz_candidate",799)):
+            bad=copy.deepcopy(event);bad[key]=value
+            with self.subTest(key=key),self.assertRaises(grw1.ProtocolError):grw1.Response().ingest(("k "+json.dumps(bad)+"\n").encode())
+        req=grw1.Request((1,2),2,flags=grw1.INSTRUMENTED|grw1.CLOCKS,max_seq=8192)
+        response.ingest(b'i {"protocol":"BGI1","max_seq":8192,"capabilities":["clocks"]}\n')
+        for line in (b"c 0 2\n",b"p 2 1.000\n",b"t 17 23\n"):response.ingest(line)
+        after=dict(event,phase="after");response.ingest(("k "+json.dumps(after)+"\n").encode())
+        response.ingest(b"d length 2 1.000\n");response.validate(req)
+        response.clock_probes.pop()
+        with self.assertRaises(grw1.ProtocolError):response.validate(req)
 
 if __name__ == "__main__": unittest.main()

@@ -1,0 +1,31 @@
+{
+  "kind": "static-whole-function-counts",
+  "note": "Not weighted by loop trip counts.",
+  "kernels": {
+    "conv_silu_prism": {
+      "SMEM": 3,
+      "SALU": 15,
+      "VALU": 17,
+      "VMEM": 5
+    },
+    "__clang_ocl_kern_imp_conv_silu_prism": {
+      "SALU": 13,
+      "VALU": 20,
+      "VMEM": 5
+    },
+    "delta_step_prism": {
+      "SMEM": 7,
+      "SALU": 331,
+      "VALU": 499,
+      "VMEM": 133,
+      "LDS": 137
+    },
+    "__clang_ocl_kern_imp_delta_step_prism": {
+      "SALU": 258,
+      "VMEM": 139,
+      "VALU": 449,
+      "SMEM": 6,
+      "LDS": 48
+    }
+  }
+}

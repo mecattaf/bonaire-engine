@@ -27,7 +27,7 @@ def audit(directory):
                 assembly_sha256=sha256(assembly.encode()),
                 clock_chain=dict(dependent_adds_per_loop=64,one_dependent_vector_register=True,s_memtime_count=2,
                                  console_calibration='pending',cycle_latency_is_hardware_assumption=True),
-                checksum=dict(algorithm='sum32-xor32-v1',required_groups=64,required_local_dims=[256,1,1],
+                checksum=dict(algorithm='mix-sum32-xor32-v1',required_groups=64,required_local_dims=[256,1,1],
                               output_bytes=512,tail_guard=True,console_correctness='pending'),
                 coherence=dict(algorithm='data[i] XOR (salt+i*0x9e3779b9) modulo 2^32',
                                local_dims=[256,1,1],tail_guard=True,console_correctness='pending'))

@@ -13,6 +13,9 @@ import socket
 import urllib.request
 
 MODELS = {
+    'ornith-9b-q4km': ('ornith-ai/Ornith-1.5-9B-GGUF', 'abdd624b12ebf020b767fff532ff44fe552b28c3',
+                      'Ornith-1.5-9B-Q4_K_M.gguf', 5780090816,
+                      '70c112196e0b7023803c9762752e46d29e612a92c83f995bc3ba1ceb07e8fab6'),
     'bonsai-9b-ptq': ('prism-ml/Ternary-Bonsai-2-9B-gguf', '82265ccc78ddaac4700286a35e9badcc32376dd9',
                       'Ternary-Bonsai-2-9B-PTQ1_0.gguf', 1997486976,
                       '3561df7ac7d26a71ffa991ac2db740b10841c3a350aa2676ccd3ff5d428b4e8b'),

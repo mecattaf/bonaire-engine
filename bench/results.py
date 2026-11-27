@@ -46,8 +46,12 @@ def validate_run(record):
     if record.get("passed_gate", False):
         if record["exit_code"] != 0 or record.get("provenance") != "console":
             raise ResultError("passed console gate requires exit 0 and console provenance")
-        if any(record["unit"][key] is None for key in UNIT_FIELDS):
+        if any(not isinstance(record["unit"][key],str) or not record["unit"][key].strip()
+               for key in UNIT_FIELDS if key != "active_cu_number"):
             raise ResultError("passed console gate requires complete unit identity")
+        cu = record["unit"]["active_cu_number"]
+        if type(cu) is not int or cu <= 0:
+            raise ResultError("passed console gate requires a positive active CU count")
     # Recursively reject private hardware/network identity keys.
     def walk(value):
         if isinstance(value, dict):

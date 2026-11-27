@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "kind": "static-backedge-span-counts",
+  "assembly_sha256": "587d619e6be4e9c74a51591b1ff53339c1c215ea21904e58467ce5d699367a29",
+  "source_sha256": "4bdd9194907f6201b9681a18b6c7669eaa165a24afa155fdf212a2133ad4487f",
+  "bundle_sha256": "38eef1cd450a8108ea0cf9fb372959b798f5f1e3a4e25ad60ea55f7c133ab72a",
+  "compiler": {
+    "version": "clang version 21.1.8",
+    "executable": "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
+    "executable_sha256": "d7ac76f0c6bf05109d918cadd3b8e813ba19463290e3f88c622c6a09dfbbb4c9",
+    "target": "bonaire",
+    "commands": [
+      [
+        "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
+        "-x",
+        "cl",
+        "-cl-std=CL1.2",
+        "-cl-no-stdinc",
+        "-target",
+        "amdgcn-amd-amdhsa",
+        "-mcpu=bonaire",
+        "-nogpulib",
+        "-O3",
+        "-ffast-math",
+        "-Xclang",
+        "-target-feature",
+        "-Xclang",
+        "-flat-for-global",
+        "-Xclang",
+        "-target-feature",
+        "-Xclang",
+        "-enable-ds128",
+        "-S",
+        "/tmp/bonaire-kernel-codec/kernels/deltanet/prism.cl",
+        "-o",
+        "/tmp/bonaire-kernel-codec/artifacts/deltanet/kernels.s"
+      ],
+      [
+        "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
+        "-x",
+        "cl",
+        "-cl-std=CL1.2",
+        "-cl-no-stdinc",
+        "-target",
+        "amdgcn-amd-amdhsa",
+        "-mcpu=bonaire",
+        "-nogpulib",
+        "-O3",
+        "-ffast-math",
+        "-Xclang",
+        "-target-feature",
+        "-Xclang",
+        "-flat-for-global",
+        "-Xclang",
+        "-target-feature",
+        "-Xclang",
+        "-enable-ds128",
+        "-c",
+        "/tmp/bonaire-kernel-codec/kernels/deltanet/prism.cl",
+        "-o",
+        "/tmp/bonaire-kernel-codec/artifacts/deltanet/kernels.o"
+      ]
+    ]
+  },
+  "limitation": "Lexical span counts. Not dynamic cycles or throughput; nested spans may overlap.",
+  "kernels": {
+    "conv_silu_prism": {
+      "whole_function": {
+        "SMEM": 3,
+        "SALU": 10,
+        "VALU": 17,
+        "WAIT": 4,
+        "BR": 1,
+        "VMEM_ld": 3,
+        "VMEM_st": 2
+      },
+      "backedge_spans": []
+    },
+    "delta_step_prism": {
+      "whole_function": {
+        "SMEM": 7,
+        "SALU": 193,
+        "WAIT": 123,
+        "VALU": 499,
+        "VMEM_ld": 68,
+        "LDS": 137,
+        "BR": 15,
+        "VMEM_st": 65
+      },
+      "backedge_spans": []
+    }
+  },
+  "non_entry_functions": [
+    "__clang_ocl_kern_imp_conv_silu_prism",
+    "__clang_ocl_kern_imp_delta_step_prism"
+  ]
+}

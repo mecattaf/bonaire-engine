@@ -15,6 +15,12 @@ python3 -m bench.run --url http://LINK_HOST:PORT/v1/raw \
 
 The command records a golden trace by default. Add `--reference <tokens.u32>` for a token-identity verdict, `--mtp` for a separate MTP-on case, or `--mode timing` for a case without logit hashing. Profile mode is its own run; tok/s fields are null and EOP ticks stay explicitly uncalibrated. The loaded KV codec must match `--kv-codec` (default `tq4`); KV and submission-cap settings come from the peer acknowledgement. An optional `--tokens-per-submission` asserts the expected observed cap. The model's `tq16` flag means 16K support, not 16-bit precision. `--clocks` requires the SCLK probe and fails unsupported when it is absent. Never compare tok/s across platforms until the external A5 clock gate passes.
 
+Profile records stream into CSV as they arrive, so a long prompt does not retain
+all dispatch dictionaries in memory. A disconnected run keeps its partial CSV
+and records an infrastructure error. `--clocks` on the optional Orbis package
+records raw before/after samples and frequency candidates in `clock_probes`;
+qualified SCLK fields stay null until console calibration is reviewed.
+
 Run unit tests on Strix:
 
 ```sh

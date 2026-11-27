@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "gate": "B3-R3-recurrent-state",
+  "status": "pass",
+  "evidence_location": "gfx1151-wave64-lab",
+  "source_sha256": "4bdd9194907f6201b9681a18b6c7669eaa165a24afa155fdf212a2133ad4487f",
+  "module_sha256": "067e44f2b2f3f5a7d064c5f42cf326aa438e98f514fe5c6eb21fa9a24dda8523",
+  "scope": "conv plus recurrent operator; not complete model layer",
+  "cases": [
+    {
+      "value_heads": 32,
+      "key_heads": 16,
+      "near_zero_qk": true,
+      "state_dtype": "f32",
+      "checkpoints": [
+        {
+          "steps": 1,
+          "output_nmse": 2.882620677852321e-14,
+          "state_nmse": 5.430349127433965e-15,
+          "conv_history_nmse": 0.0,
+          "pass_gate": true
+        }
+      ],
+      "non_growing_drift": true,
+      "pass_gate": true
+    },
+    {
+      "value_heads": 32,
+      "key_heads": 16,
+      "near_zero_qk": false,
+      "state_dtype": "f32",
+      "checkpoints": [
+        {
+          "steps": 1,
+          "output_nmse": 3.180442055376331e-14,
+          "state_nmse": 5.609342327342105e-15,
+          "conv_history_nmse": 0.0,
+          "pass_gate": true
+        },
+        {
+          "steps": 64,
+          "output_nmse": 4.170557344471591e-14,
+          "state_nmse": 1.6500696900942682e-14,
+          "conv_history_nmse": 0.0,
+          "pass_gate": true
+        },
+        {
+          "steps": 16384,
+          "output_nmse": 6.768833933228691e-14,
+          "state_nmse": 1.708121613216392e-14,
+          "conv_history_nmse": 0.0,
+          "pass_gate": true
+        }
+      ],
+      "non_growing_drift": true,
+      "pass_gate": true
+    },
+    {
+      "value_heads": 48,
+      "key_heads": 16,
+      "near_zero_qk": true,
+      "state_dtype": "f32",
+      "checkpoints": [
+        {
+          "steps": 1,
+          "output_nmse": 3.044662465851908e-14,
+          "state_nmse": 3.3643246060315324e-15,
+          "conv_history_nmse": 0.0,
+          "pass_gate": true
+        }
+      ],
+      "non_growing_drift": true,
+      "pass_gate": true
+    },
+    {
+      "value_heads": 48,
+      "key_heads": 16,
+      "near_zero_qk": false,
+      "state_dtype": "f32",
+      "checkpoints": [
+        {
+          "steps": 1,
+          "output_nmse": 3.256575331118408e-14,
+          "state_nmse": 3.560421342003929e-15,
+          "conv_history_nmse": 0.0,
+          "pass_gate": true
+        },
+        {
+          "steps": 64,
+          "output_nmse": 4.611451811941177e-14,
+          "state_nmse": 1.717483637297292e-14,
+          "conv_history_nmse": 0.0,
+          "pass_gate": true
+        },
+        {
+          "steps": 16384,
+          "output_nmse": 5.391902369977522e-14,
+          "state_nmse": 1.81740383586914e-14,
+          "conv_history_nmse": 0.0,
+          "pass_gate": true
+        }
+      ],
+      "non_growing_drift": true,
+      "pass_gate": true
+    }
+  ]
+}

@@ -31,8 +31,18 @@
     "convolution": null,
     "deltanet": null,
     "rope_cache": null,
-    "attention": null,
-    "attention_merge": null,
+    "attention": {
+      "interface": "attn.decode/kv-f16/f32.ratio6",
+      "bundle": "kernels/attn/kernels.bin",
+      "manifest": "kernels/attn/manifest.json",
+      "kernel": "attn_part_f16_r6"
+    },
+    "attention_merge": {
+      "interface": "attn.merge/kv-f16/f32.prism",
+      "bundle": "kernels/attn/kernels.bin",
+      "manifest": "kernels/attn/manifest.json",
+      "kernel": "attn_merge_f16"
+    },
     "residual": {
       "interface": "elementwise.add/f32/f32.garlic",
       "bundle": "kernels/garlic-control/kernels.bin",
@@ -62,7 +72,7 @@
   },
   "proofs": {
     "B0-R1": "qualification/evidence/ptq/r1-bonsai-27b.json",
-    "B0-R2": null,
+    "B0-R2": "qualification/evidence/ptq/r2-bonsai-27b.json",
     "B1-conventions": null,
     "B1-R4": null,
     "B2-R5": null

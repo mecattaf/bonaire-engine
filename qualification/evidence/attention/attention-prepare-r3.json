@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "gate": "B3-R3-attention-prepare",
+  "status": "pass",
+  "evidence_location": "gfx1151-wave64-lab",
+  "source_sha256": "9a714d8a3670d36369152b2ff16fc296c41ac35cd46a3581fa46a99556fbc672",
+  "module_sha256": "2c5d44c3ac68add06f384969c512f1ef84143a25e6de7d9dc0ff6478f31b1d40",
+  "criterion": {
+    "nmse_max": 1e-07,
+    "v_half_bytes_exact": true,
+    "gate_bytes_exact": true,
+    "unwritten_cache_exact": true
+  },
+  "cases": [
+    {
+      "position": 0,
+      "zero_query": false,
+      "components": [
+        "qk_rope_f16",
+        "sigmoid_gate_f32"
+      ],
+      "q_nmse": 4.1536691820789834e-15,
+      "kcache_nmse": 0.0,
+      "gated_nmse": 2.4954439724324335e-15,
+      "v_half_bytes_exact": true,
+      "raw_gate_exact": true,
+      "unwritten_cache_exact": true,
+      "pass_gate": true
+    },
+    {
+      "position": 1,
+      "zero_query": true,
+      "components": [
+        "qk_rope_f16",
+        "sigmoid_gate_f32"
+      ],
+      "q_nmse": 0.0,
+      "kcache_nmse": 0.0,
+      "gated_nmse": 2.4973967699095714e-15,
+      "v_half_bytes_exact": true,
+      "raw_gate_exact": true,
+      "unwritten_cache_exact": true,
+      "pass_gate": true
+    },
+    {
+      "position": 63,
+      "zero_query": false,
+      "components": [
+        "qk_rope_f16",
+        "sigmoid_gate_f32"
+      ],
+      "q_nmse": 3.0210273195127906e-15,
+      "kcache_nmse": 0.0,
+      "gated_nmse": 2.2427146793662793e-15,
+      "v_half_bytes_exact": true,
+      "raw_gate_exact": true,
+      "unwritten_cache_exact": true,
+      "pass_gate": true
+    }
+  ]
+}

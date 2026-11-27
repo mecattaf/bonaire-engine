@@ -131,7 +131,8 @@
         "level": "R3",
         "location": "gfx1151-wave64-lab",
         "receipt_sha256": "7cc1c71c7fbe41f66dd4ccb8a6b2f70375bb27b6a1a404d12bf69dd22e35a5bb",
-        "input": "synthetic fixtures; actual shapes; no Bonaire console execution"
+        "input": "synthetic fixtures; actual shapes; no Bonaire console execution",
+        "receipt_path": "qualification/evidence/ptq/qwen35-basics-r2-r3.json"
       }
     },
     {
@@ -191,7 +192,8 @@
         "level": "R2",
         "location": "gfx1151-wave64-lab",
         "receipt_sha256": "7cc1c71c7fbe41f66dd4ccb8a6b2f70375bb27b6a1a404d12bf69dd22e35a5bb",
-        "input": "synthetic fixtures; actual shapes; no Bonaire console execution"
+        "input": "synthetic fixtures; actual shapes; no Bonaire console execution",
+        "receipt_path": "qualification/evidence/ptq/qwen35-basics-r2-r3.json"
       }
     },
     {
@@ -251,7 +253,8 @@
         "level": "R2",
         "location": "gfx1151-wave64-lab",
         "receipt_sha256": "7cc1c71c7fbe41f66dd4ccb8a6b2f70375bb27b6a1a404d12bf69dd22e35a5bb",
-        "input": "synthetic fixtures; actual shapes; no Bonaire console execution"
+        "input": "synthetic fixtures; actual shapes; no Bonaire console execution",
+        "receipt_path": "qualification/evidence/ptq/qwen35-basics-r2-r3.json"
       }
     },
     {
@@ -311,7 +314,8 @@
         "level": "R2",
         "location": "gfx1151-wave64-lab",
         "receipt_sha256": "7cc1c71c7fbe41f66dd4ccb8a6b2f70375bb27b6a1a404d12bf69dd22e35a5bb",
-        "input": "synthetic fixtures; actual shapes; no Bonaire console execution"
+        "input": "synthetic fixtures; actual shapes; no Bonaire console execution",
+        "receipt_path": "qualification/evidence/ptq/qwen35-basics-r2-r3.json"
       }
     },
     {
@@ -371,7 +375,8 @@
         "level": "R2",
         "location": "gfx1151-wave64-lab",
         "receipt_sha256": "7cc1c71c7fbe41f66dd4ccb8a6b2f70375bb27b6a1a404d12bf69dd22e35a5bb",
-        "input": "synthetic fixtures; actual shapes; no Bonaire console execution"
+        "input": "synthetic fixtures; actual shapes; no Bonaire console execution",
+        "receipt_path": "qualification/evidence/ptq/qwen35-basics-r2-r3.json"
       }
     }
   ],

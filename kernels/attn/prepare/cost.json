@@ -1,0 +1,31 @@
+{
+  "kind": "static-whole-function-counts",
+  "note": "Not weighted by loop trip counts.",
+  "kernels": {
+    "qk_rope_f16": {
+      "SALU": 123,
+      "SMEM": 3,
+      "VALU": 51,
+      "VMEM": 9,
+      "LDS": 23
+    },
+    "__clang_ocl_kern_imp_qk_rope_f16": {
+      "SALU": 123,
+      "VALU": 75,
+      "VMEM": 9,
+      "SMEM": 3,
+      "LDS": 22
+    },
+    "sigmoid_gate_f32": {
+      "SMEM": 3,
+      "SALU": 12,
+      "VALU": 9,
+      "VMEM": 3
+    },
+    "__clang_ocl_kern_imp_sigmoid_gate_f32": {
+      "SALU": 13,
+      "VALU": 16,
+      "VMEM": 3
+    }
+  }
+}

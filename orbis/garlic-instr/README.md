@@ -34,6 +34,17 @@ python3 orbis/garlic-instr/make_patch.py \
   --out orbis/garlic-instr/patches/0001-bgi1-instrumentation.patch
 ```
 
+The NAS drops also preserve the full corresponding source archive
+`garlic-corresponding-source-d6fbb0ee57d5.tar.gz`, SHA256
+`d6fbb0ee57d5affdacbb01d6206b552c061d8f9db31ece7f5fda4e6240fe1e7d`.
+It contains the pristine tracked donor snapshot, a complete Git bundle at the
+exact pin, both ordered patch series, rebuild recipe and notices, plus optional
+diagnostic source and code. It excludes weights, SDK, credentials, caches and
+app build products. `evidence/corresponding-source-receipt.json` records its
+hashes. A clean host extraction cloned that bundle at the exact pin and applied
+all three patches successfully. Generate any replacement with `archive_source.py`
+on Strix; it never archives an arbitrary checkout or home directory.
+
 Build on Strix, after staging this repository and the pinned fork there. Download and verify OpenOrbis `v0.5.4` `toolchain-llvm-18.tar.gz` against `evidence/sdk-source.json`, then extract it under `/tmp/bonaire-orbis-bench/toolchain/`. The SDK's self-contained .NET PkgTool requires OpenSSL 1.1.1w; its exact Nix donor is pinned in that receipt. Fetch it on Strix using:
 
 ```sh
@@ -73,4 +84,42 @@ python3 orbis/garlic-instr/verify_control_weights.py \
 
 ## Unknowns and proposed defaults
 
-Actual firmware compatibility, app startup, logit parity, clocks, thermal behavior and all console performance remain unverified. The operator owns installation, firmware isolation, uploads and attended runs. Use the matched control bytes and exact cap; stop on hash mismatch or infrastructure error. The complete C1 drop still needs the clock and platform probes from their owning lanes. The pre-profile package and patch are preserved by `evidence/baseline-build-receipt.json` and `evidence/baseline-before-profile.patch`; the current receipt must match the current patch SHA before using the new package.
+Actual firmware compatibility, app startup, logit parity, clocks, thermal behavior and all console performance remain unverified. The operator owns installation, firmware isolation, uploads and attended runs. Use the matched control bytes and exact cap; stop on hash mismatch or infrastructure error. The complete C1 drop still needs platform qualification. The pre-profile package and patch are preserved by `evidence/baseline-build-receipt.json` and `evidence/baseline-before-profile.patch`; the current receipt must match the current patch SHA before using the new package.
+
+## Optional clock diagnostic
+
+The default two-patch package remains frozen. `series-clocks` adds patch 0003;
+select it explicitly with `build.py --series series-clocks` and a separate output
+directory. Its receipt is `evidence/clocks-build-receipt.json`, with package
+validation in `evidence/clocks-package-validation.log`. It does not replace or
+extend the control kernel table. The operator supplies the exact secondary
+diagnostic bundle at `/data/garlic_instr/diagnostic-kernels.bin`:
+
+```text
+SHA256 fcabd3b377c3dcdda3be23233270d5dc0b63cac4267a0181468c971459c877a5
+source kernels/diagnostic/diag.cl
+compiler Clang 21.1.8, manifest kernels/diagnostic/manifest.json
+```
+
+With `bench.run --clocks`, the optional package loads that bundle into bounded
+temporary arena storage, checks its full hash and `clock_chain` descriptor, and
+executes exactly one wave64 at 32768/65536/131072 loops, 64 dependent adds per
+loop. These are the same code bytes and loop envelope as the Linux diagnostic.
+The first case must finish within 250 ms before larger cases can proceed. A
+timeout retains arena storage and blocks subsequent raw requests until the
+operator stops the app. Missing or different diagnostic bytes return explicit
+unsupported. Requests without `--clocks` do not load or execute the diagnostic.
+
+Before/after `k` events carry raw EOP start/end, S_MEMTIME start/end, startup-TSC
+wall observations and frequency candidates. EOP and S_MEMTIME are distinct clock
+domains. Their candidates remain `calibrated:false`; no console SCLK or MCLK gate
+passes from a build or host emulation. Probe work is excluded from the model's
+prefill/decode times, dispatch profile and accumulated GPU time. Whole-request
+wall time still includes it. The Python harness stores all raw `clock_probes`
+and leaves qualified `sclk_before_mhz`/`sclk_after_mhz` null.
+
+`test_clocks.py` runs the actual loader with CPU submit emulation, in a private
+fixture directory: exact ABI/counter serialization, corruption rejection and
+timeout storage retention. `test_packets.py` confirms that the original 35
+dispatch dwords remain identical when profiling is off. These are host tests;
+no render node is opened or GPU command submitted.

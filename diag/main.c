@@ -7,8 +7,8 @@
 #include "pkrn.h"
 #include "probes.h"
 #include "selftest.h"
-#include <errno.h>
 #include <ctype.h>
+#include <errno.h>
 #include <inttypes.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -129,8 +129,8 @@ static int write_run(const options *o, int code, const char *verdict, const char
     fputs(",\"provenance\":", f);
     quoted(f, o->dry ? "mock" : "console");
     bool passed = !o->dry && code == 0 && !strcmp(o->probe, "selftest") && nonblank(o->cuh) &&
-                  nonblank(o->southbridge) && nonblank(o->firmware) && o->config && o->caps.active_cu &&
-                  o->hostname[0] && o->cmdline[0] && o->kernel[0] &&
+                  nonblank(o->southbridge) && nonblank(o->firmware) && o->config &&
+                  o->caps.active_cu && o->hostname[0] && o->cmdline[0] && o->kernel[0] &&
                   strlen(BNR_ENGINE_COMMIT) == 40;
     fprintf(f, ",\"dry_run\":%s,\"passed_gate\":%s,\"probe\":", o->dry ? "true" : "false",
             passed ? "true" : "false");

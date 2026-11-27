@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "kind": "static-backedge-span-counts",
+  "assembly_sha256": "a5f5966c216c83239031ee791f0f3e6187eb508ea663728c3ba74e37b2e245d7",
+  "source_sha256": "b6ea5aab6f04784154b6b6bb6ac934a3c67d636815671aed5517e4544aaf9335",
+  "bundle_sha256": "e0b314b85a32c6d31f5ae3ad42deb1d01214e5f1d9fe08ca0913a4a0f2dcced2",
+  "compiler": {
+    "version": "clang version 21.1.8",
+    "executable": "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
+    "executable_sha256": "d7ac76f0c6bf05109d918cadd3b8e813ba19463290e3f88c622c6a09dfbbb4c9",
+    "target": "bonaire",
+    "commands": [
+      [
+        "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
+        "-x",
+        "cl",
+        "-cl-std=CL1.2",
+        "-cl-no-stdinc",
+        "-target",
+        "amdgcn-amd-amdhsa",
+        "-mcpu=bonaire",
+        "-nogpulib",
+        "-O3",
+        "-ffast-math",
+        "-Xclang",
+        "-target-feature",
+        "-Xclang",
+        "-flat-for-global",
+        "-Xclang",
+        "-target-feature",
+        "-Xclang",
+        "-enable-ds128",
+        "-S",
+        "/tmp/bonaire-kernel-codec/kernels/qwen35/layer.cl",
+        "-o",
+        "/tmp/bonaire-kernel-codec/artifacts/layer-primitives/kernels.s"
+      ],
+      [
+        "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
+        "-x",
+        "cl",
+        "-cl-std=CL1.2",
+        "-cl-no-stdinc",
+        "-target",
+        "amdgcn-amd-amdhsa",
+        "-mcpu=bonaire",
+        "-nogpulib",
+        "-O3",
+        "-ffast-math",
+        "-Xclang",
+        "-target-feature",
+        "-Xclang",
+        "-flat-for-global",
+        "-Xclang",
+        "-target-feature",
+        "-Xclang",
+        "-enable-ds128",
+        "-c",
+        "/tmp/bonaire-kernel-codec/kernels/qwen35/layer.cl",
+        "-o",
+        "/tmp/bonaire-kernel-codec/artifacts/layer-primitives/kernels.o"
+      ]
+    ]
+  },
+  "limitation": "Lexical span counts. Not dynamic cycles or throughput; nested spans may overlap.",
+  "kernels": {
+    "norm_f32": {
+      "whole_function": {
+        "SMEM": 1,
+        "VALU": 37,
+        "WAIT": 22,
+        "SALU": 48,
+        "BR": 12,
+        "VMEM_ld": 3,
+        "LDS": 19,
+        "VMEM_st": 1
+      },
+      "backedge_spans": [
+        {
+          "header": ".LBB0_2",
+          "backedge_line": 26,
+          "span_start_line": 17,
+          "counts": {
+            "VALU": 4,
+            "VMEM_ld": 1,
+            "SALU": 2,
+            "WAIT": 1,
+            "BR": 1
+          },
+          "opcodes": {
+            "v_lshl_b64": 1,
+            "v_add_i32_e32": 1,
+            "buffer_load_dword": 1,
+            "v_cmp_le_u32_e32": 1,
+            "s_or_b64": 1,
+            "s_waitcnt": 1,
+            "v_mac_f32_e32": 1,
+            "s_andn2_b64": 1,
+            "s_cbranch_execnz": 1
+          }
+        },
+        {
+          "header": ".LBB0_22",
+          "backedge_line": 166,
+          "span_start_line": 153,
+          "counts": {
+            "VALU": 5,
+            "VMEM_ld": 2,
+            "SALU": 2,
+            "WAIT": 2,
+            "VMEM_st": 1,
+            "BR": 1
+          },
+          "opcodes": {
+            "v_lshl_b64": 1,
+            "v_add_i32_e32": 1,
+            "buffer_load_dword": 2,
+            "v_cmp_le_u32_e32": 1,
+            "s_or_b64": 1,
+            "s_waitcnt": 2,
+            "v_mul_f32_e32": 2,
+            "buffer_store_dword": 1,
+            "s_andn2_b64": 1,
+            "s_cbranch_execnz": 1
+          }
+        }
+      ]
+    },
+    "sum128_f32": {
+      "whole_function": {
+        "SMEM": 1,
+        "SALU": 23,
+        "VALU": 23,
+        "WAIT": 16,
+        "VMEM_ld": 2,
+        "LDS": 15,
+        "BR": 7,
+        "VMEM_st": 1
+      },
+      "backedge_spans": []
+    },
+    "silu_mul_f32": {
+      "whole_function": {
+        "SMEM": 3,
+        "SALU": 8,
+        "VALU": 10,
+        "WAIT": 4,
+        "BR": 1,
+        "VMEM_ld": 2,
+        "VMEM_st": 1
+      },
+      "backedge_spans": []
+    },
+    "residual_f32": {
+      "whole_function": {
+        "SMEM": 2,
+        "SALU": 8,
+        "VALU": 5,
+        "WAIT": 3,
+        "BR": 1,
+        "VMEM_ld": 2,
+        "VMEM_st": 1
+      },
+      "backedge_spans": []
+    }
+  },
+  "non_entry_functions": [
+    "__clang_ocl_kern_imp_norm_f32",
+    "__clang_ocl_kern_imp_residual_f32",
+    "__clang_ocl_kern_imp_silu_mul_f32",
+    "__clang_ocl_kern_imp_sum128_f32"
+  ]
+}

@@ -34,6 +34,24 @@ def require_static(path):
             kind = struct.unpack("<I", f.read(4))[0]
             if kind == 3:
                 raise ValueError(f"{path}: PT_INTERP found; standalone drop requires static linking")
+    dynamic = subprocess.check_output(["readelf", "-d", str(path)], text=True)
+    if "(NEEDED)" in dynamic:
+        raise ValueError(f"{path}: DT_NEEDED found in standalone drop")
+
+def verify_revision(binary, revision, directory, runtime_test):
+    out = directory / "identity"
+    subprocess.run([str(runtime_test), "--", "qemu-x86_64", "-cpu",
+                    "max,-avx2,-fma,-fma4,-bmi2,-avx512f", str(binary),
+                    "identity", "--dry-run", "--out", str(out)], check=True,
+                   stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    record = json.loads((out / "run.json").read_text())
+    if record["artifacts"]["engine_commit"] != revision:
+        raise ValueError("binary engine_commit does not match source revision")
+    if record["artifacts"]["runtime_sha256"] != sha(binary):
+        raise ValueError("binary runtime hash does not match executed artifact")
+    if record.get("passed_gate") or record.get("provenance") != "mock":
+        raise ValueError("release identity verification must remain mock evidence")
+    return record
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
@@ -41,6 +59,8 @@ def main():
     p.add_argument("--source", type=Path, default=Path(__file__).resolve().parents[1])
     p.add_argument("--revision", required=True)
     p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--runtime-test", type=Path,
+                   default=Path.home() / ".local/bin/runtime-test")
     a = p.parse_args()
     revision = subprocess.check_output(["git", "-C", str(a.source), "rev-parse", a.revision + "^{commit}"], text=True).strip()
     epoch = int(subprocess.check_output(["git", "-C", str(a.source), "show", "-s", "--format=%ct", revision], text=True))
@@ -49,6 +69,9 @@ def main():
         shutil.copytree(a.prefix, root, symlinks=False)
         for name in ("bonaire-diag", "bonaire-governor"):
             require_static(root / "bin" / name)
+        identity = verify_revision(root / "bin/bonaire-diag", revision,
+                                   Path(temporary), a.runtime_test)
+        (root / "lab-identity.json").write_text(json.dumps(identity, indent=2) + "\n")
         source_tar = root / "source.tar"
         with source_tar.open("wb") as f:
             subprocess.run(["git", "-C", str(a.source), "archive", "--format=tar", revision], stdout=f, check=True)

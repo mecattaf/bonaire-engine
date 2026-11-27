@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "kind": "static-backedge-span-counts",
+  "assembly_sha256": "fe1cffe664c2c8db12411031caf3d2d09a39ae022081e4e01eb7ca7032a766b8",
+  "source_sha256": "e1980e2c39cb0327354505980a694d6703ce7c5be5f6e3deea46961b743a15a0",
+  "bundle_sha256": "25f6c11732b017a9df6bebb7b3b45576fc4e2e064fc3d286bedc6f0ff1524a9d",
+  "compiler": {
+    "version": "clang version 21.1.8",
+    "executable": "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
+    "executable_sha256": "d7ac76f0c6bf05109d918cadd3b8e813ba19463290e3f88c622c6a09dfbbb4c9",
+    "target": "bonaire",
+    "commands": [
+      [
+        "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
+        "-x",
+        "cl",
+        "-cl-std=CL1.2",
+        "-cl-no-stdinc",
+        "-target",
+        "amdgcn-amd-amdhsa",
+        "-mcpu=bonaire",
+        "-nogpulib",
+        "-O3",
+        "-ffast-math",
+        "-Xclang",
+        "-target-feature",
+        "-Xclang",
+        "-flat-for-global",
+        "-Xclang",
+        "-target-feature",
+        "-Xclang",
+        "-enable-ds128",
+        "-S",
+        "/tmp/bonaire-kernel-codec/kernels/qwen35/basics.cl",
+        "-o",
+        "/tmp/bonaire-kernel-codec/artifacts/qwen35-basics/kernels.s"
+      ],
+      [
+        "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
+        "-x",
+        "cl",
+        "-cl-std=CL1.2",
+        "-cl-no-stdinc",
+        "-target",
+        "amdgcn-amd-amdhsa",
+        "-mcpu=bonaire",
+        "-nogpulib",
+        "-O3",
+        "-ffast-math",
+        "-Xclang",
+        "-target-feature",
+        "-Xclang",
+        "-flat-for-global",
+        "-Xclang",
+        "-target-feature",
+        "-Xclang",
+        "-enable-ds128",
+        "-c",
+        "/tmp/bonaire-kernel-codec/kernels/qwen35/basics.cl",
+        "-o",
+        "/tmp/bonaire-kernel-codec/artifacts/qwen35-basics/kernels.o"
+      ]
+    ]
+  },
+  "limitation": "Lexical span counts. Not dynamic cycles or throughput; nested spans may overlap.",
+  "kernels": {
+    "fwht_1024": {
+      "whole_function": {
+        "SMEM": 3,
+        "SALU": 80,
+        "VALU": 593,
+        "WAIT": 69,
+        "VMEM_ld": 8,
+        "BR": 8,
+        "LDS": 86,
+        "VMEM_st": 4
+      },
+      "backedge_spans": []
+    },
+    "fwht_4096": {
+      "whole_function": {
+        "SMEM": 3,
+        "SALU": 220,
+        "VALU": 1749,
+        "WAIT": 46,
+        "VMEM_ld": 32,
+        "BR": 33,
+        "LDS": 56,
+        "VMEM_st": 16
+      },
+      "backedge_spans": [
+        {
+          "header": ".LBB2_65",
+          "backedge_line": 2218,
+          "span_start_line": 2081,
+          "counts": {
+            "VALU": 96,
+            "LDS": 32,
+            "SALU": 5,
+            "WAIT": 3,
+            "BR": 1
+          },
+          "opcodes": {
+            "v_and_b32_e32": 16,
+            "ds_read2st64_b32": 8,
+            "v_xor_b32_e32": 16,
+            "v_cmp_eq_u32_e64": 15,
+            "v_cmp_eq_u32_e32": 1,
+            "v_lshlrev_b32_e32": 16,
+            "ds_read_b32": 16,
+            "s_lshl_b32": 1,
+            "s_waitcnt": 3,
+            "v_cndmask_b32_e64": 16,
+            "s_cmpk_lt_u32": 1,
+            "s_mov_b32": 1,
+            "v_add_f32_e32": 16,
+            "s_barrier": 2,
+            "ds_write2st64_b32": 8,
+            "s_cbranch_scc1": 1
+          }
+        }
+      ]
+    },
+    "ifwht_1024": {
+      "whole_function": {
+        "SMEM": 3,
+        "SALU": 77,
+        "WAIT": 63,
+        "VALU": 584,
+        "VMEM_ld": 8,
+        "LDS": 82,
+        "BR": 8,
+        "VMEM_st": 4
+      },
+      "backedge_spans": []
+    },
+    "ifwht_4096": {
+      "whole_function": {
+        "SMEM": 3,
+        "SALU": 218,
+        "WAIT": 37,
+        "VALU": 1750,
+        "VMEM_ld": 32,
+        "LDS": 56,
+        "BR": 33,
+        "VMEM_st": 16
+      },
+      "backedge_spans": [
+        {
+          "header": ".LBB6_1",
+          "backedge_line": 240,
+          "span_start_line": 103,
+          "counts": {
+            "VALU": 96,
+            "LDS": 32,
+            "SALU": 5,
+            "WAIT": 3,
+            "BR": 1
+          },
+          "opcodes": {
+            "v_and_b32_e32": 16,
+            "ds_read2st64_b32": 8,
+            "v_xor_b32_e32": 16,
+            "v_cmp_eq_u32_e32": 1,
+            "v_cmp_eq_u32_e64": 15,
+            "v_lshlrev_b32_e32": 16,
+            "ds_read_b32": 16,
+            "s_lshl_b32": 1,
+            "s_waitcnt": 3,
+            "v_cndmask_b32_e64": 16,
+            "s_cmpk_lt_u32": 1,
+            "s_mov_b32": 1,
+            "v_add_f32_e32": 16,
+            "s_barrier": 2,
+            "ds_write2st64_b32": 8,
+            "s_cbranch_scc1": 1
+          }
+        }
+      ]
+    },
+    "f32_gate": {
+      "whole_function": {
+        "SMEM": 3,
+        "WAIT": 17,
+        "SALU": 33,
+        "BR": 10,
+        "VALU": 34,
+        "VMEM_ld": 2,
+        "LDS": 15,
+        "VMEM_st": 1
+      },
+      "backedge_spans": [
+        {
+          "header": ".LBB8_3",
+          "backedge_line": 45,
+          "span_start_line": 33,
+          "counts": {
+            "VALU": 6,
+            "VMEM_ld": 2,
+            "SALU": 2,
+            "WAIT": 1,
+            "BR": 1
+          },
+          "opcodes": {
+            "v_lshl_b64": 1,
+            "v_add_i32_e32": 2,
+            "v_addc_u32_e32": 1,
+            "buffer_load_dword": 2,
+            "v_cmp_le_u32_e32": 1,
+            "s_or_b64": 1,
+            "s_waitcnt": 1,
+            "v_mac_f32_e32": 1,
+            "s_andn2_b64": 1,
+            "s_cbranch_execnz": 1
+          }
+        }
+      ]
+    }
+  },
+  "non_entry_functions": [
+    "__clang_ocl_kern_imp_f32_gate",
+    "__clang_ocl_kern_imp_fwht_1024",
+    "__clang_ocl_kern_imp_fwht_4096",
+    "__clang_ocl_kern_imp_ifwht_1024",
+    "__clang_ocl_kern_imp_ifwht_4096"
+  ]
+}

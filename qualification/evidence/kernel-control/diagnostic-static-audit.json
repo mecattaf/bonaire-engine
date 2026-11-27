@@ -2,9 +2,9 @@
   "schema_version": 1,
   "evidence_location": "lab-static",
   "status": "builds",
-  "bundle_sha256": "48414c7ceddef9ac7bc4377df8552de37f0c6e69fa5251b42030d547d835f8c1",
-  "source_sha256": "9a3fbbabd7f1a30d7fad7ee649f1903a3f8664f747c413eaf3d3ff4c29f4481b",
-  "assembly_sha256": "d221e17045fb0d2a7cd49394c37ba60acc58b78a2b7a344cfa499d35e3c27820",
+  "bundle_sha256": "fcabd3b377c3dcdda3be23233270d5dc0b63cac4267a0181468c971459c877a5",
+  "source_sha256": "07f5d70a3ff696276a4a9b18ee6731bb2fe48f67f18617e8ee8857c89902c03b",
+  "assembly_sha256": "8c0568d20d580e1f7eceb1d2afd87ef2c22893554ed49fceed81d583837b0b61",
   "clock_chain": {
     "dependent_adds_per_loop": 64,
     "one_dependent_vector_register": true,
@@ -13,7 +13,7 @@
     "cycle_latency_is_hardware_assumption": true
   },
   "checksum": {
-    "algorithm": "sum32-xor32-v1",
+    "algorithm": "mix-sum32-xor32-v1",
     "required_groups": 64,
     "required_local_dims": [
       256,

@@ -35,7 +35,7 @@
         "-S",
         "/tmp/bonaire-engine/kernels/diagnostic/diag.cl",
         "-o",
-        "/tmp/bonaire-engine/artifacts/diag-kernels/kernels.s"
+        "/tmp/bonaire-diag-final/kernels.s"
       ],
       [
         "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
@@ -60,7 +60,7 @@
         "-c",
         "/tmp/bonaire-engine/kernels/diagnostic/diag.cl",
         "-o",
-        "/tmp/bonaire-engine/artifacts/diag-kernels/kernels.o"
+        "/tmp/bonaire-diag-final/kernels.o"
       ]
     ]
   },
@@ -111,7 +111,7 @@
       "wavefront_size": 64,
       "sgpr_count": 16,
       "vgpr_count": 9,
-      "interface": "memory.checksum/u32/u32.sum32-xor32-v1",
+      "interface": "memory.checksum/u32/u32.mix-sum32-xor32-v1",
       "status": "builds"
     },
     {

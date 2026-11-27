@@ -1,0 +1,56 @@
+{
+  "kind": "static-whole-function-counts",
+  "note": "Not weighted by loop trip counts.",
+  "kernels": {
+    "norm_f32": {
+      "SMEM": 1,
+      "VALU": 37,
+      "SALU": 82,
+      "VMEM": 4,
+      "LDS": 19
+    },
+    "__clang_ocl_kern_imp_norm_f32": {
+      "SALU": 91,
+      "VALU": 44,
+      "VMEM": 4,
+      "SMEM": 3,
+      "LDS": 19
+    },
+    "sum128_f32": {
+      "SMEM": 1,
+      "SALU": 46,
+      "VALU": 23,
+      "VMEM": 3,
+      "LDS": 15
+    },
+    "__clang_ocl_kern_imp_sum128_f32": {
+      "SALU": 59,
+      "VALU": 23,
+      "VMEM": 3,
+      "SMEM": 3,
+      "LDS": 15
+    },
+    "silu_mul_f32": {
+      "SMEM": 3,
+      "SALU": 13,
+      "VALU": 10,
+      "VMEM": 3
+    },
+    "__clang_ocl_kern_imp_silu_mul_f32": {
+      "SALU": 13,
+      "VALU": 17,
+      "VMEM": 3
+    },
+    "residual_f32": {
+      "SMEM": 2,
+      "SALU": 12,
+      "VALU": 5,
+      "VMEM": 3
+    },
+    "__clang_ocl_kern_imp_residual_f32": {
+      "SALU": 12,
+      "VALU": 10,
+      "VMEM": 3
+    }
+  }
+}

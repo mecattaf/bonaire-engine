@@ -1,0 +1,346 @@
+{
+  "schema_version": 1,
+  "kind": "static-backedge-span-counts",
+  "assembly_sha256": "8f791506c92cae85996e7406cb3dc7ff8e9006c3328b306b1085d7de37157f23",
+  "source_sha256": "ac670cd9394d97fe9f0ad8d74e049a68f97cc607c457c44efddf45cdf4276e54",
+  "bundle_sha256": "51cd334a1b7fde6df3b036d42e1f50a472d924ef29612faf791ae7c1f7574ead",
+  "compiler": {
+    "version": "clang version 21.1.8",
+    "executable": "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
+    "executable_sha256": "d7ac76f0c6bf05109d918cadd3b8e813ba19463290e3f88c622c6a09dfbbb4c9",
+    "target": "bonaire",
+    "commands": [
+      [
+        "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
+        "-x",
+        "cl",
+        "-cl-std=CL1.2",
+        "-cl-no-stdinc",
+        "-target",
+        "amdgcn-amd-amdhsa",
+        "-mcpu=bonaire",
+        "-nogpulib",
+        "-O3",
+        "-ffast-math",
+        "-Xclang",
+        "-target-feature",
+        "-Xclang",
+        "-flat-for-global",
+        "-Xclang",
+        "-target-feature",
+        "-Xclang",
+        "-enable-ds128",
+        "-S",
+        "/tmp/bonaire-kernel-codec/kernels/attn/f16.cl",
+        "-o",
+        "/tmp/bonaire-kernel-codec/artifacts/attn-f16/kernels.s"
+      ],
+      [
+        "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
+        "-x",
+        "cl",
+        "-cl-std=CL1.2",
+        "-cl-no-stdinc",
+        "-target",
+        "amdgcn-amd-amdhsa",
+        "-mcpu=bonaire",
+        "-nogpulib",
+        "-O3",
+        "-ffast-math",
+        "-Xclang",
+        "-target-feature",
+        "-Xclang",
+        "-flat-for-global",
+        "-Xclang",
+        "-target-feature",
+        "-Xclang",
+        "-enable-ds128",
+        "-c",
+        "/tmp/bonaire-kernel-codec/kernels/attn/f16.cl",
+        "-o",
+        "/tmp/bonaire-kernel-codec/artifacts/attn-f16/kernels.o"
+      ]
+    ]
+  },
+  "limitation": "Lexical span counts. Not dynamic cycles or throughput; nested spans may overlap.",
+  "kernels": {
+    "attn_part_f16_r4": {
+      "whole_function": {
+        "SMEM": 3,
+        "VALU": 95,
+        "SALU": 63,
+        "WAIT": 22,
+        "BR": 10,
+        "VMEM_ld": 6,
+        "LDS": 20,
+        "VMEM_st": 5
+      },
+      "backedge_spans": [
+        {
+          "header": ".LBB0_2",
+          "backedge_line": 212,
+          "span_start_line": 90,
+          "counts": {
+            "VMEM_ld": 2,
+            "SALU": 24,
+            "WAIT": 21,
+            "VALU": 34,
+            "LDS": 20,
+            "BR": 8
+          },
+          "opcodes": {
+            "buffer_load_ushort": 2,
+            "s_mov_b64": 1,
+            "s_waitcnt": 21,
+            "v_cvt_f32_f16_e32": 2,
+            "ds_write_b32": 9,
+            "s_barrier": 9,
+            "ds_read2st64_b32": 4,
+            "v_mul_f32_e32": 8,
+            "v_mac_f32_e32": 8,
+            "s_and_saveexec_b64": 6,
+            "s_cbranch_execz": 6,
+            "ds_read2_b32": 6,
+            "v_add_f32_e32": 6,
+            "s_or_b64": 6,
+            "ds_read_b32": 1,
+            "s_add_i32": 1,
+            "v_add_i32_e64": 1,
+            "v_max_f32_e32": 1,
+            "v_sub_f32_e32": 1,
+            "v_mad_f32": 1,
+            "v_exp_f32_e32": 2,
+            "s_cmp_ge_u32": 1,
+            "v_mov_b32_e32": 3,
+            "v_addc_u32_e64": 1,
+            "s_cbranch_scc1": 1,
+            "s_branch": 1
+          }
+        }
+      ]
+    },
+    "attn_part_f16_r6": {
+      "whole_function": {
+        "SMEM": 3,
+        "VALU": 199,
+        "WAIT": 31,
+        "SALU": 112,
+        "VMEM_ld": 10,
+        "BR": 24,
+        "LDS": 34,
+        "VMEM_st": 11
+      },
+      "backedge_spans": [
+        {
+          "header": ".LBB2_10",
+          "backedge_line": 364,
+          "span_start_line": 155,
+          "counts": {
+            "VMEM_ld": 2,
+            "SALU": 34,
+            "WAIT": 28,
+            "VALU": 73,
+            "LDS": 34,
+            "BR": 15
+          },
+          "opcodes": {
+            "buffer_load_ushort": 2,
+            "s_mov_b64": 1,
+            "s_waitcnt": 28,
+            "v_cvt_f32_f16_e32": 2,
+            "ds_write_b32": 16,
+            "s_barrier": 9,
+            "ds_read2st64_b32": 4,
+            "v_mul_f32_e32": 16,
+            "v_mac_f32_e32": 14,
+            "s_and_saveexec_b64": 8,
+            "s_or_b64": 8,
+            "s_cbranch_execz": 13,
+            "ds_read2_b32": 12,
+            "v_add_f32_e32": 12,
+            "s_and_b64": 6,
+            "v_add_i32_e32": 6,
+            "v_or_b32_e32": 1,
+            "ds_read_b32": 2,
+            "v_mov_b32_e32": 5,
+            "v_max_f32_e32": 2,
+            "v_sub_f32_e32": 2,
+            "v_mad_f32": 4,
+            "v_exp_f32_e32": 4,
+            "v_cndmask_b32_e64": 4,
+            "s_add_i32": 1,
+            "s_cmp_ge_u32": 1,
+            "v_addc_u32_e32": 1,
+            "s_cbranch_scc1": 1,
+            "s_branch": 1
+          }
+        }
+      ]
+    },
+    "attn_merge_f16": {
+      "whole_function": {
+        "SMEM": 3,
+        "SALU": 41,
+        "WAIT": 7,
+        "BR": 8,
+        "VALU": 47,
+        "VMEM_ld": 4,
+        "VMEM_st": 4
+      },
+      "backedge_spans": [
+        {
+          "header": ".LBB4_2",
+          "backedge_line": 27,
+          "span_start_line": 19,
+          "counts": {
+            "SMEM": 1,
+            "SALU": 4,
+            "WAIT": 1,
+            "VALU": 1,
+            "BR": 1
+          },
+          "opcodes": {
+            "s_load_dword": 1,
+            "s_add_u32": 1,
+            "s_addc_u32": 1,
+            "s_add_i32": 1,
+            "s_cmp_eq_u32": 1,
+            "s_waitcnt": 1,
+            "v_max_f32_e32": 1,
+            "s_cbranch_scc0": 1
+          }
+        },
+        {
+          "header": ".LBB4_5",
+          "backedge_line": 83,
+          "span_start_line": 58,
+          "counts": {
+            "VMEM_ld": 4,
+            "SMEM": 1,
+            "SALU": 4,
+            "VALU": 10,
+            "WAIT": 5,
+            "BR": 1
+          },
+          "opcodes": {
+            "buffer_load_dword": 4,
+            "s_load_dwordx2": 1,
+            "s_add_u32": 1,
+            "v_add_i32_e32": 1,
+            "s_addc_u32": 1,
+            "s_waitcnt": 5,
+            "v_sub_f32_e32": 1,
+            "v_mul_f32_e32": 1,
+            "v_exp_f32_e32": 1,
+            "s_add_i32": 1,
+            "v_addc_u32_e32": 1,
+            "s_cmp_eq_u32": 1,
+            "v_mac_f32_e32": 5,
+            "s_cbranch_scc0": 1
+          }
+        },
+        {
+          "header": ".LBB4_4",
+          "backedge_line": 123,
+          "span_start_line": 31,
+          "counts": {
+            "SALU": 25,
+            "VALU": 45,
+            "VMEM_ld": 4,
+            "SMEM": 1,
+            "WAIT": 5,
+            "BR": 3,
+            "VMEM_st": 4
+          },
+          "opcodes": {
+            "s_mov_b32": 9,
+            "s_lshl_b64": 5,
+            "s_add_u32": 3,
+            "s_addc_u32": 3,
+            "v_mov_b32_e32": 22,
+            "v_lshlrev_b32_e32": 1,
+            "v_add_i32_e32": 4,
+            "v_addc_u32_e32": 4,
+            "buffer_load_dword": 4,
+            "s_load_dwordx2": 1,
+            "s_waitcnt": 5,
+            "v_sub_f32_e32": 1,
+            "v_mul_f32_e32": 5,
+            "v_exp_f32_e32": 1,
+            "s_add_i32": 1,
+            "s_cmp_eq_u32": 1,
+            "v_mac_f32_e32": 5,
+            "s_cbranch_scc0": 1,
+            "s_branch": 1,
+            "v_rcp_f32_e32": 1,
+            "v_lshl_b64": 1,
+            "s_mov_b64": 1,
+            "buffer_store_dword": 4,
+            "s_endpgm": 1,
+            "s_and_b64": 1,
+            "s_cbranch_vccnz": 1
+          }
+        },
+        {
+          "header": ".LBB4_7",
+          "backedge_line": 131,
+          "span_start_line": 88,
+          "counts": {
+            "SALU": 7,
+            "VALU": 21,
+            "VMEM_st": 4,
+            "BR": 2
+          },
+          "opcodes": {
+            "s_mov_b32": 3,
+            "v_mov_b32_e32": 11,
+            "s_lshl_b64": 1,
+            "v_add_i32_e32": 2,
+            "v_rcp_f32_e32": 1,
+            "v_addc_u32_e32": 2,
+            "v_lshl_b64": 1,
+            "v_mul_f32_e32": 4,
+            "s_mov_b64": 1,
+            "buffer_store_dword": 4,
+            "s_endpgm": 1,
+            "s_and_b64": 1,
+            "s_cbranch_vccnz": 1,
+            "s_cbranch_execnz": 1
+          }
+        },
+        {
+          "header": ".LBB4_8",
+          "backedge_line": 132,
+          "span_start_line": 100,
+          "counts": {
+            "VALU": 12,
+            "SALU": 5,
+            "VMEM_st": 4,
+            "BR": 3
+          },
+          "opcodes": {
+            "v_mov_b32_e32": 2,
+            "v_add_i32_e32": 2,
+            "v_rcp_f32_e32": 1,
+            "v_addc_u32_e32": 2,
+            "v_lshl_b64": 1,
+            "s_mov_b32": 2,
+            "v_mul_f32_e32": 4,
+            "s_mov_b64": 1,
+            "buffer_store_dword": 4,
+            "s_endpgm": 1,
+            "s_and_b64": 1,
+            "s_cbranch_vccnz": 1,
+            "s_cbranch_execnz": 1,
+            "s_branch": 1
+          }
+        }
+      ]
+    }
+  },
+  "non_entry_functions": [
+    "__clang_ocl_kern_imp_attn_merge_f16",
+    "__clang_ocl_kern_imp_attn_part_f16_r4",
+    "__clang_ocl_kern_imp_attn_part_f16_r6"
+  ]
+}

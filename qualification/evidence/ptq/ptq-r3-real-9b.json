@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "gate": "B3-R3-real-tensors",
+  "status": "pass",
+  "evidence_location": "gfx1151-wave64-lab",
+  "source": {
+    "repo": "prism-ml/Ternary-Bonsai-2-9B-gguf",
+    "revision": "82265ccc78ddaac4700286a35e9badcc32376dd9",
+    "file": "Ternary-Bonsai-2-9B-PTQ1_0.gguf",
+    "published_sha256": "3561df7ac7d26a71ffa991ac2db740b10841c3a350aa2676ccd3ff5d428b4e8b",
+    "published_file_bytes": 1997486976,
+    "whole_file_digest_verified": false
+  },
+  "source_sha256": "775b4017efe905e9a40e6c7772c17cd962c367802542d5800bcc56b06ac9bce7",
+  "module_sha256": "dd18209071a2150f4e6791d2822efc86b3ec88e425381edc8f0ce3f7069e4af9",
+  "cases": [
+    {
+      "kernel": "ta_mv",
+      "rows": 4096,
+      "columns": 12288,
+      "scale_bits": null,
+      "nmse": 1.0274265434807625e-13,
+      "max_abs_error": 9.128859783658072e-07,
+      "pass_gate": true,
+      "tensor": "blk.0.ffn_down.weight",
+      "tensor_sha256": "fc95bd094c1a687d7208c4a41a137409bcf7fe59cde44dc6b7c4d9dca682a6cc",
+      "codec": "PTQ1_0"
+    },
+    {
+      "kernel": "ta2_mv",
+      "rows": 4096,
+      "columns": 12288,
+      "scale_bits": null,
+      "nmse": 2.1232274148126804e-11,
+      "max_abs_error": 1.098112384934069e-05,
+      "pass_gate": true,
+      "tensor": "blk.0.ffn_down.weight",
+      "tensor_sha256": "fc95bd094c1a687d7208c4a41a137409bcf7fe59cde44dc6b7c4d9dca682a6cc",
+      "codec": "PTQ1_0"
+    },
+    {
+      "kernel": "tb_mv",
+      "rows": 4096,
+      "columns": 12288,
+      "scale_bits": null,
+      "nmse": 3.7718958309835755e-14,
+      "max_abs_error": 2.1156094165419859e-07,
+      "pass_gate": true,
+      "tensor": "blk.0.ffn_down.weight",
+      "tensor_sha256": "fc95bd094c1a687d7208c4a41a137409bcf7fe59cde44dc6b7c4d9dca682a6cc",
+      "codec": "PTQ1_0"
+    },
+    {
+      "kernel": "ta_mv",
+      "rows": 8192,
+      "columns": 4096,
+      "scale_bits": null,
+      "nmse": 8.582068086673239e-14,
+      "max_abs_error": 9.788723058790083e-07,
+      "pass_gate": true,
+      "tensor": "blk.0.attn_qkv.weight",
+      "tensor_sha256": "0b5966b9775871658a8fd0dd9edc0488785cd4f6506fd3f19c1112cf12bccef3",
+      "codec": "PTQ1_0"
+    },
+    {
+      "kernel": "ta2_mv",
+      "rows": 8192,
+      "columns": 4096,
+      "scale_bits": null,
+      "nmse": 1.8748075015170095e-11,
+      "max_abs_error": 1.7330347399813206e-05,
+      "pass_gate": true,
+      "tensor": "blk.0.attn_qkv.weight",
+      "tensor_sha256": "0b5966b9775871658a8fd0dd9edc0488785cd4f6506fd3f19c1112cf12bccef3",
+      "codec": "PTQ1_0"
+    },
+    {
+      "kernel": "tb_mv",
+      "rows": 8192,
+      "columns": 4096,
+      "scale_bits": null,
+      "nmse": 3.9550903677867173e-14,
+      "max_abs_error": 2.5158837502203824e-07,
+      "pass_gate": true,
+      "tensor": "blk.0.attn_qkv.weight",
+      "tensor_sha256": "0b5966b9775871658a8fd0dd9edc0488785cd4f6506fd3f19c1112cf12bccef3",
+      "codec": "PTQ1_0"
+    }
+  ]
+}

@@ -51,6 +51,21 @@ class ResultTests(unittest.TestCase):
             args=self.setup_case(Path(temp))
             with patch.object(run,"exchange",side_effect=grw1.Unsupported("fixture")): self.assertEqual(run.run(args),30)
             self.assertEqual(json.loads((args.out/"run.json").read_text())["gate_verdict"],"unsupported")
+    def test_profile_disconnect_keeps_partial_csv(self):
+        with tempfile.TemporaryDirectory() as temp:
+            args=self.setup_case(Path(temp));args.mode="profile"
+            row={"kernel":"copy_f32","layer":-1,"position":0,"position_count":0,"phase":"state-copy",
+                 "submission":1,"dispatch":0,"groups":[1,1,1],"local":[256,1,1],
+                 "start_ticks":100,"end_ticks":120,"tick_hz":100000000,"calibrated":False}
+            def fail(*a,**kw):
+                response=grw1.Response(dispatch_sink=kw["dispatch_sink"])
+                response.ingest(("x "+json.dumps(row)+"\n").encode())
+                raise http.client.RemoteDisconnected("fixture after first dispatch")
+            with patch.object(run,"exchange",side_effect=fail):self.assertEqual(run.run(args),20)
+            import csv
+            with (args.out/"dispatch.short.csv").open() as f:records=list(csv.DictReader(f))
+            self.assertEqual(len(records),1);self.assertEqual(records[0]["kernel"],"copy_f32")
+            self.assertEqual(json.loads((args.out/"run.json").read_text())["exit_code"],20)
     def test_governor_exit_code(self):
         with tempfile.TemporaryDirectory() as temp:
             args=self.setup_case(Path(temp))
@@ -118,5 +133,18 @@ class ResultTests(unittest.TestCase):
                 "unit":dict.fromkeys(results.UNIT_FIELDS),"artifacts":dict.fromkeys(results.ARTIFACT_FIELDS),
                 "settings":dict.fromkeys(results.SETTING_FIELDS),"serial_number":"fixture"}
         with self.assertRaises(results.ResultError): results.validate_run(record)
+    def test_passed_gate_requires_nonblank_strings_and_positive_cu(self):
+        record={"schema_version":1,"platform":"linux","probe":"selftest","exit_code":0,
+                "gate_verdict":"probe_pass","provenance":"console","passed_gate":True,
+                "unit":{key:"observed" for key in results.UNIT_FIELDS},
+                "artifacts":dict.fromkeys(results.ARTIFACT_FIELDS),"settings":dict.fromkeys(results.SETTING_FIELDS)}
+        record["unit"].update(boot_config="V",active_cu_number=18)
+        results.validate_run(record)
+        for key in results.UNIT_FIELDS:
+            original=record["unit"][key]
+            for value in ((0,-1,True,"18",None) if key=="active_cu_number" else (""," \t",None,17)):
+                record["unit"][key]=value
+                with self.subTest(key=key,value=value),self.assertRaises(results.ResultError):results.validate_run(record)
+            record["unit"][key]=original
 
 if __name__=="__main__": unittest.main()

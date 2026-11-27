@@ -125,6 +125,7 @@ class Elf:
         typ, machine = struct.unpack_from('<HH', data, 16)
         if typ != 1 or machine != 224:
             raise ValueError('expected AMDGPU ET_REL')
+        self.flags = struct.unpack_from('<I', data, 48)[0]
         shoff = struct.unpack_from('<Q', data, 40)[0]
         entsize, n, names_index = struct.unpack_from('<HHH', data, 58)
         if entsize != 64 or not n or names_index >= n:
@@ -189,6 +190,11 @@ class Elf:
         return strings[off:end].decode('ascii')
 
     def export(self) -> tuple[Bundle, dict]:
+        # LLVM 21.1.8 llvm/BinaryFormat/ELF.h: EF_AMDGPU_MACH mask=0xff,
+        # EF_AMDGPU_MACH_AMDGCN_GFX704=0x26. Never label retargeted RDNA
+        # resources/instructions as a Bonaire PKRN bundle.
+        if self.flags & 0xff != 0x26:
+            raise ValueError('Bonaire PKRN export requires ELF gfx704 (0x26)')
         if '.text' not in self.section_names:
             raise ValueError('ELF missing .text')
         text_index = self.section_names.index('.text')

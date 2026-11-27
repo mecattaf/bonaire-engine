@@ -100,11 +100,14 @@ def make_z(x):
     return z
 
 
-def ptq_case(hip,rows,columns,metadata,scale_bits=0x3400):
+def ptq_case(hip,rows,columns,metadata,scale_bits=0x3400,raw_input=None):
     rng=np.random.default_rng(rows+columns)
     nb=columns//128
-    raw=rng.integers(0,256,(rows*nb,28),dtype=np.uint8)
-    raw[:,26]=scale_bits&255;raw[:,27]=scale_bits>>8
+    if raw_input is None:
+        raw=rng.integers(0,256,(rows*nb,28),dtype=np.uint8)
+        raw[:,26]=scale_bits&255;raw[:,27]=scale_bits>>8
+    else:
+        raw=np.frombuffer(raw_input,dtype=np.uint8).reshape(rows*nb,28)
     x=rng.uniform(-1,1,(nb,128)).astype(np.float32)
     z=make_z(x)
     xsum=x.sum(axis=1,dtype=np.float32)
@@ -134,7 +137,7 @@ def ptq_case(hip,rows,columns,metadata,scale_bits=0x3400):
         hip.read(output,actual)
         delta=actual.astype(np.float64)-reference
         nmse=float(np.sum(delta*delta)/max(np.sum(reference*reference),1e-30))
-        cases.append(dict(kernel=name,rows=rows,columns=columns,scale_bits=scale_bits,nmse=nmse,
+        cases.append(dict(kernel=name,rows=rows,columns=columns,scale_bits=scale_bits if raw_input is None else None,nmse=nmse,
                           max_abs_error=float(np.max(np.abs(delta))),pass_gate=nmse<=1e-7))
     hip.release_buffers()
     return cases

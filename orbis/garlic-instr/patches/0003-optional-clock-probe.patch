@@ -1,0 +1,216 @@
+diff --git a/chat/api_run.inc b/chat/api_run.inc
+index 37d714a..f0e36e4 100644
+--- a/chat/api_run.inc
++++ b/chat/api_run.inc
+@@ -333,6 +333,13 @@ static void api_raw_job(ApiJob* job) {
+ #else
+     if (garlic_instr_begin(&ir,fd,eng.max_seq,0,profile_words)) { engine_instr_profile_close(&eng); return; }
+ #endif
++    if (engine_instr_clocks(&eng,"before")) {
++        snprintf(line,sizeof(line),"e %s\n",eng.error);raw_line(fd,line);
++#ifdef GARLIC_SPEC
++        spec_kmax(instr_old_k);
++#endif
++        garlic_instr_end();engine_instr_profile_close(&eng);return;
++    }
+     if (ir.flags & (GI_MTP_OFF|GI_MTP_ON)) raw_invalidate();
+     // how much of the prompt the engine has read already
+     int start = 0;
+@@ -487,6 +494,7 @@ static void api_raw_job(ApiJob* job) {
+     }
+     sb_free(&out);
+     double dt = now() - t1;
++    if (!error && engine_instr_clocks(&eng,"after")) error=1;
+ #ifdef GARLIC_SERVER
+     sv.generated_n = produced;
+     sv.last_tok_s = dt > 0 ? (float)(produced / dt) : 0.0f;
+diff --git a/chat/engine.c b/chat/engine.c
+index d2015b2..f6402ea 100644
+--- a/chat/engine.c
++++ b/chat/engine.c
+@@ -10,6 +10,7 @@
+ #include "engine.h"
+ #include "garlic_instr.h"
+ #include "garlic_instr_inputs.h"
++#include "garlic_instr_hash.h"
+ 
+ #include <fcntl.h>
+ #include <math.h>
+@@ -1102,7 +1103,7 @@ static int submit_go(Engine* e) {
+         return -1;
+     }
+     sceGnmSubmitDone();
+-    if (garlic_instr_flags() & GI_PROFILE) e->instr_profile_pending=1;
++    if (garlic_instr_flags() & (GI_PROFILE|GI_CLOCKS)) e->instr_profile_pending=1;
+     e->submit_tsc = sceKernelReadTsc();
+     return 0;
+ }
+@@ -1933,5 +1934,7 @@ void engine_instr_profile_close(Engine* e) {
+         e->next=e->instr_profile_top; e->instr_profile_va=0;
+     }
+ }
++
++int engine_instr_export_inputs(Engine* e) { return garlic_instr_export_tuning(e); }
+ 
+-int engine_instr_export_inputs(Engine* e) { return garlic_instr_export_tuning(e); }
++#include "engine_instr_clocks.inc"
+diff --git a/chat/engine.h b/chat/engine.h
+index 0d2a1e3..415f50c 100644
+--- a/chat/engine.h
++++ b/chat/engine.h
+@@ -315,6 +315,7 @@ int engine_instr_profile_idle(const Engine* e);
+ volatile uint64_t* engine_instr_profile_open(Engine* e);
+ void engine_instr_profile_close(Engine* e);
+ int engine_instr_export_inputs(Engine* e);
++int engine_instr_clocks(Engine* e,const char* phase);
+ float spec_theta(float theta);   // the draft's stop threshold (theta < 0 keeps it); returns the old one
+ 
+ #endif
+diff --git a/chat/engine_instr_clocks.inc b/chat/engine_instr_clocks.inc
+new file mode 100644
+index 0000000..0bf9c9c
+--- /dev/null
++++ b/chat/engine_instr_clocks.inc
+@@ -0,0 +1,72 @@
++/* SPDX-License-Identifier: GPL-3.0-only
++ * Optional diagnostic bundle; never replaces the primary control kernels.
++ * This source is included after the original engine's dispatch helpers.
++ */
++#define GI_DIAG_SHA "fcabd3b377c3dcdda3be23233270d5dc0b63cac4267a0181468c971459c877a5"
++#ifndef GI_DIAG_PATH
++#define GI_DIAG_PATH "/data/garlic_instr/diagnostic-kernels.bin"
++#endif
++int engine_instr_clocks(Engine* e,const char* phase) {
++    if (!(garlic_instr_flags() & GI_CLOCKS)) return 0;
++    if (e->instr_profile_pending) { fail(e,"pending GPU work before clock probe");return -1; }
++    const char* path=GI_DIAG_PATH;
++    char hash[65];
++    if (bnr_sha256_file(path,hash) || strcmp(hash,GI_DIAG_SHA)) {
++        fail(e,"unsupported pinned diagnostic-kernels.bin missing or hash mismatch");return -1;
++    }
++    size_t bytes=0;uint8_t* data=read_file(path,&bytes);
++    /* The whole file hash pins all offsets, code and descriptors. Recheck the
++     * bytes actually loaded as well, so a file replacement cannot bypass it. */
++    unsigned char digest[32];bnr_sha256 h;char actual[65];
++    if (!data) { fail(e,"cannot read diagnostic bundle");return -1; }
++    bnr_sha256_init(&h);bnr_sha256_update(&h,data,bytes);bnr_sha256_final(&h,digest);bnr_sha256_hex(digest,actual);
++    if (strcmp(actual,GI_DIAG_SHA) || bytes<12 || memcmp(data,"PKRN",4)) {
++        free(data);fail(e,"diagnostic bundle changed while loading");return -1;
++    }
++    uint32_t n=garlic_instr_u32(data+4),text_bytes=garlic_instr_u32(data+8);
++    if (n!=3 || text_bytes!=3668 || bytes!=12ull+n*52ull+text_bytes) {
++        free(data);fail(e,"diagnostic bundle layout mismatch");return -1;
++    }
++    const uint8_t* record=NULL;
++    for (uint32_t i=0;i<n;i++) if (!memcmp(data+12+i*52,"clock_chain\0",12)) record=data+12+i*52;
++    if (!record || garlic_instr_u32(record+32)!=2304 || garlic_instr_u32(record+36)!=11272257 ||
++        garlic_instr_u32(record+40)!=140 || garlic_instr_u32(record+44)!=6 || garlic_instr_u32(record+48)!=4) {
++        free(data);fail(e,"clock_chain ABI mismatch");return -1;
++    }
++    uint64_t top=e->next,text=gpu_alloc(e,text_bytes),arg=gpu_alloc(e,256),out=gpu_alloc(e,256);
++    if (!text || !arg || !out) { e->next=top;free(data);fail(e,"unsupported clock scratch unavailable");return -1; }
++    memcpy((void*)(uintptr_t)text,data+12+n*52,text_bytes);free(data);
++    GpuKernel k={0};strcpy(k.name,"clock_chain");k.addr=text+2304;
++    k.rsrc1=11272257;k.rsrc2=140;k.user_sgprs=6;k.kernarg_sgpr=4;
++    const uint32_t loops[3]={32768,65536,131072};
++    uint64_t wall[3]={0},start[3]={0},end[3]={0},sa[3]={0},sb[3]={0};
++    unsigned complete=0;int status=-1;
++    garlic_instr_clock_mode(1);
++    for (unsigned i=0;i<3;i++) {
++        memset((void*)(uintptr_t)out,0,256);memset((void*)(uintptr_t)arg,0,256);
++        memcpy((void*)(uintptr_t)arg,&out,8);memcpy((void*)(uintptr_t)(arg+8),loops+i,4);
++        begin(e);dispatch(e,&k,arg,1,64);
++        uint64_t before=sceKernelReadTsc();
++        if (submit(e)) goto done;
++        uint64_t after=sceKernelReadTsc();
++        volatile uint64_t* values=(volatile uint64_t*)(uintptr_t)out;
++        start[i]=e->stamps[0];end[i]=e->stamps[1];sa[i]=values[0];sb[i]=values[1];
++        if (!e->tsc_freq || after<=before || end[i]<=start[i] || sb[i]<=sa[i] || values[2]!=(uint64_t)loops[i]*64) {
++            fail(e,"clock probe result/counter mismatch");goto done;
++        }
++        wall[i]=(uint64_t)((double)(after-before)*1e9/(double)e->tsc_freq);
++        complete++;
++        if (!i && wall[i]>250000000ull) { fail(e,"clock pilot exceeded conservative work envelope");goto done; }
++    }
++    if (wall[2]<=wall[0] || end[2]-start[2]<=end[0]-start[0] || sb[2]-sa[2]<=sb[0]-sa[0]) {
++        fail(e,"clock probe slopes are not monotonic");goto done;
++    }
++    status=0;
++done:
++    garlic_instr_clock_mode(0);
++    /* A timed-out probe retains both code and output until the app is stopped.
++     * The shared pending flag blocks subsequent requests and scratch reuse. */
++    if (!e->instr_profile_pending) e->next=top;
++    if (status) return -1;
++    return garlic_instr_clock_event(phase,loops,start,end,wall,sa,sb,complete,e->tsc_freq);
++}
+diff --git a/chat/garlic_instr.c b/chat/garlic_instr.c
+index f73b0c5..6c29589 100644
+--- a/chat/garlic_instr.c
++++ b/chat/garlic_instr.c
+@@ -71,11 +71,12 @@ static int emit(const char *s) {
+     if (api_send(output_fd, s, strlen(s))) { io_error=1; return -1; }
+     return 0;
+ }
++static int clock_mode;
+ int garlic_instr_begin(const GarlicInstrRequest *r, int fd, uint32_t max_seq, int mtp_ready,
+                       volatile uint64_t *words) {
+     active=0; output_fd=fd; io_error=0; gpu_seconds=0; have_captured_position=0;
+     if (!(r->flags & GI_EXT)) return 0;
+-    if (r->flags & GI_CLOCKS) { emit("e unsupported SCLK probe is not implemented\n"); return -1; }
++    clock_mode=0;
+     if ((r->flags & GI_PROFILE) && (r->flags & (GI_DIGESTS|GI_FULL_ROWS))) {
+         emit("e unsupported profile and logit capture must use separate requests\n"); return -1;
+     }
+@@ -99,7 +100,7 @@ int garlic_instr_begin(const GarlicInstrRequest *r, int fd, uint32_t max_seq, in
+     const char *active_v_int8=(known_kernel && loaded_qwen35) ? (loaded_tq ? "false" : "true") : "null";
+     char line[2200], fw_text[32];
+     if (fw_available) snprintf(fw_text,sizeof(fw_text),"%u",fw); else strcpy(fw_text,"null");
+-    snprintf(line,sizeof(line), "i {\"protocol\":\"BGI1\",\"max_seq\":%u,\"run_key\":%u,\"capabilities\":[\"mtp_off\",%s\"no_stops\",\"digests\",\"full_rows\",\"profile\"],\"firmware\":%s,\"soc_temperature\":null,\"profile_capacity\":%u,\"tokens_per_submission\":%u,\"kv_codec\":%s,\"tq16_capable\":%s,\"tq_split_active\":%s,\"active_v_int8\":%s,\"eop_calibrated\":false,\"input_fixtures\":%s,\"artifacts\":{\"kernels_sha256\":\"%s\",\"model_idx_sha256\":\"%s\",\"mtp_idx_sha256\":\"%s\",\"weights_sha256\":\"%s\",\"mtp_weights_sha256\":\"%s\"}}\n",
++    snprintf(line,sizeof(line), "i {\"protocol\":\"BGI1\",\"max_seq\":%u,\"run_key\":%u,\"capabilities\":[\"mtp_off\",%s\"no_stops\",\"digests\",\"full_rows\",\"profile\",\"clocks\"],\"firmware\":%s,\"soc_temperature\":null,\"profile_capacity\":%u,\"tokens_per_submission\":%u,\"kv_codec\":%s,\"tq16_capable\":%s,\"tq_split_active\":%s,\"active_v_int8\":%s,\"eop_calibrated\":false,\"input_fixtures\":%s,\"artifacts\":{\"kernels_sha256\":\"%s\",\"model_idx_sha256\":\"%s\",\"mtp_idx_sha256\":\"%s\",\"weights_sha256\":\"%s\",\"mtp_weights_sha256\":\"%s\"}}\n",
+              max_seq,r->run_key,mtp_ready ? "\"mtp_on\"," : "",fw_text,GI_PROFILE_CAPACITY,submission_cap,kv,loaded_tq16?"true":"false",loaded_split?"true":"false",active_v_int8,garlic_instr_inputs_json(),hashes[0],hashes[1],hashes[2],hashes[3],hashes[4]);
+     if (emit(line)) { garlic_instr_end(); return -1; }
+     return 0;
+@@ -109,8 +110,9 @@ void garlic_instr_end(void) {
+     free(profile_records); profile_records=NULL; profile_words=NULL;
+     profile_count=0;
+ }
+-int garlic_instr_flags(void) { return active ? (int)request.flags : 0; }
+-void garlic_instr_gpu(double seconds) { if (active) gpu_seconds+=seconds; }
++int garlic_instr_flags(void) { return active ? (int)(clock_mode ? request.flags & ~GI_PROFILE : request.flags) : 0; }
++void garlic_instr_clock_mode(int value) { clock_mode=!!value; }
++void garlic_instr_gpu(double seconds) { if (active && !clock_mode) gpu_seconds+=seconds; }
+ int garlic_instr_row(uint32_t position, const float *logits, uint32_t vocab, const uint32_t *ids) {
+     if (!active || !(request.flags & GI_DIGESTS) || position < request.n-1 || position >= request.n+request.max_new-1) return 0;
+     if (!logits || vocab < 64 || (have_captured_position && position<=last_captured_position)) return -1;
+@@ -219,3 +221,17 @@ int garlic_instr_profile_flush(void) {
+     profile_count=0;
+     return 0;
+ }
++
++/* SPDX-License-Identifier: GPL-3.0-only */
++int garlic_instr_clock_event(const char* phase,const uint32_t loops[3],const uint64_t start[3],const uint64_t end[3],const uint64_t wall[3],const uint64_t sa[3],const uint64_t sb[3],unsigned complete,uint64_t tsc_hz) {
++    if (complete!=3 || (strcmp(phase,"before") && strcmp(phase,"after"))) return -1;
++    double eop_delta=(double)((end[2]-start[2])-(end[0]-start[0]));
++    double tick_hz=eop_delta*1e9/(double)(wall[2]-wall[0]);
++    double sclk=(double)((sb[2]-sa[2])-(sb[0]-sa[0]))*tick_hz/eop_delta/1e6;
++    double chain=(double)(loops[2]-loops[0])*64*4*tick_hz/eop_delta/1e6;
++    if (!(eop_delta>0) || !isfinite(tick_hz) || !isfinite(sclk) || !isfinite(chain)) return -1;
++    char line[2500];int n=snprintf(line,sizeof(line),"k {\"phase\":\"%s\",\"kernel\":\"clock_chain\",\"bundle_sha256\":\"fcabd3b377c3dcdda3be23233270d5dc0b63cac4267a0181468c971459c877a5\",\"wall_clock\":\"tsc_calibrated_at_startup\",\"tsc_hz\":%llu,\"eop_hz_candidate\":%.9g,\"sclk_counter_mhz_candidate\":%.9g,\"sclk_chain_mhz_candidate\":%.9g,\"calibrated\":false,\"mclk_qualified\":false,\"samples\":[",phase,(unsigned long long)tsc_hz,tick_hz,sclk,chain);
++    for(unsigned i=0;i<3;i++) n+=snprintf(line+n,sizeof(line)-(size_t)n,"%s{\"loops\":%u,\"dependent_adds\":%u,\"eop_start\":%llu,\"eop_end\":%llu,\"wall_ns\":%llu,\"s_memtime_start\":%llu,\"s_memtime_end\":%llu}",i?",":"",loops[i],loops[i]*64,(unsigned long long)start[i],(unsigned long long)end[i],(unsigned long long)wall[i],(unsigned long long)sa[i],(unsigned long long)sb[i]);
++    if (n<0 || (size_t)n+4>sizeof(line)) return -1;
++    strcpy(line+n,"]}\n");return emit(line);
++}
+diff --git a/chat/garlic_instr.h b/chat/garlic_instr.h
+index 1e9478a..3543742 100644
+--- a/chat/garlic_instr.h
++++ b/chat/garlic_instr.h
+@@ -26,6 +26,8 @@ uint32_t garlic_instr_u32(const uint8_t *p);
+ int garlic_instr_begin(const GarlicInstrRequest *r, int fd, uint32_t max_seq, int mtp_ready,
+                       volatile uint64_t *profile_words);
+ void garlic_instr_end(void);
++void garlic_instr_clock_mode(int value);
++int garlic_instr_clock_event(const char* phase,const uint32_t loops[3],const uint64_t start[3],const uint64_t end[3],const uint64_t wall[3],const uint64_t sa[3],const uint64_t sb[3],unsigned complete,uint64_t tsc_hz);
+ int garlic_instr_flags(void);
+ int garlic_instr_row(uint32_t position, const float *logits, uint32_t vocab, const uint32_t *ids);
+ void garlic_instr_gpu(double seconds);

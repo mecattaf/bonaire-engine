@@ -104,9 +104,17 @@ def run(args) -> int:
     validate_run(record)
     write_json(args.out / "run.json", record)
     code = EXIT_INFRA
+    dispatch_stream = None
+    dispatch_writer = None
     try:
+        if args.mode == "profile":
+            import csv
+            dispatch_stream = (args.out / ("dispatch.%s.csv" % args.case)).open("x", newline="")
+            dispatch_writer = csv.DictWriter(dispatch_stream, ["kernel", "layer", "position", "position_count", "phase", "submission", "dispatch", "groups", "local", "start_ticks", "end_ticks", "tick_hz", "calibrated"], extrasaction="ignore")
+            dispatch_writer.writeheader()
         start = time.monotonic()
-        response = exchange(args.url, request, args.timeout, os.environ.get("BONAIRE_BEARER"))
+        response = exchange(args.url, request, args.timeout, os.environ.get("BONAIRE_BEARER"),
+                            dispatch_sink=dispatch_writer.writerow if dispatch_writer else None)
         elapsed = time.monotonic() - start
         peer = (response.metadata or {}).get("artifacts", {})
         for key in ("kernels_sha256", "model_idx_sha256", "weights_sha256"):
@@ -155,10 +163,9 @@ def run(args) -> int:
             for row in response.digests:
                 stream.write(json.dumps(row, sort_keys=True, allow_nan=False) + "\n")
         if response.dispatches:
-            import csv
-            with (args.out / ("dispatch.%s.csv" % args.case)).open("x", newline="") as stream:
-                writer = csv.DictWriter(stream, ["kernel", "layer", "position", "position_count", "phase", "submission", "dispatch", "groups", "local", "start_ticks", "end_ticks", "tick_hz", "calibrated"], extrasaction="ignore")
-                writer.writeheader(); writer.writerows(response.dispatches)
+            if dispatch_writer is None:
+                raise ProtocolError("unexpected dispatch records outside profile mode")
+            dispatch_writer.writerows(response.dispatches)
         m = response.metrics
         case = {"prompt_id": args.case, "context_class": args.context_class,
                 "prompt_tokens": len(tokens), "generated_tokens": response.produced,
@@ -169,6 +176,8 @@ def run(args) -> int:
                 "profile_only": args.mode == "profile", "tokens_per_submission": observed_cap,
                 "mtp": m.get("mtp"), "peak_memory": m.get("peak_memory"),
                 "sclk_before_mhz": m.get("sclk_before_mhz"), "sclk_after_mhz": m.get("sclk_after_mhz"),
+                "clock_probes": response.clock_probes,
+                "dispatch_records": response.dispatch_count,
                 "mode": args.mode, "endpoint_identity": response.metadata,
                 "unavailable": [key for key in ("gpu_busy_seconds", "mtp", "peak_memory", "sclk_before_mhz", "sclk_after_mhz") if m.get(key) is None] + (["tokens_per_submission"] if observed_cap is None else [])}
         with (args.out / "bench.jsonl").open("x") as stream:
@@ -192,6 +201,14 @@ def run(args) -> int:
         code, record["gate_verdict"] = EXIT_INFRA, "infrastructure-error"
         record["error"] = str(exc)
     finally:
+        if dispatch_stream is not None:
+            try:
+                dispatch_stream.flush()
+                os.fsync(dispatch_stream.fileno())
+                dispatch_stream.close()
+            except OSError as exc:
+                code, record["gate_verdict"] = EXIT_INFRA, "infrastructure-error"
+                record["error"] = "cannot persist dispatch profile: " + str(exc)
         record["exit_code"] = code
         validate_run(record)
         replace_json(args.out / "run.json", record)

@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "kind": "static-backedge-span-counts",
+  "assembly_sha256": "a9a39f793438f5c9fa9569807f1b9c6ced91286bd404281c63f2f2a9e7173daf",
+  "source_sha256": "9a714d8a3670d36369152b2ff16fc296c41ac35cd46a3581fa46a99556fbc672",
+  "bundle_sha256": "5a745a4cbe10f513d2009f36fdd531e67298eecc8d519ece5712dc4608778e32",
+  "compiler": {
+    "version": "clang version 21.1.8",
+    "executable": "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
+    "executable_sha256": "d7ac76f0c6bf05109d918cadd3b8e813ba19463290e3f88c622c6a09dfbbb4c9",
+    "target": "bonaire",
+    "commands": [
+      [
+        "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
+        "-x",
+        "cl",
+        "-cl-std=CL1.2",
+        "-cl-no-stdinc",
+        "-target",
+        "amdgcn-amd-amdhsa",
+        "-mcpu=bonaire",
+        "-nogpulib",
+        "-O3",
+        "-ffast-math",
+        "-Xclang",
+        "-target-feature",
+        "-Xclang",
+        "-flat-for-global",
+        "-Xclang",
+        "-target-feature",
+        "-Xclang",
+        "-enable-ds128",
+        "-S",
+        "/tmp/bonaire-kernel-codec/kernels/attn/prepare.cl",
+        "-o",
+        "/tmp/bonaire-kernel-codec/artifacts/attention-prepare/kernels.s"
+      ],
+      [
+        "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
+        "-x",
+        "cl",
+        "-cl-std=CL1.2",
+        "-cl-no-stdinc",
+        "-target",
+        "amdgcn-amd-amdhsa",
+        "-mcpu=bonaire",
+        "-nogpulib",
+        "-O3",
+        "-ffast-math",
+        "-Xclang",
+        "-target-feature",
+        "-Xclang",
+        "-flat-for-global",
+        "-Xclang",
+        "-target-feature",
+        "-Xclang",
+        "-enable-ds128",
+        "-c",
+        "/tmp/bonaire-kernel-codec/kernels/attn/prepare.cl",
+        "-o",
+        "/tmp/bonaire-kernel-codec/artifacts/attention-prepare/kernels.o"
+      ]
+    ]
+  },
+  "limitation": "Lexical span counts. Not dynamic cycles or throughput; nested spans may overlap.",
+  "kernels": {
+    "qk_rope_f16": {
+      "whole_function": {
+        "SALU": 78,
+        "SMEM": 3,
+        "VALU": 51,
+        "WAIT": 31,
+        "VMEM_ld": 5,
+        "LDS": 23,
+        "BR": 14,
+        "VMEM_st": 4
+      },
+      "backedge_spans": [
+        {
+          "header": ".LBB0_24",
+          "backedge_line": 224,
+          "span_start_line": 197,
+          "counts": {
+            "SALU": 12,
+            "VALU": 8,
+            "WAIT": 2,
+            "VMEM_ld": 1,
+            "VMEM_st": 2,
+            "BR": 1
+          },
+          "opcodes": {
+            "s_endpgm": 1,
+            "s_mov_b32": 4,
+            "s_lshl_b64": 2,
+            "v_add_i32_e32": 1,
+            "s_waitcnt": 2,
+            "v_mov_b32_e32": 2,
+            "s_add_u32": 1,
+            "v_lshl_b64": 2,
+            "s_addc_u32": 1,
+            "s_mov_b64": 3,
+            "buffer_load_dword": 1,
+            "v_cvt_f16_f32_e32": 2,
+            "v_or_b32_e32": 1,
+            "buffer_store_short": 2,
+            "s_cbranch_execnz": 1
+          }
+        }
+      ]
+    },
+    "sigmoid_gate_f32": {
+      "whole_function": {
+        "SMEM": 3,
+        "SALU": 8,
+        "VALU": 9,
+        "WAIT": 3,
+        "BR": 1,
+        "VMEM_ld": 2,
+        "VMEM_st": 1
+      },
+      "backedge_spans": []
+    }
+  },
+  "non_entry_functions": [
+    "__clang_ocl_kern_imp_qk_rope_f16",
+    "__clang_ocl_kern_imp_sigmoid_gate_f32"
+  ]
+}

@@ -64,8 +64,8 @@
       ]
     ]
   },
-  "status": "builds",
-  "evidence_location": "lab",
+  "status": "parity",
+  "evidence_location": "gfx1151-wave64-lab",
   "kernels": [
     {
       "name": "q4k_mv",
@@ -126,7 +126,14 @@
       "sgpr_count": 23,
       "vgpr_count": 24,
       "interface": "linear.decode/q4_k/f32.direct",
-      "status": "builds"
+      "status": "parity",
+      "parity": {
+        "level": "R3",
+        "location": "gfx1151-wave64-lab",
+        "receipt_sha256": "cd9b2589810e7ab08649b8912d7b33ff7cf63543016b6f90b34a6d763af4e2fa",
+        "receipt_path": "qualification/evidence/kquant/kquant-r3.json",
+        "input": "synthetic source correctness; no Bonaire execution"
+      }
     },
     {
       "name": "q6k_mv",
@@ -187,7 +194,14 @@
       "sgpr_count": 22,
       "vgpr_count": 23,
       "interface": "linear.decode/q6_k/f32.direct",
-      "status": "builds"
+      "status": "parity",
+      "parity": {
+        "level": "R3",
+        "location": "gfx1151-wave64-lab",
+        "receipt_sha256": "cd9b2589810e7ab08649b8912d7b33ff7cf63543016b6f90b34a6d763af4e2fa",
+        "receipt_path": "qualification/evidence/kquant/kquant-r3.json",
+        "input": "synthetic source correctness; no Bonaire execution"
+      }
     }
   ],
   "audit": {

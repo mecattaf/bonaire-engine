@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "donor_revision": "0dbdb782c57c2e686d8e2320cbd1dc78231a48ee",
+  "donor_snapshot_tar_sha256": "2e11f5a595e257a2608d7b906a5312e0cb432b02751ba56244b2b9deed152b78",
+  "donor_bundle_sha256": "be6de9ab90a0caa88ad74de58d606ce84bb8ec0ec64fa0d9192a992bd6a6222c",
+  "weights_included": false,
+  "sdk_included": false,
+  "diagnostic_bundle_sha256": "fcabd3b377c3dcdda3be23233270d5dc0b63cac4267a0181468c971459c877a5",
+  "console_qualified": false,
+  "patch_series": {
+    "series": [
+      {
+        "file": "patches/0001-bgi1-instrumentation.patch",
+        "sha256": "6ff9b1bd039482ecf8389d8781c808b21aa684b316c34395b39dcddaec09526a"
+      },
+      {
+        "file": "patches/0002-exact-input-fixtures.patch",
+        "sha256": "dd9421c7132e450ae1c7abd43705b1870775c715bd4ae800ab22385d7c6c53d5"
+      }
+    ],
+    "series-clocks": [
+      {
+        "file": "patches/0001-bgi1-instrumentation.patch",
+        "sha256": "6ff9b1bd039482ecf8389d8781c808b21aa684b316c34395b39dcddaec09526a"
+      },
+      {
+        "file": "patches/0002-exact-input-fixtures.patch",
+        "sha256": "dd9421c7132e450ae1c7abd43705b1870775c715bd4ae800ab22385d7c6c53d5"
+      },
+      {
+        "file": "patches/0003-optional-clock-probe.patch",
+        "sha256": "a11e43dc7afe605b0637107aaaf1e04d10f9fb8f0a744639b8e98943b440f214"
+      }
+    ]
+  },
+  "archive_file": "garlic-corresponding-source.tar.gz",
+  "archive_sha256": "d6fbb0ee57d5affdacbb01d6206b552c061d8f9db31ece7f5fda4e6240fe1e7d",
+  "archive_bytes": 32391523
+}

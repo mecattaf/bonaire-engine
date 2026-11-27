@@ -1,0 +1,222 @@
+{
+  "schema_version": 1,
+  "format": "PKRN",
+  "target": "gfx704",
+  "bundle_sha256": "38eef1cd450a8108ea0cf9fb372959b798f5f1e3a4e25ad60ea55f7c133ab72a",
+  "text_sha256": "2dbdff89a6ac312f23d9f754d016bc87c082b013d841e5d0fbe01de79144d903",
+  "text_bytes": 10900,
+  "kernel_count": 2,
+  "compiler": {
+    "version": "clang version 21.1.8",
+    "executable": "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
+    "executable_sha256": "d7ac76f0c6bf05109d918cadd3b8e813ba19463290e3f88c622c6a09dfbbb4c9",
+    "target": "bonaire",
+    "commands": [
+      [
+        "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
+        "-x",
+        "cl",
+        "-cl-std=CL1.2",
+        "-cl-no-stdinc",
+        "-target",
+        "amdgcn-amd-amdhsa",
+        "-mcpu=bonaire",
+        "-nogpulib",
+        "-O3",
+        "-ffast-math",
+        "-Xclang",
+        "-target-feature",
+        "-Xclang",
+        "-flat-for-global",
+        "-Xclang",
+        "-target-feature",
+        "-Xclang",
+        "-enable-ds128",
+        "-S",
+        "/tmp/bonaire-kernel-codec/kernels/deltanet/prism.cl",
+        "-o",
+        "/tmp/bonaire-kernel-codec/artifacts/deltanet/kernels.s"
+      ],
+      [
+        "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
+        "-x",
+        "cl",
+        "-cl-std=CL1.2",
+        "-cl-no-stdinc",
+        "-target",
+        "amdgcn-amd-amdhsa",
+        "-mcpu=bonaire",
+        "-nogpulib",
+        "-O3",
+        "-ffast-math",
+        "-Xclang",
+        "-target-feature",
+        "-Xclang",
+        "-flat-for-global",
+        "-Xclang",
+        "-target-feature",
+        "-Xclang",
+        "-enable-ds128",
+        "-c",
+        "/tmp/bonaire-kernel-codec/kernels/deltanet/prism.cl",
+        "-o",
+        "/tmp/bonaire-kernel-codec/artifacts/deltanet/kernels.o"
+      ]
+    ]
+  },
+  "status": "builds",
+  "evidence_location": "lab",
+  "kernels": [
+    {
+      "name": "conv_silu_prism",
+      "entry_offset": 0,
+      "rsrc1": 11272258,
+      "rsrc2": 140,
+      "user_sgprs": 6,
+      "kernarg_sgpr": 4,
+      "lds_allocation_bytes": 0,
+      "scratch_bytes": 0,
+      "kernarg_size": 28,
+      "declared_lds_bytes": 0,
+      "entry_text_bytes": 200,
+      "descriptor_sha256": "d9e9d87a063fe3ea1f180e1fe079e7cc039f03d95b14ff1d9173888fb3b1aeba",
+      "kernarg_schema": [
+        {
+          "offset": 0,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 8,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 16,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 24,
+          "size": 4,
+          "value_kind": "by_value",
+          "type_name": "uint",
+          "address_space": null
+        }
+      ],
+      "local_dims": [
+        256,
+        1,
+        1
+      ],
+      "wavefront_size": 64,
+      "sgpr_count": 14,
+      "vgpr_count": 12,
+      "interface": "conv.causal/f32/f32.silu4",
+      "status": "builds"
+    },
+    {
+      "name": "delta_step_prism",
+      "entry_offset": 512,
+      "rsrc1": 11272861,
+      "rsrc2": 131212,
+      "user_sgprs": 6,
+      "kernarg_sgpr": 4,
+      "lds_allocation_bytes": 2048,
+      "scratch_bytes": 0,
+      "kernarg_size": 60,
+      "declared_lds_bytes": 2048,
+      "entry_text_bytes": 5868,
+      "descriptor_sha256": "aa7975a424ce81619349571a7d8748b2f905dc83c3d33f0ee32b11c4404b34dd",
+      "kernarg_schema": [
+        {
+          "offset": 0,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 8,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 16,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 24,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 32,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 40,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 48,
+          "size": 4,
+          "value_kind": "by_value",
+          "type_name": "uint",
+          "address_space": null
+        },
+        {
+          "offset": 52,
+          "size": 4,
+          "value_kind": "by_value",
+          "type_name": "uint",
+          "address_space": null
+        },
+        {
+          "offset": 56,
+          "size": 4,
+          "value_kind": "by_value",
+          "type_name": "float",
+          "address_space": null
+        }
+      ],
+      "local_dims": [
+        256,
+        1,
+        1
+      ],
+      "wavefront_size": 64,
+      "sgpr_count": 81,
+      "vgpr_count": 118,
+      "interface": "state.delta/f32/f32.prism-l2",
+      "status": "builds"
+    }
+  ],
+  "audit": {
+    "forbidden_instruction_count": 0,
+    "assembly_sha256": "587d619e6be4e9c74a51591b1ff53339c1c215ea21904e58467ce5d699367a29"
+  },
+  "source_sha256": "4bdd9194907f6201b9681a18b6c7669eaa165a24afa155fdf212a2133ad4487f",
+  "source_tree": {
+    "prism.cl": "4bdd9194907f6201b9681a18b6c7669eaa165a24afa155fdf212a2133ad4487f"
+  }
+}

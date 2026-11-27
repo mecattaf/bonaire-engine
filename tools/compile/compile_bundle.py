@@ -21,6 +21,22 @@ FLAGS = ['-x', 'cl', '-cl-std=CL1.2', '-cl-no-stdinc', '-target',
 
 
 def interface_for(name):
+    if name=='conv_silu_prism':
+        return 'conv.causal/f32/f32.silu4'
+    if name=='delta_step_prism':
+        return 'state.delta/f32/f32.prism-l2'
+    if name=='norm_f32':
+        return 'norm.rms/f32/f32.prism'
+    if name=='sum128_f32':
+        return 'activation.sum128/f32/f32.prism'
+    if name=='silu_mul_f32':
+        return 'activation.silu-mul/f32/f32.prism'
+    if name=='residual_f32':
+        return 'residual.add/f32/f32.prism'
+    if name=='qk_rope_f16':
+        return 'attn.prepare/qk-f32-kv-f16/f32.qwen35-neox64'
+    if name=='sigmoid_gate_f32':
+        return 'activation.sigmoid-gate/f32/f32.prism'
     if name in ('q4k_mv','q6k_mv'):
         return 'linear.decode/'+('q4_k' if name=='q4k_mv' else 'q6_k')+'/f32.direct'
     if name in ('attn_part_f16_r4','attn_part_f16_r6'):
@@ -33,7 +49,7 @@ def interface_for(name):
     if name == 'f32_gate':
         return 'linear.gates/f32/f32.prism-unrotated'
     if name == 'checksum_u32':
-        return 'memory.checksum/u32/u32.sum32-xor32-v1'
+        return 'memory.checksum/u32/u32.mix-sum32-xor32-v1'
     if name == 'xor_u32':
         return 'memory.coherence/u32/u32.index-salted-xor-v1'
     if name == 'clock_chain':

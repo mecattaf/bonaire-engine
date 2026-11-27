@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "gate": "B3-R3-kquant",
+  "evidence_location": "gfx1151-wave64-lab",
+  "input": "synthetic deterministic, no model weights",
+  "criterion": {
+    "nmse_max": 1e-07
+  },
+  "source_sha256": "99901aacbf96236c462e41e33c968f3c6102d85df6fe62d879b30732cb79038c",
+  "module_sha256": "cd063bf430af431aaa0d0919d4384cb80cac42ee197afcdda07ad7225cc8be3e",
+  "cases": [
+    {
+      "kernel": "q4k_mv",
+      "codec": "Q4_K",
+      "rows": 32,
+      "columns": 4096,
+      "nmse": 4.9404848248159827e-14,
+      "tail_guard_unchanged": true,
+      "pass_gate": true
+    },
+    {
+      "kernel": "q4k_mv",
+      "codec": "Q4_K",
+      "rows": 33,
+      "columns": 4096,
+      "nmse": 5.4847568580905354e-14,
+      "tail_guard_unchanged": true,
+      "pass_gate": true
+    },
+    {
+      "kernel": "q4k_mv",
+      "codec": "Q4_K",
+      "rows": 48,
+      "columns": 5120,
+      "nmse": 2.1313467845155364e-14,
+      "tail_guard_unchanged": true,
+      "pass_gate": true
+    },
+    {
+      "kernel": "q4k_mv",
+      "codec": "Q4_K",
+      "rows": 4096,
+      "columns": 4096,
+      "nmse": 1.621742941235794e-14,
+      "tail_guard_unchanged": true,
+      "pass_gate": true
+    },
+    {
+      "kernel": "q4k_mv",
+      "codec": "Q4_K",
+      "rows": 4096,
+      "columns": 12288,
+      "nmse": 5.735806341588336e-14,
+      "tail_guard_unchanged": true,
+      "pass_gate": true
+    },
+    {
+      "kernel": "q6k_mv",
+      "codec": "Q6_K",
+      "rows": 32,
+      "columns": 4096,
+      "nmse": 3.629001500927639e-14,
+      "tail_guard_unchanged": true,
+      "pass_gate": true
+    },
+    {
+      "kernel": "q6k_mv",
+      "codec": "Q6_K",
+      "rows": 33,
+      "columns": 4096,
+      "nmse": 3.3424274855457816e-14,
+      "tail_guard_unchanged": true,
+      "pass_gate": true
+    },
+    {
+      "kernel": "q6k_mv",
+      "codec": "Q6_K",
+      "rows": 48,
+      "columns": 5120,
+      "nmse": 1.823623928375577e-14,
+      "tail_guard_unchanged": true,
+      "pass_gate": true
+    },
+    {
+      "kernel": "q6k_mv",
+      "codec": "Q6_K",
+      "rows": 4096,
+      "columns": 4096,
+      "nmse": 2.612604265694041e-14,
+      "tail_guard_unchanged": true,
+      "pass_gate": true
+    },
+    {
+      "kernel": "q6k_mv",
+      "codec": "Q6_K",
+      "rows": 4096,
+      "columns": 12288,
+      "nmse": 6.684181093955108e-14,
+      "tail_guard_unchanged": true,
+      "pass_gate": true
+    }
+  ],
+  "status": "pass",
+  "device_name": "AMD Radeon 8060S Graphics"
+}

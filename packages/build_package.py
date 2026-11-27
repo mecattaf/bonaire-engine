@@ -151,6 +151,15 @@ def plan(root,recipe_path,memtotal,os_budget,pages_limit):
             match=[s for s in proof.get('sources',[]) if s.get('file')==source['file']]
             if len(match)!=1 or match[0].get('sha256')!=source['published_sha256'] or not match[0].get('verified'):
                 raise ValueError('R1 proof belongs to another source artifact')
+        elif gate=='B0-R2':
+            source=inventory['source']
+            match=[s for s in proof.get('sources',[]) if s.get('file')==source['file']]
+            if (len(match)!=1 or match[0].get('sha256')!=source['published_sha256']
+                or not proof.get('cases') or not proof.get('metadata_equal')
+                or not all(c.get('pass_gate') and c.get('bit_mismatches')==0 for c in proof['cases'])):
+                raise ValueError('R2 proof belongs to another transform/source or lacks exact cases')
+        elif proof.get('descriptor_sha256')!=sha256(canonical(descriptor)):
+            raise ValueError(f'{gate}: numerical proof belongs to another descriptor')
     if set(recipe['proofs'])!={'B0-R1','B0-R2','B1-conventions','B1-R4','B2-R5'}:
         raise ValueError('required numerical/convention gate set changed')
     conventions=recipe.get('convention_import_proof')
@@ -164,7 +173,13 @@ def plan(root,recipe_path,memtotal,os_budget,pages_limit):
             or proof.get('alpha_beta_input')!='unsigned_unrotated_norm'):
             raise ValueError('convention receipt is incomplete or belongs to another descriptor')
     selected=[]
-    for operation,binding in recipe['operations'].items():
+    bindings=[]
+    for operation,value in recipe['operations'].items():
+        if isinstance(value,list):
+            if not value:raise ValueError('empty provider list')
+            bindings.extend((operation,binding) for binding in value)
+        else:bindings.append((operation,value))
+    for operation,binding in bindings:
         if binding is None:
             blockers.append(f'{operation}: numeric interface/provider missing');continue
         interface=binding['interface']
@@ -179,9 +194,20 @@ def plan(root,recipe_path,memtotal,os_budget,pages_limit):
         rec=matches[0]
         if rec.get('status') not in LADDER or LADDER.index(rec['status'])<LADDER.index('parity'):
             blockers.append(f'{operation}: provider has not passed parity')
+        else:
+            evidence=rec.get('parity',{})
+            if not evidence.get('receipt_path'):
+                blockers.append(f'{operation}: parity receipt not bound')
+            else:
+                receipt=within(root,evidence['receipt_path']).read_bytes()
+                record=json.loads(receipt)
+                if (sha256(receipt)!=evidence.get('receipt_sha256') or record.get('status')!='pass'
+                    or record.get('source_sha256')!=manifest.get('source_sha256')
+                    or not any(rec['name'] in c.get('components',[c.get('kernel')]) and c.get('pass_gate') for c in record.get('cases',[]))):
+                    raise ValueError('kernel parity receipt/source binding differs')
         selected.append(dict(operation=operation,interface=interface,kernel=binding['kernel'],
                              bundle=binding['bundle'],manifest=binding['manifest'],
-                             bundle_sha256=manifest['bundle_sha256']))
+                             bundle_sha256=manifest['bundle_sha256'],manifest_sha256=sha256(canonical(manifest))))
     budget=ledger(inventory,descriptor,recipe,memtotal,os_budget,pages_limit)
     if not budget['fits']:blockers.append('ledger exceeds MemTotal-O or declared GTT limit')
     actions=[]
@@ -304,10 +330,16 @@ def assemble(root,plan_path,source_path,tokenizer,output):
     (output/'model.idx').write_text(json.dumps(dict(schema_version=1,format='BNR-MODEL-IDX-1',descriptor=descriptor,
                                                   transform_metadata=transforms,tensors=index),indent=2)+'\n')
     (output/'kernels.bin').write_bytes(bundle.encode())
+    (output/'fixtures').mkdir()
+    for rec in manifest['kernels']:
+        evidence=rec.get('parity',{})
+        if evidence.get('receipt_path'):
+            fixture='fixtures/kernel-'+evidence['receipt_sha256']+'.json'
+            shutil.copyfile(within(root,evidence['receipt_path']),output/fixture)
+            evidence['receipt_path']=fixture
     (output/'kernels.manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
     (output/'ledger.json').write_text(json.dumps(p['ledger'],indent=2)+'\n')
     shutil.copyfile(tokenizer,output/'tokenizer.json')
-    (output/'fixtures').mkdir()
     for gate,record in p['proofs'].items():shutil.copyfile(within(root,record['path']),output/'fixtures'/f'{gate}.json')
     hashes={str(f.relative_to(output)):digest_file(f) for f in sorted(output.rglob('*')) if f.is_file()}
     (output/'manifest.json').write_text(json.dumps(dict(schema_version=1,package=p['package'],

@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "gate": "B3-R3-real-tensors",
+  "status": "pass",
+  "evidence_location": "gfx1151-wave64-lab",
+  "source": {
+    "repo": "ornith-ai/Ornith-1.5-9B-GGUF",
+    "revision": "abdd624b12ebf020b767fff532ff44fe552b28c3",
+    "file": "Ornith-1.5-9B-Q4_K_M.gguf",
+    "published_sha256": "70c112196e0b7023803c9762752e46d29e612a92c83f995bc3ba1ceb07e8fab6",
+    "published_file_bytes": 5780090816,
+    "whole_file_digest_verified": false
+  },
+  "source_sha256": "99901aacbf96236c462e41e33c968f3c6102d85df6fe62d879b30732cb79038c",
+  "module_sha256": "cd063bf430af431aaa0d0919d4384cb80cac42ee197afcdda07ad7225cc8be3e",
+  "cases": [
+    {
+      "kernel": "q4k_mv",
+      "rows": 32,
+      "columns": 4096,
+      "nmse": 1.8385348411446797e-14,
+      "pass_gate": true,
+      "tensor": "blk.0.ssm_alpha.weight",
+      "tensor_sha256": "395d0dc25f38bbe18aae8b9521721cd230a834f3d0ee563e9dbbd0d3b904ff09",
+      "codec": "Q4_K"
+    },
+    {
+      "kernel": "q6k_mv",
+      "rows": 8192,
+      "columns": 4096,
+      "nmse": 2.7158653374755047e-14,
+      "pass_gate": true,
+      "tensor": "blk.0.attn_qkv.weight",
+      "tensor_sha256": "d669f1ba71b352e6471900035bc0a57b9d345222a401fed84a12a93c0c19d78e",
+      "codec": "Q6_K"
+    },
+    {
+      "kernel": "q6k_mv",
+      "rows": 4096,
+      "columns": 12288,
+      "nmse": 6.770929234716293e-14,
+      "pass_gate": true,
+      "tensor": "blk.0.ffn_down.weight",
+      "tensor_sha256": "7bc309c17afc8d50d502d032e3460bb0de3e88ab2ada15b60de81f9c7b73c55d",
+      "codec": "Q6_K"
+    }
+  ]
+}

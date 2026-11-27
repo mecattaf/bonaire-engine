@@ -110,6 +110,9 @@ class Response:
     metadata: dict | None = None
     digests: list[dict] = dataclasses.field(default_factory=list)
     dispatches: list[dict] = dataclasses.field(default_factory=list)
+    dispatch_count: int = 0
+    dispatch_sink: object = dataclasses.field(default=None, repr=False, compare=False)
+    clock_probes: list[dict] = dataclasses.field(default_factory=list)
     metrics: dict = dataclasses.field(default_factory=dict)
 
     def ingest(self, line: bytes) -> None:
@@ -156,7 +159,7 @@ class Response:
                 expected = len(self.tokens) - (self.finish == "stop")
                 if self.produced != expected or not math.isfinite(self.decode_seconds) or self.decode_seconds < 0:
                     raise ProtocolError("invalid terminal counts/time")
-            elif kind in ("i", "l", "x", "m"):
+            elif kind in ("i", "l", "x", "k", "m"):
                 obj = json.loads(payload, parse_constant=lambda value: (_ for _ in ()).throw(ProtocolError("non-finite JSON")))
                 if not isinstance(obj, dict):
                     raise ProtocolError("instrumentation event must be an object")
@@ -166,6 +169,41 @@ class Response:
                     self.metadata = obj
                 elif kind == "l":
                     self.digests.append(obj)
+                elif kind == "k":
+                    if obj.get("phase") not in ("before", "after") or obj.get("phase") in [p["phase"] for p in self.clock_probes]:
+                        raise ProtocolError("invalid or duplicate clock probe phase")
+                    if obj.get("kernel") != "clock_chain" or obj.get("bundle_sha256") != "fcabd3b377c3dcdda3be23233270d5dc0b63cac4267a0181468c971459c877a5":
+                        raise ProtocolError("clock probe does not use the pinned diagnostic kernel")
+                    if obj.get("calibrated") is not False or obj.get("mclk_qualified") is not False:
+                        raise ProtocolError("clock candidate cannot claim console qualification")
+                    if obj.get("wall_clock") != "tsc_calibrated_at_startup" or type(obj.get("tsc_hz")) is not int or obj["tsc_hz"] <= 0:
+                        raise ProtocolError("clock probe requires calibrated startup TSC identity")
+                    for key in ("eop_hz_candidate", "sclk_counter_mhz_candidate", "sclk_chain_mhz_candidate"):
+                        if type(obj.get(key)) not in (int,float) or not math.isfinite(obj[key]) or obj[key] <= 0:
+                            raise ProtocolError("invalid clock frequency candidate")
+                    samples=obj.get("samples")
+                    if not isinstance(samples,list) or len(samples)!=3:
+                        raise ProtocolError("clock probe requires three raw samples")
+                    for sample,loops in zip(samples,(32768,65536,131072)):
+                        if not isinstance(sample,dict) or sample.get("loops")!=loops or sample.get("dependent_adds")!=loops*64:
+                            raise ProtocolError("clock probe work differs from pinned loop envelope")
+                        for key in ("eop_start","eop_end","wall_ns","s_memtime_start","s_memtime_end"):
+                            if type(sample.get(key)) is not int or not 0 <= sample[key] < 2**64:
+                                raise ProtocolError("invalid raw clock probe counter")
+                        if not sample["wall_ns"] or sample["eop_end"]<=sample["eop_start"] or sample["s_memtime_end"]<=sample["s_memtime_start"]:
+                            raise ProtocolError("nonpositive clock probe delta")
+                    first,last=samples[0],samples[2]
+                    eop_delta=(last["eop_end"]-last["eop_start"])-(first["eop_end"]-first["eop_start"])
+                    mem_delta=(last["s_memtime_end"]-last["s_memtime_start"])-(first["s_memtime_end"]-first["s_memtime_start"])
+                    wall_delta=last["wall_ns"]-first["wall_ns"]
+                    if min(eop_delta,mem_delta,wall_delta)<=0 or samples[0]["wall_ns"]>250000000:
+                        raise ProtocolError("clock probe slope/envelope invalid")
+                    hz=eop_delta*1e9/wall_delta
+                    candidates=(hz,mem_delta*hz/eop_delta/1e6,(131072-32768)*64*4*hz/eop_delta/1e6)
+                    for key,value in zip(("eop_hz_candidate","sclk_counter_mhz_candidate","sclk_chain_mhz_candidate"),candidates):
+                        if not math.isclose(obj[key],value,rel_tol=1e-7):
+                            raise ProtocolError("clock frequency candidate differs from raw counters")
+                    self.clock_probes.append(obj)
                 elif kind == "x":
                     required = ("kernel", "layer", "position", "position_count", "phase", "submission", "dispatch", "groups", "local", "start_ticks", "end_ticks", "tick_hz", "calibrated")
                     if any(key not in obj for key in required):
@@ -179,14 +217,18 @@ class Response:
                             raise ProtocolError("invalid profile counter: " + key)
                     if not obj["submission"] or not obj["tick_hz"] or obj["end_ticks"] < obj["start_ticks"] or not (obj["start_ticks"] or obj["end_ticks"]):
                         raise ProtocolError("invalid profile timestamp/submission")
-                    if obj["dispatch"] != len(self.dispatches):
+                    if obj["dispatch"] != self.dispatch_count:
                         raise ProtocolError("missing or duplicate profile ordinal")
                     if not isinstance(obj["phase"], str) or not obj["phase"] or type(obj["calibrated"]) is not bool:
                         raise ProtocolError("invalid profile phase/calibration")
                     for key in ("groups", "local"):
                         if not isinstance(obj[key], list) or len(obj[key]) != 3 or any(type(v) is not int or not 0 < v <= 0xffffffff for v in obj[key]):
                             raise ProtocolError("invalid profile dimensions")
-                    self.dispatches.append(obj)
+                    if self.dispatch_sink is None:
+                        self.dispatches.append(obj)
+                    else:
+                        self.dispatch_sink(obj)
+                    self.dispatch_count += 1
                 else:
                     self.metrics.update(obj)
             else:
@@ -236,10 +278,17 @@ class Response:
                     expected_path = "/data/garlic_instr/%08x/logits.%d.f32" % (request.run_key, position)
                     if by_position.get(position, {}).get("dump_file") != expected_path:
                         raise ProtocolError("missing or wrong full-row dump receipt")
-        if request.flags & PROFILE and not self.dispatches:
+        if request.flags & PROFILE and not self.dispatch_count:
             raise ProtocolError("profile requested but no dispatch records returned")
+        if not request.flags & PROFILE and self.dispatch_count:
+            raise ProtocolError("unsolicited dispatch profile")
+        if request.flags & CLOCKS:
+            if [p["phase"] for p in self.clock_probes] != ["before","after"]:
+                raise ProtocolError("clock request requires before/after probe records")
+        elif self.clock_probes:
+            raise ProtocolError("unsolicited clock probes")
 
-def exchange(url: str, request: Request, timeout: float = 120, bearer: str | None = None) -> Response:
+def exchange(url: str, request: Request, timeout: float = 120, bearer: str | None = None, *, dispatch_sink=None) -> Response:
     parsed = urllib.parse.urlsplit(url)
     if parsed.scheme not in ("http", "https") or not parsed.hostname or parsed.username or parsed.password:
         raise ProtocolError("URL must be explicit http(s), without credentials")
@@ -255,7 +304,7 @@ def exchange(url: str, request: Request, timeout: float = 120, bearer: str | Non
         stream = conn.getresponse()
         if stream.status != 200:
             raise ProtocolError("HTTP status %d" % stream.status)
-        response = Response()
+        response = Response(dispatch_sink=dispatch_sink)
         while True:
             line = stream.readline(262145)
             if not line:

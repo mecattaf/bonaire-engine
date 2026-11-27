@@ -4,7 +4,7 @@ Class: safe probes; capacity is heavy. Source and binaries are host-tested candi
 
 Use the unchanged psX boot image for the first G-config collection. Record the CUH label, southbridge, firmware, exploit route, boot-image receipt and pre-kexec fan setpoint in the private operator receipt. Keep Orbis off the Internet. The engine developer does not contact the console.
 
-Verify the drop's SHA256SUMS before execution. The install prefix below is `/var/lib/bonaire`. Create a fresh parent directory for this cycle; every diagnostic output directory must be new. Use the console's PR #819 runtime-test, which supports `--allow-render`. Do not substitute the NAS wrapper's older options.
+Verify the drop's SHA256SUMS before execution. The install prefix below is `/var/lib/bonaire`. Create the parent `qualification/runs/ps4-dummy/` first. Replace UTC in each output name with its actual UTC timestamp. Every diagnostic output directory must be new. Use the console's PR #819 runtime-test, which supports `--allow-render`. Do not substitute the NAS wrapper's older options.
 
 Start the governor in its own attended terminal. Replace SETPOINT with the recorded fan setpoint; the governor does not change it:
 
@@ -21,7 +21,7 @@ Wait for valid readings from both sensors and governor level 0. In a separate te
 ```sh
 /home/tom/.local/bin/runtime-test --allow-render /dev/dri/renderD128 -- \
   /var/lib/bonaire/bin/bonaire-diag identity \
-  --out /var/lib/bonaire/qualification/C1-identity \
+  --out /var/lib/bonaire/qualification/runs/ps4-dummy/UTC-identity-linux \
   --boot-config G --expected-gtt-bytes 7784628224 \
   --cuh-model CUH --southbridge BOARD --firmware FW \
   --lease /var/lib/bonaire/qualification/C1.lease
@@ -34,7 +34,7 @@ After A1 has been reviewed, run the unchanged control self-test:
 ```sh
 /home/tom/.local/bin/runtime-test --allow-render /dev/dri/renderD128 -- \
   /var/lib/bonaire/bin/bonaire-diag selftest \
-  --out /var/lib/bonaire/qualification/C1-selftest \
+  --out /var/lib/bonaire/qualification/runs/ps4-dummy/UTC-selftest-linux \
   --kernels /var/lib/bonaire/share/bonaire/garlic-control/kernels.bin \
   --boot-config G --expected-gtt-bytes 7784628224 \
   --cuh-model CUH --southbridge BOARD --firmware FW \

@@ -36,12 +36,13 @@ def main():
     p.add_argument("--lld", required=True, type=Path)
     p.add_argument("--out", required=True, type=Path)
     p.add_argument("--keep-build", action="store_true")
+    p.add_argument("--series", default="series", choices=("series", "series-clocks"))
     p.add_argument("--runtime-library-dir", type=Path, action="append", default=[])
     a = p.parse_args()
     source, toolchain = a.source.resolve(), a.toolchain.resolve()
     clang, lld, out = a.clang.resolve(), a.lld.resolve(), a.out.resolve()
     patch_root = Path(__file__).parent
-    series = [line.strip() for line in (patch_root / "series").read_text().splitlines() if line.strip() and not line.startswith("#")]
+    series = [line.strip() for line in (patch_root / a.series).read_text().splitlines() if line.strip() and not line.startswith("#")]
     patches = [patch_root / name for name in series]
     patch = patches[0]
     patch_entries = [{"file": name, "sha256": sha(path)} for name,path in zip(series,patches)]

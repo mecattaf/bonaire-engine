@@ -16,13 +16,41 @@
       "manifest": "kernels/garlic-control/manifest.json",
       "kernel": "rmsnorm"
     },
-    "linear": null,
-    "alpha_beta": null,
+    "linear": [
+      {
+        "interface": "linear.decode/q4_k/f32.direct",
+        "bundle": "kernels/kquant/kernels.bin",
+        "manifest": "kernels/kquant/manifest.json",
+        "kernel": "q4k_mv"
+      },
+      {
+        "interface": "linear.decode/q6_k/f32.direct",
+        "bundle": "kernels/kquant/kernels.bin",
+        "manifest": "kernels/kquant/manifest.json",
+        "kernel": "q6k_mv"
+      }
+    ],
+    "alpha_beta": {
+      "interface": "linear.decode/q4_k/f32.direct",
+      "bundle": "kernels/kquant/kernels.bin",
+      "manifest": "kernels/kquant/manifest.json",
+      "kernel": "q4k_mv"
+    },
     "convolution": null,
     "deltanet": null,
     "rope_cache": null,
-    "attention": null,
-    "attention_merge": null,
+    "attention": {
+      "interface": "attn.decode/kv-f16/f32.ratio4",
+      "bundle": "kernels/attn/kernels.bin",
+      "manifest": "kernels/attn/manifest.json",
+      "kernel": "attn_part_f16_r4"
+    },
+    "attention_merge": {
+      "interface": "attn.merge/kv-f16/f32.prism",
+      "bundle": "kernels/attn/kernels.bin",
+      "manifest": "kernels/attn/manifest.json",
+      "kernel": "attn_merge_f16"
+    },
     "residual": {
       "interface": "elementwise.add/f32/f32.garlic",
       "bundle": "kernels/garlic-control/kernels.bin",

@@ -1,0 +1,244 @@
+{
+  "schema_version": 1,
+  "format": "PKRN",
+  "target": "gfx704",
+  "bundle_sha256": "5a745a4cbe10f513d2009f36fdd531e67298eecc8d519ece5712dc4608778e32",
+  "text_sha256": "82b87430eed39d203210866e37201c2729ef79ed2327b16a55f42a8d3188c016",
+  "text_bytes": 2592,
+  "kernel_count": 2,
+  "compiler": {
+    "version": "clang version 21.1.8",
+    "executable": "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
+    "executable_sha256": "d7ac76f0c6bf05109d918cadd3b8e813ba19463290e3f88c622c6a09dfbbb4c9",
+    "target": "bonaire",
+    "commands": [
+      [
+        "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
+        "-x",
+        "cl",
+        "-cl-std=CL1.2",
+        "-cl-no-stdinc",
+        "-target",
+        "amdgcn-amd-amdhsa",
+        "-mcpu=bonaire",
+        "-nogpulib",
+        "-O3",
+        "-ffast-math",
+        "-Xclang",
+        "-target-feature",
+        "-Xclang",
+        "-flat-for-global",
+        "-Xclang",
+        "-target-feature",
+        "-Xclang",
+        "-enable-ds128",
+        "-S",
+        "/tmp/bonaire-kernel-codec/kernels/attn/prepare.cl",
+        "-o",
+        "/tmp/bonaire-kernel-codec/artifacts/attention-prepare/kernels.s"
+      ],
+      [
+        "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
+        "-x",
+        "cl",
+        "-cl-std=CL1.2",
+        "-cl-no-stdinc",
+        "-target",
+        "amdgcn-amd-amdhsa",
+        "-mcpu=bonaire",
+        "-nogpulib",
+        "-O3",
+        "-ffast-math",
+        "-Xclang",
+        "-target-feature",
+        "-Xclang",
+        "-flat-for-global",
+        "-Xclang",
+        "-target-feature",
+        "-Xclang",
+        "-enable-ds128",
+        "-c",
+        "/tmp/bonaire-kernel-codec/kernels/attn/prepare.cl",
+        "-o",
+        "/tmp/bonaire-kernel-codec/artifacts/attention-prepare/kernels.o"
+      ]
+    ]
+  },
+  "status": "builds",
+  "evidence_location": "lab",
+  "kernels": [
+    {
+      "name": "qk_rope_f16",
+      "entry_offset": 0,
+      "rsrc1": 11272449,
+      "rsrc2": 131212,
+      "user_sgprs": 6,
+      "kernarg_sgpr": 4,
+      "lds_allocation_bytes": 2048,
+      "scratch_bytes": 0,
+      "kernarg_size": 88,
+      "declared_lds_bytes": 2048,
+      "entry_text_bytes": 1040,
+      "descriptor_sha256": "7ff0dc0d87485e750ac72e3e9e01e66e2f8f0cc815815a6ab7743a58d6ca0d28",
+      "kernarg_schema": [
+        {
+          "offset": 0,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 8,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 16,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 24,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 32,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 40,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 48,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 56,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "half_t*",
+          "address_space": "global"
+        },
+        {
+          "offset": 64,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "half_t*",
+          "address_space": "global"
+        },
+        {
+          "offset": 72,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 80,
+          "size": 4,
+          "value_kind": "by_value",
+          "type_name": "uint",
+          "address_space": null
+        },
+        {
+          "offset": 84,
+          "size": 4,
+          "value_kind": "by_value",
+          "type_name": "float",
+          "address_space": null
+        }
+      ],
+      "local_dims": [
+        256,
+        1,
+        1
+      ],
+      "wavefront_size": 64,
+      "sgpr_count": 36,
+      "vgpr_count": 7,
+      "interface": "attn.prepare/qk-f32-kv-f16/f32.qwen35-neox64",
+      "status": "builds"
+    },
+    {
+      "name": "sigmoid_gate_f32",
+      "entry_offset": 2304,
+      "rsrc1": 11272256,
+      "rsrc2": 140,
+      "user_sgprs": 6,
+      "kernarg_sgpr": 4,
+      "lds_allocation_bytes": 0,
+      "scratch_bytes": 0,
+      "kernarg_size": 28,
+      "declared_lds_bytes": 0,
+      "entry_text_bytes": 132,
+      "descriptor_sha256": "3038a0308a27aa1ffd63f10d38d8b91615343a9d972b96cafc8c345ecb989e22",
+      "kernarg_schema": [
+        {
+          "offset": 0,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 8,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 16,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 24,
+          "size": 4,
+          "value_kind": "by_value",
+          "type_name": "uint",
+          "address_space": null
+        }
+      ],
+      "local_dims": [
+        256,
+        1,
+        1
+      ],
+      "wavefront_size": 64,
+      "sgpr_count": 14,
+      "vgpr_count": 4,
+      "interface": "activation.sigmoid-gate/f32/f32.prism",
+      "status": "builds"
+    }
+  ],
+  "audit": {
+    "forbidden_instruction_count": 0,
+    "assembly_sha256": "a9a39f793438f5c9fa9569807f1b9c6ced91286bd404281c63f2f2a9e7173daf"
+  },
+  "source_sha256": "9a714d8a3670d36369152b2ff16fc296c41ac35cd46a3581fa46a99556fbc672",
+  "source_tree": {
+    "f16.cl": "ac670cd9394d97fe9f0ad8d74e049a68f97cc607c457c44efddf45cdf4276e54",
+    "prepare.cl": "9a714d8a3670d36369152b2ff16fc296c41ac35cd46a3581fa46a99556fbc672"
+  }
+}

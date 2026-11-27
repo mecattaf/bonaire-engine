@@ -21,6 +21,9 @@
   "trunk_layers": 32,
   "mtp_layers": 1,
   "mtp_enabled": false,
+  "alpha_beta_weight_codecs": [
+    "Q4_K"
+  ],
   "layer_types": [
     "deltanet",
     "deltanet",

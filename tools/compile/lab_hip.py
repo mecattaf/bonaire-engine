@@ -251,12 +251,17 @@ def kquant_cases(hip,real_shapes):
 def attention_cases(hip,real_shapes):
     cases=[]
     for ratio in (4,6):
-        for sequence in ([1,64,4096,16384] if real_shapes else [1,64]):
+        specifications=[(n,'random') for n in ([1,64,129,4097,16384] if real_shapes else [1,64])]
+        specifications.append((64,'fp16-subnormal'))
+        for sequence,dataset in specifications:
             kv_heads=4;q_heads=kv_heads*ratio;part_length=128;parts=(sequence+127)//128
             rng=np.random.default_rng(sequence+ratio)
             q=rng.standard_normal((q_heads,256)).astype(np.float32)
             k=rng.standard_normal((sequence,kv_heads,256)).astype(np.float16)
             v=rng.standard_normal((sequence,kv_heads,256)).astype(np.float16)
+            if dataset=='fp16-subnormal':
+                k=rng.integers(1,1024,k.shape,dtype=np.uint16).view(np.float16)
+                v=rng.integers(1,1024,v.shape,dtype=np.uint16).view(np.float16)
             expected=np.empty((q_heads,256),dtype=np.float64)
             for h in range(q_heads):
                 scores=(k[:,h//ratio,:].astype(np.float64)@q[h].astype(np.float64))*0.0625
@@ -274,9 +279,12 @@ def attention_cases(hip,real_shapes):
             nmse=float(np.sum(delta*delta)/max(np.sum(expected*expected),1e-30))
             finite=bool(np.isfinite(out).all() and np.isfinite(stats).all())
             per_head=[float(np.sum(delta[h]*delta[h])/max(np.sum(expected[h]*expected[h]),1e-30)) for h in range(q_heads)]
-            passed=finite and nmse<=1e-7 and all(error<=1e-7 for error in per_head)
+            subnormal_preserved=dataset!='fp16-subnormal' or bool((out>0).all())
+            passed=finite and nmse<=1e-7 and all(error<=1e-7 for error in per_head) and subnormal_preserved
             cases.append(dict(kernel='attn_part_f16_r'+str(ratio),ratio=ratio,sequence=sequence,kv_heads=kv_heads,
-                              query_heads=q_heads,parts=parts,kv_dtype='f16',all_heads_written=finite,
+                              components=['attn_part_f16_r'+str(ratio),'attn_merge_f16'],
+                              query_heads=q_heads,parts=parts,kv_dtype='f16',dataset=dataset,
+                              subnormal_preserved=subnormal_preserved,all_heads_written=finite,
                               nmse=nmse,per_head_nmse=per_head,pass_gate=passed))
             hip.release_buffers()
             if not passed:return cases

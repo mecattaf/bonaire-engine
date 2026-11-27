@@ -2,6 +2,8 @@
 
 Authoritative brief: /home/tom/today/ps4/handoff-afternoon.md, final 2026-11-27. Read it before working. It supersedes earlier planning documents. Primary donor: Garlic upstream e8263d9. Fork 0dbdb78 supplies Orbis headless instrumentation and GRW1.
 
+Tom's current-session instructions: do not use the project CLI. GitHub CLI actions must use account mecattaf; verify with `gh api user --jq .login`. The account preference does not authorize creating a GitHub repo; D1's local-bundle fallback remains in force.
+
 Use dependency gates, no duration estimates in docs or reports. No console contact, boot or kernel changes, no model split across consoles, no 32K. Preserve the published model precision, FP16 KV, FP32 state and 16K floor. Control preserves Garlic numerics unchanged. Console gates remain unverified until operator evidence.
 
 All compilation and substantial tests run on strix-coordinator through fleet-exec, with staged non-secret inputs. Before every nix build check df -h /nix there: require 25 GB free. No builds on NAS or strix-worker. Never submit hand-built PM4 to Strix, restart Gufo, Herdr, or the user manager. Runtime-sensitive tests must use ~/.local/bin/runtime-test on the execution host. No live runtime cleanup. No weights or credentials committed.

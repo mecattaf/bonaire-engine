@@ -103,7 +103,7 @@ native gfx704 execution evidence. Complete model qualification remains open.
 | Sampling and retained frontier | Control raw-token prompt/decode functions exist. | Expose logits/frontier/reset behavior needed for Garlic parity, comparison and continuation through the lightweight native API. Gufo's runner hooks are reference examples. |
 | Cache lifetime and cancellation | Common fences retain possibly-live resources; partial transitions poison state. | Bounded snapshots/cancellation with explicit failed-state and quarantine/drain behavior. Never recycle storage while GPU access may remain live. |
 | Model switching, health and wider roster | Device ledger and explicit load/fence ownership provide lower-layer pieces. | Native DRM health/lease checks, confirmed-completion switching, tokenizer/template identity and separate modality qualification. Keep the appliance lightweight. |
-| Hugging Face release | Exact layout/kernel/descriptor/receipt groundwork exists. | Complete payload, source/licenses, model card, runtime ABI, declared capabilities, immutable hashes and explicit candidate versus PS4-verified status. No model package has been uploaded. |
+| Hugging Face release | Three incomplete preparation previews are public and pinned in `preservation/catalog.json`, with source, native kernels, metadata and receipts; their files were downloaded and hash-verified. No weights are included. | Emit the complete runnable payload after graph/input/head/prefill work, retaining licenses, ABI/capabilities and exact readiness state. Early preservation publication is authorized and does not imply inference readiness. |
 
 The three optimization apertures from the study remain explicit: the exact
 PTQ LUT/hybrid family, profile-guided small-kernel fusion, and memory/state
@@ -199,7 +199,8 @@ precision/continuation contract.
 ## Unknowns and proposed defaults
 
 No PS4 has been contacted. Whole-model published inference, lightweight native
-serving and Hugging Face publication remain open. Gufo integration is outside
+serving and runnable-model publication remain open. Incomplete preparation
+previews are already public for preservation. Gufo integration is outside
 the required implementation. D1 is resolved to public
 `mecattaf/bonaire-engine`; source/history and evidence live there, with existing
 journal bundles retained for recovery. Hugging Face CLI authentication and

@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-11-27",
+  "external_writes": false,
+  "release": {
+    "url": "https://github.com/mecattaf/bonaire-engine/releases/tag/lab-preview-2026-11-27",
+    "tag": "lab-preview-2026-11-27",
+    "target_commit": "1c337b8eb29b7e5eb9e0e561f028d241f3ec31d9",
+    "prerelease": true,
+    "assets": [
+      {
+        "file": "bonaire-console-fe7dd9d9be5e.tar.zst",
+        "bytes": 775544,
+        "digest": "sha256:1cd8ebacb31d61ff3de3030b890d768e710df5cba595120a73e374a2ae3a8b7c",
+        "url": "https://github.com/mecattaf/bonaire-engine/releases/download/lab-preview-2026-11-27/bonaire-console-fe7dd9d9be5e.tar.zst"
+      },
+      {
+        "file": "diagnostic-kernels-fcabd3b377c3.bin",
+        "bytes": 3836,
+        "digest": "sha256:fcabd3b377c3dcdda3be23233270d5dc0b63cac4267a0181468c971459c877a5",
+        "url": "https://github.com/mecattaf/bonaire-engine/releases/download/lab-preview-2026-11-27/diagnostic-kernels-fcabd3b377c3.bin"
+      },
+      {
+        "file": "garlic-corresponding-source-d6fbb0ee57d5.tar.gz",
+        "bytes": 32391523,
+        "digest": "sha256:d6fbb0ee57d5affdacbb01d6206b552c061d8f9db31ece7f5fda4e6240fe1e7d",
+        "url": "https://github.com/mecattaf/bonaire-engine/releases/download/lab-preview-2026-11-27/garlic-corresponding-source-d6fbb0ee57d5.tar.gz"
+      },
+      {
+        "file": "garlic-corresponding-source-receipt.json",
+        "bytes": 1517,
+        "digest": "sha256:50487363908e4d3f9f736b15cc4afbcfdcd1ef8c38548b4cd82af6b24857c48b",
+        "url": "https://github.com/mecattaf/bonaire-engine/releases/download/lab-preview-2026-11-27/garlic-corresponding-source-receipt.json"
+      },
+      {
+        "file": "garlic-server-instr-clocks-614bdbeff135.pkg",
+        "bytes": 41156608,
+        "digest": "sha256:614bdbeff135ad5c808030108e84e3147009991c0e2c5ec0ec049d223eccbda0",
+        "url": "https://github.com/mecattaf/bonaire-engine/releases/download/lab-preview-2026-11-27/garlic-server-instr-clocks-614bdbeff135.pkg"
+      },
+      {
+        "file": "garlic-server-instr-default-d6c75514afaf.pkg",
+        "bytes": 41156608,
+        "digest": "sha256:d6c75514afaf2520c6c313048d27cb33866450add3b7bdaa67dc5360ebd8970c",
+        "url": "https://github.com/mecattaf/bonaire-engine/releases/download/lab-preview-2026-11-27/garlic-server-instr-default-d6c75514afaf.pkg"
+      },
+      {
+        "file": "lab-preview-2026-11-27.json",
+        "bytes": 3683,
+        "digest": "sha256:178dd73933f1b75b4a7adac03f2cdbc7b75a204dd807e8ae656edf1040e52792",
+        "url": "https://github.com/mecattaf/bonaire-engine/releases/download/lab-preview-2026-11-27/lab-preview-2026-11-27.json"
+      },
+      {
+        "file": "linux-archive-verification.json",
+        "bytes": 1950,
+        "digest": "sha256:ac378dadd562af82b5b2b822600c4c019cd8dec30950350f3ff07ef23614fc5a",
+        "url": "https://github.com/mecattaf/bonaire-engine/releases/download/lab-preview-2026-11-27/linux-archive-verification.json"
+      },
+      {
+        "file": "linux-build-receipt.json",
+        "bytes": 2509,
+        "digest": "sha256:e939a2258f377826c67306c7dd757a0e26ff63d8d909eba8b68371225d0625b9",
+        "url": "https://github.com/mecattaf/bonaire-engine/releases/download/lab-preview-2026-11-27/linux-build-receipt.json"
+      },
+      {
+        "file": "linux-review.json",
+        "bytes": 1164,
+        "digest": "sha256:2d44b873f24605097cde573ec8514755897a00baa8ebe5af531f9db18a8d5eef",
+        "url": "https://github.com/mecattaf/bonaire-engine/releases/download/lab-preview-2026-11-27/linux-review.json"
+      },
+      {
+        "file": "orbis-clocks-build-receipt.json",
+        "bytes": 1839,
+        "digest": "sha256:0767b65176a189826a82aabffcf653a5b52a9c10cdc412f111844c24283b1f91",
+        "url": "https://github.com/mecattaf/bonaire-engine/releases/download/lab-preview-2026-11-27/orbis-clocks-build-receipt.json"
+      },
+      {
+        "file": "orbis-clocks-package-validation.log",
+        "bytes": 1217,
+        "digest": "sha256:18b48357b9cd2952b3eca12f05d393977d32e8299d484184d0ff3c7dd63f68d9",
+        "url": "https://github.com/mecattaf/bonaire-engine/releases/download/lab-preview-2026-11-27/orbis-clocks-package-validation.log"
+      },
+      {
+        "file": "orbis-default-build-receipt.json",
+        "bytes": 1686,
+        "digest": "sha256:4586302b109eb41a62a6f7980f6c6817713d2eecd7def4117cb3fec7371d4b2d",
+        "url": "https://github.com/mecattaf/bonaire-engine/releases/download/lab-preview-2026-11-27/orbis-default-build-receipt.json"
+      },
+      {
+        "file": "orbis-default-package-validation.log",
+        "bytes": 1217,
+        "digest": "sha256:18b48357b9cd2952b3eca12f05d393977d32e8299d484184d0ff3c7dd63f68d9",
+        "url": "https://github.com/mecattaf/bonaire-engine/releases/download/lab-preview-2026-11-27/orbis-default-package-validation.log"
+      },
+      {
+        "file": "SHA256SUMS",
+        "bytes": 1322,
+        "digest": "sha256:830dbae21962f899f79c0a174c24efaa03a48fb95fa1172fec8f0fbba36186f9",
+        "url": "https://github.com/mecattaf/bonaire-engine/releases/download/lab-preview-2026-11-27/SHA256SUMS"
+      }
+    ]
+  },
+  "research_snapshot": {
+    "originals_modified": false,
+    "transcripts_included": false,
+    "private_operator_data_included": false,
+    "source_files": 56,
+    "markdown_files": 51,
+    "research_artifact_sources": 5,
+    "original_study_numbers": [
+      "00",
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06",
+      "07",
+      "10",
+      "11"
+    ],
+    "absent_study_numbers": [
+      "08",
+      "09"
+    ],
+    "excluded": [
+      "gemini-prelude.md",
+      "chats and harness transcripts",
+      "PDF exports",
+      "operator receipts and logs",
+      "Git bundles",
+      "model weights",
+      "SDK files",
+      "generated duplicate status/coverage exports"
+    ]
+  },
+  "sdk": {
+    "release": "v0.5.4",
+    "archive": "toolchain-llvm-18.tar.gz",
+    "bytes": 158688666,
+    "sha256": "3c7cd5bb593ca74fa1c13fd59f3938dc0fc07985167f7275063019e63abe4526",
+    "archive_in_public_release": false,
+    "root_license": "GPL-3.0",
+    "license_source": "https://github.com/OpenOrbis/OpenOrbis-PS4-Toolchain/blob/v0.5.4/LICENSE",
+    "recovery_receipt": "../../orbis/garlic-instr/evidence/sdk-source.json"
+  },
+  "control_weights": {
+    "source": "https://huggingface.co/garlic-llm/garlic-llm-ps4/blob/b822be026e37053bf2000ff31a759028e650f59b/README.md",
+    "source_metadata_license": "other/mixed",
+    "code": "GPL-3.0",
+    "Qwen35": "Apache-2.0",
+    "Chatterbox": "MIT",
+    "Parakeet": "CC-BY-4.0",
+    "weights_in_existing_instrumentation_packages": false,
+    "redistribution_inputs": "Separate model license/NOTICE/attribution and conversion provenance must accompany any newly mirrored weight payload; source-code GPL alone does not cover all models."
+  }
+}

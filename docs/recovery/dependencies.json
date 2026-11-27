@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "audit_base_commit": "1c337b8eb29b7e5eb9e0e561f028d241f3ec31d9",
+  "source_repository": "https://github.com/mecattaf/bonaire-engine",
+  "gufo_required": false,
+  "items": [
+    {"id": "host-build", "kind": "reproducible-external", "recipe": "flake.nix", "lock": "flake.lock", "scope": "CPU runtime, static preview and offline fixtures"},
+    {"id": "runtime-isolation", "kind": "vendored-source", "recipe": "tools/runtime-test", "provenance": "docs/recovery/runtime-test.json", "nix_attribute": "packages.x86_64-linux.runtime-test"},
+    {"id": "lab-hip", "kind": "reproducible-external", "version": "7.2.3", "nixpkgs_attribute": "rocmPackages.clr", "nix_attribute": "packages.x86_64-linux.lab-runtime", "override": "BONAIRE_HIP_LIBRARY"},
+    {"id": "lab-linker", "kind": "reproducible-external", "version": "22.0.0-rocm", "nixpkgs_attribute": "rocmPackages.llvm.lld", "nix_attribute": "packages.x86_64-linux.lab-linker", "override": "BONAIRE_LAB_LINKER"},
+    {"id": "native-compiler", "kind": "reproducible-external", "version": "21.1.8", "nixpkgs_attribute": "llvmPackages_21.clang.cc", "override": "BONAIRE_KERNEL_COMPILER or explicit --clang"},
+    {"id": "source-models", "kind": "hash-pinned-external", "recipe": "references/download_models.py", "identity_fields": ["repository", "revision", "filename", "bytes", "sha256"]},
+    {"id": "generated-lab-products", "kind": "regenerable", "recipes": ["tools/compile/compile_lab.py", "references/prism/build_rope.py", "references/prism/build_gate.py"], "temporary_only_source": false},
+    {"id": "prebuilt-releases", "kind": "public-release-assets", "manifest": "releases/lab-preview-2026-11-27.json", "console_qualified": false},
+    {"id": "orbis-reference-sdk", "kind": "hash-pinned-optional-external", "recipe": "orbis/garlic-instr/README.md", "identity": "orbis/garlic-instr/evidence/sdk-source.json", "linux_runtime_dependency": false},
+    {"id": "site-compute-launcher", "kind": "site-optional", "name": "fleet-exec", "alternative": "strict known-host SSH with fixed or correctly quoted argv", "credentials_in_repository": false},
+    {"id": "local-journal", "kind": "optional-history", "portable_contract": ["AGENTS.md", "STATUS.md", "ADAPTATION-COVERAGE.md"]},
+    {"id": "console-goldens-and-results", "kind": "operator-evidence", "reconstruct_from_mock": false, "require_durable_archive_before_staging_cleanup": true}
+  ]
+}

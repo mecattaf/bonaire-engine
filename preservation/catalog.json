@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "kind": "Bonaire public preservation catalog",
+  "source_repository": "https://github.com/mecattaf/bonaire-engine",
+  "preview_source_commit": "1c337b8eb29b7e5eb9e0e561f028d241f3ec31d9",
+  "model_previews": [
+    {
+      "package": "ternary-bonsai-2-9b",
+      "repo_id": "mecattaf/Ternary-Bonsai-2-9B-Bonaire-Preview",
+      "url": "https://huggingface.co/mecattaf/Ternary-Bonsai-2-9B-Bonaire-Preview",
+      "revision": "8e8b4b944eb0d082022409c961e17340f6b01568",
+      "commit_url": "https://huggingface.co/mecattaf/Ternary-Bonsai-2-9B-Bonaire-Preview/commit/8e8b4b944eb0d082022409c961e17340f6b01568",
+      "contains_weights": false,
+      "inference_supported": false,
+      "public": true,
+      "files_verified": 129,
+      "remote_restore_verified": true,
+      "checksums_sha256": "83790d49e04794df8a9c080ac7d2b9387100409e9c830bf0ee5170e2e911647e",
+      "checksums_url": "https://huggingface.co/mecattaf/Ternary-Bonsai-2-9B-Bonaire-Preview/resolve/8e8b4b944eb0d082022409c961e17340f6b01568/checksums.json",
+      "preview_manifest_sha256": "a1909f50083aabd6af07c7a9615163ee6debe65025768157b85ae6e2f39e414b",
+      "upstream_weights": [
+        {
+          "preview": "ternary-bonsai-2-9b",
+          "repo": "prism-ml/Ternary-Bonsai-2-9B-gguf",
+          "revision": "82265ccc78ddaac4700286a35e9badcc32376dd9",
+          "file": "Ternary-Bonsai-2-9B-PQ2_0.gguf",
+          "bytes": 2416851840,
+          "sha256": "7a89ab48f5038c704480f60781f9b8d4035351f5f6beb7d11fad80001fde23f9",
+          "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2-9B-gguf/resolve/82265ccc78ddaac4700286a35e9badcc32376dd9/Ternary-Bonsai-2-9B-PQ2_0.gguf",
+          "status": "unchanged published source; no local payload duplication"
+        },
+        {
+          "preview": "ternary-bonsai-2-9b",
+          "repo": "prism-ml/Ternary-Bonsai-2-9B-gguf",
+          "revision": "82265ccc78ddaac4700286a35e9badcc32376dd9",
+          "file": "Ternary-Bonsai-2-9B-PTQ1_0.gguf",
+          "bytes": 1997486976,
+          "sha256": "3561df7ac7d26a71ffa991ac2db740b10841c3a350aa2676ccd3ff5d428b4e8b",
+          "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2-9B-gguf/resolve/82265ccc78ddaac4700286a35e9badcc32376dd9/Ternary-Bonsai-2-9B-PTQ1_0.gguf",
+          "status": "unchanged published source; no local payload duplication"
+        }
+      ]
+    },
+    {
+      "package": "bonsai-2.5-27b",
+      "repo_id": "mecattaf/Ternary-Bonsai-2.5-27B-Bonaire-Preview",
+      "url": "https://huggingface.co/mecattaf/Ternary-Bonsai-2.5-27B-Bonaire-Preview",
+      "revision": "482aee53c753dbd825e4880cb2fa6146ee09a031",
+      "commit_url": "https://huggingface.co/mecattaf/Ternary-Bonsai-2.5-27B-Bonaire-Preview/commit/482aee53c753dbd825e4880cb2fa6146ee09a031",
+      "contains_weights": false,
+      "inference_supported": false,
+      "public": true,
+      "files_verified": 83,
+      "remote_restore_verified": true,
+      "checksums_sha256": "75639b6fe25c0d56cafb30822e49340c931a47ac5bc5d081729d4066daeec6b2",
+      "checksums_url": "https://huggingface.co/mecattaf/Ternary-Bonsai-2.5-27B-Bonaire-Preview/resolve/482aee53c753dbd825e4880cb2fa6146ee09a031/checksums.json",
+      "preview_manifest_sha256": "2e466a284315e8c12ef6116487643b2f0899fc4ed430307e28fa7cdc17cb288f",
+      "upstream_weights": [
+        {
+          "preview": "bonsai-2.5-27b",
+          "repo": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+          "revision": "28a7093cc25bc151cc2b284c5570f12ce343fdcf",
+          "file": "Ternary-Bonsai-2.5-27B-PQ2_0.gguf",
+          "bytes": 7253354848,
+          "sha256": "103a11c94324029d8bae3f8152f30bba414730064cfb77438f8589db72e1aa85",
+          "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF/resolve/28a7093cc25bc151cc2b284c5570f12ce343fdcf/Ternary-Bonsai-2.5-27B-PQ2_0.gguf",
+          "status": "unchanged published source; no local payload duplication"
+        },
+        {
+          "preview": "bonsai-2.5-27b",
+          "repo": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+          "revision": "28a7093cc25bc151cc2b284c5570f12ce343fdcf",
+          "file": "Ternary-Bonsai-2.5-27B-PTQ1_0.gguf",
+          "bytes": 5993834848,
+          "sha256": "929560ec9d37cf3cadd4b00cc87b51c570082a628dd830b4692dc0b2ed18dbbe",
+          "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF/resolve/28a7093cc25bc151cc2b284c5570f12ce343fdcf/Ternary-Bonsai-2.5-27B-PTQ1_0.gguf",
+          "status": "unchanged published source; no local payload duplication"
+        }
+      ]
+    },
+    {
+      "package": "ornith-1.5-9b",
+      "repo_id": "mecattaf/Ornith-1.5-9B-Bonaire-Preview",
+      "url": "https://huggingface.co/mecattaf/Ornith-1.5-9B-Bonaire-Preview",
+      "revision": "4b478085a98397be90db4838d3d47b109e498e13",
+      "commit_url": "https://huggingface.co/mecattaf/Ornith-1.5-9B-Bonaire-Preview/commit/4b478085a98397be90db4838d3d47b109e498e13",
+      "contains_weights": false,
+      "inference_supported": false,
+      "public": true,
+      "files_verified": 70,
+      "remote_restore_verified": true,
+      "checksums_sha256": "8392257602e732eaeeca318e7774bd4de1d6b5dcea510ce653dbc6ffed9bca20",
+      "checksums_url": "https://huggingface.co/mecattaf/Ornith-1.5-9B-Bonaire-Preview/resolve/4b478085a98397be90db4838d3d47b109e498e13/checksums.json",
+      "preview_manifest_sha256": "fe4c2d84e5b52d29d5df7e32a33bc0d1bd2bbfa2fa6e66e7185ab72d6441a56b",
+      "upstream_weights": [
+        {
+          "preview": "ornith-1.5-9b",
+          "repo": "ornith-ai/Ornith-1.5-9B-GGUF",
+          "revision": "abdd624b12ebf020b767fff532ff44fe552b28c3",
+          "file": "Ornith-1.5-9B-Q4_K_M.gguf",
+          "bytes": 5780090816,
+          "sha256": "70c112196e0b7023803c9762752e46d29e612a92c83f995bc3ba1ceb07e8fab6",
+          "url": "https://huggingface.co/ornith-ai/Ornith-1.5-9B-GGUF/resolve/abdd624b12ebf020b767fff532ff44fe552b28c3/Ornith-1.5-9B-Q4_K_M.gguf",
+          "status": "unchanged published source; no local payload duplication"
+        }
+      ]
+    }
+  ],
+  "lab_assets": [
+    {
+      "name": "bonaire-lab-preservation.tar.gz",
+      "url": "https://github.com/mecattaf/bonaire-engine/releases/download/lab-preview-2026-11-27/bonaire-lab-preservation.tar.gz",
+      "bytes": 3006002,
+      "sha256": "5b800c9032ec32ad7da5edcc9d884f428cdd83215bb212212c73b67b1fdce4dc"
+    },
+    {
+      "name": "lab-provenance-audit.json",
+      "url": "https://github.com/mecattaf/bonaire-engine/releases/download/lab-preview-2026-11-27/lab-provenance-audit.json",
+      "bytes": 1001,
+      "sha256": "c333d35a25e550fe7da23f21a8fa77e01a022fa14b513004c8383ece25184d04"
+    },
+    {
+      "name": "source-manifest.json",
+      "url": "https://github.com/mecattaf/bonaire-engine/releases/download/lab-preview-2026-11-27/source-manifest.json",
+      "bytes": 61980,
+      "sha256": "9c5e7a433144d18e8276063907d57fefdb6e840344eb819603f97439c37b068f"
+    },
+    {
+      "name": "bonaire-original-deltanet-recovery.tar.gz",
+      "url": "https://github.com/mecattaf/bonaire-engine/releases/download/lab-preview-2026-11-27/bonaire-original-deltanet-recovery.tar.gz",
+      "bytes": 42843,
+      "sha256": "74e20b0d3bfb547feb6f8a346f0542b353fd7f0376de90b8d3876de21cb161a3"
+    },
+    {
+      "name": "original-deltanet-recovery-summary.json",
+      "url": "https://github.com/mecattaf/bonaire-engine/releases/download/lab-preview-2026-11-27/original-deltanet-recovery-summary.json",
+      "bytes": 700,
+      "sha256": "1e202e2b93354bf8a005786e4c18b9a2170b4ed19d7974c08040614e8c37e125"
+    }
+  ],
+  "original_deltanet_module_restored_byte_identically": true,
+  "model_weights_in_github": false,
+  "full_prepared_model_exists": false,
+  "console_qualified": false,
+  "scope": "Preserve authored preparation work, source, native kernels, exact lab binaries and numerical receipts. Source GGUFs remain unchanged at pinned upstream URLs. These are incomplete preparation previews, not runnable model packages."
+}

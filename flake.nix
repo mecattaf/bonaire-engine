@@ -6,6 +6,17 @@
       system = "x86_64-linux";
       pkgs = import nixpkgs { inherit system; };
       pythonEnv = pkgs.python3.withPackages (p: [ p.numpy ]);
+      labRuntime = assert pkgs.rocmPackages.clr.version == "7.2.3"; pkgs.rocmPackages.clr;
+      labLinker = assert pkgs.rocmPackages.llvm.lld.version == "22.0.0-rocm"; pkgs.rocmPackages.llvm.lld;
+      kernelCompiler = pkgs.llvmPackages_21.clang.cc;
+      runtimeTest = pkgs.writeShellApplication {
+        name = "runtime-test";
+        runtimeInputs = [ pkgs.bubblewrap pkgs.coreutils ];
+        text = builtins.readFile ./tools/runtime-test;
+      };
+      developmentPackages = [ pkgs.cmake pkgs.ninja pkgs.pkg-config pkgs.gcc
+        (drm pkgs) pythonEnv pkgs.binutils pkgs.qemu pkgs.zstd
+        pkgs.llvmPackages_21.clang pkgs.bubblewrap runtimeTest ];
       drm = p: p.libdrm.overrideAttrs (_: {
         version = "2.4.125";
         src = pkgs.fetchurl {
@@ -44,12 +55,23 @@
         default = mkEngine pkgs;
         static = mkEngine pkgs.pkgsStatic;
         kernel-compiler = pkgs.llvmPackages_21.clang;
+        lab-runtime = labRuntime;
+        lab-linker = labLinker;
+        runtime-test = runtimeTest;
       };
-      devShells.${system}.default = pkgs.mkShell {
-        packages = [ pkgs.cmake pkgs.ninja pkgs.pkg-config pkgs.gcc (drm pkgs) pythonEnv pkgs.binutils pkgs.qemu pkgs.zstd pkgs.llvmPackages_21.clang ];
+      devShells.${system} = {
+        default = pkgs.mkShell {
+          packages = developmentPackages;
+        };
+        gpuLab = pkgs.mkShell {
+          packages = developmentPackages ++ [ labRuntime labLinker ];
+          BONAIRE_HIP_LIBRARY = "${labRuntime}/lib/libamdhip64.so";
+          BONAIRE_LAB_LINKER = "${labLinker}/bin/ld.lld";
+          BONAIRE_KERNEL_COMPILER = "${kernelCompiler}/bin/clang";
+        };
       };
       checks.${system}.offline-fixtures = pkgs.runCommand "bonaire-offline-fixtures" {
-        nativeBuildInputs = [ pythonEnv pkgs.gcc ];
+        nativeBuildInputs = [ pythonEnv pkgs.gcc pkgs.bash ];
       } ''
         export PYTHONDONTWRITEBYTECODE=1
         export PYTHONPATH=${self}
@@ -63,6 +85,8 @@
           python3 -m unittest discover -s ${self}/tests -p "$fixture" -v
         done
         python3 -m unittest discover -s ${self}/engines/qwen35/tests -p test_tuning.py -v
+        python3 -m unittest discover -s ${self}/tests -p test_lab_dependencies.py -v
+        python3 -m unittest discover -s ${self}/tests -p test_runtime_guard.py -v
         python3 -m unittest discover -s ${self}/bench/tests -v
         touch "$out"
       '';

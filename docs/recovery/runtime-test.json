@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "file": "tools/runtime-test",
+  "source_repo": "https://github.com/mecattaf/dotfiles",
+  "source_revision": "326941685e1fb58938da82341ca357afdb8fc2a7",
+  "source_file": "home/dot_local/bin/runtime-test",
+  "sha256": "ee4bee9bccb7d392f1f63eb73e9f792690d83896e6e620cef566ebddf8e5c509",
+  "modifications": "none; copied by repository-owner authorization",
+  "dependency": "Linux bubblewrap, bash and coreutils; declared by the runtime-test Nix package",
+  "scope": "Private user runtime plus PID/IPC namespaces; writable source, home, /tmp and network remain accessible",
+  "unsafe_fallback": false
+}

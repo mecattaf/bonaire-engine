@@ -145,21 +145,27 @@ int bnr_telemetry_read(const char *sys_root, const char *proc_root, bnr_telemetr
     t->now = (double)bnr_monotonic_ns() / 1e9;
     t->ps4_c = t->k10_c = NAN;
     char dirpath[1024], path[1200], name[128];
-    snprintf(dirpath, sizeof(dirpath), "%s/class/hwmon", sys_root);
+    int written = snprintf(dirpath, sizeof(dirpath), "%s/class/hwmon", sys_root);
+    if (written < 0 || (size_t)written >= sizeof(dirpath))
+        return -1;
     DIR *d = opendir(dirpath);
     if (d) {
         struct dirent *de;
         while ((de = readdir(d))) {
             if (de->d_name[0] == '.')
                 continue;
-            snprintf(path, sizeof(path), "%s/%s/name", dirpath, de->d_name);
+            written = snprintf(path, sizeof(path), "%s/%s/name", dirpath, de->d_name);
+            if (written < 0 || (size_t)written >= sizeof(path))
+                continue;
             if (text_read(path, name, sizeof(name)))
                 continue;
             bool ps4 = !strcmp(name, "ps4_fan");
             bool k10 = !strcmp(name, "k10temp");
             if (!ps4 && !k10)
                 continue;
-            snprintf(path, sizeof(path), "%s/%s/temp1_input", dirpath, de->d_name);
+            written = snprintf(path, sizeof(path), "%s/%s/temp1_input", dirpath, de->d_name);
+            if (written < 0 || (size_t)written >= sizeof(path))
+                continue;
             uint64_t milli;
             if (!read_u64(path, &milli) || milli > 125000)
                 continue;

@@ -25,9 +25,26 @@ from references.kquant_codec import decode as decode_kquant
 HIP='/nix/store/v3d00ng6wksn9ygxzbbn1nshxbnsxfq5-clr-7.2.3/lib/libamdhip64.so'
 
 
+def resolve_hip_library(path=None):
+    """Honor the declared lab environment before historical caller defaults.
+
+    An explicit missing override is an error. There is no loader search or
+    installation fallback; the old receipt path works only while it exists.
+    """
+    selected = os.environ.get('BONAIRE_HIP_LIBRARY')
+    if selected is None:
+        selected = HIP if path is None else path
+    candidate = Path(selected).expanduser()
+    if not candidate.is_file():
+        raise RuntimeError('HIP library is missing: ' + str(candidate) +
+                           '; enter the pinned gpuLab shell or set BONAIRE_HIP_LIBRARY')
+    return candidate.resolve()
+
+
 class Hip:
-    def __init__(self,path):
-        self.api=c.CDLL(path)
+    def __init__(self,path=None):
+        self.library_path=resolve_hip_library(path)
+        self.api=c.CDLL(str(self.library_path))
         self.api.hipGetErrorString.restype=c.c_char_p
         signatures={
             'hipGetDeviceCount':[c.POINTER(c.c_int)],'hipSetDevice':[c.c_int],

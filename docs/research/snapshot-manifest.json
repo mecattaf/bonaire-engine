@@ -1,0 +1,421 @@
+{
+  "schema_version": 1,
+  "snapshot_date": "2026-11-27",
+  "kind": "sanitized historical project research",
+  "source": "private project research directory; original relative filenames retained",
+  "originals_modified": false,
+  "transcripts_included": false,
+  "credentials_or_operator_identity_included": false,
+  "study_numbers_present": [
+    "00",
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "10",
+    "11"
+  ],
+  "study_numbers_not_present": [
+    "08",
+    "09"
+  ],
+  "files": [
+    {
+      "file": "AFTERNOON.md",
+      "original_sha256": "fbde7ed260b432806ebc5fa626c01a0e5533ad0c77ae439d02596d46f9404404",
+      "snapshot_sha256": "c890a592c42f767544ca01bd55b2f89dde1a4df8f6800a1c57b40831bf79ab37",
+      "redactions": {}
+    },
+    {
+      "file": "AUDIO-ROSTER.md",
+      "original_sha256": "aaa196d134e61a721db618cd2c7d1b593be67d9bb52dbc75ba80b98e08c93950",
+      "snapshot_sha256": "75745cf7bf2b7b8f3cd68e17b5593b70ae47bcca99deeb03aea7542d6f3a038c",
+      "redactions": {
+        "portable_project_links": 1
+      }
+    },
+    {
+      "file": "AUDIO.md",
+      "original_sha256": "81cd98c553e340760b0184a3d68f26134c5255b1b3660a39b288c1ce63c60457",
+      "snapshot_sha256": "69315c96d2b35bcb9a9fd98575f9d597b43e947031a4624794c3022eab0a06fa",
+      "redactions": {}
+    },
+    {
+      "file": "BONAIRE-PRINT.md",
+      "original_sha256": "d574bb7ec66ffafc082f557a2938b11bd5f5bdecc4eece665405be5dcd3d9a35",
+      "snapshot_sha256": "cf89c38704a09c878da4ea65df7d57bc3e84596c5f6aabecc4c01a67c059eb36",
+      "redactions": {}
+    },
+    {
+      "file": "BONSAI-ADAPTATION.md",
+      "original_sha256": "c4065f3ff003c7f003bffe16d3978c9e2a36f91d38fb2be8664498edc08de20a",
+      "snapshot_sha256": "971a9762c3c6b49f5033b633e115613a4748900d8e0b1747963a82ad7f8526c1",
+      "redactions": {
+        "build_host_alias": 1
+      }
+    },
+    {
+      "file": "BONSAI-REPO-CONTRACT.md",
+      "original_sha256": "b4707ba2458948c8576b9b86fe8453ef239e38a26ebc731f9abe8ff6e60483d0",
+      "snapshot_sha256": "6800113dc57aa11d061bd46628142b36b4878dc7f232feaef4bc5d12492855b6",
+      "redactions": {
+        "portable_project_links": 1,
+        "build_host_alias": 2
+      }
+    },
+    {
+      "file": "COMMUNITY-DONORS.md",
+      "original_sha256": "2c0ae42df1ba9761affed8842a5db3f9d7a2d00a8144efec1c0c6d0950f01a1c",
+      "snapshot_sha256": "1b02f87df37cb4e244ecac69ba5bda714db8daec30ecb796590eda9f57deb989",
+      "redactions": {}
+    },
+    {
+      "file": "D3-FLASH.md",
+      "original_sha256": "81c929137deee686627f70ee676dcd9844f9e5af417bbc9efe14948fca8df8ed",
+      "snapshot_sha256": "376cdc64ac7ac6ba8e56df4462e9b8c524d938b2d2053e48416947e2b6346668",
+      "redactions": {}
+    },
+    {
+      "file": "DIRECT-DRM.md",
+      "original_sha256": "905d4c6ebd60f2ce7ece02ae73285fcc28740339b20300bc4789cda50ec9bb73",
+      "snapshot_sha256": "406b7c03acff69a1f25ddf2bbc12b78950e7437899999ee1010b145be1a98a76",
+      "redactions": {}
+    },
+    {
+      "file": "FASTFLOW-DONOR.md",
+      "original_sha256": "6180c8957ecb96387078ef29759feb72a3c51eec756e66a251711016ed167a43",
+      "snapshot_sha256": "b4b6cd66245138367c407dd5e48d66715d626ffa5b5859a6107aeb86512e8ad5",
+      "redactions": {}
+    },
+    {
+      "file": "FLEET.md",
+      "original_sha256": "3ddf785624ddc9138c832f459cc43d969bdafce5fc804c793bbab5a6c22e82d4",
+      "snapshot_sha256": "1b14af019364a04a0a074da1f6594c7f1f12f90fe12ccf834c24155570bc69fb",
+      "redactions": {
+        "build_host_alias": 1
+      }
+    },
+    {
+      "file": "GARLIC.md",
+      "original_sha256": "5d1879022657935a61975fcf04d9b7883761ad579d1ca8f90ac050f3b1d4e6e6",
+      "snapshot_sha256": "9e4713e0944f17f4a7345c4fb74fe121f24e708ffdf2144ab05d45e5678a6ce1",
+      "redactions": {}
+    },
+    {
+      "file": "GEMMA-MULTIMODAL.md",
+      "original_sha256": "2be682eed3b7ce8a831585b13c14d54f388390e7443638600b9b249a7194d386",
+      "snapshot_sha256": "1fdc645864ea7b2203a6eb8dea3b50e537ab81324861b3b8891a55b2122aeea6",
+      "redactions": {}
+    },
+    {
+      "file": "GEMMA.md",
+      "original_sha256": "9c32f2d59be86013dbb8a32dde11c4d428b09c41103c9785ee05a1fb8d4e7691",
+      "snapshot_sha256": "b99e12fd93e6ba57197a207262d1682d83166fecf5db088e76c87d4834936b05",
+      "redactions": {}
+    },
+    {
+      "file": "GUFO-PLUGIN-DONOR.md",
+      "original_sha256": "9f4898f2a3ab36e77fbab187d38eb1113cdf8b678e0b77ba22a9c44de94f469e",
+      "snapshot_sha256": "231eb87b9b7bcfe5046346798bcf25fdfc09eefe047ad986f71be74dcbb982db",
+      "redactions": {}
+    },
+    {
+      "file": "GUFO-PS4-SCOPE.md",
+      "original_sha256": "de8358a1533a0a4118e17d66fc213aee3f0a1eb8b210465aec2fd6d4cecfcee4",
+      "snapshot_sha256": "001074755a644659b844ac1d19a635c7cd3a305a99f48ead08bfbc4b5d163b1c",
+      "redactions": {
+        "unavailable_private_links": 5,
+        "portable_project_links": 1
+      }
+    },
+    {
+      "file": "INTEGRATION.md",
+      "original_sha256": "6a077a8b4c7fef1bebaf861ccfef9889316ca1a7b8aef82328b138f1cb64910f",
+      "snapshot_sha256": "c92313b6532a431ed96f5e8eee05c248d159841964ddc41e4b12ff0202bb63c5",
+      "redactions": {}
+    },
+    {
+      "file": "LIMITS-EVIDENCE.md",
+      "original_sha256": "82c7a1b0faaf6d5c08b5a15c468f2aed92bb825e62f375a1a9e64c43633df48b",
+      "snapshot_sha256": "bdea2fc4bfbd33c5d62ad3662f5ecbe7e9e9bedb55d8b21018da9b94763b6f4f",
+      "redactions": {}
+    },
+    {
+      "file": "LINUX-GPU.md",
+      "original_sha256": "26f00722057060d225f47bd5275ac0dfb0850e2d9176853e0ea5b9ac8bffec1d",
+      "snapshot_sha256": "4887f96eebe8f2614e5042a627b736ad78d752a540d774698f84bfdf1d014057",
+      "redactions": {}
+    },
+    {
+      "file": "LINUX-SESSION-SCOPE.md",
+      "original_sha256": "cce04df84fd9b7289ffa5969ffbaa2204ef93ba614af5706cc198af33eec669b",
+      "snapshot_sha256": "a38c4b18764b6c3fb0df5f03a5cdfbf7cf66da10dfef94aa2b245877c98fded3",
+      "redactions": {
+        "portable_project_links": 2,
+        "unavailable_private_links": 1,
+        "build_host_alias": 2,
+        "dormant_host_alias": 1
+      }
+    },
+    {
+      "file": "MEMORY.md",
+      "original_sha256": "acf955849893002d8d353e80dccc3b89206a392bd850da6303355ef08797779d",
+      "snapshot_sha256": "4c287acc38cbdc52f0963138d04fc18e56892d2869ac7e79a07a5b6c24f49527",
+      "redactions": {}
+    },
+    {
+      "file": "METHODOLOGY.md",
+      "original_sha256": "33824250d980822e0eb6c5b5597458392a39b05c59538ae264da520990d8064f",
+      "snapshot_sha256": "013a0d1867b25f46574b3c6e5265c41a68ae8da1e44e0270c93124aeaa647381",
+      "redactions": {
+        "build_host_alias": 1
+      }
+    },
+    {
+      "file": "MODELS.md",
+      "original_sha256": "5ece3df62ed794cfc29740dfef0d1c94c1b466d99468da6665025445fba550ed",
+      "snapshot_sha256": "84073c733c60c9db02a2a387352d89125a33d6771e2f270ec5bd98e8c4b374a8",
+      "redactions": {
+        "build_host_alias": 1
+      }
+    },
+    {
+      "file": "ORBIS-DEPENDENCIES.md",
+      "original_sha256": "30ecbceea5b6988a66825c86e5c5366ee98dd34488957de88f2431b65392c3e1",
+      "snapshot_sha256": "93deb85579ca8dd2a9edcd5bf8eb5352a7d52ee12508715a40bd7000d29cdd1c",
+      "redactions": {}
+    },
+    {
+      "file": "PARALLEL-LINUX.md",
+      "original_sha256": "60368f89a74a9aa4c2bf8c8f8771fd062a348ed4d188c26edf4fd49e32eea95b",
+      "snapshot_sha256": "e6ec55bde9bddc858dc98d6d357b19eab749297b5693e4c25fb6a979d4d6f276",
+      "redactions": {}
+    },
+    {
+      "file": "PLATFORM.md",
+      "original_sha256": "a95029f9e62d5d3156f236ccfe3307978e87c1d7f80a0607b514dd3d65a0339c",
+      "snapshot_sha256": "5c10fb4effa344199898573bff3e438bf2a9c5326ead527e9650407e3863cf95",
+      "redactions": {}
+    },
+    {
+      "file": "PS4-COMMUNITY.md",
+      "original_sha256": "170deffc96a9e371d02850a725ae642fe6900c65ee23c7d52695e80f6286a795",
+      "snapshot_sha256": "a64192e0e5cb1efa1c9fd646b55a0c92b36e7002a128e5a3e4db84c83043deed",
+      "redactions": {}
+    },
+    {
+      "file": "QWEN3-AUDIO.md",
+      "original_sha256": "4e64d503a1eb07f9c4142e13b7fc48c7975500c64bffafd8e32f4fefde123b7b",
+      "snapshot_sha256": "e00993ac76f0672ed0d1d6eda8f75ee57e61aa6172dcc18bac86350677d90296",
+      "redactions": {
+        "unavailable_private_links": 2,
+        "build_host_alias": 1
+      }
+    },
+    {
+      "file": "RESEARCH.md",
+      "original_sha256": "73e3ce4f83e2f595ece46b159bf6344061768a985f4c0028d066cb63fe5c9951",
+      "snapshot_sha256": "c394e22feed2a4d4bf3cbe1aa622d45ed7d32c659886729713d9d8b8b8045b4d",
+      "redactions": {}
+    },
+    {
+      "file": "ROSTER.md",
+      "original_sha256": "1029753f92aac5a8cefb366143f9d4386a8fbdb49219415f7c014cef22f2f3b4",
+      "snapshot_sha256": "023cc02c411b6451e3ae2f4e2f6c3818feb81746b6941f33a98131a0c64b08c0",
+      "redactions": {}
+    },
+    {
+      "file": "SPECIALISTS.md",
+      "original_sha256": "9f3befcb6fec44b32a4ff565077fffcf828fec6ac7fe656919c95d4e84a87c77",
+      "snapshot_sha256": "cfb34fd3ff4c81e2fe8d40d9d5b152ce12b6844b21744aabb37a5e267e342bf1",
+      "redactions": {}
+    },
+    {
+      "file": "SPEECH-THROUGHPUT.md",
+      "original_sha256": "3d42e19f26e9fc22ac5a629db70f8b98082b5696a1d5cc4649ad4960a4d144a7",
+      "snapshot_sha256": "0b0a53b87c10543ecee50c81b7b7521342794dfd1a5a36b8aa50a440c2d9e147",
+      "redactions": {
+        "unavailable_private_links": 5
+      }
+    },
+    {
+      "file": "STRIX-LAB.md",
+      "original_sha256": "1ec769ae7ca9482c62244bbe06cb1f0c225b96076c4afb5022548c7607e878c0",
+      "snapshot_sha256": "df6031217bf4012ae48dc137dbf3944a60261a67dfe81c2ac076b963bf2307ec",
+      "redactions": {
+        "build_host_alias": 1
+      }
+    },
+    {
+      "file": "STRIXFLERP-NOTE.md",
+      "original_sha256": "3d6f15476aeaf0bb2c0db274c528b9c2f8bea46f9d73c2145652812c4c6f9294",
+      "snapshot_sha256": "f5e10fb3fc15ebf2317ceda45f2cc735330cc4b300002e9e6f245530c8fd8557",
+      "redactions": {}
+    },
+    {
+      "file": "SUPPORT-RECONCILIATION.md",
+      "original_sha256": "071d91b10507f6d4615ddc1d35d3bad00d0b3b5a7f1a7cf628f55b3fe6c53ceb",
+      "snapshot_sha256": "30664cb5cf18d25acf42f831b94cf04441a055074ef7f0d659add8292404a3ff",
+      "redactions": {
+        "harness_locator_lines": 1
+      }
+    },
+    {
+      "file": "TEXT-THROUGHPUT.md",
+      "original_sha256": "fa048983f077ab085db053ff717baf92aa13aa03798d6fa6225a45d53abe4f10",
+      "snapshot_sha256": "3186690fb3cd6527b69817c15672d579c0f1e4309becc679c31f0ab59c604747",
+      "redactions": {}
+    },
+    {
+      "file": "THEORETICAL-LIMITS.md",
+      "original_sha256": "d99209266f689a59465bca5a5a83eb929fa8fe29f130b3a01a2bc26488e494ed",
+      "snapshot_sha256": "190fc00461a593ea1d524b64686beb2d5b7d40ca8e62fbf2501b9a91f57e7e4c",
+      "redactions": {}
+    },
+    {
+      "file": "UNIFIED-RUNTIME.md",
+      "original_sha256": "00df8aa05baeffb1de950d87a1262572b6f3c74f9ffc3375e413cb096b319b97",
+      "snapshot_sha256": "5446d9fa413567148d0d6a393c44039ae8e9d2d431026eb0157a74337ff7ffee",
+      "redactions": {}
+    },
+    {
+      "file": "VULKAN-AND-DRM.md",
+      "original_sha256": "871ac1866d33be6b8eb8b6307bc916a48d93552a2af7350420db8d2b3348d13e",
+      "snapshot_sha256": "8a8f511cbbb60c17b202bc553eccd90acaa368e1b7e7a5701b85a43bf5df9560",
+      "redactions": {
+        "portable_project_links": 1,
+        "build_host_alias": 1
+      }
+    },
+    {
+      "file": "handoff-afternoon.md",
+      "original_sha256": "95274439a6c23d63e5b3c34cbcaa97648dee44ac7e1c11183cdf53e36b6039b1",
+      "snapshot_sha256": "b78603156080d9b56736dbdf93371ff5fe7122765dc9d19e96f679642498d49d",
+      "redactions": {
+        "private_project_root": 1,
+        "harness_locator_lines": 1,
+        "portable_test_wrapper": 1,
+        "private_home_paths": 4,
+        "private_network_addresses": 1,
+        "build_host_alias": 9,
+        "dormant_host_alias": 1
+      }
+    },
+    {
+      "file": "psx-lineage.md",
+      "original_sha256": "94527e0840427f1268cd0085415f09e94aea6c6819c26b199bbb840777b3e3a2",
+      "snapshot_sha256": "3cff5658368db5392b2dc9f91e7338592d180507a8ed1a4cc6f8b8d5283e79a6",
+      "redactions": {}
+    },
+    {
+      "file": "bonsai-feasibility/00-FEASIBILITY.md",
+      "original_sha256": "0ee07d0d25172f350cf52b1c61cfdebe75559251956a3da549fe891cb638072d",
+      "snapshot_sha256": "c9d516508c97d1e43da1e005a15dcc147ca9207b512509182c97050a43f13fe2",
+      "redactions": {
+        "private_home_paths": 1,
+        "build_host_alias": 3
+      }
+    },
+    {
+      "file": "bonsai-feasibility/01-GARLIC-9B-EXECUTION.md",
+      "original_sha256": "e88e650efba23f0fc986d11ad15932d59477324382d9e61e427c83f038544c6e",
+      "snapshot_sha256": "33d080171284702e403e1ec5611af8f2f038430a4811dd738a7fcbc732c00f2d",
+      "redactions": {
+        "build_host_alias": 1
+      }
+    },
+    {
+      "file": "bonsai-feasibility/02-GARLIC-9B-FORMAT-LEDGER.md",
+      "original_sha256": "66921954739c2cdb2e8c8ea3949b7c3734b156871cc854843340a5e43d053432",
+      "snapshot_sha256": "7ee8fa644f749906e24679c623a6299938cf9411470afd26de674cb67db09ad1",
+      "redactions": {
+        "private_home_paths": 1,
+        "build_host_alias": 3
+      }
+    },
+    {
+      "file": "bonsai-feasibility/03-GARLIC-FORKS-COMMUNITY.md",
+      "original_sha256": "ca97061ce8ea88e34eb1828b5f4cc7685d306e62bd0147e6a2a5e09f1819c9f2",
+      "snapshot_sha256": "3b8da64e9893fa452d7224b62cc4bc16c8f2bfc300877f86f8035a712db5efa5",
+      "redactions": {
+        "portable_project_links": 1
+      }
+    },
+    {
+      "file": "bonsai-feasibility/04-BONSAI-REFERENCE.md",
+      "original_sha256": "a92c1fcb40efdc1343376ed16b7d9af4900a7f9a460219161a896a9d3a44a2e3",
+      "snapshot_sha256": "dd5886d80e223015031acda04ce7deec072f62de316392086fda24b8e39e4f06",
+      "redactions": {}
+    },
+    {
+      "file": "bonsai-feasibility/05-TERNARY-KERNELS-GCN.md",
+      "original_sha256": "f859f96893a6cf413834ca1c1ed0866a40e71172b63c22dc07d470cceeda63bc",
+      "snapshot_sha256": "3b4249e2a8cfac81449ef2d4ae3d5daff45dc41bdae3ef7ca6f376448488cfa5",
+      "redactions": {
+        "private_home_paths": 1,
+        "build_host_alias": 3
+      }
+    },
+    {
+      "file": "bonsai-feasibility/06-LINUX-MEMORY-PATH.md",
+      "original_sha256": "31950233d4bc79291adcf6f9404b01fedafe887b8b990ed276bc051651e0f684",
+      "snapshot_sha256": "79db007a26abf63e27444a2cb42f26d5c41779cff81122f6903829f075ffaaa4",
+      "redactions": {}
+    },
+    {
+      "file": "bonsai-feasibility/07-THERMAL-SUSTAINED.md",
+      "original_sha256": "66871bccc85c29175bced911392e761bf4c2a22aa7ee1f24f154c603a7ff0b85",
+      "snapshot_sha256": "8f4a40bebd3af38b7795f78fb83be728539c58b62bb83627d0f7eeeafaa0f5bf",
+      "redactions": {}
+    },
+    {
+      "file": "bonsai-feasibility/10-CAPACITY-PLATFORM-ENVELOPE.md",
+      "original_sha256": "e11eb24bd1388aade61f19f1a160c1c12e2e3798a072ba8651a6b4475bc4ee89",
+      "snapshot_sha256": "b5cddc38189db3784b1318185bd609709c00bbe5758dd80b5866d26ff263710b",
+      "redactions": {
+        "build_host_alias": 1
+      }
+    },
+    {
+      "file": "bonsai-feasibility/11-EXECUTION-PERFORMANCE.md",
+      "original_sha256": "e1f59647d63782aeb9db976ad9a14d359892081ee300522b0560c9acc284f0b9",
+      "snapshot_sha256": "6835779c28af29e71c85fe953e0db72e8f289fbbe73942cc145bc34bae652474",
+      "redactions": {
+        "build_host_alias": 2
+      }
+    },
+    {
+      "file": "bonsai-feasibility/artifacts/k11/count2.py",
+      "original_sha256": "dc55e0c64b3b0cd403a53729a6541dfe26de2752b34c1db3e314f0843b960bbd",
+      "snapshot_sha256": "dc55e0c64b3b0cd403a53729a6541dfe26de2752b34c1db3e314f0843b960bbd",
+      "redactions": {}
+    },
+    {
+      "file": "bonsai-feasibility/artifacts/k11/maple.s",
+      "original_sha256": "9c12e31c33ee13cd7a79d58be4e207557d8a767ce82ac004817582f640ef183e",
+      "snapshot_sha256": "9c12e31c33ee13cd7a79d58be4e207557d8a767ce82ac004817582f640ef183e",
+      "redactions": {}
+    },
+    {
+      "file": "bonsai-feasibility/artifacts/k11/tern.cl",
+      "original_sha256": "97483663234e85cdd89d00f52e1c95ccbf94849c8a76ff36c36fcaf1d22c216a",
+      "snapshot_sha256": "97483663234e85cdd89d00f52e1c95ccbf94849c8a76ff36c36fcaf1d22c216a",
+      "redactions": {}
+    },
+    {
+      "file": "bonsai-feasibility/artifacts/k11/tern.s",
+      "original_sha256": "637432d810a17d156529dfefdd42b34841199c89aa29e0b6dd85e5d606747e67",
+      "snapshot_sha256": "637432d810a17d156529dfefdd42b34841199c89aa29e0b6dd85e5d606747e67",
+      "redactions": {}
+    },
+    {
+      "file": "bonsai-feasibility/artifacts/ledger.py",
+      "original_sha256": "2c297aa5612215f1dbc65a3c1470b963fe1d0bd54251267cd50e9adc2842195e",
+      "snapshot_sha256": "2c297aa5612215f1dbc65a3c1470b963fe1d0bd54251267cd50e9adc2842195e",
+      "redactions": {}
+    }
+  ]
+}

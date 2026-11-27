@@ -1,0 +1,32 @@
+> Historical research snapshot, 27 November 2026. Private operator/harness locators were removed or replaced with portable placeholders. Original technical claims and superseded proposals are retained as research history. Current repository status, package manifests and qualification records take precedence. See [snapshot policy](README.md).
+
+# Two Strixflerp lessons for Garlic-style PS4 adaptation
+
+27 November 2026. Read-only inspection pinned to [`229b1538b8354ef61af62d571bb32fa5a024f09e`](https://github.com/TheBeaninator/strixflerp/commit/229b1538b8354ef61af62d571bb32fa5a024f09e), dated 26 November. No builds, tests, models or console commands ran. All performance figures are **REPORTED** by the project; PS4 applications below are **INFERRED**.
+
+Strixflerp supports Tom’s broader point: persistent, focused optimization can recover substantial performance while retaining a model’s numerical contract. Its useful contribution here is the engineering method. Its Strix Halo throughput neither predicts PS4 speed nor establishes a PS4 ceiling. The public issue/PR collection contained only the closed Renovate onboarding [PR1](https://github.com/TheBeaninator/strixflerp/pull/1); technical evidence lives in code and committed experiment records.
+
+## One stored layout can serve both prompt and decode kernels
+
+**SOURCE-DERIVED:** Q4/Q8 panel kernels interleave 16 rows’ code chunks and original scale/min bits, improving contiguous reads without changing quantized values or group sizes. Decode and prompt readers share this representation. The decode implementation explicitly reconstructs the original lane accumulation and reduction tree. Its first mapping lost substantial throughput; tuning wave count, register use and coalescing recovered approximately baseline decode speed with 489/489 kernel cases byte-equal. [Implementation and design](https://github.com/TheBeaninator/strixflerp/blob/229b1538b8354ef61af62d571bb32fa5a024f09e/catalog/flerp/kernel/linear_q4p/DESIGN.md), [actual wave mapping](https://github.com/TheBeaninator/strixflerp/blob/229b1538b8354ef61af62d571bb32fa5a024f09e/catalog/flerp/kernel/linear_q4p/src/flerp/linear_q4p/kernels/panel_gemv.hpp).
+
+**REPORTED:** Qwen3.8-Flash-Next, approximately 74.6 GB weights, bench node K: 128 GB Strix Halo/gfx1151, 124 GiB visible RAM, 1 GiB VRAM carveout. Processes ran A B A B, eight prompt sizes 128–32768, two rounds per process, 32 greedy output tokens, MTP off. At 8192 tokens, prefill rose **1618.4→1700.4 tokens/s (+5.1%)**; across sizes, **+4.6–11.2%**. The last 16 logits rows’ SHA-256 and generated IDs matched at every size. Decode rose only 0.3–0.5%. **The overall gate was corrected to FAIL** because the ISA scan never ran; numerical/speed checks stand, but no-scratch/occupancy was unproved. [Corrected receipt](https://github.com/TheBeaninator/strixflerp/blob/229b1538b8354ef61af62d571bb32fa5a024f09e/gate/results/strix-loop/20261116-sfx-p16/summary.md).
+
+The loader retains one device allocation, uses two 256 MiB staging buffers with completion events before reuse, frees staging and requests page-cache eviction. This is bounded copying, not universal zero-copy. [Loader](https://github.com/TheBeaninator/strixflerp/blob/229b1538b8354ef61af62d571bb32fa5a024f09e/catalog/strixite/format/strixw_loader/src/runtime/strixw_loader.cpp#L25).
+
+**PS4 implication:** coordinate PTQ prompt/decode layouts to avoid a second weight copy; count loading peaks against the physical 8 GB. Preserve Bonsai’s published trits, scales and signed-Hadamard graph. Reimplement address/lane mapping for GCN wave64; RDNA wave32, BF16 packed instructions and WMMA code are implementation donors, not executable PS4 kernels. Derive staging sizes from the console ledger rather than copying 512 MiB.
+
+## Change work assignment while preserving each output’s arithmetic
+
+**REPORTED:** a MoE combine changed from one float per thread to four adjacent floats. Kernel bandwidth rose **48.2→188.7 GB/s** at the 35B shape. Combine plus conversion fell **348→109 ms per 4096-row chunk**; full-model prefill rose **10.0% at 2K and 12.9% at 16K**. All 25,165,824 checked kernel words and 108 recorded model steps matched; ISA scans found zero scratch. This was Qwen3.6-35B-A3B, not Bonsai. [Verdict, fixture limits and caveats](https://github.com/TheBeaninator/strixflerp/blob/229b1538b8354ef61af62d571bb32fa5a024f09e/research/module/61208c12ad-moe-combine-vec4/verdict.md), [kernel](https://github.com/TheBeaninator/strixflerp/blob/229b1538b8354ef61af62d571bb32fa5a024f09e/catalog/flerp/executor/qwen35moe/src/flerp/qwen35moe/moe_combine.hip).
+
+A related router tiles 16 tokens, reuses LDS inputs and prefetches slices while retaining FP32 sums: **305→46 ms per chunk**, identical logits. It deliberately avoids lower-precision matrix inputs that could change routing. [Source and evidence](https://github.com/TheBeaninator/strixflerp/blob/229b1538b8354ef61af62d571bb32fa5a024f09e/catalog/flerp/kernel/moe_kquant/module.toml).
+
+**PS4 implication:** dense Bonsai has neither MoE operation, but the same method applies to its measured PTQ projection, output head, Hadamard or GDN bottleneck: wide aligned reads, prompt-row reuse, occupancy and preserved arithmetic. Garlic already follows this approach. Profile before choosing fusion: this project also rejected a predicted 0.9% fusion gain and found no benefit from HIP graphs. [Experiment ledger](https://github.com/TheBeaninator/strixflerp/blob/229b1538b8354ef61af62d571bb32fa5a024f09e/docs/experiments/INDEX.md).
+
+## Unknowns and proposed defaults
+
+- No PS4 rate follows from these receipts. Default: keep 16K total context, published Bonsai weights, FP16 KV and FP32 recurrence; qualify the actual Slim/Linux kernels and allocation peaks.
+- Larger grouped-prefill claims introduce earlier F16 rounding; later exact parity does not erase that change. Default: separate representation-only changes from altered numerics. [Fidelity analysis](https://github.com/TheBeaninator/strixflerp/blob/229b1538b8354ef61af62d571bb32fa5a024f09e/docs/FIDELITY.md).
+- Shared-prefix concurrency remains the existing third priority. Strixite’s earlier two-slot result was 1.17× aggregate but greedy IDs depended on the other slot. Default: validate Prism’s independent writable states and shared physical prefix; slot count alone proves neither.
+- These receipts establish GPU/host gains, not NPU gains. Default: retain the two techniques as bounded donors; keep Garlic, forks and the PS4’s physical-memory accounting central.

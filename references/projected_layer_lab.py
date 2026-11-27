@@ -117,7 +117,7 @@ class Layer:
 
     def ref_mat(self,weight,x):return (self.weights[weight]@x.astype(np.float64)).astype(np.float32)
 
-    def step(self,x,checkpoint):
+    def step(self,x,checkpoint,output_checkpoints_only=False):
         b=self.buffers;self.hip.call('hipMemcpy',b['x'],x.ctypes.data,x.nbytes,1)
         self.norm(b['x'],'attn_norm.weight',b['norm']);self.rotate(b['norm'],4096)
         self.matvec('attn_qkv.weight',b['projected'])
@@ -139,6 +139,9 @@ class Layer:
                       self.devices['ssm_norm.weight'],b['delta'],c.c_uint(16),c.c_uint(32),c.c_float(self.eps)])
         delta=reference_step(projected,self.weights['ssm_conv1d.weight'],self.oracle_history,self.oracle_state,
                              self.weights['ssm_a'],self.weights['ssm_dt.bias'],self.weights['ssm_norm.weight'],16,32,self.eps).astype(np.float32).reshape(-1)
+        # Inputs are copied anew each token. Only the conv/recurrent states
+        # above persist; output projection and FFN do not feed either state.
+        if output_checkpoints_only and not checkpoint:return metrics
         self.rotate(b['delta'],4096);self.matvec('ssm_out.weight',b['mix'])
         self.launch('layer','residual_f32',16,256,[b['x'],b['mix'],c.c_uint(4096)])
         mixed=self.ref_mat('ssm_out.weight',self.ref_rot(delta));residual=(x+mixed).astype(np.float32)
@@ -170,11 +173,26 @@ def main():
     p.add_argument('--descriptor',type=Path,default=ROOT/'engines/qwen35/descriptors/ternary-bonsai-2-9b.json')
     p.add_argument('--r1',type=Path,required=True);p.add_argument('--r2',type=Path,required=True)
     p.add_argument('--artifacts',type=Path,default=ROOT/'artifacts');p.add_argument('--steps',type=int,choices=[1,64,16384],default=64)
+    p.add_argument('--output-checkpoints-only',action='store_true',
+                   help='run full recurrent update each token; output/FFN only at declared endpoints')
+    p.add_argument('--criterion-snapshot',type=Path,
+                   help='JSON criterion_commit and source_files SHA map checked before GPU use')
     p.add_argument('--output',type=Path,required=True)
     a=p.parse_args()
     if socket.gethostname()!='strix-coordinator':p.exit(30,'Strix only\n')
+    snapshot=None
+    if a.criterion_snapshot:
+        snapshot=json.loads(a.criterion_snapshot.read_text())
+        if not snapshot.get('criterion_commit') or not snapshot.get('source_files'):
+            p.exit(20,'incomplete criterion snapshot\n')
+        for relative,expected in snapshot['source_files'].items():
+            path=Path(relative)
+            if path.is_absolute() or '..' in path.parts or hashlib.sha256((ROOT/path).read_bytes()).hexdigest()!=expected:
+                p.exit(20,'staged source differs from criterion snapshot: '+relative+'\n')
     result=dict(schema_version=1,gate='B1-R4-recurrent-layer',status='running',evidence_location='gfx1151-wave64-lab',
                 package='ternary-bonsai-2-9b',layer=0,steps_requested=a.steps,scope='complete actual-weight recurrent block; attention layer/full model not qualified',
+                output_schedule='checkpoints-only; recurrent state updated everytoken' if a.output_checkpoints_only else 'full block everytoken',
+                criterion_snapshot=snapshot,
                 criterion=dict(nmse_max=1e-7,state_16k_vs64='<=max(1e-12,2*state_nmse64)',
                                alpha_beta_input='unsigned unrotated norm; signs only in FWHT'),checkpoints=[])
     a.output.parent.mkdir(parents=True,exist_ok=True);a.output.write_text(json.dumps(result,indent=2)+'\n')
@@ -184,7 +202,7 @@ def main():
         for step in range(1,a.steps+1):
             x=rng.standard_normal(4096).astype(np.float32)*np.float32(0.2)
             check=step in (1,64,16384) or step==a.steps
-            metrics=layer.step(x,check)
+            metrics=layer.step(x,check,a.output_checkpoints_only)
             if check:
                 passed=all(v<=1e-7 for v in metrics.values())
                 if step==16384:

@@ -133,7 +133,7 @@ class AttentionLayer(Layer):
         out[:,32:64]=(norm[:,:32]*si+norm[:,32:64]*co).astype(np.float32)
         return out
 
-    def step(self,x,position,checkpoint):
+    def step(self,x,position,checkpoint,output_checkpoints_only=False):
         b=self.buffers;self.hip.call('hipMemcpy',b['x'],x.ctypes.data,x.nbytes,1)
         self.norm(b['x'],'attn_norm.weight',b['norm']);self.rotate(b['norm'],4096)
         self.matvec('attn_q.weight',b['projected']);self.matvec('attn_k.weight',b['k']);self.matvec('attn_v.weight',b['v'])
@@ -145,6 +145,9 @@ class AttentionLayer(Layer):
         self.vcache[position]=v.astype(np.float16)
         self.launch('prepare','qk_rope_f16',20,256,[b['projected'],b['k'],b['v'],self.devices['attn_q_norm.weight'],
                     self.devices['attn_k_norm.weight'],self.ropedev,b['q'],self.kdev,self.vdev,b['attn_gate'],c.c_uint(position),c.c_float(self.eps)])
+        # New external x is copied at the next token. Only K/V persists;
+        # attention/output/FFN do not feed the next token's cache write.
+        if output_checkpoints_only and not checkpoint:return {}
         sequence=position+1
         parts=(sequence+127)//128
         self.launch('attention','attn_part_f16_r4',4*parts,256,[b['q'],self.kdev,self.vdev,b['partial'],b['stats'],
@@ -191,13 +194,28 @@ def main():
     p.add_argument('--artifacts',type=Path,default=ROOT/'artifacts');p.add_argument('--steps',type=int,choices=[1,64,16384],default=64)
     p.add_argument('--position-base',type=int,choices=[0,16320],default=0)
     p.add_argument('--rope-oracle',type=Path,default=Path('/tmp/bonaire-rope-oracle.so'))
+    p.add_argument('--output-checkpoints-only',action='store_true',
+                   help='write every KV position; full attention/output/FFN only at declared endpoints')
+    p.add_argument('--criterion-snapshot',type=Path,
+                   help='JSON criterion_commit and source_files SHA map checked before GPU use')
     p.add_argument('--output',type=Path,required=True);a=p.parse_args()
     if socket.gethostname()!='strix-coordinator':p.exit(30,'Strix only\n')
     if a.position_base+a.steps>16384:p.exit(20,'fixture positions must remain within16K\n')
+    snapshot=None
+    if a.criterion_snapshot:
+        snapshot=json.loads(a.criterion_snapshot.read_text())
+        if not snapshot.get('criterion_commit') or not snapshot.get('source_files'):
+            p.exit(20,'incomplete criterion snapshot\n')
+        for relative,expected in snapshot['source_files'].items():
+            path=Path(relative)
+            if path.is_absolute() or '..' in path.parts or hashlib.sha256((ROOT/path).read_bytes()).hexdigest()!=expected:
+                p.exit(20,'staged source differs from criterion snapshot: '+relative+'\n')
     result=dict(schema_version=1,gate='B1-R4-attention-layer',status='running',evidence_location='gfx1151-wave64-lab',
                 package='ternary-bonsai-2-9b',layer=3,steps_requested=a.steps,position_base=a.position_base,
                 scope='complete actual-weight attention block with F16 KV; full-model not qualified',
                 cache_history_tokens=a.steps,
+                output_schedule='full block outputs at1/64/16K; every KV position written' if a.output_checkpoints_only else 'full block everytoken',
+                criterion_snapshot=snapshot,
                 criterion=dict(nmse_max=1e-7,rope_table='pinned C powf/cosf/sinf text specialization; independent Python NMSE<=1e-7',
                                half_bit_mismatches='reported; NMSE gate includes mandatory F16 rounding'),checkpoints=[])
     a.output.parent.mkdir(parents=True,exist_ok=True);a.output.write_text(json.dumps(result,indent=2)+'\n')
@@ -213,7 +231,7 @@ def main():
     try:
         for position in range(a.steps):
             x=rng.standard_normal(4096).astype(np.float32)*np.float32(0.2)
-            metrics=layer.step(x,position,position in (0,63,16383) or position==a.steps-1)
+            metrics=layer.step(x,position,position in (0,63,16383) or position==a.steps-1,a.output_checkpoints_only)
             if metrics:
                 passed=all(v<=1e-7 for k,v in metrics.items() if k.endswith('_nmse'))
                 result['checkpoints'].append(dict(steps=position+1,absolute_position=a.position_base+position,**metrics,pass_gate=passed))

@@ -1,6 +1,6 @@
 # Bonaire engine implementation
 
-Portable implementation contract: this file, STATUS.md and ADAPTATION-COVERAGE.md. The original local brief is /home/tom/today/ps4/handoff-afternoon.md, final 2026-11-27; later user decisions recorded here supersede it. Primary donor: Garlic upstream e8263d9. Fork 0dbdb78 supplies archived Orbis reference instrumentation and GRW1.
+Portable implementation contract: this file, STATUS.md and ADAPTATION-COVERAGE.md. The original 2026-11-27 brief is archived at docs/research/handoff-afternoon.md; later user decisions recorded here supersede it. No private journal path is needed to recover the project. Primary donor: Garlic upstream e8263d9. Fork 0dbdb78 supplies archived Orbis reference instrumentation and GRW1.
 
 Latest user correction supersedes the brief's Gufo-host/extension direction: Gufo is reference only, designed for more powerful AMD machines. Build standalone Garlic-equivalent inference on Bonaire/Linux, bypassing Orbis. Do not require Gufo's server, plugin API, provider registration, C++ ABI or scheduling framework. Selectively learn cache/lifetime/cancellation ideas; package/runtime contracts belong to Bonaire. Existing Orbis reference artifacts are archived comparison tools, not runtime dependencies.
 

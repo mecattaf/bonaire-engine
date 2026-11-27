@@ -142,5 +142,23 @@
   "model_weights_in_github": false,
   "full_prepared_model_exists": false,
   "console_qualified": false,
-  "scope": "Preserve authored preparation work, source, native kernels, exact lab binaries and numerical receipts. Source GGUFs remain unchanged at pinned upstream URLs. These are incomplete preparation previews, not runnable model packages."
+  "scope": "Preserve authored preparation work, source, native kernels, exact lab binaries and numerical receipts. Source GGUFs remain unchanged at pinned upstream URLs. These are incomplete preparation previews, not runnable model packages.",
+  "recovery_preview_assets": [
+    {
+      "name": "bonaire-console-831f25a52b5c.tar.zst",
+      "url": "https://github.com/mecattaf/bonaire-engine/releases/download/lab-preview-2026-11-27/bonaire-console-831f25a52b5c.tar.zst",
+      "bytes": 1494347,
+      "sha256": "0b8c57ff2ad6f9c11077e786ee85b1d44e9c491cc584c27d2b8830597fe3a74e",
+      "source_commit": "831f25a52b5c72c6493a496fb9014757e79ee2a0",
+      "console_qualified": false
+    },
+    {
+      "name": "bonaire-recovery-archive-verification.json",
+      "url": "https://github.com/mecattaf/bonaire-engine/releases/download/lab-preview-2026-11-27/bonaire-recovery-archive-verification.json",
+      "bytes": 1951,
+      "sha256": "109ad32914dc8e9816693198c05affddd5837e946f093a3d7b30551eb4d90d8b",
+      "source_commit": "831f25a52b5c72c6493a496fb9014757e79ee2a0",
+      "console_qualified": false
+    }
+  ]
 }

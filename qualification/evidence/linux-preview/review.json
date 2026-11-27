@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "kind": "independent-read-only-release-review",
+  "reviewer": "orbis_bench specialist",
+  "artifact_sha256": "1cd8ebacb31d61ff3de3030b890d768e710df5cba595120a73e374a2ae3a8b7c",
+  "verdict": "ship as an explicitly unqualified diagnostic preview",
+  "console_qualified": false,
+  "new_release_blockers": [],
+  "checked": [
+    "actual archive contents, embedded run cards and drop.json",
+    "external build and archive verification receipts",
+    "false readiness flags and explicit open console gates",
+    "canonical and diagnostic bundle paths and hashes",
+    "static notices, source archive and writable result-directory instructions",
+    "Orbis weight destinations against pinned model.idx and mtp.idx"
+  ],
+  "excluded_from_preview": [
+    "boot image and runtime-test wrapper",
+    "Orbis package and weights, supplied separately",
+    "Linux inference server",
+    "returned Orbis golden RoPE and tuning fixtures",
+    "A4 route benchmark and submission/reset qualification",
+    "qualified SCLK/MCLK and throughput comparisons"
+  ],
+  "review_actions": "read-only; no builds, test execution, source edits or console contact"
+}

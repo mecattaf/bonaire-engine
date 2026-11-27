@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "state": "identity-verified",
+  "where": "strix-file-check",
+  "console_qualified": false,
+  "source": {
+    "repository": "garlic-llm/garlic-llm-ps4",
+    "revision": "b822be026e37053bf2000ff31a759028e650f59b",
+    "file": "Garlic-LLM-1.19.pkg",
+    "bytes": 5662572544,
+    "sha256": "6a774c8532d6b1c1ea08bfde0fa91ea83e12643e24776a80b057df40e94ebc69"
+  },
+  "donor_revision": "0dbdb782c57c2e686d8e2320cbd1dc78231a48ee",
+  "model_idx_sha256": "a941bdaf4d031af36f8010aa5e56ab9f9991785401c64519f2f53f5d2d880295",
+  "package_model_idx_sha256": "a941bdaf4d031af36f8010aa5e56ab9f9991785401c64519f2f53f5d2d880295",
+  "tensor_records": 308,
+  "offsets_verified": true,
+  "weights": {
+    "file": "qwen3.5-9b-q4s.bin",
+    "bytes": 4641752088,
+    "sha256": "3c06c19a93a00648c8032fa751324d6964ca84e4a19e08dcc62895391fef4bed"
+  },
+  "mtp_idx_sha256": "b1cba005b3ddb585c4044efdc11a2614010407bd9f59c67814db5562e6ae5e44",
+  "mtp_tensor_records": 12,
+  "mtp_weights": {
+    "file": "qwen3.5-9b-mtp.bin",
+    "bytes": 212420608,
+    "sha256": "881482286945e0b3252a5dda58f4e7a2f22f41b1733b2aff0bdb408a8c2987fc"
+  }
+}

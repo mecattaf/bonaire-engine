@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "openorbis_release": "v0.5.4",
+  "archive": "toolchain-llvm-18.tar.gz",
+  "url": "https://github.com/OpenOrbis/OpenOrbis-PS4-Toolchain/releases/download/v0.5.4/toolchain-llvm-18.tar.gz",
+  "bytes": 158688666,
+  "sha256": "3c7cd5bb593ca74fa1c13fd59f3938dc0fc07985167f7275063019e63abe4526",
+  "pkgtool_runtime": {
+    "nixpkgs_revision": "205fd4226592cc83fd4c0885a3e4c9c400efabb5",
+    "attribute": "openssl_1_1",
+    "version": "1.1.1w",
+    "library_path": "/nix/store/nfhkpnvlv8nfhad4aqms2bn5zwbs93gw-openssl-1.1.1w/lib",
+    "scope": "Offline build and extraction tool only; not included in console runtime"
+  },
+  "compiler_sha256": "d7ac76f0c6bf05109d918cadd3b8e813ba19463290e3f88c622c6a09dfbbb4c9",
+  "compiler_version": "clang 21.1.8",
+  "linker_sha256": "80c04831ef58cd95a97f5b6029e4ca2aee1dd239e229576e29cdc62149f6d694",
+  "linker_version": "LLD 24.0.0-rocm",
+  "console_qualified": false
+}

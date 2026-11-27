@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "donor_revision": "0dbdb782c57c2e686d8e2320cbd1dc78231a48ee",
+  "patch_sha256": "684734c15063c8af7616b72cd69a05c8cf728905d93ce14440233040185f4ede",
+  "kernels_sha256": "5e06cd28a07f37ed858bf77c9e1feee079a5d5cf8f953f93c053a62cee8e20fa",
+  "compiler": "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang-21",
+  "compiler_sha256": "d7ac76f0c6bf05109d918cadd3b8e813ba19463290e3f88c622c6a09dfbbb4c9",
+  "compiler_version": "clang version 21.1.8",
+  "linker": "/nix/store/40b0f6fagcxizyl7ljhib7975mbxjqfw-lld-24.0.0-rocm/bin/ld.lld",
+  "linker_sha256": "80c04831ef58cd95a97f5b6029e4ca2aee1dd239e229576e29cdc62149f6d694",
+  "flags": "donor build.py CFLAGS unchanged",
+  "upload": false,
+  "console_qualified": false,
+  "state": "builds",
+  "pkgtool_library_path": "/nix/store/n51dhmdbik1kfrsm62j5knavmigwrl1a-glibc-2.42-84/lib:/nix/store/0vqb1mcas5j8dv6bhbrshinlgsg6bvgi-gcc-15.3.0-lib/lib:/nix/store/wi6kaycsa2479qrxv9xy6yg3q5ggfs6j-gcc-15.3.0-libgcc/lib:/nix/store/nfhkpnvlv8nfhad4aqms2bn5zwbs93gw-openssl-1.1.1w/lib",
+  "package_sha256": "5ce1fb6cd58bf8d05a51b87457807c100440f4b98a30cd9bc4036aeef60a5478",
+  "package_bytes": 41091072,
+  "packaged_kernels_sha256": "5e06cd28a07f37ed858bf77c9e1feee079a5d5cf8f953f93c053a62cee8e20fa"
+}

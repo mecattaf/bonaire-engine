@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "family": "garlic-qwen35-9b-control",
+  "source_revision": "0dbdb782c57c2e686d8e2320cbd1dc78231a48ee",
+  "tokenizer_sha256": "e6bea74cc5bd47274e5913dce70b147d8bf945a1be92064ed3eed7abe23e3715",
+  "generator_sha256": "9a0f43529da712066a3fded55ccc0faa5d6171c1562eebbf22d904c7b88347b8",
+  "purpose": "Fixed matched token-ID prompts, adapted from donor kv_case; not a semantic quality benchmark",
+  "prompts": [
+    {
+      "id": "short",
+      "context_class": "short",
+      "file": "short.u32",
+      "tokens": 60,
+      "sha256": "74626371e13819bb96cdae42cbdd27806f782ef7dc503ee872d8f51388ae9c23",
+      "max_new": 128,
+      "minimum_cap": 8192
+    },
+    {
+      "id": "4k",
+      "context_class": "4k",
+      "file": "4k.u32",
+      "tokens": 3900,
+      "sha256": "fe84af390e7ad61ce7544ab2e3894c3fac90878dc3333c1258d71a3497cb10d3",
+      "max_new": 128,
+      "minimum_cap": 8192
+    },
+    {
+      "id": "16k",
+      "context_class": "16k",
+      "file": "16k.u32",
+      "tokens": 15771,
+      "sha256": "086644a06136278adbed3bc3abafbd31d7c629d61dabfad4dba016c7084054fa",
+      "max_new": 128,
+      "minimum_cap": 16384
+    }
+  ]
+}

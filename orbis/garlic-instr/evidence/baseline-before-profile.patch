@@ -1,0 +1,685 @@
+diff --git a/chat/api.c b/chat/api.c
+index ad28cf5..7acb4b9 100644
+--- a/chat/api.c
++++ b/chat/api.c
+@@ -3,6 +3,7 @@
+ // The sockets are the console's sceNet calls, declared here as the OpenOrbis headers do not have them all.
+ // Nothing here runs until api_enable(1): no network library, no socket, no thread.
+ #include "api.h"
++#include "garlic_instr.h"
+ 
+ #include <stdint.h>
+ #include <stdio.h>
+@@ -138,11 +139,8 @@ static int read_request(int fd, char** buf_out, size_t* len_out, HttpRequest* re
+ // A /v1/raw body (api_run.inc reads it): "GRW1", then little-endian uint32 n_tokens, max_new, float temperature,
+ // uint32 seed, n_stop, flags; then n_stop stop ids and n_tokens prompt ids. Checks only the sizes here.
+ static int raw_body_ok(const HttpRequest* req) {
+-    if (req->body_len < 28 || memcmp(req->body, "GRW1", 4)) return 0;
+-    uint32_t h[6];
+-    memcpy(h, req->body + 4, sizeof(h));
+-    uint64_t need = 28 + 4ull * h[4] + 4ull * h[0];
+-    return h[0] > 0 && h[0] <= 65536 && h[4] <= 64 && need == req->body_len;
++    GarlicInstrRequest r;
++    return garlic_instr_parse(req->body, req->body_len, &r);
+ }
+ 
+ static void serve_job(int fd, HttpRequest* req, int raw);
+diff --git a/chat/api_run.inc b/chat/api_run.inc
+index 0753574..50d39e4 100644
+--- a/chat/api_run.inc
++++ b/chat/api_run.inc
+@@ -296,16 +296,13 @@ static void raw_invalidate(void) { raw_n = raw_snap_n = raw_sys_n = -1; }
+ static int raw_line(int fd, const char* s) { return api_send(fd, s, strlen(s)); }
+ 
+ static void api_raw_job(ApiJob* job) {
+-    const uint8_t* b = (const uint8_t*)job->body;
+-    uint32_t h[6];
+-    memcpy(h, b + 4, sizeof(h));
+-    int n = (int)h[0], max_new = (int)h[1], n_stop = (int)h[4], no_cache = h[5] & 1;
+-    float temperature;
+-    memcpy(&temperature, &h[2], 4);
+-    uint32_t rseed = h[3];
+-    uint32_t stops[64];
+-    memcpy(stops, b + 28, 4ull * n_stop);
+-    const uint32_t* toks = (const uint32_t*)(b + 28 + 4 * n_stop);   // (body is malloc'd: aligned)
++    GarlicInstrRequest ir;
++    if (!garlic_instr_parse(job->body, job->body_len, &ir)) return;
++    int n=(int)ir.n, max_new=(int)ir.max_new, n_stop=(int)ir.n_stop, no_cache=ir.flags & GI_NO_CACHE;
++    float temperature=ir.temperature;
++    uint32_t rseed=ir.seed, stops[64];
++    for (int i=0;i<n_stop;i++) stops[i]=garlic_instr_u32(ir.stops+4*i);
++    const uint32_t* toks=(const uint32_t*)ir.tokens;
+     int fd = job->fd;
+     const char* hdr = "HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nCache-Control: no-cache\r\n"
+                       "Access-Control-Allow-Origin: *\r\nConnection: close\r\n\r\n";
+@@ -323,6 +320,17 @@ static void api_raw_job(ApiJob* job) {
+             raw_line(fd, line);
+             return;
+         }
++    if (eng.maple && (ir.flags & GI_EXT)) { raw_line(fd,"e unsupported BGI1 is Qwen control only\n"); return; }
++#ifdef GARLIC_SPEC
++    if (garlic_instr_begin(&ir,fd,eng.max_seq,spec_instr_ready())) return;
++    int instr_old_k=spec_kmax(-1);
++    if (ir.flags & GI_MTP_OFF) spec_kmax(0);
++    if (ir.flags & GI_MTP_ON) spec_kmax(instr_old_k>0 ? instr_old_k : eng.neo ? 3 : 2);
++    if (ir.flags & GI_EXT) spec_stats_reset();
++#else
++    if (garlic_instr_begin(&ir,fd,eng.max_seq,0)) return;
++#endif
++    if (ir.flags & (GI_MTP_OFF|GI_MTP_ON)) raw_invalidate();
+     // how much of the prompt the engine has read already
+     int start = 0;
+     if (!no_cache && raw_n >= 0) {
+@@ -397,6 +405,10 @@ static void api_raw_job(ApiJob* job) {
+         raw_line(fd, line);
+         raw_invalidate();
+         api_chat_end();
++#ifdef GARLIC_SPEC
++        spec_kmax(instr_old_k);
++#endif
++        garlic_instr_end();
+         return;
+     }
+     pos = n;
+@@ -425,7 +437,7 @@ static void api_raw_job(ApiJob* job) {
+         uint32_t t = q[iq++];
+         int is_stop = t == IM_END || t == eng.eos || t == eng.eos2;
+         for (int i = 0; i < n_stop && !is_stop; i++) is_stop = t == stops[i];
+-        if (is_stop) {   // (the stop token is sent, not read: the next prompt may go on with it)
++        if (!(ir.flags & GI_NO_STOPS) && is_stop) {   // instrumentation may suppress all stop tokens
+             snprintf(line, sizeof(line), "t %u\n", t);
+             if (raw_line(fd, line)) client_gone = 1;
+             finish = "stop";
+@@ -477,6 +489,13 @@ static void api_raw_job(ApiJob* job) {
+     sv.tokens_out += (unsigned long long)produced;
+     if (t_pf > 0) sv.prompt_tok_s = (float)((n - start) / t_pf);
+ #endif
++#ifdef GARLIC_SPEC
++    if (ir.flags & GI_EXT) spec_instr_metrics();
++    spec_kmax(instr_old_k);
++#else
++    if (ir.flags & GI_EXT) garlic_instr_metrics(0,0,0);
++#endif
++    garlic_instr_end();
+     if (error) {
+         snprintf(line, sizeof(line), "e %s\n", eng.error);
+         raw_invalidate();
+diff --git a/chat/engine.c b/chat/engine.c
+index a33f316..938a17d 100644
+--- a/chat/engine.c
++++ b/chat/engine.c
+@@ -8,6 +8,7 @@
+ // for Qwen3.5, shaders/qwen35.cl, whose DeltaNet layers replace attention by conv + delta rule).
+ 
+ #include "engine.h"
++#include "garlic_instr.h"
+ 
+ #include <fcntl.h>
+ #include <math.h>
+@@ -25,10 +26,10 @@
+ #define SH_PGM_RSRC1 0x212
+ #define SH_RESOURCE_LIMITS 0x215
+ #define SH_STATIC_THREAD_MGMT_SE0 0x216
+-#define SH_STATIC_THREAD_MGMT_SE2 0x219
++#define SH_STATIC_THREAD_MGMT_SE2 0x219
+ #define SH_TMPRING_SIZE 0x218
+-
+-int sceKernelIsNeoMode(void);
++
++int sceKernelIsNeoMode(void);
+ #define SH_USER_DATA_0 0x240
+ #define EV_CS_PARTIAL_FLUSH (7 | (4 << 8))
+ #define EV_BOTTOM_OF_PIPE_TS (0x28 | (5 << 8))
+@@ -156,12 +157,12 @@ int eng_margin_mb = 64;
+ static int reserve_garlic(Engine* e) {
+     // as much of the app's direct memory as is still free (the framebuffers took theirs), 32 MiB at a time
+     // (the first size that works, less eng_margin_mb left for the system dialogs: 64 MiB, or 32 when main.c took
+-    // 32 of them for the screen copies, which leaves the same block for the model). Cap at 4608 MiB so on PS4 Pro
+-    // in Neo mode the extra 512 MiB of RAM stays free for flexible memory (Parakeet ASR, Python, network).
+-    uint64_t top = (sceKernelGetDirectMemorySize() >> 20) & ~31ull;
+-    uint64_t cap = e->neo ? 4736 : 4608;
+-    if (top > cap) top = cap;
+-    for (uint64_t m = top; m >= 1024; m -= 32) {
++    // 32 of them for the screen copies, which leaves the same block for the model). Cap at 4608 MiB so on PS4 Pro
++    // in Neo mode the extra 512 MiB of RAM stays free for flexible memory (Parakeet ASR, Python, network).
++    uint64_t top = (sceKernelGetDirectMemorySize() >> 20) & ~31ull;
++    uint64_t cap = e->neo ? 4736 : 4608;
++    if (top > cap) top = cap;
++    for (uint64_t m = top; m >= 1024; m -= 32) {
+         uint64_t size = m << 20;
+         off_t off = 0;
+         void* addr = NULL;
+@@ -373,8 +374,8 @@ static int load_index(Engine* e, const char* dir) {
+ int engine_init(Engine* e, const char* dir, ProgressFn progress, void* user) {
+     memset(e, 0, sizeof(*e));
+     e->tsc_freq = sceKernelGetTscFrequency();
+-    e->neo = sceKernelIsNeoMode() == 1;
+-    e->pf_rows = e->neo ? 64 : PF_ROWS;
++    e->neo = sceKernelIsNeoMode() == 1;
++    e->pf_rows = e->neo ? 64 : PF_ROWS;
+     {   // a Maple model folder (model.idx "PMAP") has its own path
+         char path[256], magic[4] = {0};
+         asset_path(path, sizeof(path), dir, "model.idx");
+@@ -412,6 +413,8 @@ int engine_init(Engine* e, const char* dir, ProgressFn progress, void* user) {
+     // TurboQuant with a kernels.bin whose attn_tq.h takes the split argument: 16K of context, positions 8192.. in
+     // kv_hi (while it is not lent to S3Gen)
+     if (e->tq && e->tq16) e->max_seq = 2 * 8192;
++    e->max_seq = garlic_instr_max_seq(e->max_seq);
++    if (!e->max_seq) { fail(e, "invalid instrumentation max_seq override"); return -1; }
+     // RoPE table: [max_seq][rope_dim] = cos of the first half, then sin (RoPE on the first rope_dim dims of a head)
+     uint32_t half = e->rope_dim / 2;
+     e->rope = gpu_alloc(e, (uint64_t)e->max_seq * e->rope_dim * 4);
+@@ -520,7 +523,7 @@ int engine_init(Engine* e, const char* dir, ProgressFn progress, void* user) {
+     e->bsum = gpu_alloc(e, (uint64_t)(e->inter > e->hidden ? e->inter : e->hidden) / 32 * 4 + 4096);
+     uint32_t stage_rows = STEPS_PER_SUBMIT;
+     if (e->pf && e->cpu_embed)
+-        stage_rows = 2 * e->pf_rows > STEPS_PER_SUBMIT ? 2 * e->pf_rows : STEPS_PER_SUBMIT;   // two batches of the prompt
++        stage_rows = 2 * e->pf_rows > STEPS_PER_SUBMIT ? 2 * e->pf_rows : STEPS_PER_SUBMIT;   // two batches of the prompt
+     e->staging = gpu_alloc(e, (uint64_t)stage_rows * e->hidden * 4);
+     // q | k | v (| output gate, Qwen3.5); the DeltaNet input projection: q | k | v | z | b | a
+     e->qkv = gpu_alloc(e, (uint64_t)(e->n_heads + 2 * e->n_kv + (e->qwen35 ? e->n_heads : 0)) * e->head_dim * 4);
+@@ -529,22 +532,22 @@ int engine_init(Engine* e, const char* dir, ProgressFn progress, void* user) {
+     e->gu = gpu_alloc(e, 2 * e->inter * 4);
+     e->down = gpu_alloc(e, e->hidden * 4);
+     e->logits = gpu_alloc(e, (uint64_t)(e->head_idx ? e->t[e->head_idx].rows : e->vocab) * 4);
+-    if (e->swar) {   // int8 activations for up to e->pf_rows rows of the widest input, and the split-K partial sums
++    if (e->swar) {   // int8 activations for up to e->pf_rows rows of the widest input, and the split-K partial sums
+         uint32_t mc = 0, mr = 0;
+         for (uint32_t i = 0; i < e->n_tensors; i++)
+             if (e->t[i].fmt == 6 || e->t[i].fmt == 8) {
+                 if (e->t[i].cols > mc) mc = e->t[i].cols;
+                 if (e->t[i].rows > mr && e->t[i].rows <= SWAR_SPLIT_ROWS) mr = e->t[i].rows;
+             }
+-        e->x8 = gpu_alloc(e, (uint64_t)e->pf_rows * mc * 4);
+-        e->dx8 = gpu_alloc(e, (uint64_t)e->pf_rows * mc / 32 * 4);
+-        e->init8 = gpu_alloc(e, (uint64_t)e->pf_rows * mc / 32 * 4);
++        e->x8 = gpu_alloc(e, (uint64_t)e->pf_rows * mc * 4);
++        e->dx8 = gpu_alloc(e, (uint64_t)e->pf_rows * mc / 32 * 4);
++        e->init8 = gpu_alloc(e, (uint64_t)e->pf_rows * mc / 32 * 4);
+         e->yp_rows = mr;
+         e->yp = gpu_alloc(e, 16ull * mr * 4);
+     }
+     e->last = gpu_alloc(e, 256);
+     e->history = gpu_alloc(e, 4096 * 4);
+-    // the batched prompt: q4i / q3i matrices (rows in tiles of 64), and e->pf_rows rows of each buffer
++    // the batched prompt: q4i / q3i matrices (rows in tiles of 64), and e->pf_rows rows of each buffer
+     uint64_t pf_wa = 0, pf_wh = 0;
+     for (uint32_t i = 0; e->pf && i < e->n_layers; i++) {
+         uint32_t b = e->layer_base[i], full = e->full_mask >> i & 1;
+@@ -558,12 +561,12 @@ int engine_init(Engine* e, const char* dir, ProgressFn progress, void* user) {
+             if ((j & 1) && t->cols > pf_wh) pf_wh = t->cols;    // o / out projection, down: columns in
+         }
+     }
+-    pf_a_floats = (uint64_t)e->pf_rows * pf_wa, pf_h_floats = (uint64_t)e->pf_rows * pf_wh;
++    pf_a_floats = (uint64_t)e->pf_rows * pf_wa, pf_h_floats = (uint64_t)e->pf_rows * pf_wh;
+     if (e->pf) {
+-        e->pf_x = gpu_alloc(e, (uint64_t)e->pf_rows * e->hidden * 4);
+-        e->pf_xn = gpu_alloc(e, (uint64_t)e->pf_rows * e->hidden * 4);
+-        e->pf_a = gpu_alloc(e, e->pf_rows * pf_wa * 4);
+-        e->pf_h = gpu_alloc(e, e->pf_rows * pf_wh * 4);
++        e->pf_x = gpu_alloc(e, (uint64_t)e->pf_rows * e->hidden * 4);
++        e->pf_xn = gpu_alloc(e, (uint64_t)e->pf_rows * e->hidden * 4);
++        e->pf_a = gpu_alloc(e, e->pf_rows * pf_wa * 4);
++        e->pf_h = gpu_alloc(e, e->pf_rows * pf_wh * 4);
+         if (!e->pf_h) e->pf = 0;
+     }
+     e->model = gpu_alloc(e, e->weights_size);
+@@ -592,6 +595,13 @@ int engine_init(Engine* e, const char* dir, ProgressFn progress, void* user) {
+         return -1;
+     }
+     sceKernelDebugOutText(0, "[ps4ai] model loaded\n");
++    {
++        char pin_path[256];
++        asset_path(pin_path, sizeof(pin_path), dir, "kernels.bin"); garlic_instr_file("kernels.bin", pin_path);
++        asset_path(pin_path, sizeof(pin_path), dir, "model.idx"); garlic_instr_file("model.idx", pin_path);
++        asset_path(pin_path, sizeof(pin_path), dir, "mtp.idx"); garlic_instr_file("mtp.idx", pin_path);
++        garlic_instr_file("weights", e->weights_path);
++    }
+     if (e->head_idx && e->head_idx != e->n_tensors - 1) {   // the row -> token id table (trimmed lm_head)
+         const Tensor* t = &e->t[e->n_tensors - 1];
+         e->ids = malloc((size_t)t->rows * 4);
+@@ -1087,6 +1097,7 @@ static int submit_wait(Engine* e) {
+     __asm__ volatile("mfence" ::: "memory");
+     __asm__ volatile("lfence" ::: "memory");
+     e->last_gpu_seconds = (double)(e->stamps[1] - e->stamps[0]) / 100.0e6;   // GPU timestamps tick at 100 MHz
++    garlic_instr_gpu(e->last_gpu_seconds);
+     return 0;
+ }
+ 
+@@ -1099,7 +1110,7 @@ static void begin(Engine* e) {
+     uint32_t all[2] = {0xFFFFFFFF, 0xFFFFFFFF}, zero3[3] = {0, 0, 0};
+     set_sh1(e, SH_RESOURCE_LIMITS, 0);
+     set_sh(e, SH_STATIC_THREAD_MGMT_SE0, 2, all);
+-    if (e->neo) set_sh(e, SH_STATIC_THREAD_MGMT_SE2, 2, all);
++    if (e->neo) set_sh(e, SH_STATIC_THREAD_MGMT_SE2, 2, all);
+     set_sh1(e, SH_TMPRING_SIZE, 0);
+     set_sh(e, SH_START_X, 3, zero3);
+     acquire(e, COHER_L2_TCL1_KCACHE);   // see COHER_L2_TCL1_KCACHE
+@@ -1246,7 +1257,7 @@ int engine_run(Engine* e, const uint32_t* tokens, int n, int pos0, float tempera
+         // is of 8 tokens, so that even a short prompt (voice mode: 20-30 tokens) has most of its rows read meanwhile;
+         // with the r8 products a batch of 8 costs about the same per token as one of 32.
+ #define PF_FIRST 8
+-#define PF_SIZE(i) ((i) == 0 && n > PF_FIRST ? PF_FIRST : n - (i) < (int)e->pf_rows ? n - (i) : (int)e->pf_rows)
++#define PF_SIZE(i) ((i) == 0 && n > PF_FIRST ? PF_FIRST : n - (i) < (int)e->pf_rows ? n - (i) : (int)e->pf_rows)
+         uint64_t rowb = (uint64_t)e->hidden * 4;
+         for (int i = 0; e->cpu_embed && i < PF_SIZE(0); i++)
+             if (fetch_row(e, tokens[i], (float*)(uintptr_t)(e->staging + (uint64_t)i * rowb))) return -1;
+@@ -1254,13 +1265,13 @@ int engine_run(Engine* e, const uint32_t* tokens, int n, int pos0, float tempera
+             k = PF_SIZE(i0);
+             int i1 = i0 + k, k1 = i1 < n ? PF_SIZE(i1) : 0;
+             begin(e);
+-            prefill(e, e->staging + (uint64_t)c * e->pf_rows * rowb, tokens + i0, (uint32_t)k, (uint32_t)(pos0 + i0),
++            prefill(e, e->staging + (uint64_t)c * e->pf_rows * rowb, tokens + i0, (uint32_t)k, (uint32_t)(pos0 + i0),
+                     i0 + k == n, inv_temp, seed);
+ #ifdef GARLIC_SPEC
+-            if (spec_active(e)) spec_prefill(e, e->staging + (uint64_t)c * e->pf_rows * rowb, (uint32_t)k, (uint32_t)(pos0 + i0));
++            if (spec_active(e)) spec_prefill(e, e->staging + (uint64_t)c * e->pf_rows * rowb, (uint32_t)k, (uint32_t)(pos0 + i0));
+ #endif
+             if (submit_go(e)) return -1;
+-            uint64_t next_stage = e->staging + (uint64_t)(c ^ 1) * e->pf_rows * rowb;
++            uint64_t next_stage = e->staging + (uint64_t)(c ^ 1) * e->pf_rows * rowb;
+             for (int i = 0; e->cpu_embed && i < k1; i++)
+                 if (fetch_row(e, tokens[i1 + i], (float*)(uintptr_t)(next_stage + (uint64_t)i * rowb))) {
+                     submit_wait(e);
+@@ -1274,6 +1285,9 @@ int engine_run(Engine* e, const uint32_t* tokens, int n, int pos0, float tempera
+         e->last_gpu_seconds = e->pf_seconds = gpu;
+         e->last_row = *(volatile uint32_t*)(uintptr_t)e->last;
+         *next = engine_token_of(e, e->last_row);
++        if (garlic_instr_row((uint32_t)(pos0+n-1), (const float*)(uintptr_t)e->logits, e->vocab, e->ids)) {
++            fail(e, "instrumentation logit capture failed"); return -1;
++        }
+         return 0;
+     }
+     for (int i0 = 0; i0 < n; i0 += STEPS_PER_SUBMIT) {
+@@ -1290,6 +1304,9 @@ int engine_run(Engine* e, const uint32_t* tokens, int n, int pos0, float tempera
+     e->last_gpu_seconds = gpu;
+     e->last_row = *(volatile uint32_t*)(uintptr_t)e->last;
+     *next = engine_token_of(e, e->last_row);
++    if (garlic_instr_row((uint32_t)(pos0+n-1), (const float*)(uintptr_t)e->logits, e->vocab, e->ids)) {
++        fail(e, "instrumentation logit capture failed"); return -1;
++    }
+     return 0;
+ }
+ 
+@@ -1314,14 +1331,14 @@ static void mm_tune(Engine* e) {
+             if (seen) continue;
+             int q3 = t->fmt == 5;
+             float* X = (float*)(uintptr_t)e->pf_h;
+-            for (uint32_t k = 0; k < e->pf_rows * t->cols; k++) X[k] = (float)(((k * 2654435761u) >> 16) & 1023) / 512.0f - 1.0f;
++            for (uint32_t k = 0; k < e->pf_rows * t->cols; k++) X[k] = (float)(((k * 2654435761u) >> 16) & 1023) / 512.0f - 1.0f;
+             __asm__ volatile("sfence" ::: "memory");
+             char line[400];
+             int o = snprintf(line, sizeof(line), "mm tune %ux%u %s:", t->rows, t->cols, q3 ? "q3i" : "q4i");
+             int ent = e->pf_nmm++;
+             e->pf_mm[ent].fmt = t->fmt, e->pf_mm[ent].rows = t->rows, e->pf_mm[ent].cols = t->cols;
+             for (int s = 0; s < 2; s++) {
+-                uint32_t n = s ? 16 : e->pf_rows, nsamp = 0;
++                uint32_t n = s ? 16 : e->pf_rows, nsamp = 0;
+                 static float ref[2048];
+                 volatile float* Y = (volatile float*)(uintptr_t)e->pf_a;
+                 uint64_t ny = (uint64_t)n * t->rows, stride = ny / 2048 + 1;
+diff --git a/chat/engine.h b/chat/engine.h
+index 3722314..88648fd 100644
+--- a/chat/engine.h
++++ b/chat/engine.h
+@@ -141,9 +141,9 @@ typedef struct {
+     uint32_t n_layers, hidden, inter, n_heads, n_kv, head_dim, vocab, max_seq, eos, eos2;
+     float eps, rope_theta;
+     // Qwen3.5 (model.idx "PMQ5"): Gated DeltaNet shape, partial RoPE, which layers are full attention
+-    int qwen35, neo;
++    int qwen35, neo;
+     int maple;              // model.idx "PMAP": Maple-Preview (chat/engine_maple.inc)
+-    uint32_t pf_rows;
++    uint32_t pf_rows;
+     uint32_t n_kh, n_vh, dk, dv, rope_dim, full_mask, im_start, im_end;
+     uint32_t* layer_base;   // index in t[] of each layer's first tensor (attn_norm)
+     int has_head;           // untied output head: the last tensor (Qwen3.5-9B), or the one before "ids"
+@@ -307,6 +307,8 @@ void spec_stats_reset(void);
+ int t3_reload(Engine* e);
+ // The draft length cap (0 = the head off; k < 0 keeps it); returns the old one.
+ int spec_kmax(int k);
++int spec_instr_ready(void);
++int spec_instr_metrics(void);
+ float spec_theta(float theta);   // the draft's stop threshold (theta < 0 keeps it); returns the old one
+ 
+ #endif
+diff --git a/chat/engine_spec.inc b/chat/engine_spec.inc
+index c4b13e8..29107ba 100644
+--- a/chat/engine_spec.inc
++++ b/chat/engine_spec.inc
+@@ -110,8 +110,8 @@ int spec_init(Engine* e, const char* dir) {
+     if (!s->k_emb || !s->k_draft || !s->k_accept || !s->k_convv || !s->k_commit || !s->k_deltav || !s->k_copyg ||
+         !s->k_rmsg || !e->tq || !e->pf || s->nd > e->vocab || s->nd % 128)
+         return -1;
+-    s->theta = 0.5f;   // the defaults: theta 0.5, K 3 on PS4 Pro (Neo), K 2 on Base PS4
+-    s->kmax = e->neo ? 3 : 2;
++    s->theta = 0.5f;   // the defaults: theta 0.5, K 3 on PS4 Pro (Neo), K 2 on Base PS4
++    s->kmax = e->neo ? 3 : 2;
+     {   // /data/garlic_spec.txt: "<kmax> <theta>" (kmax 0 = off)
+         char* f = (char*)read_file("/data/garlic_spec.txt", &sz);
+         if (f && sz) {
+@@ -142,7 +142,7 @@ static uint64_t spec_layout(Engine* e, uint64_t base) {
+     TAKE(kc, 4 * kb);
+     s->vc = s->kc + kb;
+     s->tq_split = 2 * kb;
+-    uint64_t H = e->hidden, R = e->pf_rows;
++    uint64_t H = e->hidden, R = e->pf_rows;
+     uint32_t nl = 0, ld = 0, npad = e->t[e->head_idx].rows;
+     for (uint32_t i = 0; i < e->n_layers; i++)
+         if (!(e->full_mask >> i & 1)) nl++, ld = e->t[e->layer_base[i] + 2].rows;
+@@ -192,6 +192,7 @@ int spec_load(Engine* e, uint64_t base, uint64_t size, int start) {
+         say("spec: %s incomplete", s->path);
+         return -1;
+     }
++    garlic_instr_file("mtp_weights", s->path);
+     s->base = base, s->size = size;
+     {   // the head's matrix shapes and the draft's rows of lm_head, for the SWAR variants (once)
+         Tensor d = e->t[e->head_idx];
+@@ -222,6 +223,8 @@ void spec_unload(Engine* e) {
+ }
+ 
+ int spec_active(const Engine* e) { (void)e; return g_spec.ready && g_spec.on && g_spec.kmax > 0; }
++int spec_instr_ready(void) { return g_spec.ready; }
++int spec_instr_metrics(void) { return garlic_instr_metrics(g_spec.cycles,g_spec.proposed,g_spec.kept); }
+ 
+ // A new conversation (engine_reset): from position 0 every pair goes into the head's cache.
+ static void spec_reset(Engine* e) {
+@@ -510,6 +513,12 @@ int engine_spec_step(Engine* e, uint32_t tok, int pos, float temperature, uint32
+         fail(e, "spec: acceptance gave j %u next %u", j, nx);
+         return -1;
+     }
++    for (uint32_t r = 0; r <= j; r++) {
++        uint32_t stride = e->t[e->head_idx].rows;
++        if (garlic_instr_row((uint32_t)pos+r, (const float*)(uintptr_t)(s->L+(uint64_t)r*stride*4), e->vocab, e->ids)) {
++            fail(e, "instrumentation MTP logit capture failed"); return -1;
++        }
++    }
+     for (uint32_t i = 0; i < j; i++) out[i] = engine_token_of(e, d[i]);
+     *n_out = (int)j;
+     *next = engine_token_of(e, nx);
+diff --git a/chat/garlic_instr.c b/chat/garlic_instr.c
+new file mode 100644
+index 0000000..963f723
+--- /dev/null
++++ b/chat/garlic_instr.c
+@@ -0,0 +1,134 @@
++/* SPDX-License-Identifier: GPL-3.0-only
++ * BGI1 transport instrumentation. No GPU arithmetic or model bytes change.
++ * Derived protocol: Garlic fork 0dbdb782c57c2e686d8e2320cbd1dc78231a48ee.
++ */
++#include "garlic_instr.h"
++#include "garlic_instr_hash.h"
++#include <errno.h>
++#include <fcntl.h>
++#include <math.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <sys/stat.h>
++#include <unistd.h>
++extern int api_send(int fd, const char *p, size_t n);
++extern void say(const char *fmt, ...);
++static GarlicInstrRequest request;
++static uint32_t positions[64];
++static int active, output_fd, io_error;
++static double gpu_seconds;
++static char hashes[5][65];
++static uint32_t fw;
++static int fw_available;
++uint32_t garlic_instr_u32(const uint8_t *p) { return (uint32_t)p[0] | (uint32_t)p[1]<<8 | (uint32_t)p[2]<<16 | (uint32_t)p[3]<<24; }
++int garlic_instr_parse(const void *body, size_t bytes, GarlicInstrRequest *r) {
++    const uint8_t *b = body;
++    if (!b || !r || bytes < 28 || memcmp(b, "GRW1", 4)) return 0;
++    memset(r, 0, sizeof(*r));
++    r->n = garlic_instr_u32(b+4); r->max_new = garlic_instr_u32(b+8);
++    uint32_t f = garlic_instr_u32(b+12); memcpy(&r->temperature, &f, 4);
++    r->seed = garlic_instr_u32(b+16); r->n_stop = garlic_instr_u32(b+20); r->flags = garlic_instr_u32(b+24);
++    if (!r->n || r->n > 65536 || !r->max_new || r->max_new > 65536 || r->n_stop > 64 ||
++        !isfinite(r->temperature) || r->temperature < 0 || (r->flags & ~GI_KNOWN) ||
++        ((r->flags & GI_MTP_OFF) && (r->flags & GI_MTP_ON))) return 0;
++    size_t at = 28;
++    if (r->flags & GI_EXT) {
++        if (bytes < at + 16 || memcmp(b+at, "BGI1", 4)) return 0;
++        r->max_seq = garlic_instr_u32(b+at+4); r->run_key = garlic_instr_u32(b+at+8);
++        r->n_positions = garlic_instr_u32(b+at+12); at += 16;
++        if (!r->max_seq || r->max_seq > 24576 || r->n + r->max_new + 2 > r->max_seq || r->n_positions > 64 || bytes < at + 4*r->n_positions) return 0;
++        r->positions = b+at;
++        for (uint32_t i=0; i<r->n_positions; i++) {
++            uint32_t pos=garlic_instr_u32(b+at+4*i);
++            if (pos >= r->n+r->max_new) return 0;
++            for (uint32_t j=0;j<i;j++) if (pos == garlic_instr_u32(b+at+4*j)) return 0;
++        }
++        at += 4*r->n_positions;
++    } else if (r->flags & ~GI_NO_CACHE) return 0;
++    if ((uint64_t)at + 4ull*(r->n+r->n_stop) != bytes) return 0;
++    r->stops=b+at; r->tokens=b+at+4*r->n_stop;
++    return 1;
++}
++static int emit(const char *s) {
++    if (io_error) return -1;
++    if (api_send(output_fd, s, strlen(s))) { io_error=1; return -1; }
++    return 0;
++}
++int garlic_instr_begin(const GarlicInstrRequest *r, int fd, uint32_t max_seq, int mtp_ready) {
++    active=0; output_fd=fd; io_error=0; gpu_seconds=0;
++    if (!(r->flags & GI_EXT)) return 0;
++    if (r->flags & GI_CLOCKS) { emit("e unsupported SCLK probe is not implemented\n"); return -1; }
++    if (r->flags & GI_PROFILE) { emit("e unsupported dispatch profiling is not implemented\n"); return -1; }
++    if (r->max_seq != max_seq) { emit("e cache-layout max_seq differs; configure and restart the app\n"); return -1; }
++    if ((r->flags & GI_MTP_ON) && !mtp_ready) { emit("e unsupported MTP head is unavailable\n"); return -1; }
++    if ((r->flags & GI_FULL_ROWS) && !(r->flags & GI_DIGESTS)) { emit("e full rows require digest mode\n"); return -1; }
++    request=*r;
++    for (uint32_t i=0;i<r->n_positions;i++) positions[i]=garlic_instr_u32(r->positions+4*i);
++    active=1;
++    char line[1400], fw_text[32];
++    if (fw_available) snprintf(fw_text,sizeof(fw_text),"%u",fw); else strcpy(fw_text,"null");
++    snprintf(line,sizeof(line), "i {\"protocol\":\"BGI1\",\"max_seq\":%u,\"run_key\":%u,\"capabilities\":[\"mtp_off\",%s\"no_stops\",\"digests\",\"full_rows\"],\"firmware\":%s,\"temperature\":null,\"artifacts\":{\"kernels_sha256\":\"%s\",\"model_idx_sha256\":\"%s\",\"mtp_idx_sha256\":\"%s\",\"weights_sha256\":\"%s\",\"mtp_weights_sha256\":\"%s\"}}\n",
++             max_seq,r->run_key,mtp_ready ? "\"mtp_on\"," : "",fw_text,hashes[0],hashes[1],hashes[2],hashes[3],hashes[4]);
++    if (emit(line)) { active=0; return -1; }
++    return 0;
++}
++void garlic_instr_end(void) { active=0; }
++int garlic_instr_flags(void) { return active ? (int)request.flags : 0; }
++void garlic_instr_gpu(double seconds) { if (active) gpu_seconds+=seconds; }
++int garlic_instr_row(uint32_t position, const float *logits, uint32_t vocab, const uint32_t *ids) {
++    if (!active || !(request.flags & GI_DIGESTS) || position < request.n-1 || position >= request.n+request.max_new-1) return 0;
++    if (!logits || vocab < 64) return -1;
++    bnr_sha256 h; unsigned char digest[32]; char hex[65];
++    bnr_sha256_init(&h); bnr_sha256_update(&h,logits,(size_t)vocab*4); bnr_sha256_final(&h,digest); bnr_sha256_hex(digest,hex);
++    uint32_t top[64]; float value[64];
++    for (uint32_t j=0;j<64;j++) { top[j]=0xffffffffu; value[j]=-INFINITY; }
++    for (uint32_t i=0;i<vocab;i++) {
++        float v=logits[i]; uint32_t id=ids?ids[i]:i;
++        if (!isfinite(v)) return -1;
++        if (v<value[63] || (v==value[63] && id>=top[63])) continue;
++        uint32_t j=63;
++        while (j && (v>value[j-1] || (v==value[j-1] && id<top[j-1]))) { top[j]=top[j-1]; value[j]=value[j-1]; j--; }
++        top[j]=id; value[j]=v;
++    }
++    char dump[160]={0};
++    for (uint32_t i=0;i<request.n_positions;i++) if (positions[i]==position && (request.flags & GI_FULL_ROWS)) {
++        if (mkdir("/data/garlic_instr",0700) && errno!=EEXIST) return -1;
++        char dir[96]; snprintf(dir,sizeof(dir),"/data/garlic_instr/%08x",request.run_key);
++        if (mkdir(dir,0700) && errno!=EEXIST) return -1;
++        snprintf(dump,sizeof(dump),"%s/logits.%u.f32",dir,position);
++        int fd=open(dump,O_WRONLY|O_CREAT|O_EXCL,0600);
++        if (fd<0) return -1;
++        const unsigned char *p=(const unsigned char *)logits; size_t left=(size_t)vocab*4;
++        while (left) { ssize_t n=write(fd,p,left); if(n<=0) { close(fd); return -1; } p+=n; left-=(size_t)n; }
++        if (close(fd)) return -1;
++    }
++    char line[4096]; int n=snprintf(line,sizeof(line),"l {\"position\":%u,\"sha256\":\"%s\",\"top64\":[",position,hex);
++    for (uint32_t j=0;j<64;j++) n+=snprintf(line+n,sizeof(line)-(size_t)n,"%s[%u,%.9g]",j?",":"",top[j],(double)value[j]);
++    n+=snprintf(line+n,sizeof(line)-(size_t)n,"],\"dump_file\":%s",dump[0]?"\"":"null");
++    if (dump[0]) n+=snprintf(line+n,sizeof(line)-(size_t)n,"%s\"",dump);
++    snprintf(line+n,sizeof(line)-(size_t)n,"}\n");
++    return emit(line);
++}
++int garlic_instr_metrics(uint64_t cycles,uint64_t proposed,uint64_t kept) {
++    if (!active) return 0;
++    char line[512];
++    snprintf(line,sizeof(line),"m {\"gpu_busy_seconds\":%.9g,\"mtp\":{\"cycles\":%llu,\"proposed\":%llu,\"kept\":%llu,\"acceptance\":%.9g},\"firmware_numeric\":%u,\"sclk_before_mhz\":null,\"sclk_after_mhz\":null,\"peak_memory\":null}\n",
++             gpu_seconds,(unsigned long long)cycles,(unsigned long long)proposed,(unsigned long long)kept,proposed?(double)kept/proposed:0.0,fw);
++    return emit(line);
++}
++void garlic_instr_file(const char *name,const char *path) {
++    static const char *names[5]={"kernels.bin","model.idx","mtp.idx","weights","mtp_weights"};
++    char hex[65]={0}; int ok=bnr_sha256_file(path,hex)==0;
++    for (unsigned i=0;i<5;i++) if(!strcmp(name,names[i])) memcpy(hashes[i],hex,65);
++    say("instr: sha256 %s %s %s",name,ok?hex:"unavailable",ok?"":"(file unreadable)");
++}
++void garlic_instr_firmware(uint32_t firmware,int available) { fw=firmware; fw_available=available; }
++uint32_t garlic_instr_max_seq(uint32_t default_value) {
++    FILE *f=fopen("/data/garlic_instr/max_seq.txt","r");
++    if (!f) return default_value;
++    unsigned value=0; char extra;
++    int n=fscanf(f,"%u %c",&value,&extra); fclose(f);
++    if (n!=1 || (value!=8192 && value!=16384) || value>default_value) return 0;
++    return value;
++}
+diff --git a/chat/garlic_instr.h b/chat/garlic_instr.h
+new file mode 100644
+index 0000000..90884ed
+--- /dev/null
++++ b/chat/garlic_instr.h
+@@ -0,0 +1,32 @@
++/* SPDX-License-Identifier: GPL-3.0-only */
++#ifndef GARLIC_INSTR_H
++#define GARLIC_INSTR_H
++#include <stddef.h>
++#include <stdint.h>
++#define GI_NO_CACHE 1u
++#define GI_MTP_OFF 2u
++#define GI_MTP_ON 4u
++#define GI_NO_STOPS 8u
++#define GI_DIGESTS 16u
++#define GI_FULL_ROWS 32u
++#define GI_PROFILE 64u
++#define GI_CLOCKS 128u
++#define GI_EXT 0x80000000u
++#define GI_KNOWN (255u | GI_EXT)
++typedef struct {
++    uint32_t n, max_new, seed, n_stop, flags, max_seq, run_key, n_positions;
++    float temperature;
++    const uint8_t *positions, *stops, *tokens;
++} GarlicInstrRequest;
++int garlic_instr_parse(const void *body, size_t bytes, GarlicInstrRequest *out);
++uint32_t garlic_instr_u32(const uint8_t *p);
++int garlic_instr_begin(const GarlicInstrRequest *r, int fd, uint32_t max_seq, int mtp_ready);
++void garlic_instr_end(void);
++int garlic_instr_flags(void);
++int garlic_instr_row(uint32_t position, const float *logits, uint32_t vocab, const uint32_t *ids);
++void garlic_instr_gpu(double seconds);
++int garlic_instr_metrics(uint64_t cycles, uint64_t proposed, uint64_t kept);
++void garlic_instr_file(const char *name, const char *path);
++void garlic_instr_firmware(uint32_t firmware, int available);
++uint32_t garlic_instr_max_seq(uint32_t default_value);
++#endif
+diff --git a/chat/garlic_instr_hash.c b/chat/garlic_instr_hash.c
+new file mode 100644
+index 0000000..3ce4aeb
+--- /dev/null
++++ b/chat/garlic_instr_hash.c
+@@ -0,0 +1,64 @@
++/* SPDX-License-Identifier: GPL-3.0-only
++ * SHA-256 compression and padding per FIPS 180-4, independent implementation.
++ */
++#include "garlic_instr_hash.h"
++#include <stdio.h>
++#include <string.h>
++static const uint32_t k[64] = {
++0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
++0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
++0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
++0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
++0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
++0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
++0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
++0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2};
++static uint32_t rr(uint32_t x,unsigned n) { return (x>>n)|(x<<(32-n)); }
++static void compress(bnr_sha256 *s,const unsigned char *b) {
++    uint32_t w[64];
++    for (unsigned i=0;i<16;++i) w[i]=(uint32_t)b[4*i]<<24|(uint32_t)b[4*i+1]<<16|(uint32_t)b[4*i+2]<<8|b[4*i+3];
++    for (unsigned i=16;i<64;++i) {
++        uint32_t x=w[i-15],y=w[i-2];
++        w[i]=w[i-16]+(rr(x,7)^rr(x,18)^(x>>3))+w[i-7]+(rr(y,17)^rr(y,19)^(y>>10));
++    }
++    uint32_t a=s->h[0],b0=s->h[1],c=s->h[2],d=s->h[3],e=s->h[4],f=s->h[5],g=s->h[6],h=s->h[7];
++    for(unsigned i=0;i<64;++i) {
++        uint32_t t1=h+(rr(e,6)^rr(e,11)^rr(e,25))+((e&f)^(~e&g))+k[i]+w[i];
++        uint32_t t2=(rr(a,2)^rr(a,13)^rr(a,22))+((a&b0)^(a&c)^(b0&c));
++        h=g;g=f;f=e;e=d+t1;d=c;c=b0;b0=a;a=t1+t2;
++    }
++    s->h[0]+=a;s->h[1]+=b0;s->h[2]+=c;s->h[3]+=d;s->h[4]+=e;s->h[5]+=f;s->h[6]+=g;s->h[7]+=h;
++}
++void bnr_sha256_init(bnr_sha256 *s) {
++    static const uint32_t initial[8]={0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19};
++    memset(s,0,sizeof(*s));memcpy(s->h,initial,sizeof(initial));
++}
++void bnr_sha256_update(bnr_sha256 *s,const void *data,size_t bytes) {
++    const unsigned char *p=data;s->bytes+=bytes;
++    while(bytes) {
++        size_t n=64-s->used;if(n>bytes)n=bytes;
++        memcpy(s->block+s->used,p,n);s->used+=(unsigned)n;p+=n;bytes-=n;
++        if(s->used==64){compress(s,s->block);s->used=0;}
++    }
++}
++void bnr_sha256_final(bnr_sha256 *s,unsigned char digest[32]) {
++    uint64_t bits=s->bytes*8;
++    s->block[s->used++]=0x80;
++    if(s->used>56){memset(s->block+s->used,0,64-s->used);compress(s,s->block);s->used=0;}
++    memset(s->block+s->used,0,56-s->used);
++    for(unsigned i=0;i<8;++i)s->block[63-i]=(unsigned char)(bits>>(8*i));
++    compress(s,s->block);
++    for(unsigned i=0;i<8;++i)for(unsigned j=0;j<4;++j)digest[4*i+j]=(unsigned char)(s->h[i]>>(24-8*j));
++    memset(s,0,sizeof(*s));
++}
++void bnr_sha256_hex(const unsigned char digest[32],char hex[65]) {
++    static const char digits[]="0123456789abcdef";
++    for(unsigned i=0;i<32;++i){hex[2*i]=digits[digest[i]>>4];hex[2*i+1]=digits[digest[i]&15];}hex[64]=0;
++}
++int bnr_sha256_file(const char *path,char hex[65]) {
++    FILE *f=fopen(path,"rb");if(!f)return -1;
++    bnr_sha256 s;bnr_sha256_init(&s);unsigned char buf[65536],digest[32];size_t n;
++    while((n=fread(buf,1,sizeof(buf),f)))bnr_sha256_update(&s,buf,n);
++    int failed=ferror(f);if(fclose(f))failed=1;if(failed)return -1;
++    bnr_sha256_final(&s,digest);bnr_sha256_hex(digest,hex);return 0;
++}
+diff --git a/chat/garlic_instr_hash.h b/chat/garlic_instr_hash.h
+new file mode 100644
+index 0000000..aba7f2c
+--- /dev/null
++++ b/chat/garlic_instr_hash.h
+@@ -0,0 +1,12 @@
++/* SPDX-License-Identifier: GPL-3.0-only */
++#ifndef BNR_HASH_H
++#define BNR_HASH_H
++#include <stdint.h>
++#include <stddef.h>
++typedef struct { uint32_t h[8]; uint64_t bytes; unsigned used; unsigned char block[64]; } bnr_sha256;
++void bnr_sha256_init(bnr_sha256 *s);
++void bnr_sha256_update(bnr_sha256 *s, const void *data, size_t bytes);
++void bnr_sha256_final(bnr_sha256 *s, unsigned char digest[32]);
++void bnr_sha256_hex(const unsigned char digest[32], char hex[65]);
++int bnr_sha256_file(const char *path, char hex[65]);
++#endif
+diff --git a/chat/main.c b/chat/main.c
+index ce0a965..38b58f3 100644
+--- a/chat/main.c
++++ b/chat/main.c
+@@ -29,6 +29,7 @@
+ #include "api.h"
+ #include "api_proto.h"
+ #include "engine.h"
++#include "garlic_instr.h"
+ #include "tokenizer.h"
+ #include "pyrun.h"
+ #include "ui.h"
+@@ -1776,6 +1777,7 @@ static void boot_report(void) {
+     memset(&v, 0, sizeof(v));
+     v.Size = sizeof(v);
+     int r = sceKernelGetSystemSwVersion(&v);
++    garlic_instr_firmware((uint32_t)v.Version, r == 0);
+     v.VersionString[sizeof(v.VersionString) - 1] = 0;
+     const char* fw = v.VersionString;
+     while (*fw == ' ' || *fw == '0') fw++;   // " 11.520.001" -> "11.520.001"

@@ -1,0 +1,224 @@
+diff --git a/chat/api_run.inc b/chat/api_run.inc
+index 0e2d327..37d714a 100644
+--- a/chat/api_run.inc
++++ b/chat/api_run.inc
+@@ -322,6 +322,7 @@ static void api_raw_job(ApiJob* job) {
+         }
+     if (!engine_instr_profile_idle(&eng)) { raw_line(fd,"e pending profile submission; operator must stop\n"); return; }
+     if (eng.maple && (ir.flags & GI_EXT)) { raw_line(fd,"e unsupported BGI1 is Qwen control only\n"); return; }
++    if (engine_instr_export_inputs(&eng)) { raw_line(fd,"e cannot export exact tuning fixture\n"); return; }
+     volatile uint64_t* profile_words=(ir.flags & GI_PROFILE) ? engine_instr_profile_open(&eng) : NULL;
+ #ifdef GARLIC_SPEC
+     if (garlic_instr_begin(&ir,fd,eng.max_seq,spec_instr_ready(),profile_words)) { engine_instr_profile_close(&eng); return; }
+diff --git a/chat/engine.c b/chat/engine.c
+index 9087ddc..d2015b2 100644
+--- a/chat/engine.c
++++ b/chat/engine.c
+@@ -9,6 +9,7 @@
+ 
+ #include "engine.h"
+ #include "garlic_instr.h"
++#include "garlic_instr_inputs.h"
+ 
+ #include <fcntl.h>
+ #include <math.h>
+@@ -627,6 +628,9 @@ int engine_init(Engine* e, const char* dir, ProgressFn progress, void* user) {
+     }
+     mm_tune(e);   // the batched prompt's product kernels, fastest per shape
+     swar_tune(e);
++    if (garlic_instr_export_rope((const void*)(uintptr_t)e->rope,e->max_seq,e->rope_dim)) {
++        fail(e,"cannot export exact control RoPE fixture");return -1;
++    }
+     garlic_instr_kv(e->tq,e->tq16,e->tq_split!=0,e->qwen35);
+     engine_reset(e);
+     return 0;
+@@ -1912,20 +1916,22 @@ int asr_reload(Engine* e) {
+ #endif
+ 
+ #include "engine_maple.inc"   // Maple-Preview (model.idx "PMAP")
++
++/* Profile timestamp storage is borrowed only after prior fences completed.
++ * A timed-out submission keeps its GPU storage reserved; later raw jobs refuse
++ * entry until the operator has stopped and recovered the app. */
++int engine_instr_profile_idle(const Engine* e) { return !e->instr_profile_pending; }
++volatile uint64_t* engine_instr_profile_open(Engine* e) {
++    if (e->instr_profile_pending || e->instr_profile_va) return NULL;
++    e->instr_profile_top=e->next;
++    e->instr_profile_va=gpu_alloc(e,GI_PROFILE_BYTES);
++    if (!e->instr_profile_va) { e->next=e->instr_profile_top; return NULL; }
++    return (volatile uint64_t*)(uintptr_t)e->instr_profile_va;
++}
++void engine_instr_profile_close(Engine* e) {
++    if (e->instr_profile_va && !e->instr_profile_pending) {
++        e->next=e->instr_profile_top; e->instr_profile_va=0;
++    }
++}
+ 
+-/* Profile timestamp storage is borrowed only after prior fences completed.
+- * A timed-out submission keeps its GPU storage reserved; later raw jobs refuse
+- * entry until the operator has stopped and recovered the app. */
+-int engine_instr_profile_idle(const Engine* e) { return !e->instr_profile_pending; }
+-volatile uint64_t* engine_instr_profile_open(Engine* e) {
+-    if (e->instr_profile_pending || e->instr_profile_va) return NULL;
+-    e->instr_profile_top=e->next;
+-    e->instr_profile_va=gpu_alloc(e,GI_PROFILE_BYTES);
+-    if (!e->instr_profile_va) { e->next=e->instr_profile_top; return NULL; }
+-    return (volatile uint64_t*)(uintptr_t)e->instr_profile_va;
+-}
+-void engine_instr_profile_close(Engine* e) {
+-    if (e->instr_profile_va && !e->instr_profile_pending) {
+-        e->next=e->instr_profile_top; e->instr_profile_va=0;
+-    }
+-}
++int engine_instr_export_inputs(Engine* e) { return garlic_instr_export_tuning(e); }
+diff --git a/chat/engine.h b/chat/engine.h
+index 8a7387d..0d2a1e3 100644
+--- a/chat/engine.h
++++ b/chat/engine.h
+@@ -314,6 +314,7 @@ int spec_instr_metrics(void);
+ int engine_instr_profile_idle(const Engine* e);
+ volatile uint64_t* engine_instr_profile_open(Engine* e);
+ void engine_instr_profile_close(Engine* e);
++int engine_instr_export_inputs(Engine* e);
+ float spec_theta(float theta);   // the draft's stop threshold (theta < 0 keeps it); returns the old one
+ 
+ #endif
+diff --git a/chat/garlic_instr.c b/chat/garlic_instr.c
+index 678a26f..f73b0c5 100644
+--- a/chat/garlic_instr.c
++++ b/chat/garlic_instr.c
+@@ -4,6 +4,7 @@
+  */
+ #include "garlic_instr.h"
+ #include "garlic_instr_hash.h"
++#include "garlic_instr_inputs.h"
+ #include <errno.h>
+ #include <fcntl.h>
+ #include <math.h>
+@@ -96,10 +97,10 @@ int garlic_instr_begin(const GarlicInstrRequest *r, int fd, uint32_t max_seq, in
+     int known_kernel=!strcmp(hashes[0],"5e06cd28a07f37ed858bf77c9e1feee079a5d5cf8f953f93c053a62cee8e20fa");
+     const char *kv=(known_kernel && loaded_qwen35) ? (loaded_tq ? "\"tq4\"" : "\"k-f16_v-i8\"") : "null";
+     const char *active_v_int8=(known_kernel && loaded_qwen35) ? (loaded_tq ? "false" : "true") : "null";
+-    char line[1600], fw_text[32];
++    char line[2200], fw_text[32];
+     if (fw_available) snprintf(fw_text,sizeof(fw_text),"%u",fw); else strcpy(fw_text,"null");
+-    snprintf(line,sizeof(line), "i {\"protocol\":\"BGI1\",\"max_seq\":%u,\"run_key\":%u,\"capabilities\":[\"mtp_off\",%s\"no_stops\",\"digests\",\"full_rows\",\"profile\"],\"firmware\":%s,\"soc_temperature\":null,\"profile_capacity\":%u,\"tokens_per_submission\":%u,\"kv_codec\":%s,\"tq16_capable\":%s,\"tq_split_active\":%s,\"active_v_int8\":%s,\"eop_calibrated\":false,\"artifacts\":{\"kernels_sha256\":\"%s\",\"model_idx_sha256\":\"%s\",\"mtp_idx_sha256\":\"%s\",\"weights_sha256\":\"%s\",\"mtp_weights_sha256\":\"%s\"}}\n",
+-             max_seq,r->run_key,mtp_ready ? "\"mtp_on\"," : "",fw_text,GI_PROFILE_CAPACITY,submission_cap,kv,loaded_tq16?"true":"false",loaded_split?"true":"false",active_v_int8,hashes[0],hashes[1],hashes[2],hashes[3],hashes[4]);
++    snprintf(line,sizeof(line), "i {\"protocol\":\"BGI1\",\"max_seq\":%u,\"run_key\":%u,\"capabilities\":[\"mtp_off\",%s\"no_stops\",\"digests\",\"full_rows\",\"profile\"],\"firmware\":%s,\"soc_temperature\":null,\"profile_capacity\":%u,\"tokens_per_submission\":%u,\"kv_codec\":%s,\"tq16_capable\":%s,\"tq_split_active\":%s,\"active_v_int8\":%s,\"eop_calibrated\":false,\"input_fixtures\":%s,\"artifacts\":{\"kernels_sha256\":\"%s\",\"model_idx_sha256\":\"%s\",\"mtp_idx_sha256\":\"%s\",\"weights_sha256\":\"%s\",\"mtp_weights_sha256\":\"%s\"}}\n",
++             max_seq,r->run_key,mtp_ready ? "\"mtp_on\"," : "",fw_text,GI_PROFILE_CAPACITY,submission_cap,kv,loaded_tq16?"true":"false",loaded_split?"true":"false",active_v_int8,garlic_instr_inputs_json(),hashes[0],hashes[1],hashes[2],hashes[3],hashes[4]);
+     if (emit(line)) { garlic_instr_end(); return -1; }
+     return 0;
+ }
+diff --git a/chat/garlic_instr_inputs.c b/chat/garlic_instr_inputs.c
+new file mode 100644
+index 0000000..c245628
+--- /dev/null
++++ b/chat/garlic_instr_inputs.c
+@@ -0,0 +1,92 @@
++/* SPDX-License-Identifier: GPL-3.0-only
++ * Export the actual CPU-generated F32 table consumed by the control kernels.
++ * Orbis and Linux libm need not round pow/cos/sin identically before F32 cast.
++ */
++#include "garlic_instr_inputs.h"
++#include "garlic_instr_hash.h"
++#include <errno.h>
++#include <fcntl.h>
++#include <stdio.h>
++#include <stdarg.h>
++#include <string.h>
++#include <sys/stat.h>
++#include <unistd.h>
++#ifndef GI_INPUT_DIR
++#define GI_INPUT_DIR "/data/garlic_instr"
++#endif
++static char rope_json[512]="null",tuning_json[512]="null",inputs[1100];
++extern int swar_fixed;
++const char *garlic_instr_inputs_json(void) {
++    snprintf(inputs,sizeof(inputs),"{\"rope\":%s,\"tuning\":%s}",rope_json,tuning_json);
++    return inputs;
++}
++static int export_blob(const char *name,const char *suffix,const void *data,size_t bytes,char hex[65],char path[256]) {
++    bnr_sha256 h;unsigned char digest[32];char disk[65];
++    bnr_sha256_init(&h);bnr_sha256_update(&h,data,(size_t)bytes);bnr_sha256_final(&h,digest);bnr_sha256_hex(digest,hex);
++    if (mkdir(GI_INPUT_DIR,0700) && errno!=EEXIST) return -1;
++    int n=snprintf(path,256,GI_INPUT_DIR "/%s.%s.%s",name,hex,suffix);
++    if (n<0 || n>=256) return -1;
++    int fd=open(path,O_WRONLY|O_CREAT|O_EXCL,0600);
++    if (fd<0 && errno!=EEXIST) return -1;
++    if (fd>=0) {
++        const unsigned char *p=data;size_t remaining=(size_t)bytes;
++        while (remaining) {
++            ssize_t count=write(fd,p,remaining);
++            if (count<0 && errno==EINTR) continue;
++            if (count<=0) { close(fd);return -1; }
++            p+=(size_t)count;remaining-=(size_t)count;
++        }
++        if (close(fd)) return -1;
++    }
++    if (bnr_sha256_file(path,disk) || strcmp(hex,disk)) return -1;
++    return 0;
++}
++int garlic_instr_export_rope(const void *data,uint32_t positions,uint32_t dimensions) {
++    uint64_t bytes=(uint64_t)positions*dimensions*4;
++    if (!data || !positions || !dimensions || bytes>16u*1024u*1024u) return -1;
++    __asm__ volatile("sfence" ::: "memory");
++    char hex[65],path[256];
++    if (export_blob("rope","f32",data,(size_t)bytes,hex,path)) return -1;
++    int n=snprintf(rope_json,sizeof(rope_json),"{\"sha256\":\"%s\",\"file\":\"%s\",\"bytes\":%llu,\"positions\":%u,\"dimensions\":%u}",
++               hex,path,(unsigned long long)bytes,positions,dimensions);
++    if (n<0 || (size_t)n>=sizeof(rope_json)) { strcpy(rope_json,"null");return -1; }
++    return 0;
++}
++static int append(char *out,size_t capacity,size_t *used,const char *format,...) {
++    if (*used>=capacity) return -1;
++    va_list args;va_start(args,format);int n=vsnprintf(out+*used,capacity-*used,format,args);va_end(args);
++    if (n<0 || (size_t)n>=capacity-*used) return -1;
++    *used+=(size_t)n;return 0;
++}
++static int kernel_name_ok(const GpuKernel *kernel) {
++    if (!kernel || !kernel->name[0]) return 0;
++    unsigned i=0;
++    for (;i<32 && kernel->name[i];i++) {
++        char c=kernel->name[i];
++        if (!((c>='a' && c<='z') || (c>='A' && c<='Z') || (c>='0' && c<='9') || c=='_')) return 0;
++    }
++    return i<32;
++}
++int garlic_instr_export_tuning(const Engine *e) {
++    if (!e || e->swar_n<0 || e->swar_n>24 || e->pf_nmm<0 || e->pf_nmm>8 || swar_fixed < -1 || swar_fixed>4) return -1;
++    char data[16384],hex[65],path[256];size_t used=0;
++#define APPEND(...) do { if(append(data,sizeof(data),&used,__VA_ARGS__)) return -1; } while(0)
++    APPEND("{\"schema_version\":1,\"swar_fixed\":%d,\"pf_rows\":%u,\"yp_rows\":%llu,\"swar\":[",swar_fixed,e->pf_rows,(unsigned long long)e->yp_rows);
++    for(int i=0;i<e->swar_n;i++) {
++        for(unsigned j=0;j<4;j++) if(e->swar_tab[i].v[j]>4) return -1;
++        APPEND("%s{\"rows\":%u,\"cols\":%u,\"fmt\":%u,\"variants\":[%u,%u,%u,%u]}",i?",":"",e->swar_tab[i].rows,e->swar_tab[i].cols,e->swar_tab[i].fmt,
++               e->swar_tab[i].v[0],e->swar_tab[i].v[1],e->swar_tab[i].v[2],e->swar_tab[i].v[3]);
++    }
++    APPEND("],\"mm\":[");
++    for(int i=0;i<e->pf_nmm;i++) {
++        if(!kernel_name_ok(e->pf_mm[i].k[0]) || !kernel_name_ok(e->pf_mm[i].k[1])) return -1;
++        APPEND("%s{\"rows\":%u,\"cols\":%u,\"fmt\":%u,\"rows_per_group\":[%u,%u],\"kernels\":[\"%.31s\",\"%.31s\"]}",i?",":"",e->pf_mm[i].rows,e->pf_mm[i].cols,e->pf_mm[i].fmt,
++               e->pf_mm[i].r[0],e->pf_mm[i].r[1],e->pf_mm[i].k[0]->name,e->pf_mm[i].k[1]->name);
++    }
++    APPEND("]}");
++#undef APPEND
++    if(export_blob("tuning","json",data,used,hex,path)) return -1;
++    int n=snprintf(tuning_json,sizeof(tuning_json),"{\"sha256\":\"%s\",\"file\":\"%s\",\"bytes\":%llu}",hex,path,(unsigned long long)used);
++    if(n<0 || (size_t)n>=sizeof(tuning_json)) { strcpy(tuning_json,"null");return -1; }
++    return 0;
++}
+diff --git a/chat/garlic_instr_inputs.h b/chat/garlic_instr_inputs.h
+new file mode 100644
+index 0000000..63cb502
+--- /dev/null
++++ b/chat/garlic_instr_inputs.h
+@@ -0,0 +1,9 @@
++/* SPDX-License-Identifier: GPL-3.0-only */
++#ifndef GARLIC_INSTR_INPUTS_H
++#define GARLIC_INSTR_INPUTS_H
++#include <stdint.h>
++#include "engine.h"
++int garlic_instr_export_rope(const void *data,uint32_t positions,uint32_t dimensions);
++int garlic_instr_export_tuning(const Engine *engine);
++const char *garlic_instr_inputs_json(void);
++#endif

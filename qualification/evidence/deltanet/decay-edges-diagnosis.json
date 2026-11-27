@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "kind": "decay-branch-edge-diagnosis",
+  "status": "pass",
+  "qualification_claim": false,
+  "fixture_sha256": "99b961afcfc4275b0d7422b19fcca644f73d598f191aa8646242fcfec15d3f27",
+  "gpu_manifest": {
+    "schema_version": 1,
+    "target": "gfx1151",
+    "wavefront_size": 64,
+    "purpose": "same-source correctness only",
+    "source_sha256": "7fb4fbdb2f47d9b04fb5637bb7144f155a731220de2a212c22a389c71b179c2d",
+    "feature_defines": [],
+    "module_sha256": "914a39f75127eaa874e0ac90105e31cf5b254a1666c6a97d3e9622220931c7b2",
+    "compiler": {
+      "version": "clang version 21.1.8",
+      "executable": "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
+      "sha256": "d7ac76f0c6bf05109d918cadd3b8e813ba19463290e3f88c622c6a09dfbbb4c9"
+    },
+    "linker": {
+      "executable": "/nix/store/9pgmi9qi71x3wjj3j2lhdv2dcwrkvizd-lld-22.0.0-rocm/bin/ld.lld",
+      "sha256": "17c5354475e8ef689ea348a9148208bb8e1fd0c62ae8955bff1d7b20b29d0611"
+    },
+    "commands": [
+      [
+        "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
+        "-x",
+        "cl",
+        "-cl-std=CL1.2",
+        "-cl-no-stdinc",
+        "-target",
+        "amdgcn-amd-amdhsa",
+        "-mcpu=gfx1151",
+        "-nogpulib",
+        "-O3",
+        "-ffast-math",
+        "-mwavefrontsize64",
+        "-S",
+        "/tmp/bonaire-kernel-codec/references/diagnostic/decay_edges.cl",
+        "-o",
+        "/tmp/bonaire-kernel-codec/artifacts/decay-edges-lab/kernels.s"
+      ],
+      [
+        "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
+        "-x",
+        "cl",
+        "-cl-std=CL1.2",
+        "-cl-no-stdinc",
+        "-target",
+        "amdgcn-amd-amdhsa",
+        "-mcpu=gfx1151",
+        "-nogpulib",
+        "-O3",
+        "-ffast-math",
+        "-mwavefrontsize64",
+        "-c",
+        "/tmp/bonaire-kernel-codec/references/diagnostic/decay_edges.cl",
+        "-o",
+        "/tmp/bonaire-kernel-codec/artifacts/decay-edges-lab/kernels.o"
+      ],
+      [
+        "/nix/store/9pgmi9qi71x3wjj3j2lhdv2dcwrkvizd-lld-22.0.0-rocm/bin/ld.lld",
+        "-shared",
+        "/tmp/bonaire-kernel-codec/artifacts/decay-edges-lab/kernels.o",
+        "-o",
+        "/tmp/bonaire-kernel-codec/artifacts/decay-edges-lab/kernels.hsaco"
+      ]
+    ],
+    "kernels": {
+      "decay_edges": {
+        "kernarg_schema": [
+          {
+            "offset": 0,
+            "size": 8,
+            "value_kind": "global_buffer",
+            "type_name": "float*",
+            "address_space": "global"
+          },
+          {
+            "offset": 8,
+            "size": 8,
+            "value_kind": "global_buffer",
+            "type_name": "float*",
+            "address_space": "global"
+          }
+        ],
+        "local_dims": [
+          64,
+          1,
+          1
+        ],
+        "wavefront_size": 64,
+        "sgpr_count": 18,
+        "vgpr_count": 4,
+        "kernarg_size": 16,
+        "scratch_bytes": 0
+      }
+    }
+  },
+  "cases": 10230,
+  "criterion": {
+    "softplus_relative_max": 2e-06,
+    "state_decay_ulp_max": 3
+  },
+  "finite": true,
+  "softplus_relative_max": 9.79587122168586e-07,
+  "state_decay_ulp_max": 1,
+  "state_decay_ulp_counts": {
+    "0": 9834,
+    "1": 396
+  },
+  "emitted_fma_instructions": 18
+}

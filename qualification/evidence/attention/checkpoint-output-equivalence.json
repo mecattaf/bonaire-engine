@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "kind": "checkpoint-output-schedule-equivalence",
+  "status": "pass",
+  "original": {
+    "path": "qualification/evidence/attention/projected-attention-9b-crope-t64.json",
+    "sha256": "604d63f28eb340b0eed0f5b0123b2cb82d828721d570c5dc4f2e762ea13b9359"
+  },
+  "checkpoints_only": {
+    "path": "qualification/evidence/attention/projected-attention-9b-crope-t64-checkpoint-output.json",
+    "sha256": "7b2b32ffee11eedf5e448a722187513733b0632155a56b4186f97d873c5e7061"
+  },
+  "comparison": "all recorded endpoint state/projection/cache/output metrics equal exactly",
+  "qualification_claim": "schedule equivalence only; original gate/source limits remain"
+}

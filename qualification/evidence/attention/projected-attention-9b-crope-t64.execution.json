@@ -87,5 +87,26 @@
     "C table is a source-pinned text-only specialization, independently checked against Python; GPU and NP64 attention share this validated table.",
     "Only64 cached tokens in this receipt; full16K history is a separate run."
   ],
-  "observed_completion_utc": "2026-11-27 13:32:41 UTC"
+  "observed_completion_utc": "2026-11-27 13:32:41 UTC",
+  "source_files_staged_observed_after_run": {
+    "references/projected_layer_lab.py": "37c740b927c76ef3b13e6976c6f91415a312db10e38073da5db8644d6779ef9b",
+    "references/fwht.py": "8c90cd6f293482255a4a96cfb3454d5f3d930eccfa94df1d957396587ae7e8b0",
+    "references/deltanet_lab.py": "10e107892b7c13caaa7acf1bcf591ef315cc5123c4e2f92dee2579c46d423199",
+    "references/ptq_codec.py": "329f41c26ef206bd12020655c0d7aaebffeea8ecec149d2d10ebd6990f878a6f",
+    "packages/build_package.py": "7a70aca5fb0efb9d9b7f8d1c9143a5eac45da364edb0913e207e85e7561db5b3",
+    "references/projected_attention_lab.py": "5224a4803326e3d6a7772152418b9c9d30c823eb37a119375175613b90012e7b",
+    "references/prism/rope_oracle.c": "23a4c2caddee68d33d534b4f90f246c31453934ca78b12a988f0c22029d75235",
+    "references/prism/build_rope.py": "c7ecad71de2dd402e93f92ddc57f0f7ca129d8f0031a2a20727626423ab4d9d5"
+  },
+  "staged_source_observation_utc": "2026-11-27 13:36:22 UTC",
+  "staged_vs_criterion_sha256_equal": {
+    "references/projected_layer_lab.py": true,
+    "references/fwht.py": true,
+    "references/deltanet_lab.py": true,
+    "references/ptq_codec.py": true,
+    "packages/build_package.py": true,
+    "references/projected_attention_lab.py": true,
+    "references/prism/rope_oracle.c": true,
+    "references/prism/build_rope.py": true
+  }
 }

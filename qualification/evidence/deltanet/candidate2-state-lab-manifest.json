@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "target": "gfx1151",
+  "wavefront_size": 64,
+  "purpose": "same-source correctness only",
+  "source_sha256": "d3b8bc80f93687936b3fbc067f1fdde0f5462f930eeb05dd46fa00d8f0cd243a",
+  "feature_defines": [],
+  "module_sha256": "6158b9d8c14a4f8c94fe5fe6b9ee8527866a311b31c55ccde6e47e188e72172b",
+  "compiler": {
+    "version": "clang version 21.1.8",
+    "executable": "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
+    "sha256": "d7ac76f0c6bf05109d918cadd3b8e813ba19463290e3f88c622c6a09dfbbb4c9"
+  },
+  "linker": {
+    "executable": "/nix/store/9pgmi9qi71x3wjj3j2lhdv2dcwrkvizd-lld-22.0.0-rocm/bin/ld.lld",
+    "sha256": "17c5354475e8ef689ea348a9148208bb8e1fd0c62ae8955bff1d7b20b29d0611"
+  },
+  "commands": [
+    [
+      "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
+      "-x",
+      "cl",
+      "-cl-std=CL1.2",
+      "-cl-no-stdinc",
+      "-target",
+      "amdgcn-amd-amdhsa",
+      "-mcpu=gfx1151",
+      "-nogpulib",
+      "-O3",
+      "-ffast-math",
+      "-mwavefrontsize64",
+      "-S",
+      "/tmp/bonaire-kernel-codec/references/diagnostic/deltanet_candidate2.cl",
+      "-o",
+      "/tmp/bonaire-kernel-codec/artifacts/deltanet-candidate2-lab/kernels.s"
+    ],
+    [
+      "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
+      "-x",
+      "cl",
+      "-cl-std=CL1.2",
+      "-cl-no-stdinc",
+      "-target",
+      "amdgcn-amd-amdhsa",
+      "-mcpu=gfx1151",
+      "-nogpulib",
+      "-O3",
+      "-ffast-math",
+      "-mwavefrontsize64",
+      "-c",
+      "/tmp/bonaire-kernel-codec/references/diagnostic/deltanet_candidate2.cl",
+      "-o",
+      "/tmp/bonaire-kernel-codec/artifacts/deltanet-candidate2-lab/kernels.o"
+    ],
+    [
+      "/nix/store/9pgmi9qi71x3wjj3j2lhdv2dcwrkvizd-lld-22.0.0-rocm/bin/ld.lld",
+      "-shared",
+      "/tmp/bonaire-kernel-codec/artifacts/deltanet-candidate2-lab/kernels.o",
+      "-o",
+      "/tmp/bonaire-kernel-codec/artifacts/deltanet-candidate2-lab/kernels.hsaco"
+    ]
+  ],
+  "kernels": {
+    "conv_silu_prism": {
+      "kernarg_schema": [
+        {
+          "offset": 0,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 8,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 16,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 24,
+          "size": 4,
+          "value_kind": "by_value",
+          "type_name": "uint",
+          "address_space": null
+        }
+      ],
+      "local_dims": [
+        256,
+        1,
+        1
+      ],
+      "wavefront_size": 64,
+      "sgpr_count": 8,
+      "vgpr_count": 12,
+      "kernarg_size": 28,
+      "scratch_bytes": 0
+    },
+    "delta_step_prism": {
+      "kernarg_schema": [
+        {
+          "offset": 0,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 8,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 16,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 24,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 32,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 40,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 48,
+          "size": 4,
+          "value_kind": "by_value",
+          "type_name": "uint",
+          "address_space": null
+        },
+        {
+          "offset": 52,
+          "size": 4,
+          "value_kind": "by_value",
+          "type_name": "uint",
+          "address_space": null
+        },
+        {
+          "offset": 56,
+          "size": 4,
+          "value_kind": "by_value",
+          "type_name": "float",
+          "address_space": null
+        }
+      ],
+      "local_dims": [
+        256,
+        1,
+        1
+      ],
+      "wavefront_size": 64,
+      "sgpr_count": 27,
+      "vgpr_count": 141,
+      "kernarg_size": 60,
+      "scratch_bytes": 0
+    }
+  }
+}

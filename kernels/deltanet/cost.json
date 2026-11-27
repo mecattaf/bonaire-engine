@@ -15,15 +15,15 @@
     },
     "delta_step_prism": {
       "SMEM": 7,
-      "SALU": 331,
-      "VALU": 499,
+      "SALU": 352,
+      "VALU": 582,
       "VMEM": 133,
       "LDS": 137
     },
     "__clang_ocl_kern_imp_delta_step_prism": {
-      "SALU": 258,
+      "SALU": 275,
       "VMEM": 139,
-      "VALU": 449,
+      "VALU": 531,
       "SMEM": 6,
       "LDS": 48
     }

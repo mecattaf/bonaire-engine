@@ -77,5 +77,21 @@
     "F32 state is compared with an unrounded FP64 recurrent state; the failed drift ceiling is preserved.",
     "NP64 weights are CPU oracle-only; GPU weights remain published PTQ/F32."
   ],
-  "observed_completion_utc": "2026-11-27 13:31:16 UTC"
+  "observed_completion_utc": "2026-11-27 13:31:16 UTC",
+  "source_files_staged_observed_after_run": {
+    "references/projected_layer_lab.py": "37c740b927c76ef3b13e6976c6f91415a312db10e38073da5db8644d6779ef9b",
+    "references/fwht.py": "8c90cd6f293482255a4a96cfb3454d5f3d930eccfa94df1d957396587ae7e8b0",
+    "references/deltanet_lab.py": "10e107892b7c13caaa7acf1bcf591ef315cc5123c4e2f92dee2579c46d423199",
+    "references/ptq_codec.py": "329f41c26ef206bd12020655c0d7aaebffeea8ecec149d2d10ebd6990f878a6f",
+    "packages/build_package.py": "7a70aca5fb0efb9d9b7f8d1c9143a5eac45da364edb0913e207e85e7561db5b3"
+  },
+  "staged_source_observation_utc": "2026-11-27 13:36:22 UTC",
+  "staged_vs_criterion_sha256_equal": {
+    "references/projected_layer_lab.py": true,
+    "references/fwht.py": true,
+    "references/deltanet_lab.py": true,
+    "references/ptq_codec.py": true,
+    "packages/build_package.py": false
+  },
+  "criterion_scope_note": "Criterion commit pins the declared verifier. Supporting packages/build_package.py import source was staged before criterion collection; its actual hash is recorded separately. This source later entered the release source snapshot unchanged."
 }

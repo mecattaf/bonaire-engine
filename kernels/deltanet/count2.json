@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "kind": "static-backedge-span-counts",
-  "assembly_sha256": "587d619e6be4e9c74a51591b1ff53339c1c215ea21904e58467ce5d699367a29",
-  "source_sha256": "4bdd9194907f6201b9681a18b6c7669eaa165a24afa155fdf212a2133ad4487f",
-  "bundle_sha256": "38eef1cd450a8108ea0cf9fb372959b798f5f1e3a4e25ad60ea55f7c133ab72a",
+  "assembly_sha256": "1ed397d1e0d1778a104c92d7b86679063f63be4dd5975349c82efa5913070062",
+  "source_sha256": "2c9b840502025e20c367b87cecc984fe491a5783dd5e28b2a8ec2c90a7c1fc1d",
+  "bundle_sha256": "eb642d391c20b850f73e5c434c1f28959923d606fcbf6b7590b627f1af234800",
   "compiler": {
     "version": "clang version 21.1.8",
     "executable": "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
@@ -79,12 +79,12 @@
     "delta_step_prism": {
       "whole_function": {
         "SMEM": 7,
-        "SALU": 193,
-        "WAIT": 123,
-        "VALU": 499,
+        "SALU": 203,
+        "WAIT": 127,
+        "VALU": 582,
         "VMEM_ld": 68,
         "LDS": 137,
-        "BR": 15,
+        "BR": 22,
         "VMEM_st": 65
       },
       "backedge_spans": []

@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "kind": "checkpoint-output-schedule-equivalence",
+  "status": "pass",
+  "original": {
+    "path": "qualification/evidence/deltanet/projected-deltanet-9b-t64-vectorized.json",
+    "sha256": "6d68cfc933e5f259188dd601196719c4e0ff70b438b86c25d2f759c8ceac87c1"
+  },
+  "checkpoints_only": {
+    "path": "qualification/evidence/deltanet/projected-deltanet-9b-t64-checkpoint-output.json",
+    "sha256": "7f4f8a60ef50c3ea22985a19373c9e739b89eb4e0713a3fe78e4437d3f75cb92"
+  },
+  "comparison": "all recorded endpoint state/projection/cache/output metrics equal exactly",
+  "qualification_claim": "schedule equivalence only; original gate/source limits remain"
+}

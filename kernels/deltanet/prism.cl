@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: GPL-3.0-only
  * Garlic e8263d9 qwen35.cl conv/delta kernel donor. Preserve original
  * register-resident state schedule; adapt only names and Prism L2 semantics.
+ * Stable tail-softplus and near-one expm1/FMA avoid long-state decay bias.
  * Original normalized inputs and FP32 state are required. No extra quantization.
  */
 typedef unsigned int uint;
@@ -57,9 +58,30 @@ void delta_step_prism(global const float* x, global const float* A, global const
     BARRIER();
 
     float beta = 1.0f / (1.0f + exp_(-b));
+    /* log1p tail: six alternating terms, remainder <5.33e-10 for u<1/16. */
     float sp = a + dt_bias[h];
-    sp = sp > 20.0f ? sp : __builtin_log2f(1.0f + exp_(sp)) * 0.69314718f;   // softplus
-    float decay = exp_(A[h] * sp);
+    if(sp<=20.0f) {
+        float u=exp_(sp);
+        if(u<0.0625f) {
+            float poly=__builtin_fmaf(u,-1.0f/6.0f,1.0f/5.0f);
+            poly=__builtin_fmaf(u,poly,-1.0f/4.0f);
+            poly=__builtin_fmaf(u,poly,1.0f/3.0f);
+            poly=__builtin_fmaf(u,poly,-1.0f/2.0f);
+            sp=u*__builtin_fmaf(u,poly,1.0f);
+        } else sp=__builtin_log2f(1.0f+u)*0.69314718f;
+    }
+    /* Carry expm1 separately near one. FMA avoids rounding 1+expm1
+     * before multiplying the existing FP32 state. No extra state storage. */
+    float g=A[h]*sp,decay,decay_delta=0;
+    if(g>-0.03125f && g<=0.0f) {
+        float poly=__builtin_fmaf(g,1.0f/720.0f,1.0f/120.0f);
+        poly=__builtin_fmaf(g,poly,1.0f/24.0f);
+        poly=__builtin_fmaf(g,poly,1.0f/6.0f);
+        poly=__builtin_fmaf(g,poly,1.0f/2.0f);
+        poly=__builtin_fmaf(g,poly,1.0f);
+        decay=1.0f;decay_delta=g*poly;
+    } else decay=exp_(g);
+
 
     uint vi = t & 127, k0 = (t >> 7) * 64;
     global float* S = S_all + (ulong)h * DK * DV + (ulong)k0 * DV + vi;
@@ -67,7 +89,8 @@ void delta_step_prism(global const float* x, global const float* A, global const
     float kv = 0.0f;
 #pragma unroll
     for (uint i = 0; i < 64; i++) {
-        st[i] = S[(ulong)i * DV] * decay;
+        float prior=S[(ulong)i * DV];
+        st[i] = __builtin_fmaf(prior,decay_delta,prior*decay);
         kv += st[i] * ks[k0 + i];
     }
     red[t] = kv;

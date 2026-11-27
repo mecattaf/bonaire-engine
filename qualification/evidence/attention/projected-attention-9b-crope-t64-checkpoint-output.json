@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "gate": "B1-R4-attention-layer",
+  "status": "pass",
+  "evidence_location": "gfx1151-wave64-lab",
+  "package": "ternary-bonsai-2-9b",
+  "layer": 3,
+  "steps_requested": 64,
+  "position_base": 0,
+  "scope": "complete actual-weight attention block with F16 KV; full-model not qualified",
+  "cache_history_tokens": 64,
+  "output_schedule": "full block outputs at1/64/16K; every KV position written",
+  "criterion_snapshot": null,
+  "criterion": {
+    "nmse_max": 1e-07,
+    "rope_table": "pinned C powf/cosf/sinf text specialization; independent Python NMSE<=1e-7",
+    "half_bit_mismatches": "reported; NMSE gate includes mandatory F16 rounding"
+  },
+  "checkpoints": [
+    {
+      "steps": 1,
+      "absolute_position": 0,
+      "projected_nmse": 1.0508473674836503e-13,
+      "q_nmse": 1.0526465609584346e-13,
+      "attention_nmse": 4.519679577728695e-11,
+      "x_nmse": 4.758628359939798e-11,
+      "kcache_nmse": 3.2009254091954255e-14,
+      "kcache_half_bit_mismatches": 2,
+      "vcache_nmse": 4.519679831548242e-11,
+      "vcache_half_bit_mismatches": 4,
+      "pass_gate": true
+    },
+    {
+      "steps": 64,
+      "absolute_position": 63,
+      "projected_nmse": 1.1530603516204046e-13,
+      "q_nmse": 1.1617663342556737e-13,
+      "attention_nmse": 4.174411619535045e-10,
+      "x_nmse": 3.009532992564515e-10,
+      "kcache_nmse": 6.109503919653369e-11,
+      "kcache_half_bit_mismatches": 140,
+      "vcache_nmse": 1.2175642996198505e-10,
+      "vcache_half_bit_mismatches": 163,
+      "pass_gate": true
+    }
+  ],
+  "source": {
+    "repo": "prism-ml/Ternary-Bonsai-2-9B-gguf",
+    "revision": "82265ccc78ddaac4700286a35e9badcc32376dd9",
+    "file": "Ternary-Bonsai-2-9B-PTQ1_0.gguf",
+    "published_sha256": "3561df7ac7d26a71ffa991ac2db740b10841c3a350aa2676ccd3ff5d428b4e8b",
+    "published_file_bytes": 1997486976,
+    "whole_file_digest_verified": false
+  },
+  "modules": {
+    "ptq": {
+      "module_sha256": "dd18209071a2150f4e6791d2822efc86b3ec88e425381edc8f0ce3f7069e4af9",
+      "source_sha256": "775b4017efe905e9a40e6c7772c17cd962c367802542d5800bcc56b06ac9bce7"
+    },
+    "basics": {
+      "module_sha256": "36eac2eb50eae0771649c81c667acdc627d305641aa90ee2a1eac00bfbdb2286",
+      "source_sha256": "e1980e2c39cb0327354505980a694d6703ce7c5be5f6e3deea46961b743a15a0"
+    },
+    "attention": {
+      "module_sha256": "efe6f5bc5e6c7ed1ca22a89fedbf7ed9134996a85ccf5c971b2030b9583694a9",
+      "source_sha256": "ac670cd9394d97fe9f0ad8d74e049a68f97cc607c457c44efddf45cdf4276e54"
+    },
+    "prepare": {
+      "module_sha256": "2c5d44c3ac68add06f384969c512f1ef84143a25e6de7d9dc0ff6478f31b1d40",
+      "source_sha256": "9a714d8a3670d36369152b2ff16fc296c41ac35cd46a3581fa46a99556fbc672"
+    },
+    "layer": {
+      "module_sha256": "3eb93963b30f296e822e7e45ebc4e4ee70a97f500af6f0ec5f81f62b731b59a6",
+      "source_sha256": "b6ea5aab6f04784154b6b6bb6ac934a3c67d636815671aed5517e4544aaf9335"
+    }
+  },
+  "imports": [
+    {
+      "name": "blk.3.attn_norm.weight",
+      "codec": "F32",
+      "source_sha256": "f56b094b7f30f0a60eb895d78a387ebacca9038087d4b7d1d59dcad0db43ed0c",
+      "action": "identity"
+    },
+    {
+      "name": "blk.3.post_attention_norm.weight",
+      "codec": "F32",
+      "source_sha256": "8a24acc220275b26a4361e0227bf9d63b42d22bef32155886a6d6b3a5cb2016f",
+      "action": "identity"
+    },
+    {
+      "name": "blk.3.attn_q.weight",
+      "codec": "PTQ1_0",
+      "source_sha256": "54a3fc3277630f510a3adaf960113d88ddba6f52ecfaf3b39969005275952def",
+      "action": "identity"
+    },
+    {
+      "name": "blk.3.attn_k.weight",
+      "codec": "PTQ1_0",
+      "source_sha256": "1be8556828a75b086aab247e8c47a6a05eb610a65761db9fc95bd8e06477dd29",
+      "action": "identity"
+    },
+    {
+      "name": "blk.3.attn_v.weight",
+      "codec": "PTQ1_0",
+      "source_sha256": "e069f054bdb6794f6fe921b5fc273156dc1b1a190a3e94cac1969922d8ad968b",
+      "action": "identity"
+    },
+    {
+      "name": "blk.3.attn_q_norm.weight",
+      "codec": "F32",
+      "source_sha256": "b9bbce8a20712a0ace5ea5e4f7c1efceb841a6ef3d3628cf18a54f0598dec89d",
+      "action": "identity"
+    },
+    {
+      "name": "blk.3.attn_k_norm.weight",
+      "codec": "F32",
+      "source_sha256": "e0949c09d69c1cba0b9aa6d237572039b5e21d4d85a47e96ff3b56bbcc0d4797",
+      "action": "identity"
+    },
+    {
+      "name": "blk.3.attn_output.weight",
+      "codec": "PTQ1_0",
+      "source_sha256": "53190e17e038031ca014299bc01981aab45a0e65353fcec3e566430f107fc3d7",
+      "action": "identity"
+    },
+    {
+      "name": "blk.3.ffn_gate.weight",
+      "codec": "PTQ1_0",
+      "source_sha256": "3dcd72439e3f84bfabb44fddac824befe9a9cb53849071d983f07e3cfad828e7",
+      "action": "identity"
+    },
+    {
+      "name": "blk.3.ffn_up.weight",
+      "codec": "PTQ1_0",
+      "source_sha256": "b448a5a442cd4f6ba58823bf8307d7edeb86e1bea3f6d8b14dc2ea1557d76716",
+      "action": "identity"
+    },
+    {
+      "name": "blk.3.ffn_down.weight",
+      "codec": "PTQ1_0",
+      "source_sha256": "8db27ab2493b628a93dca09a36be221017feb6441778514bd2ab27f39af2e167",
+      "action": "identity"
+    }
+  ],
+  "rope_table": {
+    "build": {
+      "schema_version": 1,
+      "source_sha256": "23a4c2caddee68d33d534b4f90f246c31453934ca78b12a988f0c22029d75235",
+      "module_sha256": "fff67f5a7a2955e86ce5d881c502dff0d8cdadd4e25492e60cc07bd61943d747",
+      "compiler": {
+        "executable": "/nix/store/w88q44gqd1qg5wmkk7v0h97rpiqvam0l-gcc-wrapper-15.3.0/bin/gcc",
+        "sha256": "a6bae38b6f7ecfc085b9716ca4c238a8d20e3d45ae0db46d5a1e355c9ca37632",
+        "version": "gcc (GCC) 15.3.0"
+      },
+      "libm": {
+        "path": "/nix/store/n51dhmdbik1kfrsm62j5knavmigwrl1a-glibc-2.42-84/lib/libm.so.6",
+        "sha256": "6b750bd68b01a4205569d14d2952c3ada4fdf0316a875d02a59d2f680dc5f205"
+      },
+      "command": [
+        "/nix/store/w88q44gqd1qg5wmkk7v0h97rpiqvam0l-gcc-wrapper-15.3.0/bin/gcc",
+        "-O2",
+        "-fPIC",
+        "-shared",
+        "-ffp-contract=off",
+        "-fno-fast-math",
+        "/tmp/bonaire-kernel-codec/references/prism/rope_oracle.c",
+        "-lm",
+        "-o",
+        "/tmp/bonaire-rope-oracle.so"
+      ],
+      "specialization": {
+        "n_dims": 64,
+        "freq_base": 10000000,
+        "freq_scale": 1,
+        "ext_factor": 0,
+        "mscale": 1,
+        "text_positions": "equal T/H/W/E",
+        "freq_factors": null
+      }
+    },
+    "table_sha256": "5f480b0f0c08f5007073e403e6c54e3c0e88c91c1ae878d480e68cb7865da61f",
+    "independent_python_nmse": 7.426784869600985e-18,
+    "independent_python_bit_mismatches": 16,
+    "independent_python_max_abs": 5.960464477539063e-08,
+    "pass_gate": true
+  },
+  "descriptor_sha256": "00c4b1a3613502d96c981b6589e1422307d9a499136f8a9618da86347ffb72ce",
+  "inventory_sha256": "072fd694da6109021f797ef064e315de87fd24237f06e87cedd9c699e9c8b501",
+  "r1_receipt_sha256": "a6ca3ab16f97f04f6411534f399e71e264e3e30887496f62b9683d0d6884b666",
+  "r2_receipt_sha256": "5c18641f60ca203ba6ae270b2b437e77fb96fa8f896e2d879d8ca27980060026"
+}

@@ -101,6 +101,28 @@ class AttentionLayer(Layer):
             self.rope[:,pair,0]=np.cos(theta.astype(np.float64)).astype(np.float32)
             self.rope[:,pair,1]=np.sin(theta.astype(np.float64)).astype(np.float32)
             theta*=theta_scale
+        python_rope=self.rope.copy()
+        build=json.loads(a.rope_oracle.with_suffix('.build.json').read_text())
+        oracle_source=ROOT/'references/prism/rope_oracle.c'
+        if (hashlib.sha256(oracle_source.read_bytes()).hexdigest()!=build['source_sha256'] or
+            hashlib.sha256(a.rope_oracle.read_bytes()).hexdigest()!=build['module_sha256']):
+            raise ValueError('stale pinned C RoPE oracle/source')
+        if (self.desc['rope_dims']!=64 or self.desc['rope_theta']!=10000000 or self.desc['head_dim']!=256 or
+            self.meta['qwen35.rope.dimension_sections']!=[11,11,10,0] or
+            any('rope.scaling' in key for key in self.meta) or
+            any('rope_freq' in name for name in self.tables)):
+            raise ValueError('C oracle only supports the exact unscaled published text MRoPE convention')
+        oracle=c.CDLL(str(a.rope_oracle))
+        oracle.prism_qwen35_text_rope.argtypes=[c.c_void_p,c.c_uint32,c.c_uint32,c.c_float]
+        oracle.prism_qwen35_text_rope.restype=None
+        oracle.prism_qwen35_text_rope(self.rope.ctypes.data,a.position_base,a.steps,c.c_float(self.desc['rope_theta']))
+        table_error=nmse(python_rope,self.rope.astype(np.float64))
+        self.table_report=dict(build=build,table_sha256=hashlib.sha256(self.rope.tobytes()).hexdigest(),
+                               independent_python_nmse=table_error,
+                               independent_python_bit_mismatches=int(np.sum(python_rope.view(np.uint32)!=self.rope.view(np.uint32))),
+                               independent_python_max_abs=float(np.max(np.abs(python_rope.astype(np.float64)-self.rope))),
+                               pass_gate=table_error<=1e-7)
+        if not self.table_report['pass_gate']:raise ValueError('independent Python/C RoPE table NMSE exceeds gate')
         self.ropedev=self.hip.buffer(self.rope)
 
     def ref_qk(self,x,weight,position):
@@ -168,6 +190,7 @@ def main():
     p.add_argument('--r1',type=Path,required=True);p.add_argument('--r2',type=Path,required=True)
     p.add_argument('--artifacts',type=Path,default=ROOT/'artifacts');p.add_argument('--steps',type=int,choices=[1,64,16384],default=64)
     p.add_argument('--position-base',type=int,choices=[0,16320],default=0)
+    p.add_argument('--rope-oracle',type=Path,default=Path('/tmp/bonaire-rope-oracle.so'))
     p.add_argument('--output',type=Path,required=True);a=p.parse_args()
     if socket.gethostname()!='strix-coordinator':p.exit(30,'Strix only\n')
     if a.position_base+a.steps>16384:p.exit(20,'fixture positions must remain within16K\n')
@@ -175,9 +198,17 @@ def main():
                 package='ternary-bonsai-2-9b',layer=3,steps_requested=a.steps,position_base=a.position_base,
                 scope='complete actual-weight attention block with F16 KV; full-model not qualified',
                 cache_history_tokens=a.steps,
-                criterion=dict(nmse_max=1e-7,half_bit_mismatches='reported; NMSE gate includes mandatory F16 rounding'),checkpoints=[])
+                criterion=dict(nmse_max=1e-7,rope_table='pinned C powf/cosf/sinf text specialization; independent Python NMSE<=1e-7',
+                               half_bit_mismatches='reported; NMSE gate includes mandatory F16 rounding'),checkpoints=[])
     a.output.parent.mkdir(parents=True,exist_ok=True);a.output.write_text(json.dumps(result,indent=2)+'\n')
-    layer=AttentionLayer(a);result.update(source=layer.source,modules=layer.module_records,imports=layer.imports)
+    try:layer=AttentionLayer(a)
+    except (ValueError,OSError,RuntimeError) as error:
+        result.update(status='infrastructure_error',error=str(error));a.output.write_text(json.dumps(result,indent=2)+'\n');raise
+    canonical=lambda value:hashlib.sha256(json.dumps(value,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+    result.update(source=layer.source,modules=layer.module_records,imports=layer.imports,rope_table=layer.table_report,
+                  descriptor_sha256=canonical(layer.desc),inventory_sha256=canonical(layer.info),
+                  r1_receipt_sha256=hashlib.sha256(a.r1.read_bytes()).hexdigest(),
+                  r2_receipt_sha256=hashlib.sha256(a.r2.read_bytes()).hexdigest())
     rng=np.random.default_rng(8053)
     try:
         for position in range(a.steps):

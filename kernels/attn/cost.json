@@ -1,0 +1,45 @@
+{
+  "kind": "static-whole-function-counts",
+  "note": "Not weighted by loop trip counts.",
+  "kernels": {
+    "attn_part_f16_r4": {
+      "SMEM": 3,
+      "VALU": 95,
+      "SALU": 95,
+      "VMEM": 11,
+      "LDS": 20
+    },
+    "__clang_ocl_kern_imp_attn_part_f16_r4": {
+      "SALU": 76,
+      "VALU": 111,
+      "VMEM": 11,
+      "SMEM": 1,
+      "LDS": 20
+    },
+    "attn_part_f16_r6": {
+      "SMEM": 3,
+      "VALU": 199,
+      "SALU": 167,
+      "VMEM": 21,
+      "LDS": 34
+    },
+    "__clang_ocl_kern_imp_attn_part_f16_r6": {
+      "SALU": 145,
+      "VALU": 212,
+      "VMEM": 21,
+      "SMEM": 1,
+      "LDS": 34
+    },
+    "attn_merge_f16": {
+      "SMEM": 3,
+      "SALU": 56,
+      "VALU": 47,
+      "VMEM": 8
+    },
+    "__clang_ocl_kern_imp_attn_merge_f16": {
+      "SALU": 47,
+      "VALU": 70,
+      "VMEM": 10
+    }
+  }
+}

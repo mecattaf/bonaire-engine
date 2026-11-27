@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "evidence_location": "lab-static",
+  "status": "builds",
+  "bundle_sha256": "48414c7ceddef9ac7bc4377df8552de37f0c6e69fa5251b42030d547d835f8c1",
+  "source_sha256": "9a3fbbabd7f1a30d7fad7ee649f1903a3f8664f747c413eaf3d3ff4c29f4481b",
+  "assembly_sha256": "d221e17045fb0d2a7cd49394c37ba60acc58b78a2b7a344cfa499d35e3c27820",
+  "clock_chain": {
+    "dependent_adds_per_loop": 64,
+    "one_dependent_vector_register": true,
+    "s_memtime_count": 2,
+    "console_calibration": "pending",
+    "cycle_latency_is_hardware_assumption": true
+  },
+  "checksum": {
+    "algorithm": "sum32-xor32-v1",
+    "required_groups": 64,
+    "required_local_dims": [
+      256,
+      1,
+      1
+    ],
+    "output_bytes": 512,
+    "tail_guard": true,
+    "console_correctness": "pending"
+  },
+  "coherence": {
+    "algorithm": "data[i] XOR (salt+i*0x9e3779b9) modulo 2^32",
+    "local_dims": [
+      256,
+      1,
+      1
+    ],
+    "tail_guard": true,
+    "console_correctness": "pending"
+  }
+}

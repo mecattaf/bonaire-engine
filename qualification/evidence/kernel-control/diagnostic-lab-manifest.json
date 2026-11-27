@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "target": "gfx1151",
+  "wavefront_size": 64,
+  "purpose": "same-source correctness only",
+  "source_sha256": "07f5d70a3ff696276a4a9b18ee6731bb2fe48f67f18617e8ee8857c89902c03b",
+  "feature_defines": [
+    "BONAIRE_LAB_NO_CLOCK"
+  ],
+  "module_sha256": "78315907327b78fb9044da0c45aa50c50683bb213e9a8ab478c2d05e0b92cfd5",
+  "compiler": {
+    "version": "clang version 21.1.8",
+    "executable": "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
+    "sha256": "d7ac76f0c6bf05109d918cadd3b8e813ba19463290e3f88c622c6a09dfbbb4c9"
+  },
+  "linker": {
+    "executable": "/nix/store/9pgmi9qi71x3wjj3j2lhdv2dcwrkvizd-lld-22.0.0-rocm/bin/ld.lld",
+    "sha256": "17c5354475e8ef689ea348a9148208bb8e1fd0c62ae8955bff1d7b20b29d0611"
+  },
+  "commands": [
+    [
+      "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
+      "-x",
+      "cl",
+      "-cl-std=CL1.2",
+      "-cl-no-stdinc",
+      "-target",
+      "amdgcn-amd-amdhsa",
+      "-mcpu=gfx1151",
+      "-nogpulib",
+      "-O3",
+      "-ffast-math",
+      "-mwavefrontsize64",
+      "-DBONAIRE_LAB_NO_CLOCK",
+      "-S",
+      "/tmp/bonaire-kernel-codec/kernels/diagnostic/diag.cl",
+      "-o",
+      "/tmp/bonaire-kernel-codec/artifacts/diag-lab/kernels.s"
+    ],
+    [
+      "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
+      "-x",
+      "cl",
+      "-cl-std=CL1.2",
+      "-cl-no-stdinc",
+      "-target",
+      "amdgcn-amd-amdhsa",
+      "-mcpu=gfx1151",
+      "-nogpulib",
+      "-O3",
+      "-ffast-math",
+      "-mwavefrontsize64",
+      "-DBONAIRE_LAB_NO_CLOCK",
+      "-c",
+      "/tmp/bonaire-kernel-codec/kernels/diagnostic/diag.cl",
+      "-o",
+      "/tmp/bonaire-kernel-codec/artifacts/diag-lab/kernels.o"
+    ],
+    [
+      "/nix/store/9pgmi9qi71x3wjj3j2lhdv2dcwrkvizd-lld-22.0.0-rocm/bin/ld.lld",
+      "-shared",
+      "/tmp/bonaire-kernel-codec/artifacts/diag-lab/kernels.o",
+      "-o",
+      "/tmp/bonaire-kernel-codec/artifacts/diag-lab/kernels.hsaco"
+    ]
+  ],
+  "kernels": {
+    "xor_u32": {
+      "kernarg_schema": [
+        {
+          "offset": 0,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "uint*",
+          "address_space": "global"
+        },
+        {
+          "offset": 8,
+          "size": 4,
+          "value_kind": "by_value",
+          "type_name": "uint",
+          "address_space": null
+        },
+        {
+          "offset": 12,
+          "size": 4,
+          "value_kind": "by_value",
+          "type_name": "uint",
+          "address_space": null
+        }
+      ],
+      "local_dims": [
+        256,
+        1,
+        1
+      ],
+      "wavefront_size": 64,
+      "sgpr_count": 8,
+      "vgpr_count": 6,
+      "kernarg_size": 16,
+      "scratch_bytes": 0
+    },
+    "checksum_u32": {
+      "kernarg_schema": [
+        {
+          "offset": 0,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "uint*",
+          "address_space": "global"
+        },
+        {
+          "offset": 8,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "uint*",
+          "address_space": "global"
+        },
+        {
+          "offset": 16,
+          "size": 4,
+          "value_kind": "by_value",
+          "type_name": "uint",
+          "address_space": null
+        }
+      ],
+      "local_dims": [
+        256,
+        1,
+        1
+      ],
+      "wavefront_size": 64,
+      "sgpr_count": 12,
+      "vgpr_count": 9,
+      "kernarg_size": 20,
+      "scratch_bytes": 0
+    }
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "gate": "B3-R2/R3-basics",
+  "evidence_location": "gfx1151-wave64-lab",
+  "input": "synthetic deterministic, no model weights",
+  "criterion": {
+    "nmse_max": 1e-07
+  },
+  "source_sha256": "e1980e2c39cb0327354505980a694d6703ce7c5be5f6e3deea46961b743a15a0",
+  "module_sha256": "36eac2eb50eae0771649c81c667acdc627d305641aa90ee2a1eac00bfbdb2286",
+  "cases": [
+    {
+      "kernel": "fwht_1024",
+      "fixture": 0,
+      "block": 1024,
+      "bit_mismatches": 0,
+      "pass_gate": true
+    },
+    {
+      "kernel": "ifwht_1024",
+      "fixture": 0,
+      "block": 1024,
+      "bit_mismatches": 0,
+      "pass_gate": true
+    },
+    {
+      "kernel": "fwht_1024",
+      "fixture": 1,
+      "block": 1024,
+      "bit_mismatches": 0,
+      "pass_gate": true
+    },
+    {
+      "kernel": "ifwht_1024",
+      "fixture": 1,
+      "block": 1024,
+      "bit_mismatches": 0,
+      "pass_gate": true
+    },
+    {
+      "kernel": "fwht_1024",
+      "fixture": 2,
+      "block": 1024,
+      "bit_mismatches": 0,
+      "pass_gate": true
+    },
+    {
+      "kernel": "ifwht_1024",
+      "fixture": 2,
+      "block": 1024,
+      "bit_mismatches": 0,
+      "pass_gate": true
+    },
+    {
+      "kernel": "fwht_4096",
+      "fixture": 0,
+      "block": 4096,
+      "bit_mismatches": 0,
+      "pass_gate": true
+    },
+    {
+      "kernel": "ifwht_4096",
+      "fixture": 0,
+      "block": 4096,
+      "bit_mismatches": 0,
+      "pass_gate": true
+    },
+    {
+      "kernel": "fwht_4096",
+      "fixture": 1,
+      "block": 4096,
+      "bit_mismatches": 0,
+      "pass_gate": true
+    },
+    {
+      "kernel": "ifwht_4096",
+      "fixture": 1,
+      "block": 4096,
+      "bit_mismatches": 0,
+      "pass_gate": true
+    },
+    {
+      "kernel": "fwht_4096",
+      "fixture": 2,
+      "block": 4096,
+      "bit_mismatches": 0,
+      "pass_gate": true
+    },
+    {
+      "kernel": "ifwht_4096",
+      "fixture": 2,
+      "block": 4096,
+      "bit_mismatches": 0,
+      "pass_gate": true
+    },
+    {
+      "kernel": "f32_gate",
+      "rows": 32,
+      "columns": 4096,
+      "nmse": 3.5399004986889525e-14,
+      "max_abs_error": 2.4941022239488575e-05,
+      "pass_gate": true
+    },
+    {
+      "kernel": "f32_gate",
+      "rows": 48,
+      "columns": 5120,
+      "nmse": 4.7802232633551924e-14,
+      "max_abs_error": 3.888630982729069e-05,
+      "pass_gate": true
+    }
+  ],
+  "status": "pass",
+  "device_name": "AMD Radeon 8060S Graphics"
+}

@@ -1,0 +1,287 @@
+{
+  "schema_version": 1,
+  "format": "PKRN",
+  "target": "gfx704",
+  "bundle_sha256": "3692f94d22a7cbe986b838c434a1212be2597f49efc6df4251c78b29e12060e1",
+  "text_sha256": "66f5a93b005ad39bbe58ddb21e903e6fe9b10709df463ed3868ea13b72166989",
+  "text_bytes": 12776,
+  "kernel_count": 3,
+  "compiler": {
+    "version": "clang version 21.1.8",
+    "executable": "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
+    "executable_sha256": "d7ac76f0c6bf05109d918cadd3b8e813ba19463290e3f88c622c6a09dfbbb4c9",
+    "target": "bonaire",
+    "commands": [
+      [
+        "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
+        "-x",
+        "cl",
+        "-cl-std=CL1.2",
+        "-cl-no-stdinc",
+        "-target",
+        "amdgcn-amd-amdhsa",
+        "-mcpu=bonaire",
+        "-nogpulib",
+        "-O3",
+        "-ffast-math",
+        "-Xclang",
+        "-target-feature",
+        "-Xclang",
+        "-flat-for-global",
+        "-Xclang",
+        "-target-feature",
+        "-Xclang",
+        "-enable-ds128",
+        "-S",
+        "/tmp/bonaire-kernel-codec/kernels/ptq1_0/bonaire.cl",
+        "-o",
+        "/tmp/bonaire-kernel-codec/artifacts/ptq-kernels/kernels.s"
+      ],
+      [
+        "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
+        "-x",
+        "cl",
+        "-cl-std=CL1.2",
+        "-cl-no-stdinc",
+        "-target",
+        "amdgcn-amd-amdhsa",
+        "-mcpu=bonaire",
+        "-nogpulib",
+        "-O3",
+        "-ffast-math",
+        "-Xclang",
+        "-target-feature",
+        "-Xclang",
+        "-flat-for-global",
+        "-Xclang",
+        "-target-feature",
+        "-Xclang",
+        "-enable-ds128",
+        "-c",
+        "/tmp/bonaire-kernel-codec/kernels/ptq1_0/bonaire.cl",
+        "-o",
+        "/tmp/bonaire-kernel-codec/artifacts/ptq-kernels/kernels.o"
+      ]
+    ]
+  },
+  "status": "parity",
+  "evidence_location": "gfx1151-wave64-lab",
+  "kernels": [
+    {
+      "name": "ta2_mv",
+      "entry_offset": 5120,
+      "rsrc1": 11272975,
+      "rsrc2": 65676,
+      "user_sgprs": 6,
+      "kernarg_sgpr": 4,
+      "lds_allocation_bytes": 1024,
+      "scratch_bytes": 0,
+      "kernarg_size": 36,
+      "declared_lds_bytes": 1024,
+      "entry_text_bytes": 1984,
+      "descriptor_sha256": "60ca3a3f8f139a8ec83f8e106aa103d05e858ff0af2accedc725ce68cb35feb4",
+      "kernarg_schema": [
+        {
+          "offset": 0,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "uint*",
+          "address_space": "global"
+        },
+        {
+          "offset": 8,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 16,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 24,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 32,
+          "size": 4,
+          "value_kind": "by_value",
+          "type_name": "uint",
+          "address_space": null
+        }
+      ],
+      "local_dims": [
+        256,
+        1,
+        1
+      ],
+      "wavefront_size": 64,
+      "sgpr_count": 98,
+      "vgpr_count": 63,
+      "interface": "linear.decode/ptq1_0/f32.telescoped",
+      "status": "parity",
+      "parity": {
+        "level": "R3",
+        "location": "gfx1151-wave64-lab",
+        "receipt_sha256": "f5eae4f7cfacc7de7cf2f5b0468cfb66d634b214e3bdae3497001e854958734b",
+        "input": "synthetic fixtures; actual shapes; no Bonaire console execution"
+      }
+    },
+    {
+      "name": "ta_mv",
+      "entry_offset": 0,
+      "rsrc1": 11272975,
+      "rsrc2": 65676,
+      "user_sgprs": 6,
+      "kernarg_sgpr": 4,
+      "lds_allocation_bytes": 1024,
+      "scratch_bytes": 0,
+      "kernarg_size": 36,
+      "declared_lds_bytes": 1024,
+      "entry_text_bytes": 2280,
+      "descriptor_sha256": "60ca3a3f8f139a8ec83f8e106aa103d05e858ff0af2accedc725ce68cb35feb4",
+      "kernarg_schema": [
+        {
+          "offset": 0,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "uint*",
+          "address_space": "global"
+        },
+        {
+          "offset": 8,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 16,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 24,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 32,
+          "size": 4,
+          "value_kind": "by_value",
+          "type_name": "uint",
+          "address_space": null
+        }
+      ],
+      "local_dims": [
+        256,
+        1,
+        1
+      ],
+      "wavefront_size": 64,
+      "sgpr_count": 98,
+      "vgpr_count": 63,
+      "interface": "linear.decode/ptq1_0/f32.arithmetic",
+      "status": "parity",
+      "parity": {
+        "level": "R3",
+        "location": "gfx1151-wave64-lab",
+        "receipt_sha256": "f5eae4f7cfacc7de7cf2f5b0468cfb66d634b214e3bdae3497001e854958734b",
+        "input": "synthetic fixtures; actual shapes; no Bonaire console execution"
+      }
+    },
+    {
+      "name": "tb_mv",
+      "entry_offset": 9472,
+      "rsrc1": 11272981,
+      "rsrc2": 1704076,
+      "user_sgprs": 6,
+      "kernarg_sgpr": 4,
+      "lds_allocation_bytes": 26624,
+      "scratch_bytes": 0,
+      "kernarg_size": 40,
+      "declared_lds_bytes": 26624,
+      "entry_text_bytes": 1736,
+      "descriptor_sha256": "70abe419aa932d6429415096f37ccf3267ea67c879afeb28619e4c8db07974a8",
+      "kernarg_schema": [
+        {
+          "offset": 0,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "uint*",
+          "address_space": "global"
+        },
+        {
+          "offset": 8,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 16,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 24,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 32,
+          "size": 4,
+          "value_kind": "by_value",
+          "type_name": "uint",
+          "address_space": null
+        },
+        {
+          "offset": 36,
+          "size": 4,
+          "value_kind": "by_value",
+          "type_name": "uint",
+          "address_space": null
+        }
+      ],
+      "local_dims": [
+        256,
+        1,
+        1
+      ],
+      "wavefront_size": 64,
+      "sgpr_count": 86,
+      "vgpr_count": 38,
+      "interface": "linear.decode/ptq1_0/f32.lut",
+      "status": "parity",
+      "parity": {
+        "level": "R3",
+        "location": "gfx1151-wave64-lab",
+        "receipt_sha256": "f5eae4f7cfacc7de7cf2f5b0468cfb66d634b214e3bdae3497001e854958734b",
+        "input": "synthetic fixtures; actual shapes; no Bonaire console execution"
+      }
+    }
+  ],
+  "audit": {
+    "forbidden_instruction_count": 0,
+    "assembly_sha256": "d41c223aa8a62322abbb5d1bbefc251a2ccebb85104813e0e20a3a8874fbc698"
+  },
+  "source_sha256": "775b4017efe905e9a40e6c7772c17cd962c367802542d5800bcc56b06ac9bce7",
+  "source_tree": {
+    "bonaire.cl": "775b4017efe905e9a40e6c7772c17cd962c367802542d5800bcc56b06ac9bce7"
+  }
+}

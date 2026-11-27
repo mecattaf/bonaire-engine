@@ -20,6 +20,7 @@ ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT))
 from references.ptq_codec import decode_numpy,repack_numpy
 from references.fwht import transform
+from references.kquant_codec import decode as decode_kquant
 
 HIP='/nix/store/v3d00ng6wksn9ygxzbbn1nshxbnsxfq5-clr-7.2.3/lib/libamdhip64.so'
 
@@ -217,6 +218,71 @@ def diagnostic_cases(hip):
     return cases
 
 
+def kquant_cases(hip,real_shapes):
+    cases=[]
+    shapes=[(32,4096),(33,4096),(48,5120)]
+    if real_shapes:shapes.extend([(4096,4096),(4096,12288)])
+    for codec,symbol,size in [('Q4_K','q4k_mv',144),('Q6_K','q6k_mv',210)]:
+        for rows,columns in shapes:
+            rng=np.random.default_rng(rows+columns+size)
+            nb=columns//256
+            raw=rng.integers(0,256,(rows*nb,size),dtype=np.uint8)
+            if codec=='Q4_K':raw[:,0]=0;raw[:,1]=0x24;raw[:,2]=0;raw[:,3]=0x20
+            else:raw[:,208]=0;raw[:,209]=0x24
+            x=rng.uniform(-1,1,columns).astype(np.float32)
+            reference=np.empty(rows,dtype=np.float64)
+            for row in range(0,rows,64):
+                count=min(64,rows-row)
+                values=decode_kquant(raw[row*nb:(row+count)*nb].tobytes(),codec).reshape(count,columns)
+                reference[row:row+count]=values.astype(np.float64)@x.astype(np.float64)
+            out=np.full(rows+16,np.nan,dtype=np.float32)
+            w=hip.buffer(raw);a=hip.buffer(x);o=hip.buffer(out)
+            hip.launch(symbol,rows+1,64,[w,a,o,c.c_uint(rows),c.c_uint(columns)])
+            hip.read(o,out)
+            delta=out[:rows].astype(np.float64)-reference
+            nmse=float(np.sum(delta*delta)/max(np.sum(reference*reference),1e-30))
+            untouched=bool(np.isnan(out[rows:]).all())
+            cases.append(dict(kernel=symbol,codec=codec,rows=rows,columns=columns,nmse=nmse,
+                              tail_guard_unchanged=untouched,pass_gate=nmse<=1e-7 and untouched))
+            hip.release_buffers()
+    return cases
+
+
+def attention_cases(hip,real_shapes):
+    cases=[]
+    for ratio in (4,6):
+        for sequence in ([1,64,4096,16384] if real_shapes else [1,64]):
+            kv_heads=4;q_heads=kv_heads*ratio;part_length=128;parts=(sequence+127)//128
+            rng=np.random.default_rng(sequence+ratio)
+            q=rng.standard_normal((q_heads,256)).astype(np.float32)
+            k=rng.standard_normal((sequence,kv_heads,256)).astype(np.float16)
+            v=rng.standard_normal((sequence,kv_heads,256)).astype(np.float16)
+            expected=np.empty((q_heads,256),dtype=np.float64)
+            for h in range(q_heads):
+                scores=(k[:,h//ratio,:].astype(np.float64)@q[h].astype(np.float64))*0.0625
+                weights=np.exp(scores-scores.max());weights/=weights.sum()
+                expected[h]=weights@v[:,h//ratio,:].astype(np.float64)
+            partial=np.full((parts,q_heads,256),np.nan,dtype=np.float32)
+            stats=np.full((parts,q_heads,2),np.nan,dtype=np.float32)
+            out=np.full((q_heads,256),np.nan,dtype=np.float32)
+            a=hip.buffer(q);b=hip.buffer(k);cv=hip.buffer(v);p=hip.buffer(partial);s=hip.buffer(stats);o=hip.buffer(out)
+            hip.launch('attn_part_f16_r'+str(ratio),kv_heads*parts,256,
+                       [a,b,cv,p,s,c.c_uint(sequence),c.c_uint(kv_heads),c.c_uint(part_length)])
+            hip.launch('attn_merge_f16',q_heads,64,[p,s,o,c.c_uint(q_heads),c.c_uint(parts)])
+            hip.read(o,out);hip.read(s,stats)
+            delta=out.astype(np.float64)-expected
+            nmse=float(np.sum(delta*delta)/max(np.sum(expected*expected),1e-30))
+            finite=bool(np.isfinite(out).all() and np.isfinite(stats).all())
+            per_head=[float(np.sum(delta[h]*delta[h])/max(np.sum(expected[h]*expected[h]),1e-30)) for h in range(q_heads)]
+            passed=finite and nmse<=1e-7 and all(error<=1e-7 for error in per_head)
+            cases.append(dict(kernel='attn_part_f16_r'+str(ratio),ratio=ratio,sequence=sequence,kv_heads=kv_heads,
+                              query_heads=q_heads,parts=parts,kv_dtype='f16',all_heads_written=finite,
+                              nmse=nmse,per_head_nmse=per_head,pass_gate=passed))
+            hip.release_buffers()
+            if not passed:return cases
+    return cases
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--module',type=Path,required=True)
@@ -224,7 +290,7 @@ def main():
     p.add_argument('--hip-library',default=HIP)
     p.add_argument('--output',type=Path,required=True)
     p.add_argument('--real-shapes',action='store_true')
-    p.add_argument('--suite',choices=['ptq','basics','diagnostics'],default='ptq')
+    p.add_argument('--suite',choices=['ptq','basics','diagnostics','kquant','attention'],default='ptq')
     a=p.parse_args()
     if socket.gethostname()!='strix-coordinator':p.exit(30,'lab runs only on Strix\n')
     metadata=json.loads(a.manifest.read_text())
@@ -232,7 +298,7 @@ def main():
         p.exit(20,'wrong lab target\n')
     if hashlib.sha256(a.module.read_bytes()).hexdigest()!=metadata['module_sha256']:
         p.exit(20,'lab module hash mismatch\n')
-    result=dict(schema_version=1,gate={'ptq':'B3-R3','basics':'B3-R2/R3-basics','diagnostics':'A2-diagnostic-source-lab'}[a.suite],evidence_location='gfx1151-wave64-lab',
+    result=dict(schema_version=1,gate={'ptq':'B3-R3','basics':'B3-R2/R3-basics','diagnostics':'A2-diagnostic-source-lab','kquant':'B3-R3-kquant','attention':'B3-R3-attention'}[a.suite],evidence_location='gfx1151-wave64-lab',
                 input='synthetic deterministic, no model weights',criterion=dict(nmse_max=1e-7),
                 source_sha256=metadata['source_sha256'],module_sha256=metadata['module_sha256'],cases=[],status='running')
     a.output.parent.mkdir(parents=True,exist_ok=True)
@@ -252,8 +318,12 @@ def main():
                 result['cases'].extend(ptq_case(hip,64,128,metadata,scale_bits=bits))
         elif a.suite=='basics':
             result['cases'].extend(basic_cases(hip,metadata))
-        else:
+        elif a.suite=='diagnostics':
             result['cases'].extend(diagnostic_cases(hip))
+        elif a.suite=='kquant':
+            result['cases'].extend(kquant_cases(hip,a.real_shapes))
+        else:
+            result['cases'].extend(attention_cases(hip,a.real_shapes))
         result['status']='pass' if all(r['pass_gate'] for r in result['cases']) else 'fail'
     except (ValueError,OSError,RuntimeError) as exc:
         result['status']='infrastructure_error'

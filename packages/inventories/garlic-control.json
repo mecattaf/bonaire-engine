@@ -1,0 +1,2856 @@
+{
+  "schema_version": 1,
+  "format": "PMQ5",
+  "index_sha256": "a941bdaf4d031af36f8010aa5e56ab9f9991785401c64519f2f53f5d2d880295",
+  "tensor_count": 308,
+  "source_pin": "e8263d9cea086297d826092b668d5c86a89a793a",
+  "source": "Garlic chat/assets_9b/model.idx",
+  "published_weight_file_bytes": 4641752088,
+  "whole_weight_digest_verified": false,
+  "gpu_weight_bytes": 4068630528,
+  "weight_path": "/data/qwen3.5-9b-q4s.bin",
+  "tensors": [
+    {
+      "name": "embed",
+      "offset": 4068630528,
+      "bytes": 572129280,
+      "rows": 248320,
+      "columns": 4096,
+      "scales_offset": 2048,
+      "codec": "garlic-Q4-row"
+    },
+    {
+      "name": "final_norm",
+      "offset": 0,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "0.attn_norm",
+      "offset": 16384,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "0.mlp_norm",
+      "offset": 32768,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "0.w_in",
+      "offset": 49152,
+      "bytes": 28606464,
+      "rows": 12416,
+      "columns": 4096,
+      "scales_offset": 25427968,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "0.conv",
+      "offset": 28655616,
+      "bytes": 131072,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "0.A",
+      "offset": 28786688,
+      "bytes": 128,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "0.dt_bias",
+      "offset": 28786944,
+      "bytes": 128,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "0.gnorm",
+      "offset": 28787200,
+      "bytes": 512,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "0.wout",
+      "offset": 28787712,
+      "bytes": 9437184,
+      "rows": 4096,
+      "columns": 4096,
+      "scales_offset": 8388608,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "0.wgu",
+      "offset": 38224896,
+      "bytes": 44040192,
+      "rows": 24576,
+      "columns": 4096,
+      "scales_offset": 37748736,
+      "codec": "garlic-Q3-SWAR"
+    },
+    {
+      "name": "0.wdown",
+      "offset": 82265088,
+      "bytes": 28311552,
+      "rows": 4096,
+      "columns": 12288,
+      "scales_offset": 25165824,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "1.attn_norm",
+      "offset": 110576640,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "1.mlp_norm",
+      "offset": 110593024,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "1.w_in",
+      "offset": 110609408,
+      "bytes": 28606464,
+      "rows": 12416,
+      "columns": 4096,
+      "scales_offset": 25427968,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "1.conv",
+      "offset": 139215872,
+      "bytes": 131072,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "1.A",
+      "offset": 139346944,
+      "bytes": 128,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "1.dt_bias",
+      "offset": 139347200,
+      "bytes": 128,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "1.gnorm",
+      "offset": 139347456,
+      "bytes": 512,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "1.wout",
+      "offset": 139347968,
+      "bytes": 9437184,
+      "rows": 4096,
+      "columns": 4096,
+      "scales_offset": 8388608,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "1.wgu",
+      "offset": 148785152,
+      "bytes": 44040192,
+      "rows": 24576,
+      "columns": 4096,
+      "scales_offset": 37748736,
+      "codec": "garlic-Q3-SWAR"
+    },
+    {
+      "name": "1.wdown",
+      "offset": 192825344,
+      "bytes": 28311552,
+      "rows": 4096,
+      "columns": 12288,
+      "scales_offset": 25165824,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "2.attn_norm",
+      "offset": 221136896,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "2.mlp_norm",
+      "offset": 221153280,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "2.w_in",
+      "offset": 221169664,
+      "bytes": 28606464,
+      "rows": 12416,
+      "columns": 4096,
+      "scales_offset": 25427968,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "2.conv",
+      "offset": 249776128,
+      "bytes": 131072,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "2.A",
+      "offset": 249907200,
+      "bytes": 128,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "2.dt_bias",
+      "offset": 249907456,
+      "bytes": 128,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "2.gnorm",
+      "offset": 249907712,
+      "bytes": 512,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "2.wout",
+      "offset": 249908224,
+      "bytes": 9437184,
+      "rows": 4096,
+      "columns": 4096,
+      "scales_offset": 8388608,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "2.wgu",
+      "offset": 259345408,
+      "bytes": 44040192,
+      "rows": 24576,
+      "columns": 4096,
+      "scales_offset": 37748736,
+      "codec": "garlic-Q3-SWAR"
+    },
+    {
+      "name": "2.wdown",
+      "offset": 303385600,
+      "bytes": 28311552,
+      "rows": 4096,
+      "columns": 12288,
+      "scales_offset": 25165824,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "3.attn_norm",
+      "offset": 331697152,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "3.mlp_norm",
+      "offset": 331713536,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "3.q_norm",
+      "offset": 331729920,
+      "bytes": 1024,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "3.k_norm",
+      "offset": 331730944,
+      "bytes": 1024,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "3.wqkv",
+      "offset": 331731968,
+      "bytes": 23592960,
+      "rows": 10240,
+      "columns": 4096,
+      "scales_offset": 20971520,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "3.wo",
+      "offset": 355324928,
+      "bytes": 9437184,
+      "rows": 4096,
+      "columns": 4096,
+      "scales_offset": 8388608,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "3.wgu",
+      "offset": 364762112,
+      "bytes": 44040192,
+      "rows": 24576,
+      "columns": 4096,
+      "scales_offset": 37748736,
+      "codec": "garlic-Q3-SWAR"
+    },
+    {
+      "name": "3.wdown",
+      "offset": 408802304,
+      "bytes": 28311552,
+      "rows": 4096,
+      "columns": 12288,
+      "scales_offset": 25165824,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "4.attn_norm",
+      "offset": 437113856,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "4.mlp_norm",
+      "offset": 437130240,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "4.w_in",
+      "offset": 437146624,
+      "bytes": 28606464,
+      "rows": 12416,
+      "columns": 4096,
+      "scales_offset": 25427968,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "4.conv",
+      "offset": 465753088,
+      "bytes": 131072,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "4.A",
+      "offset": 465884160,
+      "bytes": 128,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "4.dt_bias",
+      "offset": 465884416,
+      "bytes": 128,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "4.gnorm",
+      "offset": 465884672,
+      "bytes": 512,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "4.wout",
+      "offset": 465885184,
+      "bytes": 9437184,
+      "rows": 4096,
+      "columns": 4096,
+      "scales_offset": 8388608,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "4.wgu",
+      "offset": 475322368,
+      "bytes": 44040192,
+      "rows": 24576,
+      "columns": 4096,
+      "scales_offset": 37748736,
+      "codec": "garlic-Q3-SWAR"
+    },
+    {
+      "name": "4.wdown",
+      "offset": 519362560,
+      "bytes": 28311552,
+      "rows": 4096,
+      "columns": 12288,
+      "scales_offset": 25165824,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "5.attn_norm",
+      "offset": 547674112,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "5.mlp_norm",
+      "offset": 547690496,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "5.w_in",
+      "offset": 547706880,
+      "bytes": 28606464,
+      "rows": 12416,
+      "columns": 4096,
+      "scales_offset": 25427968,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "5.conv",
+      "offset": 576313344,
+      "bytes": 131072,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "5.A",
+      "offset": 576444416,
+      "bytes": 128,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "5.dt_bias",
+      "offset": 576444672,
+      "bytes": 128,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "5.gnorm",
+      "offset": 576444928,
+      "bytes": 512,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "5.wout",
+      "offset": 576445440,
+      "bytes": 9437184,
+      "rows": 4096,
+      "columns": 4096,
+      "scales_offset": 8388608,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "5.wgu",
+      "offset": 585882624,
+      "bytes": 44040192,
+      "rows": 24576,
+      "columns": 4096,
+      "scales_offset": 37748736,
+      "codec": "garlic-Q3-SWAR"
+    },
+    {
+      "name": "5.wdown",
+      "offset": 629922816,
+      "bytes": 28311552,
+      "rows": 4096,
+      "columns": 12288,
+      "scales_offset": 25165824,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "6.attn_norm",
+      "offset": 658234368,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "6.mlp_norm",
+      "offset": 658250752,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "6.w_in",
+      "offset": 658267136,
+      "bytes": 28606464,
+      "rows": 12416,
+      "columns": 4096,
+      "scales_offset": 25427968,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "6.conv",
+      "offset": 686873600,
+      "bytes": 131072,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "6.A",
+      "offset": 687004672,
+      "bytes": 128,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "6.dt_bias",
+      "offset": 687004928,
+      "bytes": 128,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "6.gnorm",
+      "offset": 687005184,
+      "bytes": 512,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "6.wout",
+      "offset": 687005696,
+      "bytes": 9437184,
+      "rows": 4096,
+      "columns": 4096,
+      "scales_offset": 8388608,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "6.wgu",
+      "offset": 696442880,
+      "bytes": 44040192,
+      "rows": 24576,
+      "columns": 4096,
+      "scales_offset": 37748736,
+      "codec": "garlic-Q3-SWAR"
+    },
+    {
+      "name": "6.wdown",
+      "offset": 740483072,
+      "bytes": 28311552,
+      "rows": 4096,
+      "columns": 12288,
+      "scales_offset": 25165824,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "7.attn_norm",
+      "offset": 768794624,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "7.mlp_norm",
+      "offset": 768811008,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "7.q_norm",
+      "offset": 768827392,
+      "bytes": 1024,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "7.k_norm",
+      "offset": 768828416,
+      "bytes": 1024,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "7.wqkv",
+      "offset": 768829440,
+      "bytes": 23592960,
+      "rows": 10240,
+      "columns": 4096,
+      "scales_offset": 20971520,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "7.wo",
+      "offset": 792422400,
+      "bytes": 9437184,
+      "rows": 4096,
+      "columns": 4096,
+      "scales_offset": 8388608,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "7.wgu",
+      "offset": 801859584,
+      "bytes": 44040192,
+      "rows": 24576,
+      "columns": 4096,
+      "scales_offset": 37748736,
+      "codec": "garlic-Q3-SWAR"
+    },
+    {
+      "name": "7.wdown",
+      "offset": 845899776,
+      "bytes": 28311552,
+      "rows": 4096,
+      "columns": 12288,
+      "scales_offset": 25165824,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "8.attn_norm",
+      "offset": 874211328,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "8.mlp_norm",
+      "offset": 874227712,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "8.w_in",
+      "offset": 874244096,
+      "bytes": 28606464,
+      "rows": 12416,
+      "columns": 4096,
+      "scales_offset": 25427968,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "8.conv",
+      "offset": 902850560,
+      "bytes": 131072,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "8.A",
+      "offset": 902981632,
+      "bytes": 128,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "8.dt_bias",
+      "offset": 902981888,
+      "bytes": 128,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "8.gnorm",
+      "offset": 902982144,
+      "bytes": 512,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "8.wout",
+      "offset": 902982656,
+      "bytes": 9437184,
+      "rows": 4096,
+      "columns": 4096,
+      "scales_offset": 8388608,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "8.wgu",
+      "offset": 912419840,
+      "bytes": 44040192,
+      "rows": 24576,
+      "columns": 4096,
+      "scales_offset": 37748736,
+      "codec": "garlic-Q3-SWAR"
+    },
+    {
+      "name": "8.wdown",
+      "offset": 956460032,
+      "bytes": 28311552,
+      "rows": 4096,
+      "columns": 12288,
+      "scales_offset": 25165824,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "9.attn_norm",
+      "offset": 984771584,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "9.mlp_norm",
+      "offset": 984787968,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "9.w_in",
+      "offset": 984804352,
+      "bytes": 28606464,
+      "rows": 12416,
+      "columns": 4096,
+      "scales_offset": 25427968,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "9.conv",
+      "offset": 1013410816,
+      "bytes": 131072,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "9.A",
+      "offset": 1013541888,
+      "bytes": 128,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "9.dt_bias",
+      "offset": 1013542144,
+      "bytes": 128,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "9.gnorm",
+      "offset": 1013542400,
+      "bytes": 512,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "9.wout",
+      "offset": 1013542912,
+      "bytes": 9437184,
+      "rows": 4096,
+      "columns": 4096,
+      "scales_offset": 8388608,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "9.wgu",
+      "offset": 1022980096,
+      "bytes": 44040192,
+      "rows": 24576,
+      "columns": 4096,
+      "scales_offset": 37748736,
+      "codec": "garlic-Q3-SWAR"
+    },
+    {
+      "name": "9.wdown",
+      "offset": 1067020288,
+      "bytes": 28311552,
+      "rows": 4096,
+      "columns": 12288,
+      "scales_offset": 25165824,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "10.attn_norm",
+      "offset": 1095331840,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "10.mlp_norm",
+      "offset": 1095348224,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "10.w_in",
+      "offset": 1095364608,
+      "bytes": 28606464,
+      "rows": 12416,
+      "columns": 4096,
+      "scales_offset": 25427968,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "10.conv",
+      "offset": 1123971072,
+      "bytes": 131072,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "10.A",
+      "offset": 1124102144,
+      "bytes": 128,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "10.dt_bias",
+      "offset": 1124102400,
+      "bytes": 128,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "10.gnorm",
+      "offset": 1124102656,
+      "bytes": 512,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "10.wout",
+      "offset": 1124103168,
+      "bytes": 9437184,
+      "rows": 4096,
+      "columns": 4096,
+      "scales_offset": 8388608,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "10.wgu",
+      "offset": 1133540352,
+      "bytes": 44040192,
+      "rows": 24576,
+      "columns": 4096,
+      "scales_offset": 37748736,
+      "codec": "garlic-Q3-SWAR"
+    },
+    {
+      "name": "10.wdown",
+      "offset": 1177580544,
+      "bytes": 28311552,
+      "rows": 4096,
+      "columns": 12288,
+      "scales_offset": 25165824,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "11.attn_norm",
+      "offset": 1205892096,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "11.mlp_norm",
+      "offset": 1205908480,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "11.q_norm",
+      "offset": 1205924864,
+      "bytes": 1024,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "11.k_norm",
+      "offset": 1205925888,
+      "bytes": 1024,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "11.wqkv",
+      "offset": 1205926912,
+      "bytes": 23592960,
+      "rows": 10240,
+      "columns": 4096,
+      "scales_offset": 20971520,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "11.wo",
+      "offset": 1229519872,
+      "bytes": 9437184,
+      "rows": 4096,
+      "columns": 4096,
+      "scales_offset": 8388608,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "11.wgu",
+      "offset": 1238957056,
+      "bytes": 44040192,
+      "rows": 24576,
+      "columns": 4096,
+      "scales_offset": 37748736,
+      "codec": "garlic-Q3-SWAR"
+    },
+    {
+      "name": "11.wdown",
+      "offset": 1282997248,
+      "bytes": 28311552,
+      "rows": 4096,
+      "columns": 12288,
+      "scales_offset": 25165824,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "12.attn_norm",
+      "offset": 1311308800,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "12.mlp_norm",
+      "offset": 1311325184,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "12.w_in",
+      "offset": 1311341568,
+      "bytes": 28606464,
+      "rows": 12416,
+      "columns": 4096,
+      "scales_offset": 25427968,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "12.conv",
+      "offset": 1339948032,
+      "bytes": 131072,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "12.A",
+      "offset": 1340079104,
+      "bytes": 128,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "12.dt_bias",
+      "offset": 1340079360,
+      "bytes": 128,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "12.gnorm",
+      "offset": 1340079616,
+      "bytes": 512,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "12.wout",
+      "offset": 1340080128,
+      "bytes": 9437184,
+      "rows": 4096,
+      "columns": 4096,
+      "scales_offset": 8388608,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "12.wgu",
+      "offset": 1349517312,
+      "bytes": 44040192,
+      "rows": 24576,
+      "columns": 4096,
+      "scales_offset": 37748736,
+      "codec": "garlic-Q3-SWAR"
+    },
+    {
+      "name": "12.wdown",
+      "offset": 1393557504,
+      "bytes": 28311552,
+      "rows": 4096,
+      "columns": 12288,
+      "scales_offset": 25165824,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "13.attn_norm",
+      "offset": 1421869056,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "13.mlp_norm",
+      "offset": 1421885440,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "13.w_in",
+      "offset": 1421901824,
+      "bytes": 28606464,
+      "rows": 12416,
+      "columns": 4096,
+      "scales_offset": 25427968,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "13.conv",
+      "offset": 1450508288,
+      "bytes": 131072,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "13.A",
+      "offset": 1450639360,
+      "bytes": 128,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "13.dt_bias",
+      "offset": 1450639616,
+      "bytes": 128,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "13.gnorm",
+      "offset": 1450639872,
+      "bytes": 512,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "13.wout",
+      "offset": 1450640384,
+      "bytes": 9437184,
+      "rows": 4096,
+      "columns": 4096,
+      "scales_offset": 8388608,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "13.wgu",
+      "offset": 1460077568,
+      "bytes": 44040192,
+      "rows": 24576,
+      "columns": 4096,
+      "scales_offset": 37748736,
+      "codec": "garlic-Q3-SWAR"
+    },
+    {
+      "name": "13.wdown",
+      "offset": 1504117760,
+      "bytes": 28311552,
+      "rows": 4096,
+      "columns": 12288,
+      "scales_offset": 25165824,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "14.attn_norm",
+      "offset": 1532429312,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "14.mlp_norm",
+      "offset": 1532445696,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "14.w_in",
+      "offset": 1532462080,
+      "bytes": 28606464,
+      "rows": 12416,
+      "columns": 4096,
+      "scales_offset": 25427968,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "14.conv",
+      "offset": 1561068544,
+      "bytes": 131072,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "14.A",
+      "offset": 1561199616,
+      "bytes": 128,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "14.dt_bias",
+      "offset": 1561199872,
+      "bytes": 128,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "14.gnorm",
+      "offset": 1561200128,
+      "bytes": 512,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "14.wout",
+      "offset": 1561200640,
+      "bytes": 9437184,
+      "rows": 4096,
+      "columns": 4096,
+      "scales_offset": 8388608,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "14.wgu",
+      "offset": 1570637824,
+      "bytes": 44040192,
+      "rows": 24576,
+      "columns": 4096,
+      "scales_offset": 37748736,
+      "codec": "garlic-Q3-SWAR"
+    },
+    {
+      "name": "14.wdown",
+      "offset": 1614678016,
+      "bytes": 28311552,
+      "rows": 4096,
+      "columns": 12288,
+      "scales_offset": 25165824,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "15.attn_norm",
+      "offset": 1642989568,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "15.mlp_norm",
+      "offset": 1643005952,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "15.q_norm",
+      "offset": 1643022336,
+      "bytes": 1024,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "15.k_norm",
+      "offset": 1643023360,
+      "bytes": 1024,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "15.wqkv",
+      "offset": 1643024384,
+      "bytes": 23592960,
+      "rows": 10240,
+      "columns": 4096,
+      "scales_offset": 20971520,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "15.wo",
+      "offset": 1666617344,
+      "bytes": 9437184,
+      "rows": 4096,
+      "columns": 4096,
+      "scales_offset": 8388608,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "15.wgu",
+      "offset": 1676054528,
+      "bytes": 44040192,
+      "rows": 24576,
+      "columns": 4096,
+      "scales_offset": 37748736,
+      "codec": "garlic-Q3-SWAR"
+    },
+    {
+      "name": "15.wdown",
+      "offset": 1720094720,
+      "bytes": 28311552,
+      "rows": 4096,
+      "columns": 12288,
+      "scales_offset": 25165824,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "16.attn_norm",
+      "offset": 1748406272,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "16.mlp_norm",
+      "offset": 1748422656,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "16.w_in",
+      "offset": 1748439040,
+      "bytes": 28606464,
+      "rows": 12416,
+      "columns": 4096,
+      "scales_offset": 25427968,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "16.conv",
+      "offset": 1777045504,
+      "bytes": 131072,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "16.A",
+      "offset": 1777176576,
+      "bytes": 128,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "16.dt_bias",
+      "offset": 1777176832,
+      "bytes": 128,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "16.gnorm",
+      "offset": 1777177088,
+      "bytes": 512,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "16.wout",
+      "offset": 1777177600,
+      "bytes": 9437184,
+      "rows": 4096,
+      "columns": 4096,
+      "scales_offset": 8388608,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "16.wgu",
+      "offset": 1786614784,
+      "bytes": 44040192,
+      "rows": 24576,
+      "columns": 4096,
+      "scales_offset": 37748736,
+      "codec": "garlic-Q3-SWAR"
+    },
+    {
+      "name": "16.wdown",
+      "offset": 1830654976,
+      "bytes": 28311552,
+      "rows": 4096,
+      "columns": 12288,
+      "scales_offset": 25165824,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "17.attn_norm",
+      "offset": 1858966528,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "17.mlp_norm",
+      "offset": 1858982912,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "17.w_in",
+      "offset": 1858999296,
+      "bytes": 28606464,
+      "rows": 12416,
+      "columns": 4096,
+      "scales_offset": 25427968,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "17.conv",
+      "offset": 1887605760,
+      "bytes": 131072,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "17.A",
+      "offset": 1887736832,
+      "bytes": 128,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "17.dt_bias",
+      "offset": 1887737088,
+      "bytes": 128,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "17.gnorm",
+      "offset": 1887737344,
+      "bytes": 512,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "17.wout",
+      "offset": 1887737856,
+      "bytes": 9437184,
+      "rows": 4096,
+      "columns": 4096,
+      "scales_offset": 8388608,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "17.wgu",
+      "offset": 1897175040,
+      "bytes": 44040192,
+      "rows": 24576,
+      "columns": 4096,
+      "scales_offset": 37748736,
+      "codec": "garlic-Q3-SWAR"
+    },
+    {
+      "name": "17.wdown",
+      "offset": 1941215232,
+      "bytes": 28311552,
+      "rows": 4096,
+      "columns": 12288,
+      "scales_offset": 25165824,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "18.attn_norm",
+      "offset": 1969526784,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "18.mlp_norm",
+      "offset": 1969543168,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "18.w_in",
+      "offset": 1969559552,
+      "bytes": 28606464,
+      "rows": 12416,
+      "columns": 4096,
+      "scales_offset": 25427968,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "18.conv",
+      "offset": 1998166016,
+      "bytes": 131072,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "18.A",
+      "offset": 1998297088,
+      "bytes": 128,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "18.dt_bias",
+      "offset": 1998297344,
+      "bytes": 128,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "18.gnorm",
+      "offset": 1998297600,
+      "bytes": 512,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "18.wout",
+      "offset": 1998298112,
+      "bytes": 9437184,
+      "rows": 4096,
+      "columns": 4096,
+      "scales_offset": 8388608,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "18.wgu",
+      "offset": 2007735296,
+      "bytes": 44040192,
+      "rows": 24576,
+      "columns": 4096,
+      "scales_offset": 37748736,
+      "codec": "garlic-Q3-SWAR"
+    },
+    {
+      "name": "18.wdown",
+      "offset": 2051775488,
+      "bytes": 28311552,
+      "rows": 4096,
+      "columns": 12288,
+      "scales_offset": 25165824,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "19.attn_norm",
+      "offset": 2080087040,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "19.mlp_norm",
+      "offset": 2080103424,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "19.q_norm",
+      "offset": 2080119808,
+      "bytes": 1024,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "19.k_norm",
+      "offset": 2080120832,
+      "bytes": 1024,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "19.wqkv",
+      "offset": 2080121856,
+      "bytes": 23592960,
+      "rows": 10240,
+      "columns": 4096,
+      "scales_offset": 20971520,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "19.wo",
+      "offset": 2103714816,
+      "bytes": 9437184,
+      "rows": 4096,
+      "columns": 4096,
+      "scales_offset": 8388608,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "19.wgu",
+      "offset": 2113152000,
+      "bytes": 44040192,
+      "rows": 24576,
+      "columns": 4096,
+      "scales_offset": 37748736,
+      "codec": "garlic-Q3-SWAR"
+    },
+    {
+      "name": "19.wdown",
+      "offset": 2157192192,
+      "bytes": 28311552,
+      "rows": 4096,
+      "columns": 12288,
+      "scales_offset": 25165824,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "20.attn_norm",
+      "offset": 2185503744,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "20.mlp_norm",
+      "offset": 2185520128,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "20.w_in",
+      "offset": 2185536512,
+      "bytes": 28606464,
+      "rows": 12416,
+      "columns": 4096,
+      "scales_offset": 25427968,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "20.conv",
+      "offset": 2214142976,
+      "bytes": 131072,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "20.A",
+      "offset": 2214274048,
+      "bytes": 128,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "20.dt_bias",
+      "offset": 2214274304,
+      "bytes": 128,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "20.gnorm",
+      "offset": 2214274560,
+      "bytes": 512,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "20.wout",
+      "offset": 2214275072,
+      "bytes": 9437184,
+      "rows": 4096,
+      "columns": 4096,
+      "scales_offset": 8388608,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "20.wgu",
+      "offset": 2223712256,
+      "bytes": 44040192,
+      "rows": 24576,
+      "columns": 4096,
+      "scales_offset": 37748736,
+      "codec": "garlic-Q3-SWAR"
+    },
+    {
+      "name": "20.wdown",
+      "offset": 2267752448,
+      "bytes": 28311552,
+      "rows": 4096,
+      "columns": 12288,
+      "scales_offset": 25165824,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "21.attn_norm",
+      "offset": 2296064000,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "21.mlp_norm",
+      "offset": 2296080384,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "21.w_in",
+      "offset": 2296096768,
+      "bytes": 28606464,
+      "rows": 12416,
+      "columns": 4096,
+      "scales_offset": 25427968,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "21.conv",
+      "offset": 2324703232,
+      "bytes": 131072,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "21.A",
+      "offset": 2324834304,
+      "bytes": 128,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "21.dt_bias",
+      "offset": 2324834560,
+      "bytes": 128,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "21.gnorm",
+      "offset": 2324834816,
+      "bytes": 512,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "21.wout",
+      "offset": 2324835328,
+      "bytes": 9437184,
+      "rows": 4096,
+      "columns": 4096,
+      "scales_offset": 8388608,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "21.wgu",
+      "offset": 2334272512,
+      "bytes": 44040192,
+      "rows": 24576,
+      "columns": 4096,
+      "scales_offset": 37748736,
+      "codec": "garlic-Q3-SWAR"
+    },
+    {
+      "name": "21.wdown",
+      "offset": 2378312704,
+      "bytes": 28311552,
+      "rows": 4096,
+      "columns": 12288,
+      "scales_offset": 25165824,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "22.attn_norm",
+      "offset": 2406624256,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "22.mlp_norm",
+      "offset": 2406640640,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "22.w_in",
+      "offset": 2406657024,
+      "bytes": 28606464,
+      "rows": 12416,
+      "columns": 4096,
+      "scales_offset": 25427968,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "22.conv",
+      "offset": 2435263488,
+      "bytes": 131072,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "22.A",
+      "offset": 2435394560,
+      "bytes": 128,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "22.dt_bias",
+      "offset": 2435394816,
+      "bytes": 128,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "22.gnorm",
+      "offset": 2435395072,
+      "bytes": 512,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "22.wout",
+      "offset": 2435395584,
+      "bytes": 9437184,
+      "rows": 4096,
+      "columns": 4096,
+      "scales_offset": 8388608,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "22.wgu",
+      "offset": 2444832768,
+      "bytes": 44040192,
+      "rows": 24576,
+      "columns": 4096,
+      "scales_offset": 37748736,
+      "codec": "garlic-Q3-SWAR"
+    },
+    {
+      "name": "22.wdown",
+      "offset": 2488872960,
+      "bytes": 28311552,
+      "rows": 4096,
+      "columns": 12288,
+      "scales_offset": 25165824,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "23.attn_norm",
+      "offset": 2517184512,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "23.mlp_norm",
+      "offset": 2517200896,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "23.q_norm",
+      "offset": 2517217280,
+      "bytes": 1024,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "23.k_norm",
+      "offset": 2517218304,
+      "bytes": 1024,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "23.wqkv",
+      "offset": 2517219328,
+      "bytes": 23592960,
+      "rows": 10240,
+      "columns": 4096,
+      "scales_offset": 20971520,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "23.wo",
+      "offset": 2540812288,
+      "bytes": 9437184,
+      "rows": 4096,
+      "columns": 4096,
+      "scales_offset": 8388608,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "23.wgu",
+      "offset": 2550249472,
+      "bytes": 44040192,
+      "rows": 24576,
+      "columns": 4096,
+      "scales_offset": 37748736,
+      "codec": "garlic-Q3-SWAR"
+    },
+    {
+      "name": "23.wdown",
+      "offset": 2594289664,
+      "bytes": 28311552,
+      "rows": 4096,
+      "columns": 12288,
+      "scales_offset": 25165824,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "24.attn_norm",
+      "offset": 2622601216,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "24.mlp_norm",
+      "offset": 2622617600,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "24.w_in",
+      "offset": 2622633984,
+      "bytes": 28606464,
+      "rows": 12416,
+      "columns": 4096,
+      "scales_offset": 25427968,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "24.conv",
+      "offset": 2651240448,
+      "bytes": 131072,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "24.A",
+      "offset": 2651371520,
+      "bytes": 128,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "24.dt_bias",
+      "offset": 2651371776,
+      "bytes": 128,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "24.gnorm",
+      "offset": 2651372032,
+      "bytes": 512,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "24.wout",
+      "offset": 2651372544,
+      "bytes": 9437184,
+      "rows": 4096,
+      "columns": 4096,
+      "scales_offset": 8388608,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "24.wgu",
+      "offset": 2660809728,
+      "bytes": 44040192,
+      "rows": 24576,
+      "columns": 4096,
+      "scales_offset": 37748736,
+      "codec": "garlic-Q3-SWAR"
+    },
+    {
+      "name": "24.wdown",
+      "offset": 2704849920,
+      "bytes": 28311552,
+      "rows": 4096,
+      "columns": 12288,
+      "scales_offset": 25165824,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "25.attn_norm",
+      "offset": 2733161472,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "25.mlp_norm",
+      "offset": 2733177856,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "25.w_in",
+      "offset": 2733194240,
+      "bytes": 28606464,
+      "rows": 12416,
+      "columns": 4096,
+      "scales_offset": 25427968,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "25.conv",
+      "offset": 2761800704,
+      "bytes": 131072,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "25.A",
+      "offset": 2761931776,
+      "bytes": 128,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "25.dt_bias",
+      "offset": 2761932032,
+      "bytes": 128,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "25.gnorm",
+      "offset": 2761932288,
+      "bytes": 512,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "25.wout",
+      "offset": 2761932800,
+      "bytes": 9437184,
+      "rows": 4096,
+      "columns": 4096,
+      "scales_offset": 8388608,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "25.wgu",
+      "offset": 2771369984,
+      "bytes": 44040192,
+      "rows": 24576,
+      "columns": 4096,
+      "scales_offset": 37748736,
+      "codec": "garlic-Q3-SWAR"
+    },
+    {
+      "name": "25.wdown",
+      "offset": 2815410176,
+      "bytes": 28311552,
+      "rows": 4096,
+      "columns": 12288,
+      "scales_offset": 25165824,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "26.attn_norm",
+      "offset": 2843721728,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "26.mlp_norm",
+      "offset": 2843738112,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "26.w_in",
+      "offset": 2843754496,
+      "bytes": 28606464,
+      "rows": 12416,
+      "columns": 4096,
+      "scales_offset": 25427968,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "26.conv",
+      "offset": 2872360960,
+      "bytes": 131072,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "26.A",
+      "offset": 2872492032,
+      "bytes": 128,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "26.dt_bias",
+      "offset": 2872492288,
+      "bytes": 128,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "26.gnorm",
+      "offset": 2872492544,
+      "bytes": 512,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "26.wout",
+      "offset": 2872493056,
+      "bytes": 9437184,
+      "rows": 4096,
+      "columns": 4096,
+      "scales_offset": 8388608,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "26.wgu",
+      "offset": 2881930240,
+      "bytes": 44040192,
+      "rows": 24576,
+      "columns": 4096,
+      "scales_offset": 37748736,
+      "codec": "garlic-Q3-SWAR"
+    },
+    {
+      "name": "26.wdown",
+      "offset": 2925970432,
+      "bytes": 28311552,
+      "rows": 4096,
+      "columns": 12288,
+      "scales_offset": 25165824,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "27.attn_norm",
+      "offset": 2954281984,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "27.mlp_norm",
+      "offset": 2954298368,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "27.q_norm",
+      "offset": 2954314752,
+      "bytes": 1024,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "27.k_norm",
+      "offset": 2954315776,
+      "bytes": 1024,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "27.wqkv",
+      "offset": 2954316800,
+      "bytes": 23592960,
+      "rows": 10240,
+      "columns": 4096,
+      "scales_offset": 20971520,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "27.wo",
+      "offset": 2977909760,
+      "bytes": 9437184,
+      "rows": 4096,
+      "columns": 4096,
+      "scales_offset": 8388608,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "27.wgu",
+      "offset": 2987346944,
+      "bytes": 44040192,
+      "rows": 24576,
+      "columns": 4096,
+      "scales_offset": 37748736,
+      "codec": "garlic-Q3-SWAR"
+    },
+    {
+      "name": "27.wdown",
+      "offset": 3031387136,
+      "bytes": 28311552,
+      "rows": 4096,
+      "columns": 12288,
+      "scales_offset": 25165824,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "28.attn_norm",
+      "offset": 3059698688,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "28.mlp_norm",
+      "offset": 3059715072,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "28.w_in",
+      "offset": 3059731456,
+      "bytes": 28606464,
+      "rows": 12416,
+      "columns": 4096,
+      "scales_offset": 25427968,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "28.conv",
+      "offset": 3088337920,
+      "bytes": 131072,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "28.A",
+      "offset": 3088468992,
+      "bytes": 128,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "28.dt_bias",
+      "offset": 3088469248,
+      "bytes": 128,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "28.gnorm",
+      "offset": 3088469504,
+      "bytes": 512,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "28.wout",
+      "offset": 3088470016,
+      "bytes": 9437184,
+      "rows": 4096,
+      "columns": 4096,
+      "scales_offset": 8388608,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "28.wgu",
+      "offset": 3097907200,
+      "bytes": 44040192,
+      "rows": 24576,
+      "columns": 4096,
+      "scales_offset": 37748736,
+      "codec": "garlic-Q3-SWAR"
+    },
+    {
+      "name": "28.wdown",
+      "offset": 3141947392,
+      "bytes": 28311552,
+      "rows": 4096,
+      "columns": 12288,
+      "scales_offset": 25165824,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "29.attn_norm",
+      "offset": 3170258944,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "29.mlp_norm",
+      "offset": 3170275328,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "29.w_in",
+      "offset": 3170291712,
+      "bytes": 28606464,
+      "rows": 12416,
+      "columns": 4096,
+      "scales_offset": 25427968,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "29.conv",
+      "offset": 3198898176,
+      "bytes": 131072,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "29.A",
+      "offset": 3199029248,
+      "bytes": 128,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "29.dt_bias",
+      "offset": 3199029504,
+      "bytes": 128,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "29.gnorm",
+      "offset": 3199029760,
+      "bytes": 512,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "29.wout",
+      "offset": 3199030272,
+      "bytes": 9437184,
+      "rows": 4096,
+      "columns": 4096,
+      "scales_offset": 8388608,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "29.wgu",
+      "offset": 3208467456,
+      "bytes": 44040192,
+      "rows": 24576,
+      "columns": 4096,
+      "scales_offset": 37748736,
+      "codec": "garlic-Q3-SWAR"
+    },
+    {
+      "name": "29.wdown",
+      "offset": 3252507648,
+      "bytes": 28311552,
+      "rows": 4096,
+      "columns": 12288,
+      "scales_offset": 25165824,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "30.attn_norm",
+      "offset": 3280819200,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "30.mlp_norm",
+      "offset": 3280835584,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "30.w_in",
+      "offset": 3280851968,
+      "bytes": 28606464,
+      "rows": 12416,
+      "columns": 4096,
+      "scales_offset": 25427968,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "30.conv",
+      "offset": 3309458432,
+      "bytes": 131072,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "30.A",
+      "offset": 3309589504,
+      "bytes": 128,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "30.dt_bias",
+      "offset": 3309589760,
+      "bytes": 128,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "30.gnorm",
+      "offset": 3309590016,
+      "bytes": 512,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "30.wout",
+      "offset": 3309590528,
+      "bytes": 9437184,
+      "rows": 4096,
+      "columns": 4096,
+      "scales_offset": 8388608,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "30.wgu",
+      "offset": 3319027712,
+      "bytes": 44040192,
+      "rows": 24576,
+      "columns": 4096,
+      "scales_offset": 37748736,
+      "codec": "garlic-Q3-SWAR"
+    },
+    {
+      "name": "30.wdown",
+      "offset": 3363067904,
+      "bytes": 28311552,
+      "rows": 4096,
+      "columns": 12288,
+      "scales_offset": 25165824,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "31.attn_norm",
+      "offset": 3391379456,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "31.mlp_norm",
+      "offset": 3391395840,
+      "bytes": 16384,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "31.q_norm",
+      "offset": 3391412224,
+      "bytes": 1024,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "31.k_norm",
+      "offset": 3391413248,
+      "bytes": 1024,
+      "rows": 0,
+      "columns": 0,
+      "scales_offset": 0,
+      "codec": "F32"
+    },
+    {
+      "name": "31.wqkv",
+      "offset": 3391414272,
+      "bytes": 23592960,
+      "rows": 10240,
+      "columns": 4096,
+      "scales_offset": 20971520,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "31.wo",
+      "offset": 3415007232,
+      "bytes": 9437184,
+      "rows": 4096,
+      "columns": 4096,
+      "scales_offset": 8388608,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "31.wgu",
+      "offset": 3424444416,
+      "bytes": 44040192,
+      "rows": 24576,
+      "columns": 4096,
+      "scales_offset": 37748736,
+      "codec": "garlic-Q3-SWAR"
+    },
+    {
+      "name": "31.wdown",
+      "offset": 3468484608,
+      "bytes": 28311552,
+      "rows": 4096,
+      "columns": 12288,
+      "scales_offset": 25165824,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "lm_head",
+      "offset": 3496796160,
+      "bytes": 571834368,
+      "rows": 248192,
+      "columns": 4096,
+      "scales_offset": 508297216,
+      "codec": "garlic-Q4-SWAR"
+    },
+    {
+      "name": "vocab_ids",
+      "offset": 4640759808,
+      "bytes": 992280,
+      "rows": 248070,
+      "columns": 1,
+      "scales_offset": 0,
+      "codec": "U32-token-ids"
+    }
+  ],
+  "descriptor": {
+    "schema_version": 1,
+    "package": "garlic-qwen35-9b-control",
+    "family": "qwen35",
+    "control_only": true,
+    "status": "harvested",
+    "evidence_location": "lab-cpu-index",
+    "trunk_layers": 32,
+    "layer_types": [
+      "deltanet",
+      "deltanet",
+      "deltanet",
+      "attention",
+      "deltanet",
+      "deltanet",
+      "deltanet",
+      "attention",
+      "deltanet",
+      "deltanet",
+      "deltanet",
+      "attention",
+      "deltanet",
+      "deltanet",
+      "deltanet",
+      "attention",
+      "deltanet",
+      "deltanet",
+      "deltanet",
+      "attention",
+      "deltanet",
+      "deltanet",
+      "deltanet",
+      "attention",
+      "deltanet",
+      "deltanet",
+      "deltanet",
+      "attention",
+      "deltanet",
+      "deltanet",
+      "deltanet",
+      "attention"
+    ],
+    "full_attention_mask": "0x0000000088888888",
+    "hidden_size": 4096,
+    "intermediate_size": 12288,
+    "query_heads": 16,
+    "kv_heads": 4,
+    "head_dim": 256,
+    "gqa_ratio": 4,
+    "vocab_size": 248070,
+    "head_rows": 248320,
+    "context_cap": 8192,
+    "vocab_map": true,
+    "head_tensor_index": 306,
+    "linear_key_heads": 16,
+    "linear_value_heads": 32,
+    "linear_key_dim": 128,
+    "linear_value_dim": 128,
+    "rope_dims": 64,
+    "rope_theta": 10000000.0,
+    "rms_epsilon": 9.999999974752427e-07,
+    "kv_codec": "garlic-TQ4",
+    "activation_dtype": "garlic-I8-SWAR",
+    "mtp_enabled": false,
+    "submission_token_cap": 10,
+    "flags": 7,
+    "eos": 248046,
+    "eos2": 248044,
+    "im_start": 248045
+  }
+}

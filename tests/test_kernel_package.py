@@ -41,9 +41,17 @@ class KernelPackageTests(unittest.TestCase):
     def test_manifest_identity_and_records(self):
         b = Bundle.parse(self.raw)
         m = b.manifest(compiler={'identity':'upstream binary'})
-        verify_manifest(b,m)
+        verify_manifest(b,m,require_abi=False)
         m['kernels'][0]['rsrc1'] ^= 1
-        with self.assertRaises(ValueError): verify_manifest(b,m)
+        with self.assertRaises(ValueError): verify_manifest(b,m,require_abi=False)
+
+    def test_runtime_manifest_requires_complete_abi(self):
+        b=Bundle.parse(self.raw)
+        with self.assertRaises(ValueError): verify_manifest(b,b.manifest(compiler={}))
+        m=json.loads((ROOT/'kernels/garlic-control/manifest.json').read_text())
+        verify_manifest(b,m)
+        m['kernels'][0]['kernarg_schema'][0]['offset']=1
+        with self.assertRaises(ValueError):verify_manifest(b,m)
 
     def test_instruction_scan(self):
         audit_assembly('; flat_load_dword comment\n v_add_f32 v0, v1, v2\n')

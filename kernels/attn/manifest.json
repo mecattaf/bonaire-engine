@@ -1,0 +1,304 @@
+{
+  "schema_version": 1,
+  "format": "PKRN",
+  "target": "gfx704",
+  "bundle_sha256": "51cd334a1b7fde6df3b036d42e1f50a472d924ef29612faf791ae7c1f7574ead",
+  "text_sha256": "0eb3b0c443011dfa3cc2414837218419c4693677046f9de42f975498b7f11726",
+  "text_bytes": 8040,
+  "kernel_count": 3,
+  "compiler": {
+    "version": "clang version 21.1.8",
+    "executable": "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
+    "executable_sha256": "d7ac76f0c6bf05109d918cadd3b8e813ba19463290e3f88c622c6a09dfbbb4c9",
+    "target": "bonaire",
+    "commands": [
+      [
+        "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
+        "-x",
+        "cl",
+        "-cl-std=CL1.2",
+        "-cl-no-stdinc",
+        "-target",
+        "amdgcn-amd-amdhsa",
+        "-mcpu=bonaire",
+        "-nogpulib",
+        "-O3",
+        "-ffast-math",
+        "-Xclang",
+        "-target-feature",
+        "-Xclang",
+        "-flat-for-global",
+        "-Xclang",
+        "-target-feature",
+        "-Xclang",
+        "-enable-ds128",
+        "-S",
+        "/tmp/bonaire-kernel-codec/kernels/attn/f16.cl",
+        "-o",
+        "/tmp/bonaire-kernel-codec/artifacts/attn-f16/kernels.s"
+      ],
+      [
+        "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
+        "-x",
+        "cl",
+        "-cl-std=CL1.2",
+        "-cl-no-stdinc",
+        "-target",
+        "amdgcn-amd-amdhsa",
+        "-mcpu=bonaire",
+        "-nogpulib",
+        "-O3",
+        "-ffast-math",
+        "-Xclang",
+        "-target-feature",
+        "-Xclang",
+        "-flat-for-global",
+        "-Xclang",
+        "-target-feature",
+        "-Xclang",
+        "-enable-ds128",
+        "-c",
+        "/tmp/bonaire-kernel-codec/kernels/attn/f16.cl",
+        "-o",
+        "/tmp/bonaire-kernel-codec/artifacts/attn-f16/kernels.o"
+      ]
+    ]
+  },
+  "status": "builds",
+  "evidence_location": "lab",
+  "kernels": [
+    {
+      "name": "attn_merge_f16",
+      "entry_offset": 6912,
+      "rsrc1": 11272324,
+      "rsrc2": 140,
+      "user_sgprs": 6,
+      "kernarg_sgpr": 4,
+      "lds_allocation_bytes": 0,
+      "scratch_bytes": 0,
+      "kernarg_size": 32,
+      "declared_lds_bytes": 0,
+      "entry_text_bytes": 512,
+      "descriptor_sha256": "368a955e64bfef0f8f8d421efbe56e9b8f4851aeaab8dd36d773dccde84eb32a",
+      "kernarg_schema": [
+        {
+          "offset": 0,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 8,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 16,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 24,
+          "size": 4,
+          "value_kind": "by_value",
+          "type_name": "uint",
+          "address_space": null
+        },
+        {
+          "offset": 28,
+          "size": 4,
+          "value_kind": "by_value",
+          "type_name": "uint",
+          "address_space": null
+        }
+      ],
+      "local_dims": [
+        64,
+        1,
+        1
+      ],
+      "wavefront_size": 64,
+      "sgpr_count": 22,
+      "vgpr_count": 17,
+      "interface": "attn.merge/kv-f16/f32.prism",
+      "status": "builds"
+    },
+    {
+      "name": "attn_part_f16_r4",
+      "entry_offset": 0,
+      "rsrc1": 11272454,
+      "rsrc2": 196748,
+      "user_sgprs": 6,
+      "kernarg_sgpr": 4,
+      "lds_allocation_bytes": 3072,
+      "scratch_bytes": 0,
+      "kernarg_size": 52,
+      "declared_lds_bytes": 3072,
+      "entry_text_bytes": 1160,
+      "descriptor_sha256": "71f8d082d9f204c68e7f5c8126d282c832376658206c4b1f4932d8a11a46ae0c",
+      "kernarg_schema": [
+        {
+          "offset": 0,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 8,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "half_t*",
+          "address_space": "global"
+        },
+        {
+          "offset": 16,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "half_t*",
+          "address_space": "global"
+        },
+        {
+          "offset": 24,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 32,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 40,
+          "size": 4,
+          "value_kind": "by_value",
+          "type_name": "uint",
+          "address_space": null
+        },
+        {
+          "offset": 44,
+          "size": 4,
+          "value_kind": "by_value",
+          "type_name": "uint",
+          "address_space": null
+        },
+        {
+          "offset": 48,
+          "size": 4,
+          "value_kind": "by_value",
+          "type_name": "uint",
+          "address_space": null
+        }
+      ],
+      "local_dims": [
+        256,
+        1,
+        1
+      ],
+      "wavefront_size": 64,
+      "sgpr_count": 34,
+      "vgpr_count": 28,
+      "interface": "attn.decode/kv-f16/f32.ratio4",
+      "status": "builds"
+    },
+    {
+      "name": "attn_part_f16_r6",
+      "entry_offset": 2560,
+      "rsrc1": 11272522,
+      "rsrc2": 229516,
+      "user_sgprs": 6,
+      "kernarg_sgpr": 4,
+      "lds_allocation_bytes": 3584,
+      "scratch_bytes": 0,
+      "kernarg_size": 52,
+      "declared_lds_bytes": 3584,
+      "entry_text_bytes": 2124,
+      "descriptor_sha256": "ddf12fdab2768e842aaebe85dfe086bb6796a37c998154c321f5a6d76541e002",
+      "kernarg_schema": [
+        {
+          "offset": 0,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 8,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "half_t*",
+          "address_space": "global"
+        },
+        {
+          "offset": 16,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "half_t*",
+          "address_space": "global"
+        },
+        {
+          "offset": 24,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 32,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 40,
+          "size": 4,
+          "value_kind": "by_value",
+          "type_name": "uint",
+          "address_space": null
+        },
+        {
+          "offset": 44,
+          "size": 4,
+          "value_kind": "by_value",
+          "type_name": "uint",
+          "address_space": null
+        },
+        {
+          "offset": 48,
+          "size": 4,
+          "value_kind": "by_value",
+          "type_name": "uint",
+          "address_space": null
+        }
+      ],
+      "local_dims": [
+        256,
+        1,
+        1
+      ],
+      "wavefront_size": 64,
+      "sgpr_count": 42,
+      "vgpr_count": 44,
+      "interface": "attn.decode/kv-f16/f32.ratio6",
+      "status": "builds"
+    }
+  ],
+  "audit": {
+    "forbidden_instruction_count": 0,
+    "assembly_sha256": "8f791506c92cae85996e7406cb3dc7ff8e9006c3328b306b1085d7de37157f23"
+  },
+  "source_sha256": "ac670cd9394d97fe9f0ad8d74e049a68f97cc607c457c44efddf45cdf4276e54",
+  "source_tree": {
+    "f16.cl": "ac670cd9394d97fe9f0ad8d74e049a68f97cc607c457c44efddf45cdf4276e54"
+  }
+}

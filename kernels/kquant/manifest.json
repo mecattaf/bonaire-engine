@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "format": "PKRN",
+  "target": "gfx704",
+  "bundle_sha256": "ed7d436799003d87266a316698f246b33d0e2bd2f709ab74056f4be6477d0346",
+  "text_sha256": "c5740783302e547b811ab8014f97ecf8c9a6a257d01626be1c5eb7cd882ed25a",
+  "text_bytes": 5876,
+  "kernel_count": 2,
+  "compiler": {
+    "version": "clang version 21.1.8",
+    "executable": "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
+    "executable_sha256": "d7ac76f0c6bf05109d918cadd3b8e813ba19463290e3f88c622c6a09dfbbb4c9",
+    "target": "bonaire",
+    "commands": [
+      [
+        "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
+        "-x",
+        "cl",
+        "-cl-std=CL1.2",
+        "-cl-no-stdinc",
+        "-target",
+        "amdgcn-amd-amdhsa",
+        "-mcpu=bonaire",
+        "-nogpulib",
+        "-O3",
+        "-ffast-math",
+        "-Xclang",
+        "-target-feature",
+        "-Xclang",
+        "-flat-for-global",
+        "-Xclang",
+        "-target-feature",
+        "-Xclang",
+        "-enable-ds128",
+        "-S",
+        "/tmp/bonaire-kernel-codec/kernels/kquant/direct.cl",
+        "-o",
+        "/tmp/bonaire-kernel-codec/artifacts/kquant-direct/kernels.s"
+      ],
+      [
+        "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
+        "-x",
+        "cl",
+        "-cl-std=CL1.2",
+        "-cl-no-stdinc",
+        "-target",
+        "amdgcn-amd-amdhsa",
+        "-mcpu=bonaire",
+        "-nogpulib",
+        "-O3",
+        "-ffast-math",
+        "-Xclang",
+        "-target-feature",
+        "-Xclang",
+        "-flat-for-global",
+        "-Xclang",
+        "-target-feature",
+        "-Xclang",
+        "-enable-ds128",
+        "-c",
+        "/tmp/bonaire-kernel-codec/kernels/kquant/direct.cl",
+        "-o",
+        "/tmp/bonaire-kernel-codec/artifacts/kquant-direct/kernels.o"
+      ]
+    ]
+  },
+  "status": "builds",
+  "evidence_location": "lab",
+  "kernels": [
+    {
+      "name": "q4k_mv",
+      "entry_offset": 0,
+      "rsrc1": 11272325,
+      "rsrc2": 32908,
+      "user_sgprs": 6,
+      "kernarg_sgpr": 4,
+      "lds_allocation_bytes": 512,
+      "scratch_bytes": 0,
+      "kernarg_size": 32,
+      "declared_lds_bytes": 256,
+      "entry_text_bytes": 1460,
+      "descriptor_sha256": "58e9e086c1258b7de59099381895eb6bf6db9d02cff73cd2e21400b638e917dc",
+      "kernarg_schema": [
+        {
+          "offset": 0,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "uchar*",
+          "address_space": "global"
+        },
+        {
+          "offset": 8,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 16,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 24,
+          "size": 4,
+          "value_kind": "by_value",
+          "type_name": "uint",
+          "address_space": null
+        },
+        {
+          "offset": 28,
+          "size": 4,
+          "value_kind": "by_value",
+          "type_name": "uint",
+          "address_space": null
+        }
+      ],
+      "local_dims": [
+        64,
+        1,
+        1
+      ],
+      "wavefront_size": 64,
+      "sgpr_count": 23,
+      "vgpr_count": 24,
+      "interface": "linear.decode/q4_k/f32.direct",
+      "status": "builds"
+    },
+    {
+      "name": "q6k_mv",
+      "entry_offset": 3328,
+      "rsrc1": 11272325,
+      "rsrc2": 32908,
+      "user_sgprs": 6,
+      "kernarg_sgpr": 4,
+      "lds_allocation_bytes": 512,
+      "scratch_bytes": 0,
+      "kernarg_size": 32,
+      "declared_lds_bytes": 256,
+      "entry_text_bytes": 1176,
+      "descriptor_sha256": "58e9e086c1258b7de59099381895eb6bf6db9d02cff73cd2e21400b638e917dc",
+      "kernarg_schema": [
+        {
+          "offset": 0,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "uchar*",
+          "address_space": "global"
+        },
+        {
+          "offset": 8,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 16,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 24,
+          "size": 4,
+          "value_kind": "by_value",
+          "type_name": "uint",
+          "address_space": null
+        },
+        {
+          "offset": 28,
+          "size": 4,
+          "value_kind": "by_value",
+          "type_name": "uint",
+          "address_space": null
+        }
+      ],
+      "local_dims": [
+        64,
+        1,
+        1
+      ],
+      "wavefront_size": 64,
+      "sgpr_count": 22,
+      "vgpr_count": 23,
+      "interface": "linear.decode/q6_k/f32.direct",
+      "status": "builds"
+    }
+  ],
+  "audit": {
+    "forbidden_instruction_count": 0,
+    "assembly_sha256": "9a8e652819b59f90a486563a699d88812e806e5b5ee0e9e35e8f90423d756efe"
+  },
+  "source_sha256": "99901aacbf96236c462e41e33c968f3c6102d85df6fe62d879b30732cb79038c",
+  "source_tree": {
+    "direct.cl": "99901aacbf96236c462e41e33c968f3c6102d85df6fe62d879b30732cb79038c"
+  }
+}

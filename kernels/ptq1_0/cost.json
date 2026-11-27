@@ -1,0 +1,48 @@
+{
+  "kind": "static-whole-function-counts",
+  "note": "Not weighted by loop trip counts.",
+  "kernels": {
+    "ta_mv": {
+      "SMEM": 13,
+      "VALU": 419,
+      "SALU": 43,
+      "VMEM": 8,
+      "LDS": 3
+    },
+    "__clang_ocl_kern_imp_ta_mv": {
+      "SALU": 79,
+      "VALU": 421,
+      "VMEM": 41,
+      "SMEM": 1,
+      "LDS": 2
+    },
+    "ta2_mv": {
+      "SMEM": 13,
+      "VALU": 368,
+      "SALU": 46,
+      "VMEM": 8,
+      "LDS": 3
+    },
+    "__clang_ocl_kern_imp_ta2_mv": {
+      "SALU": 80,
+      "VALU": 370,
+      "VMEM": 41,
+      "SMEM": 1,
+      "LDS": 2
+    },
+    "tb_mv": {
+      "SMEM": 13,
+      "SALU": 39,
+      "VALU": 249,
+      "LDS": 39,
+      "VMEM": 8
+    },
+    "__clang_ocl_kern_imp_tb_mv": {
+      "SALU": 63,
+      "VMEM": 35,
+      "VALU": 192,
+      "SMEM": 1,
+      "LDS": 27
+    }
+  }
+}

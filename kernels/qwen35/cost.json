@@ -1,0 +1,76 @@
+{
+  "kind": "static-whole-function-counts",
+  "note": "Not weighted by loop trip counts.",
+  "kernels": {
+    "fwht_1024": {
+      "SMEM": 3,
+      "SALU": 157,
+      "VALU": 593,
+      "VMEM": 12,
+      "LDS": 86
+    },
+    "__clang_ocl_kern_imp_fwht_1024": {
+      "SALU": 124,
+      "VALU": 552,
+      "VMEM": 12,
+      "SMEM": 2,
+      "LDS": 57
+    },
+    "fwht_4096": {
+      "SMEM": 3,
+      "SALU": 299,
+      "VALU": 1749,
+      "VMEM": 48,
+      "LDS": 56
+    },
+    "__clang_ocl_kern_imp_fwht_4096": {
+      "SALU": 272,
+      "VALU": 1832,
+      "VMEM": 48,
+      "SMEM": 2,
+      "LDS": 42
+    },
+    "ifwht_1024": {
+      "SMEM": 3,
+      "SALU": 148,
+      "VALU": 584,
+      "VMEM": 12,
+      "LDS": 82
+    },
+    "__clang_ocl_kern_imp_ifwht_1024": {
+      "SALU": 105,
+      "VALU": 488,
+      "VMEM": 12,
+      "SMEM": 1,
+      "LDS": 32
+    },
+    "ifwht_4096": {
+      "SMEM": 3,
+      "SALU": 288,
+      "VALU": 1750,
+      "VMEM": 48,
+      "LDS": 56
+    },
+    "__clang_ocl_kern_imp_ifwht_4096": {
+      "SALU": 234,
+      "VALU": 1832,
+      "SMEM": 1,
+      "VMEM": 48,
+      "LDS": 50
+    },
+    "f32_gate": {
+      "SMEM": 3,
+      "SALU": 60,
+      "VALU": 34,
+      "VMEM": 3,
+      "LDS": 15
+    },
+    "__clang_ocl_kern_imp_f32_gate": {
+      "SALU": 68,
+      "VALU": 31,
+      "VMEM": 3,
+      "SMEM": 3,
+      "LDS": 15
+    }
+  }
+}

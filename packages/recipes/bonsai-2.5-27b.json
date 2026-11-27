@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "package": "bonsai-2.5-27b",
+  "descriptor": "engines/qwen35/descriptors/bonsai-2.5-27b.json",
+  "inventory": "packages/inventories/bonsai-27b.json",
+  "context_cap": 16384,
+  "mtp": false,
+  "embedding_resident": true,
+  "workspace_bytes": 62914560,
+  "tokenizer_sha256": null,
+  "operations": {
+    "embedding": null,
+    "norm": {
+      "interface": "norm.rms/f32/f32.garlic",
+      "bundle": "kernels/garlic-control/kernels.bin",
+      "manifest": "kernels/garlic-control/manifest.json",
+      "kernel": "rmsnorm"
+    },
+    "linear": {
+      "interface": "linear.decode/ptq1_0/f32.arithmetic",
+      "bundle": "kernels/ptq1_0/kernels.bin",
+      "manifest": "kernels/ptq1_0/manifest.json",
+      "kernel": "ta_mv"
+    },
+    "alpha_beta": {
+      "interface": "linear.gates/f32/f32.prism-unrotated",
+      "bundle": "kernels/qwen35/kernels.bin",
+      "manifest": "kernels/qwen35/manifest.json",
+      "kernel": "f32_gate"
+    },
+    "convolution": null,
+    "deltanet": null,
+    "rope_cache": null,
+    "attention": null,
+    "attention_merge": null,
+    "residual": {
+      "interface": "elementwise.add/f32/f32.garlic",
+      "bundle": "kernels/garlic-control/kernels.bin",
+      "manifest": "kernels/garlic-control/manifest.json",
+      "kernel": "add"
+    },
+    "activation": {
+      "interface": "control.silu_mul/garlic-native/garlic-native.v1",
+      "bundle": "kernels/garlic-control/kernels.bin",
+      "manifest": "kernels/garlic-control/manifest.json",
+      "kernel": "silu_mul"
+    },
+    "sampler": null,
+    "fwht": {
+      "interface": "transform.fwht/signed-b1024/f32.prism",
+      "bundle": "kernels/qwen35/kernels.bin",
+      "manifest": "kernels/qwen35/manifest.json",
+      "kernel": "fwht_1024"
+    },
+    "inverse_fwht": {
+      "interface": "transform.ifwht/signed-b1024/f32.prism",
+      "bundle": "kernels/qwen35/kernels.bin",
+      "manifest": "kernels/qwen35/manifest.json",
+      "kernel": "ifwht_1024"
+    },
+    "projection_prepare": null
+  },
+  "proofs": {
+    "B0-R1": "qualification/evidence/ptq/r1-bonsai-27b.json",
+    "B0-R2": null,
+    "B1-conventions": null,
+    "B1-R4": null,
+    "B2-R5": null
+  },
+  "convention_import_proof": null
+}

@@ -1,0 +1,1706 @@
+{
+  "kind": "static-whole-function-counts",
+  "note": "Not weighted by loop trip counts.",
+  "kernels": {
+    "embed": {
+      "SMEM": 7,
+      "SALU": 24,
+      "VALU": 14,
+      "VMEM": 3
+    },
+    "__clang_ocl_kern_imp_embed": {
+      "SALU": 24,
+      "VALU": 20,
+      "VMEM": 4
+    },
+    "rmsnorm": {
+      "SMEM": 1,
+      "VALU": 36,
+      "SALU": 83,
+      "VMEM": 4,
+      "LDS": 18
+    },
+    "__clang_ocl_kern_imp_rmsnorm": {
+      "SALU": 89,
+      "VALU": 44,
+      "VMEM": 4,
+      "SMEM": 2,
+      "LDS": 18
+    },
+    "silu_mul": {
+      "SMEM": 2,
+      "SALU": 12,
+      "VALU": 12,
+      "VMEM": 3
+    },
+    "__clang_ocl_kern_imp_silu_mul": {
+      "SALU": 13,
+      "VALU": 19,
+      "VMEM": 3
+    },
+    "copy_f32": {
+      "SMEM": 2,
+      "SALU": 11,
+      "VALU": 4,
+      "VMEM": 2
+    },
+    "__clang_ocl_kern_imp_copy_f32": {
+      "SALU": 12,
+      "VALU": 9,
+      "VMEM": 2
+    },
+    "add": {
+      "SMEM": 2,
+      "SALU": 12,
+      "VALU": 5,
+      "VMEM": 3
+    },
+    "__clang_ocl_kern_imp_add": {
+      "SALU": 12,
+      "VALU": 10,
+      "VMEM": 3
+    },
+    "argmax": {
+      "SMEM": 4,
+      "VALU": 53,
+      "SALU": 270,
+      "VMEM": 3,
+      "LDS": 44
+    },
+    "__clang_ocl_kern_imp_argmax": {
+      "SALU": 285,
+      "VALU": 52,
+      "VMEM": 3,
+      "SMEM": 5,
+      "LDS": 45
+    },
+    "matvec_q4": {
+      "SMEM": 2,
+      "SALU": 102,
+      "VALU": 229,
+      "VMEM": 11,
+      "LDS": 43
+    },
+    "__clang_ocl_kern_imp_matvec_q4": {
+      "SALU": 108,
+      "VALU": 228,
+      "VMEM": 11,
+      "SMEM": 3,
+      "LDS": 45
+    },
+    "block_sums": {
+      "SMEM": 2,
+      "SALU": 17,
+      "VALU": 39,
+      "VMEM": 9
+    },
+    "__clang_ocl_kern_imp_block_sums": {
+      "SALU": 18,
+      "VALU": 44,
+      "VMEM": 9
+    },
+    "matvec_q4i": {
+      "SMEM": 8,
+      "VALU": 108,
+      "SALU": 54,
+      "VMEM": 3,
+      "LDS": 3
+    },
+    "__clang_ocl_kern_imp_matvec_q4i": {
+      "SALU": 55,
+      "VALU": 120,
+      "VMEM": 12,
+      "SMEM": 1,
+      "LDS": 2
+    },
+    "matvec_q4i8": {
+      "SMEM": 8,
+      "VALU": 112,
+      "SALU": 56,
+      "VMEM": 3,
+      "LDS": 5
+    },
+    "__clang_ocl_kern_imp_matvec_q4i8": {
+      "SALU": 55,
+      "VALU": 124,
+      "VMEM": 12,
+      "SMEM": 1,
+      "LDS": 2
+    },
+    "matvec_q3i": {
+      "SMEM": 8,
+      "VALU": 142,
+      "SALU": 45,
+      "VMEM": 3,
+      "LDS": 3
+    },
+    "__clang_ocl_kern_imp_matvec_q3i": {
+      "SALU": 55,
+      "VALU": 145,
+      "VMEM": 12,
+      "SMEM": 1,
+      "LDS": 2
+    },
+    "matvec_q3i8": {
+      "SMEM": 8,
+      "VALU": 146,
+      "SALU": 47,
+      "VMEM": 3,
+      "LDS": 5
+    },
+    "__clang_ocl_kern_imp_matvec_q3i8": {
+      "SALU": 55,
+      "VALU": 149,
+      "VMEM": 12,
+      "SMEM": 1,
+      "LDS": 2
+    },
+    "embed_q4i": {
+      "SMEM": 7,
+      "SALU": 29,
+      "VALU": 30,
+      "VMEM": 3
+    },
+    "__clang_ocl_kern_imp_embed_q4i": {
+      "SALU": 24,
+      "VALU": 36,
+      "VMEM": 4
+    },
+    "embed_q4": {
+      "SMEM": 7,
+      "SALU": 24,
+      "VALU": 43,
+      "VMEM": 3
+    },
+    "__clang_ocl_kern_imp_embed_q4": {
+      "SALU": 25,
+      "VALU": 43,
+      "VMEM": 4
+    },
+    "sample": {
+      "SMEM": 4,
+      "VALU": 93,
+      "SALU": 359,
+      "VMEM": 4,
+      "LDS": 64
+    },
+    "__clang_ocl_kern_imp_sample": {
+      "SALU": 379,
+      "VALU": 101,
+      "VMEM": 4,
+      "SMEM": 8,
+      "LDS": 64
+    },
+    "qk_rope_cache": {
+      "SMEM": 3,
+      "SALU": 210,
+      "VALU": 106,
+      "VMEM": 26,
+      "LDS": 34
+    },
+    "__clang_ocl_kern_imp_qk_rope_cache": {
+      "SALU": 208,
+      "VALU": 138,
+      "VMEM": 26,
+      "SMEM": 7,
+      "LDS": 36
+    },
+    "attn_part": {
+      "SMEM": 20,
+      "SALU": 510,
+      "VALU": 1219,
+      "LDS": 209,
+      "VMEM": 85
+    },
+    "__clang_ocl_kern_imp_attn_part": {
+      "SALU": 327,
+      "VALU": 721,
+      "SMEM": 6,
+      "LDS": 46,
+      "VMEM": 101
+    },
+    "attn_combine": {
+      "SMEM": 5,
+      "SALU": 49,
+      "VALU": 21,
+      "VMEM": 2
+    },
+    "__clang_ocl_kern_imp_attn_combine": {
+      "SALU": 40,
+      "VALU": 51,
+      "VMEM": 5
+    },
+    "qk_rope_cache_tq": {
+      "SMEM": 9,
+      "SALU": 214,
+      "VALU": 340,
+      "VMEM": 22,
+      "LDS": 66
+    },
+    "__clang_ocl_kern_imp_qk_rope_cache_tq": {
+      "SALU": 207,
+      "VALU": 367,
+      "VMEM": 27,
+      "SMEM": 7,
+      "LDS": 76
+    },
+    "attn_part_tq": {
+      "SMEM": 20,
+      "SALU": 374,
+      "VALU": 1286,
+      "VMEM": 30,
+      "LDS": 337
+    },
+    "__clang_ocl_kern_imp_attn_part_tq": {
+      "SALU": 194,
+      "VALU": 442,
+      "SMEM": 7,
+      "VMEM": 22,
+      "LDS": 45
+    },
+    "attn_combine_tq": {
+      "SMEM": 6,
+      "SALU": 104,
+      "VALU": 75,
+      "VMEM": 3,
+      "LDS": 18
+    },
+    "__clang_ocl_kern_imp_attn_combine_tq": {
+      "SALU": 114,
+      "VALU": 78,
+      "VMEM": 6,
+      "SMEM": 7,
+      "LDS": 24
+    },
+    "mul_sigmoid": {
+      "SMEM": 2,
+      "SALU": 13,
+      "VALU": 9,
+      "VMEM": 3
+    },
+    "__clang_ocl_kern_imp_mul_sigmoid": {
+      "SALU": 13,
+      "VALU": 14,
+      "VMEM": 3
+    },
+    "conv_silu": {
+      "SMEM": 3,
+      "SALU": 15,
+      "VALU": 17,
+      "VMEM": 5
+    },
+    "__clang_ocl_kern_imp_conv_silu": {
+      "SALU": 13,
+      "VALU": 20,
+      "VMEM": 5
+    },
+    "delta_step": {
+      "SMEM": 7,
+      "SALU": 331,
+      "VALU": 498,
+      "VMEM": 133,
+      "LDS": 137
+    },
+    "__clang_ocl_kern_imp_delta_step": {
+      "SALU": 258,
+      "VMEM": 139,
+      "VALU": 448,
+      "SMEM": 6,
+      "LDS": 48
+    },
+    "mm_q4i_rows": {
+      "SMEM": 36,
+      "VALU": 753,
+      "SALU": 216,
+      "VMEM": 4,
+      "LDS": 10
+    },
+    "__clang_ocl_kern_imp_mm_q4i_rows": {
+      "SALU": 271,
+      "VALU": 781,
+      "VMEM": 132,
+      "SMEM": 1,
+      "LDS": 18
+    },
+    "mm_q3i_rows": {
+      "SMEM": 36,
+      "VALU": 787,
+      "SALU": 206,
+      "VMEM": 4,
+      "LDS": 10
+    },
+    "__clang_ocl_kern_imp_mm_q3i_rows": {
+      "SALU": 271,
+      "VALU": 806,
+      "VMEM": 132,
+      "SMEM": 1,
+      "LDS": 18
+    },
+    "mm_q4i_r8": {
+      "SMEM": 20,
+      "VALU": 440,
+      "SALU": 177,
+      "VMEM": 6,
+      "LDS": 8
+    },
+    "__clang_ocl_kern_imp_mm_q4i_r8": {
+      "SALU": 199,
+      "VALU": 477,
+      "VMEM": 70,
+      "SMEM": 1,
+      "LDS": 10
+    },
+    "mm_q4i_r32": {
+      "SMEM": 68,
+      "VALU": 1547,
+      "SALU": 463,
+      "VMEM": 18,
+      "LDS": 32
+    },
+    "__clang_ocl_kern_imp_mm_q4i_r32": {
+      "SALU": 735,
+      "VMEM": 340,
+      "VALU": 1533,
+      "SMEM": 1,
+      "LDS": 34
+    },
+    "mm_q4i_w16": {
+      "SMEM": 132,
+      "VALU": 1003,
+      "SALU": 542,
+      "VMEM": 10,
+      "LDS": 16
+    },
+    "__clang_ocl_kern_imp_mm_q4i_w16": {
+      "SALU": 749,
+      "VALU": 885,
+      "VMEM": 138,
+      "SMEM": 1,
+      "LDS": 18
+    },
+    "mm_q4i_w32": {
+      "SMEM": 260,
+      "SALU": 930,
+      "VALU": 2183,
+      "VMEM": 18,
+      "LDS": 32
+    },
+    "__clang_ocl_kern_imp_mm_q4i_w32": {
+      "SALU": 1497,
+      "VMEM": 276,
+      "VALU": 1817,
+      "SMEM": 1,
+      "LDS": 34
+    },
+    "mm_q3i_r8": {
+      "SMEM": 20,
+      "VALU": 474,
+      "SALU": 166,
+      "VMEM": 6,
+      "LDS": 8
+    },
+    "__clang_ocl_kern_imp_mm_q3i_r8": {
+      "SALU": 199,
+      "VALU": 502,
+      "VMEM": 70,
+      "SMEM": 1,
+      "LDS": 10
+    },
+    "mm_q3i_r32": {
+      "SMEM": 68,
+      "VALU": 1581,
+      "SALU": 453,
+      "VMEM": 18,
+      "LDS": 32
+    },
+    "__clang_ocl_kern_imp_mm_q3i_r32": {
+      "SALU": 735,
+      "VMEM": 340,
+      "VALU": 1562,
+      "SMEM": 1,
+      "LDS": 34
+    },
+    "mm_q3i_w16": {
+      "SMEM": 132,
+      "VALU": 908,
+      "SALU": 1052,
+      "VMEM": 10,
+      "LDS": 16
+    },
+    "__clang_ocl_kern_imp_mm_q3i_w16": {
+      "SALU": 1253,
+      "VALU": 1109,
+      "VMEM": 138,
+      "SMEM": 1,
+      "LDS": 18
+    },
+    "mm_q3i_w32": {
+      "SMEM": 260,
+      "SALU": 2009,
+      "VALU": 2254,
+      "VMEM": 18,
+      "LDS": 32
+    },
+    "__clang_ocl_kern_imp_mm_q3i_w32": {
+      "SALU": 2513,
+      "VMEM": 276,
+      "VALU": 2214,
+      "SMEM": 1,
+      "LDS": 34
+    },
+    "rmsnorm_rows": {
+      "SMEM": 1,
+      "VALU": 51,
+      "SALU": 81,
+      "VMEM": 4,
+      "LDS": 18
+    },
+    "__clang_ocl_kern_imp_rmsnorm_rows": {
+      "SALU": 89,
+      "VALU": 50,
+      "VMEM": 4,
+      "SMEM": 2,
+      "LDS": 18
+    },
+    "silu_mul_rows": {
+      "SMEM": 2,
+      "SALU": 15,
+      "VALU": 43,
+      "VMEM": 3
+    },
+    "__clang_ocl_kern_imp_silu_mul_rows": {
+      "SALU": 13,
+      "VALU": 47,
+      "VMEM": 3
+    },
+    "mul_sigmoid_rows": {
+      "SMEM": 2,
+      "SALU": 16,
+      "VALU": 38,
+      "VMEM": 3
+    },
+    "__clang_ocl_kern_imp_mul_sigmoid_rows": {
+      "SALU": 13,
+      "VALU": 42,
+      "VMEM": 3
+    },
+    "conv_silu_rows": {
+      "SMEM": 3,
+      "SALU": 28,
+      "VALU": 28,
+      "VMEM": 5
+    },
+    "__clang_ocl_kern_imp_conv_silu_rows": {
+      "SALU": 27,
+      "VALU": 38,
+      "VMEM": 5
+    },
+    "delta_rows": {
+      "SMEM": 5,
+      "SALU": 342,
+      "VALU": 563,
+      "VMEM": 135,
+      "LDS": 138
+    },
+    "__clang_ocl_kern_imp_delta_rows": {
+      "SALU": 305,
+      "VALU": 609,
+      "VMEM": 289,
+      "SMEM": 1,
+      "LDS": 138
+    },
+    "mm_q4i": {
+      "SMEM": 7,
+      "VALU": 246,
+      "SALU": 143,
+      "VMEM": 9,
+      "LDS": 10
+    },
+    "__clang_ocl_kern_imp_mm_q4i": {
+      "SALU": 131,
+      "VALU": 264,
+      "VMEM": 17,
+      "SMEM": 3,
+      "LDS": 13
+    },
+    "mm_f32t": {
+      "SMEM": 7,
+      "SALU": 68,
+      "VALU": 52,
+      "VMEM": 3
+    },
+    "__clang_ocl_kern_imp_mm_f32t": {
+      "SALU": 47,
+      "VALU": 77,
+      "VMEM": 4
+    },
+    "layernorm_rows": {
+      "SMEM": 2,
+      "VALU": 73,
+      "SALU": 147,
+      "VMEM": 6,
+      "LDS": 36
+    },
+    "__clang_ocl_kern_imp_layernorm_rows": {
+      "SALU": 157,
+      "VALU": 74,
+      "VMEM": 6,
+      "SMEM": 3,
+      "LDS": 36
+    },
+    "glu_rows": {
+      "SMEM": 2,
+      "SALU": 15,
+      "VALU": 20,
+      "VMEM": 3
+    },
+    "__clang_ocl_kern_imp_glu_rows": {
+      "SALU": 14,
+      "VALU": 23,
+      "VMEM": 3
+    },
+    "dwconv9_bn_silu": {
+      "SMEM": 3,
+      "SALU": 103,
+      "VALU": 95,
+      "VMEM": 21
+    },
+    "__clang_ocl_kern_imp_dwconv9_bn_silu": {
+      "SALU": 92,
+      "VALU": 110,
+      "VMEM": 21
+    },
+    "relattn": {
+      "SMEM": 3,
+      "SALU": 228,
+      "VALU": 123,
+      "VMEM": 17,
+      "LDS": 51
+    },
+    "__clang_ocl_kern_imp_relattn": {
+      "SALU": 250,
+      "VALU": 137,
+      "VMEM": 17,
+      "SMEM": 8,
+      "LDS": 52
+    },
+    "sub_conv1": {
+      "SMEM": 2,
+      "SALU": 72,
+      "VALU": 85,
+      "VMEM": 14
+    },
+    "__clang_ocl_kern_imp_sub_conv1": {
+      "SALU": 73,
+      "VALU": 100,
+      "VMEM": 14
+    },
+    "sub_conv1_dw1": {
+      "SMEM": 3,
+      "SALU": 49,
+      "VALU": 152,
+      "VMEM": 19
+    },
+    "__clang_ocl_kern_imp_sub_conv1_dw1": {
+      "SALU": 41,
+      "VALU": 165,
+      "VMEM": 19
+    },
+    "sub_dwconv": {
+      "SMEM": 2,
+      "SALU": 113,
+      "VALU": 150,
+      "VMEM": 20
+    },
+    "__clang_ocl_kern_imp_sub_dwconv": {
+      "SALU": 104,
+      "VALU": 166,
+      "VMEM": 20
+    },
+    "lstm_cell": {
+      "SALU": 19,
+      "VALU": 31,
+      "SMEM": 1,
+      "VMEM": 8
+    },
+    "__clang_ocl_kern_imp_lstm_cell": {
+      "SALU": 18,
+      "VALU": 40,
+      "VMEM": 8
+    },
+    "joint_in": {
+      "SALU": 12,
+      "VALU": 12,
+      "SMEM": 3,
+      "VMEM": 3
+    },
+    "__clang_ocl_kern_imp_joint_in": {
+      "SALU": 14,
+      "VALU": 14,
+      "VMEM": 3
+    },
+    "argmax_tdt": {
+      "SMEM": 4,
+      "VALU": 54,
+      "SALU": 288,
+      "VMEM": 3,
+      "LDS": 44
+    },
+    "__clang_ocl_kern_imp_argmax_tdt": {
+      "SALU": 299,
+      "VALU": 64,
+      "VMEM": 5,
+      "SMEM": 5,
+      "LDS": 45
+    },
+    "qk_rope_cache_t3": {
+      "SMEM": 4,
+      "SALU": 142,
+      "VALU": 69,
+      "VMEM": 7,
+      "LDS": 32
+    },
+    "__clang_ocl_kern_imp_qk_rope_cache_t3": {
+      "SALU": 144,
+      "VALU": 91,
+      "VMEM": 7,
+      "SMEM": 7,
+      "LDS": 32
+    },
+    "attn_part_t3": {
+      "SMEM": 19,
+      "VALU": 526,
+      "SALU": 286,
+      "VMEM": 37,
+      "LDS": 106
+    },
+    "__clang_ocl_kern_imp_attn_part_t3": {
+      "SALU": 237,
+      "VALU": 401,
+      "VMEM": 53,
+      "SMEM": 6,
+      "LDS": 43
+    },
+    "attn_combine_t3": {
+      "SMEM": 5,
+      "SALU": 49,
+      "VALU": 21,
+      "VMEM": 2
+    },
+    "__clang_ocl_kern_imp_attn_combine_t3": {
+      "SALU": 40,
+      "VALU": 51,
+      "VMEM": 5
+    },
+    "t3_rmsnorm_bs": {
+      "SMEM": 5,
+      "SALU": 132,
+      "VALU": 115,
+      "VMEM": 33,
+      "LDS": 38
+    },
+    "__clang_ocl_kern_imp_t3_rmsnorm_bs": {
+      "SALU": 127,
+      "VALU": 104,
+      "VMEM": 33,
+      "SMEM": 2,
+      "LDS": 23
+    },
+    "t3_silu_bs": {
+      "SMEM": 2,
+      "SALU": 36,
+      "VALU": 48,
+      "VMEM": 4,
+      "LDS": 17
+    },
+    "__clang_ocl_kern_imp_t3_silu_bs": {
+      "SALU": 32,
+      "VALU": 44,
+      "VMEM": 4,
+      "SMEM": 1,
+      "LDS": 2
+    },
+    "t3_mv": {
+      "SMEM": 7,
+      "VALU": 113,
+      "SALU": 66,
+      "VMEM": 4,
+      "LDS": 5
+    },
+    "__clang_ocl_kern_imp_t3_mv": {
+      "SALU": 64,
+      "VALU": 127,
+      "VMEM": 13,
+      "SMEM": 1,
+      "LDS": 2
+    },
+    "t3_mvk": {
+      "SMEM": 8,
+      "VALU": 138,
+      "SALU": 74,
+      "VMEM": 3,
+      "LDS": 5
+    },
+    "__clang_ocl_kern_imp_t3_mvk": {
+      "SALU": 43,
+      "VALU": 180,
+      "VMEM": 12,
+      "SMEM": 1,
+      "LDS": 2
+    },
+    "t3_mv_b": {
+      "SMEM": 51,
+      "VALU": 1189,
+      "SALU": 531,
+      "VMEM": 34,
+      "LDS": 72
+    },
+    "__clang_ocl_kern_imp_t3_mv_b": {
+      "SALU": 629,
+      "VALU": 1169,
+      "VMEM": 348,
+      "SMEM": 2,
+      "LDS": 74
+    },
+    "t3_mvk_b": {
+      "SMEM": 51,
+      "VALU": 1101,
+      "SALU": 498,
+      "VMEM": 18,
+      "LDS": 72
+    },
+    "__clang_ocl_kern_imp_t3_mvk_b": {
+      "SALU": 491,
+      "VALU": 1200,
+      "VMEM": 348,
+      "SMEM": 2,
+      "LDS": 74
+    },
+    "t3_attn": {
+      "SMEM": 3,
+      "VALU": 478,
+      "SALU": 575,
+      "VMEM": 116,
+      "LDS": 149
+    },
+    "__clang_ocl_kern_imp_t3_attn": {
+      "SALU": 623,
+      "VMEM": 118,
+      "VALU": 501,
+      "SMEM": 10,
+      "LDS": 93
+    },
+    "t3_rope_b": {
+      "SMEM": 3,
+      "SALU": 98,
+      "VALU": 53,
+      "VMEM": 9,
+      "LDS": 22
+    },
+    "__clang_ocl_kern_imp_t3_rope_b": {
+      "SALU": 91,
+      "VALU": 76,
+      "VMEM": 9,
+      "SMEM": 2,
+      "LDS": 23
+    },
+    "t3_attn_b": {
+      "SMEM": 25,
+      "SALU": 567,
+      "VALU": 398,
+      "VMEM": 90,
+      "LDS": 129
+    },
+    "__clang_ocl_kern_imp_t3_attn_b": {
+      "SALU": 571,
+      "VMEM": 114,
+      "VALU": 459,
+      "SMEM": 9,
+      "LDS": 73
+    },
+    "t3_sample": {
+      "SMEM": 1,
+      "VALU": 116,
+      "SALU": 363,
+      "VMEM": 6,
+      "LDS": 64
+    },
+    "__clang_ocl_kern_imp_t3_sample": {
+      "SALU": 384,
+      "VALU": 114,
+      "VMEM": 6,
+      "SMEM": 8,
+      "LDS": 64
+    },
+    "s3_mm_q4i": {
+      "SMEM": 7,
+      "VALU": 262,
+      "SALU": 130,
+      "VMEM": 5,
+      "LDS": 10
+    },
+    "__clang_ocl_kern_imp_s3_mm_q4i": {
+      "SALU": 133,
+      "VALU": 282,
+      "VMEM": 13,
+      "SMEM": 2,
+      "LDS": 18
+    },
+    "s3_mm_f16i": {
+      "SMEM": 8,
+      "VALU": 160,
+      "SALU": 176,
+      "VMEM": 15,
+      "LDS": 14
+    },
+    "__clang_ocl_kern_imp_s3_mm_f16i": {
+      "SALU": 142,
+      "VALU": 235,
+      "VMEM": 19,
+      "SMEM": 3,
+      "LDS": 21
+    },
+    "s3_mm_f32t": {
+      "SMEM": 7,
+      "SALU": 107,
+      "VALU": 87,
+      "VMEM": 3
+    },
+    "__clang_ocl_kern_imp_s3_mm_f32t": {
+      "SALU": 87,
+      "VALU": 114,
+      "VMEM": 4
+    },
+    "s3_ln": {
+      "SMEM": 4,
+      "VALU": 87,
+      "SALU": 164,
+      "VMEM": 7,
+      "LDS": 36
+    },
+    "__clang_ocl_kern_imp_s3_ln": {
+      "SALU": 174,
+      "VALU": 90,
+      "VMEM": 7,
+      "SMEM": 3,
+      "LDS": 36
+    },
+    "s3_embed_q4i": {
+      "SMEM": 3,
+      "SALU": 42,
+      "VALU": 39,
+      "VMEM": 3
+    },
+    "__clang_ocl_kern_imp_s3_embed_q4i": {
+      "SALU": 34,
+      "VALU": 44,
+      "VMEM": 4
+    },
+    "s3_relpos": {
+      "SMEM": 2,
+      "SALU": 16,
+      "VALU": 23,
+      "VMEM": 2
+    },
+    "__clang_ocl_kern_imp_s3_relpos": {
+      "SALU": 14,
+      "VALU": 28,
+      "VMEM": 2
+    },
+    "s3_relattn": {
+      "SMEM": 3,
+      "SALU": 199,
+      "VALU": 117,
+      "VMEM": 17,
+      "LDS": 47
+    },
+    "__clang_ocl_kern_imp_s3_relattn": {
+      "SALU": 212,
+      "VALU": 135,
+      "VMEM": 17,
+      "SMEM": 8,
+      "LDS": 41
+    },
+    "s3_relbias": {
+      "SMEM": 2,
+      "SALU": 24,
+      "VALU": 58,
+      "VMEM": 7
+    },
+    "__clang_ocl_kern_imp_s3_relbias": {
+      "SALU": 22,
+      "VALU": 62,
+      "VMEM": 7
+    },
+    "s3_relattn2": {
+      "SALU": 1791,
+      "SMEM": 7,
+      "VALU": 4238,
+      "VMEM": 814,
+      "LDS": 1066
+    },
+    "__clang_ocl_kern_imp_s3_relattn2": {
+      "SALU": 1344,
+      "VMEM": 675,
+      "VALU": 4309,
+      "SMEM": 1,
+      "LDS": 543
+    },
+    "s3_attn": {
+      "SMEM": 2,
+      "SALU": 658,
+      "VALU": 2580,
+      "VMEM": 64,
+      "LDS": 528
+    },
+    "__clang_ocl_kern_imp_s3_attn": {
+      "SALU": 96,
+      "VALU": 1557,
+      "VMEM": 122,
+      "SMEM": 1,
+      "LDS": 17
+    },
+    "s3_attn_s": {
+      "SMEM": 67,
+      "SALU": 126,
+      "VALU": 1618,
+      "VMEM": 32
+    },
+    "__clang_ocl_kern_imp_s3_attn_s": {
+      "SALU": 245,
+      "VALU": 1566,
+      "VMEM": 544
+    },
+    "s3_attn_s2": {
+      "SMEM": 35,
+      "SALU": 132,
+      "VALU": 841,
+      "VMEM": 16,
+      "LDS": 12
+    },
+    "__clang_ocl_kern_imp_s3_attn_s2": {
+      "SALU": 166,
+      "VALU": 834,
+      "VMEM": 144,
+      "SMEM": 1,
+      "LDS": 9
+    },
+    "s3_mix": {
+      "SMEM": 3,
+      "SALU": 30,
+      "VALU": 66,
+      "VMEM": 3
+    },
+    "__clang_ocl_kern_imp_s3_mix": {
+      "SALU": 32,
+      "VALU": 63,
+      "VMEM": 3
+    },
+    "s3_snake": {
+      "SMEM": 2,
+      "SALU": 18,
+      "VALU": 45,
+      "VMEM": 4
+    },
+    "__clang_ocl_kern_imp_s3_snake": {
+      "SALU": 14,
+      "VALU": 50,
+      "VMEM": 4
+    },
+    "s3_cfm_init": {
+      "SMEM": 2,
+      "SALU": 25,
+      "VALU": 16,
+      "VMEM": 6
+    },
+    "__clang_ocl_kern_imp_s3_cfm_init": {
+      "SALU": 20,
+      "VALU": 22,
+      "VMEM": 6
+    },
+    "s3_f0": {
+      "SMEM": 3,
+      "SALU": 56,
+      "VALU": 36,
+      "VMEM": 3,
+      "LDS": 15
+    },
+    "__clang_ocl_kern_imp_s3_f0": {
+      "SALU": 69,
+      "VALU": 32,
+      "VMEM": 4,
+      "SMEM": 3,
+      "LDS": 15
+    },
+    "s3_nsf_phase": {
+      "SMEM": 2,
+      "VALU": 15,
+      "SALU": 22,
+      "VMEM": 2
+    },
+    "__clang_ocl_kern_imp_s3_nsf_phase": {
+      "SALU": 17,
+      "VALU": 23,
+      "VMEM": 2
+    },
+    "s3_nsf_source": {
+      "SMEM": 6,
+      "SALU": 72,
+      "VALU": 134,
+      "VMEM": 6
+    },
+    "__clang_ocl_kern_imp_s3_nsf_source": {
+      "SALU": 71,
+      "VALU": 151,
+      "VMEM": 9
+    },
+    "s3_stft": {
+      "SMEM": 3,
+      "SALU": 22,
+      "VALU": 139,
+      "VMEM": 21
+    },
+    "__clang_ocl_kern_imp_s3_stft": {
+      "SALU": 18,
+      "VALU": 179,
+      "VMEM": 21
+    },
+    "s3_istft": {
+      "SMEM": 4,
+      "SALU": 62,
+      "VALU": 225,
+      "VMEM": 15
+    },
+    "__clang_ocl_kern_imp_s3_istft": {
+      "SALU": 56,
+      "VALU": 249,
+      "VMEM": 15
+    },
+    "quant_x8": {
+      "SMEM": 4,
+      "SALU": 30,
+      "VALU": 159,
+      "VMEM": 18
+    },
+    "__clang_ocl_kern_imp_quant_x8": {
+      "SALU": 33,
+      "VALU": 170,
+      "VMEM": 19
+    },
+    "swar_mv1_w4": {
+      "SMEM": 13,
+      "SALU": 84,
+      "VALU": 136,
+      "VMEM": 9,
+      "LDS": 5
+    },
+    "__clang_ocl_kern_imp_swar_mv1_w4": {
+      "SALU": 105,
+      "VALU": 153,
+      "VMEM": 44,
+      "SMEM": 1,
+      "LDS": 3
+    },
+    "swar_mv1_w8": {
+      "SMEM": 13,
+      "SALU": 87,
+      "VALU": 146,
+      "VMEM": 9,
+      "LDS": 10
+    },
+    "__clang_ocl_kern_imp_swar_mv1_w8": {
+      "SALU": 105,
+      "VALU": 157,
+      "VMEM": 44,
+      "SMEM": 1,
+      "LDS": 3
+    },
+    "swar_mv1_w16": {
+      "SMEM": 13,
+      "SALU": 93,
+      "VALU": 163,
+      "VMEM": 9,
+      "LDS": 18
+    },
+    "__clang_ocl_kern_imp_swar_mv1_w16": {
+      "SALU": 105,
+      "VALU": 165,
+      "VMEM": 66,
+      "SMEM": 1,
+      "LDS": 3
+    },
+    "swar_mv1_w8_s2": {
+      "SMEM": 11,
+      "SALU": 98,
+      "VALU": 142,
+      "VMEM": 5,
+      "LDS": 10
+    },
+    "__clang_ocl_kern_imp_swar_mv1_w8_s2": {
+      "SALU": 109,
+      "VALU": 160,
+      "VMEM": 40,
+      "SMEM": 1,
+      "LDS": 3
+    },
+    "swar_mv1_w8_s4": {
+      "SMEM": 11,
+      "SALU": 92,
+      "VALU": 152,
+      "VMEM": 5,
+      "LDS": 10
+    },
+    "__clang_ocl_kern_imp_swar_mv1_w8_s4": {
+      "SALU": 110,
+      "VALU": 159,
+      "VMEM": 40,
+      "SMEM": 1,
+      "LDS": 3
+    },
+    "swar_mv2_w4": {
+      "SMEM": 18,
+      "SALU": 120,
+      "VALU": 195,
+      "VMEM": 15,
+      "LDS": 11
+    },
+    "__clang_ocl_kern_imp_swar_mv2_w4": {
+      "SALU": 130,
+      "VALU": 222,
+      "VMEM": 84,
+      "SMEM": 2,
+      "LDS": 10
+    },
+    "swar_mv2_w8": {
+      "SMEM": 18,
+      "SALU": 128,
+      "VALU": 212,
+      "VMEM": 15,
+      "LDS": 19
+    },
+    "__clang_ocl_kern_imp_swar_mv2_w8": {
+      "SALU": 133,
+      "VALU": 234,
+      "VMEM": 84,
+      "SMEM": 2,
+      "LDS": 14
+    },
+    "swar_mv2_w16": {
+      "SMEM": 18,
+      "SALU": 142,
+      "VALU": 246,
+      "VMEM": 15,
+      "LDS": 36
+    },
+    "__clang_ocl_kern_imp_swar_mv2_w16": {
+      "SALU": 139,
+      "VALU": 258,
+      "VMEM": 108,
+      "SMEM": 2,
+      "LDS": 21
+    },
+    "swar_mv2_w8_s2": {
+      "SMEM": 17,
+      "SALU": 112,
+      "VALU": 214,
+      "VMEM": 7,
+      "LDS": 19
+    },
+    "__clang_ocl_kern_imp_swar_mv2_w8_s2": {
+      "SALU": 115,
+      "VALU": 219,
+      "VMEM": 76,
+      "SMEM": 1,
+      "LDS": 5
+    },
+    "swar_mv2_w8_s4": {
+      "SMEM": 17,
+      "SALU": 112,
+      "VALU": 214,
+      "VMEM": 7,
+      "LDS": 19
+    },
+    "__clang_ocl_kern_imp_swar_mv2_w8_s4": {
+      "SALU": 118,
+      "VALU": 219,
+      "VMEM": 76,
+      "SMEM": 1,
+      "LDS": 5
+    },
+    "swar_mv3_w4": {
+      "SMEM": 24,
+      "SALU": 154,
+      "VALU": 252,
+      "VMEM": 21,
+      "LDS": 16
+    },
+    "__clang_ocl_kern_imp_swar_mv3_w4": {
+      "SALU": 188,
+      "VALU": 288,
+      "VMEM": 124,
+      "SMEM": 2,
+      "LDS": 16
+    },
+    "swar_mv3_w8": {
+      "SMEM": 24,
+      "SALU": 165,
+      "VALU": 278,
+      "VMEM": 21,
+      "LDS": 30
+    },
+    "__clang_ocl_kern_imp_swar_mv3_w8": {
+      "SALU": 197,
+      "VALU": 308,
+      "VMEM": 124,
+      "SMEM": 3,
+      "LDS": 25
+    },
+    "swar_mv3_w16": {
+      "SMEM": 24,
+      "SALU": 187,
+      "VALU": 329,
+      "VMEM": 21,
+      "LDS": 54
+    },
+    "__clang_ocl_kern_imp_swar_mv3_w16": {
+      "SALU": 214,
+      "VALU": 348,
+      "VMEM": 167,
+      "SMEM": 3,
+      "LDS": 41
+    },
+    "swar_mv3_w8_s2": {
+      "SMEM": 23,
+      "SALU": 144,
+      "VALU": 280,
+      "VMEM": 9,
+      "LDS": 29
+    },
+    "__clang_ocl_kern_imp_swar_mv3_w8_s2": {
+      "SALU": 136,
+      "VALU": 277,
+      "VMEM": 124,
+      "SMEM": 1,
+      "LDS": 7
+    },
+    "swar_mv3_w8_s4": {
+      "SMEM": 23,
+      "SALU": 144,
+      "VALU": 280,
+      "VMEM": 9,
+      "LDS": 29
+    },
+    "__clang_ocl_kern_imp_swar_mv3_w8_s4": {
+      "SALU": 136,
+      "VALU": 277,
+      "VMEM": 124,
+      "SMEM": 1,
+      "LDS": 7
+    },
+    "swar_mv4_w4": {
+      "SMEM": 30,
+      "SALU": 196,
+      "VALU": 317,
+      "VMEM": 27,
+      "LDS": 21
+    },
+    "__clang_ocl_kern_imp_swar_mv4_w4": {
+      "SALU": 178,
+      "VALU": 356,
+      "VMEM": 164,
+      "SMEM": 2,
+      "LDS": 22
+    },
+    "swar_mv4_w8": {
+      "SMEM": 30,
+      "SALU": 211,
+      "VALU": 351,
+      "VMEM": 27,
+      "LDS": 38
+    },
+    "__clang_ocl_kern_imp_swar_mv4_w8": {
+      "SALU": 187,
+      "VALU": 384,
+      "VMEM": 238,
+      "SMEM": 2,
+      "LDS": 33
+    },
+    "swar_mv4_w16": {
+      "SMEM": 30,
+      "SALU": 238,
+      "VALU": 419,
+      "VMEM": 27,
+      "LDS": 72
+    },
+    "__clang_ocl_kern_imp_swar_mv4_w16": {
+      "SALU": 297,
+      "VALU": 440,
+      "VMEM": 245,
+      "SMEM": 2,
+      "LDS": 55
+    },
+    "swar_mv4_w8_s2": {
+      "SMEM": 29,
+      "SALU": 158,
+      "VALU": 350,
+      "VMEM": 11,
+      "LDS": 38
+    },
+    "__clang_ocl_kern_imp_swar_mv4_w8_s2": {
+      "SALU": 179,
+      "VALU": 335,
+      "VMEM": 156,
+      "SMEM": 1,
+      "LDS": 9
+    },
+    "swar_mv4_w8_s4": {
+      "SMEM": 29,
+      "SALU": 158,
+      "VALU": 350,
+      "VMEM": 11,
+      "LDS": 38
+    },
+    "__clang_ocl_kern_imp_swar_mv4_w8_s4": {
+      "SALU": 179,
+      "VALU": 335,
+      "VMEM": 156,
+      "SMEM": 1,
+      "LDS": 9
+    },
+    "swar3_mv1_w4": {
+      "SMEM": 13,
+      "SALU": 83,
+      "VALU": 167,
+      "VMEM": 9,
+      "LDS": 5
+    },
+    "__clang_ocl_kern_imp_swar3_mv1_w4": {
+      "SALU": 105,
+      "VALU": 183,
+      "VMEM": 44,
+      "SMEM": 1,
+      "LDS": 3
+    },
+    "swar3_mv1_w8": {
+      "SMEM": 13,
+      "SALU": 87,
+      "VALU": 177,
+      "VMEM": 9,
+      "LDS": 10
+    },
+    "__clang_ocl_kern_imp_swar3_mv1_w8": {
+      "SALU": 107,
+      "VALU": 187,
+      "VMEM": 44,
+      "SMEM": 1,
+      "LDS": 3
+    },
+    "swar3_mv1_w8_s2": {
+      "SMEM": 11,
+      "SALU": 97,
+      "VALU": 176,
+      "VMEM": 5,
+      "LDS": 10
+    },
+    "__clang_ocl_kern_imp_swar3_mv1_w8_s2": {
+      "SALU": 109,
+      "VALU": 193,
+      "VMEM": 40,
+      "SMEM": 1,
+      "LDS": 3
+    },
+    "swar3_mv1_w8_s4": {
+      "SMEM": 11,
+      "SALU": 91,
+      "VALU": 186,
+      "VMEM": 5,
+      "LDS": 10
+    },
+    "__clang_ocl_kern_imp_swar3_mv1_w8_s4": {
+      "SALU": 112,
+      "VALU": 192,
+      "VMEM": 40,
+      "SMEM": 1,
+      "LDS": 3
+    },
+    "swar3_mv2_w4": {
+      "SMEM": 18,
+      "SALU": 128,
+      "VALU": 226,
+      "VMEM": 15,
+      "LDS": 11
+    },
+    "__clang_ocl_kern_imp_swar3_mv2_w4": {
+      "SALU": 133,
+      "VALU": 253,
+      "VMEM": 84,
+      "SMEM": 2,
+      "LDS": 10
+    },
+    "swar3_mv2_w8": {
+      "SMEM": 18,
+      "SALU": 137,
+      "VALU": 243,
+      "VMEM": 15,
+      "LDS": 19
+    },
+    "__clang_ocl_kern_imp_swar3_mv2_w8": {
+      "SALU": 138,
+      "VALU": 265,
+      "VMEM": 84,
+      "SMEM": 2,
+      "LDS": 14
+    },
+    "swar3_mv2_w8_s2": {
+      "SMEM": 17,
+      "SALU": 126,
+      "VALU": 248,
+      "VMEM": 7,
+      "LDS": 19
+    },
+    "__clang_ocl_kern_imp_swar3_mv2_w8_s2": {
+      "SALU": 115,
+      "VALU": 259,
+      "VMEM": 76,
+      "SMEM": 1,
+      "LDS": 5
+    },
+    "swar3_mv2_w8_s4": {
+      "SMEM": 17,
+      "SALU": 126,
+      "VALU": 248,
+      "VMEM": 7,
+      "LDS": 19
+    },
+    "__clang_ocl_kern_imp_swar3_mv2_w8_s4": {
+      "SALU": 120,
+      "VALU": 259,
+      "VMEM": 76,
+      "SMEM": 1,
+      "LDS": 5
+    },
+    "swar3_mv3_w4": {
+      "SMEM": 24,
+      "SALU": 168,
+      "VALU": 283,
+      "VMEM": 21,
+      "LDS": 16
+    },
+    "__clang_ocl_kern_imp_swar3_mv3_w4": {
+      "SALU": 164,
+      "VALU": 320,
+      "VMEM": 124,
+      "SMEM": 2,
+      "LDS": 16
+    },
+    "swar3_mv3_w8": {
+      "SMEM": 24,
+      "SALU": 180,
+      "VALU": 309,
+      "VMEM": 21,
+      "LDS": 30
+    },
+    "__clang_ocl_kern_imp_swar3_mv3_w8": {
+      "SALU": 174,
+      "VALU": 340,
+      "VMEM": 132,
+      "SMEM": 3,
+      "LDS": 25
+    },
+    "swar3_mv3_w8_s2": {
+      "SMEM": 23,
+      "SALU": 145,
+      "VALU": 314,
+      "VMEM": 9,
+      "LDS": 29
+    },
+    "__clang_ocl_kern_imp_swar3_mv3_w8_s2": {
+      "SALU": 130,
+      "VALU": 313,
+      "VMEM": 118,
+      "SMEM": 1,
+      "LDS": 7
+    },
+    "swar3_mv3_w8_s4": {
+      "SMEM": 23,
+      "SALU": 145,
+      "VALU": 314,
+      "VMEM": 9,
+      "LDS": 29
+    },
+    "__clang_ocl_kern_imp_swar3_mv3_w8_s4": {
+      "SALU": 130,
+      "VALU": 313,
+      "VMEM": 118,
+      "SMEM": 1,
+      "LDS": 7
+    },
+    "swar3_mv4_w4": {
+      "SMEM": 30,
+      "SALU": 199,
+      "VALU": 348,
+      "VMEM": 27,
+      "LDS": 21
+    },
+    "__clang_ocl_kern_imp_swar3_mv4_w4": {
+      "SALU": 225,
+      "VALU": 389,
+      "VMEM": 164,
+      "SMEM": 2,
+      "LDS": 22
+    },
+    "swar3_mv4_w8": {
+      "SMEM": 30,
+      "SALU": 214,
+      "VALU": 382,
+      "VMEM": 27,
+      "LDS": 38
+    },
+    "__clang_ocl_kern_imp_swar3_mv4_w8": {
+      "SALU": 234,
+      "VALU": 417,
+      "VMEM": 172,
+      "SMEM": 2,
+      "LDS": 33
+    },
+    "swar3_mv4_w8_s2": {
+      "SMEM": 29,
+      "SALU": 162,
+      "VALU": 384,
+      "VMEM": 11,
+      "LDS": 38
+    },
+    "__clang_ocl_kern_imp_swar3_mv4_w8_s2": {
+      "SALU": 171,
+      "VALU": 372,
+      "VMEM": 148,
+      "SMEM": 1,
+      "LDS": 9
+    },
+    "swar3_mv4_w8_s4": {
+      "SMEM": 29,
+      "SALU": 162,
+      "VALU": 384,
+      "VMEM": 11,
+      "LDS": 38
+    },
+    "__clang_ocl_kern_imp_swar3_mv4_w8_s4": {
+      "SALU": 171,
+      "VALU": 372,
+      "VMEM": 148,
+      "SMEM": 1,
+      "LDS": 9
+    },
+    "sum_split": {
+      "SMEM": 5,
+      "SALU": 38,
+      "VALU": 13,
+      "VMEM": 4
+    },
+    "__clang_ocl_kern_imp_sum_split": {
+      "SALU": 45,
+      "VALU": 30,
+      "VMEM": 5
+    },
+    "embed_q4row": {
+      "SMEM": 7,
+      "SALU": 37,
+      "VALU": 30,
+      "VMEM": 3
+    },
+    "__clang_ocl_kern_imp_embed_q4row": {
+      "SALU": 40,
+      "VALU": 41,
+      "VMEM": 5
+    },
+    "draft_sample": {
+      "SMEM": 5,
+      "SALU": 435,
+      "VALU": 121,
+      "VMEM": 6,
+      "LDS": 80
+    },
+    "__clang_ocl_kern_imp_draft_sample": {
+      "SALU": 460,
+      "VMEM": 7,
+      "VALU": 133,
+      "SMEM": 8,
+      "LDS": 81
+    },
+    "spec_accept": {
+      "SMEM": 10,
+      "SALU": 1342,
+      "VALU": 427,
+      "VMEM": 11,
+      "LDS": 244
+    },
+    "__clang_ocl_kern_imp_spec_accept": {
+      "SALU": 1383,
+      "VMEM": 16,
+      "VALU": 452,
+      "SMEM": 8,
+      "LDS": 245
+    },
+    "conv_silu_rows_v": {
+      "SMEM": 4,
+      "SALU": 24,
+      "VALU": 32,
+      "VMEM": 5
+    },
+    "__clang_ocl_kern_imp_conv_silu_rows_v": {
+      "SALU": 19,
+      "VALU": 39,
+      "VMEM": 5
+    },
+    "conv_commit": {
+      "SMEM": 4,
+      "SALU": 24,
+      "VALU": 13,
+      "VMEM": 3
+    },
+    "__clang_ocl_kern_imp_conv_commit": {
+      "SALU": 27,
+      "VALU": 21,
+      "VMEM": 4
+    },
+    "delta_rows_v": {
+      "SMEM": 9,
+      "SALU": 353,
+      "VALU": 565,
+      "VMEM": 135,
+      "LDS": 138
+    },
+    "__clang_ocl_kern_imp_delta_rows_v": {
+      "SALU": 316,
+      "VALU": 613,
+      "VMEM": 294,
+      "SMEM": 1,
+      "LDS": 138
+    },
+    "copy_f32_g": {
+      "SMEM": 4,
+      "SALU": 19,
+      "VALU": 5,
+      "VMEM": 2
+    },
+    "__clang_ocl_kern_imp_copy_f32_g": {
+      "SALU": 25,
+      "VALU": 12,
+      "VMEM": 3
+    },
+    "rmsnorm_g": {
+      "SMEM": 5,
+      "SALU": 90,
+      "VALU": 55,
+      "VMEM": 4,
+      "LDS": 18
+    },
+    "__clang_ocl_kern_imp_rmsnorm_g": {
+      "SALU": 102,
+      "VALU": 55,
+      "VMEM": 5,
+      "SMEM": 2,
+      "LDS": 18
+    }
+  }
+}

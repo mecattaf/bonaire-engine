@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "gate": "A2-diagnostic-source-lab",
+  "evidence_location": "gfx1151-wave64-lab",
+  "input": "synthetic deterministic, no model weights",
+  "criterion": {
+    "nmse_max": 1e-07
+  },
+  "source_sha256": "07f5d70a3ff696276a4a9b18ee6731bb2fe48f67f18617e8ee8857c89902c03b",
+  "module_sha256": "78315907327b78fb9044da0c45aa50c50683bb213e9a8ab478c2d05e0b92cfd5",
+  "cases": [
+    {
+      "kernel": "xor_u32",
+      "elements": 1,
+      "output_mismatches": 0,
+      "tail_mismatches": 0,
+      "pass_gate": true
+    },
+    {
+      "kernel": "checksum_u32",
+      "algorithm": "mix-sum32-xor32-v1",
+      "elements": 1,
+      "groups": 64,
+      "output_bytes": 512,
+      "sum_matches": true,
+      "xor_matches": true,
+      "tail_mismatches": 0,
+      "constant_zero_rejected": true,
+      "pass_gate": true
+    },
+    {
+      "kernel": "xor_u32",
+      "elements": 255,
+      "output_mismatches": 0,
+      "tail_mismatches": 0,
+      "pass_gate": true
+    },
+    {
+      "kernel": "checksum_u32",
+      "algorithm": "mix-sum32-xor32-v1",
+      "elements": 255,
+      "groups": 64,
+      "output_bytes": 512,
+      "sum_matches": true,
+      "xor_matches": true,
+      "tail_mismatches": 0,
+      "constant_zero_rejected": true,
+      "pass_gate": true
+    },
+    {
+      "kernel": "xor_u32",
+      "elements": 256,
+      "output_mismatches": 0,
+      "tail_mismatches": 0,
+      "pass_gate": true
+    },
+    {
+      "kernel": "checksum_u32",
+      "algorithm": "mix-sum32-xor32-v1",
+      "elements": 256,
+      "groups": 64,
+      "output_bytes": 512,
+      "sum_matches": true,
+      "xor_matches": true,
+      "tail_mismatches": 0,
+      "constant_zero_rejected": true,
+      "pass_gate": true
+    },
+    {
+      "kernel": "xor_u32",
+      "elements": 257,
+      "output_mismatches": 0,
+      "tail_mismatches": 0,
+      "pass_gate": true
+    },
+    {
+      "kernel": "checksum_u32",
+      "algorithm": "mix-sum32-xor32-v1",
+      "elements": 257,
+      "groups": 64,
+      "output_bytes": 512,
+      "sum_matches": true,
+      "xor_matches": true,
+      "tail_mismatches": 0,
+      "constant_zero_rejected": true,
+      "pass_gate": true
+    },
+    {
+      "kernel": "xor_u32",
+      "elements": 16387,
+      "output_mismatches": 0,
+      "tail_mismatches": 0,
+      "pass_gate": true
+    },
+    {
+      "kernel": "checksum_u32",
+      "algorithm": "mix-sum32-xor32-v1",
+      "elements": 16387,
+      "groups": 64,
+      "output_bytes": 512,
+      "sum_matches": true,
+      "xor_matches": true,
+      "tail_mismatches": 0,
+      "constant_zero_rejected": true,
+      "pass_gate": true
+    },
+    {
+      "kernel": "xor_u32",
+      "elements": 262147,
+      "output_mismatches": 0,
+      "tail_mismatches": 0,
+      "pass_gate": true
+    },
+    {
+      "kernel": "checksum_u32",
+      "algorithm": "mix-sum32-xor32-v1",
+      "elements": 262147,
+      "groups": 64,
+      "output_bytes": 512,
+      "sum_matches": true,
+      "xor_matches": true,
+      "tail_mismatches": 0,
+      "constant_zero_rejected": true,
+      "pass_gate": true
+    }
+  ],
+  "status": "pass",
+  "device_name": "AMD Radeon 8060S Graphics"
+}

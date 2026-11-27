@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "gate": "B3-R3",
+  "evidence_location": "gfx1151-wave64-lab",
+  "input": "synthetic deterministic, no model weights",
+  "criterion": {
+    "nmse_max": 1e-07
+  },
+  "source_sha256": "775b4017efe905e9a40e6c7772c17cd962c367802542d5800bcc56b06ac9bce7",
+  "module_sha256": "dd18209071a2150f4e6791d2822efc86b3ec88e425381edc8f0ce3f7069e4af9",
+  "cases": [
+    {
+      "kernel": "ta_mv",
+      "rows": 64,
+      "columns": 128,
+      "scale_bits": 13312,
+      "nmse": 1.39848237150696e-13,
+      "max_abs_error": 1.8726568669080734e-06,
+      "pass_gate": true
+    },
+    {
+      "kernel": "ta2_mv",
+      "rows": 64,
+      "columns": 128,
+      "scale_bits": 13312,
+      "nmse": 2.7786439716204076e-11,
+      "max_abs_error": 1.657824032008648e-05,
+      "pass_gate": true
+    },
+    {
+      "kernel": "tb_mv",
+      "rows": 64,
+      "columns": 128,
+      "scale_bits": 13312,
+      "nmse": 3.6038795901737623e-14,
+      "max_abs_error": 4.835892468690872e-07,
+      "pass_gate": true
+    },
+    {
+      "kernel": "ta_mv",
+      "rows": 512,
+      "columns": 4096,
+      "scale_bits": 13312,
+      "nmse": 8.058837173610456e-14,
+      "max_abs_error": 7.93022263678722e-06,
+      "pass_gate": true
+    },
+    {
+      "kernel": "ta2_mv",
+      "rows": 512,
+      "columns": 4096,
+      "scale_bits": 13312,
+      "nmse": 2.5365950646153037e-11,
+      "max_abs_error": 0.0001222407263412606,
+      "pass_gate": true
+    },
+    {
+      "kernel": "tb_mv",
+      "rows": 512,
+      "columns": 4096,
+      "scale_bits": 13312,
+      "nmse": 4.655618722684394e-14,
+      "max_abs_error": 1.944834366440773e-06,
+      "pass_gate": true
+    },
+    {
+      "kernel": "ta_mv",
+      "rows": 4096,
+      "columns": 4096,
+      "scale_bits": 13312,
+      "nmse": 8.494169353976757e-14,
+      "max_abs_error": 9.337978553958237e-06,
+      "pass_gate": true
+    },
+    {
+      "kernel": "ta2_mv",
+      "rows": 4096,
+      "columns": 4096,
+      "scale_bits": 13312,
+      "nmse": 3.5325882012506586e-11,
+      "max_abs_error": 0.00015195862215477973,
+      "pass_gate": true
+    },
+    {
+      "kernel": "tb_mv",
+      "rows": 4096,
+      "columns": 4096,
+      "scale_bits": 13312,
+      "nmse": 4.4924256425729124e-14,
+      "max_abs_error": 1.7212878447026014e-06,
+      "pass_gate": true
+    },
+    {
+      "kernel": "ta_mv",
+      "rows": 12288,
+      "columns": 4096,
+      "scale_bits": 13312,
+      "nmse": 9.740844789690735e-14,
+      "max_abs_error": 8.217557478928939e-06,
+      "pass_gate": true
+    },
+    {
+      "kernel": "ta2_mv",
+      "rows": 12288,
+      "columns": 4096,
+      "scale_bits": 13312,
+      "nmse": 1.77571417646882e-11,
+      "max_abs_error": 0.00011889768029504921,
+      "pass_gate": true
+    },
+    {
+      "kernel": "tb_mv",
+      "rows": 12288,
+      "columns": 4096,
+      "scale_bits": 13312,
+      "nmse": 3.3580252038834246e-14,
+      "max_abs_error": 1.7597340047359467e-06,
+      "pass_gate": true
+    },
+    {
+      "kernel": "ta_mv",
+      "rows": 4096,
+      "columns": 12288,
+      "scale_bits": 13312,
+      "nmse": 8.220322753931236e-14,
+      "max_abs_error": 1.3671732631337363e-05,
+      "pass_gate": true
+    },
+    {
+      "kernel": "ta2_mv",
+      "rows": 4096,
+      "columns": 12288,
+      "scale_bits": 13312,
+      "nmse": 2.0581422701129352e-11,
+      "max_abs_error": 0.00021118422500876477,
+      "pass_gate": true
+    },
+    {
+      "kernel": "tb_mv",
+      "rows": 4096,
+      "columns": 12288,
+      "scale_bits": 13312,
+      "nmse": 3.528257931709623e-14,
+      "max_abs_error": 1.6707926988601685e-06,
+      "pass_gate": true
+    },
+    {
+      "kernel": "ta_mv",
+      "rows": 64,
+      "columns": 128,
+      "scale_bits": 1,
+      "nmse": 1.39848237150696e-13,
+      "max_abs_error": 4.464761893530067e-13,
+      "pass_gate": true
+    },
+    {
+      "kernel": "ta2_mv",
+      "rows": 64,
+      "columns": 128,
+      "scale_bits": 1,
+      "nmse": 2.7786439716204076e-11,
+      "max_abs_error": 3.952560501119251e-12,
+      "pass_gate": true
+    },
+    {
+      "kernel": "tb_mv",
+      "rows": 64,
+      "columns": 128,
+      "scale_bits": 1,
+      "nmse": 3.6038795901737623e-14,
+      "max_abs_error": 1.152966611073225e-13,
+      "pass_gate": true
+    },
+    {
+      "kernel": "ta_mv",
+      "rows": 64,
+      "columns": 128,
+      "scale_bits": 1023,
+      "nmse": 1.406394303116486e-13,
+      "max_abs_error": 4.4620068750944597e-10,
+      "pass_gate": true
+    },
+    {
+      "kernel": "ta2_mv",
+      "rows": 64,
+      "columns": 128,
+      "scale_bits": 1023,
+      "nmse": 2.7838941024918742e-11,
+      "max_abs_error": 4.054809654707725e-09,
+      "pass_gate": true
+    },
+    {
+      "kernel": "tb_mv",
+      "rows": 64,
+      "columns": 128,
+      "scale_bits": 1023,
+      "nmse": 3.499268176954339e-14,
+      "max_abs_error": 1.2371809132716294e-10,
+      "pass_gate": true
+    },
+    {
+      "kernel": "ta_mv",
+      "rows": 64,
+      "columns": 128,
+      "scale_bits": 1024,
+      "nmse": 1.39848237150696e-13,
+      "max_abs_error": 4.5719161789747886e-10,
+      "pass_gate": true
+    },
+    {
+      "kernel": "ta2_mv",
+      "rows": 64,
+      "columns": 128,
+      "scale_bits": 1024,
+      "nmse": 2.7786439716204076e-11,
+      "max_abs_error": 4.047421953146113e-09,
+      "pass_gate": true
+    },
+    {
+      "kernel": "tb_mv",
+      "rows": 64,
+      "columns": 128,
+      "scale_bits": 1024,
+      "nmse": 3.6038795901737623e-14,
+      "max_abs_error": 1.1806378097389825e-10,
+      "pass_gate": true
+    }
+  ],
+  "status": "pass",
+  "device_name": "AMD Radeon 8060S Graphics"
+}

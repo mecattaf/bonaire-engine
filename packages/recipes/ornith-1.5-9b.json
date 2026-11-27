@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "package": "ornith-1.5-9b",
+  "descriptor": "engines/qwen35/descriptors/ornith-1.5-9b.json",
+  "inventory": "packages/inventories/ornith-9b.json",
+  "context_cap": 16384,
+  "mtp": false,
+  "embedding_resident": true,
+  "workspace_bytes": 41943040,
+  "tokenizer_sha256": null,
+  "operations": {
+    "embedding": null,
+    "norm": {
+      "interface": "norm.rms/f32/f32.garlic",
+      "bundle": "kernels/garlic-control/kernels.bin",
+      "manifest": "kernels/garlic-control/manifest.json",
+      "kernel": "rmsnorm"
+    },
+    "linear": null,
+    "alpha_beta": null,
+    "convolution": null,
+    "deltanet": null,
+    "rope_cache": null,
+    "attention": null,
+    "attention_merge": null,
+    "residual": {
+      "interface": "elementwise.add/f32/f32.garlic",
+      "bundle": "kernels/garlic-control/kernels.bin",
+      "manifest": "kernels/garlic-control/manifest.json",
+      "kernel": "add"
+    },
+    "activation": {
+      "interface": "control.silu_mul/garlic-native/garlic-native.v1",
+      "bundle": "kernels/garlic-control/kernels.bin",
+      "manifest": "kernels/garlic-control/manifest.json",
+      "kernel": "silu_mul"
+    },
+    "sampler": null
+  },
+  "proofs": {
+    "B0-R1": null,
+    "B0-R2": null,
+    "B1-conventions": null,
+    "B1-R4": null,
+    "B2-R5": null
+  },
+  "convention_import_proof": null
+}

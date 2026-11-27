@@ -148,7 +148,7 @@ class Elf:
                     name = self.cstring(strings, name)
                     # LLVM emits absolute *.private_seg_size resource symbols.
                     # They are constants, not unresolved external references.
-                    if sec >= n and sec != 0xfff1:
+                    if sec == 0 or (sec >= n and sec != 0xfff1):
                         raise ValueError(f'undefined/external ELF symbol: {name}')
                     if name in self.symbols:
                         raise ValueError(f'duplicate ELF symbol: {name}')
@@ -233,7 +233,7 @@ def audit_assembly(assembly: str) -> dict:
     return dict(forbidden_instruction_count=0, assembly_sha256=sha256(assembly.encode()))
 
 
-def verify_manifest(bundle: Bundle, manifest: dict) -> None:
+def verify_manifest(bundle: Bundle, manifest: dict, *, require_abi: bool = True) -> None:
     if manifest.get('format') != 'PKRN' or manifest.get('target') != 'gfx704':
         raise ValueError('manifest format/target mismatch')
     expected = bundle.manifest(compiler={})
@@ -247,6 +247,34 @@ def verify_manifest(bundle: Bundle, manifest: dict) -> None:
         for key, value in k.record().items():
             if rec.get(key) != value:
                 raise ValueError(f'manifest kernel {k.name} {key} mismatch')
+        if not require_abi:
+            continue
+        size = rec.get('kernarg_size')
+        dims = rec.get('local_dims')
+        interface = rec.get('interface')
+        schema = rec.get('kernarg_schema')
+        if not isinstance(size, int) or not 0 < size <= 65536:
+            raise ValueError(f'{k.name}: explicit bounded kernarg size required')
+        if not isinstance(dims, list) or len(dims) != 3 or any(type(d) is not int or d <= 0 for d in dims) or dims[0]*dims[1]*dims[2] > 1024:
+            raise ValueError(f'{k.name}: invalid local dimensions')
+        if not isinstance(interface, str) or not re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_-]+/[A-Za-z0-9_.-]+', interface):
+            raise ValueError(f'{k.name}: numeric interface contract required')
+        if not isinstance(schema, list):
+            raise ValueError(f'{k.name}: explicit kernarg schema required')
+        previous_end = 0
+        for arg in schema:
+            offset, length, kind = arg.get('offset'), arg.get('size'), arg.get('value_kind')
+            if type(offset) is not int or type(length) is not int or offset < previous_end or offset + length > size:
+                raise ValueError(f'{k.name}: overlapping/out-of-range kernarg')
+            if kind == 'global_buffer':
+                if length != 8 or offset % 8 or arg.get('address_space') != 'global':
+                    raise ValueError(f'{k.name}: invalid GPU buffer binding')
+            elif kind == 'by_value':
+                if length not in (4,8) or offset % length:
+                    raise ValueError(f'{k.name}: invalid scalar binding')
+            else:
+                raise ValueError(f'{k.name}: hidden/local argument unsupported')
+            previous_end = offset + length
 
 
 def main() -> None:

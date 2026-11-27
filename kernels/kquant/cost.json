@@ -1,0 +1,34 @@
+{
+  "kind": "static-whole-function-counts",
+  "note": "Not weighted by loop trip counts.",
+  "kernels": {
+    "q4k_mv": {
+      "SMEM": 3,
+      "SALU": 98,
+      "VALU": 155,
+      "VMEM": 26,
+      "LDS": 15
+    },
+    "__clang_ocl_kern_imp_q4k_mv": {
+      "SALU": 122,
+      "VALU": 169,
+      "VMEM": 26,
+      "SMEM": 3,
+      "LDS": 15
+    },
+    "q6k_mv": {
+      "SMEM": 3,
+      "SALU": 75,
+      "VALU": 128,
+      "VMEM": 18,
+      "LDS": 15
+    },
+    "__clang_ocl_kern_imp_q6k_mv": {
+      "SALU": 88,
+      "VALU": 161,
+      "VMEM": 18,
+      "SMEM": 3,
+      "LDS": 15
+    }
+  }
+}

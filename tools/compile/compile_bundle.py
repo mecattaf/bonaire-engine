@@ -20,6 +20,41 @@ FLAGS = ['-x', 'cl', '-cl-std=CL1.2', '-cl-no-stdinc', '-target',
          '-Xclang', '-target-feature', '-Xclang', '-enable-ds128']
 
 
+def interface_for(name):
+    if name in ('q4k_mv','q6k_mv'):
+        return 'linear.decode/'+('q4_k' if name=='q4k_mv' else 'q6_k')+'/f32.direct'
+    if name in ('attn_part_f16_r4','attn_part_f16_r6'):
+        return 'attn.decode/kv-f16/f32.ratio'+name[-1]
+    if name=='attn_merge_f16':
+        return 'attn.merge/kv-f16/f32.prism'
+    if name.startswith(('fwht_','ifwht_')):
+        block=name.rsplit('_',1)[1]
+        return f'transform.{"ifwht" if name.startswith("ifwht") else "fwht"}/signed-b{block}/f32.prism'
+    if name == 'f32_gate':
+        return 'linear.gates/f32/f32.prism-unrotated'
+    if name == 'checksum_u32':
+        return 'memory.checksum/u32/u32.sum32-xor32-v1'
+    if name == 'xor_u32':
+        return 'memory.coherence/u32/u32.index-salted-xor-v1'
+    if name == 'clock_chain':
+        return 'device.clocks/none/f32.dependent-add64'
+    if name in ('ta_mv','ta2_mv','tb_mv'):
+        return 'linear.decode/ptq1_0/f32.'+{'ta_mv':'arithmetic','ta2_mv':'telescoped','tb_mv':'lut'}[name]
+    if name == 'add':
+        return 'elementwise.add/f32/f32.garlic'
+    if name == 'copy_f32':
+        return 'memory.copy/f32/f32.garlic'
+    if name == 'rmsnorm':
+        return 'norm.rms/f32/f32.garlic'
+    if name.startswith('swar3_'):
+        return 'linear.decode/q3s/i8.garlic'
+    if name.startswith('swar_'):
+        return 'linear.decode/q4s/i8.garlic'
+    # The exact upstream symbol defines the remaining mixed numerical
+    # contracts. These are deliberately not advertised as generic f32 ops.
+    return f'control.{name}/garlic-native/garlic-native.v1'
+
+
 def assembly_metadata(assembly, *, reject_spills=True):
     if '\t.amdgpu_metadata' not in assembly:
         raise ValueError('assembly has no AMDGPU metadata')
@@ -145,7 +180,7 @@ def compile_bundle(source, output, *, clang=CLANG, control=None):
         raise ValueError('assembly metadata and ELF kernels disagree')
     for name, values in metadata.items():
         descriptors[name].update(values)
-        descriptors[name]['interface'] = f'garlic.{name}/control/f32.garlic'
+        descriptors[name]['interface'] = interface_for(name)
         descriptors[name]['status'] = 'builds'
     (output / 'kernels.bin').write_bytes(bundle.encode())
     compiler = dict(version=version.splitlines()[0], executable=clang,

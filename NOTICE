@@ -21,3 +21,12 @@ License: MIT. Non-HIP extension API reference; live service is outside scope.
 Model weights and reference runtimes retain their own licenses. No model
 weights are distributed in this repository. File-specific derivative notices
 and source pins accompany harvested artifacts.
+
+Linux static preview dependencies:
+libdrm 2.4.125, https://dri.freedesktop.org/libdrm/libdrm-2.4.125.tar.xz
+Verbatim copyrights and permission notices from its core xf86drm/AMDGPU
+source families and interface headers: LICENSES/libdrm-2.4.125.txt.
+musl 1.2.6, https://musl.libc.org/releases/musl-1.2.6.tar.gz
+Complete upstream COPYRIGHT: LICENSES/musl-1.2.6.txt.
+Exact source and notice hashes: LICENSES/static-notices.json.
+These files are installed under share/bonaire/licenses in the static drop.

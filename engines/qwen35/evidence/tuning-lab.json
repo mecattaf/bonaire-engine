@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "criteria_commit": "021795fac37ac6cac2686fd54137158ef8000a94",
+  "criteria_commit": "cd395c57e283843367d3d59a09443191581cd177",
   "provenance": "synthetic host fixture only",
   "execution_host": "strix-coordinator",
   "compiler": "GCC 15.3.0",
@@ -18,10 +18,10 @@
   "status": "pass",
   "whole_lane_c_tests": 8,
   "source_hashes": {
-    "engines/qwen35/tuning.py": "8c55633e64bd849d91919b830b2c2cadee22055e3c699de6395a5865b922f82d",
+    "engines/qwen35/tuning.py": "bb782b84252005459a0e38d58e01e07333db8e27927d57bdbbc00cb0c15ebff4",
     "engines/qwen35/tuning.c": "3aaab3f0f38b1bf784cf0ff304b93d20e43cd16063dabc96aead1506d6bb2af8",
     "engines/qwen35/tuning.h": "9565c02c41c63d1d4d8c12212d3ddc2d52080d7b4de267782c05ca9bcc44a411",
-    "engines/qwen35/package.c": "bfb74fed555531084dded4277eaad0ca954006aa9f3286a04c6edcd93ff8a29a",
+    "engines/qwen35/package.c": "98a3103da6e042abbccfb5b6477a3e204783e0dafd1b8e8186142d9b07f172b2",
     "engines/qwen35/tests/test_tuning.py": "4c21eaeb11c5967c656ce01e06deb25518b98374dd07b6eb575af0e6a8c15040",
     "engines/qwen35/tests/test_tuning_reader.c": "2ac3d441ae08c14a18848cd0b0ae811ed3f73385850d60ad6aa391f6d2850da5",
     "engines/qwen35/tests/fixtures/tuning.synthetic.json": "a79674875c51f1051b76ecb57b52def0e9a7fe756631447cfbc216235f5e6da8",
@@ -35,5 +35,7 @@
   "commands": [
     "runtime-test -- ./build-gcc/qwen35/qwen35_tuning_test",
     "python3 -m unittest discover -s engines/qwen35/tests -p test_tuning.py -v"
-  ]
+  ],
+  "supersedes_criteria_commit": "021795fac37ac6cac2686fd54137158ef8000a94",
+  "clean_build": true
 }

@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "libdrm": {
+    "version": "2.4.125",
+    "url": "https://dri.freedesktop.org/libdrm/libdrm-2.4.125.tar.xz",
+    "archive_sha256": "d4bae92797a50f81a93524762e0410a49cd84cfa0f997795bc0172ac8fb1d96a",
+    "notice_sha256": "322b4dc34b4a42d4e705696485b4dfb4fe4b158c0c553d745897e74a8dde6714",
+    "files": [
+      {
+        "file": "amdgpu/amdgpu.h",
+        "source_sha256": "9e9c4f6a132e5e8638501bcc67c8970d22f3f8dbf31d971f98378a5ac584c0a2",
+        "blocks": 1
+      },
+      {
+        "file": "amdgpu/amdgpu_asic_id.c",
+        "source_sha256": "e12dc766b30b74ac9eee5c64e36479202a89bde9f0374204d4e9e7016cc6baee",
+        "blocks": 1
+      },
+      {
+        "file": "amdgpu/amdgpu_bo.c",
+        "source_sha256": "0f9426e6d3210cfdc2efac0ea116ef683354e7a3f4493becf49b4c4cdaae21f2",
+        "blocks": 1
+      },
+      {
+        "file": "amdgpu/amdgpu_cs.c",
+        "source_sha256": "d03f54d3b27c1976db01a218ede787c2f7080d94963214c6c27a037b35028103",
+        "blocks": 1
+      },
+      {
+        "file": "amdgpu/amdgpu_device.c",
+        "source_sha256": "ae2ab9da4e4df1a77a65c1684a41087f4c910cf15c41fa0789494d630c42134b",
+        "blocks": 1
+      },
+      {
+        "file": "amdgpu/amdgpu_gpu_info.c",
+        "source_sha256": "c43e7495ae9e9c621ab66ba070490169ccc76ad472eda672e205d41106652ed2",
+        "blocks": 1
+      },
+      {
+        "file": "amdgpu/amdgpu_internal.h",
+        "source_sha256": "80095b0cf1cadecbf009e83105383dd70bd47290f87084f2cc569fb528bf3b0e",
+        "blocks": 1
+      },
+      {
+        "file": "amdgpu/amdgpu_userq.c",
+        "source_sha256": "e8bab1eb94a8a6224c116967cfea990e5c0740cec07288a0c9f5e2bf3dee0773",
+        "blocks": 1
+      },
+      {
+        "file": "amdgpu/amdgpu_vamgr.c",
+        "source_sha256": "1b301d3eeec09c107f9eed202832b4161d3793529df20db86dcf747a2d75678d",
+        "blocks": 1
+      },
+      {
+        "file": "amdgpu/amdgpu_vm.c",
+        "source_sha256": "dcdc86d851066f29e24bbe1b130d4d46c7067756ae9f5571ab5e1b7210e7305a",
+        "blocks": 1
+      },
+      {
+        "file": "amdgpu/handle_table.c",
+        "source_sha256": "885179ce933988b025917794cf263703cd55b283583e7c592498b6e20e35f398",
+        "blocks": 1
+      },
+      {
+        "file": "amdgpu/handle_table.h",
+        "source_sha256": "4ee3b05e54fec215638f9709c29c2d57c564506381f36af166e8504b8a1d6318",
+        "blocks": 1
+      },
+      {
+        "file": "include/drm/amdgpu_drm.h",
+        "source_sha256": "2881120496c69fc2154e590d0bc6e615a48adc43df1a658dd8cd8f78ec648557",
+        "blocks": 1
+      },
+      {
+        "file": "include/drm/drm.h",
+        "source_sha256": "e97d535df3d33844a7c66578cb5adb501c57d17fb5ba55395309d1f275432060",
+        "blocks": 1
+      },
+      {
+        "file": "include/drm/drm_fourcc.h",
+        "source_sha256": "f7fb30d13407bcba4b1fc35c8f319b50a3907c6ddb9a9a761cc45b3f7c781057",
+        "blocks": 1
+      },
+      {
+        "file": "include/drm/drm_mode.h",
+        "source_sha256": "3a5bad960e64a6374e046450dcb637145f4127950659a6429561d9d8faf4d14b",
+        "blocks": 1
+      },
+      {
+        "file": "libdrm_macros.h",
+        "source_sha256": "98915f32c88ff7a455e6c81211cbd13aa6e190300d61bdee14f83b37cc3a4438",
+        "blocks": 1
+      },
+      {
+        "file": "util_math.h",
+        "source_sha256": "5b36dddf7bdbbb219d62f77278c7dd05b18a77b8918ee7c2ef76dd711d1843ea",
+        "blocks": 1
+      },
+      {
+        "file": "xf86atomic.h",
+        "source_sha256": "447d9a2e6937928997e612d5fb0c20b39a295ee9759a4830d8c305d649201134",
+        "blocks": 1
+      },
+      {
+        "file": "xf86drm.c",
+        "source_sha256": "ff3cbe6e8cfdb552bcd34814609e43d71d8f778fdb8b3f05c43746d51bca0d14",
+        "blocks": 1
+      },
+      {
+        "file": "xf86drm.h",
+        "source_sha256": "ca8c9d7a8685ae0b3951515b666acd927c2289cbc025a5be541cd19c4206ad46",
+        "blocks": 1
+      },
+      {
+        "file": "xf86drmHash.c",
+        "source_sha256": "76c46073e7745ca474e077558b612390eac6850171f8a9889e7279d113209d6d",
+        "blocks": 1
+      },
+      {
+        "file": "xf86drmHash.h",
+        "source_sha256": "eb1a84cf55b56e7772fb67da456f6404f1450a7083296c357f04c0b01cd1334f",
+        "blocks": 1
+      },
+      {
+        "file": "xf86drmMode.c",
+        "source_sha256": "642bf81371fd6e8cc4b76147772f78bea5fbcdfdbfeecca5180877623dd80dda",
+        "blocks": 1
+      },
+      {
+        "file": "xf86drmMode.h",
+        "source_sha256": "96d7da4829bd41f41a3e26011c7cf9a63a597d66407f3348aa9bb2bd3712e2e2",
+        "blocks": 1
+      },
+      {
+        "file": "xf86drmRandom.c",
+        "source_sha256": "f9c811c486704b2435d756c87a82dd1b747aba7657c71fc7a9590db7b1e697fe",
+        "blocks": 1
+      },
+      {
+        "file": "xf86drmRandom.h",
+        "source_sha256": "65ae85c0e392ec2e24585df684e278d565299598c689bac73a63ebbec894da89",
+        "blocks": 1
+      },
+      {
+        "file": "xf86drmSL.c",
+        "source_sha256": "75e07aba21a635e78ec1108f6c4f88a3e8a6aa57e37f96a239a4e6742a995e82",
+        "blocks": 1
+      }
+    ]
+  },
+  "musl": {
+    "version": "1.2.6",
+    "url": "https://musl.libc.org/releases/musl-1.2.6.tar.gz",
+    "archive_sha256": "d585fd3b613c66151fc3249e8ed44f77020cb5e6c1e635a616d3f9f82460512a",
+    "notice_source": "musl-1.2.6/COPYRIGHT",
+    "notice_sha256": "b870108ec5e7790e9f9919064f1b9421d62d5f9b0e6c230c6adf7ea2da62e97b"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "criteria_commit": "cd395c57e283843367d3d59a09443191581cd177",
+  "execution_host": "strix-coordinator",
+  "compiler": "GCC 15.3.0",
+  "flags": [
+    "-march=btver2",
+    "-mtune=btver2",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-Werror"
+  ],
+  "provenance": "CPU mock and plan-only stream tests",
+  "status": "pass",
+  "runtime_isolated": true,
+  "clean_build": true,
+  "cost_profile": "synthetic only",
+  "gpu_executed": false,
+  "inference_executed": false,
+  "console_qualified": false,
+  "checks": [
+    "cost cap includes positive submission overhead",
+    "missing or oversized call costs refused",
+    "matching plan/execute drain statistics",
+    "command-buffer bounds force drains",
+    "65 aligned kernarg records force arena drain",
+    "governor stop after one completed drain retains partial transition evidence",
+    "wait and release before argument/IB reuse"
+  ],
+  "source_hashes": {
+    "engines/common/stream.c": "6eec70655f4545aa2dcbf8c9f99f0b0381d444a77e504577382e937454cbcdc0",
+    "engines/common/stream.h": "90f05b2fa8c9601a68aae133d5a700811b62c1b908c9fdc4bcffca52a6eea59f",
+    "engines/common/tests/test_engine.c": "0718099025699297f03d00b650eae2a7eddadf2ccbdea94ce4f217dfbb602957",
+    "engines/qwen35/prompt.c": "3f55f41d94ffe167a570111667ed8b09106655c627d5a218d0fb3e3d8050ea85",
+    "engines/qwen35/prompt.h": "f71e0e0b9ca4651f53c3a4f37d63beb8ae79af56e6ff6188ad55d52964a3be9a",
+    "engines/qwen35/package.c": "98a3103da6e042abbccfb5b6477a3e204783e0dafd1b8e8186142d9b07f172b2",
+    "engines/qwen35/package.h": "aa9c9513937c07d2fb9c3867546ad814c856bec260290c99e22b75ad20156a5b"
+  },
+  "native_prompt_cases": 9,
+  "package_wrapper_execution": "not executed: mock readiness refuses inference"
+}

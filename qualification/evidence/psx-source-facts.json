@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "provenance": "read-only-source-and-resolved-config",
+  "console_qualified": false,
+  "kernel_patch_pin": "meerzulee/linux-psx@886e3514",
+  "resolved_configs": [
+    {
+      "path": "/nix/store/4d4akj68lpjc09h5x7qlzbi4y3szxpik-linux-psx-ps4-dummy-7.2.11-psx-ps4-dummy3/config",
+      "sha256": "17e4da5f35fd968e15c74598e5181e4cfeaeeba93cd3ae2a3477b186a9113cf2"
+    },
+    {
+      "path": "/nix/store/n7n05fhf8r7cy87sdd5wq61f4xza3brm-linux-psx-ps4-dummy-universal-7.2.11-psx-ps4-dummy-universal3/config",
+      "sha256": "da7fa7d8949b29b51b1be21408c49753cd13788e2d1f5b4784b75a4526a95855"
+    }
+  ],
+  "confirmed_in_both": {
+    "CONFIG_X86_PS4": "y",
+    "CONFIG_SENSORS_K10TEMP": "y",
+    "CONFIG_DRM_AMDGPU": "y",
+    "CONFIG_DRM_AMDGPU_CIK": "y"
+  },
+  "clock_fact": "Final patch 0161-drm-amdgpu-remove-liverpool_clk-SCLK-force-driver-re.patch removes the force-max driver. Source presence and nominal sysfs values do not qualify actual SCLK/MCLK.",
+  "remaining_operator_evidence": [
+    "actual board/CUH/southbridge and correct boot image",
+    "readable ps4_fan and k10temp on the unit",
+    "raised TTM capacity and USWC route",
+    "actual post-kexec clocks and MCLK cross-check"
+  ],
+  "boot_thread_requests_before_C2": [
+    "allow and supply config V vram.txt=4096",
+    "review first-line radeon.dpm=0 amdgpu.dpm=0 against clock evidence",
+    "choose image from recorded southbridge",
+    "keep the Orbis direct link isolated from the Internet"
+  ],
+  "boot_files_modified": false
+}

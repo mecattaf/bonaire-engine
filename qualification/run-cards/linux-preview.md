@@ -4,7 +4,14 @@ Class: safe probes; capacity is heavy. Source and binaries are host-tested candi
 
 Use the unchanged psX boot image for the first G-config collection. Record the CUH label, southbridge, firmware, exploit route, boot-image receipt and pre-kexec fan setpoint in the private operator receipt. Keep Orbis off the Internet. The engine developer does not contact the console.
 
-Verify the drop's SHA256SUMS before execution. The install prefix below is `/var/lib/bonaire`. Create the parent `qualification/runs/ps4-dummy/` first. Replace UTC in each output name with its actual UTC timestamp. Every diagnostic output directory must be new. Use the console's PR #819 runtime-test, which supports `--allow-render`. Do not substitute the NAS wrapper's older options.
+The archive contains a top-level `bonaire/` directory. The operator extracts it
+under `/var/lib/`, producing the install prefix `/var/lib/bonaire`; use a new
+destination and preserve any earlier drop. From `/var/lib/bonaire`, verify
+`sha256sum -c SHA256SUMS` before execution. Create the absolute output parent
+`/var/lib/bonaire/qualification/runs/ps4-dummy/` first. Replace UTC in each output
+name with its actual UTC timestamp. Every diagnostic output directory must be
+new. Use the console's PR #819 runtime-test, which supports `--allow-render`.
+Do not substitute the NAS wrapper's older options.
 
 Start the governor in its own attended terminal. Replace SETPOINT with the recorded fan setpoint; the governor does not change it:
 

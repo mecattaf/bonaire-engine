@@ -167,6 +167,14 @@ int bq_read_control_index(const char *path, bq_descriptor *d, bnr_error *e) {
 const char *bq_control_manifest_sha256(void) {
     return BQ_MANIFEST_SHA256;
 }
+bool bq_control_has_kernel(const char *name) {
+    if (!name)
+        return false;
+    for (size_t i = 0; i < sizeof(bq_kernel_facts) / sizeof(bq_kernel_facts[0]); ++i)
+        if (!strcmp(name, bq_kernel_facts[i].symbol))
+            return true;
+    return false;
+}
 size_t bq_kernel_templates(bne_kernel *k, size_t capacity) {
     if (!k || capacity < BQ_KERNEL_COUNT)
         return BQ_KERNEL_COUNT;

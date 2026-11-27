@@ -11,7 +11,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from references.ptq_codec import decode_block, dequantize_block, decode_numpy, half, repack, unpack, scan_scales, repack_numpy, unpack_numpy
-from references.fwht import transform, shader_order
+from references.fwht import transform, shader_order, transform_numpy
 
 
 class CodecTests(unittest.TestCase):
@@ -101,6 +101,7 @@ class FwhtTests(unittest.TestCase):
                 for wave in (32,64):
                     actual=struct.pack('<'+'f'*n,*shader_order(x,signs,block_size=wave))
                     self.assertEqual(reference,actual)
+                self.assertEqual(reference,transform_numpy(x,signs,n).tobytes())
 
     def test_inverse_sign_placement(self):
         n=1024

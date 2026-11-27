@@ -62,3 +62,20 @@ def shader_order(values, signs=None, *, block_size=64):
                     reg[tid][j+k], reg[tid][j+k+step] = f32(a+b), f32(a-b)
         h *= 2
     return [reg[tid][i] for i in range(n // block_size) for tid in range(block_size)]
+
+
+def transform_numpy(values,signs,block,*,inverse=False):
+    """Vectorized F32 oracle with the identical ascending butterfly order."""
+    import numpy as np
+    if block not in (1024,4096):raise ValueError('unsupported FWHT block')
+    x=np.asarray(values,dtype=np.float32).reshape(-1,block).copy()
+    s=np.asarray(signs,dtype=np.float32).reshape(x.shape)
+    if not np.isin(s,[-1,1]).all():raise ValueError('exact sign vector required')
+    if not inverse:x*=s
+    x*=np.float32(1/math.sqrt(block))
+    h=1
+    while h<block:
+        view=x.reshape(-1,2*h);a=view[:,:h].copy();b=view[:,h:].copy()
+        view[:,:h]=a+b;view[:,h:]=a-b;h*=2
+    if inverse:x*=s
+    return x.reshape(-1)

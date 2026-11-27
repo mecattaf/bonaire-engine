@@ -76,6 +76,7 @@ int bq_read_control_index(const char *path, bq_descriptor *descriptor, bnr_error
  * supplies the actual compiled bnr_kernel metadata and GPU entry once. */
 size_t bq_kernel_templates(bne_kernel *kernels, size_t capacity);
 const char *bq_control_manifest_sha256(void);
+bool bq_control_has_kernel(const char *symbol);
 int bq_bind_control(bq_control *control, const bq_descriptor *descriptor, const bne_kernel *kernels,
                     size_t kernel_count, bne_sink sink, bnr_error *error);
 int bq_control_validate(const bq_control *control, bnr_error *error);

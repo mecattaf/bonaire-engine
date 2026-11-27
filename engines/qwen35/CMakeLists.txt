@@ -1,4 +1,4 @@
-add_library(bonaire_qwen35 STATIC control.c plan.c package.c)
+add_library(bonaire_qwen35 STATIC control.c plan.c package.c tuning.c)
 target_include_directories(bonaire_qwen35 PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(bonaire_qwen35 PUBLIC bonaire_engine_common bonaire_hash bonaire_pkrn m)
 if(BUILD_TESTING)
@@ -17,4 +17,13 @@ if(BUILD_TESTING)
     BQ_TEST_BUNDLE="${CMAKE_CURRENT_SOURCE_DIR}/../../kernels/garlic-control/kernels.bin"
     BQ_TEST_MANIFEST="${CMAKE_CURRENT_SOURCE_DIR}/../../kernels/garlic-control/manifest.json")
   add_test(NAME qwen35_control_load_failure_cleanup COMMAND qwen35_package_test)
+  file(SHA256 ${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/tuning.synthetic.json BQ_TUNING_SOURCE_SHA)
+  file(SHA256 ${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/tuning.synthetic.btun BQ_TUNING_BINARY_SHA)
+  add_executable(qwen35_tuning_test tests/test_tuning_reader.c)
+  target_link_libraries(qwen35_tuning_test PRIVATE bonaire_qwen35)
+  target_compile_definitions(qwen35_tuning_test PRIVATE
+    BQ_TEST_TUNING="${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/tuning.synthetic.btun"
+    BQ_TEST_SOURCE_SHA="${BQ_TUNING_SOURCE_SHA}"
+    BQ_TEST_TUNING_SHA="${BQ_TUNING_BINARY_SHA}")
+  add_test(NAME qwen35_tuning_fixture COMMAND qwen35_tuning_test)
 endif()

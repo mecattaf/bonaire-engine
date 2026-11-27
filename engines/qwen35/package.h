@@ -3,6 +3,7 @@
 #define BONAIRE_QWEN35_PACKAGE_H
 #include "control.h"
 #include "load.h"
+#include "tuning.h"
 typedef struct {
     uint32_t context_cap, prefill_rows;
     enum bnr_domain weight_domain, working_domain;
@@ -35,8 +36,8 @@ int bq_package_allocate(bnr_device *device, const char *index_path, const char *
 int bq_package_load(bq_package *package, const char *weights_path, const char *expected_sha256,
                     bne_verify_loaded_fn verify, void *verify_userdata, bnr_error *error);
 int bq_package_ready(const bq_package *package, bnr_error *error);
-/* Import the source-pinned Orbis tuning table; empty means explicitly selected
- * donor defaults. Never silently retune and change floating reduction order. */
+/* Set a manual recording/lab table; this does not establish Orbis tuning
+ * identity or readiness. Empty explicitly selects donor defaults. */
 int bq_package_set_tuning(bq_package *package, const bq_swar_tuning *tuning, size_t count,
                           bnr_error *error);
 /* Verify/import exact Orbis CPU-generated input; libm is not assumed identical. */
@@ -44,6 +45,10 @@ int bq_package_accept_rope_hash(bq_package *package, const char *orbis_sha256, b
 int bq_package_import_rope(bq_package *package, const char *fixture_path, const char *orbis_sha256,
                            bnr_error *error);
 const char *bq_package_rope_sha256(const bq_package *package);
+int bq_package_import_tuning(bq_package *package, const char *fixture_path,
+                             const char *binary_sha256, const char *orbis_source_sha256,
+                             bnr_error *error);
+const char *bq_package_tuning_sha256(const bq_package *package);
 int bq_package_decode(bq_package *package, uint32_t token, uint32_t position,
                       float inverse_temperature, uint32_t seed, uint64_t estimated_gpu_ns,
                       uint32_t *next_token, bnr_error *error);

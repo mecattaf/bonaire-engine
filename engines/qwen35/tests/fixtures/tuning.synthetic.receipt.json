@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "source_json_sha256": "a79674875c51f1051b76ecb57b52def0e9a7fe756631447cfbc216235f5e6da8",
+  "kernel_bundle_sha256": "5e06cd28a07f37ed858bf77c9e1feee079a5d5cf8f953f93c053a62cee8e20fa",
+  "binary_sha256": "c623d97f5a46e3131dd677d10087ef9da3281e16ce750d70809ea1428eafe2cb",
+  "binary_bytes": 100,
+  "swar_entries": 2,
+  "mm_entries": 0,
+  "swar_fixed": -1,
+  "pf_rows": 32,
+  "yp_rows": 12416,
+  "provenance": "synthetic parser fixture; never an Orbis golden input",
+  "console_qualified": false
+}

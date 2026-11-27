@@ -12,6 +12,8 @@ The allocation plan distinguishes system/GTT, VRAM and host budgets. Linux MemTo
 
 Readiness requires the whole-file weight hash, per-BO GPU checksums, the recorded Orbis SWAR choices, and an exact Orbis RoPE input hash or imported table. CPU `pow`/`cos`/`sin` implementations are not assumed to round identically across Orbis and Linux. The package identity includes weights, bundle, sidecar, graph, RoPE, precision and tuning. The mock backend cannot execute inference.
 
+The Orbis tuning export remains the source fixture. `tuning.py` converts its exact, hash-pinned JSON to a bounded little-endian BTUN record for the C loader. Both the source JSON SHA and BTUN SHA are required during import and become part of the package identity. Duplicate fields/shapes, unavailable providers, malformed geometry and oversized records are refused. The converter preserves SWAR and MM choices; this control recipe refuses nonempty MM tables because its weights use the SWAR path. Manual tuning arrays are available for recording experiments but cannot establish readiness. The fixture under `tests/fixtures/` is synthetic and establishes parser behavior only.
+
 The actual package wrapper currently supports the single-token control path. The low-level batched prefill schedule is implemented and tested separately. Full request batching and submission checkpoints still need the calibrated device cost/qualification path. MTP replay/commit remains explicitly unsupported; state-copy support does not imply MTP support. No complete serving API or console-ready control drop is claimed from these libraries.
 
 ## Unknowns and proposed defaults

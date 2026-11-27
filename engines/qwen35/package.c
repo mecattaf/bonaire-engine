@@ -42,7 +42,7 @@ struct bq_package {
     int weights_fd;
     struct stat weights_identity;
     bool executor_initialized, host_loaded, tuning_imported, rope_verified, destroying;
-    char package_sha256[65], rope_sha256[65];
+    char package_sha256[65], rope_sha256[65], tuning_source_sha256[65], tuning_binary_sha256[65];
     uint32_t last_row;
 };
 static int failure(bnr_error *e, int status, const char *msg) {
@@ -104,6 +104,7 @@ static void identity(bq_package *p) {
     bnr_sha256_init(&s);
     const char *parts[] = {
         p->load.file_sha256,          p->rope_sha256,
+        p->tuning_source_sha256,      p->tuning_binary_sha256,
         BQ_CONTROL_INDEX_SHA256,      BQ_CONTROL_BUNDLE_SHA256,
         bq_control_manifest_sha256(), "raw-token-ids-v1;TQ4;FP32-state;int8-SWAR;garlic-control"};
     for (unsigned i = 0; i < sizeof(parts) / sizeof(parts[0]); ++i)
@@ -376,6 +377,9 @@ int bq_package_set_tuning(bq_package *p, const bq_swar_tuning *tuning, size_t co
     p->control.tuning = p->tuning;
     p->control.tuning_count = count;
     p->tuning_imported = true;
+    p->control.forced_swar_variant = -1;
+    p->control.partial_rows = 12416;
+    p->tuning_source_sha256[0] = p->tuning_binary_sha256[0] = 0;
     if (p->host_loaded) {
         identity(p);
         return bne_session_init(&p->session, p->package_sha256, p->descriptor.context_cap,
@@ -458,6 +462,36 @@ int bq_package_import_rope(bq_package *p, const char *path, const char *expected
 const char *bq_package_rope_sha256(const bq_package *p) {
     return p ? p->rope_sha256 : NULL;
 }
+int bq_package_import_tuning(bq_package *p, const char *path, const char *binary,
+                             const char *source, bnr_error *e) {
+    if (!p || p->destroying || p->session.in_flight || p->session.committed ||
+        p->executor.fence.private_data)
+        return failure(e, 10, "tuning fixture import requires quiescent initial state");
+    bq_tuning_fixture fixture;
+    int rc = bq_read_tuning_fixture(path, binary, source, &fixture, e);
+    if (rc)
+        return rc;
+    if (fixture.prefill_rows != p->plan.options.prefill_rows)
+        return failure(e, 10, "Orbis prefill geometry differs from allocated control recipe");
+    if (fixture.mm_count)
+        return failure(e, 30, "current q4s control recipe expects no interleaved-MM tuning table");
+    rc = bq_package_set_tuning(p, fixture.swar, fixture.swar_count, e);
+    if (rc)
+        return rc;
+    p->control.forced_swar_variant = fixture.swar_fixed;
+    p->control.partial_rows = (uint32_t)fixture.partial_rows;
+    memcpy(p->tuning_source_sha256, fixture.source_sha256, 65);
+    memcpy(p->tuning_binary_sha256, fixture.binary_sha256, 65);
+    if (p->host_loaded) {
+        identity(p);
+        return bne_session_init(&p->session, p->package_sha256, p->descriptor.context_cap,
+                                bq_recurrent_state_bytes(&p->control, false), e);
+    }
+    return 0;
+}
+const char *bq_package_tuning_sha256(const bq_package *p) {
+    return p ? p->tuning_source_sha256 : NULL;
+}
 int bq_package_ready(const bq_package *p, bnr_error *e) {
     if (p && p->destroying)
         return failure(e, 20, "control package is being released after a failure");
@@ -465,7 +499,7 @@ int bq_package_ready(const bq_package *p, bnr_error *e) {
         return failure(e, 30, "control package has not loaded pinned weights");
     if (p->load.pieces_gpu_verified != p->piece_count)
         return failure(e, 30, "control weights still require per-BO GPU checksum verification");
-    if (!p->tuning_imported)
+    if (!p->tuning_imported || !p->tuning_source_sha256[0])
         return failure(e, 30,
                        "control SWAR tuning must match the recorded Orbis recipe before execution");
     if (!p->rope_verified)

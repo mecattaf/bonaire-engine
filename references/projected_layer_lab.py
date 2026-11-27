@@ -3,6 +3,7 @@
 
 Frozen gate: NMSE<=1e-7 for raw unsigned-norm alpha/beta, QKV/Z projections,
 final block output and recurrent state at requested checkpoints1/64/16384.
+At16K state NMSE must also stay <=max(1e-12,2*the64-step state NMSE).
 Actual source hashes/imports and model-specific R1/R2 must pass first. GPU
 weights remain PTQ/F32; decoded FP64 weights exist only in the Strix oracle.
 Passing this recurrent block does not qualify the attention block/full model.
@@ -23,7 +24,7 @@ sys.path.insert(0,str(ROOT));sys.path.insert(0,str(ROOT/'tools/compile'))
 from lab_hip import Hip
 from packages.build_package import tensor_action
 from references.ptq_codec import decode_numpy,repack_numpy
-from references.fwht import transform
+from references.fwht import transform_numpy
 from references.deltanet_lab import reference_step,nmse
 
 
@@ -31,10 +32,15 @@ class Layer:
     def __init__(self,a):
         self.hip=Hip('/nix/store/v3d00ng6wksn9ygxzbbn1nshxbnsxfq5-clr-7.2.3/lib/libamdhip64.so')
         self.modules={};self.module_records={}
-        for key,folder in [('ptq','ptq-lab'),('basics','qwen35-basics-lab'),('state','deltanet-lab'),('layer','layer-primitives-lab')]:
+        for key,folder,source in [('ptq','ptq-lab','kernels/ptq1_0/bonaire.cl'),
+                                  ('basics','qwen35-basics-lab','kernels/qwen35/basics.cl'),
+                                  ('state','deltanet-lab','kernels/deltanet/prism.cl'),
+                                  ('layer','layer-primitives-lab','kernels/qwen35/layer.cl')]:
             path=a.artifacts/folder;m=json.loads((path/'manifest.json').read_text())
             raw=(path/'kernels.hsaco').read_bytes()
-            if m['target']!='gfx1151' or m['wavefront_size']!=64 or hashlib.sha256(raw).hexdigest()!=m['module_sha256']:
+            if (m['target']!='gfx1151' or m['wavefront_size']!=64 or
+                hashlib.sha256(raw).hexdigest()!=m['module_sha256'] or
+                hashlib.sha256((ROOT/source).read_bytes()).hexdigest()!=m['source_sha256']):
                 raise ValueError('wrong/stale source-retargeted module')
             module=c.c_void_p();self.hip.call('hipModuleLoad',c.byref(module),os.fsencode(path/'kernels.hsaco'))
             self.modules[key]=module;self.module_records[key]=dict(module_sha256=m['module_sha256'],source_sha256=m['source_sha256'])
@@ -107,7 +113,7 @@ class Layer:
 
     def ref_rot(self,x):
         n=len(x);signs=self.signs[n]
-        return np.concatenate([np.array(transform(x[b:b+4096].tolist(),signs[b:b+4096].tolist()),dtype=np.float32) for b in range(0,n,4096)])
+        return transform_numpy(x,signs,4096)
 
     def ref_mat(self,weight,x):return (self.weights[weight]@x.astype(np.float64)).astype(np.float32)
 
@@ -169,7 +175,8 @@ def main():
     if socket.gethostname()!='strix-coordinator':p.exit(30,'Strix only\n')
     result=dict(schema_version=1,gate='B1-R4-recurrent-layer',status='running',evidence_location='gfx1151-wave64-lab',
                 package='ternary-bonsai-2-9b',layer=0,steps_requested=a.steps,scope='complete actual-weight recurrent block; attention layer/full model not qualified',
-                criterion=dict(nmse_max=1e-7,alpha_beta_input='unsigned unrotated norm; signs only in FWHT'),checkpoints=[])
+                criterion=dict(nmse_max=1e-7,state_16k_vs64='<=max(1e-12,2*state_nmse64)',
+                               alpha_beta_input='unsigned unrotated norm; signs only in FWHT'),checkpoints=[])
     a.output.parent.mkdir(parents=True,exist_ok=True);a.output.write_text(json.dumps(result,indent=2)+'\n')
     layer=Layer(a);result.update(source=layer.source,modules=layer.module_records,imports=layer.imports)
     rng=np.random.default_rng(8042)
@@ -179,7 +186,13 @@ def main():
             check=step in (1,64,16384) or step==a.steps
             metrics=layer.step(x,check)
             if check:
-                result['checkpoints'].append(dict(steps=step,**metrics,pass_gate=all(v<=1e-7 for v in metrics.values())))
+                passed=all(v<=1e-7 for v in metrics.values())
+                if step==16384:
+                    baseline=next(p['state_nmse'] for p in result['checkpoints'] if p['steps']==64)
+                    limit=max(1e-12,2*baseline)
+                    passed=passed and metrics['state_nmse']<=limit
+                    metrics['state_drift_limit']=limit
+                result['checkpoints'].append(dict(steps=step,**metrics,pass_gate=passed))
                 a.output.write_text(json.dumps(result,indent=2)+'\n')
                 print(json.dumps(result['checkpoints'][-1]),flush=True)
         result['status']='pass' if all(p['pass_gate'] for p in result['checkpoints']) else 'fail'

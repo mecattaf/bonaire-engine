@@ -22,7 +22,7 @@ Preserved Orbis instrumentation: default package SHA256 `d6c75514afaf2520c6c3130
 
 Current stopping point: all owned numerical jobs are collected or explicitly stopped with preserved evidence. Original recurrent/candidate failures remain immutable. Latest offline fixture integration at `56c8278` passes all 67 tests. Source checkpoints are bundled in the PS4 journal; all model weights stay on Strix outside Git. Preview rollback point is `fe7dd9d`; later model work does not change that immutable drop.
 
-The complete prior adaptation audit, numerical-preservation contract, donor-source method and next implementation sequence are in `ADAPTATION-COVERAGE.md`. The target is versioned ready-to-load PS4 model packages on Hugging Face. Each published tensor retains its codec and logical values through reversible preparation. Executable published graphs, embedding/full head/sampling, batched FP32 prefill, physical cache ownership, Gufo API-0.3 integration and publication remain explicit work. Gufo's settled-completion contract must be reconciled with possibly-live DRM timeouts before cache storage can be recycled.
+The complete prior adaptation audit, numerical-preservation contract, donor-source method and next implementation sequence are in `ADAPTATION-COVERAGE.md`. The target is standalone Garlic-equivalent inference on Bonaire/Linux, bypassing Orbis, with versioned ready-to-load PS4 model packages on Hugging Face. Each published tensor retains its codec and logical values through reversible preparation. Executable published graphs, embedding/full head/sampling, batched FP32 prefill, physical cache ownership, lightweight Garlic-compatible serving and publication remain explicit work. Gufo is reference only; its host, extension API and framework are not requirements. Its buffer-lifetime audit informs our own retained-timeout/quarantine contract.
 
 Rebuild the immutable preview on Strix after a fresh /nix free-space check:
 
@@ -32,7 +32,7 @@ fleet-exec strix-coordinator --cwd /tmp/bonaire-engine -- \
   nix build 'git+file:///tmp/bonaire-engine?rev=fe7dd9d9be5ee8cb642c9e82569d384546887b24#static'
 ```
 
-Next operator action is to verify the preserved archives and read the Orbis and Linux preview run cards, then collect Orbis golden inputs and Linux A1 evidence in their prescribed order. The developer has no console connection. Keep the node up and return evidence after an abort; never retry a hang, restart live services or change submission/job-timeout limits.
+Next operator action is to verify the preserved Linux archive and read its preview run card, then collect Linux A1 evidence. Archived Orbis tools remain available for reference comparisons; neither Orbis nor Gufo is part of the native runtime. Exact parity claims still require matching Garlic reference data. The developer has no console connection. Keep the node up and return evidence after an abort; never retry a hang, restart live services or change submission/job-timeout limits.
 
 ## Unknowns and proposed defaults
 

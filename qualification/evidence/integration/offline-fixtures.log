@@ -1,0 +1,102 @@
+test_abi_corruption (test_kernel_package.KernelPackageTests.test_abi_corruption) ... [32mok[0m
+test_frozen_control (test_kernel_package.KernelPackageTests.test_frozen_control) ... [32mok[0m
+test_instruction_scan (test_kernel_package.KernelPackageTests.test_instruction_scan) ... [32mok[0m
+test_malformed_elf (test_kernel_package.KernelPackageTests.test_malformed_elf) ... [32mok[0m
+test_manifest_identity_and_records (test_kernel_package.KernelPackageTests.test_manifest_identity_and_records) ... [32mok[0m
+test_no_silent_name_truncation (test_kernel_package.KernelPackageTests.test_no_silent_name_truncation) ... [32mok[0m
+test_rdna_object_cannot_be_exported_as_bonaire (test_kernel_package.KernelPackageTests.test_rdna_object_cannot_be_exported_as_bonaire) ... [32mok[0m
+test_runtime_manifest_requires_complete_abi (test_kernel_package.KernelPackageTests.test_runtime_manifest_requires_complete_abi) ... [32mok[0m
+test_truncation_and_trailing_bytes (test_kernel_package.KernelPackageTests.test_truncation_and_trailing_bytes) ... [32mok[0m
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.013s
+
+[32mOK[0m
+test_all_byte_codes_and_positions (test_codec.CodecTests.test_all_byte_codes_and_positions) ... [32mok[0m
+test_half_subnormal_and_signed_zero (test_codec.CodecTests.test_half_subnormal_and_signed_zero) ... [32mok[0m
+test_lossless_tiling (test_codec.CodecTests.test_lossless_tiling) ... [32mok[0m
+test_prism_c_and_mlx_oracles (test_codec.CodecTests.test_prism_c_and_mlx_oracles) ... [32mok[0m
+test_reject_partial_tiles (test_codec.CodecTests.test_reject_partial_tiles) ... [32mok[0m
+test_scale_scan (test_codec.CodecTests.test_scale_scan) ... [32mok[0m
+test_inverse_sign_placement (test_codec.FwhtTests.test_inverse_sign_placement) ... [32mok[0m
+test_shader_butterfly_order_exact (test_codec.FwhtTests.test_shader_butterfly_order_exact) ... [32mok[0m
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.229s
+
+[32mOK[0m
+test_descriptors_from_actual_inventories (test_codec_conventions.ConventionTests.test_descriptors_from_actual_inventories) ... [32mok[0m
+test_grouping_all_heads_once (test_codec_conventions.ConventionTests.test_grouping_all_heads_once) ... [32mok[0m
+test_l2_zero_and_near_zero (test_codec_conventions.ConventionTests.test_l2_zero_and_near_zero) ... [32mok[0m
+test_sign_fold_trap (test_codec_conventions.ConventionTests.test_sign_fold_trap) ... [32mok[0m
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.038s
+
+[32mOK[0m
+test_numpy_against_exact_prism_dequant (test_codec_kquant.KquantCodecTests.test_numpy_against_exact_prism_dequant) ... [32mok[0m
+test_truncated_block (test_codec_kquant.KquantCodecTests.test_truncated_block) ... [32mok[0m
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.014s
+
+[32mOK[0m
+test_capacity_failure_and_context_ceiling (test_package_pipeline.PackagePipelineTests.test_capacity_failure_and_context_ceiling) ... [32mok[0m
+test_exact_f32_gate_row_import (test_package_pipeline.PackagePipelineTests.test_exact_f32_gate_row_import) ... [32mok[0m
+test_exact_interface_mismatch_is_rejected (test_package_pipeline.PackagePipelineTests.test_exact_interface_mismatch_is_rejected) ... [32mok[0m
+test_exact_ptq_export_with_independent_head_mapping (test_package_pipeline.PackagePipelineTests.test_exact_ptq_export_with_independent_head_mapping) ... [32mok[0m
+test_folded_output_not_permuted_twice (test_package_pipeline.PackagePipelineTests.test_folded_output_not_permuted_twice) ... [32mok[0m
+test_paths_and_blocked_assembly_do_not_create_outputs (test_package_pipeline.PackagePipelineTests.test_paths_and_blocked_assembly_do_not_create_outputs) ... [32mok[0m
+test_real_recipes_are_blocked_and_ledgers_explicit (test_package_pipeline.PackagePipelineTests.test_real_recipes_are_blocked_and_ledgers_explicit) ... [32mok[0m
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.263s
+
+[32mOK[0m
+test_duplicate_shape_and_boolean_rejected (test_tuning.TuningTests.test_duplicate_shape_and_boolean_rejected) ... [32mok[0m
+test_hash_mismatch_and_duplicate_keys (test_tuning.TuningTests.test_hash_mismatch_and_duplicate_keys) ... [32mok[0m
+test_missing_provider_is_unsupported (test_tuning.TuningTests.test_missing_provider_is_unsupported) ... [32mok[0m
+test_mm_choices_preserved_with_geometry_validation (test_tuning.TuningTests.test_mm_choices_preserved_with_geometry_validation) ... [32mok[0m
+test_roundtrip_fields_and_source_identity (test_tuning.TuningTests.test_roundtrip_fields_and_source_identity) ... [32mok[0m
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+[32mOK[0m
+test_constant_shift_has_zero_kl_but_fails_bit_identity (test_compare.ComparisonTests.test_constant_shift_has_zero_kl_but_fails_bit_identity) ... [32mok[0m
+test_exact_hashes (test_compare.ComparisonTests.test_exact_hashes) ... [32mok[0m
+test_missing_full_rows_remain_explicit (test_compare.ComparisonTests.test_missing_full_rows_remain_explicit) ... [32mok[0m
+test_nonmock_cannot_match_missing_unit_facts (test_compare.ComparisonTests.test_nonmock_cannot_match_missing_unit_facts) ... [32mok[0m
+test_stop_policy_and_mtp_identity_checked (test_compare.ComparisonTests.test_stop_policy_and_mtp_identity_checked) ... [32mok[0m
+test_unmatched_identity_rejected (test_compare.ComparisonTests.test_unmatched_identity_rejected) ... [32mok[0m
+test_bad_reply (test_grw1.WireTests.test_bad_reply) ... [32mok[0m
+test_clock_candidates_require_raw_pinned_before_and_after (test_grw1.WireTests.test_clock_candidates_require_raw_pinned_before_and_after) ... [32mok[0m
+test_committed_mtp_digest_coverage_and_duplicate_rejection (test_grw1.WireTests.test_committed_mtp_digest_coverage_and_duplicate_rejection) ... [32mok[0m
+test_extension_roundtrip_and_truncation (test_grw1.WireTests.test_extension_roundtrip_and_truncation) ... [32mok[0m
+test_full_rows_require_exact_dump_receipts (test_grw1.WireTests.test_full_rows_require_exact_dump_receipts) ... [32mok[0m
+test_http_mock_and_unsupported_negotiation (test_grw1.WireTests.test_http_mock_and_unsupported_negotiation) ... [32mok[0m
+test_original_wire_exact (test_grw1.WireTests.test_original_wire_exact) ... [32mok[0m
+test_profile_records_require_span_ids_and_exact_tick_fields (test_grw1.WireTests.test_profile_records_require_span_ids_and_exact_tick_fields) ... [32mok[0m
+test_profile_stream_does_not_retain_dispatch_dictionaries (test_grw1.WireTests.test_profile_stream_does_not_retain_dispatch_dictionaries) ... [32mok[0m
+test_reject_unknown_and_ignored_flags (test_grw1.WireTests.test_reject_unknown_and_ignored_flags) ... [32mok[0m
+test_stop_token_not_in_count (test_grw1.WireTests.test_stop_token_not_in_count) ... [32mok[0m
+test_divergence_is_valid_measurement (test_results.ResultTests.test_divergence_is_valid_measurement) ... [32mok[0m
+test_exact_input_fixture_receipts_are_required (test_results.ResultTests.test_exact_input_fixture_receipts_are_required) ... [32mok[0m
+test_governor_exit_code (test_results.ResultTests.test_governor_exit_code) ... [32mok[0m
+test_incomplete_and_untyped_identity_rejected (test_results.ResultTests.test_incomplete_and_untyped_identity_rejected) ... [32mok[0m
+test_infrastructure_error_preserves_identity (test_results.ResultTests.test_infrastructure_error_preserves_identity) ... [32mok[0m
+test_loaded_kv_codec_is_observed_and_checked (test_results.ResultTests.test_loaded_kv_codec_is_observed_and_checked) ... [32mok[0m
+test_measurement_records_missing_telemetry (test_results.ResultTests.test_measurement_records_missing_telemetry) ... [32mok[0m
+test_mismatched_peer_hash_is_infrastructure_error (test_results.ResultTests.test_mismatched_peer_hash_is_infrastructure_error) ... [32mok[0m
+test_mock_cannot_pass_console_gate (test_results.ResultTests.test_mock_cannot_pass_console_gate) ... [32mok[0m
+test_mtp_requires_weights_and_index_identity (test_results.ResultTests.test_mtp_requires_weights_and_index_identity) ... [32mok[0m
+test_passed_gate_requires_nonblank_strings_and_positive_cu (test_results.ResultTests.test_passed_gate_requires_nonblank_strings_and_positive_cu) ... [32mok[0m
+test_private_identifiers_rejected (test_results.ResultTests.test_private_identifiers_rejected) ... [32mok[0m
+test_profile_disconnect_keeps_partial_csv (test_results.ResultTests.test_profile_disconnect_keeps_partial_csv) ... [32mok[0m
+test_submission_cap_is_observed_not_relabelled (test_results.ResultTests.test_submission_cap_is_observed_not_relabelled) ... [32mok[0m
+test_unsupported_record (test_results.ResultTests.test_unsupported_record) ... [32mok[0m
+
+----------------------------------------------------------------------
+Ran 32 tests in 0.625s
+
+[32mOK[0m

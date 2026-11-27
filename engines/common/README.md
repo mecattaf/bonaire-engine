@@ -16,7 +16,7 @@ The executor honors the governor's prefill cap and level-2 idle gap, then checks
 
 `stream.h` preserves dispatch order while draining before the qualified cost cap, kernarg arena or command-buffer limit is reached. Its owner supplies a hash-identified profile with positive per-call and submission-overhead upper bounds. Missing costs and individual calls exceeding the cap are refused. A plan-only walk validates the same ABI, resources, geometry and limits without writing BOs. Real drains wait before reusing command or argument storage; intermediate submissions complete zero output tokens. The model owns the distinction between a partly executed state transition and a completed batch. Synthetic profiles in host tests exercise this machinery and provide no hardware calibration.
 
-Session snapshots here are identity/frontier guards only. A model provider must copy its actual state bytes, establish fence completion, and then apply those metadata guards. The model owns state layout and bytes; Gufo owns cache/admission policy.
+Session snapshots here are identity/frontier guards only. A model engine must copy its actual state bytes, establish fence completion, and then apply those metadata guards. The model owns state layout and bytes; the standalone appliance supplies bounded cache/admission policy. Gufo is a reference for selected ideas, with no required host or API dependency.
 
 ## Unknowns and proposed defaults
 

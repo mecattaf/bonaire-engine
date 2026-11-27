@@ -5,6 +5,14 @@ the feasibility study's 22-operation map and the donor audits. It is also the
 work order for subsequent Codex sessions. It does not assert model readiness.
 `STATUS.md` and source-bound receipts record the current passing frontier.
 
+Tom's latest correction supersedes the older Gufo integration direction:
+**standalone Garlic-equivalent inference on Bonaire/Linux, bypassing Orbis**.
+Gufo is a reference for selected lifecycle/cache ideas, with substantially
+larger hardware budgets. Its server, extension API, C++ ABI and scheduler are
+not dependencies or acceptance requirements. Existing Orbis artifacts remain
+archived comparison tools. Bonaire owns the lightweight execution and serving
+boundary needed for Garlic inference/API parity.
+
 The 27B release card names Qwen3.8-27B. Its pinned GGUF architecture is
 `qwen35`: 64 layers, hidden 5120, FFN 17408, 24 query/4 KV attention heads,
 16 key/48 value recurrent heads. Garlic's control and Bonsai 9B have different
@@ -49,7 +57,7 @@ a source-compatible function name provides none.
 | Prism llama.cpp | `43f31f400c66dd44ce52a044119db77c271fed06`; `src/models/qwen35.cpp`, `src/llama-graph.cpp`, `ggml/src/ggml-cpu/ops.cpp`, quant and Vulkan operator sources | Canonical model graph, raw versus transformed inputs, exact codec, ordered transforms, RoPE, state and backend-operation tests. CPU matmul's Q8 activation path is not the sole F32 oracle; use NP64 and the forced-float Vulkan reference where required. |
 | Published MLX | `aa432fd0e17612f6684e728d4d3c42b6656bcabb`; published runtime/codec metadata | Independent codec, signs, transform and head-layout checks. Preserve distinctions between its normalization conventions and the chosen Prism contract. |
 | Garlic upstream | `e8263d9cea086297d826092b668d5c86a89a793a`; `shaders/{qwen35.cl,attn.h,prefill.h,common.h,spec.h}`, `chat/engine.c` | Bonaire wave64 work organization, register-resident recurrence, bounded attention and native schedule. Re-express the runtime boundary; adapt shapes and numerics explicitly. Canonical control bytes stay unchanged. |
-| Gufo | `9faf2a84717aeb80930f9305f675f3c0c8dd3f40`, extension API 0.3; `include/gufo/ext/`, `src/ext/text.hpp`, `src/cache/` | Registry, metadata-only probes, factories, runner lifecycle, resource claims, cache identity, cancellation, streams/completions and serving. Supply DRM implementations below those contracts. |
+| Gufo | `9faf2a84717aeb80930f9305f675f3c0c8dd3f40`; `src/ext/text.hpp`, `src/cache/` | Reference only: selective lessons for state identity, cancellation, bounded resources and buffer lifetime. Do not adopt its host, plugin API, framework or large-machine defaults. |
 | FastFlowLM | `c0d6198c38d107b42ab5f2896979ea0e8497dac6`; published runtime/model packaging | Hardware-specialized execution and compatible model packages over published weights. Its device code and model-specific restrictions do not define our model contract. |
 
 Primary planning anchors are the final `handoff-afternoon.md`,
@@ -91,10 +99,10 @@ native gfx704 execution evidence. Complete model qualification remains open.
 | Single weight copy and physical lifetime ledger | Bounded loader, VA spans, placement-aware ledger, source hashes and reusable GPU visibility adapter exist; host failure tests pass. | Actual PS4 high-water load/prefill/decode/restore measurements. Separate recipes account for embeddings, snapshots and MTP. |
 | Profiling and fusion | Cost records, Orbis EOP observer, raw clock candidates and streaming profile harness exist. | Qualified PS4 costs; load/math/setup decomposition; fused norm/sign/FWHT/table setup, residual epilogues, batched-query attention and larger recurrence partition where measured. |
 | Complete package compatibility | PKRN ABI/resources, numeric interfaces, compiler/source hashes, `BNR-MODEL-IDX-1`, ledger and payload manifest exist. | Tokenizer/template, all providers and convention/layer/logit proofs before runnable B4 assembly. Current recipes are blocked. |
-| Gufo probe, factory and capabilities | Exact API 0.3 donor inspected; C runtime supplies device/model machinery. | Implement a metadata-only probe, deterministic factory/registration, accurate capability limits and static HIP-off integration. |
-| Gufo runner and sampling frontier | Control raw-token prompt/decode functions exist. | Separate Prefill/SelectNext/Advance and expose logits/frontier/reset/slot state. Current internal sampling cannot silently implement that contract. |
-| Gufo cache streams, completions and cancellation | Common fences retain possibly-live resources; partial transitions poison state. | Failed-slot latch and completion quarantine/drain. Gufo completion failure requires all buffer access settled; a possibly-live timeout cannot authorize recycling. Start with synchronous cache copies after completed inference fences. |
-| Gufo resource claims, switching and modalities | Device ledger and explicit load/fence ownership provide lower-layer pieces. | Runner claims/plans, Idle/PollDevice/health, drain-fence-unload-load switching, HIP-free error/audio paths, tokenizer/template identity and separate roster qualification. |
+| Package selection and capabilities | Typed package/runtime boundary exists; broad donor probes were inspected as a failure mode. | Validate exact codec/conventions, package identity and supported operations before allocation. Use Bonaire-owned bindings and explicit unsupported capabilities. No Gufo registration is required. |
+| Sampling and retained frontier | Control raw-token prompt/decode functions exist. | Expose logits/frontier/reset behavior needed for Garlic parity, comparison and continuation through the lightweight native API. Gufo's runner hooks are reference examples. |
+| Cache lifetime and cancellation | Common fences retain possibly-live resources; partial transitions poison state. | Bounded snapshots/cancellation with explicit failed-state and quarantine/drain behavior. Never recycle storage while GPU access may remain live. |
+| Model switching, health and wider roster | Device ledger and explicit load/fence ownership provide lower-layer pieces. | Native DRM health/lease checks, confirmed-completion switching, tokenizer/template identity and separate modality qualification. Keep the appliance lightweight. |
 | Hugging Face release | Exact layout/kernel/descriptor/receipt groundwork exists. | Complete payload, source/licenses, model card, runtime ABI, declared capabilities, immutable hashes and explicit candidate versus PS4-verified status. No model package has been uploaded. |
 
 The three optimization apertures from the study remain explicit: the exact
@@ -103,38 +111,22 @@ discipline including embedding streaming, prefix reuse and replay/commit.
 Each follows correctness and resource proof. The original control stays the
 Orbis/Linux comparison floor while published packages use their own contracts.
 
-The Gufo source audit identifies specific integration requirements, beyond a
-C++ wrapper. Its broad Qwen probe is not proof of Bonsai codec/basis support;
-the provider must match the exact package conventions and test PTQ's
-unknown-sized tensor path explicitly, using `accepts_unsized_tensors` and its
-own reserved-byte decoding where needed. Selection takes the first matching
-probe. Select the static extension set and
-unique provider IDs so a broad existing probe cannot select the wrong runner.
-Start with one serial execution slot: creating one current opaque package per
-slot would duplicate its packed weights, state and workspaces.
+The Gufo audit supplies useful cautionary examples. A broad family probe does
+not establish Bonsai codec/basis support. Retained logits, a pending sampled
+token and the committed frontier need distinct ownership. Complete cache
+capture includes attention rows, convolution/recurrent state, logits and
+frontier; metadata alone is insufficient. A command-buffer drain is not
+automatically a safe request checkpoint. A failed transfer can still own
+storage, and a timeout must leave possibly-live buffers quarantined. Bind all
+borrowers before overwrite or unload. These are runtime design lessons, not
+a request to implement Gufo's interfaces.
 
-Keep a sampled pending token separate from retained logits and the committed
-frontier. Add tokenizer/template and component-layout versions to package
-identity. Complete cache capture includes logits/frontier, attention rows,
-convolution and recurrent state; the existing metadata snapshot and recurrent
-copy schedule do not implement that physical snapshot. A command-buffer drain
-does not establish a Gufo yield/checkpoint boundary.
-
-Initially override Gufo's default-true `prefix_reuse` to false. Advertise
-partial-prefill retention, rollback, in-pass checkpointing, vision, multi-token
-and batched decode as unavailable until their actual runner paths are proved.
-Start with serial width-one plans, `max_layer_groups=1`,
-`max_yield_decode_width=1` and nonzero scheduling pass-token bounds. Override
-`PollDevice` and `DeviceUsable` using DRM poison/reset/fence/lease state: the
-HIP-off default probe and base runner cannot establish that health. Bind every
-stream borrower before overwrite/unload and explicitly bound prepared backing
-and host-cache budgets; the donor's automatic 2GiB/32GiB defaults do not fit
-this appliance. Use `ENGINE_ENABLE_HIP=OFF`, `serving.hip=false` and matching
-API-0.3 source/toolchain static registration.
-
-Switch or release a model only after confirmed completion. A timeout leaves
-storage quarantined; Gufo completion destruction and move assignment must
-settle all buffer access as well as explicit `Wait`.
+Start with one serial sequence and explicit native capability flags. Enable
+prefix sharing, rollback, partial retention, batching and extra modalities
+only when needed and proved. Use PS4 ledger budgets; do not inherit the
+reference's 2GiB prepared backing or 32GiB automatic cache defaults. Creating
+one current opaque package per future slot would duplicate packed weights,
+so separate storage ownership before adding multiple slots.
 
 ## Implementation method for each seam
 
@@ -160,7 +152,7 @@ settle all buffer access as well as explicit `Wait`.
    template. Check full logits, greedy IDs, chunk equivalence, continuation,
    reset/restore and cancellation. Failed or absent gates block assembly.
 7. Package reproducibly, then qualify the operator's PS4 gates and matched
-   Orbis/Linux control. Measure the actual physical peak and per-call costs
+   Garlic parity reference. Measure the actual physical peak and per-call costs
    before choosing hybrid schedules or fusion. Record rollback points.
 
 Agent work should split by a concrete slice with exclusive source ownership,
@@ -175,7 +167,7 @@ The next implementation sequence is concrete:
 | Published input/head path | R1/R2 and convention import | PTQ embedding gather with inverse FWHT; full 248320-row logits/head; exact tokenizer/template; greedy sampling compared with the same packed reference. |
 | Executable published graph | Passing block/state slices and input/head path | Named tensor binding and a complete 9B decode graph first; then actual 27B blocks and the 64-layer graph. Preserve original/transformed views and FP16/FP32 state contracts. |
 | Bounded prefill and state ownership | Correct single-sequence decode | FP32 batched PTQ path, scalar/chunk equivalence, committed frontier, physical reset/restore, then guarded prefix sharing and cancellation. |
-| Gufo provider | Retained-logit/frontier/slot APIs and explicit health | Static HIP-off metadata probe/factory; serial runner; separate selection/advance; bounded claims and synchronous completed-fence cache operations. Enable each extra capability only after its proof. |
+| Lightweight native serving | Correct inference and retained-logit/frontier APIs | Garlic-compatible inference endpoints and GRW1 parity transport over standalone Bonaire, with explicit DRM health, bounded requests and completed-fence ownership. |
 | Prepared model release | Complete providers, graph/conventions/logits and packaging identities | Reproducible candidate payload, model card and licenses; PS4 operator qualification promotes its evidence state. |
 
 Operator platform work can proceed independently using the immutable preview.
@@ -206,8 +198,9 @@ precision/continuation contract.
 
 ## Unknowns and proposed defaults
 
-No PS4 has been contacted. Whole-model published inference, Gufo integration
-and Hugging Face publication remain open. GitHub repo ownership/visibility is
+No PS4 has been contacted. Whole-model published inference, lightweight native
+serving and Hugging Face publication remain open. Gufo integration is outside
+the required implementation. GitHub repo ownership/visibility is
 D1; source is preserved as journal Git bundles. Hugging Face namespace and
 visibility must be selected when a concrete release candidate is reviewable.
 Boot D2 and per-unit qualification remain operator work. Current code and

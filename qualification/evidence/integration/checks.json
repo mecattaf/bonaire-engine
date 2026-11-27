@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "provenance": "Strix CPU/mock, static audit and source-retargeted lab",
+  "console_qualified": false,
+  "static_host": {
+    "source_commit": "a523a44f0f14be4ac1b22b37dc3de33363add734",
+    "derivation": "/nix/store/p6d6h4bxg92i8k7w5sg72xvrjz2w2l5f-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0.drv",
+    "ctest_passed": 13,
+    "ctest_failed": 0,
+    "restricted_qemu_integration_passed": 4,
+    "jaguar_isa_forbidden": 0,
+    "log_sha256": "f473f82cb42a339cb9c3f5bc2b3eb2611843f59e93d1c7937efc5506f52bc83c",
+    "later_changes": "No host C/header/CMake changes after this snapshot; subsequent work changes model kernels, reference fixtures, evidence and documentation."
+  },
+  "offline_fixtures": {
+    "source_commit": "56c8278f1b03b24c39b2c907c5dbcc8a5845fa24",
+    "derivation": "/nix/store/a3c1rv0lzphy59518hyz7y65damk4j47-bonaire-offline-fixtures.drv",
+    "passed": 67,
+    "failed": 0,
+    "log_sha256": "5528052639acec732f19abed7749adf8f08ebeb2bbbbd962af87adb61dc434a3"
+  },
+  "selected_numerical_proofs": {
+    "recurrent_9b_16k": "qualification/evidence/deltanet/projected-deltanet-9b-stable-t16384.execution.json",
+    "attention_9b_16k_history": "qualification/evidence/attention/projected-attention-9b-crope-t16384-endpoints.execution.json",
+    "actual_27b_r10": "qualification/evidence/ptq/r10-27b-actual.execution.json"
+  },
+  "cleanup": "qualification/evidence/layer-lab/job-cleanup.json",
+  "weight_files_in_git": false,
+  "github_account_verified": "mecattaf",
+  "github_writes": false,
+  "hugging_face_uploads": false,
+  "project_cli_used_after_user_prohibition": false,
+  "architecture": "Standalone Garlic-equivalent inference on Bonaire/Linux. Gufo is reference only; no Gufo host/plugin/SDK dependency."
+}

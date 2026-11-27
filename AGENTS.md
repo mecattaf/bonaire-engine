@@ -2,6 +2,8 @@
 
 Authoritative brief: /home/tom/today/ps4/handoff-afternoon.md, final 2026-11-27. Read it before working. It supersedes earlier planning documents. Primary donor: Garlic upstream e8263d9. Fork 0dbdb78 supplies Orbis headless instrumentation and GRW1.
 
+Latest user correction supersedes the brief's Gufo-host/extension direction: Gufo is reference only, designed for more powerful AMD machines. Build standalone Garlic-equivalent inference on Bonaire/Linux, bypassing Orbis. Do not require Gufo's server, plugin API, provider registration, C++ ABI or scheduling framework. Selectively learn cache/lifetime/cancellation ideas; package/runtime contracts belong to Bonaire. Existing Orbis reference artifacts are archived comparison tools, not runtime dependencies.
+
 Tom's current-session instructions: do not use the project CLI. GitHub CLI actions must use account mecattaf; verify with `gh api user --jq .login`. The account preference does not authorize creating a GitHub repo; D1's local-bundle fallback remains in force.
 
 Use dependency gates, no duration estimates in docs or reports. No console contact, boot or kernel changes, no model split across consoles, no 32K. Preserve the published model precision, FP16 KV, FP32 state and 16K floor. Control preserves Garlic numerics unchanged. Console gates remain unverified until operator evidence.

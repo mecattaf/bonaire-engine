@@ -98,7 +98,7 @@
       "reference_location": "\u2014"
     },
     {
-      "item": "Gufo (extension donor)",
+      "item": "Gufo (lifecycle/cache reference only)",
       "source": "https://github.com/gufo-org/gufo",
       "pin": "9faf2a84717aeb80930f9305f675f3c0c8dd3f40",
       "reference_location": "`/home/tom/mecattaf/gufo` is `12effe36`, read-only reference"

@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "target": "gfx1151",
+  "wavefront_size": 64,
+  "purpose": "same-source correctness only",
+  "source_sha256": "07f5d70a3ff696276a4a9b18ee6731bb2fe48f67f18617e8ee8857c89902c03b",
+  "feature_defines": [
+    "BONAIRE_LAB_NO_CLOCK"
+  ],
+  "module_sha256": "78315907327b78fb9044da0c45aa50c50683bb213e9a8ab478c2d05e0b92cfd5",
+  "compiler": {
+    "version": "clang version 21.1.8",
+    "executable": "/nix/store/603yaax3l2jmc0hfv6g3hgjr1qk5jfxk-clang-21.1.8/bin/clang",
+    "sha256": "5cfddac103090ef6a8ba2967db67c5ef5a2c220707ad2f370d07323ef510ae45"
+  },
+  "linker": {
+    "executable": "/nix/store/mnrhji08nxb7vrrvwnvdfqsi167zva25-lld-22.0.0-rocm/bin/ld.lld",
+    "sha256": "2079e1f29b74d1bc9233084e8c77e80d2f2e61101e29acfbbbb6b3bc79449919",
+    "version": "LLD 22.0.0 (https://github.com/ROCm/llvm-project rocm-7.2.3) (compatible with GNU linkers)"
+  },
+  "commands": [
+    [
+      "/nix/store/603yaax3l2jmc0hfv6g3hgjr1qk5jfxk-clang-21.1.8/bin/clang",
+      "-x",
+      "cl",
+      "-cl-std=CL1.2",
+      "-cl-no-stdinc",
+      "-target",
+      "amdgcn-amd-amdhsa",
+      "-mcpu=gfx1151",
+      "-nogpulib",
+      "-O3",
+      "-ffast-math",
+      "-mwavefrontsize64",
+      "-DBONAIRE_LAB_NO_CLOCK",
+      "-S",
+      "/tmp/bonaire-recovery-831f25a/kernels/diagnostic/diag.cl",
+      "-o",
+      "/tmp/bonaire-recovery-diagnostic-831f25a/kernels.s"
+    ],
+    [
+      "/nix/store/603yaax3l2jmc0hfv6g3hgjr1qk5jfxk-clang-21.1.8/bin/clang",
+      "-x",
+      "cl",
+      "-cl-std=CL1.2",
+      "-cl-no-stdinc",
+      "-target",
+      "amdgcn-amd-amdhsa",
+      "-mcpu=gfx1151",
+      "-nogpulib",
+      "-O3",
+      "-ffast-math",
+      "-mwavefrontsize64",
+      "-DBONAIRE_LAB_NO_CLOCK",
+      "-c",
+      "/tmp/bonaire-recovery-831f25a/kernels/diagnostic/diag.cl",
+      "-o",
+      "/tmp/bonaire-recovery-diagnostic-831f25a/kernels.o"
+    ],
+    [
+      "/nix/store/mnrhji08nxb7vrrvwnvdfqsi167zva25-lld-22.0.0-rocm/bin/ld.lld",
+      "-shared",
+      "/tmp/bonaire-recovery-diagnostic-831f25a/kernels.o",
+      "-o",
+      "/tmp/bonaire-recovery-diagnostic-831f25a/kernels.hsaco"
+    ]
+  ],
+  "kernels": {
+    "xor_u32": {
+      "kernarg_schema": [
+        {
+          "offset": 0,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "uint*",
+          "address_space": "global"
+        },
+        {
+          "offset": 8,
+          "size": 4,
+          "value_kind": "by_value",
+          "type_name": "uint",
+          "address_space": null
+        },
+        {
+          "offset": 12,
+          "size": 4,
+          "value_kind": "by_value",
+          "type_name": "uint",
+          "address_space": null
+        }
+      ],
+      "local_dims": [
+        256,
+        1,
+        1
+      ],
+      "wavefront_size": 64,
+      "sgpr_count": 8,
+      "vgpr_count": 6,
+      "kernarg_size": 16,
+      "scratch_bytes": 0
+    },
+    "checksum_u32": {
+      "kernarg_schema": [
+        {
+          "offset": 0,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "uint*",
+          "address_space": "global"
+        },
+        {
+          "offset": 8,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "uint*",
+          "address_space": "global"
+        },
+        {
+          "offset": 16,
+          "size": 4,
+          "value_kind": "by_value",
+          "type_name": "uint",
+          "address_space": null
+        }
+      ],
+      "local_dims": [
+        256,
+        1,
+        1
+      ],
+      "wavefront_size": 64,
+      "sgpr_count": 12,
+      "vgpr_count": 9,
+      "kernarg_size": 20,
+      "scratch_bytes": 0
+    }
+  }
+}

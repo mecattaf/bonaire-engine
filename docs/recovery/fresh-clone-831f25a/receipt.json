@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "purpose": "Recoverability proof from an anonymous public Git checkout, CPU build and offline lab compilation",
+  "recorded_utc": "2026-11-27T19:09:52Z",
+  "source": {
+    "repository": "https://github.com/mecattaf/bonaire-engine.git",
+    "commit": "831f25a52b5c72c6493a496fb9014757e79ee2a0",
+    "git_tree": "60337c6576a72ed662bf8aacb9dfa8811fd9a99a",
+    "anonymous_public_fetch": true,
+    "public_checkout_clean": true,
+    "tracked_files": 427,
+    "all_tracked_files_match_staged_compute_source": true,
+    "source_mismatches": [],
+    "inputs_manifest": "inputs.json",
+    "inputs_manifest_sha256": "4cc72ca980705e571ae6d3aed212e1a7fa1d213c1cf489ba48134406d2a823c1",
+    "compute_source": "/tmp/bonaire-recovery-831f25a",
+    "compute_build": "/tmp/bonaire-recovery-build-831f25a",
+    "build_directory_new_for_this_run": true,
+    "previous_build_or_donor_checkout_used": false,
+    "all_other_temporary_files_deleted": false,
+    "scope_note": "The checkout and build directory were fresh and needed no donor worktree or previous generated lab module. Unrelated temporary directories and the Nix dependency store were deliberately retained."
+  },
+  "execution": {
+    "host": "strix-coordinator",
+    "launcher": "fleet-exec",
+    "runtime_guard": "declared Nix runtime-test in the checkout devShell",
+    "runtime_guard_executable": "/nix/store/lck5fwrjkbc0wa6x8hz1wf0cwm8dmhf8-runtime-test/bin/runtime-test",
+    "runtime_guard_executable_sha256": "9977d693fbf9289997615c32ae033b47d1b3be165ac5533b53edab450dbee869",
+    "vendored_guard_sha256": "ee4bee9bccb7d392f1f63eb73e9f792690d83896e6e620cef566ebddf8e5c509",
+    "live_runtime_cleanups": false,
+    "gpu_accessed": false,
+    "hip_library_loaded": false,
+    "console_contact": false
+  },
+  "strict_cpu_build": {
+    "passed": true,
+    "compiler": "GNU 15.3.0",
+    "compiler_executable": "/nix/store/w88q44gqd1qg5wmkk7v0h97rpiqvam0l-gcc-wrapper-15.3.0/bin/gcc",
+    "build_type": "Debug",
+    "extra_c_flags": "-Werror",
+    "project_warning_flags": [
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-Werror=implicit-function-declaration"
+    ],
+    "configure_argv": [
+      "cmake",
+      "-S",
+      ".",
+      "-B",
+      "/tmp/bonaire-recovery-build-831f25a",
+      "-DCMAKE_C_COMPILER=gcc",
+      "-DCMAKE_BUILD_TYPE=Debug",
+      "-DCMAKE_C_FLAGS=-Werror",
+      "-DBONAIRE_ENGINE_COMMIT=831f25a52b5c72c6493a496fb9014757e79ee2a0"
+    ],
+    "build_argv": [
+      "cmake",
+      "--build",
+      "/tmp/bonaire-recovery-build-831f25a",
+      "--parallel",
+      "4"
+    ],
+    "test_argv": [
+      "runtime-test",
+      "--",
+      "ctest",
+      "--test-dir",
+      "/tmp/bonaire-recovery-build-831f25a",
+      "--output-on-failure"
+    ],
+    "ctest_entries_passed": 13,
+    "ctest_entries_failed": 0,
+    "ctest_log": "ctest.log",
+    "ctest_log_sha256": "5945675dfd965da7a3901d2f29335831ad0da6d396a1d460bdaff823766f85d0"
+  },
+  "targeted_python_checks": {
+    "dependency_resolution": {
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "argv": [
+        "runtime-test",
+        "--",
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_lab_dependencies.py",
+        "-v"
+      ]
+    },
+    "runtime_guard_explicit_integration": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "argv": [
+        "runtime-test",
+        "--",
+        "env",
+        "BONAIRE_GUARD_INTEGRATION=1",
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_runtime_guard.py",
+        "-v"
+      ]
+    },
+    "nix_default_guard_skip_note": "The default offline-fixtures derivation does not enable BONAIRE_GUARD_INTEGRATION: three guard tests execute and the actual private-namespace test is intentionally skipped. This separate explicit Strix run executes all four and covers that integration case.",
+    "checks": [
+      "HIP environment override wins over historical caller",
+      "missing explicit HIP path refuses without loading",
+      "CLI/environment/existing fallback precedence",
+      "missing linker refuses",
+      "ld.lld multicall alias basename preserved",
+      "wrong linker version refuses before compilation",
+      "vendored wrapper hash matches pin",
+      "private user/PID/IPC/runtime and cleared socket arguments",
+      "invalid render path and conflicting GPU flags refuse",
+      "actual nested private runtime namespace"
+    ]
+  },
+  "declared_gpu_lab_offline_compile": {
+    "passed": true,
+    "argv": [
+      "nix",
+      "develop",
+      "path:/tmp/bonaire-recovery-831f25a#gpuLab",
+      "--command",
+      "python3",
+      "tools/compile/compile_lab.py",
+      "kernels/diagnostic/diag.cl",
+      "--define",
+      "BONAIRE_LAB_NO_CLOCK",
+      "--out",
+      "/tmp/bonaire-recovery-diagnostic-831f25a"
+    ],
+    "target": "gfx1151",
+    "source_sha256": "07f5d70a3ff696276a4a9b18ee6731bb2fe48f67f18617e8ee8857c89902c03b",
+    "module_sha256": "78315907327b78fb9044da0c45aa50c50683bb213e9a8ab478c2d05e0b92cfd5",
+    "compiler": {
+      "version": "clang version 21.1.8",
+      "executable": "/nix/store/603yaax3l2jmc0hfv6g3hgjr1qk5jfxk-clang-21.1.8/bin/clang",
+      "sha256": "5cfddac103090ef6a8ba2967db67c5ef5a2c220707ad2f370d07323ef510ae45"
+    },
+    "linker": {
+      "executable": "/nix/store/mnrhji08nxb7vrrvwnvdfqsi167zva25-lld-22.0.0-rocm/bin/ld.lld",
+      "sha256": "2079e1f29b74d1bc9233084e8c77e80d2f2e61101e29acfbbbb6b3bc79449919",
+      "version": "LLD 22.0.0 (https://github.com/ROCm/llvm-project rocm-7.2.3) (compatible with GNU linkers)"
+    },
+    "manifest": "diagnostic-lab-manifest.json",
+    "manifest_sha256": "5d465398a3ea073c7211ea9749292865d1fb3b14b36cb2166a30faf8e7c3dd90",
+    "kernels": [
+      "xor_u32",
+      "checksum_u32"
+    ],
+    "hip_library_declared": "/nix/store/984q4p8gs496n6b4i8s86wwd0bk2kj3n-clr-7.2.3/lib/libamdhip64.so",
+    "hip_library_resolved": "/nix/store/984q4p8gs496n6b4i8s86wwd0bk2kj3n-clr-7.2.3/lib/libamdhip64.so.7.2.53211",
+    "hip_library_sha256": "8e6880a4d6160ac2bd95cc5c6c7d1c8e52dc393be40bb6e8a6ac409164dadf88",
+    "hip_resolution_verified_without_loading": true,
+    "historical_lab_receipts_reused_as_new_evidence": false
+  },
+  "limits": {
+    "nix_static_derivation_run_by_this_receipt": false,
+    "nix_offline_fixtures_derivation_run_by_this_receipt": false,
+    "root_static_and_offline_results_recorded_separately": true,
+    "model_download_or_weight_restore_tested_here": false,
+    "public_hf_restore_owned_by_parent_catalog_receipts": true,
+    "gpu_kernel_execution": false,
+    "ps4_qualification": false,
+    "full_model_inference_readiness": false,
+    "historical_receipts_modified": false,
+    "supersedes_historical_numerical_receipts": false
+  }
+}

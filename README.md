@@ -25,4 +25,4 @@ Start with [package formats and current outputs](docs/PACKAGES.md),
 
 ## Unknowns and proposed defaults
 
-Whole-model inference and publication remain open. Device execution and performance require operator-returned results. Existing PS4-journal Git bundles remain recovery snapshots.
+Whole-model inference and runnable model publication remain open. Device execution and performance require operator-returned results. Existing PS4-journal Git bundles remain recovery snapshots.

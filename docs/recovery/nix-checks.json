@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "source_commit": "831f25a52b5c72c6493a496fb9014757e79ee2a0",
+  "host": "strix-coordinator",
+  "free_nix_gib_before_build": 379,
+  "static_derivation": "/nix/store/h1g6srrv3dxs4pc1yvidfdlbapc3b901-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0.drv",
+  "static_ctest_passed": 13,
+  "static_ctest_failed": 0,
+  "jaguar_forbidden_instructions": 0,
+  "restricted_qemu_tests_passed": 4,
+  "offline_derivation": "/nix/store/kzmvjd75rjlbqq6pkcbrg1clbngdixn0-bonaire-offline-fixtures.drv",
+  "offline_cases": 78,
+  "offline_failed": 0,
+  "offline_deliberate_skips": 1,
+  "skip_reason": "Actual namespace integration is opt-in and tested separately outside the Nix fixture sandbox.",
+  "logs_sha256": {
+    "nix-offline-checks.log": "762dda648c277e6a56e8defa2f8823f4019af1747f85bfb4481d53e5ff77a872",
+    "nix-static-checks.log": "04c71113af34dc239b5bae14d5bd34407e644156086b639788d009d0fde328d8"
+  },
+  "console_qualified": false,
+  "gpu_execution": false,
+  "kernel_math_changed": false
+}

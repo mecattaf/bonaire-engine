@@ -31,6 +31,17 @@ receipts remain immutable even when a dependency is rebuilt at another store
 path. A new compiler, linker, runtime or libm identity requires fresh evidence;
 do not relabel a previous run.
 
+Recovery was checked against public source commit `831f25a`: all 427 tracked
+files matched, a fresh strict GCC build passed all 13 CTest entries, dependency
+checks passed 7/7, and explicit namespace integration passed 4/4. The declared
+lab tools also compiled and linked a diagnostic module without opening a GPU.
+See the [fresh-clone receipt](recovery/fresh-clone-831f25a/receipt.json).
+Separate [Nix checks](recovery/nix-checks.json) passed the static suite,
+restricted-QEMU checks and ISA audit; the offline suite ran 78 cases with one
+intentional namespace skip covered by that explicit integration run. These
+checks establish recovery of the development tools, not model inference or
+PS4 qualification.
+
 ## Restore the CPU build
 
 Clone the public repository into a temporary checkout and select the intended

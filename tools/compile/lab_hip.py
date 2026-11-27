@@ -197,13 +197,22 @@ def diagnostic_cases(hip):
         hip.launch('checksum_u32',64,256,[data,output,c.c_uint(n)])
         hip.read(output,sums)
         sum_expected=int(original[:n].astype(np.uint64).sum())&0xffffffff
-        xor_expected=int(np.bitwise_xor.reduce(original[:n]^(np.arange(n,dtype=np.uint32)*np.uint32(0x85ebca6b))))
+        index=np.arange(n,dtype=np.uint32)
+        mixed=original[:n]^(index*np.uint32(0x85ebca6b))
+        mixed^=mixed>>16;mixed*=np.uint32(0x7feb352d);mixed^=mixed>>15
+        mixed*=np.uint32(0x846ca68b);mixed^=mixed>>16
+        sum_expected=int(mixed.astype(np.uint64).sum())&0xffffffff
+        shift=index&np.uint32(31)
+        rotated=(mixed<<shift)|(mixed>>((np.uint32(32)-shift)&np.uint32(31)))
+        xor_expected=int(np.bitwise_xor.reduce(rotated))
         sum_actual=int(sums[:128:2].astype(np.uint64).sum())&0xffffffff
         xor_actual=int(np.bitwise_xor.reduce(sums[1:128:2]))
         tail=int(np.count_nonzero(sums[128:]!=np.uint32(0xdecafbad)))
-        cases.append(dict(kernel='checksum_u32',elements=n,groups=64,output_bytes=512,
+        zero_rejected=(sum_expected,xor_expected)!=(0,0)
+        cases.append(dict(kernel='checksum_u32',algorithm='mix-sum32-xor32-v1',elements=n,groups=64,output_bytes=512,
                           sum_matches=sum_actual==sum_expected,xor_matches=xor_actual==xor_expected,
-                          tail_mismatches=tail,pass_gate=sum_actual==sum_expected and xor_actual==xor_expected and tail==0))
+                          tail_mismatches=tail,constant_zero_rejected=zero_rejected,
+                          pass_gate=sum_actual==sum_expected and xor_actual==xor_expected and tail==0 and zero_rejected))
         hip.release_buffers()
     return cases
 
@@ -228,9 +237,10 @@ def main():
                 source_sha256=metadata['source_sha256'],module_sha256=metadata['module_sha256'],cases=[],status='running')
     a.output.parent.mkdir(parents=True,exist_ok=True)
     a.output.write_text(json.dumps(result,indent=2)+'\n')
-    hip=Hip(a.hip_library)
-    result['device_name']=hip.name
+    hip=None
     try:
+        hip=Hip(a.hip_library)
+        result['device_name']=hip.name
         hip.load(a.module)
         if a.suite=='ptq':
             shapes=[(64,128),(512,4096)]
@@ -245,11 +255,19 @@ def main():
         else:
             result['cases'].extend(diagnostic_cases(hip))
         result['status']='pass' if all(r['pass_gate'] for r in result['cases']) else 'fail'
+    except (ValueError,OSError,RuntimeError) as exc:
+        result['status']='infrastructure_error'
+        result['error']=str(exc)
+        raise
     finally:
-        hip.close()
+        if hip is not None:hip.close()
         a.output.write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(result))
     raise SystemExit(0 if result['status']=='pass' else 10)
 
 
-if __name__=='__main__':main()
+if __name__=='__main__':
+    try:main()
+    except (ValueError,OSError,RuntimeError) as exc:
+        print(f'lab_hip: {exc}',file=sys.stderr)
+        raise SystemExit(20)

@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "location": "strix-coordinator",
+  "provenance": "builds (lab host and CPU packet/lifecycle tests)",
+  "compiler": "gcc (GCC) 15.3.0",
+  "libdrm_amdgpu": "2.4.125",
+  "flags": ["-std=c11", "-march=btver2", "-Wall", "-Wextra", "-Werror", "-Wpedantic"],
+  "command": "fleet-exec strix-coordinator --cwd /tmp/bonaire-device -- nix develop path:/tmp/bonaire-engine --command sh -c 'cc -std=c11 -march=btver2 -Wall -Wextra -Werror -Wpedantic $(pkg-config --cflags libdrm_amdgpu libdrm) -Idevice device/runtime.c device/pm4.c device/drm.c device/mock.c device/tests/test_device.c $(pkg-config --libs libdrm_amdgpu libdrm) -o device-test && /home/tom/.local/bin/runtime-test -- ./device-test'",
+  "exit_code": 0,
+  "stdout": "PASS device PM4 golden packets, ABI/bounds, allocation rollback, ledger, lease, fence retention and reset evidence (CPU mock only)",
+  "gpu_opened": false,
+  "gpu_submitted": false,
+  "console_gates": []
+}

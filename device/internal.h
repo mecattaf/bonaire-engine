@@ -4,17 +4,17 @@
 #include "bonaire_device.h"
 
 struct bnr_ops {
-    int (*alloc)(void *,uint64_t,uint64_t,enum bnr_domain,uint64_t,void **);
-    int (*cpu_map)(void *,void **);
+    int (*alloc)(void *, uint64_t, uint64_t, enum bnr_domain, uint64_t, void **);
+    int (*cpu_map)(void *, void **);
     int (*cpu_unmap)(void *);
-    int (*va_alloc)(void *,uint64_t,uint64_t,uint64_t *,void **);
-    int (*va_map)(void *,uint64_t,uint64_t);
-    int (*va_unmap)(void *,uint64_t,uint64_t);
+    int (*va_alloc)(void *, uint64_t, uint64_t, uint64_t *, void **);
+    int (*va_map)(void *, uint64_t, uint64_t);
+    int (*va_unmap)(void *, uint64_t, uint64_t);
     int (*va_free)(void *);
     int (*free)(void *);
-    int (*submit)(void *,void *,uint64_t,uint32_t,void *const *,size_t,uint64_t *);
-    int (*wait)(void *,uint64_t,uint64_t,bool *);
-    int (*reset)(void *,uint32_t *,uint32_t *);
+    int (*submit)(void *, void *, uint64_t, uint32_t, void *const *, size_t, uint64_t *);
+    int (*wait)(void *, uint64_t, uint64_t, bool *);
+    int (*reset)(void *, uint32_t *, uint32_t *);
     void (*close)(void *);
 };
 struct bnr_device {
@@ -28,9 +28,9 @@ struct bnr_device {
 };
 struct bnr_bo_private {
     bnr_device *device;
-    void *handle,*va_handle;
+    void *handle, *va_handle;
     size_t references;
-    bool cpu_mapped,gpu_mapped;
+    bool cpu_mapped, gpu_mapped;
     bnr_va_span *span;
     bnr_bo *span_next;
     uint64_t span_offset;
@@ -38,10 +38,10 @@ struct bnr_bo_private {
 struct bnr_va_span {
     bnr_device *device;
     void *va_handle;
-    uint64_t gpu_va,size;
+    uint64_t gpu_va, size;
     size_t bo_count;
     bnr_bo *children;
 };
-int bnr_error_set(bnr_error *,int,int,const char *,...);
-int bnr_backend_open(const char *,bnr_device *,bnr_error *);
+int bnr_error_set(bnr_error *, int, int, const char *, ...);
+int bnr_backend_open(const char *, bnr_device *, bnr_error *);
 #endif

@@ -1,15 +1,31 @@
 # Implementation frontier
 
-Primary reference: Garlic upstream e8263d9cea086297d826092b668d5c86a89a793a. Orbis donor: 0dbdb782c57c2e686d8e2320cbd1dc78231a48ee. The final PS4 handoff is authoritative.
+Primary reference: Garlic upstream e8263d9cea086297d826092b668d5c86a89a793a. Orbis instrumentation donor: 0dbdb782c57c2e686d8e2320cbd1dc78231a48ee. The final PS4 handoff and qualification/gates.json define the gates. No console has been contacted or qualified.
 
-MEASURED on Strix: pinned Clang 21.1.8 is available; libdrm 2.4.125 builds from its pinned tarball. Synthetic governor/lease and SHA256 known-vector tests build for Jaguar and pass inside runtime-test. These are host checks, not console qualification.
+| Work | Evidence and frontier |
+| --- | --- |
+| Control package | Harvested unchanged PKRN: 130 kernels, six user SGPRs, kernarg at SGPR4, aligned entries, no scratch. Bundle/text hashes match the brief. The Clang 21.1.8 source rebuild is rejected for a speech-kernel spill; it never replaces the canonical control. |
+| Device runtime | Builds on Strix for Jaguar with libdrm 2.4.125. CPU tests cover PM4 bytes, bindings, fences, allocation failures, leases, placement-aware ledgers and contiguous VA spans over smaller BOs. A2 GPU execution remains unverified. |
+| Governor and diagnostics | Host-tested C tools, boot-bound atomic lease, telemetry, mock records and conservative submission guards. Real identity/EOP calibration, unchanged control self-tests, XOR coherence and capacity checksum code are prepared but untested on PS4. Clock candidates leave calibration/MCLK qualification explicit. Reset remains unsupported. |
+| B0/R1 | Full-file Bonsai 9B and 27B PTQ/PQ checks pass on Strix CPU: zero trit, scale-bit, Prism C, MLX, numpy or repack mismatches. Half subnormals occur in both models and are preserved. Official Ornith K-quant scanning is reported separately in its receipts. |
+| R2/R3 primitives | Native Bonaire packages build without scratch/FLAT/ds128. Strix wave64 correctness receipts cover PTQ arithmetic/LUT variants, ordered FWHT, small F32 gates, K-quants and ratio-4/6 FP16 attention. Synthetic, real-weight and published-sign evidence are distinguished in their receipts. None is a PS4 speed claim. |
+| B1/B2 | Source-derived descriptors and per-role conventions exist. Full DeltaNet/attention layer trajectories and whole-model logit/quality references remain open. No R4/R5 claim follows from primitive tests. |
+| B4 | Exact repack/import and ledger machinery exists. Recipes fail closed on missing graph, convention, tokenizer and provider proofs. No published model package is advertised as ready for inference. |
+| Common engine/control | Typed symbolic references, static kernel bindings, dispatch traces, fenced state guards and bounded load path exist. Scheduling is compared against bounded upstream recording functions; canonical kernel availability is checked separately. Readiness requires imported Orbis RoPE/tuning and GPU visibility proof. MTP and complete prompt serving remain open. |
+| Orbis/harness | Instrumentation fPKG, weight extraction and index extents build/check on Strix. GRW1/BGI1 harness, fixed prompts, digest/full-row comparison and host tests exist. Only the receipt matching the complete patch series identifies the deliverable package. SCLK support is explicit, never inferred. |
 
-Harvested: unchanged control bundle and its GPL source. Kernel package, codec, DRM runtime and Orbis instrumentation lanes are active. Predeclared gate criteria are in qualification/gates.json.
+Console gates A1-A5, STAGE 0, M1 and STAGES 1-3 remain open. The first console artifact is a preview, with abort conditions and prerequisites in qualification/run-cards/linux-preview.md. It does not qualify the full C1 drop or any throughput comparison.
 
-No console gate has passed. No console has been contacted. No inference or performance is claimed. The canonical control bundle remains unchanged; the source rebuild's reported speech-kernel scratch rejection is under investigation and does not qualify as a rebuilt bundle.
+Active work: release build, independent integration review, exact control-input exports, real-weight/operator fixtures and console-drop assembly. Source checkpoints are bundled in the PS4 journal; all model weights stay on Strix outside Git.
 
-Next: integrate the device/diagnostic boundary, collect formal kernel tooling evidence, and run the combined host suite on Strix. Root is coordinating the shared checkout; rollback is the last journal Git bundle.
+Next build command runs on Strix after a fresh /nix free-space check:
+
+```sh
+fleet-exec strix-coordinator --cwd /tmp/bonaire-engine -- df -h /nix
+fleet-exec strix-coordinator --cwd /tmp/bonaire-engine -- \
+  nix build .#static .#checks.x86_64-linux.offline-fixtures
+```
 
 ## Unknowns and proposed defaults
 
-GitHub owner/name/visibility/license remains D1: preserve local source through journal bundles. Boot-config V, first-line DPM settings, southbridge image selection and isolated Orbis link remain boot-thread/operator actions. Live Gufo and the boot branch remain untouched.
+D1 remains the local Git-bundle fallback; no GitHub repo was created. GitHub CLI account is mecattaf; the project CLI is disabled at Tom's request. Boot-config V, first-line DPM arguments, southbridge/image selection and the isolated Orbis link belong to the boot thread/operator. Resolved boot-image configs include k10temp, but actual sensor readability and clocks remain per-unit measurements. Live Gufo, Herdr and the boot branch stay untouched.

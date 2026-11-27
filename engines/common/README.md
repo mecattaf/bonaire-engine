@@ -1,0 +1,19 @@
+# Common hardware execution boundary
+
+The family engine emits statically bound calls. The common layer packs their typed arguments, resolves buffer IDs plus offsets to GPU VAs, records traces, and uses the existing Bonaire device runtime. It does not select providers or interpret a universal numerical graph.
+
+`engine.h` separates actual pointers (`p`) from unsigned 64-bit scalars (`q`). Garlic's original argument strings used `p` for both. The distinction matters for the attention cache's scalar split offset: rebasing that value as a GPU pointer would corrupt the cache.
+
+Trace headers pin source, bundle, text and descriptor identities. Dispatch records carry the full numerical interface, a kernel key containing entry/resource facts, layer, position, position count, geometry, typed arguments and the dependency barrier. They contain symbolic buffer bindings rather than machine pointers. Actual EOP profiling is a separate observer; a recording trace supplies no GPU timing.
+
+Ordinary BO bindings and contiguous GPU VA span bindings share this boundary. A span is backed by ordinary BOs, each within the device's size limit. Full mapped coverage and every physical backing BO must be in the submission resource list. A span cannot be released while its children or their fences remain live.
+
+`load.h` streams a pinned file through one bounded cached staging buffer into already allocated BOs. The whole-file hash includes CPU-only file regions without making them resident. Per-BO SHA256 and `mix-sum32-xor32-v1` receipts are produced before optional GPU verification. A host load without the verification callback never claims GPU visibility. CPU writes refuse BOs retained by GPU work.
+
+The executor honors the governor's prefill cap and level-2 idle gap, then checks policy again. The device still independently checks the fresh lease before every submission. Failure after a device transition poisons the session; there is no hidden rewind or automatic device restart.
+
+Session snapshots here are identity/frontier guards only. A model provider must copy its actual state bytes, establish fence completion, and then apply those metadata guards. The model owns state layout and bytes; Gufo owns cache/admission policy.
+
+## Unknowns and proposed defaults
+
+The current evidence is CPU mock and recording evidence on Strix. PS4 execution, GPU visibility, clocks, reset recovery and performance remain console gates. Model packages choose their own precision and state interpretation; the control's TQ/int8 policy is not inherited by published Bonsai or Ornith packages.

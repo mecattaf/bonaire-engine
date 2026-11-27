@@ -2,8 +2,8 @@
 #ifndef BONAIRE_GOVERNOR_H
 #define BONAIRE_GOVERNOR_H
 #include <stdbool.h>
-#include <stdint.h>
 #include <stddef.h>
+#include <stdint.h>
 
 #define BNR_GOV_BOOT_MAX 64
 typedef struct {
@@ -42,6 +42,6 @@ int bnr_boot_id(const char *proc_root, char *out, size_t capacity);
 int bnr_lease_write(const char *path, const bnr_lease *lease);
 int bnr_lease_read(const char *path, bnr_lease *lease);
 /* Accept only this boot, a non-future sample, a fresh lease, and level < 3. */
-int bnr_lease_validate(const bnr_lease *lease, const char *boot_id,
-                    uint64_t now_ns, uint64_t max_age_ns);
+int bnr_lease_validate(const bnr_lease *lease, const char *boot_id, uint64_t now_ns,
+                       uint64_t max_age_ns);
 #endif

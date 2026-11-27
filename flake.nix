@@ -5,6 +5,7 @@
     let
       system = "x86_64-linux";
       pkgs = import nixpkgs { inherit system; };
+      pythonEnv = pkgs.python3.withPackages (p: [ p.numpy ]);
       drm = p: p.libdrm.overrideAttrs (_: {
         version = "2.4.125";
         src = pkgs.fetchurl {
@@ -16,12 +17,25 @@
         pname = "bonaire-engine";
         version = "0.1.0";
         src = self;
-        nativeBuildInputs = [ pkgs.cmake pkgs.pkg-config pkgs.python3 ];
+        nativeBuildInputs = [ pkgs.cmake pkgs.pkg-config pkgs.python3 pkgs.binutils pkgs.qemu ];
         buildInputs = [ (drm p) ];
         cmakeFlags = [ "-DBONAIRE_JAGUAR=ON" "-DBUILD_TESTING=ON" ]
           ++ pkgs.lib.optional (self ? rev) "-DBONAIRE_ENGINE_COMMIT=${self.rev}";
         doCheck = true;
         checkPhase = "ctest --output-on-failure";
+        # pkgsStatic is a musl cross stdenv; these x86_64 binaries execute on
+        # the Linux build host, so run checks explicitly when Nix skips them.
+        preInstall = pkgs.lib.optionalString p.stdenv.hostPlatform.isMusl ''
+          ctest --output-on-failure
+        '';
+        postInstall = ''
+          python3 ../tools/check_jaguar.py "$out/bin/bonaire-diag" "$out/bin/bonaire-governor" \
+            --out "$out/share/bonaire/jaguar-isa.json"
+          BONAIRE_EMULATOR='qemu-x86_64 -cpu max,-avx2,-fma,-fma4,-bmi2,-avx512f' \
+            BONAIRE_DIAG="$out/bin/bonaire-diag" \
+            BONAIRE_GOVERNOR="$out/bin/bonaire-governor" \
+            python3 ../tests/test_diag.py
+        '';
         meta.license = pkgs.lib.licenses.gpl3Only;
       };
     in {
@@ -31,7 +45,24 @@
         kernel-compiler = pkgs.llvmPackages_21.clang;
       };
       devShells.${system}.default = pkgs.mkShell {
-        packages = [ pkgs.cmake pkgs.ninja pkgs.pkg-config pkgs.gcc (drm pkgs) pkgs.python3 pkgs.binutils pkgs.qemu pkgs.zstd pkgs.llvmPackages_21.clang ];
+        packages = [ pkgs.cmake pkgs.ninja pkgs.pkg-config pkgs.gcc (drm pkgs) pythonEnv pkgs.binutils pkgs.qemu pkgs.zstd pkgs.llvmPackages_21.clang ];
       };
+      checks.${system}.offline-fixtures = pkgs.runCommand "bonaire-offline-fixtures" {
+        nativeBuildInputs = [ pythonEnv pkgs.gcc ];
+      } ''
+        export PYTHONDONTWRITEBYTECODE=1
+        export PYTHONPATH=${self}
+        cc -std=c11 -O2 -march=btver2 -fPIC -shared \
+          ${self}/references/prism/dequant_oracle.c -o "$TMPDIR/prism-oracle.so"
+        cc -std=c11 -O2 -march=btver2 -fPIC -shared \
+          ${self}/references/prism/kquant_oracle.c -o "$TMPDIR/kquant-oracle.so"
+        export PRISM_ORACLE_SO="$TMPDIR/prism-oracle.so"
+        export KQUANT_ORACLE_SO="$TMPDIR/kquant-oracle.so"
+        for fixture in test_kernel_package.py test_codec.py test_codec_conventions.py test_codec_kquant.py test_package_pipeline.py; do
+          python3 -m unittest discover -s ${self}/tests -p "$fixture" -v
+        done
+        python3 -m unittest discover -s ${self}/bench/tests -v
+        touch "$out"
+      '';
     };
 }

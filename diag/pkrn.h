@@ -11,8 +11,10 @@ typedef struct {
     const unsigned char *text;
     char sha256[65], text_sha256[65];
 } bnr_bundle;
-int bnr_bundle_load(const char *path,const char *expected_sha256,bnr_bundle *bundle,bnr_error *error);
-int bnr_bundle_kernel(const bnr_bundle *bundle,const char *symbol,uint64_t code_va,
-                      uint32_t kernarg_size,const uint32_t local[3],bnr_kernel *kernel,bnr_error *error);
+int bnr_bundle_load(const char *path, const char *expected_sha256, bnr_bundle *bundle,
+                    bnr_error *error);
+int bnr_bundle_kernel(const bnr_bundle *bundle, const char *symbol, uint64_t code_va,
+                      uint32_t kernarg_size, const uint32_t local[3], bnr_kernel *kernel,
+                      bnr_error *error);
 void bnr_bundle_free(bnr_bundle *bundle);
 #endif

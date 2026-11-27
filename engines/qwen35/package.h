@@ -1,0 +1,56 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+#ifndef BONAIRE_QWEN35_PACKAGE_H
+#define BONAIRE_QWEN35_PACKAGE_H
+#include "control.h"
+#include "load.h"
+typedef struct {
+    uint32_t context_cap, prefill_rows;
+    enum bnr_domain weight_domain, working_domain;
+} bq_package_options;
+typedef struct {
+    bq_package_options options;
+    uint64_t resident_weights, file_weights, tq_low_plane, tq_high_plane;
+    uint64_t omitted_unused_orbis_reservation;
+    uint64_t workspace_bytes[BQ_WORKSPACE_COUNT];
+    uint64_t recurrent_conv_bytes, recurrent_delta_bytes, kernel_code_bytes, kernarg_bytes,
+        readback_bytes;
+    uint64_t runtime_aux_gtt_bytes, gtt_bytes, vram_bytes, host_bytes, total_bytes;
+    uint32_t staging_rows;
+    bool provisional;
+} bq_package_plan;
+typedef struct bq_package bq_package;
+int bq_plan_control(const bq_descriptor *descriptor, const bq_package_options *options,
+                    bq_package_plan *plan, bnr_error *error);
+int bq_plan_gate(const bq_package_plan *plan, const bnr_caps *caps, uint64_t expected_gtt,
+                 uint64_t memtotal, uint64_t os_reserve, uint64_t vram_reserve,
+                 bnr_lease_check lease, void *lease_userdata, bnr_gate *gate, bnr_error *error);
+int bq_plan_json(FILE *file, const bq_package_plan *plan, bnr_error *error);
+/* Allocates every model destination before opening/reading the weights file.
+ * Only the exact control index, canonical bundle and matching build-time
+ * sidecar manifest are accepted. No compiler or weight conversion runs here. */
+int bq_package_allocate(bnr_device *device, const char *index_path, const char *bundle_path,
+                        const char *kernel_manifest_path, const bq_package_options *options,
+                        bne_policy_fn policy, void *policy_userdata, bq_package **package,
+                        bnr_error *error);
+int bq_package_load(bq_package *package, const char *weights_path, const char *expected_sha256,
+                    bne_verify_loaded_fn verify, void *verify_userdata, bnr_error *error);
+int bq_package_ready(const bq_package *package, bnr_error *error);
+/* Import the source-pinned Orbis tuning table; empty means explicitly selected
+ * donor defaults. Never silently retune and change floating reduction order. */
+int bq_package_set_tuning(bq_package *package, const bq_swar_tuning *tuning, size_t count,
+                          bnr_error *error);
+/* Verify/import exact Orbis CPU-generated input; libm is not assumed identical. */
+int bq_package_accept_rope_hash(bq_package *package, const char *orbis_sha256, bnr_error *error);
+int bq_package_import_rope(bq_package *package, const char *fixture_path, const char *orbis_sha256,
+                           bnr_error *error);
+const char *bq_package_rope_sha256(const bq_package *package);
+int bq_package_decode(bq_package *package, uint32_t token, uint32_t position,
+                      float inverse_temperature, uint32_t seed, uint64_t estimated_gpu_ns,
+                      uint32_t *next_token, bnr_error *error);
+int bq_package_free(bq_package *package, bnr_error *error);
+const bq_package_plan *bq_package_memory_plan(const bq_package *package);
+const bne_load_receipt *bq_package_load_receipt(const bq_package *package);
+/* Direct control row mapping is never inherited by published full-head models. */
+uint32_t bq_package_token_of_row(const bq_package *package, uint32_t row);
+int32_t bq_package_row_of_token(const bq_package *package, uint32_t token);
+#endif

@@ -52,11 +52,12 @@ def main():
     args = p.parse_args()
     actual = subprocess.check_output(["git", "-C", str(args.donor), "rev-parse", "HEAD"], text=True).strip()
     if actual != PIN: raise SystemExit("wrong Garlic donor revision: " + actual)
-    source_path = args.donor / "chat/engine.c"
-    source = source_path.read_text()
+    source_raw = subprocess.check_output(["git", "-C", str(args.donor), "show", PIN + ":chat/engine.c"])
+    source = source_raw.decode().replace("\r\n", "\n").replace("\r", "\n")
     fragments = {name: function(source, name) for name in FUNCTIONS}
     args.out.mkdir(parents=True, exist_ok=True)
-    header = (args.donor / "chat/engine.h").read_text()
+    header_raw = subprocess.check_output(["git", "-C", str(args.donor), "show", PIN + ":chat/engine.h"])
+    header = header_raw.decode().replace("\r\n", "\n").replace("\r", "\n")
     (args.out / "engine.h").write_text(header)
     prefix = ("/* SPDX-License-Identifier: GPL-3.0-only\n"
               f" * Extracted unchanged scheduling functions from Garlic {PIN}.\n"
@@ -74,7 +75,7 @@ def main():
     (args.out / "schedule.inc").write_text(text)
     receipt = {"source_repo": "https://github.com/leonardo-alegria/garlic-llm",
                "source_pin": PIN, "license": "GPL-3.0-only", "purpose": "recording-only schedule oracle",
-               "source_sha256": hashlib.sha256(source_path.read_bytes()).hexdigest(),
+               "source_sha256": hashlib.sha256(source_raw).hexdigest(),
                "functions": {name: hashlib.sha256(function(source, name).encode()).hexdigest() for name in FUNCTIONS},
                "output_sha256": hashlib.sha256(text.encode()).hexdigest(),
                "executed_gpu_code": False}

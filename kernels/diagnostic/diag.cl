@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: GPL-3.0-only
  * Diagnostic-only kernels. They are separate from the unchanged control.
  * SHA256 identifies source/code; capacity's GPU-read checksum is explicitly
- * sum32-xor32-v1, not a cryptographic weight identity claim.
+ * mix-sum32-xor32-v1, not a cryptographic weight identity claim.
  */
 typedef unsigned int uint;
 typedef unsigned long ulong;
@@ -26,7 +26,10 @@ void checksum_u32(global const uint *data,global uint *out,uint n) {
     local uint sums[256],xors[256];
     uint sum=0,x=0;
     for(uint i=GROUP*256+LID;i<n;i+=64*256) {
-        uint v=data[i];sum+=v;x^=v^(i*0x85ebca6bu);
+        uint v=data[i]^(i*0x85ebca6bu);
+        v^=v>>16;v*=0x7feb352du;v^=v>>15;v*=0x846ca68bu;v^=v>>16;
+        uint shift=i&31;
+        sum+=v;x^=(v<<shift)|(v>>((32-shift)&31));
     }
     sums[LID]=sum;xors[LID]=x;BARRIER();
     for(uint step=128;step;step>>=1) {

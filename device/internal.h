@@ -23,7 +23,7 @@ struct bnr_device {
     const struct bnr_ops *ops;
     void *backend;
     uint64_t allocated_bytes, gtt_bytes, vram_bytes;
-    size_t bo_count, fence_count;
+    size_t bo_count, fence_count, span_count;
     bool gated, poisoned;
 };
 struct bnr_bo_private {
@@ -31,6 +31,16 @@ struct bnr_bo_private {
     void *handle,*va_handle;
     size_t references;
     bool cpu_mapped,gpu_mapped;
+    bnr_va_span *span;
+    bnr_bo *span_next;
+    uint64_t span_offset;
+};
+struct bnr_va_span {
+    bnr_device *device;
+    void *va_handle;
+    uint64_t gpu_va,size;
+    size_t bo_count;
+    bnr_bo *children;
 };
 int bnr_error_set(bnr_error *,int,int,const char *,...);
 int bnr_backend_open(const char *,bnr_device *,bnr_error *);

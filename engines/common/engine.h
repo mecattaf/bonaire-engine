@@ -37,6 +37,7 @@ typedef struct { bne_emit_fn emit; void *userdata; } bne_sink;
 typedef struct {
     uint32_t id;
     bnr_bo *bo;
+    bnr_va_span *span; /* Mutually exclusive with bo; lists all physical backing. */
     uint64_t offset, bytes;
 } bne_buffer;
 

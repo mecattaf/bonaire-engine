@@ -15,14 +15,14 @@
     },
     "checksum_u32": {
       "SMEM": 2,
-      "SALU": 86,
-      "VALU": 46,
+      "SALU": 88,
+      "VALU": 56,
       "VMEM": 2,
       "LDS": 35
     },
     "__clang_ocl_kern_imp_checksum_u32": {
-      "SALU": 97,
-      "VALU": 44,
+      "SALU": 99,
+      "VALU": 54,
       "VMEM": 2,
       "SMEM": 3,
       "LDS": 36

@@ -5,6 +5,7 @@
 #include "governor.h"
 #include "pkrn.h"
 #include "selftest.h"
+#include "probes.h"
 #include "hash.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -13,15 +14,18 @@
 #include <inttypes.h>
 #include <unistd.h>
 #include <errno.h>
+#include <time.h>
 #include <sys/stat.h>
 #include <sys/utsname.h>
 #ifndef BNR_ENGINE_COMMIT
 #define BNR_ENGINE_COMMIT ""
 #endif
 typedef struct {
-    const char *probe,*out,*render,*sys,*proc,*bundle,*lease,*cuh,*southbridge,*firmware,*config;
+    const char *probe,*out,*render,*sys,*proc,*bundle,*diag_bundle,*lease,*cuh,*southbridge,*firmware,*config;
     bool dry;
-    uint64_t expected_gtt,memtotal;
+    uint64_t expected_gtt,memtotal,target_mib;
+    unsigned rounds;
+    enum bnr_domain domain;
     char hostname[256],cmdline[8192],kernel[256],runtime_hash[65],boot_id[64];
     bnr_caps caps;
     bnr_bundle kernels;
@@ -62,7 +66,16 @@ static int write_run(const options *o,int code,const char *verdict,const char *m
 }
 static int callback(void *p){options *o=p;bnr_lease l;
     if(!o->lease||bnr_lease_read(o->lease,&l))return 40;
-    return bnr_lease_validate(&l,o->boot_id,bnr_monotonic_ns(),UINT64_C(5000000000));
+    int rc=bnr_lease_validate(&l,o->boot_id,bnr_monotonic_ns(),UINT64_C(5000000000));
+    if(rc)return rc;
+    if(l.idle_gap_ms){
+        if(l.idle_gap_ms>1000)return 40;
+        struct timespec gap={(time_t)(l.idle_gap_ms/1000),(long)(l.idle_gap_ms%1000)*1000000};
+        while(nanosleep(&gap,&gap))if(errno!=EINTR)return 40;
+        if(bnr_lease_read(o->lease,&l))return 40;
+        return bnr_lease_validate(&l,o->boot_id,bnr_monotonic_ns(),UINT64_C(5000000000));
+    }
+    return 0;
 }
 static int mock_lease(void *p){(void)p;return 0;}
 static int identity(options *o,FILE *f,bnr_error *e){
@@ -87,9 +100,9 @@ static int dry_probe(options *o,FILE *f,bnr_error *e){
     fprintf(f,"\"backend\":\"mock\",\"cpu_gpu_addresses_differ\":%s,\"gpu_dispatched\":false,\"measured_values\":null",distinct?"true":"false");
     if(b){int c=bnr_bo_free(b,e);if(!rc)rc=c;}int c=bnr_device_close(d,e);if(!rc)rc=c;return rc;
 }
-static void usage(void){fputs("usage: bonaire-diag PROBE --out NEW_DIRECTORY [--dry-run] [--render-node PATH] [--kernels FILE] [--lease FILE] [--expected-gtt-bytes N] [--boot-config V|G] [--cuh-model NAME] [--southbridge NAME] [--firmware VERSION]\nprobes: identity selftest clocks capacity coherence route dispatch submissions reset kernel-lab\n",stderr);}
+static void usage(void){fputs("usage: bonaire-diag PROBE --out NEW_DIRECTORY [--dry-run] [--render-node PATH] [--kernels FILE] [--diag-kernels FILE] [--lease FILE] [--expected-gtt-bytes N] [--boot-config V|G] [--cuh-model NAME] [--southbridge NAME] [--firmware VERSION] [--target-mib N] [--rounds N] [--domain uswc|cached|vram]\nprobes: identity selftest clocks capacity coherence route dispatch submissions reset kernel-lab\n",stderr);}
 int main(int argc,char **argv){
-    options o={.render="/dev/dri/renderD128",.sys="/sys",.proc="/proc"};
+    options o={.render="/dev/dri/renderD128",.sys="/sys",.proc="/proc",.target_mib=64,.rounds=1000,.domain=BNR_GTT_USWC};
     if(argc<2||!strcmp(argv[1],"--help")){usage();return argc<2?20:0;}o.probe=argv[1];
     const char *probes[]={"identity","selftest","clocks","capacity","coherence","route","dispatch","submissions","reset","kernel-lab"};bool known=false;
     for(unsigned i=0;i<sizeof(probes)/sizeof(probes[0]);++i)if(!strcmp(o.probe,probes[i]))known=true;
@@ -98,12 +111,16 @@ int main(int argc,char **argv){
         if(i+1>=argc){usage();return 20;}const char *v=argv[++i];
         if(!strcmp(a,"--out"))o.out=v;else if(!strcmp(a,"--render-node"))o.render=v;
         else if(!strcmp(a,"--sys-root"))o.sys=v;else if(!strcmp(a,"--proc-root"))o.proc=v;
-        else if(!strcmp(a,"--kernels"))o.bundle=v;else if(!strcmp(a,"--lease"))o.lease=v;
+        else if(!strcmp(a,"--kernels"))o.bundle=v;else if(!strcmp(a,"--diag-kernels"))o.diag_bundle=v;else if(!strcmp(a,"--lease"))o.lease=v;
         else if(!strcmp(a,"--cuh-model"))o.cuh=v;else if(!strcmp(a,"--southbridge"))o.southbridge=v;
         else if(!strcmp(a,"--firmware"))o.firmware=v;else if(!strcmp(a,"--boot-config")){if(strcmp(v,"V")&&strcmp(v,"G"))return 20;o.config=v;}
         else if(!strcmp(a,"--expected-gtt-bytes")){char *end;errno=0;o.expected_gtt=strtoull(v,&end,10);if(errno||*end||!o.expected_gtt||v[0]=='-')return 20;}
+        else if(!strcmp(a,"--target-mib")||!strcmp(a,"--rounds")){char *end;errno=0;unsigned long n=strtoul(v,&end,10);if(errno||*end||!n||v[0]=='-')return 20;
+            if(!strcmp(a,"--rounds")){if(n>1000)return 20;o.rounds=(unsigned)n;}else{if(n>7066)return 20;o.target_mib=n;}}
+        else if(!strcmp(a,"--domain")){if(!strcmp(v,"uswc"))o.domain=BNR_GTT_USWC;else if(!strcmp(v,"cached"))o.domain=BNR_GTT_CACHED;else if(!strcmp(v,"vram"))o.domain=BNR_VRAM;else return 20;}
         else {usage();return 20;}}
     if(!o.out||strlen(o.out)>1000){usage();return 20;}
+    if(!o.dry&&(strcmp(o.sys,"/sys")||strcmp(o.proc,"/proc"))){fputs("alternate observation roots require --dry-run\n",stderr);return 20;}
     if(mkdir(o.out,0700)){perror("new output directory");return 20;}
     gethostname(o.hostname,sizeof(o.hostname)-1);struct utsname u;if(!uname(&u))snprintf(o.kernel,sizeof(o.kernel),"%s",u.release);
     char path[1200];snprintf(path,sizeof(path),"%s/cmdline",o.proc);read_text(path,o.cmdline,sizeof(o.cmdline));
@@ -127,6 +144,21 @@ int main(int argc,char **argv){
             }
         }
         fprintf(f,"\"selftest_complete\":%s",rc==0?"true":"false");
+    }else if(!strcmp(o.probe,"capacity")||!strcmp(o.probe,"coherence")||!strcmp(o.probe,"clocks")){
+        fputs("\"measurements\":{",f);
+        if(!o.diag_bundle||!o.expected_gtt||!o.lease){rc=20;snprintf(e.message,sizeof(e.message),"GPU probe requires pinned --diag-kernels, --expected-gtt-bytes and live --lease");}
+        else if((rc=bnr_bundle_load(o.diag_bundle,BNR_DIAG_BUNDLE_SHA256,&o.kernels,&e))==0){
+            bnr_gate gate={.expected_gtt_bytes=o.expected_gtt,.memtotal_bytes=o.memtotal,.os_reserve_bytes=UINT64_C(400)<<20,
+                .package_bytes=(UINT64_C(32)<<20)+(!strcmp(o.probe,"capacity")?o.target_mib*(UINT64_C(1)<<20):0),.lease_check=callback,.lease_userdata=&o};
+            bnr_device *d=NULL;rc=bnr_device_open(o.render,&gate,&d,&e);
+            if(!rc){o.caps=*bnr_device_caps(d);bnr_probe_options po={.bundle_path=o.diag_bundle,.sys_root=o.sys,.proc_root=o.proc,.target_bytes=o.target_mib*(UINT64_C(1)<<20),.rounds=o.rounds,.domain=o.domain};
+                if(!strcmp(o.probe,"capacity"))rc=bnr_probe_capacity(d,&po,f,&e);
+                else if(!strcmp(o.probe,"coherence"))rc=bnr_probe_coherence(d,&po,f,&e);
+                else rc=bnr_probe_clocks(d,&po,f,&e);
+                bnr_error close_e={0};int close=bnr_device_close(d,&close_e);if(close){fprintf(stderr,"device close: %s\n",close_e.message);if(!rc){rc=close;e=close_e;}}
+            }
+        }
+        fputc('}',f);
     }else{fputs("\"implemented\":false,\"gpu_dispatched\":false",f);snprintf(e.message,sizeof(e.message),"probe not implemented; no hardware work performed");}
     fputs(",\"exit_code\":",f);fprintf(f,"%d,\"message\":",rc);quoted(f,e.message);fputs("}\n",f);
     int write_error=ferror(f);if(fflush(f)||fsync(fileno(f)))write_error=1;if(fclose(f))write_error=1;if(write_error)rc=20;

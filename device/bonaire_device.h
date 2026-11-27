@@ -31,6 +31,7 @@ typedef struct bnr_gate {
     void *lease_userdata;
 } bnr_gate;
 typedef struct bnr_device bnr_device;
+typedef struct bnr_va_span bnr_va_span;
 enum bnr_domain { BNR_GTT_USWC=1, BNR_VRAM=2, BNR_GTT_CACHED=3 };
 enum bnr_usage { BNR_WEIGHTS=1, BNR_STATE, BNR_WORKSPACE, BNR_CODE,
                  BNR_KERNARGS, BNR_IB, BNR_READBACK };
@@ -71,6 +72,23 @@ int bnr_device_close(bnr_device *device, bnr_error *error);
 int bnr_bo_alloc(bnr_device *device, uint64_t bytes, uint64_t alignment,
                  enum bnr_domain domain, enum bnr_usage usage,
                  bnr_bo **buffer, bnr_error *error);
+/* One reserved GPU VA span can be backed by several ordinary <=256MiB BOs.
+ * This preserves unchanged matrix dispatches without requiring one huge BO.
+ * CPU mappings remain per BO; the span is only a GPU-address-space object. */
+int bnr_va_span_alloc(bnr_device *device,uint64_t bytes,uint64_t alignment,
+                      bnr_va_span **span,bnr_error *error);
+int bnr_bo_alloc_in_span(bnr_va_span *span,uint64_t offset,uint64_t bytes,uint64_t alignment,
+                         enum bnr_domain domain,enum bnr_usage usage,
+                         bnr_bo **buffer,bnr_error *error);
+int bnr_va_span_free(bnr_va_span *span,bnr_error *error);
+uint64_t bnr_va_span_size(const bnr_va_span *span);
+size_t bnr_va_span_bo_count(const bnr_va_span *span);
+bnr_bo *bnr_va_span_bo_at(const bnr_va_span *span,size_t index);
+/* Bind only fully mapped extents; reserved holes never count as model bytes. */
+int bnr_va_span_address(const bnr_va_span *span,uint64_t offset,uint64_t bytes,
+                        uint64_t *gpu_va,bnr_error *error);
+int bnr_va_span_resources(const bnr_va_span *span,uint64_t offset,uint64_t bytes,
+                          bnr_bo *const *resources,size_t resource_count,bnr_error *error);
 int bnr_bo_free(bnr_bo *buffer, bnr_error *error);
 int bnr_bo_address(const bnr_bo *buffer, uint64_t offset, uint64_t bytes,
                    uint64_t *gpu_va, bnr_error *error);

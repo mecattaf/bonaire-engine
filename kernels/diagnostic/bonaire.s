@@ -185,19 +185,31 @@ checksum_u32:                           ; @checksum_u32
 	s_mov_b32 s11, 0x100f000
 	s_mov_b32 s10, 0
 	s_mov_b64 s[8:9], s[0:1]
+	s_mov_b32 s0, 0x7feb352d
+	s_mov_b32 s1, 0x846ca68b
 	v_mov_b32_e32 v3, 0
-	v_mov_b32_e32 v4, v2
+	v_mov_b32_e32 v4, 0
 .LBB2_2:                                ; =>This Inner Loop Header: Depth=1
 	v_lshl_b64 v[6:7], v[1:2], 2
-	v_xor_b32_e32 v4, v5, v4
 	buffer_load_dword v6, v[6:7], s[8:11], 0 addr64
+	v_sub_i32_e32 v7, vcc, 0, v1
 	v_add_i32_e32 v1, vcc, 0x4000, v1
-	v_add_i32_e32 v5, vcc, 0xf29ac000, v5
 	v_cmp_le_u32_e32 vcc, s7, v1
 	s_or_b64 s[12:13], vcc, s[12:13]
 	s_waitcnt vmcnt(0)
+	v_xor_b32_e32 v6, v6, v5
+	v_lshrrev_b32_e32 v8, 16, v6
+	v_xor_b32_e32 v6, v8, v6
+	v_mul_lo_u32 v6, v6, s0
+	v_add_i32_e32 v5, vcc, 0xf29ac000, v5
+	v_lshrrev_b32_e32 v8, 15, v6
+	v_xor_b32_e32 v6, v8, v6
+	v_mul_lo_u32 v6, v6, s1
+	v_lshrrev_b32_e32 v8, 16, v6
+	v_xor_b32_e32 v6, v8, v6
 	v_add_i32_e32 v3, vcc, v6, v3
-	v_xor_b32_e32 v4, v4, v6
+	v_alignbit_b32 v6, v6, v6, v7
+	v_xor_b32_e32 v4, v6, v4
 	s_andn2_b64 exec, exec, s[12:13]
 	s_cbranch_execnz .LBB2_2
 ; %bb.3:
@@ -379,7 +391,7 @@ checksum_u32:                           ; @checksum_u32
 		.amdhsa_system_sgpr_workgroup_id_z 0
 		.amdhsa_system_sgpr_workgroup_info 0
 		.amdhsa_system_vgpr_workitem_id 0
-		.amdhsa_next_free_vgpr 8
+		.amdhsa_next_free_vgpr 9
 		.amdhsa_next_free_sgpr 14
 		.amdhsa_reserve_vcc 1
 		.amdhsa_reserve_flat_scratch 0
@@ -401,7 +413,7 @@ checksum_u32:                           ; @checksum_u32
 .Lfunc_end2:
 	.size	checksum_u32, .Lfunc_end2-checksum_u32
                                         ; -- End function
-	.set checksum_u32.num_vgpr, 8
+	.set checksum_u32.num_vgpr, 9
 	.set checksum_u32.num_agpr, 0
 	.set checksum_u32.numbered_sgpr, 14
 	.set checksum_u32.private_seg_size, 0
@@ -412,18 +424,18 @@ checksum_u32:                           ; @checksum_u32
 	.set checksum_u32.has_indirect_call, 0
 	.section	.AMDGPU.csdata,"",@progbits
 ; Kernel info:
-; codeLenInByte = 876
+; codeLenInByte = 944
 ; TotalNumSgprs: 16
-; NumVgprs: 8
+; NumVgprs: 9
 ; ScratchSize: 0
 ; MemoryBound: 0
 ; FloatMode: 192
 ; IeeeMode: 1
 ; LDSByteSize: 2048 bytes/workgroup (compile time only)
 ; SGPRBlocks: 1
-; VGPRBlocks: 1
+; VGPRBlocks: 2
 ; NumSGPRsForWavesPerEU: 16
-; NumVGPRsForWavesPerEU: 8
+; NumVGPRsForWavesPerEU: 9
 ; Occupancy: 10
 ; WaveLimiterHint : 0
 ; COMPUTE_PGM_RSRC2:SCRATCH_EN: 0
@@ -445,36 +457,48 @@ __clang_ocl_kern_imp_checksum_u32:      ; @__clang_ocl_kern_imp_checksum_u32
 	v_and_b32_e32 v7, 0x3ff, v31
 	v_or_b32_e32 v5, s4, v7
 	v_cmp_lt_u32_e32 vcc, v5, v4
-	v_mov_b32_e32 v8, 0
 	v_mov_b32_e32 v9, 0
+	v_mov_b32_e32 v8, 0
 	s_and_saveexec_b64 s[8:9], vcc
 	s_cbranch_execz .LBB3_4
 ; %bb.1:
 	s_mov_b32 s4, 0x7a143595
 	v_mul_lo_u32 v8, v7, s4
 	s_mul_i32 s4, s12, 0xebca6b00
-	v_mov_b32_e32 v6, 0
 	s_mov_b32 s6, 0
+	v_mov_b32_e32 v6, 0
 	v_sub_i32_e32 v10, vcc, s4, v8
 	s_mov_b64 s[10:11], 0
 	s_mov_b32 s7, 0x100f000
 	s_mov_b32 s4, s6
 	s_mov_b32 s5, s6
+	s_mov_b32 s13, 0x7feb352d
+	s_mov_b32 s14, 0x846ca68b
+	v_mov_b32_e32 v9, 0
 	v_mov_b32_e32 v8, 0
-	v_mov_b32_e32 v9, v6
 .LBB3_2:                                ; =>This Inner Loop Header: Depth=1
 	v_lshl_b64 v[11:12], v[5:6], 2
-	v_xor_b32_e32 v9, v10, v9
 	v_add_i32_e32 v11, vcc, v0, v11
 	v_addc_u32_e32 v12, vcc, v1, v12, vcc
 	buffer_load_dword v11, v[11:12], s[4:7], 0 addr64
+	v_sub_i32_e32 v12, vcc, 0, v5
 	v_add_i32_e32 v5, vcc, 0x4000, v5
-	v_add_i32_e32 v10, vcc, 0xf29ac000, v10
 	v_cmp_ge_u32_e32 vcc, v5, v4
 	s_or_b64 s[10:11], vcc, s[10:11]
 	s_waitcnt vmcnt(0)
-	v_add_i32_e32 v8, vcc, v11, v8
-	v_xor_b32_e32 v9, v9, v11
+	v_xor_b32_e32 v11, v11, v10
+	v_lshrrev_b32_e32 v13, 16, v11
+	v_xor_b32_e32 v11, v13, v11
+	v_mul_lo_u32 v11, v11, s13
+	v_add_i32_e32 v10, vcc, 0xf29ac000, v10
+	v_lshrrev_b32_e32 v13, 15, v11
+	v_xor_b32_e32 v11, v13, v11
+	v_mul_lo_u32 v11, v11, s14
+	v_lshrrev_b32_e32 v13, 16, v11
+	v_xor_b32_e32 v11, v13, v11
+	v_add_i32_e32 v9, vcc, v11, v9
+	v_alignbit_b32 v11, v11, v11, v12
+	v_xor_b32_e32 v8, v11, v8
 	s_andn2_b64 exec, exec, s[10:11]
 	s_cbranch_execnz .LBB3_2
 ; %bb.3:
@@ -486,10 +510,10 @@ __clang_ocl_kern_imp_checksum_u32:      ; @__clang_ocl_kern_imp_checksum_u32
 	s_movk_i32 s4, 0x80
 	s_mov_b32 m0, -1
 	v_cmp_gt_u32_e32 vcc, s4, v7
-	ds_write_b32 v0, v8
+	ds_write_b32 v0, v9
 	s_waitcnt lgkmcnt(0)
 	s_trap 2
-	ds_write_b32 v0, v9
+	ds_write_b32 v0, v8
 	s_waitcnt lgkmcnt(0)
 	s_barrier
 	s_and_saveexec_b64 s[4:5], vcc
@@ -658,7 +682,7 @@ __clang_ocl_kern_imp_checksum_u32:      ; @__clang_ocl_kern_imp_checksum_u32
 	.set __clang_ocl_kern_imp_checksum_u32.has_indirect_call, 0
 	.section	.AMDGPU.csdata,"",@progbits
 ; Function info:
-; codeLenInByte = 932
+; codeLenInByte = 1000
 ; TotalNumSgprs: 34
 ; NumVgprs: 32
 ; ScratchSize: 0
@@ -1323,7 +1347,7 @@ amdhsa.kernels:
     .symbol:         checksum_u32.kd
     .uniform_work_group_size: 1
     .uses_dynamic_stack: false
-    .vgpr_count:     8
+    .vgpr_count:     9
     .vgpr_spill_count: 0
     .wavefront_size: 64
   - .args:

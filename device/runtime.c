@@ -32,7 +32,7 @@ int bnr_check_ledger(const bnr_caps *c,const bnr_gate *g,bnr_error *e) {
 }
 const bnr_caps *bnr_device_caps(const bnr_device *d) { return d?&d->caps:NULL; }
 int bnr_device_set_gate(bnr_device *d,const bnr_gate *g,bnr_error *e) {
-    if (!d || d->fence_count || d->bo_count)
+    if (!d || d->fence_count || d->bo_count || d->span_count)
         return bnr_error_set(e,BNR_INFRA,EBUSY,"set ledger before allocating resources");
     int rc=bnr_check_ledger(&d->caps,g,e); if (rc) return rc;
     if (!g->lease_check) return bnr_error_set(e,BNR_GOVERNOR_STOP,0,"submission lease callback is required");
@@ -50,7 +50,7 @@ int bnr_device_open(const char *node,const bnr_gate *g,bnr_device **out,bnr_erro
 }
 int bnr_device_close(bnr_device *d,bnr_error *e) {
     if (!d) return BNR_OK;
-    if (d->bo_count || d->fence_count)
+    if (d->bo_count || d->fence_count || d->span_count)
         return bnr_error_set(e,BNR_INFRA,EBUSY,"device still owns buffers or fences");
     d->ops->close(d->backend); free(d); return BNR_OK;
 }
@@ -68,8 +68,9 @@ void bnr_cpu_read_begin(void) {
     atomic_thread_fence(memory_order_seq_cst);
 #endif
 }
-int bnr_bo_alloc(bnr_device *d,uint64_t bytes,uint64_t alignment,
-                 enum bnr_domain domain,enum bnr_usage usage,bnr_bo **out,bnr_error *e) {
+static int bo_alloc_at(bnr_device *d,bnr_va_span *span,uint64_t span_offset,
+                       uint64_t bytes,uint64_t alignment,
+                       enum bnr_domain domain,enum bnr_usage usage,bnr_bo **out,bnr_error *e) {
     if (!d || !out || !bytes || bytes>MAX_BO || !power2(alignment) ||
         alignment>MAX_BO || domain<BNR_GTT_USWC || domain>BNR_GTT_CACHED ||
         usage<BNR_WEIGHTS || usage>BNR_READBACK)
@@ -82,6 +83,17 @@ int bnr_bo_alloc(bnr_device *d,uint64_t bytes,uint64_t alignment,
         return bnr_error_set(e,BNR_GATE_FAILED,0,"readback requires cached GTT");
     if (alignment<4096) alignment=4096;
     bytes=align_up(bytes,4096);
+    if (span) {
+        if (span->device!=d || !span->va_handle || span_offset>span->size || bytes>span->size-span_offset ||
+            ((span->gpu_va+span_offset)&(alignment-1)))
+            return bnr_error_set(e,BNR_GATE_FAILED,ERANGE,"BO extent/alignment is outside reserved GPU VA span");
+        for (bnr_bo *other=span->children;other;) {
+            struct bnr_bo_private *op=other->private_data;
+            if (span_offset<op->span_offset+other->size && op->span_offset<span_offset+bytes)
+                return bnr_error_set(e,BNR_GATE_FAILED,EINVAL,"BO extents overlap inside GPU VA span");
+            other=op->span_next;
+        }
+    }
     if (d->gated && (d->allocated_bytes>d->gate.package_bytes ||
         bytes>d->gate.package_bytes-d->allocated_bytes ||
         d->allocated_bytes>d->gate.memtotal_bytes-d->gate.os_reserve_bytes ||
@@ -101,7 +113,8 @@ int bnr_bo_alloc(bnr_device *d,uint64_t bytes,uint64_t alignment,
     if (rc) goto fail;
     rc=d->ops->cpu_map(p->handle,&b->cpu); if (rc) goto fail;
     p->cpu_mapped=true;
-    rc=d->ops->va_alloc(d->backend,bytes,alignment,&b->gpu_va,&p->va_handle); if (rc) goto fail;
+    if (span) b->gpu_va=span->gpu_va+span_offset;
+    else { rc=d->ops->va_alloc(d->backend,bytes,alignment,&b->gpu_va,&p->va_handle); if (rc) goto fail; }
     rc=d->ops->va_map(p->handle,bytes,b->gpu_va); if (rc) goto fail;
     p->gpu_mapped=true;
     if (!b->gpu_va || b->gpu_va>=(UINT64_C(1)<<48) || (b->gpu_va&(alignment-1))) {
@@ -109,6 +122,7 @@ int bnr_bo_alloc(bnr_device *d,uint64_t bytes,uint64_t alignment,
     }
     d->allocated_bytes+=bytes; d->bo_count++;
     if (domain==BNR_VRAM) d->vram_bytes+=bytes; else d->gtt_bytes+=bytes;
+    if (span) { p->span=span; p->span_offset=span_offset; p->span_next=span->children; span->children=b; span->bo_count++; }
     *out=b; return BNR_OK;
 fail:
     {
@@ -125,6 +139,77 @@ fail:
     }
     free(p); free(b);
     return bnr_error_set(e,BNR_INFRA,rc,"BO allocation/map failed (%d)",rc);
+}
+int bnr_bo_alloc(bnr_device *d,uint64_t bytes,uint64_t alignment,
+                 enum bnr_domain domain,enum bnr_usage usage,bnr_bo **out,bnr_error *e) {
+    return bo_alloc_at(d,NULL,0,bytes,alignment,domain,usage,out,e);
+}
+int bnr_va_span_alloc(bnr_device *d,uint64_t bytes,uint64_t alignment,bnr_va_span **out,bnr_error *e) {
+    if (!d || !out || !bytes || bytes>(UINT64_C(1)<<40) || !power2(alignment) || alignment>MAX_BO)
+        return bnr_error_set(e,BNR_GATE_FAILED,EINVAL,"invalid GPU VA span size/alignment");
+    *out=NULL;
+    if (d->poisoned) return bnr_error_set(e,BNR_INFRA,EIO,"device poisoned; cannot reserve GPU VA span");
+    if (alignment<4096) alignment=4096;
+    bytes=align_up(bytes,4096);
+    bnr_va_span *span=calloc(1,sizeof(*span));
+    if (!span) return bnr_error_set(e,BNR_INFRA,ENOMEM,"allocating GPU VA span state");
+    span->device=d; span->size=bytes;
+    int rc=d->ops->va_alloc(d->backend,bytes,alignment,&span->gpu_va,&span->va_handle);
+    if (!rc && (!span->gpu_va || (span->gpu_va&(alignment-1)) || span->gpu_va>=(UINT64_C(1)<<48) || bytes>(UINT64_C(1)<<48)-span->gpu_va)) rc=-ERANGE;
+    if (rc) {
+        int cleanup=span->va_handle?d->ops->va_free(span->va_handle):0;
+        if (cleanup) d->poisoned=true;
+        free(span);
+        return bnr_error_set(e,BNR_INFRA,cleanup?cleanup:rc,"GPU VA span reservation failed (%d), cleanup (%d)",rc,cleanup);
+    }
+    d->span_count++;*out=span;return BNR_OK;
+}
+int bnr_bo_alloc_in_span(bnr_va_span *span,uint64_t offset,uint64_t bytes,uint64_t alignment,
+                         enum bnr_domain domain,enum bnr_usage usage,bnr_bo **out,bnr_error *e) {
+    if (!span) return bnr_error_set(e,BNR_GATE_FAILED,EINVAL,"GPU VA span is required");
+    return bo_alloc_at(span->device,span,offset,bytes,alignment,domain,usage,out,e);
+}
+int bnr_va_span_free(bnr_va_span *span,bnr_error *e) {
+    if (!span) return BNR_OK;
+    if (!span->device || !span->va_handle) return bnr_error_set(e,BNR_INFRA,EINVAL,"invalid GPU VA span");
+    if (span->bo_count || span->children) return bnr_error_set(e,BNR_INFRA,EBUSY,"GPU VA span still owns live BO mappings");
+    int rc=span->device->ops->va_free(span->va_handle);
+    if (rc) {span->device->poisoned=true;return bnr_error_set(e,BNR_INFRA,rc,"GPU VA span free failed; reservation retained");}
+    span->device->span_count--;free(span);return BNR_OK;
+}
+uint64_t bnr_va_span_size(const bnr_va_span *span) {return span?span->size:0;}
+size_t bnr_va_span_bo_count(const bnr_va_span *span) {return span?span->bo_count:0;}
+bnr_bo *bnr_va_span_bo_at(const bnr_va_span *span,size_t index) {
+    if (!span) return NULL;
+    for (bnr_bo *b=span->children;b;) {if (!index--) return b;b=((struct bnr_bo_private*)b->private_data)->span_next;}
+    return NULL;
+}
+static bnr_bo *span_covering(const bnr_va_span *span,uint64_t offset) {
+    for (bnr_bo *b=span->children;b;) {struct bnr_bo_private *p=b->private_data;
+        if (p->gpu_mapped && offset>=p->span_offset && offset-p->span_offset<b->size) return b;
+        b=p->span_next;
+    }return NULL;
+}
+int bnr_va_span_address(const bnr_va_span *span,uint64_t offset,uint64_t bytes,uint64_t *address,bnr_error *e) {
+    if (!span || !address || !bytes || offset>span->size || bytes>span->size-offset)
+        return bnr_error_set(e,BNR_GATE_FAILED,ERANGE,"binding extent is outside GPU VA span");
+    uint64_t current=offset,end=offset+bytes;
+    while (current<end) {bnr_bo *b=span_covering(span,current);
+        if (!b) return bnr_error_set(e,BNR_GATE_FAILED,ERANGE,"binding extent crosses an unmapped GPU VA hole");
+        struct bnr_bo_private *p=b->private_data;uint64_t stop=p->span_offset+b->size;current=stop<end?stop:end;
+    }
+    *address=span->gpu_va+offset;return BNR_OK;
+}
+int bnr_va_span_resources(const bnr_va_span *span,uint64_t offset,uint64_t bytes,
+                          bnr_bo *const *resources,size_t count,bnr_error *e) {
+    uint64_t address;int rc=bnr_va_span_address(span,offset,bytes,&address,e);if (rc) return rc;
+    if (!resources) return bnr_error_set(e,BNR_GATE_FAILED,EINVAL,"GPU VA span requires backing resources");
+    uint64_t current=offset,end=offset+bytes;
+    while (current<end) {bnr_bo *b=span_covering(span,current);bool found=false;
+        for (size_t i=0;i<count;i++) if (resources[i]==b) {found=true;break;}
+        if (!found) return bnr_error_set(e,BNR_GATE_FAILED,EINVAL,"GPU VA span backing BO missing from submission resources");
+        struct bnr_bo_private *p=b->private_data;uint64_t stop=p->span_offset+b->size;current=stop<end?stop:end;
+    }return BNR_OK;
 }
 int bnr_bo_free(bnr_bo *b,bnr_error *e) {
     if (!b) return BNR_OK;
@@ -152,6 +237,12 @@ int bnr_bo_free(bnr_bo *b,bnr_error *e) {
     if (rc) { d->poisoned=true; return bnr_error_set(e,BNR_INFRA,rc,"freeing BO failed; device retained"); }
     d->allocated_bytes-=b->size; d->bo_count--;
     if (b->domain==BNR_VRAM) d->vram_bytes-=b->size; else d->gtt_bytes-=b->size;
+    if (p->span) {
+        bnr_bo **link=&p->span->children;
+        while (*link && *link!=b) link=&((struct bnr_bo_private*)(*link)->private_data)->span_next;
+        if (*link==b) *link=p->span_next;
+        p->span->bo_count--;
+    }
     free(p); free(b); return BNR_OK;
 }
 int bnr_bo_address(const bnr_bo *b,uint64_t offset,uint64_t bytes,uint64_t *va,bnr_error *e) {

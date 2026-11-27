@@ -42,13 +42,13 @@ class DiagnosticIntegration(unittest.TestCase):
     def test_unimplemented_probe_is_explicit_and_existing_run_is_preserved(self):
         with tempfile.TemporaryDirectory(prefix="bnr-diag-unsupported-") as directory:
             out = Path(directory) / "run"
-            run = subprocess.run([DIAG, "clocks", "--out", str(out)], capture_output=True)
+            run = subprocess.run([DIAG, "reset", "--out", str(out)], capture_output=True)
             self.assertEqual(run.returncode, 30)
             before = (out / "run.json").read_bytes()
             record = json.loads(before)
             results.validate_run(record)
             self.assertEqual(record["gate_verdict"], "unsupported")
-            run = subprocess.run([DIAG, "clocks", "--out", str(out)], capture_output=True)
+            run = subprocess.run([DIAG, "reset", "--out", str(out)], capture_output=True)
             self.assertEqual(run.returncode, 20)
             self.assertEqual((out / "run.json").read_bytes(), before)
     def test_governor_fake_sysfs_and_explicit_revocation(self):

@@ -11,9 +11,9 @@
 
 struct mock { bnr_mock_stats stats; unsigned fail_at; int failure;
     uint64_t next_va,sequence; bool complete; uint32_t reset,hangs;
-    uint32_t *last_ib; size_t last_dw; };
-struct mock_bo { struct mock *owner; void *cpu; uint64_t size; bool mapped,gpu_mapped; };
-struct mock_va { struct mock *owner; };
+    uint32_t *last_ib; size_t last_dw; struct mock_bo *bos;struct mock_va *vas; };
+struct mock_bo { struct mock *owner; void *cpu; uint64_t size,gpu_va; bool mapped,gpu_mapped; struct mock_bo *next; };
+struct mock_va { struct mock *owner; uint64_t address,size;struct mock_va *next; };
 static int operation(struct mock *m) {
     m->stats.operations++;
     return m->fail_at && m->stats.operations==m->fail_at?-m->failure:0;
@@ -24,7 +24,7 @@ static int alloc_bo(void *opaque,uint64_t bytes,uint64_t alignment,enum bnr_doma
     struct mock_bo *b=calloc(1,sizeof(*b)); if (!b) return -ENOMEM;
     rc=posix_memalign(&b->cpu,(size_t)alignment,(size_t)bytes);
     if (rc) { free(b); return -rc; }
-    memset(b->cpu,0,(size_t)bytes); b->size=bytes; b->owner=m; m->stats.live_bos++; *out=b; return 0;
+    memset(b->cpu,0,(size_t)bytes); b->size=bytes; b->owner=m;b->next=m->bos;m->bos=b;m->stats.live_bos++; *out=b; return 0;
 }
 static int map_bo(void *opaque,void **out) {
     struct mock_bo *b=opaque; int rc=operation(b->owner); if (rc) return rc;
@@ -40,27 +40,41 @@ static int alloc_va(void *opaque,uint64_t bytes,uint64_t alignment,uint64_t *add
     struct mock *m=opaque; int rc=operation(m); if (rc) return rc;
     struct mock_va *v=calloc(1,sizeof(*v)); if (!v) return -ENOMEM;
     v->owner=m; m->next_va=(m->next_va+alignment-1)&~(alignment-1);
-    *address=m->next_va; m->next_va+=bytes; m->stats.live_vas++; *out=v; return 0;
+    *address=m->next_va;v->address=*address;v->size=bytes;v->next=m->vas;m->vas=v;
+    m->next_va+=bytes; m->stats.live_vas++; *out=v; return 0;
 }
 static int map_va(void *opaque,uint64_t bytes,uint64_t address) {
-    (void)bytes; (void)address; struct mock_bo *b=opaque;
+    struct mock_bo *b=opaque;
     int rc=operation(b->owner); if (rc) return rc;
     if (b->gpu_mapped) return -EBUSY;
-    b->gpu_mapped=true; b->owner->stats.live_gpu_maps++; return 0;
+    if (bytes!=b->size || (address&4095)) return -EINVAL;
+    bool reserved=false;
+    for(struct mock_va *v=b->owner->vas;v;v=v->next)
+        if(address>=v->address && address-v->address<=v->size && bytes<=v->size-(address-v->address)){reserved=true;break;}
+    if(!reserved)return -ERANGE;
+    for(struct mock_bo *other=b->owner->bos;other;other=other->next)
+        if(other->gpu_mapped && address<other->gpu_va+other->size && other->gpu_va<address+bytes)return -EINVAL;
+    b->gpu_va=address;b->gpu_mapped=true; b->owner->stats.live_gpu_maps++; return 0;
 }
 static int unmap_va(void *opaque,uint64_t bytes,uint64_t address) {
-    (void)bytes; (void)address; struct mock_bo *b=opaque;
+    struct mock_bo *b=opaque;
     int rc=operation(b->owner); if (rc) return rc;
-    if (!b->gpu_mapped) return -EINVAL;
+    if (!b->gpu_mapped || bytes!=b->size || address!=b->gpu_va) return -EINVAL;
     b->gpu_mapped=false; b->owner->stats.live_gpu_maps--; return 0;
 }
 static int free_va(void *opaque) {
     struct mock_va *v=opaque; int rc=operation(v->owner); if (rc) return rc;
+    for(struct mock_bo *b=v->owner->bos;b;b=b->next)
+        if(b->gpu_mapped && b->gpu_va<v->address+v->size && v->address<b->gpu_va+b->size)return -EBUSY;
+    struct mock_va **link=&v->owner->vas;while(*link&&*link!=v)link=&(*link)->next;
+    if(*link!=v)return -EINVAL;*link=v->next;
     v->owner->stats.live_vas--; free(v); return 0;
 }
 static int free_bo(void *opaque) {
     struct mock_bo *b=opaque; int rc=operation(b->owner); if (rc) return rc;
     if (b->mapped || b->gpu_mapped) return -EBUSY;
+    struct mock_bo **link=&b->owner->bos;while(*link&&*link!=b)link=&(*link)->next;
+    if(*link!=b)return -EINVAL;*link=b->next;
     b->owner->stats.live_bos--; free(b->cpu); free(b); return 0;
 }
 static int submit(void *opaque,void *ib,uint64_t address,uint32_t dw,void *const *handles,size_t count,uint64_t *sequence) {

@@ -1,8 +1,14 @@
 # Bonaire engine
 
-A hardware-specific Linux amdgpu runtime and model-package toolchain for PS4 Bonaire (gfx704). Garlic upstream is the primary kernel and numerical reference; the implementation re-expresses its scheduling on an explicit BO/GPU-VA/GFX-ring boundary.
+A Linux amdgpu runtime and offline model-extension toolchain for the original
+2013 PS4's Liverpool GPU, using Bonaire/gfx704 kernels. Garlic upstream is
+the primary kernel and numerical reference; the implementation expresses
+its scheduling on an explicit BO/GPU-VA/GFX-ring boundary.
 
-The target is standalone Garlic-equivalent inference on Linux, bypassing Orbis. Gufo and FastFlowLM supply selected reference ideas; neither is a required host, server or plugin framework. Prepared Hugging Face packages target Bonaire's own runtime contract.
+The target is standalone Garlic-equivalent inference on Linux, bypassing
+Orbis. The [extension catalogue](docs/EXTENSIONS.md) follows Gufo's pinned
+source, component and contribution contracts while retaining Bonaire's own
+constrained runtime. Gufo and FastFlowLM are references, not required hosts.
 
 The first package is the unchanged Garlic Qwen3.5-9B control. Published-precision Ternary-Bonsai-2-9B, Ornith-1.5-9B and Bonsai 2.5 27B follow in gate order. Every model runs whole on one console.
 
@@ -10,12 +16,43 @@ This repository is under implementation. No console qualification has been perfo
 
 Source, tests, donor provenance, numerical receipts and the adaptation map live in this public repository. Compiled diagnostic drops and exact laboratory binaries are preserved as release assets. Incomplete preparation work is public on Hugging Face; runnable model packages remain gated. Weights stay outside this Git repository.
 
-The [initial lab preview release](https://github.com/mecattaf/bonaire-engine/releases/tag/lab-preview-2026-11-27) preserves compiled drops, source and checksums. It is unqualified on PS4 and is not a complete model-inference release.
+The [original-console diagnostic preview](https://github.com/mecattaf/bonaire-engine/releases/tag/lab-preview-original-2013-2026-12-04)
+contains the hardened host tools and source. Its console gates remain open.
+The [initial November release](https://github.com/mecattaf/bonaire-engine/releases/tag/lab-preview-2026-11-27)
+remains preserved with its original identities.
 
-Start with [package formats and current outputs](docs/PACKAGES.md),
+Start with the [two-phase original-console arrival plan](docs/operations/original-2013-arrival.md),
+[supervised headless run card](qualification/run-cards/original-2013-headless.md),
+[extension guide](docs/EXTENSIONS.md),
+[Gufo automation lessons](docs/GUFO-AUTOMATION.md),
+[package formats and current outputs](docs/PACKAGES.md),
 [recovery instructions](docs/RECOVERY.md), the
 [pinned public artifact catalog](preservation/catalog.json) and the
 [archived research context](docs/research/README.md).
+
+Nine variants now have actual reversible prepared weights. Eight are public
+across the five families below; all 114 remote files were independently
+downloaded and all eight original GGUFs reconstructed exactly. These are
+offline preparation artifacts with inference disabled. Ornith's local
+preparation passed, but its weight publication is held for licence material.
+[Immutable revisions and recovery receipts](preservation/prepared-2026-12-04/README.md).
+
+| Prepared family | Published variants |
+|---|---|
+| [Bonsai 2 2B](https://huggingface.co/mecattaf/Ternary-Bonsai-2-2B-Bonaire-Prepared) | PTQ1_0, PQ2_0; tied head and block-512 conventions have separate proofs |
+| [Bonsai 2 9B](https://huggingface.co/mecattaf/Ternary-Bonsai-2-9B-Bonaire-Prepared) | PTQ1_0, PQ2_0 |
+| [Bonsai 2.5 27B](https://huggingface.co/mecattaf/Ternary-Bonsai-2.5-27B-Bonaire-Prepared) | PTQ1_0, PQ2_0; no console-fit claim |
+| [Maple Preview](https://huggingface.co/mecattaf/Maple-Preview-Bonaire-Prepared) | TQ1_0 / Q4_K head; full native bundle remains blocked |
+| [Qwen3 0.6B](https://huggingface.co/mecattaf/Qwen3-0.6B-Bonaire-Prepared) | Q8_0 |
+
+The [model roadmap](docs/MODEL-ROADMAP.md) defines the remaining graph and
+frontend work. [Contributing](CONTRIBUTING.md) explains the source/receipt
+binding and the separate hosted versus attended-console review path.
+The [shared exact text component](preservation/text-components-2026-12-04/README.md)
+is also published and fully recovered, with native CPU frontend evidence.
+For arrival, use the [one-page checklist](docs/operations/ARRIVAL-CHECKLIST.md)
+alongside the full two-phase guide.
+The older no-weight preservation previews remain unchanged:
 
 | Preparation preview | Current scope |
 | --- | --- |

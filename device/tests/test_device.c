@@ -151,6 +151,23 @@ static void submission_lifetimes(void) {
     CHECK(bnr_wait(d,&f,1000000,&e)==0); CHECK(bnr_fence_release(d,&f,&e)==0);
     clean(d,buffers,3);
 }
+static int expires_during_preparation(void *opaque) {
+    unsigned *checks=opaque;
+    return ++*checks>=2 ? 40 : 0;
+}
+static void lease_revoked_before_driver_submit(void) {
+    unsigned checks=0;
+    bnr_gate g=gate(); g.lease_check=expires_during_preparation; g.lease_userdata=&checks;
+    bnr_device *d=NULL; bnr_error e={0};
+    CHECK(bnr_mock_open(NULL,&g,&d,&e)==0);
+    bnr_bo *buffers[]={bo(d,BNR_CODE),bo(d,BNR_KERNARGS),bo(d,BNR_READBACK)};
+    uint32_t words[256]; bnr_pm4 ib=make_ib(words,256,buffers); bnr_fence f={0};
+    CHECK(bnr_submit(d,&ib,buffers,3,1,1,&f,&e)==40);
+    CHECK(checks==2 && !f.private_data && !f.sequence);
+    bnr_mock_stats s={0}; CHECK(bnr_mock_get_stats(d,&s)==0);
+    CHECK(!s.submissions && s.live_bos==3 && s.live_gpu_maps==3);
+    clean(d,buffers,3);
+}
 static void failed_submit_and_timeout(void) {
     bnr_device *d=open_mock(); bnr_bo *buffers[]={bo(d,BNR_CODE),bo(d,BNR_KERNARGS),bo(d,BNR_READBACK)};
     uint32_t words[256]; bnr_pm4 ib=make_ib(words,256,buffers); bnr_error e={0}; bnr_fence f={0};
@@ -189,7 +206,8 @@ static void stream_binding_rejections(void) {
 }
 int main(void) {
     packet_golden(); packet_rejections(); allocation_failures(); ledger_and_bindings();
-    submission_lifetimes(); failed_submit_and_timeout(); reset_evidence(); stream_binding_rejections();
+    submission_lifetimes(); lease_revoked_before_driver_submit(); failed_submit_and_timeout();
+    reset_evidence(); stream_binding_rejections();
     puts("PASS device PM4 golden packets, ABI/bounds, allocation rollback, ledger, lease, fence retention and reset evidence (CPU mock only)");
     return 0;
 }

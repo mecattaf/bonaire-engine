@@ -16,7 +16,8 @@
 int main(void) {
     bnr_governor g;
     bnr_governor_init(&g, 75);
-    bnr_telemetry t = {.now = 1, .ps4_c = 65, .k10_c = 67, .ps4_valid = true, .k10_valid = true};
+    bnr_telemetry t = {.now = 1, .ps4_c = 65, .k10_c = 67, .ps4_valid = true, .k10_valid = true,
+                       .fan_setpoint_c = 75, .fan_setpoint_valid = true};
     CHECK(bnr_governor_step(&g, &t).level == 0);
     t.now = 2;
     t.k10_c = 72;
@@ -59,6 +60,34 @@ int main(void) {
     CHECK(bnr_governor_step(&g, &t).level == 3);
     t.now = 150;
     CHECK(bnr_governor_step(&g, &t).level == 4);
+    bnr_governor_init(&g, 75);
+    t.now = 170;
+    t.fan_setpoint_valid = false;
+    CHECK(!bnr_governor_step(&g, &t).submissions_allowed && g.level == 4);
+    t.now = 171;
+    t.fan_setpoint_valid = true;
+    CHECK(bnr_governor_step(&g, &t).level == 4);
+    bnr_governor_init(&g, 75);
+    t.fan_setpoint_c = 80;
+    CHECK(bnr_governor_step(&g, &t).level == 4);
+    bnr_governor_init(&g, 75);
+    t.fan_setpoint_c = NAN;
+    CHECK(bnr_governor_step(&g, &t).level == 4);
+    bnr_governor_init(&g, 75);
+    t.fan_setpoint_c = 75;
+    CHECK(bnr_governor_step(&g, &t).level == 0);
+    bnr_governor_init(&g, 75);
+    g.ps4_offset_c = NAN;
+    CHECK(!bnr_governor_step(&g, &t).submissions_allowed);
+    g.k10_offset_c = NAN;
+    t.now += 1;
+    CHECK(!bnr_governor_step(&g, &t).submissions_allowed);
+    bnr_governor_init(&g, 75);
+    g.k10_offset_c = INFINITY;
+    CHECK(!bnr_governor_step(&g, &t).submissions_allowed);
+    bnr_governor_init(&g, 75);
+    g.ps4_offset_c = 100;
+    CHECK(!bnr_governor_step(&g, &t).submissions_allowed);
     bnr_lease l = {
         .boot_id = "1234-abcd", .monotonic_ns = 100, .level = 0, .prefill_chunk_limit = 64};
     CHECK(bnr_lease_validate(&l, "1234-abcd", 110, 20) == 0);

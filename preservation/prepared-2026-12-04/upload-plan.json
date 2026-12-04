@@ -1,0 +1,221 @@
+{
+  "format": "BONAIRE-PREPARED-PUBLICATION-PLAN-1",
+  "recorded_utc": "2026-12-04T12:02:34.612513+00:00",
+  "status": "five-licensed-families-published-and-fully-restored",
+  "target": "ps4-original-2013-liverpool-gfx704",
+  "engine_source": {
+    "repository": "https://github.com/mecattaf/bonaire-engine",
+    "revision": "9c667c96a9fbf13275fc22b2788da8ceb5cc6767",
+    "tool_sources": {
+      "engines/qwen35/conventions.py": "7a11eeeb7da82110068f898f97b7cc13658f42948fb5aaf51b41740860e5b309",
+      "packages/build_descriptor.py": "09e7a40178dec4794677df5fee8ea5eca7b7455fef42aa6107de4417c4fbc045",
+      "packages/build_package.py": "7a70aca5fb0efb9d9b7f8d1c9143a5eac45da364edb0913e207e85e7561db5b3",
+      "packages/gguf_inventory.py": "5553b03b6e06877dfc1fdce654656a033cb416cc863f7a1427d9cd15750a6070",
+      "packages/prepare_weights.py": "37b54f37b2871bd7f37bcfa4a0bf5a28bf23bb1c5aa4676cc8f05057ae84284f",
+      "references/maple_codec.py": "31abaa1b9c73e7b9143501c118e15dd839f91b204c9fe78d009eaf4d32db4755",
+      "references/ptq_codec.py": "329f41c26ef206bd12020655c0d7aaebffeea8ecec149d2d10ebd6990f878a6f",
+      "tools/compile/pkrn.py": "3b99222b779d2273578f097c48723ceec48d82874bf77ba55b265edb9f8b2593"
+    },
+    "tree_digest": "sha256:c3d722e0dff453207f774c3b3f765ca18fdd91a2508fa95ad94d3913bc9c9c18"
+  },
+  "client": {
+    "command": "hf upload",
+    "huggingface_hub_version": "1.10.2",
+    "commit_contract": "upload_folder calls create_commit once in this installed version; this is not a claim about latest main",
+    "credentials_host": "NAS only",
+    "background_scheduling": false
+  },
+  "source_payload_directory_on_compute": "/tmp/bonaire-prepared-dec04-v4",
+  "destinations": [
+    {
+      "family": "bonsai-2b",
+      "repository_id": "mecattaf/Ternary-Bonsai-2-2B-Bonaire-Prepared",
+      "new_repository": true,
+      "package_ids": [
+        "ternary-bonsai-2-2b-ptq",
+        "ternary-bonsai-2-2b-pq2"
+      ],
+      "model_license": "apache-2.0",
+      "publication_state": "published-and-independently-restored",
+      "staging_directory": "/tmp/bonaire-publication-dec04/bonsai-2b",
+      "card": "cards/bonsai-2b.md",
+      "upload_argv": [
+        "hf",
+        "upload",
+        "mecattaf/Ternary-Bonsai-2-2B-Bonaire-Prepared",
+        "/tmp/bonaire-publication-dec04/bonsai-2b",
+        ".",
+        "--repo-type",
+        "model",
+        "--no-private",
+        "--commit-message",
+        "Publish exact reversible Bonaire prepared weights; inference disabled"
+      ],
+      "published_revision": "5b553614eaf042f714d513da700b440c466b1fbf"
+    },
+    {
+      "family": "bonsai-9b",
+      "repository_id": "mecattaf/Ternary-Bonsai-2-9B-Bonaire-Prepared",
+      "new_repository": true,
+      "package_ids": [
+        "ternary-bonsai-2-9b-ptq",
+        "ternary-bonsai-2-9b-pq2"
+      ],
+      "model_license": "apache-2.0",
+      "publication_state": "published-and-independently-restored",
+      "staging_directory": "/tmp/bonaire-publication-dec04/bonsai-9b",
+      "card": "cards/bonsai-9b.md",
+      "upload_argv": [
+        "hf",
+        "upload",
+        "mecattaf/Ternary-Bonsai-2-9B-Bonaire-Prepared",
+        "/tmp/bonaire-publication-dec04/bonsai-9b",
+        ".",
+        "--repo-type",
+        "model",
+        "--no-private",
+        "--commit-message",
+        "Publish exact reversible Bonaire prepared weights; inference disabled"
+      ],
+      "published_revision": "5f31c08a368869c27c6bc1bf6c06a298d5658a16"
+    },
+    {
+      "family": "bonsai-27b",
+      "repository_id": "mecattaf/Ternary-Bonsai-2.5-27B-Bonaire-Prepared",
+      "new_repository": true,
+      "package_ids": [
+        "bonsai-2.5-27b-ptq",
+        "bonsai-2.5-27b-pq2"
+      ],
+      "model_license": "apache-2.0",
+      "publication_state": "published-and-independently-restored",
+      "staging_directory": "/tmp/bonaire-publication-dec04/bonsai-27b",
+      "card": "cards/bonsai-27b.md",
+      "upload_argv": [
+        "hf",
+        "upload",
+        "mecattaf/Ternary-Bonsai-2.5-27B-Bonaire-Prepared",
+        "/tmp/bonaire-publication-dec04/bonsai-27b",
+        ".",
+        "--repo-type",
+        "model",
+        "--no-private",
+        "--commit-message",
+        "Publish exact reversible Bonaire prepared weights; inference disabled"
+      ],
+      "published_revision": "bbc07159537906584b2612565ec026a251f627e6"
+    },
+    {
+      "family": "maple-preview",
+      "repository_id": "mecattaf/Maple-Preview-Bonaire-Prepared",
+      "new_repository": true,
+      "package_ids": [
+        "maple-preview-tq1"
+      ],
+      "model_license": "mit",
+      "publication_state": "published-and-independently-restored",
+      "staging_directory": "/tmp/bonaire-publication-dec04/maple-preview",
+      "card": "cards/maple-preview.md",
+      "upload_argv": [
+        "hf",
+        "upload",
+        "mecattaf/Maple-Preview-Bonaire-Prepared",
+        "/tmp/bonaire-publication-dec04/maple-preview",
+        ".",
+        "--repo-type",
+        "model",
+        "--no-private",
+        "--commit-message",
+        "Publish exact reversible Bonaire prepared weights; inference disabled"
+      ],
+      "published_revision": "7842bb588c2670dc75b6ef3ad6b22935919084a6"
+    },
+    {
+      "family": "qwen3-06b",
+      "repository_id": "mecattaf/Qwen3-0.6B-Bonaire-Prepared",
+      "new_repository": true,
+      "package_ids": [
+        "qwen3-0.6b-q8"
+      ],
+      "model_license": "apache-2.0",
+      "publication_state": "published-and-independently-restored",
+      "staging_directory": "/tmp/bonaire-publication-dec04/qwen3-06b",
+      "card": "cards/qwen3-06b.md",
+      "upload_argv": [
+        "hf",
+        "upload",
+        "mecattaf/Qwen3-0.6B-Bonaire-Prepared",
+        "/tmp/bonaire-publication-dec04/qwen3-06b",
+        ".",
+        "--repo-type",
+        "model",
+        "--no-private",
+        "--commit-message",
+        "Publish exact reversible Bonaire prepared weights; inference disabled"
+      ],
+      "published_revision": "6e44047720c1f058fbde11bcbbc633b5e518b50c"
+    },
+    {
+      "family": "ornith-9b",
+      "repository_id": "mecattaf/Ornith-1.5-9B-Bonaire-Prepared",
+      "new_repository": true,
+      "package_ids": [
+        "ornith-1.5-9b-q4km"
+      ],
+      "model_license": null,
+      "publication_state": "hold-missing-license-material",
+      "staging_directory": "/tmp/bonaire-publication-dec04/ornith-9b",
+      "card": "cards/ornith-9b.md",
+      "upload_argv": null
+    }
+  ],
+  "preserved_previews": [
+    {
+      "repo": "mecattaf/Ternary-Bonsai-2-9B-Bonaire-Preview",
+      "revision": "8e8b4b944eb0d082022409c961e17340f6b01568",
+      "contains_weights": false,
+      "inference_supported": false
+    },
+    {
+      "repo": "mecattaf/Ternary-Bonsai-2.5-27B-Bonaire-Preview",
+      "revision": "482aee53c753dbd825e4880cb2fa6146ee09a031",
+      "contains_weights": false,
+      "inference_supported": false
+    },
+    {
+      "repo": "mecattaf/Ornith-1.5-9B-Bonaire-Preview",
+      "revision": "4b478085a98397be90db4838d3d47b109e498e13",
+      "contains_weights": false,
+      "inference_supported": false
+    }
+  ],
+  "required_preflight": [
+    "Final payload directory selected by model-preparation lane; no in-progress output uploaded",
+    "Manifest and verification hashes match final converter/tool closure at the published engine source commit",
+    "Each payload reconstructs the exact pinned source GGUF and explicitly disables inference",
+    "Standalone model licences and upstream notices retained; Ornith held pending licence material",
+    "Family README and engine-source.json completed; no source-commit placeholder remains",
+    "Root checksums.json hashes every staged file except itself, without symlink paths",
+    "Authenticated hf identity is mecattaf on NAS; no token forwarded to compute",
+    "Exact authenticated hf models info lookup for each destination; unauthenticated401 does not prove a repository is absent",
+    "New repository IDs checked before uploading; no --delete, --every or upload-large-folder"
+  ],
+  "post_upload": [
+    "Record returned immutable Hub commit SHA",
+    "Use hf models info REPO --revision SHA --expand sha,private,cardData,siblings --format json for native read-only inspection; public blob metadata may also be read from /api/models/REPO/revision/SHA?blobs=true",
+    "Verify model-card readiness flags and complete remote file listing at that revision",
+    "Compare remote file sizes and published LFS/Xet SHA256 identities with staged checksums",
+    "Download and independently hash artifacts at the exact revision on compute as feasible; distinguish metadata verification from full re-download",
+    "Record precisely which files were re-downloaded; never infer complete remote restoration from successful upload"
+  ],
+  "source_payload_directory_status": "All nine final v4 receipts frozen in the exact published engine revision",
+  "execution": {
+    "performed_by": "mecattaf",
+    "client_version": "1.10.2",
+    "credentials_remained_on": "NAS",
+    "native_upload_folder_single_commit": true,
+    "existing_previews_modified": false,
+    "ornith_weight_publication_held": true
+  },
+  "initial_draft_audit_performed_external_writes": false
+}

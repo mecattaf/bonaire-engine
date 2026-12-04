@@ -1,0 +1,40 @@
+{
+  "format": "BONAIRE-PS4-AEOLIA-PHY-CANDIDATE-1",
+  "target": "ps4-original-2013-aeolia",
+  "pull_request": "https://github.com/mecattaf/dotfiles/pull/840",
+  "base_revision": "326941685e1fb58938da82341ca357afdb8fc2a7",
+  "actual_build_source_revision": "9676b73a6030fdb54f0e715fb26930a2a6643e3f",
+  "validation_source_revision": "9fca30ecc6393bc04aa7ceb1a1de66e23e68d796",
+  "donor_revision": "20a5b195d3637a07fe2fa272d9c46178c8bb4010",
+  "kernel_release": "7.2.11-psx-ps4-dummy-universal3-aeolia-phy1",
+  "kernel_and_modules": "/nix/store/m5ljm88qc1djgvw1fwsl9bq0ijci6kda-linux-psx-ps4-dummy-universal-aeolia-phy-7.2.11-psx-ps4-dummy-universal3-aeolia-phy1",
+  "image": {
+    "path": "/nix/store/7fm1pf70b01isxjqvbi3djkw1bjd20d1-ps4-dummy-nixos.img/sd-image/ps4-dummy-nixos.img",
+    "nas_mirror": "/tmp/ps4-arrival-20261204/original-aeolia-phy-9676b7.img",
+    "sha256": "3799e9a504d3fc1bcd43cf95c426d7544b0647ffc36553c36d75841870b95554",
+    "bytes": 9920577536,
+    "nas_native_read_only_plan_verified": true
+  },
+  "polling_enabled_by_default": false,
+  "bootargs_enable_polling": false,
+  "existing_irq_mask_rearm_preserved": true,
+  "native_watchdog_polling": true,
+  "new_service_or_daemon": false,
+  "narrow_driver_compile": true,
+  "full_kernel_and_modules_build": true,
+  "generic_pc_usb_root_vm": {
+    "passed": true,
+    "elapsed_seconds": 19.027,
+    "ps4_ethernet_emulated": false
+  },
+  "physical_usb_written": false,
+  "console_qualified": false,
+  "required_before_opt_in": [
+    "Actual Aeolia/MSI/single-port identity and PHY interrupt storm observed",
+    "Use the entire matching kernel/modules/initramfs/root set",
+    "Create separately hashed first-line bootargs adding sky2.aeolia_poll_phy=1 only for this candidate",
+    "Attended cold boot, link down/up, cable reconnect, IRQ deltas and NAS SSH recovery",
+    "Fresh H0-H2 and A1 before further computation"
+  ],
+  "validation_url": "https://github.com/mecattaf/dotfiles/blob/9fca30ecc6393bc04aa7ceb1a1de66e23e68d796/docs/ps4-aeolia-phy-validation.json"
+}

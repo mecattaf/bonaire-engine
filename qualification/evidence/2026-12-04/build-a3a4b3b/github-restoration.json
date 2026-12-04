@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "release_id": 469150766,
+  "url": "https://github.com/mecattaf/bonaire-engine/releases/tag/lab-preview-original-2013-2026-12-04",
+  "author": "mecattaf",
+  "target_revision": "a3a4b3b25dec0d3c18a1cd49a17d09f3de179d59",
+  "prerelease": true,
+  "all_assets_fully_downloaded": true,
+  "files": [
+    {
+      "file": "bonaire-console-a3a4b3b25dec.tar.zst",
+      "bytes": 1681445,
+      "sha256": "bb48c9d06c8df34201070c908f32c06e6ac8ad0eccae13b6844a31a547a1c786",
+      "downloaded_and_verified": true
+    },
+    {
+      "file": "bonaire-console-a3a4b3b25dec.tar.zst.sha256",
+      "bytes": 103,
+      "sha256": "c50164c166342a02857104b761e7fd5899771f02441225d17f8dabde3971f7d6",
+      "downloaded_and_verified": true
+    },
+    {
+      "file": "lab-preview-original-2013-2026-12-04.json",
+      "bytes": 2172,
+      "sha256": "22606e8bdb59f630ab534a2cb8e7e2512f1c5189def9fbcaffe42d91a6b30095",
+      "downloaded_and_verified": true
+    }
+  ],
+  "console_qualified": false
+}

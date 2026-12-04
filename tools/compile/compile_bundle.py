@@ -21,6 +21,8 @@ FLAGS = ['-x', 'cl', '-cl-std=CL1.2', '-cl-no-stdinc', '-target',
 
 
 def interface_for(name):
+    if name == 'ptq_embedding':
+        return 'embedding.gather/ptq1_0/f32.source-row-v1'
     if name=='conv_silu_prism':
         return 'conv.causal/f32/f32.silu4'
     if name=='delta_step_prism':
@@ -176,14 +178,24 @@ def compile_bundle(source, output, *, clang=CLANG, control=None):
     if not re.match(r'clang version 21\.1\.8(?:\s|$)', version):
         raise ValueError('compiler must be pinned clang 21.1.8')
     compiler_hash = sha256(Path(clang).read_bytes())
-    commands = []
-    for mode, filename in [('-S', 'kernels.s'), ('-c', 'kernels.o')]:
-        command = [clang, *FLAGS, mode, str(source), '-o', str((output / filename).resolve())]
-        commands.append(command)
-        result = subprocess.run(command, capture_output=True, text=True)
-        (output / (filename + '.log')).write_text(result.stdout + result.stderr)
-        if result.returncode:
-            raise ValueError(f'compiler failed; inspect {filename}.log')
+    # Clang's native saved-temp path emits the assembly used to make this
+    # object in one pipeline. Separate -S and -c invocations cannot provide
+    # that binding, even when their kernel names happen to match.
+    command = [clang, *FLAGS, '-save-temps=obj', '-c', str(source),
+               '-o', str((output / 'kernels.o').resolve())]
+    commands = [command]
+    result = subprocess.run(command, capture_output=True, text=True)
+    for filename in ('kernels.s.log', 'kernels.o.log'):
+        (output / filename).write_text(result.stdout + result.stderr)
+    if result.returncode:
+        raise ValueError('compiler failed; inspect kernels.o.log')
+    # With -save-temps=obj LLVM 21.1.8 uses the source stem for its saved
+    # intermediates, not the object stem. Keep the existing package filenames.
+    saved_assembly = output / (source.stem + '.s')
+    if not saved_assembly.is_file():
+        raise ValueError('compiler omitted the assembly from its object pipeline')
+    if saved_assembly != output / 'kernels.s':
+        saved_assembly.replace(output / 'kernels.s')
     assembly = (output / 'kernels.s').read_text()
     audit = audit_assembly(assembly)
     elf = Elf((output / 'kernels.o').read_bytes())
@@ -200,7 +212,8 @@ def compile_bundle(source, output, *, clang=CLANG, control=None):
         descriptors[name]['status'] = 'builds'
     (output / 'kernels.bin').write_bytes(bundle.encode())
     compiler = dict(version=version.splitlines()[0], executable=clang,
-                    executable_sha256=compiler_hash, target='bonaire', commands=commands)
+                    executable_sha256=compiler_hash, target='bonaire', commands=commands,
+                    assembly_object_same_pipeline=True)
     manifest = bundle.manifest(compiler=compiler, status='builds', descriptors=descriptors)
     manifest['audit'] = audit
     manifest['source_sha256'] = sha256(source.read_bytes())

@@ -21,6 +21,7 @@ server or runtime dependencies.
 | Runtime isolation wrapper | `tools/runtime-test`, provenance in `docs/recovery/runtime-test.json`, Nix package `#runtime-test` | No home-directory script or boot-branch checkout is required. Bubblewrap/user namespaces must work; failure has no unsafe fallback. |
 | Strix HIP lab runtime/linker | `#gpuLab`, `#lab-runtime`, `#lab-linker` | The declared shell exports existing paths. Old receipt paths remain usable only while present. |
 | Published source model files | Repository/revision/file/size/SHA in `references/download_models.py` and inventories | `/tmp/bonaire-models` is a default staging directory, not the sole copy or source. |
+| Actual prepared weight files | Five immutable Hub family revisions and full recovery receipts in `preservation/prepared-2026-12-04/` | Eight public variants restore exactly; local prepared directories are disposable. Ornith publication remains held. |
 | Historical `.so`, `.hsaco`, objects and build sidecars | Exact lab archive and recovery addendum in `preservation/catalog.json`; new builds use committed sources and declared tools | Restore archived bytes for historical identities; rebuilding creates a separately identified experiment. |
 | Linux diagnostic preview and archived Orbis reference tools | Public release `lab-preview-2026-11-27`, checked against `releases/lab-preview-2026-11-27.json` | Journal drop paths are local mirrors of these assets. |
 | Optional Orbis rebuild inputs | Pinned fork, OpenOrbis release/hash and offline PkgTool dependency in `orbis/garlic-instr/` | SDK and extracted weights are external inputs with recovery identities. They are not Linux runtime dependencies. |
@@ -160,6 +161,36 @@ hf download mecattaf/Ternary-Bonsai-2-9B-Bonaire-Preview \
 Validate the downloaded files against `checksums.json`. These previews contain
 no model weights. Original GGUFs are unchanged external inputs; the complete
 prepared `weights.bin`/`model.idx` pair has not yet been emitted.
+
+Those statements describe the immutable November previews. The December 4
+`Bonaire-Prepared` families contain actual reversible weight payloads using
+the distinct offline `BNR-WEIGHT-IDX-1`; they still contain no complete
+runnable `model.idx`. The [publication record](../preservation/prepared-2026-12-04/README.md)
+fixes every family revision, file checksum and original-source identity.
+All 114 public files were independently downloaded and the C3 inverse
+verifier reconstructed all eight original GGUFs exactly. For example:
+
+```sh
+hf download mecattaf/Ternary-Bonsai-2-2B-Bonaire-Prepared \
+  --revision 5b553614eaf042f714d513da700b440c466b1fbf \
+  --local-dir /tmp/bonaire-2b-prepared
+```
+
+Compare every downloaded file with the root `checksums.json`. From exact
+preparation source `9c667c96a9fbf13275fc22b2788da8ceb5cc6767`, run
+`packages/prepare_weights.py verify` on each variant directory on compute.
+That restores and checks preparation; it does not run inference. Tokenizer,
+graph, runtime and physical-console qualification remain separate.
+
+The newer original-console diagnostic release is
+[`lab-preview-original-2013-2026-12-04`](https://github.com/mecattaf/bonaire-engine/releases/tag/lab-preview-original-2013-2026-12-04),
+bound to source `a3a4b3b25dec0d3c18a1cd49a17d09f3de179d59` and
+[its build manifest](../releases/lab-preview-original-2013-2026-12-04.json).
+All three release assets were downloaded again and hash-checked. Its 107
+archive entries and core operator-document links pass extraction checks.
+Use the [current arrival guide](operations/original-2013-arrival.md) for the
+attended installation supplement and current complete boot-image identities;
+the immutable embedded guide retains its own source date.
 
 The shared archive preserves historical lab modules/oracles with hashes and
 source. One overwritten original DeltaNet module was recovered byte-for-byte

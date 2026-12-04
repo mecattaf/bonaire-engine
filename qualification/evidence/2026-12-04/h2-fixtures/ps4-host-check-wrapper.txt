@@ -1,0 +1,8 @@
+#!/nix/store/c9mv5v53f7vy3wd00ah0f77k509mzmn7-bash-5.3p15/bin/bash
+set -o errexit
+set -o nounset
+set -o pipefail
+
+export PATH="/nix/store/rgnappqqc5vbq60gza5fflyk84sylwl6-python3-3.14.6/bin:$PATH"
+
+exec python3 /nix/store/cbhzhy89j7cvd3yblsfr24z43jj2v8dz-check.py "$@"

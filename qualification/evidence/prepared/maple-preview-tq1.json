@@ -1,0 +1,54 @@
+{
+  "artifact_format": "BONAIRE-PREPARED-WEIGHTS-1",
+  "contains_weights": true,
+  "files": {
+    "source.header.bin": {
+      "bytes": 5951008,
+      "sha256": "d93a72ad2fbbc09b0bd6733713be374cb9594b07989679b3272037e4937f4bc3"
+    },
+    "source.padding.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "weights.bin": {
+      "bytes": 4978065408,
+      "sha256": "acadb81fadd46bf9e1ac7ef3c905a4f1ab0f7d6d50d86fe6bd54de8e16461576"
+    },
+    "weights.index.json": {
+      "bytes": 155544,
+      "sha256": "d7396c96c15893cc7b43e82be615ee5e16616c25b0696cb6e58db6d1adb10866"
+    }
+  },
+  "format": "BONAIRE-PREPARED-WEIGHTS-RECEIPT-1",
+  "inference_supported": false,
+  "manifest_sha256": "08d9372ad38a7e9596b0a209886f2d3d65a440590ce322aeb0710db4fce14f08",
+  "package": "maple-preview-tq1",
+  "qualification": "offline-byte-reconstruction; no device or inference evidence",
+  "schema_version": 1,
+  "source": {
+    "file": "maple-preview-TQ1_0-head-Q4_K.gguf",
+    "published_file_bytes": 4984016416,
+    "published_sha256": "54016e4d543bd688829e67103fc85b8396db94b7f8eb3f81fa95884e44393872",
+    "repo": "deepgrove/maple-preview-GGUF",
+    "revision": "f5466f918e0c50cdb9d4d47a6f35813509a42a30"
+  },
+  "source_reconstruction": {
+    "byte_exact": true,
+    "bytes": 4984016416,
+    "sha256": "54016e4d543bd688829e67103fc85b8396db94b7f8eb3f81fa95884e44393872"
+  },
+  "source_whole_file_digest_verified": true,
+  "state": "prepared",
+  "status": "pass",
+  "tensor_count": 291,
+  "tool_sources": {
+    "engines/qwen35/conventions.py": "7a11eeeb7da82110068f898f97b7cc13658f42948fb5aaf51b41740860e5b309",
+    "packages/build_descriptor.py": "09e7a40178dec4794677df5fee8ea5eca7b7455fef42aa6107de4417c4fbc045",
+    "packages/build_package.py": "7a70aca5fb0efb9d9b7f8d1c9143a5eac45da364edb0913e207e85e7561db5b3",
+    "packages/gguf_inventory.py": "5553b03b6e06877dfc1fdce654656a033cb416cc863f7a1427d9cd15750a6070",
+    "packages/prepare_weights.py": "37b54f37b2871bd7f37bcfa4a0bf5a28bf23bb1c5aa4676cc8f05057ae84284f",
+    "references/maple_codec.py": "31abaa1b9c73e7b9143501c118e15dd839f91b204c9fe78d009eaf4d32db4755",
+    "references/ptq_codec.py": "329f41c26ef206bd12020655c0d7aaebffeea8ecec149d2d10ebd6990f878a6f",
+    "tools/compile/pkrn.py": "3b99222b779d2273578f097c48723ceec48d82874bf77ba55b265edb9f8b2593"
+  }
+}

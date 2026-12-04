@@ -1,0 +1,54 @@
+{
+  "format": "BONAIRE-HOST-VALIDATION-1",
+  "recorded_at_utc": "2026-12-04T12:01:57.151086+00:00",
+  "target": "original-2013-ps4-liverpool",
+  "execution_host": "strix-coordinator",
+  "hardware_evidence": false,
+  "baseline_commit": "31b7fb2c65de62a434d2e66e361475539d6b2fa4",
+  "source_sha256": {
+    "device/runtime.c": "bac3b9d4a7cff2881f1ca89a40c6777551f234f754ea91675d1b16fc4e770ed7",
+    "device/tests/test_device.c": "1ab0b267b0fbbdfb148311729067cf5bad36467bfc7ea5c79b37b80b6af0679e",
+    "diag/CMakeLists.txt": "455a36e9ac40d50d2221205ce53ca51ffe201c19295df3a8ad91661102c6c766",
+    "diag/main.c": "8bc6ab38b3d91e9b45cd5a802699acec338e51fc94b5b7901445dfb1fe51d0de",
+    "diag/probes.c": "be2e77601a64428e6a66aa9e2d56d850141b59e99a07e74e1fc6ab3ee6b336ec",
+    "diag/probes.h": "655d14972405c9ead00ba22c9446597efb40e99bb661d23681dbed7cfee51784",
+    "diag/test_capacity.c": "301961b29d1693549813ad73efa5adfc329e35fc98a5cb1780d28cf43115eb54",
+    "governor/governor.c": "338ed4513ecc5cc97ef7e56b6835e028214b4332e46b54b92d54015b16af5ed5",
+    "governor/governor.h": "cb645b00b86172d494687a2d9c1ef5feb5aea15dac7a744003884ed01a72edfe",
+    "governor/main.c": "a29f6c52909981f2f57caf0acec96eddf8c41b9e6567bdbe96e9993c9b773a85",
+    "governor/test_governor.c": "934f8961fb429487739c412e1fbe64e3eb030f6660fa1fab904219488fc17935",
+    "tests/test_diag.py": "8bfc43e7f692513f15a6958121340ed2ad5f92dc3a1de4e7efbbd88e56237069"
+  },
+  "test": [
+    "nix",
+    "develop",
+    "--command",
+    "runtime-test",
+    "--",
+    "ctest",
+    "--test-dir",
+    "/tmp/bonaire-root-build-dec04",
+    "--output-on-failure"
+  ],
+  "compiler": "Clang21.1.8",
+  "libdrm": "2.4.125",
+  "result": {
+    "ctest_entries": 14,
+    "passed": 14,
+    "failed": 0,
+    "exit_code": 0,
+    "seconds": 0.33
+  },
+  "scope": [
+    "Current governor policy and producer ownership",
+    "Lease revocation during submission preparation",
+    "Memory preflight before diagnostic BO allocation",
+    "Existing device/engine/control mock contracts"
+  ],
+  "limits": [
+    "No PS4 contacted",
+    "No GPU opened or shader dispatched",
+    "Snapshot headroom is not a global memory reservation",
+    "In-flight GPU work cannot be presumed preemptible"
+  ]
+}

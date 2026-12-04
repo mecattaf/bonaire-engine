@@ -1,0 +1,81 @@
+{
+  "Bonaire_inference_supported": false,
+  "PS4_qualified": false,
+  "contains_model_weights": false,
+  "files": {
+    "README.md": {
+      "bytes": 1756,
+      "sha256": "efba4082af19848373e75219dc6679f2261c889f9032a98b8437364310d9a207"
+    },
+    "first-run.json": {
+      "bytes": 2387,
+      "sha256": "ba0f4439baf169533ea26bea6c0101ca1863b17774625539bc46f02425861e4d"
+    },
+    "input-tokens.i32le.bin": {
+      "bytes": 32,
+      "sha256": "8bc0b8bffcada504d19e17eea87d967c1373bcbcbbe2c356a19d0847e2a18207"
+    },
+    "logits.f32le.bin": {
+      "bytes": 993280,
+      "sha256": "427653265dc0d9d724ab4fbb35da916573733b020615ae6d3a8f525d1bedeafe"
+    },
+    "native-build.json": {
+      "bytes": 8030,
+      "sha256": "ac3779ff9456f2c26498e1d449147ef6c83df6b349fc79259fd4a442c98f28af"
+    },
+    "prompt.txt": {
+      "bytes": 41,
+      "sha256": "6bb7aea054f602cc9590f4d9b8997adf1111f743152f75ba9bf01ed79ff86515"
+    },
+    "protocol.json": {
+      "bytes": 2906,
+      "sha256": "0537936be0bc8555f14c90abbf343abd1d811ea81a9718e57c36f14220638c58"
+    },
+    "protocols/capture.py": {
+      "bytes": 4272,
+      "sha256": "65b6ccd2b886e3b0dcb169b7ac22b46ac5e1093bc73b6bdcdf9d61cddb3104c4"
+    },
+    "protocols/finalize.py": {
+      "bytes": 7607,
+      "sha256": "31d78adca64a09ae0b4deb87d05e25f86e25d118c084121405c42e4df976629f"
+    },
+    "receipt.json": {
+      "bytes": 4688,
+      "sha256": "03cd7d319378191d7f4a3676636eeaf13b4e4f5ff63d41b150edd343265755e3"
+    },
+    "run.json": {
+      "bytes": 3119,
+      "sha256": "76c40268fd297293bdfd9a3cfbed184520cc9efc35d8b7c6adb875ee15438af3"
+    },
+    "stderr.log": {
+      "bytes": 300269,
+      "sha256": "6fd476e7dae35cb96316c7a8ff13400f14131d6e9079feb72dc71d4d00d2d345"
+    },
+    "stdout.log": {
+      "bytes": 594,
+      "sha256": "af7b6dc6f21bba4a52aac705f9eaaf3c6565adc1789333d519737ca5e7bcc377"
+    },
+    "top-token-pieces.json": {
+      "bytes": 1734,
+      "sha256": "6acb4f0d824e19dc9cd7c0b3b52839d214e46fc93372f91fcc22416fb6cea9bc"
+    },
+    "upstream/LICENSE": {
+      "bytes": 1078,
+      "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
+    },
+    "upstream/examples/debug/debug.cpp": {
+      "bytes": 8692,
+      "sha256": "aa1512f9df556b8566c4f27be2e23de595156a90a48f06a58cc361e5b31fb392"
+    },
+    "upstream/ggml/src/ggml-cpu/ggml-cpu.c": {
+      "bytes": 135951,
+      "sha256": "0c626f09059f835577317033924e25bbc38a520a0b417d8597df8aa922c90e3c"
+    },
+    "upstream/src/llama-model.cpp": {
+      "bytes": 194079,
+      "sha256": "a972362518bce3d23bb2b2e31bc690b1700f12cd33ce5b7651b5edd27cb43b21"
+    }
+  },
+  "kind": "native-Prism-CPU-behavior-baseline",
+  "schema_version": 1
+}

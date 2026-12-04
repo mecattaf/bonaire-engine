@@ -32,8 +32,12 @@ if(BUILD_TESTING AND TARGET bonaire-diag)
 endif()
 install(FILES README.md NOTICE LICENSE pins.json DESTINATION share/bonaire)
 install(DIRECTORY LICENSES/ DESTINATION share/bonaire/licenses)
-install(FILES STATUS.md qualification/gates.json DESTINATION share/bonaire)
-install(DIRECTORY qualification/run-cards/ DESTINATION share/bonaire/run-cards OPTIONAL)
-install(DIRECTORY qualification/prompts/ DESTINATION share/bonaire/prompts OPTIONAL)
+install(FILES STATUS.md ADAPTATION-COVERAGE.md qualification/gates.json DESTINATION share/bonaire)
+# Preserve the source-relative document hierarchy so the arrival/run-card links
+# remain usable after extraction, without consulting the embedded source tar.
+install(DIRECTORY docs/ DESTINATION share/bonaire/docs)
+install(DIRECTORY qualification/run-cards qualification/templates qualification/prompts
+        DESTINATION share/bonaire/qualification)
+install(FILES qualification/gates.json DESTINATION share/bonaire/qualification)
 install(FILES kernels/garlic-control/manifest.json DESTINATION share/bonaire/garlic-control)
 install(FILES kernels/diagnostic/kernels.bin kernels/diagnostic/manifest.json DESTINATION share/bonaire/diagnostic)

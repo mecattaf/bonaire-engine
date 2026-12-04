@@ -1,0 +1,81 @@
+{
+  "cases": [
+    {
+      "assembly_audit": {
+        "assembly_sha256": "c3ef42af6380d0cc30fda071ab8d470611634650702bd133ead9ed847fb9c1d7",
+        "forbidden_instruction_count": 0
+      },
+      "assembly_sha256": "c3ef42af6380d0cc30fda071ab8d470611634650702bd133ead9ed847fb9c1d7",
+      "bundle_published": false,
+      "compiler_extra_flags": [],
+      "configuration": "default",
+      "object_sha256": "7e5c05cd9eaf3c7f7c286c2fd737c38efe6f015bd368f8058d0a9a9c97e56078",
+      "reason": "unchanged no-spill resource guard",
+      "spills": [
+        {
+          "kernel": "mv_t1i",
+          "private_segment_fixed_size": 0,
+          "sgpr_spill_count": 26,
+          "vgpr_spill_count": 0
+        },
+        {
+          "kernel": "mv_q4kh",
+          "private_segment_fixed_size": 0,
+          "sgpr_spill_count": 42,
+          "vgpr_spill_count": 0
+        },
+        {
+          "kernel": "mv_t1g",
+          "private_segment_fixed_size": 0,
+          "sgpr_spill_count": 47,
+          "vgpr_spill_count": 0
+        }
+      ],
+      "status": "rejected"
+    },
+    {
+      "assembly_audit": {
+        "assembly_sha256": "15f47f43599b32015061625ec1434bf105d9c738c6ff3ec23a7a2cdf6652b26f",
+        "forbidden_instruction_count": 0
+      },
+      "assembly_sha256": "15f47f43599b32015061625ec1434bf105d9c738c6ff3ec23a7a2cdf6652b26f",
+      "bundle_published": false,
+      "compiler_extra_flags": [
+        "-mllvm",
+        "-amdgpu-scalarize-global-loads=false"
+      ],
+      "configuration": "no-global-scalarization",
+      "object_sha256": "a304b777f5b6e5de148a247191f8767574787cbf5c52ae05632d4383c74d7d54",
+      "reason": "unchanged no-spill resource guard",
+      "spills": [
+        {
+          "kernel": "mv_t1g",
+          "private_segment_fixed_size": 0,
+          "sgpr_spill_count": 11,
+          "vgpr_spill_count": 0
+        }
+      ],
+      "status": "rejected"
+    }
+  ],
+  "compiler": "Clang21.1.8 targetBonaire gfx704; single-save-temps pipeline",
+  "compiler_helper_sha256": "42a63cae2d1aa5f9a89c3cf4ee56cb1a9d5b3888416cd5d739b0c69376dfb886",
+  "donor": {
+    "license": "GPL-3.0",
+    "repository": "Fanom2813/garlic-llm",
+    "revision": "0dbdb782c57c2e686d8e2320cbd1dc78231a48ee"
+  },
+  "evidence_location": "offline compiler only; no GPU or console execution",
+  "gate": "maple-offline-native-build",
+  "inference_supported": false,
+  "qualification": "model storage preparation passed separately; compiled provider coverage remains blocked",
+  "resource_audit_sha256": "3b99222b779d2273578f097c48723ceec48d82874bf77ba55b265edb9f8b2593",
+  "schema_version": 1,
+  "source_files": {
+    "LICENSE": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+    "attn.h": "4e555e72480208ed6bc316adca3669277cf66731c9bbefe3f208d57e6d68ddaf",
+    "common.h": "abdcf9c63e97450c83708b74845b172fad876f3db359791fdbfe1498559b78c1",
+    "maple.cl": "21f0e0cea2ee227fc64b09a67bb0e8b38dffa151fb44e239214b5c3f9c7049ec"
+  },
+  "status": "blocked"
+}

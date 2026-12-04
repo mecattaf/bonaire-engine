@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "location": "lab-cpu-actual-weights",
+  "tensor": "output_norm.weight",
+  "dimensions": [
+    4096
+  ],
+  "bytes": 16384,
+  "float32_bit_mismatches": 0,
+  "original_and_prepared_sha256": "b917c119d286abc53b4c0ddc328aa64362ca2760f29c5d352fcf0548f2dd0836",
+  "values_min": 0.7607421875,
+  "values_max": 3.046875,
+  "prepared_layout": "source-ggml-blocks",
+  "row_permutation": null,
+  "source": {
+    "file": "Ternary-Bonsai-2-9B-PTQ1_0.gguf",
+    "published_file_bytes": 1997486976,
+    "published_sha256": "3561df7ac7d26a71ffa991ac2db740b10841c3a350aa2676ccd3ff5d428b4e8b",
+    "repo": "prism-ml/Ternary-Bonsai-2-9B-gguf",
+    "revision": "82265ccc78ddaac4700286a35e9badcc32376dd9",
+    "whole_file_digest_verified": false
+  },
+  "source_whole_file_hash_not_repeated_in_this_small_check": true,
+  "review_protocol_sha256": "ad4ba4ba9a0af74575e50d39ae9ad46afac5c6bd7333425f981227d28d855afd",
+  "contains_gpu_execution": false,
+  "ps4_qualified": false
+}

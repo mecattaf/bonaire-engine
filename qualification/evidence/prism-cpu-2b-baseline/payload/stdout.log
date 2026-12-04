@@ -1,0 +1,9 @@
+Model add_bos: false
+Input prompt: "The largest planet in our solar system is"
+Token ids (8):
+The(760)  largest(7526)  planet(11247)  in(303)  our(1004)  solar(12570)  system(1785)  is(369) 
+Data saved to /tmp/bonaire-model-golden-v2-dec04/output/llamacpp-Ternary-Bonsai-2-2B-PTQ1_0.bin
+Data saved to /tmp/bonaire-model-golden-v2-dec04/output/llamacpp-Ternary-Bonsai-2-2B-PTQ1_0.txt
+Prompt saved to /tmp/bonaire-model-golden-v2-dec04/output/llamacpp-Ternary-Bonsai-2-2B-PTQ1_0-prompt.txt
+Tokens saved to /tmp/bonaire-model-golden-v2-dec04/output/llamacpp-Ternary-Bonsai-2-2B-PTQ1_0-tokens.bin
+

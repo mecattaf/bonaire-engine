@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "location": "lab-static",
+  "contains_gpu_execution": false,
+  "ps4_qualified": false,
+  "review_protocol_sha256": "9e5510ee45832aedfe74e3f8ac29c34097d26d2064d9b315333be57c928eb6b6",
+  "inputs": {
+    "/tmp/bonaire-io-native-shape-dec04/kernels.o": "2afa41b1fee7618d2ed60665abd5ff881680105c369329c9456c46365b723fd1",
+    "/tmp/bonaire-io-native-shape-dec04/kernels.s": "6f29bd330788f8c85206cbad568768b2215047699738d416d19e47e2c1e068c6",
+    "/tmp/bonaire-io-native-shape-dec04/kernels.bin": "966efbbef04cb067546f20e3ac829e2d0425348b4565cbfb2ab3fce5d9d976c0",
+    "/tmp/bonaire-io-native-shape-dec04/manifest.json": "6a989b2ca694aaaf1539d2e831e8938019c6777b2c4e028485c4578ee9102c6c",
+    "/tmp/bonaire-models-dec04/kernels/qwen35/io.cl": "701b872f2e03a5544eba9e62ac788c4ebf72ab00f6e6a32448391f2dc0c41696"
+  },
+  "target": "gfx704",
+  "compiler_object_and_bundle_text_equal": true,
+  "descriptor_and_manifest_equal": true,
+  "rsrc1": 11272387,
+  "rsrc2": 140,
+  "kernarg_bytes": 40,
+  "user_sgprs": 6,
+  "kernarg_sgpr": 4,
+  "local_dims": [
+    256,
+    1,
+    1
+  ],
+  "fp16_denorm_mode": 3,
+  "fp16_min_subnormal_is_normal_fp32": true,
+  "shape_rejection_precedes_token_read_in_source": true
+}

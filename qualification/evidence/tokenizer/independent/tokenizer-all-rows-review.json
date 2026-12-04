@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "evidence_location": "lab-cpu-native-vocabulary-only",
+  "contains_gpu_execution": false,
+  "contains_model_execution": false,
+  "console_qualified": false,
+  "coverage": "All248320 ID text/type/EOG/piece lookups; no text encoding or chat fixtures in this protocol",
+  "unused_rows": 243,
+  "unused_piece_bytes": "empty, matching native unsupported-type suppression",
+  "does_not_establish_unused_row_text_encoding": true,
+  "token_type_counts": {
+    "1": 248044,
+    "3": 27,
+    "4": 6,
+    "5": 243
+  },
+  "eog_ids": [
+    248044,
+    248046,
+    248063,
+    248064,
+    248065
+  ],
+  "cases": [
+    {
+      "id_first": 0,
+      "id_last": 124159,
+      "rows": 124160,
+      "source_component_native_results_equal": true,
+      "metadata_text_type_piece_mismatches": 0,
+      "cases_sha256": "71e0021613b6f2b26ba5dc56d0280729bbd9145ef945efca3fc4aeaf1dc3ad37",
+      "original_output_sha256": "23055dda02c4074d5366f67fad4db1954c9b86585f51b3da1c35bcf6cb181a69",
+      "component_output_sha256": "23055dda02c4074d5366f67fad4db1954c9b86585f51b3da1c35bcf6cb181a69"
+    },
+    {
+      "id_first": 124160,
+      "id_last": 248319,
+      "rows": 124160,
+      "source_component_native_results_equal": true,
+      "metadata_text_type_piece_mismatches": 0,
+      "cases_sha256": "d085eea3e571a14dc67d217fd516a0fc70b225f9a366b3a0cbb41b7a2dbe00dc",
+      "original_output_sha256": "5f7c50379fbe2da87b1807eaf9dbb6c6389b67fe12928c2aedf45c37df0da448",
+      "component_output_sha256": "5f7c50379fbe2da87b1807eaf9dbb6c6389b67fe12928c2aedf45c37df0da448"
+    }
+  ],
+  "original_source_sha256": "36061ad406df8a4903a6db005be350c50fabfaf717f9ef0acf4b76adcd9929fa",
+  "native_dependency_sha256": {
+    "/tmp/bonaire-tokenizer-build-dec04/bin/libggml-base.so.0.27.0": "b82089c9b9620eff2eebdeaedd511fb24f09f758d4a1e73bac923b96e4d17ae1",
+    "/tmp/bonaire-tokenizer-build-dec04/bin/libggml-cpu.so.0.27.0": "b691dba482f5cf7b881a541a402fee1403018e4ae4357269b1b30c8c419d7b6e",
+    "/tmp/bonaire-tokenizer-build-dec04/bin/libggml.so.0.27.0": "5594edc13a4badf078179af36d8d512e942f118b26375d72a422a783bf9132f2",
+    "/tmp/bonaire-tokenizer-build-dec04/bin/libllama-common.so.0.7.0": "cb54c99a628ecbf68fcfea6379a55e10fb31a8ba6cfab9866ece8288964c2f6a",
+    "/tmp/bonaire-tokenizer-build-dec04/bin/libllama.so.0.7.0": "2f357a60c2ee2f475350614027f096b8afb4471acfea8876bfaa13685ea421ee",
+    "/tmp/bonaire-tokenizer-build-dec04/bin/llama-tokenize": "33f97c88df292f5be8a276a77874582fe652c4de1d8c6bb10a8f621873fa622c",
+    "/tmp/bonaire-tokenizer-dec04/native-fixture": "99c43bfeacb51294be2607ffe9d2e3cedef2072df159dc7fb7b7446a08727dc8",
+    "/tmp/bonaire-tokenizer-build-dec04/bin/test-chat-template": "7ea7f69f450e224d0a975685c97e2725b0707d32904bb58bdfd275e6a8d4fd7d"
+  },
+  "source_hashes": {
+    "/tmp/bonaire-tokenizer-review-dec04-v2/tokenizer-all-rows-review.py": "3d9c3d990b8068517bf9b3d1f1e4723cee5c8297005023ed5b363cd32394a7dc",
+    "/tmp/bonaire-tokenizer-dec04/native-fixture": "99c43bfeacb51294be2607ffe9d2e3cedef2072df159dc7fb7b7446a08727dc8",
+    "/tmp/bonaire-tokenizer-dec04/native-build.json": "ac3779ff9456f2c26498e1d449147ef6c83df6b349fc79259fd4a442c98f28af",
+    "/tmp/bonaire-tokenizer-dec04/actual-assets-v3/tokenizer.gguf": "9a23afdee6c3df28b4209f00471caa7420c542d7dbd87f1e0e93dbe27cfbb213",
+    "/tmp/bonaire-tokenizer-dec04/actual-assets-v3/chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"
+  },
+  "source_file_mapping_absent_for_all_native_runs": true
+}

@@ -1,0 +1,71 @@
+{
+  "actual_tokens": 248320,
+  "hf_model_vocab": 248044,
+  "hf_added_tokens": 26,
+  "hf_total_unique_ids": 248070,
+  "token_mismatches": 250,
+  "mismatch_head": [
+    [
+      248070,
+      "<|audio_start|>",
+      null
+    ],
+    [
+      248071,
+      "<|audio_end|>",
+      null
+    ],
+    [
+      248072,
+      "<tts_pad>",
+      null
+    ],
+    [
+      248073,
+      "<tts_text_bos>",
+      null
+    ],
+    [
+      248074,
+      "<tts_text_eod>",
+      null
+    ],
+    [
+      248075,
+      "<tts_text_bos_single>",
+      null
+    ]
+  ],
+  "hf_extra_ids": [],
+  "merges_equal": true,
+  "type_counts": {
+    "1": 248044,
+    "3": 27,
+    "4": 6,
+    "5": 243
+  },
+  "hf_pre_tokenizer": {
+    "type": "Sequence",
+    "pretokenizers": [
+      {
+        "type": "Split",
+        "pattern": {
+          "Regex": "(?i:'s|'t|'re|'ve|'m|'ll|'d)|[^\\r\\n\\p{L}\\p{N}]?[\\p{L}\\p{M}]+|\\p{N}| ?[^\\s\\p{L}\\p{M}\\p{N}]+[\\r\\n]*|\\s*[\\r\\n]+|\\s+(?!\\S)|\\s+"
+        },
+        "behavior": "Isolated",
+        "invert": false
+      },
+      {
+        "type": "ByteLevel",
+        "add_prefix_space": false,
+        "trim_offsets": false,
+        "use_regex": false
+      }
+    ]
+  },
+  "added_types": {
+    "('True', '3')": 14,
+    "('False', '4')": 6,
+    "('False', '3')": 6
+  }
+}

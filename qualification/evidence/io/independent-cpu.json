@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "location": "lab-cpu",
+  "contains_gpu_execution": false,
+  "contains_full_model_execution": false,
+  "ps4_qualified": false,
+  "source_hashes": {
+    "references/io_paths.py": "10f754071dc1560fd5291a2229fc129f047fb3864e47595da44b46efc19df380",
+    "references/fwht.py": "8c90cd6f293482255a4a96cfb3454d5f3d930eccfa94df1d957396587ae7e8b0",
+    "io-review-independent.py": "5f4b708c7649c8831b269c0ccaa651b6502f0a99803269686c46875acf13e1da"
+  },
+  "oracle": {
+    "binary_sha256": "f649df3567ad061d957eadcbc8ebf019697ef64a7e14426d4069a404938ccaff",
+    "command": [
+      "/nix/store/w88q44gqd1qg5wmkk7v0h97rpiqvam0l-gcc-wrapper-15.3.0/bin/gcc",
+      "-O2",
+      "-fPIC",
+      "-shared",
+      "-ffp-contract=off",
+      "-fno-fast-math",
+      "/tmp/bonaire-models-dec04/references/prism/dequant_oracle.c",
+      "-lm",
+      "-o",
+      "/tmp/bonaire-io-lab-dec04/dequant.so"
+    ],
+    "compiler": {
+      "executable": "/nix/store/w88q44gqd1qg5wmkk7v0h97rpiqvam0l-gcc-wrapper-15.3.0/bin/gcc",
+      "sha256": "a6bae38b6f7ecfc085b9716ca4c238a8d20e3d45ae0db46d5a1e355c9ca37632",
+      "version": "gcc (GCC) 15.3.0"
+    },
+    "libm": {
+      "path": "/nix/store/n51dhmdbik1kfrsm62j5knavmigwrl1a-glibc-2.42-84/lib/libm.so.6",
+      "sha256": "6b750bd68b01a4205569d14d2952c3ada4fdf0316a875d02a59d2f680dc5f205"
+    },
+    "schema_version": 1,
+    "source_sha256": "b31d2f2de5f2dbb13b0f3ca0898c673f7aca19246aa3f925693b23568b96b0d7"
+  },
+  "runtime": {
+    "python": "3.14.7 (main, Aug  5 2026, 10:29:49) [GCC 15.3.0]",
+    "numpy": "2.5.1"
+  },
+  "cases": [
+    {
+      "kind": "exhaustive-byte-digits-and-half-scales",
+      "byte_first": 0,
+      "byte_last": 63,
+      "float32_bit_mismatches": 0,
+      "pass": true
+    },
+    {
+      "kind": "exhaustive-byte-digits-and-half-scales",
+      "byte_first": 64,
+      "byte_last": 127,
+      "float32_bit_mismatches": 0,
+      "pass": true
+    },
+    {
+      "kind": "exhaustive-byte-digits-and-half-scales",
+      "byte_first": 128,
+      "byte_last": 191,
+      "float32_bit_mismatches": 0,
+      "pass": true
+    },
+    {
+      "kind": "exhaustive-byte-digits-and-half-scales",
+      "byte_first": 192,
+      "byte_last": 255,
+      "float32_bit_mismatches": 0,
+      "pass": true
+    },
+    {
+      "kind": "half-fixture-coverage",
+      "half_bits": [
+        0,
+        32768,
+        1,
+        32769,
+        1023,
+        33791,
+        1024,
+        33792,
+        13653,
+        46421,
+        15360,
+        48128,
+        31743,
+        64511
+      ],
+      "includes_signed_zero_and_signed_subnormals": true,
+      "pass": true
+    },
+    {
+      "kind": "direct-walsh-basis",
+      "column": 0,
+      "forward_bit_mismatches": 0,
+      "inverse_bit_mismatches": 0,
+      "pass": true
+    },
+    {
+      "kind": "direct-walsh-basis",
+      "column": 1,
+      "forward_bit_mismatches": 0,
+      "inverse_bit_mismatches": 0,
+      "pass": true
+    },
+    {
+      "kind": "direct-walsh-basis",
+      "column": 63,
+      "forward_bit_mismatches": 0,
+      "inverse_bit_mismatches": 0,
+      "pass": true
+    },
+    {
+      "kind": "direct-walsh-basis",
+      "column": 64,
+      "forward_bit_mismatches": 0,
+      "inverse_bit_mismatches": 0,
+      "pass": true
+    },
+    {
+      "kind": "direct-walsh-basis",
+      "column": 127,
+      "forward_bit_mismatches": 0,
+      "inverse_bit_mismatches": 0,
+      "pass": true
+    },
+    {
+      "kind": "direct-walsh-basis",
+      "column": 2048,
+      "forward_bit_mismatches": 0,
+      "inverse_bit_mismatches": 0,
+      "pass": true
+    },
+    {
+      "kind": "direct-walsh-basis",
+      "column": 4095,
+      "forward_bit_mismatches": 0,
+      "inverse_bit_mismatches": 0,
+      "pass": true
+    },
+    {
+      "kind": "independent-row-boundaries",
+      "token_ids": [
+        0,
+        1,
+        63,
+        64,
+        127
+      ],
+      "bit_mismatches": 0,
+      "pass": true
+    },
+    {
+      "kind": "head-complete-rows",
+      "rows": 128,
+      "pass": true
+    }
+  ],
+  "negative_controls": [
+    {
+      "kind": "forward-used-for-inverse",
+      "bit_mismatches": 2016,
+      "rejected": true
+    },
+    {
+      "kind": "wrong-hadamard-block-size",
+      "bit_mismatches": 4096,
+      "rejected": true
+    },
+    {
+      "kind": "row-permutation",
+      "rejected": true
+    },
+    {
+      "kind": "unexpected-import-action",
+      "rejected": true
+    },
+    {
+      "kind": "truncated-tile",
+      "rejected": true
+    }
+  ]
+}

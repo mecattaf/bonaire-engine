@@ -1,0 +1,65 @@
+{
+  "format": "BONAIRE-KERNEL-COMPILER-PIPELINE-HOST-1",
+  "recorded_at_utc": "2026-12-04T12:10:37.574109+00:00",
+  "execution_host": "strix-coordinator",
+  "hardware_qualified": false,
+  "source_sha256": {
+    "tools/compile/pkrn.py": "3b99222b779d2273578f097c48723ceec48d82874bf77ba55b265edb9f8b2593",
+    "tools/compile/compile_bundle.py": "42a63cae2d1aa5f9a89c3cf4ee56cb1a9d5b3888416cd5d739b0c69376dfb886",
+    "tests/test_compile_pipeline.py": "e4ba3e9dde0d8b9980e72fa14511c3de6031d526f7949d315252f7aaf309d616"
+  },
+  "unit_tests": {
+    "passed": 3,
+    "failed": 0,
+    "exit_code": 0,
+    "command": [
+      "nix",
+      "develop",
+      "--command",
+      "runtime-test",
+      "--",
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_compile_pipeline.py",
+      "-v"
+    ]
+  },
+  "native_feature": "Clang21.1.8 -save-temps=obj emits assembly and object from one compiler-driver invocation",
+  "emitted_assembly_naming": "The source stem is used; helper canonicalizes to kernels.s afterward",
+  "preserved_package_outputs": [
+    "kernels.s",
+    "kernels.o",
+    "kernels.s.log",
+    "kernels.o.log",
+    "kernels.bin",
+    "manifest.json"
+  ],
+  "real_source_comparison": {
+    "sources": 8,
+    "kernels": 24,
+    "all_pkrn_bundles_byte_identical": true,
+    "all_abi_resource_fields_identical": true,
+    "details": "save-temps-check.json"
+  },
+  "end_to_end_diagnostic": {
+    "kernel_count": 3,
+    "text_bytes": 3668,
+    "bundle_sha256": "fcabd3b377c3dcdda3be23233270d5dc0b63cac4267a0181468c971459c877a5",
+    "matches_frozen_diagnostic_bundle": true
+  },
+  "canonical_control_rebuild_promoted": false,
+  "interface_addition": {
+    "name": "ptq_embedding",
+    "interface": "embedding.gather/ptq1_0/f32.source-row-v1"
+  },
+  "limits": [
+    "Retained source/binary identity and compiler-contract evidence only",
+    "No GPU was opened or dispatched",
+    "Canonical Garlic instruction identity still needs a direct audit; its rejected source rebuild is not canonical bytes"
+  ]
+}

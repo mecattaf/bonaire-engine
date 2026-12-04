@@ -1,0 +1,54 @@
+{
+  "artifact_format": "BONAIRE-PREPARED-WEIGHTS-1",
+  "contains_weights": true,
+  "files": {
+    "source.header.bin": {
+      "bytes": 5951136,
+      "sha256": "1f8a364a8f904368255bacc24fd2e2add508fb62f1efdedc56fa79e344065cbc"
+    },
+    "source.padding.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "weights.bin": {
+      "bytes": 633495552,
+      "sha256": "ddcdec3a525fca5d730c4150dbee135114b79d41d7220d3d78c41fd36a3a4357"
+    },
+    "weights.index.json": {
+      "bytes": 160765,
+      "sha256": "cc4d0288d290e05d948225a5ec1f9ff2d0e4205f66b71a9c4c588c8fe41833f0"
+    }
+  },
+  "format": "BONAIRE-PREPARED-WEIGHTS-RECEIPT-1",
+  "inference_supported": false,
+  "manifest_sha256": "b1eb010b13d59f1860d1e8a7c53427764f3c51a13a0d9d9be92a035b5ce83f2a",
+  "package": "qwen3-0.6b-q8",
+  "qualification": "offline-byte-reconstruction; no device or inference evidence",
+  "schema_version": 1,
+  "source": {
+    "file": "Qwen3-0.6B-Q8_0.gguf",
+    "published_file_bytes": 639446688,
+    "published_sha256": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031",
+    "repo": "Qwen/Qwen3-0.6B-GGUF",
+    "revision": "23749fefcc72300e3a2ad315e1317431b06b590a"
+  },
+  "source_reconstruction": {
+    "byte_exact": true,
+    "bytes": 639446688,
+    "sha256": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031"
+  },
+  "source_whole_file_digest_verified": true,
+  "state": "prepared",
+  "status": "pass",
+  "tensor_count": 310,
+  "tool_sources": {
+    "engines/qwen35/conventions.py": "7a11eeeb7da82110068f898f97b7cc13658f42948fb5aaf51b41740860e5b309",
+    "packages/build_descriptor.py": "09e7a40178dec4794677df5fee8ea5eca7b7455fef42aa6107de4417c4fbc045",
+    "packages/build_package.py": "7a70aca5fb0efb9d9b7f8d1c9143a5eac45da364edb0913e207e85e7561db5b3",
+    "packages/gguf_inventory.py": "5553b03b6e06877dfc1fdce654656a033cb416cc863f7a1427d9cd15750a6070",
+    "packages/prepare_weights.py": "37b54f37b2871bd7f37bcfa4a0bf5a28bf23bb1c5aa4676cc8f05057ae84284f",
+    "references/maple_codec.py": "31abaa1b9c73e7b9143501c118e15dd839f91b204c9fe78d009eaf4d32db4755",
+    "references/ptq_codec.py": "329f41c26ef206bd12020655c0d7aaebffeea8ecec149d2d10ebd6990f878a6f",
+    "tools/compile/pkrn.py": "3b99222b779d2273578f097c48723ceec48d82874bf77ba55b265edb9f8b2593"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "action": "plan",
+  "image": "/tmp/ps4-arrival-20261204/original-universal-326941.img",
+  "bytes": 9920577536,
+  "sha256": "1811866cfb9d40a49d0aa54977ebfe02924b2a76759d1bc68e4909807c38cf72",
+  "partitions": [
+    {
+      "number": 1,
+      "type": 11,
+      "start": 8388608,
+      "bytes": 536870912
+    },
+    {
+      "number": 2,
+      "type": 131,
+      "start": 545259520,
+      "bytes": 9375318016
+    }
+  ],
+  "labels": [
+    "PS4BOOT",
+    "ps4-nixos"
+  ],
+  "internal_orbis": "untouched",
+  "grow_on_boot": false
+}

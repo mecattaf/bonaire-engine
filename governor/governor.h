@@ -19,7 +19,9 @@ typedef struct {
 typedef struct {
     double now;
     double ps4_c, k10_c;
-    bool ps4_valid, k10_valid, gpu_reset;
+    /* ps4_fan temp1_crit is a fan target, not a shutdown temperature. */
+    double fan_setpoint_c;
+    bool ps4_valid, k10_valid, fan_setpoint_valid, gpu_reset;
     uint64_t mem_available, gtt_used, vram_used, dying_cgroups;
 } bnr_telemetry;
 typedef struct {

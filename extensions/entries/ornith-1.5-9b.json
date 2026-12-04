@@ -1,0 +1,47 @@
+{
+  "format": "BONAIRE-EXTENSION-1",
+  "name": "ornith-1.5-9b",
+  "version": "0.1.0",
+  "description": "Published Ornith 1.5 9B Q4_K_M preparation; the model graph and exact K-quant import remain open.",
+  "maintainers": [
+    "@mecattaf"
+  ],
+  "target": {
+    "os": "linux",
+    "arch": "x86_64",
+    "device": "ps4-original-2013",
+    "gpu": "liverpool",
+    "isa": "gfx704",
+    "package_contract": 1
+  },
+  "source": {
+    "repository": "https://github.com/mecattaf/bonaire-engine",
+    "revision": "9c667c96a9fbf13275fc22b2788da8ceb5cc6767",
+    "tree_digest": "sha256:c3d722e0dff453207f774c3b3f765ca18fdd91a2508fa95ad94d3913bc9c9c18"
+  },
+  "licenses": {
+    "source": {
+      "spdx": "GPL-3.0-only",
+      "url": "https://github.com/mecattaf/bonaire-engine/blob/9c667c96a9fbf13275fc22b2788da8ceb5cc6767/LICENSE"
+    },
+    "weights": {
+      "spdx": "MIT",
+      "url": "https://huggingface.co/ornith-ai/Ornith-1.5-9B-GGUF/blob/abdd624b12ebf020b767fff532ff44fe552b28c3/README.md"
+    }
+  },
+  "source_weights": {
+    "repo": "ornith-ai/Ornith-1.5-9B-GGUF",
+    "revision": "abdd624b12ebf020b767fff532ff44fe552b28c3",
+    "file": "Ornith-1.5-9B-Q4_K_M.gguf",
+    "published_sha256": "70c112196e0b7023803c9762752e46d29e612a92c83f995bc3ba1ceb07e8fab6",
+    "published_file_bytes": 5780090816
+  },
+  "recipe": {
+    "path": "packages/recipes/ornith-1.5-9b.json",
+    "sha256": "715595da212bbd470d566c05350d1b6332f7ec658183d11010ec88037219fa57"
+  },
+  "prepared_receipt": {
+    "path": "qualification/evidence/prepared/ornith-1.5-9b-q4km.json",
+    "sha256": "4d53676d89538e2c41e1a43b113453d4c473333ce688765e8286dc340e9b64b5"
+  }
+}

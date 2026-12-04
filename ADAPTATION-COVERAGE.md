@@ -5,11 +5,12 @@ the feasibility study's 22-operation map and the donor audits. It is also the
 work order for subsequent Codex sessions. It does not assert model readiness.
 `STATUS.md` and source-bound receipts record the current passing frontier.
 
-Tom's latest correction supersedes the older Gufo integration direction:
-**standalone Garlic-equivalent inference on Bonaire/Linux, bypassing Orbis**.
-Gufo is a reference for selected lifecycle/cache ideas, with substantially
-larger hardware budgets. Its server, extension API, C++ ABI and scheduler are
-not dependencies or acceptance requirements. Existing Orbis artifacts remain
+Tom's December 4 direction combines **standalone Garlic-equivalent inference
+on Bonaire/Linux, bypassing Orbis**, with a Gufo-like contribution and extension
+system. The [metadata contract](docs/EXTENSIONS.md) and
+[automation audit](docs/GUFO-AUTOMATION.md) implement that organization without
+requiring Gufo's server, C++ ABI, scheduler or large-machine resource budgets.
+Existing Orbis artifacts remain
 archived comparison tools. Bonaire owns the lightweight execution and serving
 boundary needed for Garlic inference/API parity.
 
@@ -80,8 +81,8 @@ native gfx704 execution evidence. Complete model qualification remains open.
 | Forward/inverse signed FWHT | Ordered implementations and R2 receipts cover actual signs, 9B block 4096 and 27B block 1024 with widths 5120/6144/17408. | Production transform reuse must key on input identity/frontier, signs, axis and block. |
 | Original versus transformed projection input / R10 | Separate F32 gates; actual 27B proof covers all 48 recurrent layers, 576 CPU cases and 36 GPU cases. All 1920 required wrong-basis/refold controls are detected; compensated-fold identities are bit-exact. | Bind this gate-only proof into assembled-model conventions; it does not establish full-block or full-model execution. |
 | Norm multipliers, negative A and head import | Exact F32 copying; reversible tiled-to-grouped row maps; double permutation of already-folded `ssm_out` is rejected. | Bind the complete model-specific convention/import proof to B4. |
-| Embedding gather, inverse transform and row cache | Inverse FWHT exists; the control has its original CPU embedding cache. | Published PTQ embedding gather/cache and qualified streaming recipe. Existing published recipes refuse unqualified streaming. |
-| Full head and sampling | Descriptors retain all 248320 rows; generic PTQ GEMV and control sampler exist. | Published full-head execution, logits/top-k proof and sampler binding. Preserve full row identity and packed head. |
+| Embedding gather, inverse transform and row cache | Actual prepared 9B embedding rows pass bit checks against pinned Prism C; a bounded gfx704 gather compiles and its ELF/40-byte ABI is independently checked. No GPU execution is claimed. | GPU gather/inverse-transform integration, cache ownership and qualified streaming recipe. Existing published recipes refuse unqualified streaming. |
+| Full head and sampling | Actual prepared 9B CPU final norm/transform and all 248320 head rows pass three full-logit fixtures with exact top10 IDs, worst NMSE9.52e-14. | Native GPU head, whole-graph input/logits parity and sampler binding. Preserve full row identity and packed head. |
 | PTQ arithmetic/telescoped/LUT GEMV | Native builds and lab synthetic/real-9B R3 checks pass for `ta_mv`, `ta2_mv`, `tb_mv`. | Actual 27B shapes, multi-vector coverage and PS4 cost qualification. |
 | LUT accumulation and arithmetic/LUT hybrid | One exact `t1p` representation supports the prototypes; assembly counts are recorded. | K-range accumulation, incremental table build and a measured hybrid row selector. Counts do not prove throughput. |
 | Batched FP32 PTQ GEMM | Single-vector primitives exist. | Bounded prefill/verify path at N=1..4 and relevant microbatch sizes; reject scratch-spilling variants. |
@@ -103,7 +104,7 @@ native gfx704 execution evidence. Complete model qualification remains open.
 | Sampling and retained frontier | Control raw-token prompt/decode functions exist. | Expose logits/frontier/reset behavior needed for Garlic parity, comparison and continuation through the lightweight native API. Gufo's runner hooks are reference examples. |
 | Cache lifetime and cancellation | Common fences retain possibly-live resources; partial transitions poison state. | Bounded snapshots/cancellation with explicit failed-state and quarantine/drain behavior. Never recycle storage while GPU access may remain live. |
 | Model switching, health and wider roster | Device ledger and explicit load/fence ownership provide lower-layer pieces. | Native DRM health/lease checks, confirmed-completion switching, tokenizer/template identity and separate modality qualification. Keep the appliance lightweight. |
-| Hugging Face release | Three incomplete preparation previews are public and pinned in `preservation/catalog.json`, with source, native kernels, metadata and receipts; their files were downloaded and hash-verified. No weights are included. | Emit the complete runnable payload after graph/input/head/prefill work, retaining licenses, ABI/capabilities and exact readiness state. Early preservation publication is authorized and does not imply inference readiness. |
+| Hugging Face release | Three immutable November no-weight previews remain preserved. Nine new offline prepared variants reconstruct the entire original source exactly; source/tools are frozen at9c667c9. Five licensed family publications are tracked separately in `preservation/prepared-2026-12-04/`; Ornith weight publication is held for licence material. | Emit a complete runnable payload after graph/input/head/prefill work, retaining licences, ABI/capabilities and exact readiness state. Prepared weights do not imply inference readiness or memory fit. |
 
 The three optimization apertures from the study remain explicit: the exact
 PTQ LUT/hybrid family, profile-guided small-kernel fusion, and memory/state

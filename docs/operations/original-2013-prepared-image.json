@@ -1,0 +1,108 @@
+{
+  "format": "BONAIRE-PS4-BOOT-PREPARATION-1",
+  "recorded_at_utc": "2026-12-04T13:18:00Z",
+  "target": "original-2013-ps4-aeolia",
+  "dotfiles_source_revision": "326941685e1fb58938da82341ca357afdb8fc2a7",
+  "tracked_source_archive_sha256": "fb6629f9e09494d99beb69e2b2ea81787a14417898173db2affd3a5dcbb40124",
+  "build_host": "strix-coordinator",
+  "free_nix_gib_before_build": 116,
+  "source_form": "GitHub flake locked to the exact source revision; native revision/time metadata retained",
+  "build_argv": [
+    "nix",
+    "build",
+    "github:mecattaf/dotfiles/326941685e1fb58938da82341ca357afdb8fc2a7#ps4-dummy-universal-usb-image",
+    "--out-link",
+    "/tmp/ps4-original-pinned-326941-result"
+  ],
+  "image": {
+    "variant": "universal",
+    "path": "/nix/store/9shf1abbsfwsc66mi5rkhzb7mjalakwv-ps4-dummy-nixos.img/sd-image/ps4-dummy-nixos.img",
+    "bytes": 9920577536,
+    "sha256": "1811866cfb9d40a49d0aa54977ebfe02924b2a76759d1bc68e4909807c38cf72",
+    "minimum_nominal_usb_gb": 16,
+    "labels": [
+      "PS4BOOT",
+      "ps4-nixos"
+    ],
+    "grow_on_boot": false,
+    "nas_mirror": "/tmp/ps4-arrival-20261204/original-universal-326941.img",
+    "nas_native_read_only_plan_verified": true
+  },
+  "writer": "/nix/store/62xv4ag3acgllinh6xlvp5h922gzrf4j-ps4-usb/bin/ps4-usb",
+  "boot_set": {
+    "verified_at_utc": "2026-12-04T12:35:18Z",
+    "path": "/nix/store/rndh7wwqkh37fyhp2zdlxb23j7pqjv8x-ps4-nixos-universal-boot-files",
+    "kernel_release": "7.2.11-psx-ps4-dummy-universal3",
+    "matching_kernel_and_modules": "/nix/store/n7n05fhf8r7cy87sdd5wq61f4xza3brm-linux-psx-ps4-dummy-universal-7.2.11-psx-ps4-dummy-universal3",
+    "bootargs_first_line": "root=LABEL=ps4-nixos rootfstype=btrfs rootwait rw pci=nocrs intremap=off amdgpu.dc=0 amdgpu.cik_support=1 radeon.cik_support=0 ttm.pages_limit=1900544 libata.force=disable firmware_class.path=/run/ps4-firmware systemd.gpt_auto=0 console=tty0",
+    "vram_txt_mib": 128,
+    "loader_source_repository": "https://github.com/ArabPixel/ps4-linux-loader",
+    "loader_source_revision": "de22b91e58ecbb7151cb622047e2786f9a9b9965",
+    "payload_firmware_matching": "Actual firmware and native launcher must be selected separately; bundled payload bytes are not a console qualification",
+    "files": {
+      "bzImage": {
+        "bytes": 11609088,
+        "sha256": "1272f10a2ca9a97832568f2d5142bb863e782049d34fdc30efc219985fb57eb0"
+      },
+      "initramfs.cpio.gz": {
+        "bytes": 1377010,
+        "sha256": "5a860f8ec4e68fafbcea9626bd1076c662b3d0d0e682874f46624ccfcf5408e4"
+      },
+      "bootargs.txt": {
+        "bytes": 242,
+        "sha256": "2d76de5cb6e90de29302416236f9303b7757e7f5e86e085236dc8c7de2d5a723"
+      },
+      "vram.txt": {
+        "bytes": 4,
+        "sha256": "56292515f7d3a7110811eb8de26b3f75f82a0766aa5a1fd66ebcfcb84fe6d5ff"
+      },
+      "payloads/linux-128mb.elf": {
+        "bytes": 538208,
+        "sha256": "22d63f5a90a5f16acecbeed700868d036e15aa5b7ea81249b2c7f6daad1d554b"
+      },
+      "payloads/linux-128mb.bin": {
+        "bytes": 529856,
+        "sha256": "1b5cfbad2dd66e671cd7bfb09adc700eb10c23c134d63fe59d4338d0a875b7d7"
+      },
+      "payloads/linux-1024mb.elf": {
+        "bytes": 538208,
+        "sha256": "356ad6518c8285697f114dda2c0cd1c7c1109e875f268a680be0cc8b90f42f75"
+      },
+      "payloads/linux-1024mb.bin": {
+        "bytes": 529856,
+        "sha256": "b3c7812a8dfd72d5476d8bbe7807a08f6f6274f6edb48f9174440f113842be56"
+      }
+    }
+  },
+  "validation": [
+    "Nix build exit0",
+    "Guarded USB writer read-only image plan exit0; full SHA256 and partition/label parse",
+    "Generic-PC USB root/stage2/fleet-startup VM passed; no PS4 hardware emulation",
+    "NAS mirror full-file SHA and labels verified with the unchanged native guarded writer; no USB target supplied"
+  ],
+  "physical_usb_written": false,
+  "physical_ps4_booted": false,
+  "kernel_hardware_qualified": false,
+  "historical_image_byte_identity": false,
+  "limitations": [
+    "New image hash differs from November27 artifact; do not reuse historical checksum",
+    "No physical USB identity has been selected",
+    "Actual firmware, southbridge and network must be recorded before write/boot",
+    "The VM does not test PS4 payload execution, Aeolia Ethernet, Liverpool GPU, fan control or Orbis recovery",
+    "Earlier path-staged image 8d9418\u2026 remains preserved; source revision/time metadata changes its root/image identity, so use the current pinned image SHA"
+  ],
+  "generic_pc_vm": {
+    "passed": true,
+    "elapsed_seconds": 19.132,
+    "hardware_qualified": false,
+    "receipt": "qualification/evidence/2026-12-04/usb-root-vm-pinned/receipt.json"
+  },
+  "supersedes_preparation": "qualification/evidence/2026-12-04/usb-root-vm/initial-prepared-image.json",
+  "flake_reference": "github:mecattaf/dotfiles/326941685e1fb58938da82341ca357afdb8fc2a7",
+  "writer_acquisition_on_nas": {
+    "max_local_build_jobs": 0,
+    "build_host": "strix-coordinator",
+    "method": "Configured native Nix SSH builder; trust settings unchanged",
+    "out_link": "/tmp/ps4-arrival-20261204/writer"
+  }
+}

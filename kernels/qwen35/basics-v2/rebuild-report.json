@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "status": "audited",
+  "kernel_count": 2,
+  "text_bytes": 8948,
+  "text_sha256": "b79ab652e20c7c0e9fcefab3fd54ed8e35f017aafe14252147865e2df879444d",
+  "scratch_kernels": [],
+  "assembly_audit": {
+    "forbidden_instruction_count": 0,
+    "assembly_sha256": "39d40480afb746e419bc80e82aaae36c9b2f79d915981fe8148fb5372dd0cbe5"
+  },
+  "kernels": [
+    {
+      "name": "fwht_512",
+      "entry_offset": 0,
+      "text_bytes": 2364,
+      "scratch_bytes": 0,
+      "declared_lds_bytes": 2048,
+      "kernarg_size": 28,
+      "rsrc1": 11272324,
+      "rsrc2": 131212,
+      "descriptor_properties": 9
+    },
+    {
+      "name": "ifwht_512",
+      "entry_offset": 4608,
+      "text_bytes": 2344,
+      "scratch_bytes": 0,
+      "declared_lds_bytes": 2048,
+      "kernarg_size": 28,
+      "rsrc1": 11272324,
+      "rsrc2": 131212,
+      "descriptor_properties": 9
+    }
+  ]
+}

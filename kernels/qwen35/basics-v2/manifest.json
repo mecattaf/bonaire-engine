@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "format": "PKRN",
+  "target": "gfx704",
+  "bundle_sha256": "9128acbfdd14b80c034184b7e7e48df7b4ec8b8f00c6cfa8c70220b0006ee957",
+  "text_sha256": "b79ab652e20c7c0e9fcefab3fd54ed8e35f017aafe14252147865e2df879444d",
+  "text_bytes": 8948,
+  "kernel_count": 2,
+  "compiler": {
+    "version": "clang version 21.1.8",
+    "executable": "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
+    "executable_sha256": "d7ac76f0c6bf05109d918cadd3b8e813ba19463290e3f88c622c6a09dfbbb4c9",
+    "target": "bonaire",
+    "commands": [
+      [
+        "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
+        "-x",
+        "cl",
+        "-cl-std=CL1.2",
+        "-cl-no-stdinc",
+        "-target",
+        "amdgcn-amd-amdhsa",
+        "-mcpu=bonaire",
+        "-nogpulib",
+        "-O3",
+        "-ffast-math",
+        "-Xclang",
+        "-target-feature",
+        "-Xclang",
+        "-flat-for-global",
+        "-Xclang",
+        "-target-feature",
+        "-Xclang",
+        "-enable-ds128",
+        "-save-temps=obj",
+        "-c",
+        "/tmp/bonaire-models-dec04/kernels/qwen35/basics-v2.cl",
+        "-o",
+        "/tmp/bonaire-2b-native-dec04/kernels.o"
+      ]
+    ],
+    "assembly_object_same_pipeline": true
+  },
+  "status": "builds",
+  "evidence_location": "lab",
+  "kernels": [
+    {
+      "name": "fwht_512",
+      "entry_offset": 0,
+      "rsrc1": 11272324,
+      "rsrc2": 131212,
+      "user_sgprs": 6,
+      "kernarg_sgpr": 4,
+      "lds_allocation_bytes": 2048,
+      "scratch_bytes": 0,
+      "kernarg_size": 28,
+      "declared_lds_bytes": 2048,
+      "entry_text_bytes": 2364,
+      "descriptor_sha256": "4ab3361110feceb2f485b662c71b6d86e4a356318a1c20716f55d51d4083fdb8",
+      "kernarg_schema": [
+        {
+          "offset": 0,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 8,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 16,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 24,
+          "size": 4,
+          "value_kind": "by_value",
+          "type_name": "uint",
+          "address_space": null
+        }
+      ],
+      "local_dims": [
+        256,
+        1,
+        1
+      ],
+      "wavefront_size": 64,
+      "sgpr_count": 22,
+      "vgpr_count": 19,
+      "interface": "transform.fwht/signed-b512/f32.prism",
+      "status": "builds"
+    },
+    {
+      "name": "ifwht_512",
+      "entry_offset": 4608,
+      "rsrc1": 11272324,
+      "rsrc2": 131212,
+      "user_sgprs": 6,
+      "kernarg_sgpr": 4,
+      "lds_allocation_bytes": 2048,
+      "scratch_bytes": 0,
+      "kernarg_size": 28,
+      "declared_lds_bytes": 2048,
+      "entry_text_bytes": 2344,
+      "descriptor_sha256": "4ab3361110feceb2f485b662c71b6d86e4a356318a1c20716f55d51d4083fdb8",
+      "kernarg_schema": [
+        {
+          "offset": 0,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 8,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 16,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 24,
+          "size": 4,
+          "value_kind": "by_value",
+          "type_name": "uint",
+          "address_space": null
+        }
+      ],
+      "local_dims": [
+        256,
+        1,
+        1
+      ],
+      "wavefront_size": 64,
+      "sgpr_count": 18,
+      "vgpr_count": 19,
+      "interface": "transform.ifwht/signed-b512/f32.prism",
+      "status": "builds"
+    }
+  ],
+  "audit": {
+    "forbidden_instruction_count": 0,
+    "assembly_sha256": "39d40480afb746e419bc80e82aaae36c9b2f79d915981fe8148fb5372dd0cbe5"
+  },
+  "source_sha256": "01f62f5319478860376b1e37d6d08eac6e2f7aeefb1b53329cc526fff8deb68f",
+  "source_tree": {
+    "basics-v2.cl": "01f62f5319478860376b1e37d6d08eac6e2f7aeefb1b53329cc526fff8deb68f",
+    "basics.cl": "e1980e2c39cb0327354505980a694d6703ce7c5be5f6e3deea46961b743a15a0",
+    "io.cl": "701b872f2e03a5544eba9e62ac788c4ebf72ab00f6e6a32448391f2dc0c41696",
+    "layer.cl": "b6ea5aab6f04784154b6b6bb6ac934a3c67d636815671aed5517e4544aaf9335"
+  }
+}

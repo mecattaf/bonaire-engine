@@ -1,0 +1,113 @@
+{
+  "format": "BONAIRE-PREPARED-PUBLICATION-CHECKSUMS-1",
+  "engine_revision": "9c667c96a9fbf13275fc22b2788da8ceb5cc6767",
+  "repository": "mecattaf/Ternary-Bonsai-2-2B-Bonaire-Prepared",
+  "files": {
+    "README.md": {
+      "bytes": 3608,
+      "sha256": "4c8e7e0dbaded9d5987666fd92488b46139964dbc6a9a54b559f025db1e1d690"
+    },
+    "engine-source.json": {
+      "bytes": 1297,
+      "sha256": "1aa88093cb1a3e31d45a49f7e185631166be44c70c0ef196c63955a8cd6bf24d"
+    },
+    "ternary-bonsai-2-2b-pq2/LICENSE.model.txt": {
+      "bytes": 10174,
+      "sha256": "69849221bfb90053de2134ef5e6d540287b4b98062326492f1f96f5da685524b"
+    },
+    "ternary-bonsai-2-2b-pq2/NOTICE.model.txt": {
+      "bytes": 409,
+      "sha256": "316012fa6094c03c7b0600bec258bffb675a9261d86f37bc86e15763a1fabc99"
+    },
+    "ternary-bonsai-2-2b-pq2/README.md": {
+      "bytes": 2523,
+      "sha256": "6bb491119a713ff13da65cd650c2a3f421e59dacdca071e230254625fe338be7"
+    },
+    "ternary-bonsai-2-2b-pq2/SOURCE_MODEL_CARD.md": {
+      "bytes": 8755,
+      "sha256": "ab5e17b22b4b5d4c3c917454eaa4cff28089dfed22a457a73e2a442602e1c084"
+    },
+    "ternary-bonsai-2-2b-pq2/manifest.json": {
+      "bytes": 2352,
+      "sha256": "aab938c81491fa1d3e43c542f2d82961a7f27f36dcae72e062f292cf950834b3"
+    },
+    "ternary-bonsai-2-2b-pq2/publication-files.json": {
+      "bytes": 1229,
+      "sha256": "b6a7c5cf3cdbb02b6f8e0ccfd8af481231c15d6e4a718dcdafaa6ff2b2c76469"
+    },
+    "ternary-bonsai-2-2b-pq2/source-documents.json": {
+      "bytes": 1277,
+      "sha256": "240503ca8621ca88dad9dda1507aa97a261e76dbeb48ea2ad9bc6aabdb32db94"
+    },
+    "ternary-bonsai-2-2b-pq2/source.header.bin": {
+      "bytes": 10999008,
+      "sha256": "d1af90af588423e4213135bfbe7f6d21bf1a4d792ee9cfb173a7d8da5fb435ed"
+    },
+    "ternary-bonsai-2-2b-pq2/source.padding.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ternary-bonsai-2-2b-pq2/verification.json": {
+      "bytes": 2386,
+      "sha256": "5d39a016c77a2f0406db32772716fbccf5ae4d9c3d55ba0e8fb9f5595a40dfbb"
+    },
+    "ternary-bonsai-2-2b-pq2/weights.bin": {
+      "bytes": 506320896,
+      "sha256": "9a67fdf7ad44c8402580960100952468a0bc10de659ebd75b6f72616bb65a1eb"
+    },
+    "ternary-bonsai-2-2b-pq2/weights.index.json": {
+      "bytes": 166071,
+      "sha256": "9a796d8aeeedb98a968074ffb1b41488e6b363fdbea2f4d0d3601377fe8108f8"
+    },
+    "ternary-bonsai-2-2b-ptq/LICENSE.model.txt": {
+      "bytes": 10174,
+      "sha256": "69849221bfb90053de2134ef5e6d540287b4b98062326492f1f96f5da685524b"
+    },
+    "ternary-bonsai-2-2b-ptq/NOTICE.model.txt": {
+      "bytes": 409,
+      "sha256": "316012fa6094c03c7b0600bec258bffb675a9261d86f37bc86e15763a1fabc99"
+    },
+    "ternary-bonsai-2-2b-ptq/README.md": {
+      "bytes": 2524,
+      "sha256": "6da7587cd9c315d09d6f28a80f1ddd38c6bce0942226dac92d72824789fbb424"
+    },
+    "ternary-bonsai-2-2b-ptq/SOURCE_MODEL_CARD.md": {
+      "bytes": 8755,
+      "sha256": "ab5e17b22b4b5d4c3c917454eaa4cff28089dfed22a457a73e2a442602e1c084"
+    },
+    "ternary-bonsai-2-2b-ptq/manifest.json": {
+      "bytes": 2353,
+      "sha256": "7e150ea8d12e8d669015164126c7ba476279436fbdd5c534934230c0af91b282"
+    },
+    "ternary-bonsai-2-2b-ptq/publication-files.json": {
+      "bytes": 1230,
+      "sha256": "1c87de9a1a76e9fd94550275b566bbb43f1651a635fede2c720b86686acd1fd7"
+    },
+    "ternary-bonsai-2-2b-ptq/source-documents.json": {
+      "bytes": 1277,
+      "sha256": "240503ca8621ca88dad9dda1507aa97a261e76dbeb48ea2ad9bc6aabdb32db94"
+    },
+    "ternary-bonsai-2-2b-ptq/source.header.bin": {
+      "bytes": 10999008,
+      "sha256": "a9412af8015eb3919ce2724365688699d3eecca15c0a13a156dd2a494ff4786d"
+    },
+    "ternary-bonsai-2-2b-ptq/source.padding.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ternary-bonsai-2-2b-ptq/verification.json": {
+      "bytes": 2387,
+      "sha256": "9f57b74fdd1a552e903f126633b2d2a77e3d669a7396acd5cd23249066ded394"
+    },
+    "ternary-bonsai-2-2b-ptq/weights.bin": {
+      "bytes": 418191360,
+      "sha256": "66d2ad2bd95787dbfa2dbd8b6cb884a2c8bdeaa674cf266c96e7fefbb1cf21c3"
+    },
+    "ternary-bonsai-2-2b-ptq/weights.index.json": {
+      "bytes": 168295,
+      "sha256": "a4cb06c5d415c288b24c370da99528c7b3ccc43451f1cca0cad4c55c63680624"
+    }
+  },
+  "inference_supported": false,
+  "console_qualified": false
+}

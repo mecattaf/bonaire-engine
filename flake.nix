@@ -5,10 +5,11 @@
     let
       system = "x86_64-linux";
       pkgs = import nixpkgs { inherit system; };
-      pythonEnv = pkgs.python3.withPackages (p: [ p.numpy ]);
+      pythonEnv = pkgs.python3.withPackages (p: [ p.numpy p.jsonschema ]);
       labRuntime = assert pkgs.rocmPackages.clr.version == "7.2.3"; pkgs.rocmPackages.clr;
       labLinker = assert pkgs.rocmPackages.llvm.lld.version == "22.0.0-rocm"; pkgs.rocmPackages.llvm.lld;
       kernelCompiler = pkgs.llvmPackages_21.clang.cc;
+      clrx = pkgs.callPackage ./tools/compile/clrx.nix { };
       runtimeTest = pkgs.writeShellApplication {
         name = "runtime-test";
         runtimeInputs = [ pkgs.bubblewrap pkgs.coreutils ];
@@ -58,6 +59,7 @@
         lab-runtime = labRuntime;
         lab-linker = labLinker;
         runtime-test = runtimeTest;
+        inherit clrx;
       };
       devShells.${system} = {
         default = pkgs.mkShell {
@@ -81,9 +83,11 @@
           ${self}/references/prism/kquant_oracle.c -o "$TMPDIR/kquant-oracle.so"
         export PRISM_ORACLE_SO="$TMPDIR/prism-oracle.so"
         export KQUANT_ORACLE_SO="$TMPDIR/kquant-oracle.so"
-        for fixture in test_kernel_package.py test_codec.py test_codec_conventions.py test_codec_kquant.py test_package_pipeline.py; do
+        for fixture in test_kernel_package.py test_compile_pipeline.py test_codec.py test_codec_conventions.py test_codec_kquant.py test_package_pipeline.py test_prepared_weights.py test_extensions.py test_io_paths.py test_bonsai2b_io.py test_direct_isa_audit.py; do
+          test -f "${self}/tests/$fixture"
           python3 -m unittest discover -s ${self}/tests -p "$fixture" -v
         done
+        python3 ${self}/references/tokenizer_asset_tests.py -v
         python3 -m unittest discover -s ${self}/engines/qwen35/tests -p test_tuning.py -v
         python3 -m unittest discover -s ${self}/tests -p test_lab_dependencies.py -v
         python3 -m unittest discover -s ${self}/tests -p test_runtime_guard.py -v

@@ -1,0 +1,177 @@
+{
+  "family": "maple-preview",
+  "repository": "mecattaf/Maple-Preview-Bonaire-Prepared",
+  "revision": "7842bb588c2670dc75b6ef3ad6b22935919084a6",
+  "source_revision": "9c667c96a9fbf13275fc22b2788da8ceb5cc6767",
+  "mode": "full-independent-recovery",
+  "checks": {
+    "exact_revision": true,
+    "public": true,
+    "complete_file_listing": true,
+    "README.md_remote_size": true,
+    "engine-source.json_remote_size": true,
+    "maple-preview-tq1/LICENSE.model.txt_remote_size": true,
+    "maple-preview-tq1/README.md_remote_size": true,
+    "maple-preview-tq1/SOURCE_MODEL_CARD.md_remote_size": true,
+    "maple-preview-tq1/manifest.json_remote_size": true,
+    "maple-preview-tq1/publication-files.json_remote_size": true,
+    "maple-preview-tq1/source-documents.json_remote_size": true,
+    "maple-preview-tq1/source.header.bin_remote_size": true,
+    "maple-preview-tq1/source.padding.bin_remote_size": true,
+    "maple-preview-tq1/verification.json_remote_size": true,
+    "maple-preview-tq1/weights.bin_remote_size": true,
+    "maple-preview-tq1/weights.bin_remote_lfs_sha256": true,
+    "maple-preview-tq1/weights.index.json_remote_size": true,
+    "checksums.json_remote_size": true,
+    "README.md_download_identity": true,
+    "maple-preview-tq1/weights.index.json_download_identity": true,
+    "maple-preview-tq1/README.md_download_identity": true,
+    "maple-preview-tq1/verification.json_download_identity": true,
+    "maple-preview-tq1/manifest.json_download_identity": true,
+    "maple-preview-tq1/SOURCE_MODEL_CARD.md_download_identity": true,
+    "checksums.json_download_identity": true,
+    "engine-source.json_download_identity": true,
+    "maple-preview-tq1/LICENSE.model.txt_download_identity": true,
+    "maple-preview-tq1/publication-files.json_download_identity": true,
+    "maple-preview-tq1/source.padding.bin_download_identity": true,
+    "maple-preview-tq1/source-documents.json_download_identity": true,
+    "maple-preview-tq1/source.header.bin_download_identity": true,
+    "maple-preview-tq1/weights.bin_download_identity": true,
+    "card_readiness": true,
+    "engine_source_revision": true,
+    "engine_tree_digest": true,
+    "readiness_false": true,
+    "checksum_file_entries_exact": true,
+    "maple-preview-tq1_receipt_exact": true,
+    "maple-preview-tq1_closure_exact": true,
+    "maple-preview-tq1_inference_false": true
+  },
+  "files": {
+    "maple-preview-tq1/weights.bin": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 4978065408,
+        "sha256": "acadb81fadd46bf9e1ac7ef3c905a4f1ab0f7d6d50d86fe6bd54de8e16461576"
+      },
+      "verification_scope": "independent-public-full-file-download"
+    },
+    "maple-preview-tq1/source.header.bin": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 5951008,
+        "sha256": "d93a72ad2fbbc09b0bd6733713be374cb9594b07989679b3272037e4937f4bc3"
+      },
+      "verification_scope": "independent-public-full-file-download"
+    },
+    "maple-preview-tq1/weights.index.json": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 155544,
+        "sha256": "d7396c96c15893cc7b43e82be615ee5e16616c25b0696cb6e58db6d1adb10866"
+      },
+      "verification_scope": "independent-public-full-file-download"
+    },
+    "README.md": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 3558,
+        "sha256": "530452a90d5df4670e5f8ad39c7643fb86d63be1be40d99b47a5cb04f23c5df4"
+      },
+      "verification_scope": "independent-public-full-file-download"
+    },
+    "maple-preview-tq1/README.md": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 2505,
+        "sha256": "b8a013bed99e9af73c4def5d55452ba14dd2df0370864043ff873a92a1c54b42"
+      },
+      "verification_scope": "independent-public-full-file-download"
+    },
+    "maple-preview-tq1/verification.json": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 2381,
+        "sha256": "bce32b48b0e7b594ef1299607b7fc6eb56ea86538d27d2dd86b570776ed2aa55"
+      },
+      "verification_scope": "independent-public-full-file-download"
+    },
+    "maple-preview-tq1/SOURCE_MODEL_CARD.md": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 2359,
+        "sha256": "8ea357b2d3eb15a961e1ac5aee434254e5e7e0a902324be5cb41c8f010be6806"
+      },
+      "verification_scope": "independent-public-full-file-download"
+    },
+    "maple-preview-tq1/manifest.json": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 2346,
+        "sha256": "08d9372ad38a7e9596b0a209886f2d3d65a440590ce322aeb0710db4fce14f08"
+      },
+      "verification_scope": "independent-public-full-file-download"
+    },
+    "checksums.json": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 2250,
+        "sha256": "f24a02ee9e15855482c8221862830f6823a4dc3275b39ece2b4cb81ca8f4c0ac"
+      },
+      "verification_scope": "independent-public-full-file-download"
+    },
+    "engine-source.json": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 1297,
+        "sha256": "1aa88093cb1a3e31d45a49f7e185631166be44c70c0ef196c63955a8cd6bf24d"
+      },
+      "verification_scope": "independent-public-full-file-download"
+    },
+    "maple-preview-tq1/publication-files.json": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 1085,
+        "sha256": "53bca2bb61c0255760055ba7120240a0bbdbab499a5faba15b29908485bbeb74"
+      },
+      "verification_scope": "independent-public-full-file-download"
+    },
+    "maple-preview-tq1/LICENSE.model.txt": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 1066,
+        "sha256": "5055f030043b8b06b00be5508f5f6c0b78e00b1ef26170e463eb77869231ee76"
+      },
+      "verification_scope": "independent-public-full-file-download"
+    },
+    "maple-preview-tq1/source-documents.json": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 836,
+        "sha256": "d0bf160b5324ad3d2b9330994103a3d531874e06af849d7a1b13d5acf6c2f1fc"
+      },
+      "verification_scope": "independent-public-full-file-download"
+    },
+    "maple-preview-tq1/source.padding.bin": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "verification_scope": "independent-public-full-file-download"
+    },
+    ".gitattributes": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 1519,
+        "sha256": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361"
+      },
+      "verification_scope": "independent-public-full-file-download"
+    }
+  },
+  "server_created_files": [
+    ".gitattributes"
+  ],
+  "all_pass": true,
+  "downloaded_bytes": 4984193162,
+  "recorded_utc": "2026-12-04T13:15:50Z"
+}

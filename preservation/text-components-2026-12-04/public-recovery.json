@@ -1,0 +1,663 @@
+{
+  "format": "BONAIRE-PUBLIC-TEXT-COMPONENT-RECOVERY-1",
+  "repository": "mecattaf/Bonaire-Bonsai-Text-Components",
+  "revision": "42843729bed2c9f4f1ef40260a61de0639be3817",
+  "engine_source_revision": "37cf2a727503b02342544faec55892e796512f12",
+  "engine_source_tree_digest": "sha256:daddb2d5a82432c6c94fcb91122d1a8af23e260549db971dc83d0218dbf03e3b",
+  "files": {
+    "component/tokenizer.gguf": {
+      "bytes": 10941280,
+      "sha256": "9a23afdee6c3df28b4209f00471caa7420c542d7dbd87f1e0e93dbe27cfbb213"
+    },
+    "component/source/bonaire/packages/inventories/bonsai-9b.json": {
+      "bytes": 272164,
+      "sha256": "64f085e98118819b954c4b428c3ac08ebdc9a0732a362d8ff56882af05034144"
+    },
+    "component/source/bonaire/packages/inventories/bonsai-2b-ptq.json": {
+      "bytes": 167205,
+      "sha256": "83e4467fdaeb94290b4e1c0b326a50a4eb0e3e638cb0b34d4be608afe6ece097"
+    },
+    "component/source/bonaire/LICENSE": {
+      "bytes": 35147,
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+    },
+    "component/qualification/native/original-0.json": {
+      "bytes": 24326,
+      "sha256": "c9754dc4769b08a62b87c8e66cd886a17a6184cbb8962eab6f7348fc8b9ec699"
+    },
+    "component/qualification/native/original-1.json": {
+      "bytes": 24326,
+      "sha256": "c9754dc4769b08a62b87c8e66cd886a17a6184cbb8962eab6f7348fc8b9ec699"
+    },
+    "component/qualification/failure-v1/native/original-0.json": {
+      "bytes": 24326,
+      "sha256": "c9754dc4769b08a62b87c8e66cd886a17a6184cbb8962eab6f7348fc8b9ec699"
+    },
+    "component/qualification/failure-v1/native/original-1.json": {
+      "bytes": 24326,
+      "sha256": "c9754dc4769b08a62b87c8e66cd886a17a6184cbb8962eab6f7348fc8b9ec699"
+    },
+    "component/qualification/failure-v1/native/component.json": {
+      "bytes": 24326,
+      "sha256": "c9754dc4769b08a62b87c8e66cd886a17a6184cbb8962eab6f7348fc8b9ec699"
+    },
+    "component/qualification/native/component.json": {
+      "bytes": 24326,
+      "sha256": "c9754dc4769b08a62b87c8e66cd886a17a6184cbb8962eab6f7348fc8b9ec699"
+    },
+    "component/qualification/native/receipt.json": {
+      "bytes": 23822,
+      "sha256": "b7d6958f37a6c5fd2e9c0cd39fb5a8a5f4c7da7d0392949ee5429d21abc805e6"
+    },
+    "component/qualification/failure-v1/native/receipt.json": {
+      "bytes": 22803,
+      "sha256": "6b2f3e3d3ff8510f494b3159e0dc3f157204b3080038c40ac22dc135cc11110a"
+    },
+    "component/qualification/expected.json": {
+      "bytes": 17573,
+      "sha256": "c74fcc99a96b95c6323864af7aa5da95341e16b72b9cdcb84cc4ac371b02c736"
+    },
+    "component/qualification/failure-v1/expected.json": {
+      "bytes": 16074,
+      "sha256": "2140529abcc5e11cc918674e253b099c68f3aa3b660f64b29302261f5410fde8"
+    },
+    "checksums.json": {
+      "bytes": 13905,
+      "sha256": "c4a80fd0ce03b76dd26eb6b31a9c5c955e78c3fee48c93f62a154f75ed14f2a8"
+    },
+    "component/component-manifest.json": {
+      "bytes": 13467,
+      "sha256": "da80ea747f99ace6e3b80f833e7d8920b4e53b97835cd6408c5ee2658af039b0"
+    },
+    "component/source/bonaire/references/tokenizer_check.py": {
+      "bytes": 13129,
+      "sha256": "91ec61203f0939415af1e70aa6ab14480a2983f5ac641552260247f19421cccc"
+    },
+    "component/qualification/failure-v1/sources/tokenizer_check.py": {
+      "bytes": 10565,
+      "sha256": "38472a5091d47f49c23466383f0f5ef8ac769ddabcb2a8db660e4dcf1f74bb60"
+    },
+    "component/source-documents/source-1/LICENSE.model.txt": {
+      "bytes": 10174,
+      "sha256": "69849221bfb90053de2134ef5e6d540287b4b98062326492f1f96f5da685524b"
+    },
+    "component/source-documents/source-0/LICENSE.model.txt": {
+      "bytes": 10174,
+      "sha256": "69849221bfb90053de2134ef5e6d540287b4b98062326492f1f96f5da685524b"
+    },
+    "component/source-documents/source-1/SOURCE_MODEL_CARD.md": {
+      "bytes": 10160,
+      "sha256": "6493c7080c4bb5d12dd3418ccb148a8c9907909ebee3f77e2ba6fc9d5e84a5fb"
+    },
+    "component/qualification/oracle-environment.json": {
+      "bytes": 10077,
+      "sha256": "40fe4a4bc2b093b4c34612eb805696def97b82407108edefa9192fc1d6b1e4a8"
+    },
+    "component/source/bonaire/references/tokenizer_reference.py": {
+      "bytes": 9920,
+      "sha256": "2ea3c9ab4ee9c918b5cc2d3175b43a02ec18e7be5a803e4f1a4d383fc1e7e021"
+    },
+    "component/source-documents/source-0/SOURCE_MODEL_CARD.md": {
+      "bytes": 8755,
+      "sha256": "ab5e17b22b4b5d4c3c917454eaa4cff28089dfed22a457a73e2a442602e1c084"
+    },
+    "component/qualification/native/original-1.stderr.log": {
+      "bytes": 8651,
+      "sha256": "b0ece5d4d24d303188a755eb3522e7a8d32c029486d4699dc9f77cc11f569995"
+    },
+    "component/qualification/failure-v1/native/original-1.stderr.log": {
+      "bytes": 8651,
+      "sha256": "b0ece5d4d24d303188a755eb3522e7a8d32c029486d4699dc9f77cc11f569995"
+    },
+    "component/qualification/failure-v1/native/original-0.stderr.log": {
+      "bytes": 8649,
+      "sha256": "aa157642ca70b894c3acfad62e65e0f7ebcd860e7ef7bbb896b57521eb57aa2a"
+    },
+    "component/qualification/native/original-0.stderr.log": {
+      "bytes": 8649,
+      "sha256": "aa157642ca70b894c3acfad62e65e0f7ebcd860e7ef7bbb896b57521eb57aa2a"
+    },
+    "component/source/bonaire/packages/gguf_inventory.py": {
+      "bytes": 8300,
+      "sha256": "5553b03b6e06877dfc1fdce654656a033cb416cc863f7a1427d9cd15750a6070"
+    },
+    "component/qualification/native-build.json": {
+      "bytes": 8030,
+      "sha256": "ac3779ff9456f2c26498e1d449147ef6c83df6b349fc79259fd4a442c98f28af"
+    },
+    "component/qualification/failure-v1/sources/tokenizer_reference.py": {
+      "bytes": 8029,
+      "sha256": "25f779b1ad4b1b16e718fa94057370cda20de8f8bf884ef04d4630a6480cea35"
+    },
+    "component/source/bonaire/references/tokenizer_assets.py": {
+      "bytes": 7967,
+      "sha256": "ecdb92523b6f3a7f7b11dc5fd90199debc6bd932bbb8915efab7e0ef44ec36b4"
+    },
+    "component/source/bonaire/references/tokenizer_cases.json": {
+      "bytes": 7772,
+      "sha256": "9ba75c40b6041312f0fed59976d60a82db361cc1e8801c71c97c5a2d6a922133"
+    },
+    "component/chat_template.jinja": {
+      "bytes": 7756,
+      "sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"
+    },
+    "component/qualification/independent/tokenizer-all-rows-review.py": {
+      "bytes": 7448,
+      "sha256": "3d9c3d990b8068517bf9b3d1f1e4723cee5c8297005023ed5b363cd32394a7dc"
+    },
+    "component/source/bonaire/references/tokenizer_native_fixture.cpp": {
+      "bytes": 6839,
+      "sha256": "e80fe700086f61f2265316645cb5b07294e9911f8dcb097cbca92984968814c6"
+    },
+    "component/qualification/independent/README.md": {
+      "bytes": 6732,
+      "sha256": "7b889a54b2239ce12dfb0915e412ec953867f02da2ab5435171bcbb5200a1f1f"
+    },
+    "component/qualification/README.md": {
+      "bytes": 6281,
+      "sha256": "52baf82dccdcb2992c0009b082654c71b8a225d5eafb9cf2dbaf1b7ef248009b"
+    },
+    "component/manifest.json": {
+      "bytes": 6133,
+      "sha256": "9613649a69733f73fadab06c26d64ba6f452ea47d1fe73230ca536fd1d57792f"
+    },
+    "component/qualification/asset-manifest.json": {
+      "bytes": 6133,
+      "sha256": "9613649a69733f73fadab06c26d64ba6f452ea47d1fe73230ca536fd1d57792f"
+    },
+    "component/source/bonaire/references/tokenizer_asset_tests.py": {
+      "bytes": 5139,
+      "sha256": "c8f878373bc7d45289a0d57a19a5d8dad3267b1da4be1c46ff0002bbd3acbdbe"
+    },
+    "component/qualification/failure-v1/native/component.stderr.log": {
+      "bytes": 4681,
+      "sha256": "85607265355ea98aac750d02e2b2f9c0326f2dad95f888326ee315b91c981706"
+    },
+    "component/qualification/native/component.stderr.log": {
+      "bytes": 4681,
+      "sha256": "85607265355ea98aac750d02e2b2f9c0326f2dad95f888326ee315b91c981706"
+    },
+    "component/SOURCE.json": {
+      "bytes": 4083,
+      "sha256": "b34ca6adcb964c09d681aef5be723df22ca315740d99d197069121bb6a006bff"
+    },
+    "component/qualification/independent/tokenizer-all-rows-review.json": {
+      "bytes": 3534,
+      "sha256": "ef1073d7fecefbd43ee0a02973ca59eaa1e00ac0dd29894fa2d0b117088a789f"
+    },
+    "component/qualification/independent/tokenizer-normalization-review.py": {
+      "bytes": 2861,
+      "sha256": "3b175f23dabf08a7a8fdc1ab83a93a2c8eee0a3eeba7614b4346a0c2416d11a3"
+    },
+    "component/qualification/rejected-upstream-vocabulary.json": {
+      "bytes": 2841,
+      "sha256": "1367797eb28407b120feebe32c7b2f987774c78d1f6b60283b720c5836191ba5"
+    },
+    "component/qualification/base-HF-source-pins.json": {
+      "bytes": 2811,
+      "sha256": "f2d7e081b674894beedc2674e7f59a50189f112d2df1000b01a35c9e52c7fa73"
+    },
+    "component/qualification/protocol.json": {
+      "bytes": 2686,
+      "sha256": "647edaba5f52b65652a24840c6a43bb8ae61203c3b10e62529995a1fcc2f47ec"
+    },
+    "README.md": {
+      "bytes": 2315,
+      "sha256": "4628265228cced6a12cb0941ee3601d461b6f3c14f0ddf57fc6f931609281e5a"
+    },
+    "component/README.md": {
+      "bytes": 2291,
+      "sha256": "0b2ba2df74ef5864327315e4d6a94efbe735ad748a7296448cf67c4dfc71104e"
+    },
+    "component/qualification/failure-v1/protocol.json": {
+      "bytes": 2226,
+      "sha256": "31058b96658ff3f947cd5b6b643047342c943f9af5a1f84eeaa2808e3ffd2f61"
+    },
+    "component/source/bonaire/NOTICE": {
+      "bytes": 1588,
+      "sha256": "3333e0d42450e2602926ae73fdfe0d9eceaf295df821bda3f741bcb87dbef6c6"
+    },
+    "component/qualification/base-HF-array-comparison.json": {
+      "bytes": 1278,
+      "sha256": "1c5fb3fdc0b37d1b98fca2016ce9892abff0c8c73cdbf5350648f08de77ee689"
+    },
+    "component/source-documents/source-1/source-documents.json": {
+      "bytes": 1278,
+      "sha256": "62f5ce260829caacb2baa9f8aa9b18aecbd4b1f9d938c901fb16c543f45dd8cf"
+    },
+    "component/source-documents/source-0/source-documents.json": {
+      "bytes": 1277,
+      "sha256": "240503ca8621ca88dad9dda1507aa97a261e76dbeb48ea2ad9bc6aabdb32db94"
+    },
+    "component/qualification/independent/tokenizer-normalization-review.json": {
+      "bytes": 1235,
+      "sha256": "f76736c2871844a4d752255a50f35c7f0e5bcabb5f4f6a16f749068c7f63a32c"
+    },
+    "engine-source.json": {
+      "bytes": 1141,
+      "sha256": "9bf49b373f7449b19406874ab1af45415b75de0cd2c9d4d7705a0b261d1dd4b7"
+    },
+    "component/source/bonaire/references/prism/LICENSE.llama.cpp": {
+      "bytes": 1078,
+      "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
+    },
+    "component/source-documents/source-1/NOTICE.model.txt": {
+      "bytes": 599,
+      "sha256": "faeae3bdec6f2b0188734dcb7ddd06f60635625718ce30b0a6233370282776c6"
+    },
+    "component/source-documents/source-0/NOTICE.model.txt": {
+      "bytes": 409,
+      "sha256": "316012fa6094c03c7b0600bec258bffb675a9261d86f37bc86e15763a1fabc99"
+    },
+    "component/component-verification.json": {
+      "bytes": 276,
+      "sha256": "98632656cde236284853248645ae571bdd78d4938800e02ac3a52e61430ab81f"
+    },
+    "component/qualification/failure-v1/native/original-1.cli.stdout.log": {
+      "bytes": 109,
+      "sha256": "2b3d14861dc37e0aad9128d0a6ac0f6f0d5a580390ebede85358b88c3f2cf0a1"
+    },
+    "component/qualification/native/original-1.cli.stdout.log": {
+      "bytes": 109,
+      "sha256": "2b3d14861dc37e0aad9128d0a6ac0f6f0d5a580390ebede85358b88c3f2cf0a1"
+    },
+    "component/qualification/native/component.cli.stdout.log": {
+      "bytes": 109,
+      "sha256": "2b3d14861dc37e0aad9128d0a6ac0f6f0d5a580390ebede85358b88c3f2cf0a1"
+    },
+    "component/qualification/failure-v1/native/component.cli.stdout.log": {
+      "bytes": 109,
+      "sha256": "2b3d14861dc37e0aad9128d0a6ac0f6f0d5a580390ebede85358b88c3f2cf0a1"
+    },
+    "component/qualification/failure-v1/native/original-0.cli.stdout.log": {
+      "bytes": 109,
+      "sha256": "2b3d14861dc37e0aad9128d0a6ac0f6f0d5a580390ebede85358b88c3f2cf0a1"
+    },
+    "component/qualification/native/original-0.cli.stdout.log": {
+      "bytes": 109,
+      "sha256": "2b3d14861dc37e0aad9128d0a6ac0f6f0d5a580390ebede85358b88c3f2cf0a1"
+    },
+    "component/qualification/failure-v1/native/component.cli.stderr.log": {
+      "bytes": 102,
+      "sha256": "caf4699e3c6a42e04b89b9233244f090e278a610476d3bf259aa232036abc934"
+    },
+    "component/qualification/native/component.cli.stderr.log": {
+      "bytes": 102,
+      "sha256": "292d2213a47d1f6c151ed23a787a78247f66a5995613f90aa24ebbda18ce5a47"
+    },
+    "component/qualification/native/original-0.cli.stderr.log": {
+      "bytes": 102,
+      "sha256": "ab766d4d4406552c1c7057cabe07aa88ba4f69e132036f5207988f4cc0b3a6d2"
+    },
+    "component/qualification/native/original-1.cli.stderr.log": {
+      "bytes": 102,
+      "sha256": "1aa550b8f6ccec01b8a35eb7092ef22e391f005288d46aa92242b3042c2086c0"
+    },
+    "component/qualification/failure-v1/native/original-1.cli.stderr.log": {
+      "bytes": 102,
+      "sha256": "2c5c096180cd6b2aece8e381533aa662bf2c5b2a6df8150a72d6cf082a021827"
+    },
+    "component/qualification/failure-v1/native/original-0.cli.stderr.log": {
+      "bytes": 102,
+      "sha256": "5f4cf39a668f9ef3fc6bb4e6cf935f38bc9c72f24cf20b6b73771c13ea0690b8"
+    },
+    "component/qualification/failure-v1/native/original-1.stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "component/qualification/native/original-0.stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "component/qualification/failure-v1/native/original-0.stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "component/qualification/native/original-1.stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".gitattributes": {
+      "bytes": 1580,
+      "sha256": "aa7bfeeedb66d8d35b5f2b244f26a9284b242f55a45b159e1011ebd857a39bad"
+    },
+    "component/qualification/native/component.stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "component/qualification/failure-v1/native/component.stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "file_count": 81,
+  "uploaded_file_count": 80,
+  "downloaded_bytes": 11927524,
+  "checks": {
+    "public_exact_revision": true,
+    "complete_remote_file_list": true,
+    "README.md:full_download": true,
+    "README.md:remote_size": true,
+    "component/README.md:full_download": true,
+    "component/README.md:remote_size": true,
+    "component/SOURCE.json:full_download": true,
+    "component/SOURCE.json:remote_size": true,
+    "component/chat_template.jinja:full_download": true,
+    "component/chat_template.jinja:remote_size": true,
+    "component/component-manifest.json:full_download": true,
+    "component/component-manifest.json:remote_size": true,
+    "component/component-verification.json:full_download": true,
+    "component/component-verification.json:remote_size": true,
+    "component/manifest.json:full_download": true,
+    "component/manifest.json:remote_size": true,
+    "component/qualification/README.md:full_download": true,
+    "component/qualification/README.md:remote_size": true,
+    "component/qualification/asset-manifest.json:full_download": true,
+    "component/qualification/asset-manifest.json:remote_size": true,
+    "component/qualification/base-HF-array-comparison.json:full_download": true,
+    "component/qualification/base-HF-array-comparison.json:remote_size": true,
+    "component/qualification/base-HF-source-pins.json:full_download": true,
+    "component/qualification/base-HF-source-pins.json:remote_size": true,
+    "component/qualification/expected.json:full_download": true,
+    "component/qualification/expected.json:remote_size": true,
+    "component/qualification/failure-v1/expected.json:full_download": true,
+    "component/qualification/failure-v1/expected.json:remote_size": true,
+    "component/qualification/failure-v1/native/component.cli.stderr.log:full_download": true,
+    "component/qualification/failure-v1/native/component.cli.stderr.log:remote_size": true,
+    "component/qualification/failure-v1/native/component.cli.stdout.log:full_download": true,
+    "component/qualification/failure-v1/native/component.cli.stdout.log:remote_size": true,
+    "component/qualification/failure-v1/native/component.json:full_download": true,
+    "component/qualification/failure-v1/native/component.json:remote_size": true,
+    "component/qualification/failure-v1/native/component.stderr.log:full_download": true,
+    "component/qualification/failure-v1/native/component.stderr.log:remote_size": true,
+    "component/qualification/failure-v1/native/component.stdout.log:full_download": true,
+    "component/qualification/failure-v1/native/component.stdout.log:remote_size": true,
+    "component/qualification/failure-v1/native/original-0.cli.stderr.log:full_download": true,
+    "component/qualification/failure-v1/native/original-0.cli.stderr.log:remote_size": true,
+    "component/qualification/failure-v1/native/original-0.cli.stdout.log:full_download": true,
+    "component/qualification/failure-v1/native/original-0.cli.stdout.log:remote_size": true,
+    "component/qualification/failure-v1/native/original-0.json:full_download": true,
+    "component/qualification/failure-v1/native/original-0.json:remote_size": true,
+    "component/qualification/failure-v1/native/original-0.stderr.log:full_download": true,
+    "component/qualification/failure-v1/native/original-0.stderr.log:remote_size": true,
+    "component/qualification/failure-v1/native/original-0.stdout.log:full_download": true,
+    "component/qualification/failure-v1/native/original-0.stdout.log:remote_size": true,
+    "component/qualification/failure-v1/native/original-1.cli.stderr.log:full_download": true,
+    "component/qualification/failure-v1/native/original-1.cli.stderr.log:remote_size": true,
+    "component/qualification/failure-v1/native/original-1.cli.stdout.log:full_download": true,
+    "component/qualification/failure-v1/native/original-1.cli.stdout.log:remote_size": true,
+    "component/qualification/failure-v1/native/original-1.json:full_download": true,
+    "component/qualification/failure-v1/native/original-1.json:remote_size": true,
+    "component/qualification/failure-v1/native/original-1.stderr.log:full_download": true,
+    "component/qualification/failure-v1/native/original-1.stderr.log:remote_size": true,
+    "component/qualification/failure-v1/native/original-1.stdout.log:full_download": true,
+    "component/qualification/failure-v1/native/original-1.stdout.log:remote_size": true,
+    "component/qualification/failure-v1/native/receipt.json:full_download": true,
+    "component/qualification/failure-v1/native/receipt.json:remote_size": true,
+    "component/qualification/failure-v1/protocol.json:full_download": true,
+    "component/qualification/failure-v1/protocol.json:remote_size": true,
+    "component/qualification/failure-v1/sources/tokenizer_check.py:full_download": true,
+    "component/qualification/failure-v1/sources/tokenizer_check.py:remote_size": true,
+    "component/qualification/failure-v1/sources/tokenizer_reference.py:full_download": true,
+    "component/qualification/failure-v1/sources/tokenizer_reference.py:remote_size": true,
+    "component/qualification/independent/README.md:full_download": true,
+    "component/qualification/independent/README.md:remote_size": true,
+    "component/qualification/independent/tokenizer-all-rows-review.json:full_download": true,
+    "component/qualification/independent/tokenizer-all-rows-review.json:remote_size": true,
+    "component/qualification/independent/tokenizer-all-rows-review.py:full_download": true,
+    "component/qualification/independent/tokenizer-all-rows-review.py:remote_size": true,
+    "component/qualification/independent/tokenizer-normalization-review.json:full_download": true,
+    "component/qualification/independent/tokenizer-normalization-review.json:remote_size": true,
+    "component/qualification/independent/tokenizer-normalization-review.py:full_download": true,
+    "component/qualification/independent/tokenizer-normalization-review.py:remote_size": true,
+    "component/qualification/native/component.cli.stderr.log:full_download": true,
+    "component/qualification/native/component.cli.stderr.log:remote_size": true,
+    "component/qualification/native/component.cli.stdout.log:full_download": true,
+    "component/qualification/native/component.cli.stdout.log:remote_size": true,
+    "component/qualification/native/component.json:full_download": true,
+    "component/qualification/native/component.json:remote_size": true,
+    "component/qualification/native/component.stderr.log:full_download": true,
+    "component/qualification/native/component.stderr.log:remote_size": true,
+    "component/qualification/native/component.stdout.log:full_download": true,
+    "component/qualification/native/component.stdout.log:remote_size": true,
+    "component/qualification/native/original-0.cli.stderr.log:full_download": true,
+    "component/qualification/native/original-0.cli.stderr.log:remote_size": true,
+    "component/qualification/native/original-0.cli.stdout.log:full_download": true,
+    "component/qualification/native/original-0.cli.stdout.log:remote_size": true,
+    "component/qualification/native/original-0.json:full_download": true,
+    "component/qualification/native/original-0.json:remote_size": true,
+    "component/qualification/native/original-0.stderr.log:full_download": true,
+    "component/qualification/native/original-0.stderr.log:remote_size": true,
+    "component/qualification/native/original-0.stdout.log:full_download": true,
+    "component/qualification/native/original-0.stdout.log:remote_size": true,
+    "component/qualification/native/original-1.cli.stderr.log:full_download": true,
+    "component/qualification/native/original-1.cli.stderr.log:remote_size": true,
+    "component/qualification/native/original-1.cli.stdout.log:full_download": true,
+    "component/qualification/native/original-1.cli.stdout.log:remote_size": true,
+    "component/qualification/native/original-1.json:full_download": true,
+    "component/qualification/native/original-1.json:remote_size": true,
+    "component/qualification/native/original-1.stderr.log:full_download": true,
+    "component/qualification/native/original-1.stderr.log:remote_size": true,
+    "component/qualification/native/original-1.stdout.log:full_download": true,
+    "component/qualification/native/original-1.stdout.log:remote_size": true,
+    "component/qualification/native/receipt.json:full_download": true,
+    "component/qualification/native/receipt.json:remote_size": true,
+    "component/qualification/native-build.json:full_download": true,
+    "component/qualification/native-build.json:remote_size": true,
+    "component/qualification/oracle-environment.json:full_download": true,
+    "component/qualification/oracle-environment.json:remote_size": true,
+    "component/qualification/protocol.json:full_download": true,
+    "component/qualification/protocol.json:remote_size": true,
+    "component/qualification/rejected-upstream-vocabulary.json:full_download": true,
+    "component/qualification/rejected-upstream-vocabulary.json:remote_size": true,
+    "component/source/bonaire/LICENSE:full_download": true,
+    "component/source/bonaire/LICENSE:remote_size": true,
+    "component/source/bonaire/NOTICE:full_download": true,
+    "component/source/bonaire/NOTICE:remote_size": true,
+    "component/source/bonaire/packages/gguf_inventory.py:full_download": true,
+    "component/source/bonaire/packages/gguf_inventory.py:remote_size": true,
+    "component/source/bonaire/packages/inventories/bonsai-2b-ptq.json:full_download": true,
+    "component/source/bonaire/packages/inventories/bonsai-2b-ptq.json:remote_size": true,
+    "component/source/bonaire/packages/inventories/bonsai-9b.json:full_download": true,
+    "component/source/bonaire/packages/inventories/bonsai-9b.json:remote_size": true,
+    "component/source/bonaire/references/prism/LICENSE.llama.cpp:full_download": true,
+    "component/source/bonaire/references/prism/LICENSE.llama.cpp:remote_size": true,
+    "component/source/bonaire/references/tokenizer_asset_tests.py:full_download": true,
+    "component/source/bonaire/references/tokenizer_asset_tests.py:remote_size": true,
+    "component/source/bonaire/references/tokenizer_assets.py:full_download": true,
+    "component/source/bonaire/references/tokenizer_assets.py:remote_size": true,
+    "component/source/bonaire/references/tokenizer_cases.json:full_download": true,
+    "component/source/bonaire/references/tokenizer_cases.json:remote_size": true,
+    "component/source/bonaire/references/tokenizer_check.py:full_download": true,
+    "component/source/bonaire/references/tokenizer_check.py:remote_size": true,
+    "component/source/bonaire/references/tokenizer_native_fixture.cpp:full_download": true,
+    "component/source/bonaire/references/tokenizer_native_fixture.cpp:remote_size": true,
+    "component/source/bonaire/references/tokenizer_reference.py:full_download": true,
+    "component/source/bonaire/references/tokenizer_reference.py:remote_size": true,
+    "component/source-documents/source-0/LICENSE.model.txt:full_download": true,
+    "component/source-documents/source-0/LICENSE.model.txt:remote_size": true,
+    "component/source-documents/source-0/NOTICE.model.txt:full_download": true,
+    "component/source-documents/source-0/NOTICE.model.txt:remote_size": true,
+    "component/source-documents/source-0/SOURCE_MODEL_CARD.md:full_download": true,
+    "component/source-documents/source-0/SOURCE_MODEL_CARD.md:remote_size": true,
+    "component/source-documents/source-0/source-documents.json:full_download": true,
+    "component/source-documents/source-0/source-documents.json:remote_size": true,
+    "component/source-documents/source-1/LICENSE.model.txt:full_download": true,
+    "component/source-documents/source-1/LICENSE.model.txt:remote_size": true,
+    "component/source-documents/source-1/NOTICE.model.txt:full_download": true,
+    "component/source-documents/source-1/NOTICE.model.txt:remote_size": true,
+    "component/source-documents/source-1/SOURCE_MODEL_CARD.md:full_download": true,
+    "component/source-documents/source-1/SOURCE_MODEL_CARD.md:remote_size": true,
+    "component/source-documents/source-1/source-documents.json:full_download": true,
+    "component/source-documents/source-1/source-documents.json:remote_size": true,
+    "component/tokenizer.gguf:full_download": true,
+    "component/tokenizer.gguf:remote_size": true,
+    "engine-source.json:full_download": true,
+    "engine-source.json:remote_size": true,
+    "checksums.json:full_download": true,
+    "checksums.json:remote_size": true,
+    ".gitattributes:pinned_git_blob": true,
+    "outer_checksum_bytes": true,
+    "source_identity": true,
+    "public_source_tree_digest": true,
+    "critical_closure_count": true,
+    "source_closure_chain": true,
+    "packages/gguf_inventory.py:published_source": true,
+    "packages/gguf_inventory.py:bundled_source": true,
+    "references/tokenizer_assets.py:published_source": true,
+    "references/tokenizer_assets.py:bundled_source": true,
+    "references/tokenizer_cases.json:published_source": true,
+    "references/tokenizer_cases.json:bundled_source": true,
+    "references/tokenizer_check.py:published_source": true,
+    "references/tokenizer_check.py:bundled_source": true,
+    "references/tokenizer_native_fixture.cpp:published_source": true,
+    "references/tokenizer_native_fixture.cpp:bundled_source": true,
+    "references/tokenizer_reference.py:published_source": true,
+    "references/tokenizer_reference.py:bundled_source": true,
+    "packages/gguf_inventory.py:source_copy": true,
+    "references/tokenizer_cases.json:source_copy": true,
+    "references/tokenizer_native_fixture.cpp:source_copy": true,
+    "references/tokenizer_check.py:source_copy": true,
+    "references/tokenizer_asset_tests.py:source_copy": true,
+    "references/tokenizer_assets.py:source_copy": true,
+    "references/tokenizer_reference.py:source_copy": true,
+    "references/prism/LICENSE.llama.cpp:source_copy": true,
+    "packages/inventories/bonsai-9b.json:source_copy": true,
+    "packages/inventories/bonsai-2b-ptq.json:source_copy": true,
+    "inner_manifest_pin": true,
+    "inner_frozen_count": true,
+    "inner_complete_listing": true,
+    "README.md:inner_identity": true,
+    "SOURCE.json:inner_identity": true,
+    "chat_template.jinja:inner_identity": true,
+    "manifest.json:inner_identity": true,
+    "qualification/README.md:inner_identity": true,
+    "qualification/asset-manifest.json:inner_identity": true,
+    "qualification/base-HF-array-comparison.json:inner_identity": true,
+    "qualification/base-HF-source-pins.json:inner_identity": true,
+    "qualification/expected.json:inner_identity": true,
+    "qualification/failure-v1/expected.json:inner_identity": true,
+    "qualification/failure-v1/native/component.cli.stderr.log:inner_identity": true,
+    "qualification/failure-v1/native/component.cli.stdout.log:inner_identity": true,
+    "qualification/failure-v1/native/component.json:inner_identity": true,
+    "qualification/failure-v1/native/component.stderr.log:inner_identity": true,
+    "qualification/failure-v1/native/component.stdout.log:inner_identity": true,
+    "qualification/failure-v1/native/original-0.cli.stderr.log:inner_identity": true,
+    "qualification/failure-v1/native/original-0.cli.stdout.log:inner_identity": true,
+    "qualification/failure-v1/native/original-0.json:inner_identity": true,
+    "qualification/failure-v1/native/original-0.stderr.log:inner_identity": true,
+    "qualification/failure-v1/native/original-0.stdout.log:inner_identity": true,
+    "qualification/failure-v1/native/original-1.cli.stderr.log:inner_identity": true,
+    "qualification/failure-v1/native/original-1.cli.stdout.log:inner_identity": true,
+    "qualification/failure-v1/native/original-1.json:inner_identity": true,
+    "qualification/failure-v1/native/original-1.stderr.log:inner_identity": true,
+    "qualification/failure-v1/native/original-1.stdout.log:inner_identity": true,
+    "qualification/failure-v1/native/receipt.json:inner_identity": true,
+    "qualification/failure-v1/protocol.json:inner_identity": true,
+    "qualification/failure-v1/sources/tokenizer_check.py:inner_identity": true,
+    "qualification/failure-v1/sources/tokenizer_reference.py:inner_identity": true,
+    "qualification/independent/README.md:inner_identity": true,
+    "qualification/independent/tokenizer-all-rows-review.json:inner_identity": true,
+    "qualification/independent/tokenizer-all-rows-review.py:inner_identity": true,
+    "qualification/independent/tokenizer-normalization-review.json:inner_identity": true,
+    "qualification/independent/tokenizer-normalization-review.py:inner_identity": true,
+    "qualification/native-build.json:inner_identity": true,
+    "qualification/native/component.cli.stderr.log:inner_identity": true,
+    "qualification/native/component.cli.stdout.log:inner_identity": true,
+    "qualification/native/component.json:inner_identity": true,
+    "qualification/native/component.stderr.log:inner_identity": true,
+    "qualification/native/component.stdout.log:inner_identity": true,
+    "qualification/native/original-0.cli.stderr.log:inner_identity": true,
+    "qualification/native/original-0.cli.stdout.log:inner_identity": true,
+    "qualification/native/original-0.json:inner_identity": true,
+    "qualification/native/original-0.stderr.log:inner_identity": true,
+    "qualification/native/original-0.stdout.log:inner_identity": true,
+    "qualification/native/original-1.cli.stderr.log:inner_identity": true,
+    "qualification/native/original-1.cli.stdout.log:inner_identity": true,
+    "qualification/native/original-1.json:inner_identity": true,
+    "qualification/native/original-1.stderr.log:inner_identity": true,
+    "qualification/native/original-1.stdout.log:inner_identity": true,
+    "qualification/native/receipt.json:inner_identity": true,
+    "qualification/oracle-environment.json:inner_identity": true,
+    "qualification/protocol.json:inner_identity": true,
+    "qualification/rejected-upstream-vocabulary.json:inner_identity": true,
+    "source-documents/source-0/LICENSE.model.txt:inner_identity": true,
+    "source-documents/source-0/NOTICE.model.txt:inner_identity": true,
+    "source-documents/source-0/SOURCE_MODEL_CARD.md:inner_identity": true,
+    "source-documents/source-0/source-documents.json:inner_identity": true,
+    "source-documents/source-1/LICENSE.model.txt:inner_identity": true,
+    "source-documents/source-1/NOTICE.model.txt:inner_identity": true,
+    "source-documents/source-1/SOURCE_MODEL_CARD.md:inner_identity": true,
+    "source-documents/source-1/source-documents.json:inner_identity": true,
+    "source/bonaire/LICENSE:inner_identity": true,
+    "source/bonaire/NOTICE:inner_identity": true,
+    "source/bonaire/packages/gguf_inventory.py:inner_identity": true,
+    "source/bonaire/packages/inventories/bonsai-2b-ptq.json:inner_identity": true,
+    "source/bonaire/packages/inventories/bonsai-9b.json:inner_identity": true,
+    "source/bonaire/references/prism/LICENSE.llama.cpp:inner_identity": true,
+    "source/bonaire/references/tokenizer_asset_tests.py:inner_identity": true,
+    "source/bonaire/references/tokenizer_assets.py:inner_identity": true,
+    "source/bonaire/references/tokenizer_cases.json:inner_identity": true,
+    "source/bonaire/references/tokenizer_check.py:inner_identity": true,
+    "source/bonaire/references/tokenizer_native_fixture.cpp:inner_identity": true,
+    "source/bonaire/references/tokenizer_reference.py:inner_identity": true,
+    "tokenizer.gguf:inner_identity": true,
+    "chat_template.jinja:asset_identity": true,
+    "source-documents/source-0/LICENSE.model.txt:asset_identity": true,
+    "source-documents/source-0/NOTICE.model.txt:asset_identity": true,
+    "source-documents/source-0/SOURCE_MODEL_CARD.md:asset_identity": true,
+    "source-documents/source-0/source-documents.json:asset_identity": true,
+    "source-documents/source-1/LICENSE.model.txt:asset_identity": true,
+    "source-documents/source-1/NOTICE.model.txt:asset_identity": true,
+    "source-documents/source-1/SOURCE_MODEL_CARD.md:asset_identity": true,
+    "source-documents/source-1/source-documents.json:asset_identity": true,
+    "tokenizer.gguf:asset_identity": true,
+    "asset_manifest_copy": true,
+    "native_protocol_links": true,
+    "component.cli.stderr.log:native_evidence_identity": true,
+    "component.cli.stdout.log:native_evidence_identity": true,
+    "component.json:native_evidence_identity": true,
+    "component.stderr.log:native_evidence_identity": true,
+    "component.stdout.log:native_evidence_identity": true,
+    "original-0.cli.stderr.log:native_evidence_identity": true,
+    "original-0.cli.stdout.log:native_evidence_identity": true,
+    "original-0.json:native_evidence_identity": true,
+    "original-0.stderr.log:native_evidence_identity": true,
+    "original-0.stdout.log:native_evidence_identity": true,
+    "original-1.cli.stderr.log:native_evidence_identity": true,
+    "original-1.cli.stdout.log:native_evidence_identity": true,
+    "original-1.json:native_evidence_identity": true,
+    "original-1.stderr.log:native_evidence_identity": true,
+    "original-1.stdout.log:native_evidence_identity": true,
+    "recorded_108_native_checks": true,
+    "recorded_negative_controls": true,
+    "fixture_scope": true,
+    "all_lookup_rows_scope": true,
+    "GPL_source_license": true,
+    "MIT_Prism_license": true,
+    "separate_model_licenses": true,
+    "license_scope_documented": true,
+    "all_readiness_false": true,
+    "native_not_model_execution": true,
+    "zero_tensor_GGUF": true,
+    "GGUF_no_trailing_weight_payload": true,
+    "GGUF_tokenizer_metadata": true,
+    "GGUF_native_asset_identity": true,
+    "template_identity": true,
+    "no_runtime_binary_payload": true
+  },
+  "check_count": 311,
+  "all_pass": true,
+  "scope": "Full public-file hash recovery and frozen metadata/source identity checks; native tokenizer/chat semantics were not rerun by this audit",
+  "recorded_qualification_scope": {
+    "text_fixtures": 25,
+    "chat_fixtures": 8,
+    "lookup_ids": 248320,
+    "unused_rows_lookup_only": 243,
+    "native_checks": 108,
+    "negative_controls": 5
+  },
+  "contains_model_weights": false,
+  "inference_supported": false,
+  "console_qualified": false
+}

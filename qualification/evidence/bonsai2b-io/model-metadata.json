@@ -1,0 +1,148 @@
+{
+  "models": {
+    "ternary-bonsai-2-2b-ptq": {
+      "archived_header_sha256": "a9412af8015eb3919ce2724365688699d3eecca15c0a13a156dd2a494ff4786d",
+      "calculated_components_bytes": {
+        "aligned256_weight_tensors": 418191360,
+        "context": 16384,
+        "conv_history_f32": 1327104,
+        "excluded": [
+          "workspace",
+          "code",
+          "arguments",
+          "readback",
+          "allocator maps",
+          "host tokenizer and text",
+          "OS",
+          "snapshots",
+          "load transients"
+        ],
+        "kv_f16": 201326592,
+        "recurrent_f32": 18874368
+      },
+      "inventory": "packages/inventories/bonsai-2b-ptq.json",
+      "inventory_sha256": "83e4467fdaeb94290b4e1c0b326a50a4eb0e3e638cb0b34d4be608afe6ece097",
+      "prepared_manifest_sha256": "7e150ea8d12e8d669015164126c7ba476279436fbdd5c534934230c0af91b282",
+      "source": {
+        "file": "Ternary-Bonsai-2-2B-PTQ1_0.gguf",
+        "published_file_bytes": 429183456,
+        "published_sha256": "36061ad406df8a4903a6db005be350c50fabfaf717f9ef0acf4b76adcd9929fa",
+        "repo": "prism-ml/Ternary-Bonsai-2-2B-gguf",
+        "revision": "a6032a5089ac27e96be3a80c7b42d1ad0bd89887"
+      },
+      "tokenizer": {
+        "selected_tokens": {
+          "</think>": 248069,
+          "<think>": 248068,
+          "<|endoftext|>": 248044,
+          "<|fim_middle|>": 248061,
+          "<|fim_prefix|>": 248060,
+          "<|fim_suffix|>": 248062,
+          "<|im_end|>": 248046,
+          "<|im_start|>": 248045,
+          "<|image_pad|>": 248056,
+          "<|video_pad|>": 248057,
+          "<|vision_end|>": 248054,
+          "<|vision_start|>": 248053
+        },
+        "template_characters": 7756,
+        "template_utf8_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+        "tokenizer.ggml.add_bos_token": false,
+        "tokenizer.ggml.bos_token_id": 248044,
+        "tokenizer.ggml.eos_token_id": 248046,
+        "tokenizer.ggml.merges": {
+          "count": 247587,
+          "element_type": 8,
+          "encoded_sha256": "a03ec8e1a8fc69401c889dcbe881f59aa304a924aeb9e6a18e991d3ce771e218"
+        },
+        "tokenizer.ggml.model": "gpt2",
+        "tokenizer.ggml.padding_token_id": 248044,
+        "tokenizer.ggml.pre": "qwen35",
+        "tokenizer.ggml.token_type": {
+          "count": 248320,
+          "element_type": 5,
+          "encoded_sha256": "d54439ef48197cc1a23022aa95794bfd0c5094988f43ed1eac6e5facc0a406d4"
+        },
+        "tokenizer.ggml.tokens": {
+          "count": 248320,
+          "element_type": 8,
+          "encoded_sha256": "b7f4906b5bf6a845baf3f41fdcdcd70f0f2f234eb702aabb830ce1536604e5d6"
+        }
+      }
+    },
+    "ternary-bonsai-2-9b-ptq": {
+      "archived_header_sha256": "d6071370d575b077b822fef89db38544e91110e6c43cd0f1d924f40bc3b150c9",
+      "calculated_components_bytes": {
+        "aligned256_weight_tensors": 1986453504,
+        "context": 16384,
+        "conv_history_f32": 2359296,
+        "excluded": [
+          "workspace",
+          "code",
+          "arguments",
+          "readback",
+          "allocator maps",
+          "host tokenizer and text",
+          "OS",
+          "snapshots",
+          "load transients"
+        ],
+        "kv_f16": 536870912,
+        "recurrent_f32": 50331648
+      },
+      "inventory": "packages/inventories/bonsai-9b.json",
+      "inventory_sha256": "64f085e98118819b954c4b428c3ac08ebdc9a0732a362d8ff56882af05034144",
+      "prepared_manifest_sha256": "6792e4ac3702362e28d815cbdf1a9bf8e34e970a9caeda1918d8e63c20e55bf4",
+      "source": {
+        "file": "Ternary-Bonsai-2-9B-PTQ1_0.gguf",
+        "published_file_bytes": 1997486976,
+        "published_sha256": "3561df7ac7d26a71ffa991ac2db740b10841c3a350aa2676ccd3ff5d428b4e8b",
+        "repo": "prism-ml/Ternary-Bonsai-2-9B-gguf",
+        "revision": "82265ccc78ddaac4700286a35e9badcc32376dd9"
+      },
+      "tokenizer": {
+        "selected_tokens": {
+          "</think>": 248069,
+          "<think>": 248068,
+          "<|endoftext|>": 248044,
+          "<|fim_middle|>": 248061,
+          "<|fim_prefix|>": 248060,
+          "<|fim_suffix|>": 248062,
+          "<|im_end|>": 248046,
+          "<|im_start|>": 248045,
+          "<|image_pad|>": 248056,
+          "<|video_pad|>": 248057,
+          "<|vision_end|>": 248054,
+          "<|vision_start|>": 248053
+        },
+        "template_characters": 7756,
+        "template_utf8_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+        "tokenizer.ggml.add_bos_token": false,
+        "tokenizer.ggml.bos_token_id": 248044,
+        "tokenizer.ggml.eos_token_id": 248046,
+        "tokenizer.ggml.merges": {
+          "count": 247587,
+          "element_type": 8,
+          "encoded_sha256": "a03ec8e1a8fc69401c889dcbe881f59aa304a924aeb9e6a18e991d3ce771e218"
+        },
+        "tokenizer.ggml.model": "gpt2",
+        "tokenizer.ggml.padding_token_id": 248044,
+        "tokenizer.ggml.pre": "qwen35",
+        "tokenizer.ggml.token_type": {
+          "count": 248320,
+          "element_type": 5,
+          "encoded_sha256": "d54439ef48197cc1a23022aa95794bfd0c5094988f43ed1eac6e5facc0a406d4"
+        },
+        "tokenizer.ggml.tokens": {
+          "count": 248320,
+          "element_type": 8,
+          "encoded_sha256": "b7f4906b5bf6a845baf3f41fdcdcd70f0f2f234eb702aabb830ce1536604e5d6"
+        }
+      }
+    }
+  },
+  "protocol_sha256": "cf27af53461933a28c584f61f4506d44bf1f2f84510075557fd8e7c01ed52c21",
+  "schema_version": 1,
+  "scope": "Archived GGUF metadata and calculated components only; no model execution or console capacity proof",
+  "tokenizer_metadata_equal": true
+}

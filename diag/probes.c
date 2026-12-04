@@ -2,6 +2,7 @@
 #include "probes.h"
 #include "governor.h"
 #include "pkrn.h"
+#include <ctype.h>
 #include <errno.h>
 #include <inttypes.h>
 #include <math.h>
@@ -147,6 +148,70 @@ static uint32_t rotate(uint32_t value, uint32_t index) {
     unsigned shift = index & 31;
     return (value << shift) | (value >> ((32 - shift) & 31));
 }
+int bnr_probe_capacity_headroom(const char *proc_root, enum bnr_domain domain,
+                                uint64_t pending_bytes, uint64_t *available, bnr_error *e) {
+    if (!proc_root || !available ||
+        (domain != BNR_GTT_USWC && domain != BNR_GTT_CACHED && domain != BNR_VRAM))
+        return fail(e, 20, "invalid capacity headroom inputs");
+    *available = 0;
+    uint64_t backing = domain == BNR_VRAM ? 0 : pending_bytes;
+    const uint64_t reserve = BNR_DIAG_OS_RESERVE_BYTES + BNR_DIAG_CONTEXT_BUDGET_BYTES;
+    if (backing > UINT64_MAX - reserve)
+        return fail(e, 20, "capacity backing plus reserve overflows");
+    char path[1200], line[256];
+    int written = snprintf(path, sizeof(path), "%s/meminfo", proc_root);
+    if (written < 0 || (size_t)written >= sizeof(path))
+        return fail(e, 20, "capacity meminfo path is too long");
+    FILE *f = fopen(path, "r");
+    if (!f)
+        return fail(e, 20, "capacity requires readable MemAvailable before allocation/touch");
+    bool found = false, malformed = false;
+    while (fgets(line, sizeof(line), f)) {
+        if (strncmp(line, "MemAvailable:", 13))
+            continue;
+        if (found) {
+            malformed = true;
+            break;
+        }
+        char *number = line + 13, *end;
+        while (*number == ' ' || *number == '\t')
+            ++number;
+        if (!isdigit((unsigned char)*number)) {
+            malformed = true;
+            break;
+        }
+        errno = 0;
+        unsigned long long kb = strtoull(number, &end, 10);
+        if (errno || end == number || kb > UINT64_MAX / 1024) {
+            malformed = true;
+            break;
+        }
+        while (*end == ' ' || *end == '\t')
+            ++end;
+        if (strncmp(end, "kB", 2)) {
+            malformed = true;
+            break;
+        }
+        end += 2;
+        while (isspace((unsigned char)*end))
+            ++end;
+        if (*end) {
+            malformed = true;
+            break;
+        }
+        *available = (uint64_t)kb * 1024;
+        found = true;
+    }
+    if (ferror(f))
+        malformed = true;
+    if (fclose(f))
+        malformed = true;
+    if (!found || malformed)
+        return fail(e, 20, "capacity requires one valid MemAvailable value in kB");
+    if (*available < backing + reserve)
+        return fail(e, 10, "MemAvailable below pending system backing plus diagnostic reserve");
+    return 0;
+}
 /* Calibrate timestamps without a shader. Differences between successive EOP
  * endpoints span a CPU idle interval; fixed ioctl/fence overhead largely
  * cancels. This can precede the unchanged-kernel execution gate. */
@@ -250,10 +315,9 @@ static int checksum(context *c, bnr_bo *source, uint32_t sum, uint32_t x, timing
     return 0;
 }
 int bnr_probe_capacity(bnr_device *d, const bnr_probe_options *o, FILE *out, bnr_error *e) {
-    context c;
-    int rc = open_context(d, o->bundle_path, &c, e);
-    if (rc)
-        return rc;
+    context c = {0};
+    bool context_open = false;
+    int rc = 0;
     bnr_bo *buffers[32] = {0};
     unsigned count = 0;
     uint64_t remaining = o->target_bytes, allocated = 0, minimum_available = UINT64_MAX;
@@ -262,6 +326,20 @@ int bnr_probe_capacity(bnr_device *d, const bnr_probe_options *o, FILE *out, bnr
         rc = fail(e, 20, "capacity target must be in (0, 7066 MiB]");
         goto done;
     }
+    uint64_t available = 0;
+    /* Reject before even the diagnostic code/argument/readback BOs. Snapshot
+     * checks cannot reserve pages against unrelated processes; re-read them
+     * at every allocation/touch boundary as well. */
+    rc = bnr_probe_capacity_headroom(o->proc_root, o->domain,
+                                     (remaining + 4095) & ~UINT64_C(4095), &available, e);
+    if (available < minimum_available)
+        minimum_available = available;
+    if (rc)
+        goto done;
+    rc = open_context(d, o->bundle_path, &c, e);
+    if (rc)
+        goto done;
+    context_open = true;
     /* Allocate every destination before writing any data. */
     while (remaining) {
         uint64_t bytes = remaining > 256 * MIB ? 256 * MIB : remaining;
@@ -269,6 +347,12 @@ int bnr_probe_capacity(bnr_device *d, const bnr_probe_options *o, FILE *out, bnr
             rc = fail(e, 20, "capacity buffer count exceeds policy");
             goto done;
         }
+        rc = bnr_probe_capacity_headroom(o->proc_root, o->domain,
+                                         (remaining + 4095) & ~UINT64_C(4095), &available, e);
+        if (available < minimum_available)
+            minimum_available = available;
+        if (rc)
+            goto done;
         rc = bnr_bo_alloc(d, bytes, 4096, o->domain, BNR_WORKSPACE, &buffers[count], e);
         if (rc)
             goto done;
@@ -277,6 +361,11 @@ int bnr_probe_capacity(bnr_device *d, const bnr_probe_options *o, FILE *out, bnr
         ++count;
     }
     for (unsigned j = 0; j < count; ++j) {
+        rc = bnr_probe_capacity_headroom(o->proc_root, o->domain, 0, &available, e);
+        if (available < minimum_available)
+            minimum_available = available;
+        if (rc)
+            goto done;
         bnr_telemetry telemetry;
         bnr_telemetry_read(o->sys_root, o->proc_root, &telemetry);
         if (telemetry.mem_available < minimum_available)
@@ -312,10 +401,12 @@ done:
     fprintf(out,
             "\"target_bytes\":%" PRIu64 ",\"allocated_bytes\":%" PRIu64
             ",\"checked_bos\":%u,\"total_bos\":%u,\"minimum_mem_available_bytes\":%" PRIu64
+            ",\"os_reserve_bytes\":%" PRIu64 ",\"context_budget_bytes\":%" PRIu64
             ",\"checksum_algorithm\":\"mix-sum32-xor32-v1\",\"background_load_qualified\":false,"
             "\"ttm_swapout_observation\":null",
             o->target_bytes, allocated, checked, count,
-            minimum_available == UINT64_MAX ? 0 : minimum_available);
+            minimum_available == UINT64_MAX ? 0 : minimum_available,
+            BNR_DIAG_OS_RESERVE_BYTES, BNR_DIAG_CONTEXT_BUDGET_BYTES);
     for (unsigned j = 0; j < count; ++j) {
         bnr_error local = {0};
         int cleanup = bnr_bo_free(buffers[j], &local);
@@ -327,7 +418,7 @@ done:
             }
         }
     }
-    {
+    if (context_open) {
         bnr_error local = {0};
         int cleanup = close_context(&c, &local);
         if (cleanup && !rc) {

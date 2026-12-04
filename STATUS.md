@@ -1,5 +1,84 @@
 # Implementation frontier
 
+## 4 December 2026: original 2013 console preparation
+
+Current operator entry point: [two distinct arrival phases](docs/operations/original-2013-arrival.md),
+[headless test sequence](qualification/run-cards/original-2013-headless.md),
+and [upstream research refresh](docs/operations/research-refresh-2026-12-04.md).
+No PS4 has been contacted. Every console gate remains open.
+
+Nine prepared variants now preserve 4,239 tensors and reconstruct
+30,011,578,880 original GGUF bytes exactly. The converter and its complete
+tool closure are frozen at `9c667c96a9fbf13275fc22b2788da8ceb5cc6767`.
+`BONAIRE-PREPARED-WEIGHTS-1`/`BNR-WEIGHT-IDX-1` are offline formats, distinct
+from an executable `BNR-MODEL-IDX-1` package. All inference and console
+readiness flags remain false. See [prepared receipts](qualification/evidence/prepared/)
+and the [publication record](preservation/prepared-2026-12-04/README.md).
+The immutable November Preview repositories retain their no-weights contract.
+
+The new actual-weight 9B I/O slice covers embedding decode/inverse transform,
+final norm/transform and the complete 248,320-row vocabulary head on CPU.
+Fourteen cases pass against the independent pinned Prism C oracle: zero
+decoded weight/embedding bit mismatches, worst head NMSE 9.52e-14 and exact
+top-10 identities. Wrong-row/scale controls are rejected. Independent review
+also checks codec edge cases, actual header-bound signs/norm and native
+40-byte kernel ABI. This is not a GPU execution or whole-model result.
+
+The distinct 2B tied-table/Hadamard-v2 path now passes 15 actual-weight CPU
+cases and six wrong-adaptation controls, with all 248,320 head rows decoded
+exactly, exact top-10 identities and worst NMSE 8.93e-14. Independent review
+adds 24 Walsh basis cases and two native ABI checks. Its block-512 transform
+bundle only has offline build evidence. The [model roadmap](docs/MODEL-ROADMAP.md)
+sequences tokenizer/template, graph, sampler and physical-device work without
+treating 2B as a smaller drop-in 9B.
+
+A separate zero-tensor GGUF component now preserves the exact shared 2B/9B
+vocabulary and Jinja template. Native vocabulary-only/common-Jinja checks
+pass 108 comparisons over 25 text and eight text-chat fixtures; independent
+lookup checks cover all 248,320 IDs. The GGUF/Prism contract preserves UTF8
+bytes, while the unmodified HF base JSON applies NFC; the original failed
+comparison and explicit negative controls remain preserved. Unused rows
+have lookup evidence only. No weights, inference context or model provider
+is included. [Frontend evidence](qualification/evidence/tokenizer/README.md).
+
+Runtime admission now rechecks the thermal lease immediately before GPU
+submission and requires pending GTT plus 432 MiB OS/context headroom before
+allocation/touch. The governor checks the actual fan target, synchronously
+records telemetry before lease renewal, and uses an exclusive native flock.
+Fourteen host C tests pass in isolated Strix runs. Hosted CPU/schema checks
+also pass; [run 47335419997](https://github.com/mecattaf/bonaire-engine/actions/runs/47335419997)
+records the source-binding checkpoint. Missing fan telemetry, expired leases
+and memory uncertainty refuse admission; none establishes physical cooling.
+
+Direct CLRX byte inspection now covers all 11 committed native bundles,
+including the unchanged 130-kernel control. Its 411,460 text bytes decode into
+84,780 instructions and reassemble exactly, with no FLAT, scratch or DS96/128
+policy violation. LLVM-encoded forbidden instructions and an unknown word
+are explicitly rejected. The pinned CPU-only CLRX package passes 30 upstream
+tests; the strict audit/parser passes seven tests. These are static ISA
+proofs, not shader numerical execution or physical qualification. See
+[the source-bound audit](qualification/evidence/2026-12-04/direct-isa/README.md).
+
+The universal NixOS image and guarded writer were rebuilt from dotfiles
+PR819 source `326941685e1fb58938da82341ca357afdb8fc2a7`. Its actual production
+kernel/initramfs/root pass the existing isolated generic-PC USB-root VM test.
+That does not test Aeolia, Ethernet, GPU or fan hardware. Exact image/boot
+identities and remaining firmware selection are in
+[prepared-image.json](docs/operations/original-2013-prepared-image.json).
+No USB disk was flashed, firmware updated or internal disk modified.
+
+[Extension metadata](docs/EXTENSIONS.md) and [Gufo automation lessons](docs/GUFO-AUTOMATION.md)
+now define pinned community preparation and review. Gufo-style organization
+is welcome; the native runtime remains standalone with no mandatory Gufo
+host, binary ABI or scheduler. Hosted checks execute no untrusted work on
+the console. Maple's exact prepared weights pass; its full native donor
+kernel build remains rejected for SGPR spills, with the rejection preserved.
+
+The sections below retain the November baseline and its immutable receipts;
+current additions above supersede its preparation, I/O and extension frontier.
+
+## Preserved November baseline
+
 Primary reference: Garlic upstream e8263d9cea086297d826092b668d5c86a89a793a. Orbis instrumentation donor: 0dbdb782c57c2e686d8e2320cbd1dc78231a48ee. The final PS4 handoff and qualification/gates.json define the gates. No console has been contacted or qualified.
 
 | Work | Evidence and frontier |

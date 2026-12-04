@@ -1,0 +1,124 @@
+{
+  "format": "BONAIRE-KERNEL-RETROSPECTIVE-AUDIT-1",
+  "scope": "host static instruction/ELF metadata audit only",
+  "hardware_qualified": false,
+  "canonical_bytes_unchanged": true,
+  "results": [
+    {
+      "manifest": "kernels/attn/manifest.json",
+      "state": "retained-assembly-policy-pass",
+      "assembly_sha256": "8f791506c92cae85996e7406cb3dc7ff8e9006c3328b306b1085d7de37157f23",
+      "assembly": "/tmp/bonaire-kernel-codec/artifacts/attn-f16/kernels.s",
+      "assembly_matches_historical_manifest": true,
+      "forbidden_instruction_count": 0,
+      "object": "/tmp/bonaire-kernel-codec/artifacts/attn-f16/kernels.o",
+      "object_sha256": "50e9f0c207d5a22332214294e9b92a6026a690ab1a0f6c6bf3f45107e9ad7229",
+      "exported_bundle_sha256": "51cd334a1b7fde6df3b036d42e1f50a472d924ef29612faf791ae7c1f7574ead",
+      "object_export_matches_committed_bundle": true,
+      "kernel_count": 3
+    },
+    {
+      "manifest": "kernels/attn/prepare/manifest.json",
+      "state": "retained-assembly-policy-pass",
+      "assembly_sha256": "a9a39f793438f5c9fa9569807f1b9c6ced91286bd404281c63f2f2a9e7173daf",
+      "assembly": "/tmp/bonaire-kernel-codec/artifacts/attention-prepare/kernels.s",
+      "assembly_matches_historical_manifest": true,
+      "forbidden_instruction_count": 0,
+      "object": "/tmp/bonaire-kernel-codec/artifacts/attention-prepare/kernels.o",
+      "object_sha256": "4dbe2a5a78f7233603a2920de405f816e454036592415aaad3040dd9af3cb4bc",
+      "exported_bundle_sha256": "5a745a4cbe10f513d2009f36fdd531e67298eecc8d519ece5712dc4608778e32",
+      "object_export_matches_committed_bundle": true,
+      "kernel_count": 2
+    },
+    {
+      "manifest": "kernels/deltanet/manifest.json",
+      "state": "retained-assembly-policy-pass",
+      "assembly_sha256": "1ed397d1e0d1778a104c92d7b86679063f63be4dd5975349c82efa5913070062",
+      "assembly": "/tmp/bonaire-kernel-codec/artifacts/deltanet/kernels.s",
+      "assembly_matches_historical_manifest": true,
+      "forbidden_instruction_count": 0,
+      "object": "/tmp/bonaire-kernel-codec/artifacts/deltanet/kernels.o",
+      "object_sha256": "57ce7c3efb5aa69860c9edf56902dee55ab490ee319e7df788695e6b948662c5",
+      "exported_bundle_sha256": "eb642d391c20b850f73e5c434c1f28959923d606fcbf6b7590b627f1af234800",
+      "object_export_matches_committed_bundle": true,
+      "kernel_count": 2
+    },
+    {
+      "manifest": "kernels/diagnostic/manifest.json",
+      "state": "retained-assembly-policy-pass",
+      "assembly_sha256": "8c0568d20d580e1f7eceb1d2afd87ef2c22893554ed49fceed81d583837b0b61",
+      "assembly": "/tmp/bonaire-diag-final/kernels.s",
+      "assembly_matches_historical_manifest": true,
+      "forbidden_instruction_count": 0,
+      "object": "/tmp/bonaire-diag-final/kernels.o",
+      "object_sha256": "ec08886a536d7305716425452c3786b7bddd5854a48efd6665b5d934120002d7",
+      "exported_bundle_sha256": "fcabd3b377c3dcdda3be23233270d5dc0b63cac4267a0181468c971459c877a5",
+      "object_export_matches_committed_bundle": true,
+      "kernel_count": 3
+    },
+    {
+      "manifest": "kernels/garlic-control/manifest.json",
+      "state": "requires-direct-instruction-audit",
+      "reason": "canonical harvested binary has no assembly identity; rejected source rebuild is not identical to canonical bytes"
+    },
+    {
+      "manifest": "kernels/kquant/manifest.json",
+      "state": "retained-assembly-policy-pass",
+      "assembly_sha256": "9a8e652819b59f90a486563a699d88812e806e5b5ee0e9e35e8f90423d756efe",
+      "assembly": "/tmp/bonaire-kernel-codec/artifacts/kquant-direct/kernels.s",
+      "assembly_matches_historical_manifest": true,
+      "forbidden_instruction_count": 0,
+      "object": "/tmp/bonaire-kernel-codec/artifacts/kquant-direct/kernels.o",
+      "object_sha256": "7db87e3cbdf1be616973697d89be1050e1368364996df2eb3737976a149fd703",
+      "exported_bundle_sha256": "ed7d436799003d87266a316698f246b33d0e2bd2f709ab74056f4be6477d0346",
+      "object_export_matches_committed_bundle": true,
+      "kernel_count": 2
+    },
+    {
+      "manifest": "kernels/ptq1_0/manifest.json",
+      "state": "retained-assembly-policy-pass",
+      "assembly_sha256": "d41c223aa8a62322abbb5d1bbefc251a2ccebb85104813e0e20a3a8874fbc698",
+      "assembly": "/tmp/bonaire-kernel-codec/artifacts/ptq-kernels/kernels.s",
+      "assembly_matches_historical_manifest": true,
+      "forbidden_instruction_count": 0,
+      "object": "/tmp/bonaire-kernel-codec/artifacts/ptq-kernels/kernels.o",
+      "object_sha256": "c40f52a441a90d9c15365017f14cac6e24262994c23b3c46f93abf79b72bd987",
+      "exported_bundle_sha256": "3692f94d22a7cbe986b838c434a1212be2597f49efc6df4251c78b29e12060e1",
+      "object_export_matches_committed_bundle": true,
+      "kernel_count": 3
+    },
+    {
+      "manifest": "kernels/qwen35/layer/manifest.json",
+      "state": "retained-assembly-policy-pass",
+      "assembly_sha256": "a5f5966c216c83239031ee791f0f3e6187eb508ea663728c3ba74e37b2e245d7",
+      "assembly": "/tmp/bonaire-kernel-codec/artifacts/layer-primitives/kernels.s",
+      "assembly_matches_historical_manifest": true,
+      "forbidden_instruction_count": 0,
+      "object": "/tmp/bonaire-kernel-codec/artifacts/layer-primitives/kernels.o",
+      "object_sha256": "622c2ef8953a11cd0501ae6ccc65bf1f5b6efd5920b3c22d3717a50975ff7423",
+      "exported_bundle_sha256": "e0b314b85a32c6d31f5ae3ad42deb1d01214e5f1d9fe08ca0913a4a0f2dcced2",
+      "object_export_matches_committed_bundle": true,
+      "kernel_count": 4
+    },
+    {
+      "manifest": "kernels/qwen35/manifest.json",
+      "state": "retained-assembly-policy-pass",
+      "assembly_sha256": "fe1cffe664c2c8db12411031caf3d2d09a39ae022081e4e01eb7ca7032a766b8",
+      "assembly": "/tmp/bonaire-kernel-codec/artifacts/qwen35-basics/kernels.s",
+      "assembly_matches_historical_manifest": true,
+      "forbidden_instruction_count": 0,
+      "object": "/tmp/bonaire-kernel-codec/artifacts/qwen35-basics/kernels.o",
+      "object_sha256": "0ce6ba9aa7f05426d1ea4674279a9cfe22711261b991298db18def0689a77f32",
+      "exported_bundle_sha256": "25f6c11732b017a9df6bebb7b3b45576fc4e2e064fc3d286bedc6f0ff1524a9d",
+      "object_export_matches_committed_bundle": true,
+      "kernel_count": 5
+    },
+    {
+      "artifact": "rejected-canonical-source-rebuild",
+      "state": "retained-assembly-policy-pass",
+      "assembly": "/tmp/bonaire-kernel-codec/artifacts/control-rebuild/kernels.s",
+      "assembly_sha256": "2f50013512318bde99fe5ef14acf5b09e0a96a15920c28f0d28fa35b4371420d",
+      "canonical_instruction_identity_proved": false
+    }
+  ]
+}

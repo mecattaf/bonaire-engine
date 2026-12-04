@@ -243,7 +243,7 @@ static int identity(options *o, FILE *f, bnr_error *e) {
     if (o->lease && o->expected_gtt && t.ps4_valid && t.k10_valid) {
         bnr_gate gate = {.expected_gtt_bytes = o->expected_gtt,
                          .memtotal_bytes = o->memtotal,
-                         .os_reserve_bytes = UINT64_C(400) << 20,
+                         .os_reserve_bytes = BNR_DIAG_OS_RESERVE_BYTES,
                          .package_bytes = UINT64_C(8) << 20,
                          .lease_check = callback,
                          .lease_userdata = o};
@@ -271,7 +271,7 @@ static int identity(options *o, FILE *f, bnr_error *e) {
 static int dry_probe(options *o, FILE *f, bnr_error *e) {
     bnr_gate gate = {.expected_gtt_bytes = UINT64_C(1900544) * 4096,
                      .memtotal_bytes = UINT64_C(7789) << 20,
-                     .os_reserve_bytes = UINT64_C(400) << 20,
+                     .os_reserve_bytes = BNR_DIAG_OS_RESERVE_BYTES,
                      .package_bytes = UINT64_C(8) << 20,
                      .lease_check = mock_lease};
     bnr_device *d = NULL;
@@ -455,7 +455,7 @@ int main(int argc, char **argv) {
                    0) {
             bnr_gate gate = {.expected_gtt_bytes = o.expected_gtt,
                              .memtotal_bytes = o.memtotal,
-                             .os_reserve_bytes = UINT64_C(400) << 20,
+                             .os_reserve_bytes = BNR_DIAG_OS_RESERVE_BYTES,
                              .package_bytes = UINT64_C(8) << 20,
                              .lease_check = callback,
                              .lease_userdata = &o};
@@ -501,16 +501,16 @@ int main(int argc, char **argv) {
                    0) {
             bnr_gate gate = {.expected_gtt_bytes = o.expected_gtt,
                              .memtotal_bytes = o.memtotal,
-                             .os_reserve_bytes = UINT64_C(400) << 20,
+                             .os_reserve_bytes = BNR_DIAG_OS_RESERVE_BYTES,
                              .package_bytes =
-                                 (UINT64_C(32) << 20) + (!strcmp(o.probe, "capacity")
+                                 BNR_DIAG_CONTEXT_BUDGET_BYTES + (!strcmp(o.probe, "capacity")
                                                              ? o.target_mib * (UINT64_C(1) << 20)
                                                              : 0),
                              .lease_check = callback,
                              .lease_userdata = &o};
             if (o.domain == BNR_VRAM && strcmp(o.probe, "clocks")) {
                 gate.placement_aware = true;
-                gate.gtt_package_bytes = UINT64_C(32) << 20;
+                gate.gtt_package_bytes = BNR_DIAG_CONTEXT_BUDGET_BYTES;
                 gate.vram_package_bytes = !strcmp(o.probe, "capacity")
                                               ? o.target_mib * (UINT64_C(1) << 20)
                                               : UINT64_C(1) << 20;

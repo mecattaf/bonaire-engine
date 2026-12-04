@@ -1,0 +1,17 @@
+{
+  "kind": "static-whole-function-counts",
+  "note": "Not weighted by loop trip counts.",
+  "kernels": {
+    "ptq_embedding": {
+      "SMEM": 3,
+      "SALU": 90,
+      "VALU": 72,
+      "VMEM": 5
+    },
+    "__clang_ocl_kern_imp_ptq_embedding": {
+      "SALU": 91,
+      "VALU": 83,
+      "VMEM": 6
+    }
+  }
+}

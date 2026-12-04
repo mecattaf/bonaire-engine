@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "evidence_location": "lab-cpu-static",
+  "contains_gpu_execution": false,
+  "contains_full_model_execution": false,
+  "ps4_qualified": false,
+  "basis_cases": [
+    {
+      "width": 2048,
+      "column": 0,
+      "inverse": false,
+      "exact_nonzero_bits_and_block_support": true
+    },
+    {
+      "width": 2048,
+      "column": 0,
+      "inverse": true,
+      "exact_nonzero_bits_and_block_support": true
+    },
+    {
+      "width": 2048,
+      "column": 1,
+      "inverse": false,
+      "exact_nonzero_bits_and_block_support": true
+    },
+    {
+      "width": 2048,
+      "column": 1,
+      "inverse": true,
+      "exact_nonzero_bits_and_block_support": true
+    },
+    {
+      "width": 2048,
+      "column": 255,
+      "inverse": false,
+      "exact_nonzero_bits_and_block_support": true
+    },
+    {
+      "width": 2048,
+      "column": 255,
+      "inverse": true,
+      "exact_nonzero_bits_and_block_support": true
+    },
+    {
+      "width": 2048,
+      "column": 511,
+      "inverse": false,
+      "exact_nonzero_bits_and_block_support": true
+    },
+    {
+      "width": 2048,
+      "column": 511,
+      "inverse": true,
+      "exact_nonzero_bits_and_block_support": true
+    },
+    {
+      "width": 2048,
+      "column": 512,
+      "inverse": false,
+      "exact_nonzero_bits_and_block_support": true
+    },
+    {
+      "width": 2048,
+      "column": 512,
+      "inverse": true,
+      "exact_nonzero_bits_and_block_support": true
+    },
+    {
+      "width": 2048,
+      "column": 2047,
+      "inverse": false,
+      "exact_nonzero_bits_and_block_support": true
+    },
+    {
+      "width": 2048,
+      "column": 2047,
+      "inverse": true,
+      "exact_nonzero_bits_and_block_support": true
+    },
+    {
+      "width": 6144,
+      "column": 0,
+      "inverse": false,
+      "exact_nonzero_bits_and_block_support": true
+    },
+    {
+      "width": 6144,
+      "column": 0,
+      "inverse": true,
+      "exact_nonzero_bits_and_block_support": true
+    },
+    {
+      "width": 6144,
+      "column": 1,
+      "inverse": false,
+      "exact_nonzero_bits_and_block_support": true
+    },
+    {
+      "width": 6144,
+      "column": 1,
+      "inverse": true,
+      "exact_nonzero_bits_and_block_support": true
+    },
+    {
+      "width": 6144,
+      "column": 255,
+      "inverse": false,
+      "exact_nonzero_bits_and_block_support": true
+    },
+    {
+      "width": 6144,
+      "column": 255,
+      "inverse": true,
+      "exact_nonzero_bits_and_block_support": true
+    },
+    {
+      "width": 6144,
+      "column": 511,
+      "inverse": false,
+      "exact_nonzero_bits_and_block_support": true
+    },
+    {
+      "width": 6144,
+      "column": 511,
+      "inverse": true,
+      "exact_nonzero_bits_and_block_support": true
+    },
+    {
+      "width": 6144,
+      "column": 512,
+      "inverse": false,
+      "exact_nonzero_bits_and_block_support": true
+    },
+    {
+      "width": 6144,
+      "column": 512,
+      "inverse": true,
+      "exact_nonzero_bits_and_block_support": true
+    },
+    {
+      "width": 6144,
+      "column": 6143,
+      "inverse": false,
+      "exact_nonzero_bits_and_block_support": true
+    },
+    {
+      "width": 6144,
+      "column": 6143,
+      "inverse": true,
+      "exact_nonzero_bits_and_block_support": true
+    }
+  ],
+  "native_cases": [
+    {
+      "kernel": "fwht_512",
+      "entry": 0,
+      "kernarg_bytes": 28,
+      "lds_bytes": 2048,
+      "scratch_bytes": 0,
+      "descriptor_matches": true
+    },
+    {
+      "kernel": "ifwht_512",
+      "entry": 4608,
+      "kernarg_bytes": 28,
+      "lds_bytes": 2048,
+      "scratch_bytes": 0,
+      "descriptor_matches": true
+    }
+  ],
+  "source_hashes": {
+    "/tmp/bonaire-2b-review-dec04/bonsai2b-independent-review.py": "2c38855fb0b122f0ed1e299fdb772a39fa8235b8c87b3c4f0a8ebf0068baa32c",
+    "/tmp/bonaire-models-dec04/references/io_paths_v2.py": "42012238137a49a2c85bd9e1cdb54a3e87a072e475aa979ec03108260d375a39",
+    "/tmp/bonaire-models-dec04/kernels/qwen35/basics-v2.cl": "01f62f5319478860376b1e37d6d08eac6e2f7aeefb1b53329cc526fff8deb68f",
+    "/tmp/bonaire-2b-native-dec04/kernels.o": "aa70c1abf280661c4ca32fff1346388f50c0c39bea8063546a8177bdec07e6ac",
+    "/tmp/bonaire-2b-native-dec04/kernels.s": "39d40480afb746e419bc80e82aaae36c9b2f79d915981fe8148fb5372dd0cbe5",
+    "/tmp/bonaire-2b-native-dec04/kernels.bin": "9128acbfdd14b80c034184b7e7e48df7b4ec8b8f00c6cfa8c70220b0006ee957",
+    "/tmp/bonaire-2b-native-dec04/manifest.json": "208ec54e9489d31a88116cc60c0538c52c8d16e3ba9d7a6fe5e21fb3820520d7"
+  }
+}

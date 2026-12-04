@@ -1,0 +1,73 @@
+{
+  "format": "BONAIRE-HOST-VALIDATION-1",
+  "recorded_at_utc": "2026-12-04T11:45:00.243664+00:00",
+  "target": "original-2013-ps4-liverpool",
+  "execution_host": "strix-coordinator",
+  "hardware_evidence": false,
+  "baseline_commit": "fe25829b35ee89eb0747693754441ccfb842ef92",
+  "source_sha256": {
+    "governor/governor.h": "cb645b00b86172d494687a2d9c1ef5feb5aea15dac7a744003884ed01a72edfe",
+    "governor/governor.c": "338ed4513ecc5cc97ef7e56b6835e028214b4332e46b54b92d54015b16af5ed5",
+    "governor/main.c": "a29f6c52909981f2f57caf0acec96eddf8c41b9e6567bdbe96e9993c9b773a85",
+    "governor/test_governor.c": "934f8961fb429487739c412e1fbe64e3eb030f6660fa1fab904219488fc17935",
+    "tests/test_diag.py": "8bfc43e7f692513f15a6958121340ed2ad5f92dc3a1de4e7efbbd88e56237069"
+  },
+  "configuration": [
+    "nix",
+    "develop",
+    "--command",
+    "cmake",
+    "-S",
+    ".",
+    "-B",
+    "/tmp/bonaire-root-build-dec04",
+    "-DCMAKE_BUILD_TYPE=Debug",
+    "-DCMAKE_C_FLAGS=-Werror"
+  ],
+  "build": [
+    "nix",
+    "develop",
+    "--command",
+    "cmake",
+    "--build",
+    "/tmp/bonaire-root-build-dec04",
+    "--parallel",
+    "4"
+  ],
+  "test": [
+    "nix",
+    "develop",
+    "--command",
+    "runtime-test",
+    "--",
+    "ctest",
+    "--test-dir",
+    "/tmp/bonaire-root-build-dec04",
+    "--output-on-failure"
+  ],
+  "compiler": "Clang 21.1.8",
+  "libdrm": "2.4.125",
+  "result": {
+    "ctest_entries": 13,
+    "passed": 13,
+    "failed": 0,
+    "exit_code": 0,
+    "seconds": 0.36
+  },
+  "new_regression_cases": [
+    "Missing ps4_fan fan target refuses work and latches level 4",
+    "Different observed fan target refuses work",
+    "Non-integer millidegree or malformed fan target refuses work",
+    "Correct observed target is logged before lease renewal",
+    "Governor termination revokes lease",
+    "Only one governor can own a lease; rejected competitor cannot revoke the owner",
+    "Producer ownership automatically releases on process exit without deleting lock file",
+    "Failed startup revokes a predecessor lease before opening telemetry",
+    "Nonfinite/out-of-range calibrated readings cannot authorize work"
+  ],
+  "limits": [
+    "Synthetic hwmon/proc tree, no PS4 contacted",
+    "No fan RPM, airflow, thermal calibration or hardware cutoff qualification",
+    "No PS4 GPU submission"
+  ]
+}

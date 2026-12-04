@@ -1,0 +1,96 @@
+{
+  "format": "BONAIRE-DIRECT-ISA-STORAGE-1",
+  "files": [
+    {
+      "path": "results/attn/disassembly.s.zst",
+      "bytes": 13405,
+      "sha256": "646f9729d8e2e88ed043b153f24ec01a212e0207872e18e1b6f1fbaf6115a9e6",
+      "decompressed_sha256": "99b519c8d321ad9dd61d3ca821e54bd9ef18814b52c2ebcefc77f16c8485306c",
+      "receipt_disassembly_sha256": "99b519c8d321ad9dd61d3ca821e54bd9ef18814b52c2ebcefc77f16c8485306c"
+    },
+    {
+      "path": "results/attn__prepare/disassembly.s.zst",
+      "bytes": 4642,
+      "sha256": "3054850cdd08b98ec33eab6c7d1a9c4cd2223d190766988af0bda350ee13ed8a",
+      "decompressed_sha256": "b137a796c01160daaf03bd62cabec5f353edd0af78221d6251d9004120b1ce4d",
+      "receipt_disassembly_sha256": "b137a796c01160daaf03bd62cabec5f353edd0af78221d6251d9004120b1ce4d"
+    },
+    {
+      "path": "results/deltanet/disassembly.s.zst",
+      "bytes": 18792,
+      "sha256": "4b721ba77a2bd0d3fc695e26215081448ff751d4eebb8c3f3213d1d191139c0c",
+      "decompressed_sha256": "d58c964cb257214824e8adfbc2ea03ddb557dbee81c2f523bed121302629d13a",
+      "receipt_disassembly_sha256": "d58c964cb257214824e8adfbc2ea03ddb557dbee81c2f523bed121302629d13a"
+    },
+    {
+      "path": "results/diagnostic/disassembly.s.zst",
+      "bytes": 4388,
+      "sha256": "47fffb9be378a46e470a471de3e3b46d649fc2939996c528abedfe1f0aeac748",
+      "decompressed_sha256": "f43c550874f42b506c2428ff6f4226a58440f3d1461b98c489a77667b058ad4e",
+      "receipt_disassembly_sha256": "f43c550874f42b506c2428ff6f4226a58440f3d1461b98c489a77667b058ad4e"
+    },
+    {
+      "path": "results/garlic-control/disassembly.s.zst",
+      "bytes": 452363,
+      "sha256": "d2d68b66bcd74c1c2588803d0996810bd00c47f0d6b187f3f17a7ce0e0033e39",
+      "decompressed_sha256": "affbaf49c840f0344bb1524f73db507ec8aa9b8e2a02f1f17c405731e780c0e9",
+      "receipt_disassembly_sha256": "affbaf49c840f0344bb1524f73db507ec8aa9b8e2a02f1f17c405731e780c0e9"
+    },
+    {
+      "path": "results/kquant/disassembly.s.zst",
+      "bytes": 8587,
+      "sha256": "6efd8354c20a6a535cd1cfdeed6e2caa9271dc513279d4a436947d1b775937f5",
+      "decompressed_sha256": "2a0183ba8e94c21bbf9991b205be41eb6cf2d7d643985f01853fd36ce80a4342",
+      "receipt_disassembly_sha256": "2a0183ba8e94c21bbf9991b205be41eb6cf2d7d643985f01853fd36ce80a4342"
+    },
+    {
+      "path": "results/negative-forbidden/disassembly.s.zst",
+      "bytes": 217,
+      "sha256": "da2ca56e698b47fce64dec536b28bbedde7daae2ce07c4185bc22e2e67958081",
+      "decompressed_sha256": "0b18932e2b5792cf20727539c3a8153830d8cef5505a13302dc5bedf4fe775ee",
+      "receipt_disassembly_sha256": "0b18932e2b5792cf20727539c3a8153830d8cef5505a13302dc5bedf4fe775ee"
+    },
+    {
+      "path": "results/negative-unknown/disassembly.s.zst",
+      "bytes": 91,
+      "sha256": "58cb147a13c3c83602654b619193a063a3897095f82e161d9dfc08b1ff15041b",
+      "decompressed_sha256": "67e67d03fa533bd19f286f993aacec56f9fb83edd5dd88610e69890e12480148",
+      "receipt_disassembly_sha256": null
+    },
+    {
+      "path": "results/ptq1_0/disassembly.s.zst",
+      "bytes": 17004,
+      "sha256": "a209f359f0861ccf856699913cf1e50c79dd8bec8a274496df09980f7ec695ef",
+      "decompressed_sha256": "8ca15d7a953700f06afb23e224f7801e57ac82145e2f88fc9af5bfe1c52082c5",
+      "receipt_disassembly_sha256": "8ca15d7a953700f06afb23e224f7801e57ac82145e2f88fc9af5bfe1c52082c5"
+    },
+    {
+      "path": "results/qwen35/disassembly.s.zst",
+      "bytes": 69569,
+      "sha256": "9ac36d211e62e079f3cf2c2e25fdb52bd1a0540baefb81c103e70c5bebbecce7",
+      "decompressed_sha256": "111f6e9d1bd18b7715bf80337ecbd00d2f178230b53d0ad57aea2ece93b619dc",
+      "receipt_disassembly_sha256": "111f6e9d1bd18b7715bf80337ecbd00d2f178230b53d0ad57aea2ece93b619dc"
+    },
+    {
+      "path": "results/qwen35__basics-v2/disassembly.s.zst",
+      "bytes": 12719,
+      "sha256": "4d0d2da649cca20794169c1acc6f93e1fd36537395fcedc83f0a20c94b77be9b",
+      "decompressed_sha256": "a2fd10f483edff1230de2e7ad490c1059b3af41e4f5aff75fef8d95804a33c17",
+      "receipt_disassembly_sha256": "a2fd10f483edff1230de2e7ad490c1059b3af41e4f5aff75fef8d95804a33c17"
+    },
+    {
+      "path": "results/qwen35__io/disassembly.s.zst",
+      "bytes": 4162,
+      "sha256": "a9cc2462f94dcab6c5b7853b443bf2b93feb7e96853b3b129c98a9a2342c5044",
+      "decompressed_sha256": "c27e35816d29b0d5a95240aaa4f598b61c094bfd4a1cd7fa36ca849d4ca89535",
+      "receipt_disassembly_sha256": "c27e35816d29b0d5a95240aaa4f598b61c094bfd4a1cd7fa36ca849d4ca89535"
+    },
+    {
+      "path": "results/qwen35__layer/disassembly.s.zst",
+      "bytes": 4448,
+      "sha256": "bc7f1de731d6a9dca0dba33336d0577492bcb381a70047929c79282bc2544159",
+      "decompressed_sha256": "7722d345171b785d5dab951ec7412c2a5ca2fe275138aae5ae3da40d607f5d0c",
+      "receipt_disassembly_sha256": "7722d345171b785d5dab951ec7412c2a5ca2fe275138aae5ae3da40d607f5d0c"
+    }
+  ]
+}

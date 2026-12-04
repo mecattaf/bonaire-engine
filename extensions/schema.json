@@ -1,0 +1,236 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Bonaire declarative model extension",
+  "description": "Version 1 describes original 2013 PS4 model preparation only. tools/extensions.py additionally verifies hashes and prepared receipts. Inference readiness is not a manifest field.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "name",
+    "version",
+    "description",
+    "maintainers",
+    "target",
+    "source",
+    "licenses",
+    "source_weights",
+    "recipe",
+    "prepared_receipt"
+  ],
+  "properties": {
+    "format": {
+      "const": "BONAIRE-EXTENSION-1"
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:[-_.][a-z0-9]+)*$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)$"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "maintainers": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^@[A-Za-z0-9][A-Za-z0-9-]{0,38}$"
+      }
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "os",
+        "arch",
+        "device",
+        "gpu",
+        "isa",
+        "package_contract"
+      ],
+      "properties": {
+        "os": {
+          "const": "linux"
+        },
+        "arch": {
+          "const": "x86_64"
+        },
+        "device": {
+          "const": "ps4-original-2013"
+        },
+        "gpu": {
+          "const": "liverpool"
+        },
+        "isa": {
+          "const": "gfx704"
+        },
+        "package_contract": {
+          "const": 1
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repository",
+        "revision",
+        "tree_digest"
+      ],
+      "properties": {
+        "repository": {
+          "type": "string",
+          "pattern": "^https://[^\\s@?#]+$"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "tree_digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        }
+      }
+    },
+    "licenses": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "weights"
+      ],
+      "properties": {
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "spdx",
+            "url"
+          ],
+          "properties": {
+            "spdx": {
+              "type": "string",
+              "minLength": 1,
+              "not": {
+                "const": "NOASSERTION"
+              }
+            },
+            "url": {
+              "type": "string",
+              "pattern": "^https://[^\\s@?#]+$"
+            }
+          }
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "spdx",
+            "url"
+          ],
+          "properties": {
+            "spdx": {
+              "type": "string",
+              "minLength": 1,
+              "not": {
+                "const": "NOASSERTION"
+              }
+            },
+            "url": {
+              "type": "string",
+              "pattern": "^https://[^\\s@?#]+$"
+            }
+          }
+        }
+      }
+    },
+    "source_weights": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repo",
+        "revision",
+        "file",
+        "published_sha256",
+        "published_file_bytes"
+      ],
+      "properties": {
+        "repo": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "file": {
+          "type": "string",
+          "minLength": 1
+        },
+        "published_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "published_file_bytes": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "recipe": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "prepared_receipt": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "acceptance": {
+    "decoded_weight_bit_mismatches": 0,
+    "greedy_and_top10_ids_equal": true,
+    "nmse_max": 1e-07,
+    "ordered_inverse_bit_mismatches": 0,
+    "prepared_norm_byte_mismatches": 0
+  },
+  "fixture_seed": 2082,
+  "fixtures": [
+    "seeded-normal-stddev0.3",
+    "actual-embedding-token0",
+    "alternating-signed0.5"
+  ],
+  "independent_references": [
+    "original GGUF through pinned Prism PTQ C codec",
+    "scalar ordered F32 block512 butterflies",
+    "loader parity-matrix F32 constants with FP64 accumulation",
+    "original F32 output_norm bytes and FP64 final RMS norm",
+    "complete248320-row tied head via original C-decoded weights and FP64 accumulation"
+  ],
+  "negative_controls": [
+    "inverse-before-tied-head",
+    "whole-width-2048-instead-of-block512",
+    "norm-refolded-by-adding-one",
+    "forward-after-embedding-lookup",
+    "wrong-token-row",
+    "inventory-sign-mutation"
+  ],
+  "protocol": "BONAIRE-BONSAI2B-IO-CPU-1",
+  "schema_version": 1,
+  "scope": "actual source/prepared CPU tied-table I/O only; no model layers, GPU, generation or PS4 qualification",
+  "semantic_donor": {
+    "files": [
+      {
+        "bytes": 62794,
+        "path": "src/models/qwen35.cpp",
+        "sha256": "7836a151145aad443f6d7a648821770ea8d7024d8ff260d35a53cf4723b2ff43",
+        "url": "https://raw.githubusercontent.com/PrismML-Eng/llama.cpp/43f31f400c66dd44ce52a044119db77c271fed06/src/models/qwen35.cpp"
+      },
+      {
+        "bytes": 194079,
+        "path": "src/llama-model.cpp",
+        "sha256": "a972362518bce3d23bb2b2e31bc690b1700f12cd33ce5b7651b5edd27cb43b21",
+        "url": "https://raw.githubusercontent.com/PrismML-Eng/llama.cpp/43f31f400c66dd44ce52a044119db77c271fed06/src/llama-model.cpp"
+      },
+      {
+        "bytes": 166389,
+        "path": "src/llama-graph.cpp",
+        "sha256": "a19518bf0b02c403c7d316e75163837e20800f2b4d6bde3f6abf1bc0e42ba347",
+        "url": "https://raw.githubusercontent.com/PrismML-Eng/llama.cpp/43f31f400c66dd44ce52a044119db77c271fed06/src/llama-graph.cpp"
+      }
+    ],
+    "repo": "PrismML-Eng/llama.cpp",
+    "revision": "43f31f400c66dd44ce52a044119db77c271fed06"
+  },
+  "source": {
+    "file": "Ternary-Bonsai-2-2B-PTQ1_0.gguf",
+    "published_file_bytes": 429183456,
+    "published_sha256": "36061ad406df8a4903a6db005be350c50fabfaf717f9ef0acf4b76adcd9929fa",
+    "repo": "prism-ml/Ternary-Bonsai-2-2B-gguf",
+    "revision": "a6032a5089ac27e96be3a80c7b42d1ad0bd89887"
+  },
+  "tokens": [
+    0,
+    1,
+    63,
+    64,
+    127,
+    128,
+    1000,
+    248319
+  ]
+}

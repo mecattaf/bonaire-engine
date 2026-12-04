@@ -13,6 +13,18 @@ import socket
 import urllib.request
 
 MODELS = {
+    'bonsai-2b-ptq': ('prism-ml/Ternary-Bonsai-2-2B-gguf', 'a6032a5089ac27e96be3a80c7b42d1ad0bd89887',
+                      'Ternary-Bonsai-2-2B-PTQ1_0.gguf', 429183456,
+                      '36061ad406df8a4903a6db005be350c50fabfaf717f9ef0acf4b76adcd9929fa'),
+    'bonsai-2b-pq2': ('prism-ml/Ternary-Bonsai-2-2B-gguf', 'a6032a5089ac27e96be3a80c7b42d1ad0bd89887',
+                      'Ternary-Bonsai-2-2B-PQ2_0.gguf', 517312992,
+                      'd5f01a4ecaf49239653308ee732ad1a0c5f802c0ddb997549fc7b694c8b45928'),
+    'qwen3-06b-q8': ('Qwen/Qwen3-0.6B-GGUF', '23749fefcc72300e3a2ad315e1317431b06b590a',
+                     'Qwen3-0.6B-Q8_0.gguf', 639446688,
+                     '9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031'),
+    'maple-preview-tq1': ('deepgrove/maple-preview-GGUF', 'f5466f918e0c50cdb9d4d47a6f35813509a42a30',
+                           'maple-preview-TQ1_0-head-Q4_K.gguf', 4984016416,
+                           '54016e4d543bd688829e67103fc85b8396db94b7f8eb3f81fa95884e44393872'),
     'ornith-9b-q4km': ('ornith-ai/Ornith-1.5-9B-GGUF', 'abdd624b12ebf020b767fff532ff44fe552b28c3',
                       'Ornith-1.5-9B-Q4_K_M.gguf', 5780090816,
                       '70c112196e0b7023803c9762752e46d29e612a92c83f995bc3ba1ceb07e8fab6'),

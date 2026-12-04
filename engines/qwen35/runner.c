@@ -24,7 +24,7 @@ typedef struct {
     const char *index, *weights, *bundle, *manifest, *diag, *lease, *prompt, *tokenizer, *cost,
         *out, *render;
     uint64_t expected_gtt, weight_vram, gtt_cost, vram_cost;
-    uint32_t cap, max_new;
+    uint32_t cap, max_new, prefill_batch, prefill_idle_ms;
     char boot[64];
     bnr_caps caps;
     bne_visibility *visibility;
@@ -162,7 +162,8 @@ static int calibrate(arguments *a, bnr_error *e) {
         int closed = bnr_device_close(d, &cleanup);
         if (closed) {
             fprintf(stderr, "calibration device retained: %s\n", cleanup.message);
-            return closed;
+            for (;;)
+                pause();
         }
         if (rc)
             return rc;
@@ -276,18 +277,40 @@ static int run(arguments *a, bnr_error *e) {
     if (!rc)
         fprintf(stderr, "Pinned 9B weights loaded and GPU-verified; starting %u-token prompt.\n",
                 prompt_count);
-    for (unsigned i = 0; !rc && i < prompt_count; ++i) {
+    for (unsigned i = 0; !rc && i < prompt_count;) {
+        uint32_t count = prompt_count - i;
+        if (count > a->prefill_batch)
+            count = a->prefill_batch;
+        if (count < 4)
+            count = 1;
         uint64_t before = bnr_monotonic_ns();
-        rc = bq_package_decode_linux_trial(package, prompt[i], position++, 0, 1,
-                                           UINT64_C(500000000), &next, e);
+        if (count == 1)
+            rc = bq_package_decode_linux_trial(package, prompt[i], position, 0, 1,
+                                               UINT64_C(500000000), &next, e);
+        else
+            rc = bq_package_prefill_linux_trial(package, prompt + i, count, position, 0, 1,
+                                                UINT64_C(500000000), &next, e);
         uint64_t gpu_ticks = bq_package_last_gpu_ticks(package);
         if (!rc && (!gpu_ticks || gpu_ticks > UINT64_C(50000000)))
-            rc = fail(e, 30, "decode exceeded calibrated 500ms GPU work cap or omitted timestamps");
+            rc =
+                fail(e, 30, "prefill exceeded calibrated 500ms GPU work cap or omitted timestamps");
         fprintf(steps,
-                "{\"phase\":\"prefill-scalar\",\"position\":%u,\"next\":%u,"
+                "{\"phase\":\"%s\",\"position\":%u,\"count\":%u,\"next\":%u,"
                 "\"wall_ns\":%" PRIu64 ",\"gpu_ticks\":%" PRIu64 ",\"status\":%d}\n",
-                position - 1, next, bnr_monotonic_ns() - before, gpu_ticks, rc);
+                count == 1 ? "prefill-scalar" : "prefill-batch", position, count, next,
+                bnr_monotonic_ns() - before, gpu_ticks, rc);
         fflush(steps);
+        if (!rc) {
+            position += count;
+            i += count;
+            struct timespec delay = {(time_t)(a->prefill_idle_ms / 1000),
+                                     (long)(a->prefill_idle_ms % 1000) * 1000000};
+            while (nanosleep(&delay, &delay))
+                if (errno != EINTR) {
+                    rc = fail(e, 20, "prefill pacing failed");
+                    break;
+                }
+        }
     }
     uint64_t prefilled = bnr_monotonic_ns();
     for (unsigned i = 0; !rc && i < a->max_new; ++i) {
@@ -340,13 +363,15 @@ static int run(arguments *a, bnr_error *e) {
                 "\"model\":\"garlic-qwen35-9b-q4s\",\"console_qualified\":false,"
                 "\"orbis_input_parity\":false,\"input_origin\":\"linux-source-formula-and-donor-"
                 "default-swar\","
-                "\"mtp\":false,\"context_cap\":%u,\"prompt_tokens\":%u,\"output_tokens\":%u,"
+                "\"mtp\":false,\"context_cap\":%u,\"prefill_batch\":%u,\"prefill_idle_ms\":%u,"
+                "\"prompt_tokens\":%u,\"committed_prompt_tokens\":%u,\"output_tokens\":%u,"
                 "\"decode_steps\":%u,\"load_ns\":%" PRIu64 ",\"prefill_ns\":%" PRIu64
                 ",\"decode_ns\":%" PRIu64 ",\"decode_tok_s\":%.6f,"
                 "\"pieces_gpu_verified\":%zu,\"weights_sha256\":\"%s\","
                 "\"checksum_profile_sha256\":\"%s\",\"rope_sha256\":\"%s\",\"status\":%d}\n",
-                a->cap, prompt_count, produced, decode_steps, loaded - load_start,
-                prefilled - prefill_start,
+                a->cap, a->prefill_batch, a->prefill_idle_ms, prompt_count,
+                position < prompt_count ? position : prompt_count, produced, decode_steps,
+                loaded - load_start, prefilled - prefill_start,
                 decode_start && decode_end > decode_start ? decode_end - decode_start : 0,
                 decode_start && decode_end > decode_start
                     ? (double)decode_steps * 1e9 / (decode_end - decode_start)
@@ -385,8 +410,11 @@ static int run(arguments *a, bnr_error *e) {
     return rc;
 }
 int bq_run_cli(int argc, char **argv) {
-    arguments a = {
-        .render = "/dev/dri/renderD128", .cap = 16384, .max_new = 128, .weight_vram = 896 * MIB};
+    arguments a = {.render = "/dev/dri/renderD128",
+                   .cap = 16384,
+                   .max_new = 128,
+                   .prefill_batch = 1,
+                   .weight_vram = 896 * MIB};
     bool calibration = !strcmp(argv[1], "calibrate");
     for (int i = 2; i < argc; ++i) {
         const char *name = argv[i];
@@ -431,6 +459,10 @@ int bq_run_cli(int argc, char **argv) {
                 a.max_new = (uint32_t)n;
             else if (!strcmp(name, "--context") && (n == 8192 || n == 16384))
                 a.cap = (uint32_t)n;
+            else if (!strcmp(name, "--prefill-batch") && (n == 1 || n == 4 || n == 8 || n == 16))
+                a.prefill_batch = (uint32_t)n;
+            else if (!strcmp(name, "--prefill-idle-ms") && n <= 1000)
+                a.prefill_idle_ms = (uint32_t)n;
             else if (!strcmp(name, "--weight-vram-mib") && n <= 4096)
                 a.weight_vram = n * MIB;
             else

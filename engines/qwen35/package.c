@@ -587,24 +587,33 @@ static int trial_ready(const bq_package *p, bnr_error *e) {
         return failure(e, 30, "mock backend cannot execute Linux trial inference");
     return 0;
 }
-static int decode(bq_package *p, uint32_t token, uint32_t position, float inv, uint32_t seed,
-                  uint64_t cost, uint32_t *next, bool trial, bnr_error *e) {
+static int execute(bq_package *p, const uint32_t *tokens, uint32_t count, uint32_t position,
+                   float inv, uint32_t seed, uint64_t cost, uint32_t *next, bool trial,
+                   bool batched, bnr_error *e) {
     int rc = trial ? trial_ready(p, e) : bq_package_ready(p, e);
     if (rc)
         return rc;
-    if (!next || !cost || cost > UINT64_C(500000000))
+    if (!tokens || !count || count > p->plan.options.prefill_rows || (!batched && count != 1) ||
+        !next || !cost || cost > UINT64_C(500000000))
         return failure(e, 10, "control decode requires output and qualified bounded work estimate");
-    rc = stage_row(p, token, 0, e);
-    if (rc)
-        return rc;
-    rc = bne_session_begin(&p->session, position, 1, e);
+    for (uint32_t i = 0; i < count; ++i) {
+        rc = stage_row(p, tokens[i], i, e);
+        if (rc)
+            return rc;
+    }
+    rc = bne_session_begin(&p->session, position, count, e);
     if (rc)
         return rc;
     rc = bne_executor_begin(&p->executor, e);
+    if (!rc) {
+        if (batched)
+            rc = bq_emit_prefill(&p->control, p->control.workspace[BQ_STAGING], tokens, count,
+                                 position, true, inv, seed, e);
+        else
+            rc = bq_emit_step(&p->control, position, tokens[0], 0, true, inv, seed, e);
+    }
     if (!rc)
-        rc = bq_emit_step(&p->control, position, token, 0, true, inv, seed, e);
-    if (!rc)
-        rc = bne_executor_submit(&p->executor, 1, 0, cost, e);
+        rc = bne_executor_submit(&p->executor, count, batched ? count : 0, cost, e);
     if (rc) {
         if (!p->executor.fence.private_data) {
             bnr_error discarded = {0};
@@ -642,11 +651,16 @@ static int decode(bq_package *p, uint32_t token, uint32_t position, float inv, u
 }
 int bq_package_decode(bq_package *p, uint32_t token, uint32_t position, float inv, uint32_t seed,
                       uint64_t cost, uint32_t *next, bnr_error *e) {
-    return decode(p, token, position, inv, seed, cost, next, false, e);
+    return execute(p, &token, 1, position, inv, seed, cost, next, false, false, e);
 }
 int bq_package_decode_linux_trial(bq_package *p, uint32_t token, uint32_t position, float inv,
                                   uint32_t seed, uint64_t cost, uint32_t *next, bnr_error *e) {
-    return decode(p, token, position, inv, seed, cost, next, true, e);
+    return execute(p, &token, 1, position, inv, seed, cost, next, true, false, e);
+}
+int bq_package_prefill_linux_trial(bq_package *p, const uint32_t *tokens, uint32_t count,
+                                   uint32_t position, float inv, uint32_t seed, uint64_t cost,
+                                   uint32_t *next, bnr_error *e) {
+    return execute(p, tokens, count, position, inv, seed, cost, next, true, true, e);
 }
 static void add_stream_stats(bne_stream_stats *total, const bne_stream_stats *part) {
     total->calls += part->calls;

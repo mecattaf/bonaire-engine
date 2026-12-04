@@ -7,7 +7,9 @@ boot. The first eight-token quantized Qwen3.5-9B control trial measured
 25.19 tok/s over seven decode steps, after exact weight SHA validation and
 16 actual per-BO GPU checksums. No GPU fault/reset/timeout occurred.
 A subsequent 256-token run sustained 24.78 tok/s over 255 decode steps,
-with coherent output and no GPU faults. 4K/16K prompt correctness remains pending. The 16K
+with coherent output and no GPU faults. The first 4K attempt correctly stopped
+at the native 85 C thermal cutoff after 458 prompt tokens. No GPU fault
+occurred; 4K/16K prompt correctness remains pending. The 16K
 allocation fits the live 3.62 GB GTT / 1.06 GB VRAM map with mixed placement.
 [Changes, limitations and receipts](docs/operations/live-linux-9b.md).
 

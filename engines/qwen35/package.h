@@ -65,6 +65,11 @@ int bq_package_decode_linux_trial(bq_package *package, uint32_t token, uint32_t 
                                   float inverse_temperature, uint32_t seed,
                                   uint64_t estimated_gpu_ns, uint32_t *next_token,
                                   bnr_error *error);
+/* One native prefill batch, subject to the live governor chunk cap. */
+int bq_package_prefill_linux_trial(bq_package *package, const uint32_t *tokens, uint32_t count,
+                                   uint32_t first_position, float inverse_temperature,
+                                   uint32_t seed, uint64_t estimated_gpu_ns, uint32_t *next_token,
+                                   bnr_error *error);
 typedef struct {
     char cost_profile_sha256[65];
     uint32_t original_batches, committed_input_tokens;

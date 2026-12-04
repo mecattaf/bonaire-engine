@@ -49,6 +49,30 @@ A subsequent 256-token generation run measured **24.780024 tok/s** across
 4K/16K prompt recall is still pending here.
 16K allocation alone does not establish 16K inference correctness.
 
+The first 4K attempt loaded and GPU-verified every weight piece, then stopped
+after 458 prompt positions when both sensors reached 85 C. The native governor
+entered level 3 and refused the next submission. The process exited 40 with
+no GPU fault/reset/timeout. Its raw failed run and thermal trace are retained;
+this is not a 4K correctness pass. The cooldown latch remains in force.
+
+Tom's placement is fixed for this run, with airflow rated 5/10 and possible
+dust. He explicitly retained factory fan/clock behavior. The actual fan
+target remains 80 C; no fan-control or clock write is authorized or performed.
+The recorded governor requires both sensors below 72 C before clearing its
+thermal latch. Do not start a fresh governor merely to evade that cooldown.
+At wrap-up the test governor exited through its normal SIGTERM handler,
+returned 40 for the thermal intervention and revoked the lease at level 4.
+No inference or test governor process remains running.
+
+The final source additionally exposes the existing donor prefill kernels as
+explicit `--prefill-batch 4|8|16` trials and offers
+`--prefill-idle-ms 0..1000` to reduce workload duty. Both default to the original
+scalar/unpaced path. These additions pass host checks but have **no physical
+GPU execution evidence** after the thermal stop. They do not relax any
+thermal, memory, fence, chunk or 500 ms GPU-work cap. Generation timing remains
+separate from any intentional prefill pacing. Long-context and sustained
+thermal qualification remain open.
+
 The clock probe's dependent-add cross-check failed and remains preserved.
 Shader-free EOP calibration independently passed at about 100 MHz; do not
 substitute the reported 27 MHz counter for EOP timing. The initial core-2

@@ -7,6 +7,14 @@ and `tokens.u32` preserve the output. `steps.jsonl` includes scalar prompt
 processing, separately timed from generation. The first run's eight-token
 result is also retained. Neither run establishes a long-context claim.
 
+The first 4K attempt loaded all weights, committed 458 prompt positions,
+then stopped when both sensors reached the native 85 C cutoff. It returned
+40 with no GPU fault/reset/timeout. Its raw failed run, kernel delta and
+governor trace are preserved. Tom retained the actual 80 C fan target and
+factory clocks in the fixed placement; neither was written. At wrap-up the
+governor exited normally on SIGTERM, returning 40 and revoking its lease at
+level 4. No inference or test governor remains running.
+
 `weight-visibility.jsonl` lists all 16 resident physical weight pieces, exact
 file ranges, SHA256s and actual GPU-checksum success. The entire pinned file
 was SHA-verified before any visibility shader. `checksum-cost/` measurements
@@ -29,6 +37,12 @@ first and 256-token runs. Runner v2 adds per-step raw GPU EOP timing and a
 500 ms measured work-cap check; it passes 16 host C tests, the offline fixtures,
 six restricted-QEMU tests and full Jaguar instruction auditing. These host
 checks do not add physical inference or numerical proof.
+
+Runner v3 exposes existing donor prefill batching and optional idle pacing.
+Its 16 C tests, offline checks, six restricted-QEMU tests and Jaguar audit
+pass. These opt-in additions have no physical GPU evidence after the thermal
+stop. The default remains scalar/unpaced. They preserve the original governor,
+chunk, memory, fence and GPU-work limits; no fan or clock control is added.
 
 Adapted diagnostic/control bundles have separate fixed identities and complete
 CLRX disassembly/reassembly proof. Canonical shader arithmetic remains intact;

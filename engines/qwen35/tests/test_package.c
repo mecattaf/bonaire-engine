@@ -83,6 +83,9 @@ int main(int argc, char **argv) {
         CHECK(bq_package_ready(package, &e) == 30);
         uint32_t next = 0;
         CHECK(bq_package_decode_linux_trial(package, 1, 0, 0, 1, 1000000, &next, &e) == 30);
+        uint32_t prompt[] = {1, 2, 3, 4};
+        CHECK(bq_package_prefill_linux_trial(package, prompt, 4, 0, 0, 1, 1000000, &next, &e) ==
+              30);
         bnr_mock_stats stats;
         CHECK(!bnr_mock_get_stats(device, &stats));
         CHECK(stats.submissions == 0);

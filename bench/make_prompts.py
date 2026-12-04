@@ -34,7 +34,7 @@ def main():
             dest = args.out / (name + ".u32")
             subprocess.run([str(binary), str(tokenizer), name, str(dest)], check=True)
             count = dest.stat().st_size // 4
-            manifest["prompts"].append({"id": name, "context_class": name, "file": dest.name,
+            manifest["prompts"].append({"id": name, "context_class": "short" if name == "generation" else name, "file": dest.name,
                                         "tokens": count, "sha256": sha(dest), "max_new": 256 if name == "generation" else 128,
                                         "minimum_cap": 16384 if name in ("16k", "generation") else 8192})
     (args.out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")

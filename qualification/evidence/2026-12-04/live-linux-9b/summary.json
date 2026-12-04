@@ -39,5 +39,36 @@
     "MTP absent",
     "Clock dependent-add cross-check failed",
     "Core-2 softirq spin unresolved"
-  ]
+  ],
+  "first4k_attempt": {
+    "schema_version": 1,
+    "platform": "ps4-linux",
+    "model": "garlic-qwen35-9b-q4s",
+    "console_qualified": false,
+    "orbis_input_parity": false,
+    "input_origin": "linux-source-formula-and-donor-default-swar",
+    "mtp": false,
+    "context_cap": 16384,
+    "prompt_tokens": 3900,
+    "output_tokens": 0,
+    "decode_steps": 0,
+    "load_ns": 239265986061,
+    "prefill_ns": 18262486151,
+    "decode_ns": 0,
+    "decode_tok_s": 0.0,
+    "pieces_gpu_verified": 16,
+    "weights_sha256": "3c06c19a93a00648c8032fa751324d6964ca84e4a19e08dcc62895391fef4bed",
+    "checksum_profile_sha256": "384a1bdb147f01c22917a5d1bda7ba67b999816d9d824025659dbef965cd856e",
+    "rope_sha256": "3f96c4dcd64909a1369f84363b0eb927074b05726e654c6c25dc7d781b71ff54",
+    "status": 40,
+    "committed_prompt_tokens": 458,
+    "stop_reason": "native governor level3 at both sensors85C, no GPU fault, cooldown latch retained"
+  },
+  "runner_v3_sha256": "4e7853a3fdd6bb83d1830c923f6a72c2721b2374d6b0fedbdcce8a6854f82e16",
+  "runner_v3_gpu_executed": false,
+  "fan_target_c": 80,
+  "fan_or_clock_writes": false,
+  "user_placement": "fixed tonight, airflow rated5/10, possible dust",
+  "test_processes_stopped": true,
+  "lease_revoked": true
 }

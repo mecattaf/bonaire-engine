@@ -20,6 +20,7 @@ static void usage(FILE *f) {
         "  --kernels FILE --kernel-manifest FILE --diag-kernels FILE --lease FILE\n"
         "  --expected-gtt-bytes N --cost-profile FILE --prompt-tokens FILE --tokenizer FILE\n"
         "  --out NEWDIR [--max-new N] [--context 8192|16384] [--weight-vram-mib N]\n"
+        "  [--prefill-batch 1|4|8|16] [--prefill-idle-ms 0..1000]\n"
         "Linux trials preserve weight/device guards and do not establish Orbis input parity.\n",
         f);
 }

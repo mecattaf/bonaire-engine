@@ -1,22 +1,34 @@
-# Prepared model publication draft
+# Prepared model publication, 4 December 2026
 
-Publish actual prepared weights into separate `Bonaire-Prepared` model
-repositories. Leave the three November `Bonaire-Preview` repositories and
-their immutable revisions unchanged: those preserve software and evidence
+Actual prepared weights are published in five separate `Bonaire-Prepared`
+model repositories. The three November `Bonaire-Preview` repositories and
+their immutable revisions remain unchanged: those preserve software and evidence
 without model weights. New prepared artifacts contain weights and explicitly
 retain `inference_supported:false` and `console_qualified:false`.
 
-The [upload plan](upload-plan.json) is a draft. Root must select the final
-payload directory, publish the converter source and fill its exact commit
-before performing an upload. This audit performs no external writes.
+The [publication receipt](publication.json) records the exact immutable Hub
+revisions, source checkpoint and staged checksums. The
+[executed upload plan](upload-plan.json) preserves the native client and
+licence decisions. All eight published variants came from final v4 artifacts
+whose tool closure matches published engine commit
+`9c667c96a9fbf13275fc22b2788da8ceb5cc6767`. Independent public restoration is
+recorded separately; upload completion alone does not establish recovery.
 
-| Family | Proposed repository | Variants | Publication condition |
+| Public family | Immutable revision |
+|---|---|
+| [Bonsai 2 2B](https://huggingface.co/mecattaf/Ternary-Bonsai-2-2B-Bonaire-Prepared/tree/5b553614eaf042f714d513da700b440c466b1fbf) | `5b553614eaf042f714d513da700b440c466b1fbf` |
+| [Bonsai 2 9B](https://huggingface.co/mecattaf/Ternary-Bonsai-2-9B-Bonaire-Prepared/tree/5f31c08a368869c27c6bc1bf6c06a298d5658a16) | `5f31c08a368869c27c6bc1bf6c06a298d5658a16` |
+| [Bonsai 2.5 27B](https://huggingface.co/mecattaf/Ternary-Bonsai-2.5-27B-Bonaire-Prepared/tree/bbc07159537906584b2612565ec026a251f627e6) | `bbc07159537906584b2612565ec026a251f627e6` |
+| [Maple Preview](https://huggingface.co/mecattaf/Maple-Preview-Bonaire-Prepared/tree/7842bb588c2670dc75b6ef3ad6b22935919084a6) | `7842bb588c2670dc75b6ef3ad6b22935919084a6` |
+| [Qwen3 0.6B](https://huggingface.co/mecattaf/Qwen3-0.6B-Bonaire-Prepared/tree/6e44047720c1f058fbde11bcbbc633b5e518b50c) | `6e44047720c1f058fbde11bcbbc633b5e518b50c` |
+
+| Family | Repository | Variants | State |
 |---|---|---|---|
-| Bonsai 2 2B | `mecattaf/Ternary-Bonsai-2-2B-Bonaire-Prepared` | PTQ1_0, PQ2_0 | Final payloads, complete tool closure and retained NOTICE |
-| Bonsai 2 9B | `mecattaf/Ternary-Bonsai-2-9B-Bonaire-Prepared` | PTQ1_0, PQ2_0 | Final payloads, complete tool closure and retained NOTICE |
-| Bonsai 2.5 27B | `mecattaf/Ternary-Bonsai-2.5-27B-Bonaire-Prepared` | PTQ1_0, PQ2_0 | Same; no claim that either fits a console |
-| Maple Preview | `mecattaf/Maple-Preview-Bonaire-Prepared` | TQ1_0 with Q4_K head | Download, conversion and full source reconstruction complete |
-| Qwen3 0.6B | `mecattaf/Qwen3-0.6B-Bonaire-Prepared` | Q8_0 | Final payload and source pin |
+| Bonsai 2 2B | `mecattaf/Ternary-Bonsai-2-2B-Bonaire-Prepared` | PTQ1_0, PQ2_0 | Published; inference disabled |
+| Bonsai 2 9B | `mecattaf/Ternary-Bonsai-2-9B-Bonaire-Prepared` | PTQ1_0, PQ2_0 | Published; inference disabled |
+| Bonsai 2.5 27B | `mecattaf/Ternary-Bonsai-2.5-27B-Bonaire-Prepared` | PTQ1_0, PQ2_0 | Published; no console fit claim |
+| Maple Preview | `mecattaf/Maple-Preview-Bonaire-Prepared` | TQ1_0 with Q4_K head | Published; native full-bundle build remains blocked |
+| Qwen3 0.6B | `mecattaf/Qwen3-0.6B-Bonaire-Prepared` | Q8_0 | Published; inference disabled |
 | Ornith 1.5 9B | `mecattaf/Ornith-1.5-9B-Bonaire-Prepared` | Q4_K_M | **Held:** standalone licence material unresolved |
 
 ## Stage complete family folders

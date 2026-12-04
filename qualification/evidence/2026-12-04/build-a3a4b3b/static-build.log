@@ -1,0 +1,369 @@
+got build log for '/nix/store/wvfsgcwlxvp04kdvp4j86xxy89df2fdb-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0.drv' from 'daemon'
+Running phase: unpackPhase
+@nix { "action": "setPhase", "phase": "unpackPhase" }
+unpacking source archive /nix/store/k61m3nqrijp5zz3w8jf2c9bk0ix32q68-source
+source root is source
+Running phase: patchPhase
+@nix { "action": "setPhase", "phase": "patchPhase" }
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
+Running phase: configurePhase
+@nix { "action": "setPhase", "phase": "configurePhase" }
+cmake flags: -DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF -DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF -DCMAKE_EXPORT_NO_PACKAGE_REGISTRY=ON -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_LOCALEDIR=/nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/locale -DCMAKE_INSTALL_LIBEXECDIR=/nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/libexec -DCMAKE_INSTALL_LIBDIR=/nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/lib -DCMAKE_INSTALL_DOCDIR=/nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/doc/bonaire_engine -DCMAKE_INSTALL_INFODIR=/nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/info -DCMAKE_INSTALL_MANDIR=/nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/man -DCMAKE_INSTALL_INCLUDEDIR=/nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/include -DCMAKE_INSTALL_SBINDIR=/nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/sbin -DCMAKE_INSTALL_BINDIR=/nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/bin -DCMAKE_INSTALL_NAME_DIR=/nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/lib -DCMAKE_STRIP=/nix/store/cn1drziywixrw4x47hv3wxrz0pgjyrmb-x86_64-unknown-linux-musl-gcc-wrapper-15.3.0/bin/x86_64-unknown-linux-musl-strip -DCMAKE_RANLIB=/nix/store/cn1drziywixrw4x47hv3wxrz0pgjyrmb-x86_64-unknown-linux-musl-gcc-wrapper-15.3.0/bin/x86_64-unknown-linux-musl-ranlib -DCMAKE_AR=/nix/store/cn1drziywixrw4x47hv3wxrz0pgjyrmb-x86_64-unknown-linux-musl-gcc-wrapper-15.3.0/bin/x86_64-unknown-linux-musl-ar -DCMAKE_C_COMPILER=x86_64-unknown-linux-musl-gcc -DCMAKE_CXX_COMPILER=x86_64-unknown-linux-musl-g++ -DCMAKE_INSTALL_PREFIX=/nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0 -DBONAIRE_JAGUAR=ON -DBUILD_TESTING=ON -DBONAIRE_ENGINE_COMMIT=a3a4b3b25dec0d3c18a1cd49a17d09f3de179d59 -DBUILD_SHARED_LIBS:BOOL=OFF -DCMAKE_SKIP_INSTALL_RPATH=On -DCMAKE_SYSTEM_NAME=Linux -DCMAKE_SYSTEM_PROCESSOR=x86_64 -DCMAKE_HOST_SYSTEM_NAME=Linux -DCMAKE_HOST_SYSTEM_PROCESSOR=x86_64 -DCMAKE_CROSSCOMPILING_EMULATOR=env -DCMAKE_LINK_SEARCH_START_STATIC=ON
+-- The C compiler identification is GNU 15.3.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /nix/store/cn1drziywixrw4x47hv3wxrz0pgjyrmb-x86_64-unknown-linux-musl-gcc-wrapper-15.3.0/bin/x86_64-unknown-linux-musl-gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Found PkgConfig: /nix/store/7fx93fz9c809w8yjxb0934zw6xcjis58-pkg-config-wrapper-0.29.2/bin/pkg-config (found version "0.29.2")
+-- Checking for module 'libdrm_amdgpu'
+--   Found libdrm_amdgpu, version 2.4.125
+-- Checking for module 'libdrm'
+--   Found libdrm, version 2.4.125
+-- Found Python3: /nix/store/b5bpi6zfajzzrwwpgba2q6li3nnya4bs-python3-3.14.7/bin/python3.14 (found version "3.14.7") found components: Interpreter
+-- Configuring done (0.3s)
+-- Generating done (0.0s)
+[33mCMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_EXPORT_NO_PACKAGE_REGISTRY
+    CMAKE_INSTALL_BINDIR
+    CMAKE_INSTALL_DOCDIR
+    CMAKE_INSTALL_INCLUDEDIR
+    CMAKE_INSTALL_INFODIR
+    CMAKE_INSTALL_LIBDIR
+    CMAKE_INSTALL_LIBEXECDIR
+    CMAKE_INSTALL_LOCALEDIR
+    CMAKE_INSTALL_MANDIR
+    CMAKE_INSTALL_SBINDIR
+
+[0m
+-- Build files have been written to: /build/source/build
+cmake: enabled parallel building
+cmake: enabled parallel installing
+Running phase: buildPhase
+@nix { "action": "setPhase", "phase": "buildPhase" }
+build flags: -j8 SHELL=/nix/store/9ipfvwnqp1q8ijnmi5sxvlx9r8w34lw3-bash-5.3p15/bin/bash
+[  1%] [32mBuilding C object CMakeFiles/bonaire_hash.dir/common/hash.c.o[0m
+[  5%] [32mBuilding C object device/CMakeFiles/bonaire_device.dir/drm.c.o[0m
+[  5%] [32mBuilding C object device/CMakeFiles/bonaire_device.dir/pm4.c.o[0m
+[  7%] [32mBuilding C object device/CMakeFiles/bonaire_device.dir/runtime.c.o[0m
+[  8%] [32mBuilding C object governor/CMakeFiles/bonaire_governor.dir/governor.c.o[0m
+[ 10%] [1m[32mLinking C static library libbonaire_hash.a[0m
+[ 10%] Built target bonaire_hash
+[ 12%] [32mBuilding C object diag/CMakeFiles/bonaire_pkrn.dir/pkrn.c.o[0m
+[ 14%] [32mBuilding C object CMakeFiles/hash_test.dir/common/test_hash.c.o[0m
+[ 16%] [1m[32mLinking C static library libbonaire_governor.a[0m
+[ 16%] Built target bonaire_governor
+[ 17%] [1m[32mLinking C executable hash_test[0m
+[ 19%] [32mBuilding C object governor/CMakeFiles/bonaire-governor.dir/main.c.o[0m
+[ 21%] [32mBuilding C object governor/CMakeFiles/governor_test.dir/test_governor.c.o[0m
+[ 21%] Built target hash_test
+[ 23%] [1m[32mLinking C executable governor_test[0m
+[ 25%] [1m[32mLinking C static library libbonaire_pkrn.a[0m
+[ 26%] [1m[32mLinking C executable bonaire-governor[0m
+[ 26%] Built target bonaire_pkrn
+[ 28%] [32mBuilding C object diag/CMakeFiles/pkrn_test.dir/test_pkrn.c.o[0m
+[ 30%] [1m[32mLinking C static library libbonaire_device.a[0m
+[ 30%] Built target governor_test
+[ 30%] Built target bonaire-governor
+[ 30%] Built target bonaire_device
+[ 32%] [1m[32mLinking C executable pkrn_test[0m
+[ 33%] [32mBuilding C object device/CMakeFiles/bonaire_mock.dir/mock.c.o[0m
+[ 35%] [32mBuilding C object engines/common/CMakeFiles/bonaire_engine_common.dir/load.c.o[0m
+[ 37%] [32mBuilding C object engines/common/CMakeFiles/bonaire_engine_common.dir/stream.c.o[0m
+[ 39%] [32mBuilding C object engines/common/CMakeFiles/bonaire_engine_common.dir/visibility.c.o[0m
+[ 41%] [32mBuilding C object engines/common/CMakeFiles/bonaire_engine_common.dir/engine.c.o[0m
+[ 41%] Built target pkrn_test
+[ 42%] [1m[32mLinking C static library libbonaire_mock.a[0m
+[ 42%] Built target bonaire_mock
+[ 44%] [32mBuilding C object device/CMakeFiles/device_span_test.dir/tests/test_spans.c.o[0m
+[ 46%] [32mBuilding C object diag/CMakeFiles/bonaire-diag.dir/selftest.c.o[0m
+[ 51%] [32mBuilding C object diag/CMakeFiles/capacity_preflight_test.dir/test_capacity.c.o[0m
+[ 51%] [32mBuilding C object diag/CMakeFiles/capacity_preflight_test.dir/probes.c.o[0m
+[ 51%] [32mBuilding C object diag/CMakeFiles/bonaire-diag.dir/main.c.o[0m
+[ 53%] [32mBuilding C object device/CMakeFiles/device_test.dir/tests/test_device.c.o[0m
+[ 55%] [32mBuilding C object diag/CMakeFiles/bonaire-diag.dir/probes.c.o[0m
+[ 57%] [1m[32mLinking C executable device_span_test[0m
+[ 57%] Built target device_span_test
+[ 58%] [1m[32mLinking C executable device_test[0m
+[ 58%] Built target device_test
+[ 60%] [1m[32mLinking C static library libbonaire_engine_common.a[0m
+[ 60%] Built target bonaire_engine_common
+[ 62%] [32mBuilding C object engines/common/CMakeFiles/engine_load_test.dir/tests/test_load.c.o[0m
+[ 64%] [32mBuilding C object engines/qwen35/CMakeFiles/bonaire_qwen35.dir/control.c.o[0m
+[ 67%] [32mBuilding C object engines/common/CMakeFiles/engine_visibility_test.dir/tests/test_visibility.c.o[0m
+[ 67%] [32mBuilding C object engines/qwen35/CMakeFiles/bonaire_qwen35.dir/plan.c.o[0m
+[ 69%] [32mBuilding C object engines/qwen35/CMakeFiles/bonaire_qwen35.dir/package.c.o[0m
+[ 71%] [32mBuilding C object engines/common/CMakeFiles/engine_common_test.dir/tests/test_engine.c.o[0m
+[ 73%] [1m[32mLinking C executable capacity_preflight_test[0m
+[ 73%] Built target capacity_preflight_test
+[ 75%] [1m[32mLinking C executable engine_load_test[0m
+[ 76%] [32mBuilding C object engines/qwen35/CMakeFiles/bonaire_qwen35.dir/tuning.c.o[0m
+[ 78%] [1m[32mLinking C executable engine_visibility_test[0m
+[ 80%] [32mBuilding C object engines/qwen35/CMakeFiles/bonaire_qwen35.dir/prompt.c.o[0m
+[ 82%] [1m[32mLinking C executable bonaire-diag[0m
+[ 82%] Built target engine_load_test
+[ 82%] Built target engine_visibility_test
+[ 82%] Built target bonaire-diag
+[ 83%] [1m[32mLinking C executable engine_common_test[0m
+[ 83%] Built target engine_common_test
+[ 85%] [1m[32mLinking C static library libbonaire_qwen35.a[0m
+[ 85%] Built target bonaire_qwen35
+[ 87%] [32mBuilding C object engines/qwen35/CMakeFiles/qwen35_plan_test.dir/tests/test_plan.c.o[0m
+[ 89%] [32mBuilding C object engines/qwen35/CMakeFiles/qwen35_package_test.dir/tests/test_package.c.o[0m
+[ 91%] [32mBuilding C object engines/qwen35/CMakeFiles/qwen35_tuning_test.dir/tests/test_tuning_reader.c.o[0m
+[ 92%] [32mBuilding C object engines/qwen35/CMakeFiles/qwen35_schedule_test.dir/tests/test_schedule.c.o[0m
+[ 94%] [1m[32mLinking C executable qwen35_plan_test[0m
+[ 96%] [1m[32mLinking C executable qwen35_tuning_test[0m
+[ 98%] [1m[32mLinking C executable qwen35_package_test[0m
+[ 98%] Built target qwen35_plan_test
+[ 98%] Built target qwen35_tuning_test
+[ 98%] Built target qwen35_package_test
+[100%] [1m[32mLinking C executable qwen35_schedule_test[0m
+[100%] Built target qwen35_schedule_test
+Running phase: checkPhase
+@nix { "action": "setPhase", "phase": "checkPhase" }
+Test project /build/source/build
+      Start  1: hash_known_vectors
+      Start  2: diagnostic_results_contract
+      Start  3: governor_policy_and_lease
+      Start  4: device_mock_and_pm4
+      Start  5: device_contiguous_va_spans
+      Start  6: engine_bindings_governor_and_state
+      Start  7: engine_bounded_load
+      Start  8: engine_weight_visibility_adapter
+ 1/14 Test  #3: governor_policy_and_lease .............   Passed    0.00 sec
+ 2/14 Test  #4: device_mock_and_pm4 ...................   Passed    0.00 sec
+      Start  9: qwen35_donor_schedule
+      Start 10: qwen35_control_allocation_plan
+ 3/14 Test  #1: hash_known_vectors ....................   Passed    0.00 sec
+      Start 11: qwen35_control_load_failure_cleanup
+ 4/14 Test  #7: engine_bounded_load ...................   Passed    0.00 sec
+ 5/14 Test  #8: engine_weight_visibility_adapter ......   Passed    0.00 sec
+ 6/14 Test  #6: engine_bindings_governor_and_state ....   Passed    0.00 sec
+      Start 12: qwen35_tuning_fixture
+      Start 13: capacity_headroom_before_allocation
+      Start 14: control_bundle_loader
+ 7/14 Test #10: qwen35_control_allocation_plan ........   Passed    0.00 sec
+ 8/14 Test #12: qwen35_tuning_fixture .................   Passed    0.00 sec
+ 9/14 Test #13: capacity_headroom_before_allocation ...   Passed    0.00 sec
+10/14 Test #11: qwen35_control_load_failure_cleanup ...   Passed    0.00 sec
+11/14 Test #14: control_bundle_loader .................   Passed    0.00 sec
+12/14 Test  #9: qwen35_donor_schedule .................   Passed    0.05 sec
+13/14 Test  #2: diagnostic_results_contract ...........   Passed    0.17 sec
+14/14 Test  #5: device_contiguous_va_spans ............   Passed    0.17 sec
+
+[0;32m100% tests passed[0;0m, 0 tests failed[0;0m out of 14
+
+Total Test time (real) =   0.18 sec
+Running phase: installPhase
+@nix { "action": "setPhase", "phase": "installPhase" }
+Test project /build/source/build
+      Start  5: device_contiguous_va_spans
+      Start  2: diagnostic_results_contract
+      Start  9: qwen35_donor_schedule
+      Start  1: hash_known_vectors
+      Start 14: control_bundle_loader
+      Start 11: qwen35_control_load_failure_cleanup
+      Start  6: engine_bindings_governor_and_state
+      Start  3: governor_policy_and_lease
+ 1/14 Test  #1: hash_known_vectors ....................   Passed    0.00 sec
+ 2/14 Test  #6: engine_bindings_governor_and_state ....   Passed    0.00 sec
+      Start  4: device_mock_and_pm4
+      Start  7: engine_bounded_load
+ 3/14 Test  #4: device_mock_and_pm4 ...................   Passed    0.00 sec
+      Start 10: qwen35_control_allocation_plan
+ 4/14 Test #11: qwen35_control_load_failure_cleanup ...   Passed    0.00 sec
+      Start  8: engine_weight_visibility_adapter
+ 5/14 Test #14: control_bundle_loader .................   Passed    0.01 sec
+      Start 12: qwen35_tuning_fixture
+ 6/14 Test #10: qwen35_control_allocation_plan ........   Passed    0.00 sec
+      Start 13: capacity_headroom_before_allocation
+ 7/14 Test  #7: engine_bounded_load ...................   Passed    0.00 sec
+ 8/14 Test  #8: engine_weight_visibility_adapter ......   Passed    0.00 sec
+ 9/14 Test #12: qwen35_tuning_fixture .................   Passed    0.00 sec
+10/14 Test  #3: governor_policy_and_lease .............   Passed    0.01 sec
+11/14 Test #13: capacity_headroom_before_allocation ...   Passed    0.00 sec
+12/14 Test  #9: qwen35_donor_schedule .................   Passed    0.05 sec
+13/14 Test  #5: device_contiguous_va_spans ............   Passed    0.18 sec
+14/14 Test  #2: diagnostic_results_contract ...........   Passed    0.20 sec
+
+[0;32m100% tests passed[0;0m, 0 tests failed[0;0m out of 14
+
+Total Test time (real) =   0.20 sec
+install flags: -j8 SHELL=/nix/store/9ipfvwnqp1q8ijnmi5sxvlx9r8w34lw3-bash-5.3p15/bin/bash install
+[  7%] Built target bonaire_hash
+[ 10%] Built target bonaire_device
+[ 14%] Built target bonaire_governor
+[ 17%] Built target hash_test
+[ 21%] Built target bonaire_pkrn
+[ 28%] Built target bonaire-governor
+[ 28%] Built target governor_test
+[ 32%] Built target bonaire_mock
+[ 41%] Built target bonaire_engine_common
+[ 44%] Built target device_test
+[ 48%] Built target device_span_test
+[ 53%] Built target capacity_preflight_test
+[ 62%] Built target pkrn_test
+[ 64%] Built target bonaire-diag
+[ 67%] Built target engine_visibility_test
+[ 71%] Built target engine_common_test
+[ 75%] Built target engine_load_test
+[ 85%] Built target bonaire_qwen35
+[ 89%] Built target qwen35_tuning_test
+[ 92%] Built target qwen35_package_test
+[ 96%] Built target qwen35_schedule_test
+[100%] Built target qwen35_plan_test
+[36mInstall the project...[0m
+-- Install configuration: "Release"
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/bin/bonaire-governor
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/bin/bonaire-diag
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/garlic-control/kernels.bin
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/README.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/NOTICE
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/LICENSE
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/pins.json
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/licenses
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/licenses/musl-1.2.6.txt
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/licenses/libdrm-2.4.125.txt
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/licenses/static-notices.json
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/STATUS.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/ADAPTATION-COVERAGE.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/gates.json
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/EXTENSIONS.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/PACKAGES.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/recovery
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/recovery/fresh-clone-831f25a
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/recovery/fresh-clone-831f25a/inputs.json
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/recovery/fresh-clone-831f25a/diagnostic-lab-manifest.json
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/recovery/fresh-clone-831f25a/ctest.log
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/recovery/fresh-clone-831f25a/receipt.json
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/recovery/nix-checks.json
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/recovery/dependencies.json
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/recovery/runtime-test.json
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/recovery/nix-offline-checks.log
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/recovery/nix-static-checks.log
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research/BONSAI-ADAPTATION.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research/FLEET.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research/D3-FLASH.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research/RELEASE-RECOVERY.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research/handoff-afternoon.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research/THEORETICAL-LIMITS.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research/AUDIO-ROSTER.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research/INTEGRATION.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research/STRIXFLERP-NOTE.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research/RESEARCH.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research/PARALLEL-LINUX.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research/LINUX-SESSION-SCOPE.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research/LIMITS-EVIDENCE.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research/LINUX-GPU.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research/BONSAI-REPO-CONTRACT.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research/UNIFIED-RUNTIME.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research/publication-audit.json
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research/VULKAN-AND-DRM.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research/DIRECT-DRM.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research/BONAIRE-PRINT.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research/METHODOLOGY.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research/SPEECH-THROUGHPUT.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research/PLATFORM.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research/README.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research/PS4-COMMUNITY.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research/ROSTER.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research/GEMMA.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research/AUDIO.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research/snapshot-manifest.json
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research/GUFO-PLUGIN-DONOR.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research/MEMORY.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research/psx-lineage.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research/SUPPORT-RECONCILIATION.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research/SPECIALISTS.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research/GUFO-PS4-SCOPE.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research/GEMMA-MULTIMODAL.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research/QWEN3-AUDIO.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research/STRIX-LAB.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research/GARLIC.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research/AFTERNOON.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research/bonsai-feasibility
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research/bonsai-feasibility/03-GARLIC-FORKS-COMMUNITY.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research/bonsai-feasibility/06-LINUX-MEMORY-PATH.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research/bonsai-feasibility/10-CAPACITY-PLATFORM-ENVELOPE.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research/bonsai-feasibility/00-FEASIBILITY.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research/bonsai-feasibility/02-GARLIC-9B-FORMAT-LEDGER.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research/bonsai-feasibility/07-THERMAL-SUSTAINED.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research/bonsai-feasibility/artifacts
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research/bonsai-feasibility/artifacts/ledger.py
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research/bonsai-feasibility/artifacts/k11
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research/bonsai-feasibility/artifacts/k11/tern.s
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research/bonsai-feasibility/artifacts/k11/maple.s
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research/bonsai-feasibility/artifacts/k11/tern.cl
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research/bonsai-feasibility/artifacts/k11/count2.py
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research/bonsai-feasibility/01-GARLIC-9B-EXECUTION.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research/bonsai-feasibility/04-BONSAI-REFERENCE.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research/bonsai-feasibility/05-TERNARY-KERNELS-GCN.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research/bonsai-feasibility/11-EXECUTION-PERFORMANCE.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research/FASTFLOW-DONOR.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research/COMMUNITY-DONORS.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research/MODELS.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research/TEXT-THROUGHPUT.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/research/ORBIS-DEPENDENCIES.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/operations
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/operations/research-refresh-2026-12-04.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/operations/original-2013-arrival.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/operations/original-2013-prepared-image.json
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/RECOVERY.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/docs/GUFO-AUTOMATION.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/qualification/run-cards
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/qualification/run-cards/linux-preview.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/qualification/run-cards/host-preview.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/qualification/run-cards/original-2013-headless.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/qualification/run-cards/orbis-control.md
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/qualification/templates
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/qualification/templates/original-2013-unit.json
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/qualification/prompts
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/qualification/prompts/garlic-control
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/qualification/prompts/garlic-control/short.u32
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/qualification/prompts/garlic-control/manifest.json
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/qualification/prompts/garlic-control/4k.u32
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/qualification/prompts/garlic-control/16k.u32
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/qualification/gates.json
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/garlic-control/manifest.json
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/diagnostic/kernels.bin
+-- Installing: /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/share/bonaire/diagnostic/manifest.json
+{
+  "schema_version": 1,
+  "gate": "Jaguar-host-ISA",
+  "provenance": "lab-static-audit",
+  "binaries": [
+    {
+      "binary": "/nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/bin/bonaire-diag",
+      "decoded_instructions": 47078,
+      "forbidden": [],
+      "passed": true
+    },
+    {
+      "binary": "/nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/bin/bonaire-governor",
+      "decoded_instructions": 14635,
+      "forbidden": [],
+      "passed": true
+    }
+  ],
+  "passed": true
+}
+[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m
+----------------------------------------------------------------------
+Ran 6 tests in 0.478s
+
+[32mOK[0m
+Running phase: fixupPhase
+@nix { "action": "setPhase", "phase": "fixupPhase" }
+checking for references to /build/ in /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0...
+patchelf: cannot find section '.dynamic'. The input file is most likely statically linked
+patchelf: cannot find section '.dynamic'. The input file is most likely statically linked
+patching script interpreter paths in /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0
+stripping (with command x86_64-unknown-linux-musl-strip and flags -S -p) in /nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/bin

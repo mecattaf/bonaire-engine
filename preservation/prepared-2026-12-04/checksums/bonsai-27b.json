@@ -1,0 +1,113 @@
+{
+  "format": "BONAIRE-PREPARED-PUBLICATION-CHECKSUMS-1",
+  "engine_revision": "9c667c96a9fbf13275fc22b2788da8ceb5cc6767",
+  "repository": "mecattaf/Ternary-Bonsai-2.5-27B-Bonaire-Prepared",
+  "files": {
+    "README.md": {
+      "bytes": 3763,
+      "sha256": "825e9ecaa681b066dfe3d9268440cffb893e818e09169ac7d20e6761c7f3f68d"
+    },
+    "bonsai-2.5-27b-pq2/LICENSE.model.txt": {
+      "bytes": 10174,
+      "sha256": "69849221bfb90053de2134ef5e6d540287b4b98062326492f1f96f5da685524b"
+    },
+    "bonsai-2.5-27b-pq2/NOTICE.model.txt": {
+      "bytes": 665,
+      "sha256": "b0b9b627d531fbd3d9d39946ffa61dd386d94878dac8f809daacb8c1d6227196"
+    },
+    "bonsai-2.5-27b-pq2/README.md": {
+      "bytes": 2528,
+      "sha256": "7ab65804686c971842144a9fa0f758eec99a1c2889619ba899b4b4468a0cf494"
+    },
+    "bonsai-2.5-27b-pq2/SOURCE_MODEL_CARD.md": {
+      "bytes": 35887,
+      "sha256": "85d142d04266850043e5d27bcf692e49c83f5ababa9b62b55500e690737162b3"
+    },
+    "bonsai-2.5-27b-pq2/manifest.json": {
+      "bytes": 2355,
+      "sha256": "473d088f960ce4b000d0f24c307fd6d98ed721742f958a8db5336f450dde6503"
+    },
+    "bonsai-2.5-27b-pq2/publication-files.json": {
+      "bytes": 1232,
+      "sha256": "9f32cbe61e12edef673e34a9f7505e1dddbde69ca13dd5ecc3edb8552fd73d4e"
+    },
+    "bonsai-2.5-27b-pq2/source-documents.json": {
+      "bytes": 1296,
+      "sha256": "800227d0364de1183bacdb7a17ec36aaa418f187e8876c464616ff2f8cc28b5c"
+    },
+    "bonsai-2.5-27b-pq2/source.header.bin": {
+      "bytes": 11120992,
+      "sha256": "329a068d23a7be40aca403d75a8ae15ae71c34b2cef0030138b8ccfb7bf1d776"
+    },
+    "bonsai-2.5-27b-pq2/source.padding.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "bonsai-2.5-27b-pq2/verification.json": {
+      "bytes": 2390,
+      "sha256": "3864ec898f1b87ff1099b624de7f86e55eb57e42dbbef30af573d730476f83b0"
+    },
+    "bonsai-2.5-27b-pq2/weights.bin": {
+      "bytes": 7242240000,
+      "sha256": "5e944bdebc10906550eeee8196e3b6b3a3d0ea00bd3f47c0893b72549b0c72e5"
+    },
+    "bonsai-2.5-27b-pq2/weights.index.json": {
+      "bytes": 443476,
+      "sha256": "271f1b4a04b978670eaf7613bb2b39e035227be7153fca5d1caf953e6203d3d7"
+    },
+    "bonsai-2.5-27b-ptq/LICENSE.model.txt": {
+      "bytes": 10174,
+      "sha256": "69849221bfb90053de2134ef5e6d540287b4b98062326492f1f96f5da685524b"
+    },
+    "bonsai-2.5-27b-ptq/NOTICE.model.txt": {
+      "bytes": 665,
+      "sha256": "b0b9b627d531fbd3d9d39946ffa61dd386d94878dac8f809daacb8c1d6227196"
+    },
+    "bonsai-2.5-27b-ptq/README.md": {
+      "bytes": 2529,
+      "sha256": "270e843a10810fb5de9aaa05b396214cfe3f61f56129151774fd4da5801aa242"
+    },
+    "bonsai-2.5-27b-ptq/SOURCE_MODEL_CARD.md": {
+      "bytes": 35887,
+      "sha256": "85d142d04266850043e5d27bcf692e49c83f5ababa9b62b55500e690737162b3"
+    },
+    "bonsai-2.5-27b-ptq/manifest.json": {
+      "bytes": 2358,
+      "sha256": "60794eaa3189049dc83a46e0e17103ea935542d6263a2f9bc0916064d0f5d35b"
+    },
+    "bonsai-2.5-27b-ptq/publication-files.json": {
+      "bytes": 1233,
+      "sha256": "da8716efa6b0e57f1944adb58ee973694eb9727e4039fa801732ab8eee2d6b8e"
+    },
+    "bonsai-2.5-27b-ptq/source-documents.json": {
+      "bytes": 1296,
+      "sha256": "800227d0364de1183bacdb7a17ec36aaa418f187e8876c464616ff2f8cc28b5c"
+    },
+    "bonsai-2.5-27b-ptq/source.header.bin": {
+      "bytes": 11120992,
+      "sha256": "8e7e84c6dddd30fbf4517170228e3cc12fbf9f5d97663e77d73cc6dc141c0751"
+    },
+    "bonsai-2.5-27b-ptq/source.padding.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "bonsai-2.5-27b-ptq/verification.json": {
+      "bytes": 2393,
+      "sha256": "df49f546d6783c7567d1851e234d3cfa702d418da89c935110249b2e2e281296"
+    },
+    "bonsai-2.5-27b-ptq/weights.bin": {
+      "bytes": 5982720000,
+      "sha256": "c4684bc15108788bcab13c8b5bcd761d2f440be6307809a64e2828b1e3a27284"
+    },
+    "bonsai-2.5-27b-ptq/weights.index.json": {
+      "bytes": 18318893,
+      "sha256": "10160d172ec29debd96bb59b0c5362fff466f2e8937660ba0ae7a00e3ff6f2be"
+    },
+    "engine-source.json": {
+      "bytes": 1297,
+      "sha256": "1aa88093cb1a3e31d45a49f7e185631166be44c70c0ef196c63955a8cd6bf24d"
+    }
+  },
+  "inference_supported": false,
+  "console_qualified": false
+}

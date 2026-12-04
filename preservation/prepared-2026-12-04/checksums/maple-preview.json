@@ -1,0 +1,61 @@
+{
+  "format": "BONAIRE-PREPARED-PUBLICATION-CHECKSUMS-1",
+  "engine_revision": "9c667c96a9fbf13275fc22b2788da8ceb5cc6767",
+  "repository": "mecattaf/Maple-Preview-Bonaire-Prepared",
+  "files": {
+    "README.md": {
+      "bytes": 3558,
+      "sha256": "530452a90d5df4670e5f8ad39c7643fb86d63be1be40d99b47a5cb04f23c5df4"
+    },
+    "engine-source.json": {
+      "bytes": 1297,
+      "sha256": "1aa88093cb1a3e31d45a49f7e185631166be44c70c0ef196c63955a8cd6bf24d"
+    },
+    "maple-preview-tq1/LICENSE.model.txt": {
+      "bytes": 1066,
+      "sha256": "5055f030043b8b06b00be5508f5f6c0b78e00b1ef26170e463eb77869231ee76"
+    },
+    "maple-preview-tq1/README.md": {
+      "bytes": 2505,
+      "sha256": "b8a013bed99e9af73c4def5d55452ba14dd2df0370864043ff873a92a1c54b42"
+    },
+    "maple-preview-tq1/SOURCE_MODEL_CARD.md": {
+      "bytes": 2359,
+      "sha256": "8ea357b2d3eb15a961e1ac5aee434254e5e7e0a902324be5cb41c8f010be6806"
+    },
+    "maple-preview-tq1/manifest.json": {
+      "bytes": 2346,
+      "sha256": "08d9372ad38a7e9596b0a209886f2d3d65a440590ce322aeb0710db4fce14f08"
+    },
+    "maple-preview-tq1/publication-files.json": {
+      "bytes": 1085,
+      "sha256": "53bca2bb61c0255760055ba7120240a0bbdbab499a5faba15b29908485bbeb74"
+    },
+    "maple-preview-tq1/source-documents.json": {
+      "bytes": 836,
+      "sha256": "d0bf160b5324ad3d2b9330994103a3d531874e06af849d7a1b13d5acf6c2f1fc"
+    },
+    "maple-preview-tq1/source.header.bin": {
+      "bytes": 5951008,
+      "sha256": "d93a72ad2fbbc09b0bd6733713be374cb9594b07989679b3272037e4937f4bc3"
+    },
+    "maple-preview-tq1/source.padding.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "maple-preview-tq1/verification.json": {
+      "bytes": 2381,
+      "sha256": "bce32b48b0e7b594ef1299607b7fc6eb56ea86538d27d2dd86b570776ed2aa55"
+    },
+    "maple-preview-tq1/weights.bin": {
+      "bytes": 4978065408,
+      "sha256": "acadb81fadd46bf9e1ac7ef3c905a4f1ab0f7d6d50d86fe6bd54de8e16461576"
+    },
+    "maple-preview-tq1/weights.index.json": {
+      "bytes": 155544,
+      "sha256": "d7396c96c15893cc7b43e82be615ee5e16616c25b0696cb6e58db6d1adb10866"
+    }
+  },
+  "inference_supported": false,
+  "console_qualified": false
+}

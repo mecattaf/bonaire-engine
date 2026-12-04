@@ -1,7 +1,7 @@
 {
   "format": "BONAIRE-PREPARED-PUBLICATION-PLAN-1",
   "recorded_utc": "2026-12-04T12:02:34.612513+00:00",
-  "status": "source-pinned-awaiting-publication",
+  "status": "five-licensed-families-published-restoration-in-progress",
   "target": "ps4-original-2013-liverpool-gfx704",
   "engine_source": {
     "repository": "https://github.com/mecattaf/bonaire-engine",
@@ -36,7 +36,7 @@
         "ternary-bonsai-2-2b-pq2"
       ],
       "model_license": "apache-2.0",
-      "publication_state": "source-pinned-ready-to-stage",
+      "publication_state": "published-awaiting-independent-restoration",
       "staging_directory": "/tmp/bonaire-publication-dec04/bonsai-2b",
       "card": "cards/bonsai-2b.md",
       "upload_argv": [
@@ -50,7 +50,8 @@
         "--no-private",
         "--commit-message",
         "Publish exact reversible Bonaire prepared weights; inference disabled"
-      ]
+      ],
+      "published_revision": "5b553614eaf042f714d513da700b440c466b1fbf"
     },
     {
       "family": "bonsai-9b",
@@ -61,7 +62,7 @@
         "ternary-bonsai-2-9b-pq2"
       ],
       "model_license": "apache-2.0",
-      "publication_state": "source-pinned-ready-to-stage",
+      "publication_state": "published-awaiting-independent-restoration",
       "staging_directory": "/tmp/bonaire-publication-dec04/bonsai-9b",
       "card": "cards/bonsai-9b.md",
       "upload_argv": [
@@ -75,7 +76,8 @@
         "--no-private",
         "--commit-message",
         "Publish exact reversible Bonaire prepared weights; inference disabled"
-      ]
+      ],
+      "published_revision": "5f31c08a368869c27c6bc1bf6c06a298d5658a16"
     },
     {
       "family": "bonsai-27b",
@@ -86,7 +88,7 @@
         "bonsai-2.5-27b-pq2"
       ],
       "model_license": "apache-2.0",
-      "publication_state": "source-pinned-ready-to-stage",
+      "publication_state": "published-awaiting-independent-restoration",
       "staging_directory": "/tmp/bonaire-publication-dec04/bonsai-27b",
       "card": "cards/bonsai-27b.md",
       "upload_argv": [
@@ -100,7 +102,8 @@
         "--no-private",
         "--commit-message",
         "Publish exact reversible Bonaire prepared weights; inference disabled"
-      ]
+      ],
+      "published_revision": "bbc07159537906584b2612565ec026a251f627e6"
     },
     {
       "family": "maple-preview",
@@ -110,7 +113,7 @@
         "maple-preview-tq1"
       ],
       "model_license": "mit",
-      "publication_state": "source-pinned-ready-to-stage",
+      "publication_state": "published-awaiting-independent-restoration",
       "staging_directory": "/tmp/bonaire-publication-dec04/maple-preview",
       "card": "cards/maple-preview.md",
       "upload_argv": [
@@ -124,7 +127,8 @@
         "--no-private",
         "--commit-message",
         "Publish exact reversible Bonaire prepared weights; inference disabled"
-      ]
+      ],
+      "published_revision": "7842bb588c2670dc75b6ef3ad6b22935919084a6"
     },
     {
       "family": "qwen3-06b",
@@ -134,7 +138,7 @@
         "qwen3-0.6b-q8"
       ],
       "model_license": "apache-2.0",
-      "publication_state": "source-pinned-ready-to-stage",
+      "publication_state": "published-awaiting-independent-restoration",
       "staging_directory": "/tmp/bonaire-publication-dec04/qwen3-06b",
       "card": "cards/qwen3-06b.md",
       "upload_argv": [
@@ -148,7 +152,8 @@
         "--no-private",
         "--commit-message",
         "Publish exact reversible Bonaire prepared weights; inference disabled"
-      ]
+      ],
+      "published_revision": "6e44047720c1f058fbde11bcbbc633b5e518b50c"
     },
     {
       "family": "ornith-9b",
@@ -204,5 +209,13 @@
     "Record precisely which files were re-downloaded; never infer complete remote restoration from successful upload"
   ],
   "no_external_writes_performed_by_this_audit": true,
-  "source_payload_directory_status": "All nine final v4 receipts frozen in the exact published engine revision"
+  "source_payload_directory_status": "All nine final v4 receipts frozen in the exact published engine revision",
+  "execution": {
+    "performed_by": "mecattaf",
+    "client_version": "1.10.2",
+    "credentials_remained_on": "NAS",
+    "native_upload_folder_single_commit": true,
+    "existing_previews_modified": false,
+    "ornith_weight_publication_held": true
+  }
 }

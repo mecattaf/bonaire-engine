@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "tag": "lab-preview-original-2013-2026-12-04",
+  "engine_revision": "a3a4b3b25dec0d3c18a1cd49a17d09f3de179d59",
+  "target": "ps4-original-2013-liverpool-gfx704",
+  "archive": {
+    "file": "bonaire-console-a3a4b3b25dec.tar.zst",
+    "sha256": "bb48c9d06c8df34201070c908f32c06e6ac8ad0eccae13b6844a31a547a1c786",
+    "bytes": 1681445
+  },
+  "embedded_source_sha256": "a0cdadf41dec08b708a7643eeaabba75fa37cc5a5930669d787a60a20403f8da",
+  "archive_manifest_entries_verified": 107,
+  "operator_document_links_checked": true,
+  "identity_verification": "runtime-test + restricted QEMU; mock only",
+  "host_tests": {
+    "ctest": 14,
+    "restricted_qemu_integration": 6,
+    "offline_cases_run": 128,
+    "offline_cases_skipped": 1,
+    "skip_reason": "Private namespace integration is opt-in in Nix sandbox; actual runtime-test used independently for drop identity and hosted CI"
+  },
+  "jaguar_isa_audit": {
+    "schema_version": 1,
+    "gate": "Jaguar-host-ISA",
+    "provenance": "lab-static-audit",
+    "binaries": [
+      {
+        "binary": "/nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/bin/bonaire-diag",
+        "decoded_instructions": 47078,
+        "forbidden": [],
+        "passed": true
+      },
+      {
+        "binary": "/nix/store/zhhwikr84y86m8888q4ya2fqrb0rs0gr-bonaire-engine-static-x86_64-unknown-linux-musl-0.1.0/bin/bonaire-governor",
+        "decoded_instructions": 14635,
+        "forbidden": [],
+        "passed": true
+      }
+    ],
+    "passed": true
+  },
+  "binary_sha256": {
+    "bonaire-diag": "614ff349491180fabd126a190fb01ab7ac022997b4a9295b9d06a706e6aa7c3d",
+    "bonaire-governor": "44c7544c07c8893b77683ce24d935ef845c652d06d26043f4236c51309af6d82"
+  },
+  "static_linkage_verified": true,
+  "contains_weights": false,
+  "inference_supported": false,
+  "console_qualified": false,
+  "ready_for_c1": false,
+  "source_qualification": "Build, packaging and host evidence only; console gates A1-A5 remain open",
+  "download_url": "https://github.com/mecattaf/bonaire-engine/releases/download/lab-preview-original-2013-2026-12-04/bonaire-console-a3a4b3b25dec.tar.zst"
+}

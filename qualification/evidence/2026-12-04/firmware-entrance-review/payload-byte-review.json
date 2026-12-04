@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "scope": "read-only-payload-identity-and-wrapper-bytes",
+  "payloads_executed": false,
+  "ps4_qualified": false,
+  "protocol_sha256": "5636091128daf47e10bfc58652ca362ca6a93b8dadd8133067587138b5d54583",
+  "files": {
+    "WebKitty-linux-128mb.elf": {
+      "sha256": "d5d4c06b05c7bcb6d278a1f7138ab4744b04593116809fe19e789e9d31825d9a",
+      "bytes": 530104,
+      "is_elf": true,
+      "relevant_printable_strings": [
+        "/data/linux/boot/bootargs.txt",
+        "/data/linux/boot/bzImage",
+        "/data/linux/boot/initramfs.cpio.gz",
+        "/data/linux/boot/vram.txt",
+        "/mnt/usb0/bootargs.txt",
+        "/mnt/usb0/bzImage",
+        "/mnt/usb0/initramfs.cpio.gz",
+        "/mnt/usb0/vram.txt",
+        "/mnt/usb1/bootargs.txt",
+        "/mnt/usb1/bzImage",
+        "/mnt/usb1/initramfs.cpio.gz",
+        "/mnt/usb1/vram.txt",
+        "/user/system/boot/bootargs.txt",
+        "/user/system/boot/bzImage",
+        "/user/system/boot/initramfs.cpio.gz",
+        "/user/system/boot/vram.txt",
+        "Failed to load file: bzImage",
+        "Failed to load file: initramfs.cpio.gz"
+      ]
+    },
+    "WebKitty-linux-2048mb.elf": {
+      "sha256": "9cd6d5958f12c15618aee76cd6458b78348378e4ae5fb2e1651306fe69ba0eda",
+      "bytes": 530104,
+      "is_elf": true,
+      "relevant_printable_strings": [
+        "/data/linux/boot/bootargs.txt",
+        "/data/linux/boot/bzImage",
+        "/data/linux/boot/initramfs.cpio.gz",
+        "/data/linux/boot/vram.txt",
+        "/mnt/usb0/bootargs.txt",
+        "/mnt/usb0/bzImage",
+        "/mnt/usb0/initramfs.cpio.gz",
+        "/mnt/usb0/vram.txt",
+        "/mnt/usb1/bootargs.txt",
+        "/mnt/usb1/bzImage",
+        "/mnt/usb1/initramfs.cpio.gz",
+        "/mnt/usb1/vram.txt",
+        "/user/system/boot/bootargs.txt",
+        "/user/system/boot/bzImage",
+        "/user/system/boot/initramfs.cpio.gz",
+        "/user/system/boot/vram.txt",
+        "Failed to load file: bzImage",
+        "Failed to load file: initramfs.cpio.gz"
+      ]
+    },
+    "multiboot-beta9-linux-2048mb-14.02.bin": {
+      "sha256": "a2d752ce4102667257c746ccaebcc409a159ba2d4b545185033a0735b6c60f03",
+      "bytes": 538048,
+      "is_elf": false,
+      "relevant_printable_strings": [
+        "/data/linux/boot/bootargs.txt",
+        "/data/linux/boot/bzImage",
+        "/data/linux/boot/initramfs.cpio.gz",
+        "/data/linux/boot/vram.txt",
+        "/mnt/usb0/bootargs.txt",
+        "/mnt/usb0/bzImage",
+        "/mnt/usb0/initramfs.cpio.gz",
+        "/mnt/usb0/vram.txt",
+        "/mnt/usb1/bootargs.txt",
+        "/mnt/usb1/bzImage",
+        "/mnt/usb1/initramfs.cpio.gz",
+        "/mnt/usb1/vram.txt",
+        "/user/system/boot/bootargs.txt",
+        "/user/system/boot/bzImage",
+        "/user/system/boot/initramfs.cpio.gz",
+        "/user/system/boot/vram.txt",
+        "Failed to load file: bzImage",
+        "Failed to load file: initramfs.cpio.gz"
+      ]
+    }
+  },
+  "multiboot_normal_wrapper_inner_loader": {
+    "wrapper_file_offset": 16384,
+    "webkitty_elf_file_offset": 4096,
+    "bytes": 521664,
+    "byte_exact": true,
+    "sha256": "218332cbabf493a8d3e99b458763ceb9eca7c7cee8914862fcab3641f322107c"
+  },
+  "limit": "Printable strings and byte identity do not prove execution or a NixOS/WebKitty hardware combination"
+}

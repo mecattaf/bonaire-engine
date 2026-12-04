@@ -1,0 +1,152 @@
+{
+  "format": "BONAIRE-PUBLIC-RECOVERY-AUDIT-1",
+  "recorded_utc": "2026-12-04T13:25:37.315587+00:00",
+  "source": {
+    "repository": "https://github.com/mecattaf/bonaire-engine",
+    "revision": "9c667c96a9fbf13275fc22b2788da8ceb5cc6767",
+    "tree_digest": "sha256:c3d722e0dff453207f774c3b3f765ca18fdd91a2508fa95ad94d3913bc9c9c18",
+    "public_archive_downloaded": true,
+    "public_archive_url": "https://github.com/mecattaf/bonaire-engine/archive/9c667c96a9fbf13275fc22b2788da8ceb5cc6767.tar.gz",
+    "observed_archive_bytes": 2120732,
+    "observed_archive_sha256": "b7e112c23a5f5302aee481467f04efdeab9343f491e314c60bc208bc748837f9",
+    "public_tree_digest_verified": true
+  },
+  "families": [
+    {
+      "family": "bonsai-2b",
+      "repository": "mecattaf/Ternary-Bonsai-2-2B-Bonaire-Prepared",
+      "revision": "5b553614eaf042f714d513da700b440c466b1fbf",
+      "all_file_hashes_pass": true,
+      "full_inverse_reconstruction_pass": true,
+      "file_count": 28,
+      "downloaded_bytes": 946913707,
+      "server_created_files": [
+        ".gitattributes"
+      ],
+      "source_reconstructions": [
+        {
+          "package": "ternary-bonsai-2-2b-pq2",
+          "bytes": 517312992,
+          "sha256": "d5f01a4ecaf49239653308ee732ad1a0c5f802c0ddb997549fc7b694c8b45928",
+          "byte_exact": true
+        },
+        {
+          "package": "ternary-bonsai-2-2b-ptq",
+          "bytes": 429183456,
+          "sha256": "36061ad406df8a4903a6db005be350c50fabfaf717f9ef0acf4b76adcd9929fa",
+          "byte_exact": true
+        }
+      ],
+      "audit_receipt": "public-hf/bonsai-2b/audit.json",
+      "inverse_receipt": "public-hf/bonsai-2b/public-reconstruction.json"
+    },
+    {
+      "family": "bonsai-9b",
+      "repository": "mecattaf/Ternary-Bonsai-2-9B-Bonaire-Prepared",
+      "revision": "5f31c08a368869c27c6bc1bf6c06a298d5658a16",
+      "all_file_hashes_pass": true,
+      "full_inverse_reconstruction_pass": true,
+      "file_count": 28,
+      "downloaded_bytes": 4421713108,
+      "server_created_files": [
+        ".gitattributes"
+      ],
+      "source_reconstructions": [
+        {
+          "package": "ternary-bonsai-2-9b-pq2",
+          "bytes": 2416851840,
+          "sha256": "7a89ab48f5038c704480f60781f9b8d4035351f5f6beb7d11fad80001fde23f9",
+          "byte_exact": true
+        },
+        {
+          "package": "ternary-bonsai-2-9b-ptq",
+          "bytes": 1997486976,
+          "sha256": "3561df7ac7d26a71ffa991ac2db740b10841c3a350aa2676ccd3ff5d428b4e8b",
+          "byte_exact": true
+        }
+      ],
+      "audit_receipt": "public-hf/bonsai-9b/audit.json",
+      "inverse_receipt": "public-hf/bonsai-9b/public-reconstruction.json"
+    },
+    {
+      "family": "bonsai-27b",
+      "repository": "mecattaf/Ternary-Bonsai-2.5-27B-Bonaire-Prepared",
+      "revision": "bbc07159537906584b2612565ec026a251f627e6",
+      "all_file_hashes_pass": true,
+      "full_inverse_reconstruction_pass": true,
+      "file_count": 28,
+      "downloaded_bytes": 13266088388,
+      "server_created_files": [
+        ".gitattributes"
+      ],
+      "source_reconstructions": [
+        {
+          "package": "bonsai-2.5-27b-pq2",
+          "bytes": 7253354848,
+          "sha256": "103a11c94324029d8bae3f8152f30bba414730064cfb77438f8589db72e1aa85",
+          "byte_exact": true
+        },
+        {
+          "package": "bonsai-2.5-27b-ptq",
+          "bytes": 5993834848,
+          "sha256": "929560ec9d37cf3cadd4b00cc87b51c570082a628dd830b4692dc0b2ed18dbbe",
+          "byte_exact": true
+        }
+      ],
+      "audit_receipt": "public-hf/bonsai-27b/audit.json",
+      "inverse_receipt": "public-hf/bonsai-27b/public-reconstruction.json"
+    },
+    {
+      "family": "maple-preview",
+      "repository": "mecattaf/Maple-Preview-Bonaire-Prepared",
+      "revision": "7842bb588c2670dc75b6ef3ad6b22935919084a6",
+      "all_file_hashes_pass": true,
+      "full_inverse_reconstruction_pass": true,
+      "file_count": 15,
+      "downloaded_bytes": 4984193162,
+      "server_created_files": [
+        ".gitattributes"
+      ],
+      "source_reconstructions": [
+        {
+          "package": "maple-preview-tq1",
+          "bytes": 4984016416,
+          "sha256": "54016e4d543bd688829e67103fc85b8396db94b7f8eb3f81fa95884e44393872",
+          "byte_exact": true
+        }
+      ],
+      "audit_receipt": "public-hf/maple-preview/audit.json",
+      "inverse_receipt": "public-hf/maple-preview/public-reconstruction.json"
+    },
+    {
+      "family": "qwen3-06b",
+      "repository": "mecattaf/Qwen3-0.6B-Bonaire-Prepared",
+      "revision": "6e44047720c1f058fbde11bcbbc633b5e518b50c",
+      "all_file_hashes_pass": true,
+      "full_inverse_reconstruction_pass": true,
+      "file_count": 15,
+      "downloaded_bytes": 639642568,
+      "server_created_files": [
+        ".gitattributes"
+      ],
+      "source_reconstructions": [
+        {
+          "package": "qwen3-0.6b-q8",
+          "bytes": 639446688,
+          "sha256": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031",
+          "byte_exact": true
+        }
+      ],
+      "audit_receipt": "public-hf/qwen3-06b/audit.json",
+      "inverse_receipt": "public-hf/qwen3-06b/public-reconstruction.json"
+    }
+  ],
+  "family_count": 5,
+  "variant_count": 8,
+  "file_count": 114,
+  "downloaded_bytes": 24258550933,
+  "all_pass": true,
+  "qualification_scope": "Full credential-free public-file recovery and rerun of pinned C3 inverse verifier; no console, inference, thermal or fan qualification",
+  "inference_supported": false,
+  "console_qualified": false
+}

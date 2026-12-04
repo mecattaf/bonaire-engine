@@ -1,7 +1,7 @@
 {
   "format": "BONAIRE-PREPARED-PUBLICATION-PLAN-1",
   "recorded_utc": "2026-12-04T12:02:34.612513+00:00",
-  "status": "five-licensed-families-published-restoration-in-progress",
+  "status": "five-licensed-families-published-and-fully-restored",
   "target": "ps4-original-2013-liverpool-gfx704",
   "engine_source": {
     "repository": "https://github.com/mecattaf/bonaire-engine",
@@ -36,7 +36,7 @@
         "ternary-bonsai-2-2b-pq2"
       ],
       "model_license": "apache-2.0",
-      "publication_state": "published-awaiting-independent-restoration",
+      "publication_state": "published-and-independently-restored",
       "staging_directory": "/tmp/bonaire-publication-dec04/bonsai-2b",
       "card": "cards/bonsai-2b.md",
       "upload_argv": [
@@ -62,7 +62,7 @@
         "ternary-bonsai-2-9b-pq2"
       ],
       "model_license": "apache-2.0",
-      "publication_state": "published-awaiting-independent-restoration",
+      "publication_state": "published-and-independently-restored",
       "staging_directory": "/tmp/bonaire-publication-dec04/bonsai-9b",
       "card": "cards/bonsai-9b.md",
       "upload_argv": [
@@ -88,7 +88,7 @@
         "bonsai-2.5-27b-pq2"
       ],
       "model_license": "apache-2.0",
-      "publication_state": "published-awaiting-independent-restoration",
+      "publication_state": "published-and-independently-restored",
       "staging_directory": "/tmp/bonaire-publication-dec04/bonsai-27b",
       "card": "cards/bonsai-27b.md",
       "upload_argv": [
@@ -113,7 +113,7 @@
         "maple-preview-tq1"
       ],
       "model_license": "mit",
-      "publication_state": "published-awaiting-independent-restoration",
+      "publication_state": "published-and-independently-restored",
       "staging_directory": "/tmp/bonaire-publication-dec04/maple-preview",
       "card": "cards/maple-preview.md",
       "upload_argv": [
@@ -138,7 +138,7 @@
         "qwen3-0.6b-q8"
       ],
       "model_license": "apache-2.0",
-      "publication_state": "published-awaiting-independent-restoration",
+      "publication_state": "published-and-independently-restored",
       "staging_directory": "/tmp/bonaire-publication-dec04/qwen3-06b",
       "card": "cards/qwen3-06b.md",
       "upload_argv": [
@@ -208,7 +208,6 @@
     "Download and independently hash artifacts at the exact revision on compute as feasible; distinguish metadata verification from full re-download",
     "Record precisely which files were re-downloaded; never infer complete remote restoration from successful upload"
   ],
-  "no_external_writes_performed_by_this_audit": true,
   "source_payload_directory_status": "All nine final v4 receipts frozen in the exact published engine revision",
   "execution": {
     "performed_by": "mecattaf",
@@ -217,5 +216,6 @@
     "native_upload_folder_single_commit": true,
     "existing_previews_modified": false,
     "ornith_weight_publication_held": true
-  }
+  },
+  "initial_draft_audit_performed_external_writes": false
 }

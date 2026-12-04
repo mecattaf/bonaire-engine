@@ -41,6 +41,15 @@ also pass; [run 47335419997](https://github.com/mecattaf/bonaire-engine/actions/
 records the source-binding checkpoint. Missing fan telemetry, expired leases
 and memory uncertainty refuse admission; none establishes physical cooling.
 
+Direct CLRX byte inspection now covers all 11 committed native bundles,
+including the unchanged 130-kernel control. Its 411,460 text bytes decode into
+84,780 instructions and reassemble exactly, with no FLAT, scratch or DS96/128
+policy violation. LLVM-encoded forbidden instructions and an unknown word
+are explicitly rejected. The pinned CPU-only CLRX package passes 30 upstream
+tests; the strict audit/parser passes seven tests. These are static ISA
+proofs, not shader numerical execution or physical qualification. See
+[the source-bound audit](qualification/evidence/2026-12-04/direct-isa/README.md).
+
 The universal NixOS image and guarded writer were rebuilt from dotfiles
 PR819 source `326941685e1fb58938da82341ca357afdb8fc2a7`. Its actual production
 kernel/initramfs/root pass the existing isolated generic-PC USB-root VM test.

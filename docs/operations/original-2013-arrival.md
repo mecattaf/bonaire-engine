@@ -30,7 +30,7 @@ Stop at the first missing gate rather than skipping it to reach the closet.
 | [1. Before power](#a1-identify-the-unit-before-power-and-network) | Read CUH/power label; inspect cord, vents and fan condition | Correct original unit and compatible supply recorded privately |
 | [2. At the TV](#a2-preserve-firmware-and-choose-its-actual-entrance) | Start offline; read System Information; follow actual button legends | Firmware preserved; exact supported HEN/Linux entrance selected |
 | [3. LAN path](#a3-establish-the-be550-path-without-exposing-orbis-to-updates) | Attach the identified Ethernet cable after its policy is ready | BE550 wired reservation; NAS path works; scoped Internet policy and real firewall prefix match |
-| [4. External Linux](#a4-boot-the-matched-external-linux-system-with-a-display) | Launch the verified native payload with matching USB boot set | Correct kernel/modules/root; screen-confirmed host fingerprint; two NAS SSH sessions |
+| [4. External Linux](#a4-boot-the-matched-external-linux-system-with-a-display) | Launch the verified native payload with matching USB boot set | Correct kernel/modules/root; screen-confirmed host fingerprint; two NAS SSH sessions; hashed diagnostic drop installed |
 | [5. Before removing TV](#a5-qualify-management-fan-observation-and-hdmi-independence) | Observe airflow; keep display/controller for recovery | H0–H2 preliminaries pass, then HDMI removal keeps SSH and telemetry alive |
 | [6. Move](#a6-move-only-after-a-clean-shutdown-and-complete-phase-a-at-the-shelf) | Clean shutdown; indicator fully off; relocate; attended launch at shelf | Same unit/key, new boot receipt; final-location HDMI-free check passes |
 | [7. Handoff](#phase-b-headless-qualification-and-operation) | Leave vents open and recovery equipment reachable | Phase A receipt complete; only the next bounded Phase B stage is admitted |
@@ -77,6 +77,14 @@ records their exact paths, sizes and checksums. The image is 9,920,577,536
 bytes, requiring a nominal 16 GB or larger USB. Its whole-file hash differs
 from the November image: use the new receipt. The writer's read-only image
 inspection passed; physical USB writing and console boot remain untested.
+The current image is built directly from the exact public Git revision and
+has SHA256 `1811866cfb9d40a49d0aa54977ebfe02924b2a76759d1bc68e4909807c38cf72`.
+Its NAS mirror is `/tmp/ps4-arrival-20261204/original-universal-326941.img`;
+the native guarded writer is `/tmp/ps4-arrival-20261204/writer/bin/ps4-usb`.
+Both boot images were copied to NAS and checked there with its read-only
+writer plan. The earlier path-staged image remains preserved separately:
+source revision/time metadata changes the root-image identity even when
+the kernel and boot files are unchanged. Do not mix their checksums.
 Before each later `nix build`, check Strix `/nix` free space and stop below
 25 GB. No NAS build fallback.
 That receipt also identifies the kernel/modules and FAT-root boot files,
@@ -92,6 +100,18 @@ Keep a second, known complete recovery boot set and its own checksum list.
 Never mix a kernel, initramfs or modules from different builds. The first
 root remains external USB; an internal filesystem-image install is a later
 storage change, not required for headless operation.
+
+If H0 later identifies the known Aeolia PHY interrupt storm, a complete
+[optional contingency](original-2013-aeolia-phy-candidate.json) is already
+built, with a matching kernel/module/root image. Its native polling option
+is **off** by default. [Draft PR 840](https://github.com/mecattaf/dotfiles/pull/840)
+contains the source, complete boot identities and generic-PC VM evidence.
+The NAS mirror is `/tmp/ps4-arrival-20261204/original-aeolia-phy-9676b7.img`.
+Keep the original boot set as recovery; select the entire candidate set,
+rehash any explicitly justified opt-in bootargs and repeat attended boot,
+link and thermal admission. A kernel copied into an older root is not the
+prepared contingency. The VM does not qualify Aeolia hardware or enable
+the polling option on a console.
 
 ### A1 Identify the unit before power and network
 
@@ -208,12 +228,20 @@ not boot, the multiboot original-console report supplies a separately
 qualified community baseline candidate; it is not permission to mix its
 initramfs into NixOS or overwrite the internal disk.
 
-Load the actual native format: GoldHEN PayLoader LaunchPad uses ELF;
-Payload Guest uses BIN. Renaming a file does not convert it. If using FTP,
+For the selected GoldHEN PayLoader LaunchPad route, use the bundle's genuine
+ELF. Payload Guest expects a genuine BIN; other GoldHEN payload menus have
+their own documented format contracts. Renaming a file does not convert it. If using FTP,
 transfer binaries in binary mode and verify full hashes. Do not send an
 empty TCP probe, HTTP request or `nc -z` to PayLoader port 9090; the prior
 boot record reports that killing the listener.
 [Pinned launch/format procedure](https://github.com/mecattaf/dotfiles/blob/326941685e1fb58938da82341ca357afdb8fc2a7/docs/ps4-dummy-install.md)
+
+The [source-level firmware entrance review](firmware-entrance-review.md)
+confirms explicit 14.02 support in the pinned loader and its external NixOS
+boot-file contract. Community multiboot is a separate complete baseline;
+its distro initramfs expects ext4/`ps4_root=`, while this image requires
+Btrfs/`root=LABEL=ps4-nixos`. Do not exchange those initramfs files. No
+source review substitutes for this unit's attended payload/Linux boot.
 
 Keep `bzImage`, `initramfs.cpio.gz`, first-line `bootargs.txt`, `vram.txt`,
 modules and checksum receipt together. NixOS `boot.kernelParams` does not
@@ -256,6 +284,97 @@ working initramfs from an incorrect monitor mode; one December 4 repair
 used explicit 1080p60 timing. The headless image needs no desktop. Do not
 restart a working session's compositor or user manager to chase a TV mode.
 [Original-console display report](https://github.com/blue0x1/ps4-multiboot/issues/30)
+
+#### Install the pinned diagnostic drop before H2
+
+Use the [original-console diagnostic preview](https://github.com/mecattaf/bonaire-engine/releases/tag/lab-preview-original-2013-2026-12-04),
+built from `a3a4b3b25dec0d3c18a1cd49a17d09f3de179d59`. Its archive
+`bonaire-console-a3a4b3b25dec.tar.zst` is 1,681,445 bytes with SHA256
+`bb48c9d06c8df34201070c908f32c06e6ac8ad0eccae13b6844a31a547a1c786`.
+It contains host tools, kernels, source and instructions, with no model
+weights or console qualification. This installation step supplements the
+immutable archive's embedded guide; it does not change that archived guide.
+
+Keep the PS4's WAN denial in place. Download on NAS, after the physical SSH
+fingerprint has been matched and its address/key pinned. Replace `UNIT`,
+`UTC` and `PS4_RESERVED_ADDRESS` from the private receipt. These are first
+installation commands: preserve any existing incoming/version directory
+and choose a new staging path rather than overwriting it.
+
+```sh
+set -eu
+mkdir -m 0700 /tmp/ps4-drop-UNIT-UTC
+cd /tmp/ps4-drop-UNIT-UTC
+gh release download lab-preview-original-2013-2026-12-04 \
+  --repo mecattaf/bonaire-engine --pattern bonaire-console-a3a4b3b25dec.tar.zst
+printf '%s  %s\n' 'bb48c9d06c8df34201070c908f32c06e6ac8ad0eccae13b6844a31a547a1c786' \
+  'bonaire-console-a3a4b3b25dec.tar.zst' | sha256sum --check --strict
+ssh -o StrictHostKeyChecking=yes tom@PS4_RESERVED_ADDRESS \
+  'mkdir -m 0700 /home/tom/bonaire-incoming-a3a4b3b25dec'
+scp -o StrictHostKeyChecking=yes bonaire-console-a3a4b3b25dec.tar.zst \
+  tom@PS4_RESERVED_ADDRESS:/home/tom/bonaire-incoming-a3a4b3b25dec/
+```
+
+In the attended PS4 SSH shell, verify the dependencies and transferred
+archive before extraction. The pinned image declares GNU tar 1.35, zstd
+1.5.7, coreutils and sudo; jq is in its focused system profile. Missing tools
+mean this installation is blocked until the image/dependency discrepancy
+is resolved, without disabling the firewall or building on the console.
+Inspect the listing: every member must remain under relative `bonaire/`,
+with no absolute/parent-traversing path or unexpected link.
+
+```sh
+set -eu
+command -v tar
+command -v zstd
+command -v sha256sum
+command -v sudo
+command -v jq
+cd /home/tom/bonaire-incoming-a3a4b3b25dec
+printf '%s  %s\n' 'bb48c9d06c8df34201070c908f32c06e6ac8ad0eccae13b6844a31a547a1c786' \
+  'bonaire-console-a3a4b3b25dec.tar.zst' | sha256sum --check --strict
+tar --zstd --list --file bonaire-console-a3a4b3b25dec.tar.zst
+```
+
+Extract into a fresh version directory. `mkdir` must fail if that version
+already exists; do not continue extraction over it. Root owns the extracted
+binaries, source and documentation. Require all **107** manifest entries
+to pass before executing a bundled tool, and check the recorded source:
+
+```sh
+set -eu
+sudo install -d -m 0755 /var/lib/bonaire-versions
+sudo mkdir -m 0755 /var/lib/bonaire-versions/a3a4b3b25dec
+sudo tar --zstd --extract \
+  --file /home/tom/bonaire-incoming-a3a4b3b25dec/bonaire-console-a3a4b3b25dec.tar.zst \
+  --directory /var/lib/bonaire-versions/a3a4b3b25dec \
+  --no-same-owner --no-same-permissions
+cd /var/lib/bonaire-versions/a3a4b3b25dec/bonaire
+test "$(wc -l < SHA256SUMS)" -eq 107
+sha256sum --check --strict SHA256SUMS
+jq -e '.engine_commit == "a3a4b3b25dec0d3c18a1cd49a17d09f3de179d59" and .ready_for_c1 == false' drop.json
+sudo install -d -m 0750 -o tom -g users \
+  qualification qualification/runs qualification/runs/ps4-dummy
+```
+
+For a first installation with `/var/lib/bonaire` absent, select this version
+with `sudo ln -sT /var/lib/bonaire-versions/a3a4b3b25dec/bonaire /var/lib/bonaire`.
+The command has no overwrite flag and fails if that path already exists,
+including a dangling symlink. Preserve an existing installation; use the
+new versioned prefix explicitly in every run-card command and lease path
+instead of accidentally running its older binaries. Keep producer and
+consumer on the same absolute lease path. Do not remove its stable lock file.
+
+Record a separate diagnostic-install entry in the private unit receipt:
+engine revision, selected prefix, archive SHA256 and the output of
+`sha256sum bin/bonaire-diag bin/bonaire-governor /home/tom/.local/bin/runtime-test`.
+Keep the boot-set source identity separate. Inspect
+`/home/tom/.local/bin/runtime-test --help` for the
+required `--allow-render` support, then run
+`/home/tom/.local/bin/runtime-test -- true` to prove its private namespace
+setup works before H2. A missing or failing wrapper blocks admission;
+there is no unwrapped fallback. Only qualification/result directories are
+writable by `tom`; never recursively chown the installation or source.
 
 ### A5 Qualify management, fan observation and HDMI independence
 

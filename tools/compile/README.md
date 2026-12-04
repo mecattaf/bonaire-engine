@@ -50,6 +50,15 @@ arbitrary byte streams, and LLVM 21.1.8 does not disassemble GFX7. Source
 review, independent numerical references and the original console's device
 qualification remain separate requirements.
 
+The optional pinned `#clrx` package now supplies a native Bonaire disassembler
+and assembler. `audit_bundle.py` requires complete byte-checked disassembly,
+entry boundaries, the same instruction bans and exact reassembly. All 11
+current bundles, including the unchanged canonical control, pass this static
+inspection; LLVM-encoded forbidden instructions and unknown data are rejected.
+[The direct audit](../../qualification/evidence/2026-12-04/direct-isa/README.md)
+records source/tool hashes, raw proofs, independent controls and reproduction.
+This separate byte audit does not promote source rebuilds or console gates.
+
 ## Retained control and new builds
 
 The canonical Garlic control is harvested immutable data. Its source rebuild

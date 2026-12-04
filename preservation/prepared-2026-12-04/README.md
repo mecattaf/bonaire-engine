@@ -13,6 +13,14 @@ licence decisions. All eight published variants came from final v4 artifacts
 whose tool closure matches published engine commit
 `9c667c96a9fbf13275fc22b2788da8ceb5cc6767`. Independent public restoration is
 recorded separately; upload completion alone does not establish recovery.
+That independent recovery is now complete: all 114 remote files across all
+eight variants (24,258,550,933 bytes) were downloaded without credentials,
+hashed. All eight variants passed the pinned inverse verifier: each original
+GGUF size/SHA reconstructs exactly. The total includes 109 uploaded files
+checked against staged SHA256/size identities and five Hub-created attributes
+files checked against immutable Git blob identities, with SHA256 retained. The public C3 source archive's tree digest also matches.
+[The recovery summary](public-recovery-summary.json) links the per-family
+raw receipts. None of these checks executes a model or qualifies a console.
 
 | Public family | Immutable revision |
 |---|---|

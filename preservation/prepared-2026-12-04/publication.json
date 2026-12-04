@@ -14,7 +14,13 @@
       "files_excluding_checksums": 26,
       "bytes_excluding_checksums": 946907757,
       "engine_revision": "9c667c96a9fbf13275fc22b2788da8ceb5cc6767",
-      "verification_scope": "Upload complete; independent public restoration pending"
+      "verification_scope": "All exact-revision remote files downloaded and SHA256-checked; pinned C3 inverse verifier reconstructs original GGUF exactly",
+      "full_public_restoration": true,
+      "inverse_reconstruction_pass": true,
+      "remote_files_downloaded": 28,
+      "remote_downloaded_bytes": 946913707,
+      "audit_receipt": "public-hf/bonsai-2b/audit.json",
+      "inverse_receipt": "public-hf/bonsai-2b/public-reconstruction.json"
     },
     {
       "family": "bonsai-9b",
@@ -28,7 +34,13 @@
       "files_excluding_checksums": 26,
       "bytes_excluding_checksums": 4421707153,
       "engine_revision": "9c667c96a9fbf13275fc22b2788da8ceb5cc6767",
-      "verification_scope": "Upload complete; independent public restoration pending"
+      "verification_scope": "All exact-revision remote files downloaded and SHA256-checked; pinned C3 inverse verifier reconstructs original GGUF exactly",
+      "full_public_restoration": true,
+      "inverse_reconstruction_pass": true,
+      "remote_files_downloaded": 28,
+      "remote_downloaded_bytes": 4421713108,
+      "audit_receipt": "public-hf/bonsai-9b/audit.json",
+      "inverse_receipt": "public-hf/bonsai-9b/public-reconstruction.json"
     },
     {
       "family": "bonsai-27b",
@@ -42,7 +54,13 @@
       "files_excluding_checksums": 26,
       "bytes_excluding_checksums": 13266082475,
       "engine_revision": "9c667c96a9fbf13275fc22b2788da8ceb5cc6767",
-      "verification_scope": "Upload complete; independent public restoration pending"
+      "verification_scope": "All exact-revision remote files downloaded and SHA256-checked; pinned C3 inverse verifier reconstructs original GGUF exactly",
+      "full_public_restoration": true,
+      "inverse_reconstruction_pass": true,
+      "remote_files_downloaded": 28,
+      "remote_downloaded_bytes": 13266088388,
+      "audit_receipt": "public-hf/bonsai-27b/audit.json",
+      "inverse_receipt": "public-hf/bonsai-27b/public-reconstruction.json"
     },
     {
       "family": "maple-preview",
@@ -56,7 +74,13 @@
       "files_excluding_checksums": 13,
       "bytes_excluding_checksums": 4984189393,
       "engine_revision": "9c667c96a9fbf13275fc22b2788da8ceb5cc6767",
-      "verification_scope": "Upload complete; independent public restoration pending"
+      "verification_scope": "All exact-revision remote files downloaded and SHA256-checked; pinned C3 inverse verifier reconstructs original GGUF exactly",
+      "full_public_restoration": true,
+      "inverse_reconstruction_pass": true,
+      "remote_files_downloaded": 15,
+      "remote_downloaded_bytes": 4984193162,
+      "audit_receipt": "public-hf/maple-preview/audit.json",
+      "inverse_receipt": "public-hf/maple-preview/public-reconstruction.json"
     },
     {
       "family": "qwen3-06b",
@@ -70,7 +94,13 @@
       "files_excluding_checksums": 13,
       "bytes_excluding_checksums": 639638846,
       "engine_revision": "9c667c96a9fbf13275fc22b2788da8ceb5cc6767",
-      "verification_scope": "Upload complete; independent public restoration pending"
+      "verification_scope": "All exact-revision remote files downloaded and SHA256-checked; pinned C3 inverse verifier reconstructs original GGUF exactly",
+      "full_public_restoration": true,
+      "inverse_reconstruction_pass": true,
+      "remote_files_downloaded": 15,
+      "remote_downloaded_bytes": 639642568,
+      "audit_receipt": "public-hf/qwen3-06b/audit.json",
+      "inverse_receipt": "public-hf/qwen3-06b/public-reconstruction.json"
     }
   ],
   "held_family": {
@@ -78,5 +108,12 @@
     "reason": "Standalone upstream licence material unavailable; no weight upload"
   },
   "inference_supported": false,
-  "console_qualified": false
+  "console_qualified": false,
+  "recovery_summary": {
+    "path": "preservation/prepared-2026-12-04/public-recovery-summary.json",
+    "sha256": "35ce27581736364a646d9fa1d9507ffb77d024111acd750c8a676ba5ef7178c3",
+    "file_count": 114,
+    "downloaded_bytes": 24258550933,
+    "all_pass": true
+  }
 }

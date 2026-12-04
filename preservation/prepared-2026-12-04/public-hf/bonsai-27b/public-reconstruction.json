@@ -1,0 +1,140 @@
+{
+  "format": "BONAIRE-PUBLIC-INVERSE-RECOVERY-1",
+  "family": "bonsai-27b",
+  "repository": "mecattaf/Ternary-Bonsai-2.5-27B-Bonaire-Prepared",
+  "revision": "bbc07159537906584b2612565ec026a251f627e6",
+  "engine_source_revision": "9c667c96a9fbf13275fc22b2788da8ceb5cc6767",
+  "verification_tool_sources": {
+    "packages/prepare_weights.py": "37b54f37b2871bd7f37bcfa4a0bf5a28bf23bb1c5aa4676cc8f05057ae84284f",
+    "packages/gguf_inventory.py": "5553b03b6e06877dfc1fdce654656a033cb416cc863f7a1427d9cd15750a6070",
+    "packages/build_package.py": "7a70aca5fb0efb9d9b7f8d1c9143a5eac45da364edb0913e207e85e7561db5b3",
+    "packages/build_descriptor.py": "09e7a40178dec4794677df5fee8ea5eca7b7455fef42aa6107de4417c4fbc045",
+    "engines/qwen35/conventions.py": "7a11eeeb7da82110068f898f97b7cc13658f42948fb5aaf51b41740860e5b309",
+    "tools/compile/pkrn.py": "3b99222b779d2273578f097c48723ceec48d82874bf77ba55b265edb9f8b2593",
+    "references/ptq_codec.py": "329f41c26ef206bd12020655c0d7aaebffeea8ecec149d2d10ebd6990f878a6f",
+    "references/maple_codec.py": "31abaa1b9c73e7b9143501c118e15dd839f91b204c9fe78d009eaf4d32db4755"
+  },
+  "recorded_utc": "2026-12-04T13:23:11Z",
+  "qualification_scope": "full public-file downloads and independent inverse reconstruction; no console, inference or GPU evidence",
+  "packages": [
+    {
+      "package": "bonsai-2.5-27b-pq2",
+      "receipt_matches_immutable_source": true,
+      "verification_source_closure_matches_preparation": true,
+      "receipt": {
+        "schema_version": 1,
+        "format": "BONAIRE-PREPARED-WEIGHTS-RECEIPT-1",
+        "artifact_format": "BONAIRE-PREPARED-WEIGHTS-1",
+        "package": "bonsai-2.5-27b-pq2",
+        "state": "prepared",
+        "status": "pass",
+        "contains_weights": true,
+        "inference_supported": false,
+        "manifest_sha256": "473d088f960ce4b000d0f24c307fd6d98ed721742f958a8db5336f450dde6503",
+        "source": {
+          "file": "Ternary-Bonsai-2.5-27B-PQ2_0.gguf",
+          "published_file_bytes": 7253354848,
+          "published_sha256": "103a11c94324029d8bae3f8152f30bba414730064cfb77438f8589db72e1aa85",
+          "repo": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+          "revision": "28a7093cc25bc151cc2b284c5570f12ce343fdcf"
+        },
+        "source_reconstruction": {
+          "bytes": 7253354848,
+          "sha256": "103a11c94324029d8bae3f8152f30bba414730064cfb77438f8589db72e1aa85",
+          "byte_exact": true
+        },
+        "source_whole_file_digest_verified": true,
+        "tensor_count": 851,
+        "files": {
+          "source.header.bin": {
+            "bytes": 11120992,
+            "sha256": "329a068d23a7be40aca403d75a8ae15ae71c34b2cef0030138b8ccfb7bf1d776"
+          },
+          "source.padding.bin": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "weights.bin": {
+            "bytes": 7242240000,
+            "sha256": "5e944bdebc10906550eeee8196e3b6b3a3d0ea00bd3f47c0893b72549b0c72e5"
+          },
+          "weights.index.json": {
+            "bytes": 443476,
+            "sha256": "271f1b4a04b978670eaf7613bb2b39e035227be7153fca5d1caf953e6203d3d7"
+          }
+        },
+        "tool_sources": {
+          "engines/qwen35/conventions.py": "7a11eeeb7da82110068f898f97b7cc13658f42948fb5aaf51b41740860e5b309",
+          "packages/build_descriptor.py": "09e7a40178dec4794677df5fee8ea5eca7b7455fef42aa6107de4417c4fbc045",
+          "packages/build_package.py": "7a70aca5fb0efb9d9b7f8d1c9143a5eac45da364edb0913e207e85e7561db5b3",
+          "packages/gguf_inventory.py": "5553b03b6e06877dfc1fdce654656a033cb416cc863f7a1427d9cd15750a6070",
+          "packages/prepare_weights.py": "37b54f37b2871bd7f37bcfa4a0bf5a28bf23bb1c5aa4676cc8f05057ae84284f",
+          "references/maple_codec.py": "31abaa1b9c73e7b9143501c118e15dd839f91b204c9fe78d009eaf4d32db4755",
+          "references/ptq_codec.py": "329f41c26ef206bd12020655c0d7aaebffeea8ecec149d2d10ebd6990f878a6f",
+          "tools/compile/pkrn.py": "3b99222b779d2273578f097c48723ceec48d82874bf77ba55b265edb9f8b2593"
+        },
+        "qualification": "offline-byte-reconstruction; no device or inference evidence"
+      }
+    },
+    {
+      "package": "bonsai-2.5-27b-ptq",
+      "receipt_matches_immutable_source": true,
+      "verification_source_closure_matches_preparation": true,
+      "receipt": {
+        "schema_version": 1,
+        "format": "BONAIRE-PREPARED-WEIGHTS-RECEIPT-1",
+        "artifact_format": "BONAIRE-PREPARED-WEIGHTS-1",
+        "package": "bonsai-2.5-27b-ptq",
+        "state": "prepared",
+        "status": "pass",
+        "contains_weights": true,
+        "inference_supported": false,
+        "manifest_sha256": "60794eaa3189049dc83a46e0e17103ea935542d6263a2f9bc0916064d0f5d35b",
+        "source": {
+          "file": "Ternary-Bonsai-2.5-27B-PTQ1_0.gguf",
+          "published_file_bytes": 5993834848,
+          "published_sha256": "929560ec9d37cf3cadd4b00cc87b51c570082a628dd830b4692dc0b2ed18dbbe",
+          "repo": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+          "revision": "28a7093cc25bc151cc2b284c5570f12ce343fdcf"
+        },
+        "source_reconstruction": {
+          "bytes": 5993834848,
+          "sha256": "929560ec9d37cf3cadd4b00cc87b51c570082a628dd830b4692dc0b2ed18dbbe",
+          "byte_exact": true
+        },
+        "source_whole_file_digest_verified": true,
+        "tensor_count": 851,
+        "files": {
+          "source.header.bin": {
+            "bytes": 11120992,
+            "sha256": "8e7e84c6dddd30fbf4517170228e3cc12fbf9f5d97663e77d73cc6dc141c0751"
+          },
+          "source.padding.bin": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "weights.bin": {
+            "bytes": 5982720000,
+            "sha256": "c4684bc15108788bcab13c8b5bcd761d2f440be6307809a64e2828b1e3a27284"
+          },
+          "weights.index.json": {
+            "bytes": 18318893,
+            "sha256": "10160d172ec29debd96bb59b0c5362fff466f2e8937660ba0ae7a00e3ff6f2be"
+          }
+        },
+        "tool_sources": {
+          "engines/qwen35/conventions.py": "7a11eeeb7da82110068f898f97b7cc13658f42948fb5aaf51b41740860e5b309",
+          "packages/build_descriptor.py": "09e7a40178dec4794677df5fee8ea5eca7b7455fef42aa6107de4417c4fbc045",
+          "packages/build_package.py": "7a70aca5fb0efb9d9b7f8d1c9143a5eac45da364edb0913e207e85e7561db5b3",
+          "packages/gguf_inventory.py": "5553b03b6e06877dfc1fdce654656a033cb416cc863f7a1427d9cd15750a6070",
+          "packages/prepare_weights.py": "37b54f37b2871bd7f37bcfa4a0bf5a28bf23bb1c5aa4676cc8f05057ae84284f",
+          "references/maple_codec.py": "31abaa1b9c73e7b9143501c118e15dd839f91b204c9fe78d009eaf4d32db4755",
+          "references/ptq_codec.py": "329f41c26ef206bd12020655c0d7aaebffeea8ecec149d2d10ebd6990f878a6f",
+          "tools/compile/pkrn.py": "3b99222b779d2273578f097c48723ceec48d82874bf77ba55b265edb9f8b2593"
+        },
+        "qualification": "offline-byte-reconstruction; no device or inference evidence"
+      }
+    }
+  ],
+  "all_pass": true
+}

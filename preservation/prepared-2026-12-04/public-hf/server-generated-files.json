@@ -1,0 +1,57 @@
+{
+  "format": "BONAIRE-PUBLIC-SERVER-FILES-1",
+  "file": ".gitattributes",
+  "files": [
+    {
+      "family": "bonsai-2b",
+      "revision": "5b553614eaf042f714d513da700b440c466b1fbf",
+      "bytes": 1519,
+      "sha256": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361",
+      "git_blob_sha1": "a6344aac8c09253b3b630fb776ae94478aa0275b",
+      "expected_git_blob_sha1": "a6344aac8c09253b3b630fb776ae94478aa0275b",
+      "size_matches": true,
+      "git_blob_matches": true
+    },
+    {
+      "family": "bonsai-9b",
+      "revision": "5f31c08a368869c27c6bc1bf6c06a298d5658a16",
+      "bytes": 1519,
+      "sha256": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361",
+      "git_blob_sha1": "a6344aac8c09253b3b630fb776ae94478aa0275b",
+      "expected_git_blob_sha1": "a6344aac8c09253b3b630fb776ae94478aa0275b",
+      "size_matches": true,
+      "git_blob_matches": true
+    },
+    {
+      "family": "bonsai-27b",
+      "revision": "bbc07159537906584b2612565ec026a251f627e6",
+      "bytes": 1593,
+      "sha256": "82be49a1797cf4ac11c921970abb30ab04d398073e6059a6a23b6a348526215d",
+      "git_blob_sha1": "4d042ff79832c4908129ad4c9d0ec577a2cfa7b5",
+      "expected_git_blob_sha1": "4d042ff79832c4908129ad4c9d0ec577a2cfa7b5",
+      "size_matches": true,
+      "git_blob_matches": true
+    },
+    {
+      "family": "maple-preview",
+      "revision": "7842bb588c2670dc75b6ef3ad6b22935919084a6",
+      "bytes": 1519,
+      "sha256": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361",
+      "git_blob_sha1": "a6344aac8c09253b3b630fb776ae94478aa0275b",
+      "expected_git_blob_sha1": "a6344aac8c09253b3b630fb776ae94478aa0275b",
+      "size_matches": true,
+      "git_blob_matches": true
+    },
+    {
+      "family": "qwen3-06b",
+      "revision": "6e44047720c1f058fbde11bcbbc633b5e518b50c",
+      "bytes": 1519,
+      "sha256": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361",
+      "git_blob_sha1": "a6344aac8c09253b3b630fb776ae94478aa0275b",
+      "expected_git_blob_sha1": "a6344aac8c09253b3b630fb776ae94478aa0275b",
+      "size_matches": true,
+      "git_blob_matches": true
+    }
+  ],
+  "all_pass": true
+}

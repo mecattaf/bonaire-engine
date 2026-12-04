@@ -18,8 +18,12 @@
       "ds_read_b128",
       "ds_write_b128"
     ],
-    "direct_binary_isa_reaudit_complete": false,
-    "isa_audit_scope": "New native source compilation is audited; canonical 130-kernel donor binary lacks byte-identical assembly provenance and still requires direct re-audit."
+    "direct_binary_isa_reaudit_complete": true,
+    "isa_audit_scope": "Exact canonical text decoded as Bonaire with complete byte and entry coverage, exact reassembly and zero forbidden instructions; no numerical or hardware qualification.",
+    "direct_isa_audit": {
+      "path": "qualification/evidence/2026-12-04/direct-isa/results/garlic-control/receipt.json",
+      "sha256": "29807d117f205c5fffcdc9bd24f5d7a05676dbc5ad410c2877070bba0eb5105e"
+    }
   },
   "R1": {
     "code_mismatches": 0,

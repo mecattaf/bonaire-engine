@@ -1,0 +1,311 @@
+{
+  "family": "bonsai-9b",
+  "repository": "mecattaf/Ternary-Bonsai-2-9B-Bonaire-Prepared",
+  "revision": "5f31c08a368869c27c6bc1bf6c06a298d5658a16",
+  "source_revision": "9c667c96a9fbf13275fc22b2788da8ceb5cc6767",
+  "mode": "full-independent-recovery",
+  "checks": {
+    "exact_revision": true,
+    "public": true,
+    "complete_file_listing": true,
+    "README.md_remote_size": true,
+    "engine-source.json_remote_size": true,
+    "ternary-bonsai-2-9b-pq2/LICENSE.model.txt_remote_size": true,
+    "ternary-bonsai-2-9b-pq2/NOTICE.model.txt_remote_size": true,
+    "ternary-bonsai-2-9b-pq2/README.md_remote_size": true,
+    "ternary-bonsai-2-9b-pq2/SOURCE_MODEL_CARD.md_remote_size": true,
+    "ternary-bonsai-2-9b-pq2/manifest.json_remote_size": true,
+    "ternary-bonsai-2-9b-pq2/publication-files.json_remote_size": true,
+    "ternary-bonsai-2-9b-pq2/source-documents.json_remote_size": true,
+    "ternary-bonsai-2-9b-pq2/source.header.bin_remote_size": true,
+    "ternary-bonsai-2-9b-pq2/source.padding.bin_remote_size": true,
+    "ternary-bonsai-2-9b-pq2/verification.json_remote_size": true,
+    "ternary-bonsai-2-9b-pq2/weights.bin_remote_size": true,
+    "ternary-bonsai-2-9b-pq2/weights.bin_remote_lfs_sha256": true,
+    "ternary-bonsai-2-9b-pq2/weights.index.json_remote_size": true,
+    "ternary-bonsai-2-9b-ptq/LICENSE.model.txt_remote_size": true,
+    "ternary-bonsai-2-9b-ptq/NOTICE.model.txt_remote_size": true,
+    "ternary-bonsai-2-9b-ptq/README.md_remote_size": true,
+    "ternary-bonsai-2-9b-ptq/SOURCE_MODEL_CARD.md_remote_size": true,
+    "ternary-bonsai-2-9b-ptq/manifest.json_remote_size": true,
+    "ternary-bonsai-2-9b-ptq/publication-files.json_remote_size": true,
+    "ternary-bonsai-2-9b-ptq/source-documents.json_remote_size": true,
+    "ternary-bonsai-2-9b-ptq/source.header.bin_remote_size": true,
+    "ternary-bonsai-2-9b-ptq/source.padding.bin_remote_size": true,
+    "ternary-bonsai-2-9b-ptq/verification.json_remote_size": true,
+    "ternary-bonsai-2-9b-ptq/weights.bin_remote_size": true,
+    "ternary-bonsai-2-9b-ptq/weights.bin_remote_lfs_sha256": true,
+    "ternary-bonsai-2-9b-ptq/weights.index.json_remote_size": true,
+    "checksums.json_remote_size": true,
+    "ternary-bonsai-2-9b-ptq/source.header.bin_download_identity": true,
+    "ternary-bonsai-2-9b-ptq/weights.index.json_download_identity": true,
+    "ternary-bonsai-2-9b-pq2/weights.index.json_download_identity": true,
+    "ternary-bonsai-2-9b-ptq/LICENSE.model.txt_download_identity": true,
+    "ternary-bonsai-2-9b-pq2/LICENSE.model.txt_download_identity": true,
+    "ternary-bonsai-2-9b-pq2/SOURCE_MODEL_CARD.md_download_identity": true,
+    "ternary-bonsai-2-9b-ptq/SOURCE_MODEL_CARD.md_download_identity": true,
+    "checksums.json_download_identity": true,
+    "README.md_download_identity": true,
+    "ternary-bonsai-2-9b-ptq/README.md_download_identity": true,
+    "ternary-bonsai-2-9b-pq2/README.md_download_identity": true,
+    "ternary-bonsai-2-9b-ptq/verification.json_download_identity": true,
+    "ternary-bonsai-2-9b-pq2/verification.json_download_identity": true,
+    "ternary-bonsai-2-9b-ptq/manifest.json_download_identity": true,
+    "ternary-bonsai-2-9b-pq2/manifest.json_download_identity": true,
+    "engine-source.json_download_identity": true,
+    "ternary-bonsai-2-9b-pq2/source-documents.json_download_identity": true,
+    "ternary-bonsai-2-9b-ptq/source-documents.json_download_identity": true,
+    "ternary-bonsai-2-9b-ptq/publication-files.json_download_identity": true,
+    "ternary-bonsai-2-9b-pq2/publication-files.json_download_identity": true,
+    "ternary-bonsai-2-9b-ptq/NOTICE.model.txt_download_identity": true,
+    "ternary-bonsai-2-9b-pq2/NOTICE.model.txt_download_identity": true,
+    "ternary-bonsai-2-9b-ptq/source.padding.bin_download_identity": true,
+    "ternary-bonsai-2-9b-pq2/source.padding.bin_download_identity": true,
+    "ternary-bonsai-2-9b-pq2/source.header.bin_download_identity": true,
+    "ternary-bonsai-2-9b-pq2/weights.bin_download_identity": true,
+    "ternary-bonsai-2-9b-ptq/weights.bin_download_identity": true,
+    "card_readiness": true,
+    "engine_source_revision": true,
+    "engine_tree_digest": true,
+    "readiness_false": true,
+    "checksum_file_entries_exact": true,
+    "ternary-bonsai-2-9b-pq2_receipt_exact": true,
+    "ternary-bonsai-2-9b-pq2_closure_exact": true,
+    "ternary-bonsai-2-9b-pq2_inference_false": true,
+    "ternary-bonsai-2-9b-ptq_receipt_exact": true,
+    "ternary-bonsai-2-9b-ptq_closure_exact": true,
+    "ternary-bonsai-2-9b-ptq_inference_false": true
+  },
+  "files": {
+    "ternary-bonsai-2-9b-pq2/weights.bin": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 2405818368,
+        "sha256": "ca033cfca013ba65d2ffb57109e2176152be9a8f817c994605d179cda3cca391"
+      },
+      "verification_scope": "independent-public-full-file-download"
+    },
+    "ternary-bonsai-2-9b-ptq/weights.bin": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 1986453504,
+        "sha256": "ea918726b794099d57011bd9e71dcda4b14709efb3cbc1a1e71d2db8729a7ff0"
+      },
+      "verification_scope": "independent-public-full-file-download"
+    },
+    "ternary-bonsai-2-9b-pq2/source.header.bin": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 11039616,
+        "sha256": "3d9ca73aab0317993b761902076f58b9b29e5ef4f39b98eef76d96d01d03fae4"
+      },
+      "verification_scope": "independent-public-full-file-download"
+    },
+    "ternary-bonsai-2-9b-ptq/source.header.bin": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 11039616,
+        "sha256": "d6071370d575b077b822fef89db38544e91110e6c43cd0f1d924f40bc3b150c9"
+      },
+      "verification_scope": "independent-public-full-file-download"
+    },
+    "ternary-bonsai-2-9b-ptq/weights.index.json": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 7067214,
+        "sha256": "b687eda9a2a0dae3c73fe72d19a5b5c0b9a271fa6a3213e6437501063a9619ea"
+      },
+      "verification_scope": "independent-public-full-file-download"
+    },
+    "ternary-bonsai-2-9b-pq2/weights.index.json": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 222474,
+        "sha256": "3efdf178882810855e1edecacfcaa59938bcd2dc6f93db1d01c5518ffce65542"
+      },
+      "verification_scope": "independent-public-full-file-download"
+    },
+    "ternary-bonsai-2-9b-ptq/LICENSE.model.txt": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 10174,
+        "sha256": "69849221bfb90053de2134ef5e6d540287b4b98062326492f1f96f5da685524b"
+      },
+      "verification_scope": "independent-public-full-file-download"
+    },
+    "ternary-bonsai-2-9b-pq2/LICENSE.model.txt": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 10174,
+        "sha256": "69849221bfb90053de2134ef5e6d540287b4b98062326492f1f96f5da685524b"
+      },
+      "verification_scope": "independent-public-full-file-download"
+    },
+    "ternary-bonsai-2-9b-pq2/SOURCE_MODEL_CARD.md": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 10160,
+        "sha256": "6493c7080c4bb5d12dd3418ccb148a8c9907909ebee3f77e2ba6fc9d5e84a5fb"
+      },
+      "verification_scope": "independent-public-full-file-download"
+    },
+    "ternary-bonsai-2-9b-ptq/SOURCE_MODEL_CARD.md": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 10160,
+        "sha256": "6493c7080c4bb5d12dd3418ccb148a8c9907909ebee3f77e2ba6fc9d5e84a5fb"
+      },
+      "verification_scope": "independent-public-full-file-download"
+    },
+    "checksums.json": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 4436,
+        "sha256": "c738f4d21298e70ef6b22a02eb0f3fd7bbad7b8430e79ece64eb99e9c3b66794"
+      },
+      "verification_scope": "independent-public-full-file-download"
+    },
+    "README.md": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 3640,
+        "sha256": "6c7e8059299ec13e0a52c01607c09a8800c03e525ec1fa56641222b113094b2d"
+      },
+      "verification_scope": "independent-public-full-file-download"
+    },
+    "ternary-bonsai-2-9b-ptq/README.md": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 2525,
+        "sha256": "0d0189c072ce3dcb28046991a3e828d9f868818e5cb545a4e1d36d7f6979bed1"
+      },
+      "verification_scope": "independent-public-full-file-download"
+    },
+    "ternary-bonsai-2-9b-pq2/README.md": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 2524,
+        "sha256": "8e88b5698600b723c2019e8fe69410f0d5b581358f51bc85fef3b26033e9b121"
+      },
+      "verification_scope": "independent-public-full-file-download"
+    },
+    "ternary-bonsai-2-9b-ptq/verification.json": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 2391,
+        "sha256": "32e88a6961c9207d43ca20ee991b4563d6f1cd1d3accc65ad9b9b35ad5f5e3a4"
+      },
+      "verification_scope": "independent-public-full-file-download"
+    },
+    "ternary-bonsai-2-9b-pq2/verification.json": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 2389,
+        "sha256": "c43b4f1bedec6d767797c00cc9b536f869bc407491c7aec08ccd340f840482dc"
+      },
+      "verification_scope": "independent-public-full-file-download"
+    },
+    "ternary-bonsai-2-9b-ptq/manifest.json": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 2356,
+        "sha256": "6792e4ac3702362e28d815cbdf1a9bf8e34e970a9caeda1918d8e63c20e55bf4"
+      },
+      "verification_scope": "independent-public-full-file-download"
+    },
+    "ternary-bonsai-2-9b-pq2/manifest.json": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 2354,
+        "sha256": "856f9fd988def00b62077891efcfd5e3b0c2791d7cba445cb36ad6cdceb4a3b8"
+      },
+      "verification_scope": "independent-public-full-file-download"
+    },
+    "engine-source.json": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 1297,
+        "sha256": "1aa88093cb1a3e31d45a49f7e185631166be44c70c0ef196c63955a8cd6bf24d"
+      },
+      "verification_scope": "independent-public-full-file-download"
+    },
+    "ternary-bonsai-2-9b-pq2/source-documents.json": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 1278,
+        "sha256": "62f5ce260829caacb2baa9f8aa9b18aecbd4b1f9d938c901fb16c543f45dd8cf"
+      },
+      "verification_scope": "independent-public-full-file-download"
+    },
+    "ternary-bonsai-2-9b-ptq/source-documents.json": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 1278,
+        "sha256": "62f5ce260829caacb2baa9f8aa9b18aecbd4b1f9d938c901fb16c543f45dd8cf"
+      },
+      "verification_scope": "independent-public-full-file-download"
+    },
+    "ternary-bonsai-2-9b-ptq/publication-files.json": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 1232,
+        "sha256": "55f74857fc9555cb7c36516a82949eea90d4cc70b85512fcef8601e570c95cf9"
+      },
+      "verification_scope": "independent-public-full-file-download"
+    },
+    "ternary-bonsai-2-9b-pq2/publication-files.json": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 1231,
+        "sha256": "78be605dc7bf552e2b2c8ab539615c295d7dd46dd525b44bca64f434e69d85e7"
+      },
+      "verification_scope": "independent-public-full-file-download"
+    },
+    "ternary-bonsai-2-9b-ptq/NOTICE.model.txt": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 599,
+        "sha256": "faeae3bdec6f2b0188734dcb7ddd06f60635625718ce30b0a6233370282776c6"
+      },
+      "verification_scope": "independent-public-full-file-download"
+    },
+    "ternary-bonsai-2-9b-pq2/NOTICE.model.txt": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 599,
+        "sha256": "faeae3bdec6f2b0188734dcb7ddd06f60635625718ce30b0a6233370282776c6"
+      },
+      "verification_scope": "independent-public-full-file-download"
+    },
+    "ternary-bonsai-2-9b-ptq/source.padding.bin": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "verification_scope": "independent-public-full-file-download"
+    },
+    "ternary-bonsai-2-9b-pq2/source.padding.bin": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "verification_scope": "independent-public-full-file-download"
+    },
+    ".gitattributes": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 1519,
+        "sha256": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361"
+      },
+      "verification_scope": "independent-public-full-file-download"
+    }
+  },
+  "server_created_files": [
+    ".gitattributes"
+  ],
+  "all_pass": true,
+  "downloaded_bytes": 4421713108,
+  "recorded_utc": "2026-12-04T12:57:12Z"
+}

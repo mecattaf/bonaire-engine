@@ -1,0 +1,192 @@
+{
+  "family": "qwen3-06b",
+  "repository": "mecattaf/Qwen3-0.6B-Bonaire-Prepared",
+  "revision": "6e44047720c1f058fbde11bcbbc633b5e518b50c",
+  "source_revision": "9c667c96a9fbf13275fc22b2788da8ceb5cc6767",
+  "mode": "full-independent-recovery",
+  "checks": {
+    "exact_revision": true,
+    "public": true,
+    "complete_file_listing": true,
+    "README.md_full_download_identity": true,
+    "README.md_remote_size": true,
+    "checksums.json_full_download_identity": true,
+    "checksums.json_remote_size": true,
+    "engine-source.json_full_download_identity": true,
+    "engine-source.json_remote_size": true,
+    "qwen3-0.6b-q8/LICENSE.model.txt_full_download_identity": true,
+    "qwen3-0.6b-q8/LICENSE.model.txt_remote_size": true,
+    "qwen3-0.6b-q8/README.md_full_download_identity": true,
+    "qwen3-0.6b-q8/README.md_remote_size": true,
+    "qwen3-0.6b-q8/SOURCE_MODEL_CARD.md_full_download_identity": true,
+    "qwen3-0.6b-q8/SOURCE_MODEL_CARD.md_remote_size": true,
+    "qwen3-0.6b-q8/manifest.json_full_download_identity": true,
+    "qwen3-0.6b-q8/manifest.json_remote_size": true,
+    "qwen3-0.6b-q8/publication-files.json_full_download_identity": true,
+    "qwen3-0.6b-q8/publication-files.json_remote_size": true,
+    "qwen3-0.6b-q8/source-documents.json_full_download_identity": true,
+    "qwen3-0.6b-q8/source-documents.json_remote_size": true,
+    "qwen3-0.6b-q8/source.header.bin_full_download_identity": true,
+    "qwen3-0.6b-q8/source.header.bin_remote_size": true,
+    "qwen3-0.6b-q8/source.padding.bin_full_download_identity": true,
+    "qwen3-0.6b-q8/source.padding.bin_remote_size": true,
+    "qwen3-0.6b-q8/verification.json_full_download_identity": true,
+    "qwen3-0.6b-q8/verification.json_remote_size": true,
+    "qwen3-0.6b-q8/weights.bin_full_download_identity": true,
+    "qwen3-0.6b-q8/weights.bin_remote_size": true,
+    "qwen3-0.6b-q8/weights.bin_remote_lfs_sha256": true,
+    "qwen3-0.6b-q8/weights.index.json_full_download_identity": true,
+    "qwen3-0.6b-q8/weights.index.json_remote_size": true,
+    "source_revision": true,
+    "source_tree_digest": true,
+    "readiness_false": true,
+    "card_readiness": true,
+    "checksums_exact": true,
+    "qwen3-0.6b-q8_receipt_exact": true,
+    "qwen3-0.6b-q8_source_closure": true,
+    "qwen3-0.6b-q8_inference_false": true
+  },
+  "files": {
+    ".gitattributes": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 1519,
+        "sha256": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361"
+      },
+      "verification_scope": "independent-public-full-file-download",
+      "transport": "independent public urllib full-file download"
+    },
+    "README.md": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 3295,
+        "sha256": "49de1b32a3eb2066563146785d7c4de2e9e6f90df645952e52e74be5ed5298fc"
+      },
+      "verification_scope": "independent-public-full-file-download",
+      "transport": "independent public urllib full-file download"
+    },
+    "checksums.json": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 2203,
+        "sha256": "097dce24a896e59e6d6267c2020fe7ecb54e4a6ae91bf0e6b9d803d564ed8532"
+      },
+      "verification_scope": "independent-public-full-file-download",
+      "transport": "independent public urllib full-file download"
+    },
+    "engine-source.json": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 1297,
+        "sha256": "1aa88093cb1a3e31d45a49f7e185631166be44c70c0ef196c63955a8cd6bf24d"
+      },
+      "verification_scope": "independent-public-full-file-download",
+      "transport": "independent public urllib full-file download"
+    },
+    "qwen3-0.6b-q8/LICENSE.model.txt": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 11544,
+        "sha256": "5de36594c10839788a8c589443a8ef9d8b8d17c65a1b5807206ae037fc36c6bd"
+      },
+      "verification_scope": "independent-public-full-file-download",
+      "transport": "independent public urllib full-file download"
+    },
+    "qwen3-0.6b-q8/README.md": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 2477,
+        "sha256": "3ad4251f7d8b4c9018f8ec845152d788e00d13abc19a1563d88adf8772c0582c"
+      },
+      "verification_scope": "independent-public-full-file-download",
+      "transport": "independent public urllib full-file download"
+    },
+    "qwen3-0.6b-q8/SOURCE_MODEL_CARD.md": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 6236,
+        "sha256": "44adabae2153c3a7bb741b86fbffd48736bc95118831935fdfc4d3cc1854f2f5"
+      },
+      "verification_scope": "independent-public-full-file-download",
+      "transport": "independent public urllib full-file download"
+    },
+    "qwen3-0.6b-q8/manifest.json": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 2318,
+        "sha256": "b1eb010b13d59f1860d1e8a7c53427764f3c51a13a0d9d9be92a035b5ce83f2a"
+      },
+      "verification_scope": "independent-public-full-file-download",
+      "transport": "independent public urllib full-file download"
+    },
+    "qwen3-0.6b-q8/publication-files.json": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 1059,
+        "sha256": "4a60738d5f482a02892ee204f587051f021a286641f54318449d3724ea01044a"
+      },
+      "verification_scope": "independent-public-full-file-download",
+      "transport": "independent public urllib full-file download"
+    },
+    "qwen3-0.6b-q8/source-documents.json": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 815,
+        "sha256": "294cf3964993eb376a4be1580e696f9ddf2f9c6316e7a801b731c71e422424dc"
+      },
+      "verification_scope": "independent-public-full-file-download",
+      "transport": "independent public urllib full-file download"
+    },
+    "qwen3-0.6b-q8/source.header.bin": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 5951136,
+        "sha256": "1f8a364a8f904368255bacc24fd2e2add508fb62f1efdedc56fa79e344065cbc"
+      },
+      "verification_scope": "independent-public-full-file-download",
+      "transport": "independent public urllib full-file download"
+    },
+    "qwen3-0.6b-q8/source.padding.bin": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "verification_scope": "independent-public-full-file-download",
+      "transport": "independent public urllib full-file download"
+    },
+    "qwen3-0.6b-q8/verification.json": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 2352,
+        "sha256": "19f9d622c50a619a6ea7c711abec86b38db713af8a6a0d8345128332ea763586"
+      },
+      "verification_scope": "independent-public-full-file-download",
+      "transport": "independent public urllib full-file download"
+    },
+    "qwen3-0.6b-q8/weights.bin": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 633495552,
+        "sha256": "ddcdec3a525fca5d730c4150dbee135114b79d41d7220d3d78c41fd36a3a4357"
+      },
+      "verification_scope": "independent-public-full-file-download",
+      "transport": "native huggingface_hub1.10.2 + hf-xet1.4.3; token=False; implicit token disabled; fresh public-only cache; no NAS wrapper"
+    },
+    "qwen3-0.6b-q8/weights.index.json": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 160765,
+        "sha256": "cc4d0288d290e05d948225a5ec1f9ff2d0e4205f66b71a9c4c588c8fe41833f0"
+      },
+      "verification_scope": "independent-public-full-file-download",
+      "transport": "independent public urllib full-file download"
+    }
+  },
+  "server_created_files": [
+    ".gitattributes"
+  ],
+  "all_pass": true,
+  "downloaded_bytes": 639642568,
+  "recorded_utc": "2026-12-04T13:06:07Z"
+}

@@ -91,11 +91,16 @@ to run on an unattended PS4 or to change the console's fan, clocks or kernel.
 
 ## Verify the source snapshot
 
-From a clean checkout of the recorded revision:
+Use the checkout containing the catalogue entry as the verifier and manifest
+root. Export the recorded provider/preparation revision into a separate clean
+source directory. That earlier source commit can contain the previous
+catalogue because the source pin is added in a later commit.
 
 ```sh
-python3 tools/extensions.py digest /absolute/path/to/clean-source
-python3 tools/extensions.py verify-source ternary-bonsai-2-9b /absolute/path/to/clean-source
+python3 /absolute/path/to/catalogue/tools/extensions.py digest /absolute/path/to/clean-source
+python3 /absolute/path/to/catalogue/tools/extensions.py \
+  --root /absolute/path/to/catalogue \
+  verify-source ternary-bonsai-2-9b /absolute/path/to/clean-source
 ```
 
 The digest follows Gufo's path-component ordering: each relative POSIX file
@@ -104,6 +109,10 @@ Bonaire additionally refuses symlinks. `verify-source` compares local bytes
 with the declared digest; it does not fetch the Git revision or certify its
 remote provenance. Normal `check` and the generated catalogue therefore keep
 `source_digest_verified:false`.
+
+A `git archive` export avoids local build outputs, Python bytecode and a
+worktree's regular `.git` metadata file entering that digest. Keep generated
+files outside the exported source directory before verification.
 
 Source pins describe the provider/preparation implementation, not a mutable
 branch. The current entries bind preparation source checkpoint

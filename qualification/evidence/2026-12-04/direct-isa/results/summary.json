@@ -1,0 +1,131 @@
+{
+  "format": "BONAIRE-DIRECT-ISA-PROTOCOL-1",
+  "status": "pass",
+  "protocol_sha256": "dd1be250762fe7ab48a4874a6f951c18f5273734d3216c48128f65ff90ea62f6",
+  "negative_source_sha256": "c897a06f800f56dcd306fc2aa8f152d2616f05e9cf6da5590506a2a5bab8c2ab",
+  "llvm_assembler": {
+    "command": [
+      "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
+      "-target",
+      "amdgcn-amd-amdhsa",
+      "-mcpu=gfx704",
+      "-x",
+      "assembler",
+      "-c",
+      "/tmp/bonaire-clrx-package-dec04/qualification/evidence/2026-12-04/direct-isa/forbidden.s",
+      "-o",
+      "/tmp/bonaire-direct-isa-final-dec04/forbidden.o"
+    ],
+    "binary_sha256": "d7ac76f0c6bf05109d918cadd3b8e813ba19463290e3f88c622c6a09dfbbb4c9",
+    "version": "clang version 21.1.8\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin\n"
+  },
+  "bundle_count": 11,
+  "results": [
+    {
+      "name": "attn",
+      "status": "pass",
+      "bundle_sha256": "51cd334a1b7fde6df3b036d42e1f50a472d924ef29612faf791ae7c1f7574ead",
+      "receipt_sha256": "aff91c8d26165fd4a626721e1cc69970eafbfa8ad7a85a205bc9b1b8aade653c",
+      "instruction_count": 1611,
+      "covered_bytes": 8040
+    },
+    {
+      "name": "attn__prepare",
+      "status": "pass",
+      "bundle_sha256": "5a745a4cbe10f513d2009f36fdd531e67298eecc8d519ece5712dc4608778e32",
+      "receipt_sha256": "f8e6ae396abdaadb42e18610341ed0a42e28cd03eb17ba36661e57a04a39c299",
+      "instruction_count": 525,
+      "covered_bytes": 2592
+    },
+    {
+      "name": "deltanet",
+      "status": "pass",
+      "bundle_sha256": "eb642d391c20b850f73e5c434c1f28959923d606fcbf6b7590b627f1af234800",
+      "receipt_sha256": "4a1de50061e1e2a5b6eabbbfd93436dac520b0a034d715be7d1fffd4faca3734",
+      "instruction_count": 2317,
+      "covered_bytes": 12392
+    },
+    {
+      "name": "diagnostic",
+      "status": "pass",
+      "bundle_sha256": "fcabd3b377c3dcdda3be23233270d5dc0b63cac4267a0181468c971459c877a5",
+      "receipt_sha256": "a23063904f50b1a753c0375dbeac46127cc980e51064828d0bcdc52e216df5b4",
+      "instruction_count": 654,
+      "covered_bytes": 3668
+    },
+    {
+      "name": "garlic-control",
+      "status": "pass",
+      "bundle_sha256": "5e06cd28a07f37ed858bf77c9e1feee079a5d5cf8f953f93c053a62cee8e20fa",
+      "receipt_sha256": "29807d117f205c5fffcdc9bd24f5d7a05676dbc5ad410c2877070bba0eb5105e",
+      "instruction_count": 84780,
+      "covered_bytes": 411460
+    },
+    {
+      "name": "kquant",
+      "status": "pass",
+      "bundle_sha256": "ed7d436799003d87266a316698f246b33d0e2bd2f709ab74056f4be6477d0346",
+      "receipt_sha256": "9f28a198fba842e70cb1690536913d746d1ac526bce44f04267927754fb1c2b8",
+      "instruction_count": 1215,
+      "covered_bytes": 5876
+    },
+    {
+      "name": "ptq1_0",
+      "status": "pass",
+      "bundle_sha256": "3692f94d22a7cbe986b838c434a1212be2597f49efc6df4251c78b29e12060e1",
+      "receipt_sha256": "77dfd730e36784f3c643ef21873dae8216cdfc8bd79fa8b91473cd1fe7f7ce17",
+      "instruction_count": 2682,
+      "covered_bytes": 12776
+    },
+    {
+      "name": "qwen35__basics-v2",
+      "status": "pass",
+      "bundle_sha256": "9128acbfdd14b80c034184b7e7e48df7b4ec8b8f00c6cfa8c70220b0006ee957",
+      "receipt_sha256": "8f3f434cbc4d0f59e648bb2e82e157e1294720d68d8c74ce3769e30b5c34f2e7",
+      "instruction_count": 1668,
+      "covered_bytes": 8948
+    },
+    {
+      "name": "qwen35__io",
+      "status": "pass",
+      "bundle_sha256": "966efbbef04cb067546f20e3ac829e2d0425348b4565cbfb2ab3fce5d9d976c0",
+      "receipt_sha256": "c9a26373202b62234d8742858b18af3bf14a840a6047cdc086431dedc4fd1bca",
+      "instruction_count": 350,
+      "covered_bytes": 1636
+    },
+    {
+      "name": "qwen35",
+      "status": "pass",
+      "bundle_sha256": "25f6c11732b017a9df6bebb7b3b45576fc4e2e064fc3d286bedc6f0ff1524a9d",
+      "receipt_sha256": "0fcbfc3c9eb8be1c67ee09c1c7849962888dcf2dec55e6b4807eab44bced3fa0",
+      "instruction_count": 12152,
+      "covered_bytes": 66420
+    },
+    {
+      "name": "qwen35__layer",
+      "status": "pass",
+      "bundle_sha256": "e0b314b85a32c6d31f5ae3ad42deb1d01214e5f1d9fe08ca0913a4a0f2dcced2",
+      "receipt_sha256": "c981073d5f7fabdf2144a400cb120b2599343cc93cf65f3322b7aa165df2fe2c",
+      "instruction_count": 688,
+      "covered_bytes": 3304
+    },
+    {
+      "name": "negative-forbidden",
+      "status": "fail",
+      "bundle_sha256": "9306d72d516694f1a3a9dfb8bdf25596c9775ab4cd04e4b1c0f7025d53044a8d",
+      "receipt_sha256": "88f89bdf1ea62980d40fcfe4dc09fa10c04f9cf2ca39fe29b0daf3e07244fc70",
+      "instruction_count": 7,
+      "covered_bytes": 52
+    },
+    {
+      "name": "negative-unknown",
+      "status": "fail",
+      "bundle_sha256": "d2ff7b457680a4abb8208e6c7cdef34bd71e3331cc242ef89be2e4e8798104c4",
+      "receipt_sha256": "690d3167dab0f3675b80845c6d9cebfd0834c493f2a4d5edf4b8f01c795da0c6",
+      "instruction_count": null,
+      "covered_bytes": null
+    }
+  ],
+  "contains_gpu_execution": false,
+  "console_qualified": false
+}

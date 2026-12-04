@@ -16,7 +16,10 @@ This repository is under implementation. No console qualification has been perfo
 
 Source, tests, donor provenance, numerical receipts and the adaptation map live in this public repository. Compiled diagnostic drops and exact laboratory binaries are preserved as release assets. Incomplete preparation work is public on Hugging Face; runnable model packages remain gated. Weights stay outside this Git repository.
 
-The [initial lab preview release](https://github.com/mecattaf/bonaire-engine/releases/tag/lab-preview-2026-11-27) preserves compiled drops, source and checksums. It is unqualified on PS4 and is not a complete model-inference release.
+The [original-console diagnostic preview](https://github.com/mecattaf/bonaire-engine/releases/tag/lab-preview-original-2013-2026-12-04)
+contains the hardened host tools and source. Its console gates remain open.
+The [initial November release](https://github.com/mecattaf/bonaire-engine/releases/tag/lab-preview-2026-11-27)
+remains preserved with its original identities.
 
 Start with the [two-phase original-console arrival plan](docs/operations/original-2013-arrival.md),
 [supervised headless run card](qualification/run-cards/original-2013-headless.md),
@@ -26,6 +29,26 @@ Start with the [two-phase original-console arrival plan](docs/operations/origina
 [recovery instructions](docs/RECOVERY.md), the
 [pinned public artifact catalog](preservation/catalog.json) and the
 [archived research context](docs/research/README.md).
+
+Nine variants now have actual reversible prepared weights. Eight are public
+across the five families below; all 114 remote files were independently
+downloaded and all eight original GGUFs reconstructed exactly. These are
+offline preparation artifacts with inference disabled. Ornith's local
+preparation passed, but its weight publication is held for licence material.
+[Immutable revisions and recovery receipts](preservation/prepared-2026-12-04/README.md).
+
+| Prepared family | Published variants |
+|---|---|
+| [Bonsai 2 2B](https://huggingface.co/mecattaf/Ternary-Bonsai-2-2B-Bonaire-Prepared) | PTQ1_0, PQ2_0; tied head and block-512 conventions have separate proofs |
+| [Bonsai 2 9B](https://huggingface.co/mecattaf/Ternary-Bonsai-2-9B-Bonaire-Prepared) | PTQ1_0, PQ2_0 |
+| [Bonsai 2.5 27B](https://huggingface.co/mecattaf/Ternary-Bonsai-2.5-27B-Bonaire-Prepared) | PTQ1_0, PQ2_0; no console-fit claim |
+| [Maple Preview](https://huggingface.co/mecattaf/Maple-Preview-Bonaire-Prepared) | TQ1_0 / Q4_K head; full native bundle remains blocked |
+| [Qwen3 0.6B](https://huggingface.co/mecattaf/Qwen3-0.6B-Bonaire-Prepared) | Q8_0 |
+
+The [model roadmap](docs/MODEL-ROADMAP.md) defines the remaining graph and
+frontend work. [Contributing](CONTRIBUTING.md) explains the source/receipt
+binding and the separate hosted versus attended-console review path.
+The older no-weight preservation previews remain unchanged:
 
 | Preparation preview | Current scope |
 | --- | --- |

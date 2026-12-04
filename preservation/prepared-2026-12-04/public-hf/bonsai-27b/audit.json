@@ -1,0 +1,339 @@
+{
+  "family": "bonsai-27b",
+  "repository": "mecattaf/Ternary-Bonsai-2.5-27B-Bonaire-Prepared",
+  "revision": "bbc07159537906584b2612565ec026a251f627e6",
+  "source_revision": "9c667c96a9fbf13275fc22b2788da8ceb5cc6767",
+  "mode": "full-independent-recovery",
+  "checks": {
+    "exact_revision": true,
+    "public": true,
+    "complete_file_listing": true,
+    "README.md_full_download_identity": true,
+    "README.md_remote_size": true,
+    "bonsai-2.5-27b-pq2/LICENSE.model.txt_full_download_identity": true,
+    "bonsai-2.5-27b-pq2/LICENSE.model.txt_remote_size": true,
+    "bonsai-2.5-27b-pq2/NOTICE.model.txt_full_download_identity": true,
+    "bonsai-2.5-27b-pq2/NOTICE.model.txt_remote_size": true,
+    "bonsai-2.5-27b-pq2/README.md_full_download_identity": true,
+    "bonsai-2.5-27b-pq2/README.md_remote_size": true,
+    "bonsai-2.5-27b-pq2/SOURCE_MODEL_CARD.md_full_download_identity": true,
+    "bonsai-2.5-27b-pq2/SOURCE_MODEL_CARD.md_remote_size": true,
+    "bonsai-2.5-27b-pq2/manifest.json_full_download_identity": true,
+    "bonsai-2.5-27b-pq2/manifest.json_remote_size": true,
+    "bonsai-2.5-27b-pq2/publication-files.json_full_download_identity": true,
+    "bonsai-2.5-27b-pq2/publication-files.json_remote_size": true,
+    "bonsai-2.5-27b-pq2/source-documents.json_full_download_identity": true,
+    "bonsai-2.5-27b-pq2/source-documents.json_remote_size": true,
+    "bonsai-2.5-27b-pq2/source.header.bin_full_download_identity": true,
+    "bonsai-2.5-27b-pq2/source.header.bin_remote_size": true,
+    "bonsai-2.5-27b-pq2/source.padding.bin_full_download_identity": true,
+    "bonsai-2.5-27b-pq2/source.padding.bin_remote_size": true,
+    "bonsai-2.5-27b-pq2/verification.json_full_download_identity": true,
+    "bonsai-2.5-27b-pq2/verification.json_remote_size": true,
+    "bonsai-2.5-27b-pq2/weights.bin_full_download_identity": true,
+    "bonsai-2.5-27b-pq2/weights.bin_remote_size": true,
+    "bonsai-2.5-27b-pq2/weights.bin_remote_lfs_sha256": true,
+    "bonsai-2.5-27b-pq2/weights.index.json_full_download_identity": true,
+    "bonsai-2.5-27b-pq2/weights.index.json_remote_size": true,
+    "bonsai-2.5-27b-ptq/LICENSE.model.txt_full_download_identity": true,
+    "bonsai-2.5-27b-ptq/LICENSE.model.txt_remote_size": true,
+    "bonsai-2.5-27b-ptq/NOTICE.model.txt_full_download_identity": true,
+    "bonsai-2.5-27b-ptq/NOTICE.model.txt_remote_size": true,
+    "bonsai-2.5-27b-ptq/README.md_full_download_identity": true,
+    "bonsai-2.5-27b-ptq/README.md_remote_size": true,
+    "bonsai-2.5-27b-ptq/SOURCE_MODEL_CARD.md_full_download_identity": true,
+    "bonsai-2.5-27b-ptq/SOURCE_MODEL_CARD.md_remote_size": true,
+    "bonsai-2.5-27b-ptq/manifest.json_full_download_identity": true,
+    "bonsai-2.5-27b-ptq/manifest.json_remote_size": true,
+    "bonsai-2.5-27b-ptq/publication-files.json_full_download_identity": true,
+    "bonsai-2.5-27b-ptq/publication-files.json_remote_size": true,
+    "bonsai-2.5-27b-ptq/source-documents.json_full_download_identity": true,
+    "bonsai-2.5-27b-ptq/source-documents.json_remote_size": true,
+    "bonsai-2.5-27b-ptq/source.header.bin_full_download_identity": true,
+    "bonsai-2.5-27b-ptq/source.header.bin_remote_size": true,
+    "bonsai-2.5-27b-ptq/source.padding.bin_full_download_identity": true,
+    "bonsai-2.5-27b-ptq/source.padding.bin_remote_size": true,
+    "bonsai-2.5-27b-ptq/verification.json_full_download_identity": true,
+    "bonsai-2.5-27b-ptq/verification.json_remote_size": true,
+    "bonsai-2.5-27b-ptq/weights.bin_full_download_identity": true,
+    "bonsai-2.5-27b-ptq/weights.bin_remote_size": true,
+    "bonsai-2.5-27b-ptq/weights.bin_remote_lfs_sha256": true,
+    "bonsai-2.5-27b-ptq/weights.index.json_full_download_identity": true,
+    "bonsai-2.5-27b-ptq/weights.index.json_remote_size": true,
+    "checksums.json_full_download_identity": true,
+    "checksums.json_remote_size": true,
+    "engine-source.json_full_download_identity": true,
+    "engine-source.json_remote_size": true,
+    "source_revision": true,
+    "source_tree_digest": true,
+    "readiness_false": true,
+    "card_readiness": true,
+    "checksums_exact": true,
+    "bonsai-2.5-27b-pq2_receipt_exact": true,
+    "bonsai-2.5-27b-pq2_source_closure": true,
+    "bonsai-2.5-27b-pq2_inference_false": true,
+    "bonsai-2.5-27b-ptq_receipt_exact": true,
+    "bonsai-2.5-27b-ptq_source_closure": true,
+    "bonsai-2.5-27b-ptq_inference_false": true
+  },
+  "files": {
+    ".gitattributes": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 1593,
+        "sha256": "82be49a1797cf4ac11c921970abb30ab04d398073e6059a6a23b6a348526215d"
+      },
+      "verification_scope": "independent-public-full-file-download",
+      "transport": "independent public urllib full-file download"
+    },
+    "README.md": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 3763,
+        "sha256": "825e9ecaa681b066dfe3d9268440cffb893e818e09169ac7d20e6761c7f3f68d"
+      },
+      "verification_scope": "independent-public-full-file-download",
+      "transport": "independent public urllib full-file download"
+    },
+    "bonsai-2.5-27b-pq2/LICENSE.model.txt": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 10174,
+        "sha256": "69849221bfb90053de2134ef5e6d540287b4b98062326492f1f96f5da685524b"
+      },
+      "verification_scope": "independent-public-full-file-download",
+      "transport": "independent public urllib full-file download"
+    },
+    "bonsai-2.5-27b-pq2/NOTICE.model.txt": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 665,
+        "sha256": "b0b9b627d531fbd3d9d39946ffa61dd386d94878dac8f809daacb8c1d6227196"
+      },
+      "verification_scope": "independent-public-full-file-download",
+      "transport": "independent public urllib full-file download"
+    },
+    "bonsai-2.5-27b-pq2/README.md": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 2528,
+        "sha256": "7ab65804686c971842144a9fa0f758eec99a1c2889619ba899b4b4468a0cf494"
+      },
+      "verification_scope": "independent-public-full-file-download",
+      "transport": "independent public urllib full-file download"
+    },
+    "bonsai-2.5-27b-pq2/SOURCE_MODEL_CARD.md": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 35887,
+        "sha256": "85d142d04266850043e5d27bcf692e49c83f5ababa9b62b55500e690737162b3"
+      },
+      "verification_scope": "independent-public-full-file-download",
+      "transport": "independent public urllib full-file download"
+    },
+    "bonsai-2.5-27b-pq2/manifest.json": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 2355,
+        "sha256": "473d088f960ce4b000d0f24c307fd6d98ed721742f958a8db5336f450dde6503"
+      },
+      "verification_scope": "independent-public-full-file-download",
+      "transport": "independent public urllib full-file download"
+    },
+    "bonsai-2.5-27b-pq2/publication-files.json": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 1232,
+        "sha256": "9f32cbe61e12edef673e34a9f7505e1dddbde69ca13dd5ecc3edb8552fd73d4e"
+      },
+      "verification_scope": "independent-public-full-file-download",
+      "transport": "independent public urllib full-file download"
+    },
+    "bonsai-2.5-27b-pq2/source-documents.json": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 1296,
+        "sha256": "800227d0364de1183bacdb7a17ec36aaa418f187e8876c464616ff2f8cc28b5c"
+      },
+      "verification_scope": "independent-public-full-file-download",
+      "transport": "independent public urllib full-file download"
+    },
+    "bonsai-2.5-27b-pq2/source.header.bin": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 11120992,
+        "sha256": "329a068d23a7be40aca403d75a8ae15ae71c34b2cef0030138b8ccfb7bf1d776"
+      },
+      "verification_scope": "independent-public-full-file-download",
+      "transport": "independent public urllib full-file download"
+    },
+    "bonsai-2.5-27b-pq2/source.padding.bin": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "verification_scope": "independent-public-full-file-download",
+      "transport": "independent public urllib full-file download"
+    },
+    "bonsai-2.5-27b-pq2/verification.json": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 2390,
+        "sha256": "3864ec898f1b87ff1099b624de7f86e55eb57e42dbbef30af573d730476f83b0"
+      },
+      "verification_scope": "independent-public-full-file-download",
+      "transport": "independent public urllib full-file download"
+    },
+    "bonsai-2.5-27b-pq2/weights.bin": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 7242240000,
+        "sha256": "5e944bdebc10906550eeee8196e3b6b3a3d0ea00bd3f47c0893b72549b0c72e5"
+      },
+      "verification_scope": "independent-public-full-file-download",
+      "transport": "independent public urllib full-file download"
+    },
+    "bonsai-2.5-27b-pq2/weights.index.json": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 443476,
+        "sha256": "271f1b4a04b978670eaf7613bb2b39e035227be7153fca5d1caf953e6203d3d7"
+      },
+      "verification_scope": "independent-public-full-file-download",
+      "transport": "independent public urllib full-file download"
+    },
+    "bonsai-2.5-27b-ptq/LICENSE.model.txt": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 10174,
+        "sha256": "69849221bfb90053de2134ef5e6d540287b4b98062326492f1f96f5da685524b"
+      },
+      "verification_scope": "independent-public-full-file-download",
+      "transport": "independent public urllib full-file download"
+    },
+    "bonsai-2.5-27b-ptq/NOTICE.model.txt": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 665,
+        "sha256": "b0b9b627d531fbd3d9d39946ffa61dd386d94878dac8f809daacb8c1d6227196"
+      },
+      "verification_scope": "independent-public-full-file-download",
+      "transport": "independent public urllib full-file download"
+    },
+    "bonsai-2.5-27b-ptq/README.md": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 2529,
+        "sha256": "270e843a10810fb5de9aaa05b396214cfe3f61f56129151774fd4da5801aa242"
+      },
+      "verification_scope": "independent-public-full-file-download",
+      "transport": "independent public urllib full-file download"
+    },
+    "bonsai-2.5-27b-ptq/SOURCE_MODEL_CARD.md": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 35887,
+        "sha256": "85d142d04266850043e5d27bcf692e49c83f5ababa9b62b55500e690737162b3"
+      },
+      "verification_scope": "independent-public-full-file-download",
+      "transport": "independent public urllib full-file download"
+    },
+    "bonsai-2.5-27b-ptq/manifest.json": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 2358,
+        "sha256": "60794eaa3189049dc83a46e0e17103ea935542d6263a2f9bc0916064d0f5d35b"
+      },
+      "verification_scope": "independent-public-full-file-download",
+      "transport": "independent public urllib full-file download"
+    },
+    "bonsai-2.5-27b-ptq/publication-files.json": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 1233,
+        "sha256": "da8716efa6b0e57f1944adb58ee973694eb9727e4039fa801732ab8eee2d6b8e"
+      },
+      "verification_scope": "independent-public-full-file-download",
+      "transport": "independent public urllib full-file download"
+    },
+    "bonsai-2.5-27b-ptq/source-documents.json": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 1296,
+        "sha256": "800227d0364de1183bacdb7a17ec36aaa418f187e8876c464616ff2f8cc28b5c"
+      },
+      "verification_scope": "independent-public-full-file-download",
+      "transport": "independent public urllib full-file download"
+    },
+    "bonsai-2.5-27b-ptq/source.header.bin": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 11120992,
+        "sha256": "8e7e84c6dddd30fbf4517170228e3cc12fbf9f5d97663e77d73cc6dc141c0751"
+      },
+      "verification_scope": "independent-public-full-file-download",
+      "transport": "independent public urllib full-file download"
+    },
+    "bonsai-2.5-27b-ptq/source.padding.bin": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "verification_scope": "independent-public-full-file-download",
+      "transport": "independent public urllib full-file download"
+    },
+    "bonsai-2.5-27b-ptq/verification.json": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 2393,
+        "sha256": "df49f546d6783c7567d1851e234d3cfa702d418da89c935110249b2e2e281296"
+      },
+      "verification_scope": "independent-public-full-file-download",
+      "transport": "independent public urllib full-file download"
+    },
+    "bonsai-2.5-27b-ptq/weights.bin": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 5982720000,
+        "sha256": "c4684bc15108788bcab13c8b5bcd761d2f440be6307809a64e2828b1e3a27284"
+      },
+      "verification_scope": "independent-public-full-file-download",
+      "transport": "native huggingface_hub1.10.2 + hf-xet1.4.3; token=False; implicit token disabled; fresh public-only cache; no NAS wrapper"
+    },
+    "bonsai-2.5-27b-ptq/weights.index.json": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 18318893,
+        "sha256": "10160d172ec29debd96bb59b0c5362fff466f2e8937660ba0ae7a00e3ff6f2be"
+      },
+      "verification_scope": "independent-public-full-file-download",
+      "transport": "independent public urllib full-file download"
+    },
+    "checksums.json": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 4320,
+        "sha256": "cf85ac27e4007bca8f73c1e914bc470a2826c1236ec0d0f4c0c85cb67aeb1243"
+      },
+      "verification_scope": "independent-public-full-file-download",
+      "transport": "independent public urllib full-file download"
+    },
+    "engine-source.json": {
+      "downloaded": true,
+      "identity": {
+        "bytes": 1297,
+        "sha256": "1aa88093cb1a3e31d45a49f7e185631166be44c70c0ef196c63955a8cd6bf24d"
+      },
+      "verification_scope": "independent-public-full-file-download",
+      "transport": "independent public urllib full-file download"
+    }
+  },
+  "server_created_files": [
+    ".gitattributes"
+  ],
+  "all_pass": true,
+  "downloaded_bytes": 13266088388,
+  "recorded_utc": "2026-12-04T13:20:29Z"
+}

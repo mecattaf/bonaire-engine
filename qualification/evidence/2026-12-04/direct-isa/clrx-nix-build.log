@@ -1,0 +1,1033 @@
+Running phase: unpackPhase
+@nix { "action": "setPhase", "phase": "unpackPhase" }
+unpacking source archive /nix/store/wz9h9pm06j10qidpxxnnala1khnd0rg9-source
+source root is source
+Running phase: patchPhase
+@nix { "action": "setPhase", "phase": "patchPhase" }
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
+Running phase: configurePhase
+@nix { "action": "setPhase", "phase": "configurePhase" }
+cmake flags: -DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF -DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF -DCMAKE_EXPORT_NO_PACKAGE_REGISTRY=ON -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_LOCALEDIR=/nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/share/locale -DCMAKE_INSTALL_LIBEXECDIR=/nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/libexec -DCMAKE_INSTALL_LIBDIR=/nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/lib -DCMAKE_INSTALL_DOCDIR=/nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/share/doc/CLRadeonExtender -DCMAKE_INSTALL_INFODIR=/nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/share/info -DCMAKE_INSTALL_MANDIR=/nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/share/man -DCMAKE_INSTALL_INCLUDEDIR=/nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/include -DCMAKE_INSTALL_SBINDIR=/nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/sbin -DCMAKE_INSTALL_BINDIR=/nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/bin -DCMAKE_INSTALL_NAME_DIR=/nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/lib -DCMAKE_STRIP=/nix/store/w021fbcg4z6vxihnp6gb6vijyifl051f-clang-wrapper-21.1.8/bin/strip -DCMAKE_RANLIB=/nix/store/w021fbcg4z6vxihnp6gb6vijyifl051f-clang-wrapper-21.1.8/bin/ranlib -DCMAKE_AR=/nix/store/w021fbcg4z6vxihnp6gb6vijyifl051f-clang-wrapper-21.1.8/bin/ar -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_INSTALL_PREFIX=/nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9 -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DNO_CLWRAPPER=ON -DBUILD_TESTS=ON -DBUILD_SAMPLES=OFF -DBUILD_DOCUMENTATION=OFF -DGCC5CXX11NEWABI=ON
+[0mCMake Deprecation Warning at CMakeLists.txt:20 (CMAKE_MINIMUM_REQUIRED):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+
+[0m
+-- The C compiler identification is Clang 21.1.8
+-- The CXX compiler identification is Clang 21.1.8
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /nix/store/w021fbcg4z6vxihnp6gb6vijyifl051f-clang-wrapper-21.1.8/bin/clang - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /nix/store/w021fbcg4z6vxihnp6gb6vijyifl051f-clang-wrapper-21.1.8/bin/clang++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- GCC5 C++11 New ABI enabled
+-- Performing Test HAVE_GNU11_FLAG
+-- Performing Test HAVE_GNU11_FLAG - Success
+-- Looking for C++ include iostream
+-- Looking for C++ include iostream - found
+-- Use standard -std=gnu++11 for /nix/store/w021fbcg4z6vxihnp6gb6vijyifl051f-clang-wrapper-21.1.8/bin/clang++
+-- Compile for 64-bit system
+-- Using library install dirname lib64
+-- OpenCL not found
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- 128-bit integer arithmetic detected
+-- Environment have C++11 std::call_once
+-- Could NOT find ZLIB (missing: ZLIB_LIBRARY ZLIB_INCLUDE_DIR) 
+-- Could NOT find PNG (missing: PNG_LIBRARY PNG_PNG_INCLUDE_DIR) 
+[0mCMake Deprecation Warning at CLRX/CMakeLists.txt:20 (CMAKE_MINIMUM_REQUIRED):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+
+[0m
+[0mCMake Deprecation Warning at utils/CMakeLists.txt:20 (CMAKE_MINIMUM_REQUIRED):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+
+[0m
+[0mCMake Deprecation Warning at amdbin/CMakeLists.txt:20 (CMAKE_MINIMUM_REQUIRED):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+
+[0m
+[0mCMake Deprecation Warning at amdasm/CMakeLists.txt:20 (CMAKE_MINIMUM_REQUIRED):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+
+[0m
+[0mCMake Deprecation Warning at tests/CMakeLists.txt:20 (CMAKE_MINIMUM_REQUIRED):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+
+[0m
+[0mCMake Deprecation Warning at tests/amdasm/CMakeLists.txt:20 (CMAKE_MINIMUM_REQUIRED):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+
+[0m
+[0mCMake Deprecation Warning at tests/amdbin/CMakeLists.txt:20 (CMAKE_MINIMUM_REQUIRED):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+
+[0m
+[0mCMake Deprecation Warning at tests/utils/CMakeLists.txt:20 (CMAKE_MINIMUM_REQUIRED):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+
+[0m
+[0mCMake Deprecation Warning at editors/CMakeLists.txt:20 (CMAKE_MINIMUM_REQUIRED):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+
+[0m
+[0mCMake Deprecation Warning at programs/CMakeLists.txt:20 (CMAKE_MINIMUM_REQUIRED):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+
+[0m
+[0mCMake Deprecation Warning at doc/CMakeLists.txt:20 (CMAKE_MINIMUM_REQUIRED):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+
+[0m
+[0mCMake Deprecation Warning at pkgconfig/CMakeLists.txt:20 (CMAKE_MINIMUM_REQUIRED):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+
+[0m
+-- Configuring done (1.5s)
+-- Generating done (0.0s)
+[33mCMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_EXPORT_NO_PACKAGE_REGISTRY
+    CMAKE_INSTALL_BINDIR
+    CMAKE_INSTALL_DOCDIR
+    CMAKE_INSTALL_INCLUDEDIR
+    CMAKE_INSTALL_INFODIR
+    CMAKE_INSTALL_LIBDIR
+    CMAKE_INSTALL_LIBEXECDIR
+    CMAKE_INSTALL_LOCALEDIR
+    CMAKE_INSTALL_MANDIR
+    CMAKE_INSTALL_SBINDIR
+
+[0m
+-- Build files have been written to: /build/source/build
+cmake: enabled parallel building
+cmake: enabled parallel installing
+Running phase: buildPhase
+@nix { "action": "setPhase", "phase": "buildPhase" }
+build flags: -j8 SHELL=/nix/store/9ipfvwnqp1q8ijnmi5sxvlx9r8w34lw3-bash-5.3p15/bin/bash
+[  1%] [32mBuilding CXX object amdbin/CMakeFiles/CLRXAmdBinStatic.dir/Amd3Binaries.cpp.o[0m
+[  1%] [32mBuilding CXX object amdbin/CMakeFiles/CLRXAmdBinStatic.dir/AmdBinGen.cpp.o[0m
+[  3%] [32mBuilding CXX object utils/CMakeFiles/CLRXUtils.dir/CLIParser.cpp.o[0m
+[  3%] [32mBuilding CXX object utils/CMakeFiles/CLRXUtils.dir/GPUId.cpp.o[0m
+[  3%] [32mBuilding CXX object amdbin/CMakeFiles/CLRXAmdBinStatic.dir/AmdBinaries.cpp.o[0m
+[  4%] [32mBuilding CXX object utils/CMakeFiles/CLRXUtils.dir/InputOutput.cpp.o[0m
+[  4%] [32mBuilding CXX object utils/CMakeFiles/CLRXUtilsStatic.dir/CLIParser.cpp.o[0m
+[  5%] [32mBuilding CXX object amdasm/CMakeFiles/CLRXAmdAsmStatic.dir/AsmAmdCL2Format.cpp.o[0m
+In file included from /build/source/amdasm/AsmAmdCL2Format.cpp:29:
+In file included from /build/source/CLRX/amdasm/Assembler.h:41:
+[1m/build/source/CLRX/utils/DTree.h:2405:16: [0m[0;1;35mwarning: [0m[1mvariable 'nodeCount' set but not used [-Wunused-but-set-variable][0m
+ 2405 |         cxuint nodeCount = [0;32m0[0m;[0m
+      | [0;1;32m               ^
+[0m[  6%] [32mBuilding CXX object amdbin/CMakeFiles/CLRXAmdBinStatic.dir/AmdCL2Binaries.cpp.o[0m
+[  6%] [32mBuilding CXX object amdbin/CMakeFiles/CLRXAmdBinStatic.dir/AmdCL2BinGen.cpp.o[0m
+[  7%] [32mBuilding CXX object utils/CMakeFiles/CLRXUtilsStatic.dir/GPUId.cpp.o[0m
+[1m/build/source/amdbin/AmdCL2BinGen.cpp:1485:34: [0m[0;1;35mwarning: [0m[1mloop variable 'arg' creates a copy from type 'const AmdKernelArgInput' [-Wrange-loop-construct][0m
+ 1485 |     [0;34mfor[0m ([0;34mconst[0m AmdKernelArgInput arg: args)[0m
+      | [0;1;32m                                 ^
+[0m[1m/build/source/amdbin/AmdCL2BinGen.cpp:1485:10: [0m[0;1;36mnote: [0muse reference type 'const AmdKernelArgInput &' to prevent copying[0m
+ 1485 |     [0;34mfor[0m ([0;34mconst[0m AmdKernelArgInput arg: args)[0m
+      | [0;1;32m         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[0m      | [0;32m                                 &
+[0m[1m/build/source/amdbin/AmdCL2BinGen.cpp:1954:41: [0m[0;1;35mwarning: [0m[1mloop variable 'tempData' creates a copy from type 'const TempAmdCL2KernelData' [-Wrange-loop-construct][0m
+ 1954 |         [0;34mfor[0m ([0;34mconst[0m TempAmdCL2KernelData tempData: tempDatas)[0m
+      | [0;1;32m                                        ^
+[0m[1m/build/source/amdbin/AmdCL2BinGen.cpp:1954:14: [0m[0;1;36mnote: [0muse reference type 'const TempAmdCL2KernelData &' to prevent copying[0m
+ 1954 |         [0;34mfor[0m ([0;34mconst[0m TempAmdCL2KernelData tempData: tempDatas)[0m
+      | [0;1;32m             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[0m      | [0;32m                                        &
+[0m[  7%] [32mBuilding CXX object utils/CMakeFiles/CLRXUtils.dir/NumStringConv.cpp.o[0m
+[  7%] [32mBuilding CXX object utils/CMakeFiles/CLRXUtilsStatic.dir/InputOutput.cpp.o[0m
+[  8%] [32mBuilding CXX object utils/CMakeFiles/CLRXUtils.dir/Utilities.cpp.o[0m
+[1m/build/source/utils/NumStringConv.cpp:1253:28: [0m[0;1;35mwarning: [0m[1mvariable 'digitsOfPack' set but not used [-Wunused-but-set-variable][0m
+ 1253 |                     cxuint digitsOfPack = [0;32m0[0m;[0m
+      | [0;1;32m                           ^
+[0m[  9%] [32mBuilding CXX object amdbin/CMakeFiles/CLRXAmdBinStatic.dir/ElfBinaries.cpp.o[0m
+[ 10%] [32mBuilding CXX object amdbin/CMakeFiles/CLRXAmdBinStatic.dir/GalliumBinaries.cpp.o[0m
+[ 11%] [32mBuilding CXX object utils/CMakeFiles/CLRXUtilsStatic.dir/NumStringConv.cpp.o[0m
+1 warning generated.
+[ 11%] [32mBuilding CXX object amdbin/CMakeFiles/CLRXAmdBinStatic.dir/ROCmBinaries.cpp.o[0m
+[ 12%] [1m[32mLinking CXX shared library libCLRXUtils.so[0m
+[ 13%] [32mBuilding CXX object amdbin/CMakeFiles/CLRXAmdBinStatic.dir/ROCmMetadata.cpp.o[0m
+[ 13%] Built target CLRXUtils
+[ 14%] [32mBuilding CXX object amdasm/CMakeFiles/CLRXAmdAsmStatic.dir/AsmAmdFormat.cpp.o[0m
+[1m/build/source/utils/NumStringConv.cpp:1253:28: [0m[0;1;35mwarning: [0m[1mvariable 'digitsOfPack' set but not used [-Wunused-but-set-variable][0m
+ 1253 |                     cxuint digitsOfPack = [0;32m0[0m;[0m
+      | [0;1;32m                           ^
+[0m1 warning generated.
+[ 14%] [32mBuilding CXX object amdasm/CMakeFiles/CLRXAmdAsmStatic.dir/AsmExpression.cpp.o[0m
+In file included from /build/source/amdasm/AsmAmdFormat.cpp:28:
+In file included from /build/source/CLRX/amdasm/Assembler.h:41:
+[1m/build/source/CLRX/utils/DTree.h:2405:16: [0m[0;1;35mwarning: [0m[1mvariable 'nodeCount' set but not used [-Wunused-but-set-variable][0m
+ 2405 |         cxuint nodeCount = [0;32m0[0m;[0m
+      | [0;1;32m               ^
+[0m1 warning generated.
+In file included from /build/source/amdasm/AsmExpression.cpp:29:
+In file included from /build/source/CLRX/amdasm/Assembler.h:41:
+[1m/build/source/CLRX/utils/DTree.h:2405:16: [0m[0;1;35mwarning: [0m[1mvariable 'nodeCount' set but not used [-Wunused-but-set-variable][0m
+ 2405 |         cxuint nodeCount = [0;32m0[0m;[0m
+      | [0;1;32m               ^
+[0m[ 15%] [32mBuilding CXX object utils/CMakeFiles/CLRXUtilsStatic.dir/Utilities.cpp.o[0m
+2 warnings generated.
+[ 15%] [32mBuilding CXX object amdbin/CMakeFiles/CLRXAmdBinStatic.dir/ROCmMetadataMP.cpp.o[0m
+[1m/build/source/amdbin/ROCmMetadataMP.cpp:1227:20: [0m[0;1;35mwarning: [0m[1munused function 'hasValue' [-Wunused-function][0m
+ 1227 | [0;34mstatic[0m [0;34minline[0m [0;34mbool[0m hasValue(cxuint value)[0m
+      | [0;1;32m                   ^~~~~~~~
+[0m[ 15%] [32mBuilding CXX object amdbin/CMakeFiles/CLRXAmdBin.dir/AmdBinaries.cpp.o[0m
+[ 16%] [32mBuilding CXX object tests/utils/CMakeFiles/cstrtofXTest.dir/cstrtofXTest.cpp.o[0m
+[ 16%] [1m[32mLinking CXX static library libCLRXUtils.a[0m
+[ 16%] Built target CLRXUtilsStatic
+[ 16%] [32mBuilding CXX object tests/utils/CMakeFiles/CLIParser.dir/CLIParser.cpp.o[0m
+[ 16%] [32mBuilding CXX object tests/utils/CMakeFiles/GPUId.dir/GPUId.cpp.o[0m
+[ 17%] [32mBuilding CXX object tests/utils/CMakeFiles/DTree.dir/DTree.cpp.o[0m
+[ 18%] [1m[32mLinking CXX executable cstrtofXTest[0m
+[ 18%] Built target cstrtofXTest
+[ 19%] [32mBuilding CXX object amdbin/CMakeFiles/CLRXAmdBin.dir/Amd3Binaries.cpp.o[0m
+1 warning generated.
+[ 20%] [1m[32mLinking CXX static library libCLRXAmdBin.a[0m
+1 warning generated.
+[ 21%] [1m[32mLinking CXX executable GPUId[0m
+[ 21%] Built target CLRXAmdBinStatic
+In file included from /build/source/tests/utils/DTree.cpp:35:
+[1m/build/source/CLRX/utils/DTree.h:2405:16: [0m[0;1;35mwarning: [0m[1mvariable 'nodeCount' set but not used [-Wunused-but-set-variable][0m
+ 2405 |         cxuint nodeCount = [0;32m0[0m;[0m
+      | [0;1;32m               ^
+[0m[ 22%] [32mBuilding CXX object amdasm/CMakeFiles/CLRXAmdAsmStatic.dir/AsmFormats.cpp.o[0m
+[ 22%] [32mBuilding CXX object amdasm/CMakeFiles/CLRXAmdAsmStatic.dir/AsmGalliumFormat.cpp.o[0m
+[ 22%] Built target GPUId
+[ 22%] [32mBuilding CXX object amdbin/CMakeFiles/CLRXAmdBin.dir/AmdBinGen.cpp.o[0m
+[1m/build/source/tests/utils/DTree.cpp:2975:14: [0m[0;1;35mwarning: [0m[1mexplicitly assigning value of variable of type 'DTreeSet<cxuint>' (aka 'DTreeSet<unsigned int>') to itself [-Wself-assign-overloaded][0m
+ 2975 |     setEmpty = setEmpty;[0m
+      | [0;1;32m    ~~~~~~~~ ^ ~~~~~~~~
+[0m[1m/build/source/tests/utils/DTree.cpp:2987:10: [0m[0;1;35mwarning: [0m[1mexplicitly assigning value of variable of type 'DTreeSet<cxuint>' (aka 'DTreeSet<unsigned int>') to itself [-Wself-assign-overloaded][0m
+ 2987 |     set1 = set1;[0m
+      | [0;1;32m    ~~~~ ^ ~~~~
+[0m[1m/build/source/tests/utils/DTree.cpp:2988:10: [0m[0;1;35mwarning: [0m[1mexplicitly assigning value of variable of type 'DTreeSet<cxuint>' (aka 'DTreeSet<unsigned int>') to itself [-Wself-assign-overloaded][0m
+ 2988 |     set2 = set2;[0m
+      | [0;1;32m    ~~~~ ^ ~~~~
+[0m[ 23%] [1m[32mLinking CXX executable CLIParser[0m
+[ 23%] Built target CLIParser
+[ 24%] [32mBuilding CXX object amdasm/CMakeFiles/CLRXAmdAsmStatic.dir/AsmPseudoOps.cpp.o[0m
+In file included from /build/source/amdasm/AsmFormats.cpp:27:
+In file included from /build/source/CLRX/amdasm/Assembler.h:41:
+[1m/build/source/CLRX/utils/DTree.h:2405:16: [0m[0;1;35mwarning: [0m[1mvariable 'nodeCount' set but not used [-Wunused-but-set-variable][0m
+ 2405 |         cxuint nodeCount = [0;32m0[0m;[0m
+      | [0;1;32m               ^
+[0mIn file included from /build/source/amdasm/AsmGalliumFormat.cpp:30:
+In file included from /build/source/CLRX/amdasm/Assembler.h:41:
+[1m/build/source/CLRX/utils/DTree.h:2405:16: [0m[0;1;35mwarning: [0m[1mvariable 'nodeCount' set but not used [-Wunused-but-set-variable][0m
+ 2405 |         cxuint nodeCount = [0;32m0[0m;[0m
+      | [0;1;32m               ^
+[0m[ 25%] [32mBuilding CXX object amdbin/CMakeFiles/CLRXAmdBin.dir/AmdCL2Binaries.cpp.o[0m
+1 warning generated.
+[ 26%] [32mBuilding CXX object amdasm/CMakeFiles/CLRXAmdAsmStatic.dir/AsmPseudoOpsCode1.cpp.o[0m
+In file included from /build/source/amdasm/AsmPseudoOps.cpp:26:
+In file included from /build/source/CLRX/amdasm/Assembler.h:41:
+[1m/build/source/CLRX/utils/DTree.h:2405:16: [0m[0;1;35mwarning: [0m[1mvariable 'nodeCount' set but not used [-Wunused-but-set-variable][0m
+ 2405 |         cxuint nodeCount = [0;32m0[0m;[0m
+      | [0;1;32m               ^
+[0m[ 27%] [32mBuilding CXX object amdbin/CMakeFiles/CLRXAmdBin.dir/AmdCL2BinGen.cpp.o[0m
+In file included from /build/source/amdasm/AsmPseudoOpsCode1.cpp:33:
+In file included from /build/source/CLRX/amdasm/Assembler.h:41:
+[1m/build/source/CLRX/utils/DTree.h:2405:16: [0m[0;1;35mwarning: [0m[1mvariable 'nodeCount' set but not used [-Wunused-but-set-variable][0m
+ 2405 |         cxuint nodeCount = [0;32m0[0m;[0m
+      | [0;1;32m               ^
+[0m1 warning generated.
+[ 27%] [32mBuilding CXX object amdasm/CMakeFiles/CLRXAmdAsmStatic.dir/AsmROCmFormat.cpp.o[0m
+1 warning generated.
+[ 28%] [32mBuilding CXX object amdasm/CMakeFiles/CLRXAmdAsmStatic.dir/AsmRegAlloc.cpp.o[0m
+[ 28%] [32mBuilding CXX object amdbin/CMakeFiles/CLRXAmdBin.dir/ElfBinaries.cpp.o[0m
+1 warning generated.
+[1m/build/source/amdbin/AmdCL2BinGen.cpp:1485:34: [0m[0;1;35mwarning: [0m[1mloop variable 'arg' creates a copy from type 'const AmdKernelArgInput' [-Wrange-loop-construct][0m
+ 1485 |     [0;34mfor[0m ([0;34mconst[0m AmdKernelArgInput arg: args)[0m
+      | [0;1;32m                                 ^
+[0m[1m/build/source/amdbin/AmdCL2BinGen.cpp:1485:10: [0m[0;1;36mnote: [0muse reference type 'const AmdKernelArgInput &' to prevent copying[0m
+ 1485 |     [0;34mfor[0m ([0;34mconst[0m AmdKernelArgInput arg: args)[0m
+      | [0;1;32m         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[0m      | [0;32m                                 &
+[0m[1m/build/source/amdbin/AmdCL2BinGen.cpp:1954:41: [0m[0;1;35mwarning: [0m[1mloop variable 'tempData' creates a copy from type 'const TempAmdCL2KernelData' [-Wrange-loop-construct][0m
+ 1954 |         [0;34mfor[0m ([0;34mconst[0m TempAmdCL2KernelData tempData: tempDatas)[0m
+      | [0;1;32m                                        ^
+[0m[1m/build/source/amdbin/AmdCL2BinGen.cpp:1954:14: [0m[0;1;36mnote: [0muse reference type 'const TempAmdCL2KernelData &' to prevent copying[0m
+ 1954 |         [0;34mfor[0m ([0;34mconst[0m TempAmdCL2KernelData tempData: tempDatas)[0m
+      | [0;1;32m             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[0m      | [0;32m                                        &
+[0m[ 28%] [32mBuilding CXX object amdasm/CMakeFiles/CLRXAmdAsmStatic.dir/AsmRegAllocLive.cpp.o[0m
+In file included from /build/source/amdasm/AsmROCmFormat.cpp:29:
+In file included from /build/source/CLRX/amdasm/Assembler.h:41:
+[1m/build/source/CLRX/utils/DTree.h:2405:16: [0m[0;1;35mwarning: [0m[1mvariable 'nodeCount' set but not used [-Wunused-but-set-variable][0m
+ 2405 |         cxuint nodeCount = [0;32m0[0m;[0m
+      | [0;1;32m               ^
+[0m[ 29%] [32mBuilding CXX object amdbin/CMakeFiles/CLRXAmdBin.dir/GalliumBinaries.cpp.o[0m
+In file included from /build/source/amdasm/AsmRegAlloc.cpp:35:
+In file included from /build/source/CLRX/amdasm/Assembler.h:41:
+[1m/build/source/CLRX/utils/DTree.h:2405:16: [0m[0;1;35mwarning: [0m[1mvariable 'nodeCount' set but not used [-Wunused-but-set-variable][0m
+ 2405 |         cxuint nodeCount = [0;32m0[0m;[0m
+      | [0;1;32m               ^
+[0mIn file included from /build/source/amdasm/AsmRegAllocLive.cpp:32:
+In file included from /build/source/CLRX/amdasm/Assembler.h:41:
+[1m/build/source/CLRX/utils/DTree.h:2405:16: [0m[0;1;35mwarning: [0m[1mvariable 'nodeCount' set but not used [-Wunused-but-set-variable][0m
+ 2405 |         cxuint nodeCount = [0;32m0[0m;[0m
+      | [0;1;32m               ^
+[0m1 warning generated.
+[ 30%] [32mBuilding CXX object amdasm/CMakeFiles/CLRXAmdAsmStatic.dir/AsmRegAllocSSAData.cpp.o[0m
+2 warnings generated.
+[ 31%] [32mBuilding CXX object amdasm/CMakeFiles/CLRXAmdAsmStatic.dir/AsmSource.cpp.o[0m
+[ 32%] [32mBuilding CXX object amdbin/CMakeFiles/CLRXAmdBin.dir/ROCmBinaries.cpp.o[0m
+In file included from /build/source/amdasm/AsmRegAllocSSAData.cpp:31:
+In file included from /build/source/CLRX/amdasm/Assembler.h:41:
+[1m/build/source/CLRX/utils/DTree.h:2405:16: [0m[0;1;35mwarning: [0m[1mvariable 'nodeCount' set but not used [-Wunused-but-set-variable][0m
+ 2405 |         cxuint nodeCount = [0;32m0[0m;[0m
+      | [0;1;32m               ^
+[0m[ 32%] [32mBuilding CXX object amdbin/CMakeFiles/CLRXAmdBin.dir/ROCmMetadata.cpp.o[0m
+In file included from /build/source/amdasm/AsmSource.cpp:29:
+In file included from /build/source/CLRX/amdasm/Assembler.h:41:
+[1m/build/source/CLRX/utils/DTree.h:2405:16: [0m[0;1;35mwarning: [0m[1mvariable 'nodeCount' set but not used [-Wunused-but-set-variable][0m
+ 2405 |         cxuint nodeCount = [0;32m0[0m;[0m
+      | [0;1;32m               ^
+[0m1 warning generated.
+[ 32%] [32mBuilding CXX object amdasm/CMakeFiles/CLRXAmdAsmStatic.dir/AsmWait.cpp.o[0m
+In file included from /build/source/amdasm/AsmWait.cpp:30:
+In file included from /build/source/CLRX/amdasm/Assembler.h:41:
+[1m/build/source/CLRX/utils/DTree.h:2405:16: [0m[0;1;35mwarning: [0m[1mvariable 'nodeCount' set but not used [-Wunused-but-set-variable][0m
+ 2405 |         cxuint nodeCount = [0;32m0[0m;[0m
+      | [0;1;32m               ^
+[0m[ 33%] [32mBuilding CXX object amdbin/CMakeFiles/CLRXAmdBin.dir/ROCmMetadataMP.cpp.o[0m
+[1m/build/source/amdasm/AsmWait.cpp:686:36: [0m[0;1;35mwarning: [0m[1mvariable 'rcount2' set but not used [-Wunused-but-set-variable][0m
+  686 |                 cxuint rcount = [0;32m0[0m, rcount2 = [0;32m0[0m;[0m
+      | [0;1;32m                                   ^
+[0m1 warning generated.
+[ 34%] [32mBuilding CXX object amdasm/CMakeFiles/CLRXAmdAsmStatic.dir/Assembler.cpp.o[0m
+1 warning generated.
+[ 34%] [32mBuilding CXX object amdasm/CMakeFiles/CLRXAmdAsmStatic.dir/Disassembler.cpp.o[0m
+[ 35%] [32mBuilding CXX object amdasm/CMakeFiles/CLRXAmdAsmStatic.dir/DisasmAmd.cpp.o[0m
+[1m/build/source/amdasm/AsmWait.cpp:78:20: [0m[0;1;35mwarning: [0m[1munused function 'qregWrite' [-Wunused-function][0m
+   78 | [0;34mstatic[0m [0;34minline[0m [0;34mbool[0m qregWrite(uint16_t qreg)[0m
+      | [0;1;32m                   ^~~~~~~~~
+[0m[1m/build/source/amdasm/AsmWait.cpp:81:24: [0m[0;1;35mwarning: [0m[1munused function 'qregReg' [-Wunused-function][0m
+   81 | [0;34mstatic[0m [0;34minline[0m uint16_t qregReg(uint16_t qreg)[0m
+      | [0;1;32m                       ^~~~~~~
+[0mIn file included from /build/source/amdasm/Assembler.cpp:32:
+In file included from /build/source/CLRX/amdasm/Assembler.h:41:
+[1m/build/source/CLRX/utils/DTree.h:2405:16: [0m[0;1;35mwarning: [0m[1mvariable 'nodeCount' set but not used [-Wunused-but-set-variable][0m
+ 2405 |         cxuint nodeCount = [0;32m0[0m;[0m
+      | [0;1;32m               ^
+[0m4 warnings generated.
+[1m/build/source/amdbin/ROCmMetadataMP.cpp:1227:20: [0m[0;1;35mwarning: [0m[1munused function 'hasValue' [-Wunused-function][0m
+ 1227 | [0;34mstatic[0m [0;34minline[0m [0;34mbool[0m hasValue(cxuint value)[0m
+      | [0;1;32m                   ^~~~~~~~
+[0m[ 35%] [1m[32mLinking CXX executable DTree[0m
+[ 35%] Built target DTree
+[ 36%] [32mBuilding CXX object amdasm/CMakeFiles/CLRXAmdAsmStatic.dir/DisasmAmdCL2.cpp.o[0m
+1 warning generated.
+[ 36%] [1m[32mLinking CXX shared library libCLRXAmdBin.so[0m
+[ 36%] [32mBuilding CXX object amdasm/CMakeFiles/CLRXAmdAsmStatic.dir/DisasmGallium.cpp.o[0m
+[ 36%] Built target CLRXAmdBin
+[ 37%] [32mBuilding CXX object amdasm/CMakeFiles/CLRXAmdAsmStatic.dir/DisasmROCm.cpp.o[0m
+4 warnings generated.
+[ 37%] [32mBuilding CXX object amdasm/CMakeFiles/CLRXAmdAsmStatic.dir/GCNAsmEncode1.cpp.o[0m
+[ 38%] [32mBuilding CXX object amdasm/CMakeFiles/CLRXAmdAsmStatic.dir/GCNAsmEncode2.cpp.o[0m
+1 warning generated.
+[ 39%] [32mBuilding CXX object amdasm/CMakeFiles/CLRXAmdAsmStatic.dir/GCNAsmHelpers.cpp.o[0m
+In file included from /build/source/amdasm/GCNAsmEncode1.cpp:26:
+In file included from /build/source/CLRX/amdasm/Assembler.h:41:
+[1m/build/source/CLRX/utils/DTree.h:2405:16: [0m[0;1;35mwarning: [0m[1mvariable 'nodeCount' set but not used [-Wunused-but-set-variable][0m
+ 2405 |         cxuint nodeCount = [0;32m0[0m;[0m
+      | [0;1;32m               ^
+[0m1 warning generated.
+[ 39%] [32mBuilding CXX object amdasm/CMakeFiles/CLRXAmdAsmStatic.dir/GCNAssembler.cpp.o[0m
+In file included from /build/source/amdasm/GCNAsmEncode2.cpp:26:
+In file included from /build/source/CLRX/amdasm/Assembler.h:41:
+[1m/build/source/CLRX/utils/DTree.h:2405:16: [0m[0;1;35mwarning: [0m[1mvariable 'nodeCount' set but not used [-Wunused-but-set-variable][0m
+ 2405 |         cxuint nodeCount = [0;32m0[0m;[0m
+      | [0;1;32m               ^
+[0m[ 40%] [32mBuilding CXX object amdasm/CMakeFiles/CLRXAmdAsmStatic.dir/GCNDisasm.cpp.o[0m
+In file included from /build/source/amdasm/GCNAsmHelpers.cpp:28:
+In file included from /build/source/amdasm/GCNAsmInternals.h:29:
+In file included from /build/source/CLRX/amdasm/Assembler.h:41:
+[1m/build/source/CLRX/utils/DTree.h:2405:16: [0m[0;1;35mwarning: [0m[1mvariable 'nodeCount' set but not used [-Wunused-but-set-variable][0m
+ 2405 |         cxuint nodeCount = [0;32m0[0m;[0m
+      | [0;1;32m               ^
+[0m[ 40%] [32mBuilding CXX object amdasm/CMakeFiles/CLRXAmdAsmStatic.dir/GCNDisasmDecode.cpp.o[0m
+[ 41%] [32mBuilding CXX object amdasm/CMakeFiles/CLRXAmdAsmStatic.dir/GCNInstructions.cpp.o[0m
+In file included from /build/source/amdasm/GCNAssembler.cpp:27:
+In file included from /build/source/CLRX/amdasm/Assembler.h:41:
+[1m/build/source/CLRX/utils/DTree.h:2405:16: [0m[0;1;35mwarning: [0m[1mvariable 'nodeCount' set but not used [-Wunused-but-set-variable][0m
+ 2405 |         cxuint nodeCount = [0;32m0[0m;[0m
+      | [0;1;32m               ^
+[0m[1m/build/source/amdasm/GCNAsmEncode2.cpp:811:27: [0m[0;1;35mwarning: [0m[1moperator '?:' has lower precedence than '|'; '|' will be evaluated first [-Wbitwise-conditional-parentheses][0m
+  811 |         (haveR128|haveA16 ? [0;32m0x8000U[0m : [0;32m0[0m) | (haveDlc ? [0;32m0x80U[0m : [0;32m0[0m) |[0m
+      | [0;1;32m         ~~~~~~~~~~~~~~~~ ^
+[0m[1m/build/source/amdasm/GCNAsmEncode2.cpp:811:27: [0m[0;1;36mnote: [0mplace parentheses around the '|' expression to silence this warning[0m
+  811 |         (haveR128|haveA16 ? [0;32m0x8000U[0m : [0;32m0[0m) | (haveDlc ? [0;32m0x80U[0m : [0;32m0[0m) |[0m
+      | [0;1;32m                          ^
+[0m      | [0;32m         (               )
+[0m[1m/build/source/amdasm/GCNAsmEncode2.cpp:811:27: [0m[0;1;36mnote: [0mplace parentheses around the '?:' expression to evaluate it first[0m
+  811 |         (haveR128|haveA16 ? [0;32m0x8000U[0m : [0;32m0[0m) | (haveDlc ? [0;32m0x80U[0m : [0;32m0[0m) |[0m
+      | [0;1;32m                          ^            
+[0m      | [0;32m                  (                    )
+[0m[1m/build/source/amdasm/GCNAsmEncode2.cpp:1357:29: [0m[0;1;35mwarning: [0m[1moperator '?:' has lower precedence than '|'; '|' will be evaluated first [-Wbitwise-conditional-parentheses][0m
+ 1357 |             (haveTfe|haveNv ? ([0;32m1U[0m<<[0;32m23[0m) : [0;32m0[0m) | (uint32_t(vdstReg.bstart()&[0;32m0xff[0m)<<[0;32m24[0m) |[0m
+      | [0;1;32m             ~~~~~~~~~~~~~~ ^
+[0m[1m/build/source/amdasm/GCNAsmEncode2.cpp:1357:29: [0m[0;1;36mnote: [0mplace parentheses around the '|' expression to silence this warning[0m
+ 1357 |             (haveTfe|haveNv ? ([0;32m1U[0m<<[0;32m23[0m) : [0;32m0[0m) | (uint32_t(vdstReg.bstart()&[0;32m0xff[0m)<<[0;32m24[0m) |[0m
+      | [0;1;32m                            ^
+[0m      | [0;32m             (             )
+[0m[1m/build/source/amdasm/GCNAsmEncode2.cpp:1357:29: [0m[0;1;36mnote: [0mplace parentheses around the '?:' expression to evaluate it first[0m
+ 1357 |             (haveTfe|haveNv ? ([0;32m1U[0m<<[0;32m23[0m) : [0;32m0[0m) | (uint32_t(vdstReg.bstart()&[0;32m0xff[0m)<<[0;32m24[0m) |[0m
+      | [0;1;32m                            ^             
+[0m      | [0;32m                     (                    )
+[0m[ 42%] [32mBuilding CXX object amdasm/CMakeFiles/CLRXAmdAsm.dir/AsmAmdCL2Format.cpp.o[0m
+[ 42%] [32mBuilding CXX object tests/amdbin/CMakeFiles/GalliumBinGen.dir/GalliumBinGen.cpp.o[0m
+3 warnings generated.
+[ 42%] [32mBuilding CXX object amdasm/CMakeFiles/CLRXAmdAsm.dir/AsmAmdFormat.cpp.o[0m
+In file included from /build/source/amdasm/AsmAmdCL2Format.cpp:29:
+In file included from /build/source/CLRX/amdasm/Assembler.h:41:
+[1m/build/source/CLRX/utils/DTree.h:2405:16: [0m[0;1;35mwarning: [0m[1mvariable 'nodeCount' set but not used [-Wunused-but-set-variable][0m
+ 2405 |         cxuint nodeCount = [0;32m0[0m;[0m
+      | [0;1;32m               ^
+[0m1 warning generated.
+[ 43%] [32mBuilding CXX object amdasm/CMakeFiles/CLRXAmdAsm.dir/AsmExpression.cpp.o[0m
+1 warning generated.
+[ 43%] [32mBuilding CXX object tests/amdbin/CMakeFiles/AmdBinGen.dir/AmdBinGen.cpp.o[0m
+[ 43%] [32mBuilding CXX object tests/amdbin/CMakeFiles/AmdBinLoading.dir/AmdBinLoading.cpp.o[0m
+1 warning generated.
+In file included from /build/source/amdasm/AsmExpression.cpp:29:
+In file included from /build/source/CLRX/amdasm/Assembler.h:41:
+[1m/build/source/CLRX/utils/DTree.h:2405:16: [0m[0;1;35mwarning: [0m[1mvariable 'nodeCount' set but not used [-Wunused-but-set-variable][0m
+ 2405 |         cxuint nodeCount = [0;32m0[0m;[0m
+      | [0;1;32m               ^
+[0mIn file included from /build/source/amdasm/AsmAmdFormat.cpp:28:
+In file included from /build/source/CLRX/amdasm/Assembler.h:41:
+[1m/build/source/CLRX/utils/DTree.h:2405:16: [0m[0;1;35mwarning: [0m[1mvariable 'nodeCount' set but not used [-Wunused-but-set-variable][0m
+ 2405 |         cxuint nodeCount = [0;32m0[0m;[0m
+      | [0;1;32m               ^
+[0m[ 44%] [32mBuilding CXX object tests/amdbin/CMakeFiles/AmdCL2BinGen.dir/AmdCL2BinGen.cpp.o[0m
+1 warning generated.
+[ 45%] [1m[32mLinking CXX executable GalliumBinGen[0m
+[ 46%] [1m[32mLinking CXX static library libCLRXAmdAsm.a[0m
+[ 46%] Built target CLRXAmdAsmStatic
+[ 47%] [32mBuilding CXX object tests/amdbin/CMakeFiles/ROCmBinGen.dir/ROCmBinGen.cpp.o[0m
+[ 47%] Built target Galliugot build log for '/nix/store/b3nz9l1gdlz91qg1ips1hps7mwpw6zwd-clrx-0.1.9-fb8fbf9.drv' from 'daemon'
+mBinGen
+[ 48%] [32mBuilding CXX object tests/amdbin/CMakeFiles/ROCmMetadata.dir/ROCmMetadata.cpp.o[0m
+[ 49%] [1m[32mLinking CXX executable AmdBinGen[0m
+[ 49%] [1m[32mLinking CXX executable ROCmBinGen[0m
+[ 49%] Built target ROCmBinGen
+[ 49%] Built target AmdBinGen
+[ 50%] [32mBuilding CXX object tests/amdbin/CMakeFiles/ROCmMsgPack.dir/ROCmMsgPack.cpp.o[0m
+[ 50%] [32mBuilding CXX object tests/amdbin/CMakeFiles/ROCmMsgPackWrite.dir/ROCmMsgPackWrite.cpp.o[0m
+[ 51%] [1m[32mLinking CXX executable AmdBinLoading[0m
+1 warning generated.
+[ 51%] [32mBuilding CXX object amdasm/CMakeFiles/CLRXAmdAsm.dir/AsmFormats.cpp.o[0m
+[ 51%] Built target AmdBinLoading
+[ 52%] [32mBuilding CXX object amdasm/CMakeFiles/CLRXAmdAsm.dir/AsmGalliumFormat.cpp.o[0m
+1 warning generated.
+[ 53%] [32mBuilding CXX object amdasm/CMakeFiles/CLRXAmdAsm.dir/AsmPseudoOps.cpp.o[0m
+[ 53%] [1m[32mLinking CXX executable AmdCL2BinGen[0m
+[ 53%] Built target AmdCL2BinGen
+[ 53%] [32mBuilding CXX object amdasm/CMakeFiles/CLRXAmdAsm.dir/AsmPseudoOpsCode1.cpp.o[0m
+In file included from /build/source/amdasm/AsmGalliumFormat.cpp:30:
+In file included from /build/source/CLRX/amdasm/Assembler.h:41:
+[1m/build/source/CLRX/utils/DTree.h:2405:16: [0m[0;1;35mwarning: [0m[1mvariable 'nodeCount' set but not used [-Wunused-but-set-variable][0m
+ 2405 |         cxuint nodeCount = [0;32m0[0m;[0m
+      | [0;1;32m               ^
+[0m1 warning generated.
+[ 54%] [32mBuilding CXX object amdasm/CMakeFiles/CLRXAmdAsm.dir/AsmROCmFormat.cpp.o[0m
+In file included from /build/source/amdasm/AsmFormats.cpp:27:
+In file included from /build/source/CLRX/amdasm/Assembler.h:41:
+[1m/build/source/CLRX/utils/DTree.h:2405:16: [0m[0;1;35mwarning: [0m[1mvariable 'nodeCount' set but not used [-Wunused-but-set-variable][0m
+ 2405 |         cxuint nodeCount = [0;32m0[0m;[0m
+      | [0;1;32m               ^
+[0mIn file included from /build/source/amdasm/AsmPseudoOps.cpp:26:
+In file included from /build/source/CLRX/amdasm/Assembler.h:41:
+[1m/build/source/CLRX/utils/DTree.h:2405:16: [0m[0;1;35mwarning: [0m[1mvariable 'nodeCount' set but not used [-Wunused-but-set-variable][0m
+ 2405 |         cxuint nodeCount = [0;32m0[0m;[0m
+      | [0;1;32m               ^
+[0m[ 54%] [1m[32mLinking CXX executable ROCmMetadata[0m
+[ 55%] [1m[32mLinking CXX executable ROCmMsgPackWrite[0m
+[ 55%] Built target ROCmMetadata
+[ 55%] [32mBuilding CXX object amdasm/CMakeFiles/CLRXAmdAsm.dir/AsmRegAlloc.cpp.o[0m
+[ 55%] Built target ROCmMsgPackWrite
+[ 56%] [32mBuilding CXX object amdasm/CMakeFiles/CLRXAmdAsm.dir/AsmRegAllocLive.cpp.o[0m
+In file included from /build/source/amdasm/AsmPseudoOpsCode1.cpp:33:
+In file included from /build/source/CLRX/amdasm/Assembler.h:41:
+[1m/build/source/CLRX/utils/DTree.h:2405:16: [0m[0;1;35mwarning: [0m[1mvariable 'nodeCount' set but not used [-Wunused-but-set-variable][0m
+ 2405 |         cxuint nodeCount = [0;32m0[0m;[0m
+      | [0;1;32m               ^
+[0mIn file included from /build/source/amdasm/AsmROCmFormat.cpp:29:
+In file included from /build/source/CLRX/amdasm/Assembler.h:41:
+[1m/build/source/CLRX/utils/DTree.h:2405:16: [0m[0;1;35mwarning: [0m[1mvariable 'nodeCount' set but not used [-Wunused-but-set-variable][0m
+ 2405 |         cxuint nodeCount = [0;32m0[0m;[0m
+      | [0;1;32m               ^
+[0mIn file included from /build/source/amdasm/AsmRegAlloc.cpp:35:
+In file included from /build/source/CLRX/amdasm/Assembler.h:41:
+[1m/build/source/CLRX/utils/DTree.h:2405:16: [0m[0;1;35mwarning: [0m[1mvariable 'nodeCount' set but not used [-Wunused-but-set-variable][0m
+ 2405 |         cxuint nodeCount = [0;32m0[0m;[0m
+      | [0;1;32m               ^
+[0m1 warning generated.
+[ 57%] [32mBuilding CXX object amdasm/CMakeFiles/CLRXAmdAsm.dir/AsmRegAllocSSAData.cpp.o[0m
+In file included from /build/source/amdasm/AsmRegAllocLive.cpp:32:
+In file included from /build/source/CLRX/amdasm/Assembler.h:41:
+[1m/build/source/CLRX/utils/DTree.h:2405:16: [0m[0;1;35mwarning: [0m[1mvariable 'nodeCount' set but not used [-Wunused-but-set-variable][0m
+ 2405 |         cxuint nodeCount = [0;32m0[0m;[0m
+      | [0;1;32m               ^
+[0m1 warning generated.
+[ 57%] [32mBuilding CXX object amdasm/CMakeFiles/CLRXAmdAsm.dir/AsmSource.cpp.o[0m
+1 warning generated.
+In file included from /build/source/amdasm/AsmRegAllocSSAData.cpp:31:
+In file included from /build/source/CLRX/amdasm/Assembler.h:41:
+[1m/build/source/CLRX/utils/DTree.h:2405:16: [0m[0;1;35mwarning: [0m[1mvariable 'nodeCount' set but not used [-Wunused-but-set-variable][0m
+ 2405 |         cxuint nodeCount = [0;32m0[0m;[0m
+      | [0;1;32m               ^
+[0m[ 58%] [32mBuilding CXX object amdasm/CMakeFiles/CLRXAmdAsm.dir/AsmWait.cpp.o[0m
+In file included from /build/source/amdasm/AsmSource.cpp:29:
+In file included from /build/source/CLRX/amdasm/Assembler.h:41:
+[1m/build/source/CLRX/utils/DTree.h:2405:16: [0m[0;1;35mwarning: [0m[1mvariable 'nodeCount' set but not used [-Wunused-but-set-variable][0m
+ 2405 |         cxuint nodeCount = [0;32m0[0m;[0m
+      | [0;1;32m               ^
+[0mIn file included from /build/source/amdasm/AsmWait.cpp:30:
+In file included from /build/source/CLRX/amdasm/Assembler.h:41:
+[1m/build/source/CLRX/utils/DTree.h:2405:16: [0m[0;1;35mwarning: [0m[1mvariable 'nodeCount' set but not used [-Wunused-but-set-variable][0m
+ 2405 |         cxuint nodeCount = [0;32m0[0m;[0m
+      | [0;1;32m               ^
+[0m1 warning generated.
+[ 58%] [32mBuilding CXX object amdasm/CMakeFiles/CLRXAmdAsm.dir/Assembler.cpp.o[0m
+[1m/build/source/amdasm/AsmWait.cpp:686:36: [0m[0;1;35mwarning: [0m[1mvariable 'rcount2' set but not used [-Wunused-but-set-variable][0m
+  686 |                 cxuint rcount = [0;32m0[0m, rcount2 = [0;32m0[0m;[0m
+      | [0;1;32m                                   ^
+[0mIn file included from /build/source/amdasm/Assembler.cpp:32:
+In file included from /build/source/CLRX/amdasm/Assembler.h:41:
+[1m/build/source/CLRX/utils/DTree.h:2405:16: [0m[0;1;35mwarning: [0m[1mvariable 'nodeCount' set but not used [-Wunused-but-set-variable][0m
+ 2405 |         cxuint nodeCount = [0;32m0[0m;[0m
+      | [0;1;32m               ^
+[0m1 warning generated.
+[ 59%] [32mBuilding CXX object amdasm/CMakeFiles/CLRXAmdAsm.dir/Disassembler.cpp.o[0m
+[1m/build/source/amdasm/AsmWait.cpp:78:20: [0m[0;1;35mwarning: [0m[1munused function 'qregWrite' [-Wunused-function][0m
+   78 | [0;34mstatic[0m [0;34minline[0m [0;34mbool[0m qregWrite(uint16_t qreg)[0m
+      | [0;1;32m                   ^~~~~~~~~
+[0m[1m/build/source/amdasm/AsmWait.cpp:81:24: [0m[0;1;35mwarning: [0m[1munused function 'qregReg' [-Wunused-function][0m
+   81 | [0;34mstatic[0m [0;34minline[0m uint16_t qregReg(uint16_t qreg)[0m
+      | [0;1;32m                       ^~~~~~~
+[0m[ 60%] [1m[32mLinking CXX executable ROCmMsgPack[0m
+[ 60%] Built target ROCmMsgPack
+[ 61%] [32mBuilding CXX object amdasm/CMakeFiles/CLRXAmdAsm.dir/DisasmAmd.cpp.o[0m
+1 warning generated.
+[ 61%] [32mBuilding CXX object amdasm/CMakeFiles/CLRXAmdAsm.dir/DisasmAmdCL2.cpp.o[0m
+1 warning generated.
+[ 62%] [32mBuilding CXX object amdasm/CMakeFiles/CLRXAmdAsm.dir/DisasmGallium.cpp.o[0m
+[ 62%] [32mBuilding CXX object amdasm/CMakeFiles/CLRXAmdAsm.dir/DisasmROCm.cpp.o[0m
+4 warnings generated.
+[ 63%] [32mBuilding CXX object amdasm/CMakeFiles/CLRXAmdAsm.dir/GCNAsmEncode1.cpp.o[0m
+[ 64%] [32mBuilding CXX object amdasm/CMakeFiles/CLRXAmdAsm.dir/GCNAsmEncode2.cpp.o[0m
+[ 64%] [32mBuilding CXX object amdasm/CMakeFiles/CLRXAmdAsm.dir/GCNAsmHelpers.cpp.o[0m
+In file included from /build/source/amdasm/GCNAsmEncode1.cpp:26:
+In file included from /build/source/CLRX/amdasm/Assembler.h:41:
+[1m/build/source/CLRX/utils/DTree.h:2405:16: [0m[0;1;35mwarning: [0m[1mvariable 'nodeCount' set but not used [-Wunused-but-set-variable][0m
+ 2405 |         cxuint nodeCount = [0;32m0[0m;[0m
+      | [0;1;32m               ^
+[0mIn file included from /build/source/amdasm/GCNAsmEncode2.cpp:26:
+In file included from /build/source/CLRX/amdasm/Assembler.h:41:
+[1m/build/source/CLRX/utils/DTree.h:2405:16: [0m[0;1;35mwarning: [0m[1mvariable 'nodeCount' set but not used [-Wunused-but-set-variable][0m
+ 2405 |         cxuint nodeCount = [0;32m0[0m;[0m
+      | [0;1;32m               ^
+[0mIn file included from /build/source/amdasm/GCNAsmHelpers.cpp:28:
+In file included from /build/source/amdasm/GCNAsmInternals.h:29:
+In file included from /build/source/CLRX/amdasm/Assembler.h:41:
+[1m/build/source/CLRX/utils/DTree.h:2405:16: [0m[0;1;35mwarning: [0m[1mvariable 'nodeCount' set but not used [-Wunused-but-set-variable][0m
+ 2405 |         cxuint nodeCount = [0;32m0[0m;[0m
+      | [0;1;32m               ^
+[0m[ 65%] [32mBuilding CXX object amdasm/CMakeFiles/CLRXAmdAsm.dir/GCNAssembler.cpp.o[0m
+[ 65%] [32mBuilding CXX object amdasm/CMakeFiles/CLRXAmdAsm.dir/GCNDisasm.cpp.o[0m
+[1m/build/source/amdasm/GCNAsmEncode2.cpp:811:27: [0m[0;1;35mwarning: [0m[1moperator '?:' has lower precedence than '|'; '|' will be evaluated first [-Wbitwise-conditional-parentheses][0m
+  811 |         (haveR128|haveA16 ? [0;32m0x8000U[0m : [0;32m0[0m) | (haveDlc ? [0;32m0x80U[0m : [0;32m0[0m) |[0m
+      | [0;1;32m         ~~~~~~~~~~~~~~~~ ^
+[0m[1m/build/source/amdasm/GCNAsmEncode2.cpp:811:27: [0m[0;1;36mnote: [0mplace parentheses around the '|' expression to silence this warning[0m
+  811 |         (haveR128|haveA16 ? [0;32m0x8000U[0m : [0;32m0[0m) | (haveDlc ? [0;32m0x80U[0m : [0;32m0[0m) |[0m
+      | [0;1;32m                          ^
+[0m      | [0;32m         (               )
+[0m[1m/build/source/amdasm/GCNAsmEncode2.cpp:811:27: [0m[0;1;36mnote: [0mplace parentheses around the '?:' expression to evaluate it first[0m
+  811 |         (haveR128|haveA16 ? [0;32m0x8000U[0m : [0;32m0[0m) | (haveDlc ? [0;32m0x80U[0m : [0;32m0[0m) |[0m
+      | [0;1;32m                          ^            
+[0m      | [0;32m                  (                    )
+[0m[1m/build/source/amdasm/GCNAsmEncode2.cpp:1357:29: [0m[0;1;35mwarning: [0m[1moperator '?:' has lower precedence than '|'; '|' will be evaluated first [-Wbitwise-conditional-parentheses][0m
+ 1357 |             (haveTfe|haveNv ? ([0;32m1U[0m<<[0;32m23[0m) : [0;32m0[0m) | (uint32_t(vdstReg.bstart()&[0;32m0xff[0m)<<[0;32m24[0m) |[0m
+      | [0;1;32m             ~~~~~~~~~~~~~~ ^
+[0m[1m/build/source/amdasm/GCNAsmEncode2.cpp:1357:29: [0m[0;1;36mnote: [0mplace parentheses around the '|' expression to silence this warning[0m
+ 1357 |             (haveTfe|haveNv ? ([0;32m1U[0m<<[0;32m23[0m) : [0;32m0[0m) | (uint32_t(vdstReg.bstart()&[0;32m0xff[0m)<<[0;32m24[0m) |[0m
+      | [0;1;32m                            ^
+[0m      | [0;32m             (             )
+[0m[1m/build/source/amdasm/GCNAsmEncode2.cpp:1357:29: [0m[0;1;36mnote: [0mplace parentheses around the '?:' expression to evaluate it first[0m
+ 1357 |             (haveTfe|haveNv ? ([0;32m1U[0m<<[0;32m23[0m) : [0;32m0[0m) | (uint32_t(vdstReg.bstart()&[0;32m0xff[0m)<<[0;32m24[0m) |[0m
+      | [0;1;32m                            ^             
+[0m      | [0;32m                     (                    )
+[0mIn file included from /build/source/amdasm/GCNAssembler.cpp:27:
+In file included from /build/source/CLRX/amdasm/Assembler.h:41:
+[1m/build/source/CLRX/utils/DTree.h:2405:16: [0m[0;1;35mwarning: [0m[1mvariable 'nodeCount' set but not used [-Wunused-but-set-variable][0m
+ 2405 |         cxuint nodeCount = [0;32m0[0m;[0m
+      | [0;1;32m               ^
+[0m1 warning generated.
+[ 66%] [32mBuilding CXX object amdasm/CMakeFiles/CLRXAmdAsm.dir/GCNDisasmDecode.cpp.o[0m
+1 warning generated.
+[ 67%] [32mBuilding CXX object amdasm/CMakeFiles/CLRXAmdAsm.dir/GCNInstructions.cpp.o[0m
+1 warning generated.
+3 warnings generated.
+1 warning generated.
+1 warning generated.
+1 warning generated.
+[ 67%] [1m[32mLinking CXX shared library libCLRXAmdAsm.so[0m
+[ 67%] Built target CLRXAmdAsm
+[ 68%] [32mBuilding CXX object tests/amdasm/CMakeFiles/GCNDisasmLabels.dir/GCNDisasmLabels.cpp.o[0m
+[ 69%] [32mBuilding CXX object tests/amdasm/CMakeFiles/GCNDisasmOpcodes.dir/GCNDisasmOpcodes.cpp.o[0m
+[ 71%] [32mBuilding CXX object tests/amdasm/CMakeFiles/AssemblerBasics.dir/AssemblerBasics.cpp.o[0m
+[ 71%] [32mBuilding CXX object tests/amdasm/CMakeFiles/DisasmDataTest.dir/DisasmDataTest.cpp.o[0m
+[ 71%] [32mBuilding CXX object tests/amdasm/CMakeFiles/AsmAmdCL2Format.dir/AsmAmdCL2Format.cpp.o[0m
+[ 71%] [32mBuilding CXX object tests/amdasm/CMakeFiles/AsmExprParse.dir/AsmExprParse.cpp.o[0m
+[ 72%] [32mBuilding CXX object tests/amdasm/CMakeFiles/AsmAmdFormat.dir/AsmAmdFormat.cpp.o[0m
+[ 73%] [32mBuilding CXX object tests/amdasm/CMakeFiles/AsmGalliumFormat.dir/AsmGalliumFormat.cpp.o[0m
+In file included from /build/source/tests/amdasm/AssemblerBasics.cpp:26:
+In file included from /build/source/CLRX/amdasm/Assembler.h:41:
+[1m/build/source/CLRX/utils/DTree.h:2405:16: [0m[0;1;35mwarning: [0m[1mvariable 'nodeCount' set but not used [-Wunused-but-set-variable][0m
+ 2405 |         cxuint nodeCount = [0;32m0[0m;[0m
+      | [0;1;32m               ^
+[0mIn file included from /build/source/tests/amdasm/AsmGalliumFormat.cpp:28:
+In file included from /build/source/CLRX/amdasm/Assembler.h:41:
+[1m/build/source/CLRX/utils/DTree.h:2405:16: [0m[0;1;35mwarning: [0m[1mvariable 'nodeCount' set but not used [-Wunused-but-set-variable][0m
+ 2405 |         cxuint nodeCount = [0;32m0[0m;[0m
+      | [0;1;32m               ^
+[0mIn file included from /build/source/tests/amdasm/AsmAmdFormat.cpp:28:
+In file included from /build/source/CLRX/amdasm/Assembler.h:41:
+[1m/build/source/CLRX/utils/DTree.h:2405:16: [0m[0;1;35mwarning: [0m[1mvariable 'nodeCount' set but not used [-Wunused-but-set-variable][0m
+ 2405 |         cxuint nodeCount = [0;32m0[0m;[0m
+      | [0;1;32m               ^
+[0mIn file included from /build/source/tests/amdasm/AsmAmdCL2Format.cpp:28:
+In file included from /build/source/CLRX/amdasm/Assembler.h:41:
+[1m/build/source/CLRX/utils/DTree.h:2405:16: [0m[0;1;35mwarning: [0m[1mvariable 'nodeCount' set but not used [-Wunused-but-set-variable][0m
+ 2405 |         cxuint nodeCount = [0;32m0[0m;[0m
+      | [0;1;32m               ^
+[0mIn file included from /build/source/tests/amdasm/AsmExprParse.cpp:25:
+In file included from /build/source/CLRX/amdasm/Assembler.h:41:
+[1m/build/source/CLRX/utils/DTree.h:2405:16: [0m[0;1;35mwarning: [0m[1mvariable 'nodeCount' set but not used [-Wunused-but-set-variable][0m
+ 2405 |         cxuint nodeCount = [0;32m0[0m;[0m
+      | [0;1;32m               ^
+[0m[ 74%] [32mBuilding CXX object tests/amdasm/CMakeFiles/GCNDisasmOpcodes.dir/GCNDisasmOpc11.cpp.o[0m
+[ 74%] [32mBuilding CXX object tests/amdasm/CMakeFiles/GCNDisasmOpcodes.dir/GCNDisasmOpc12.cpp.o[0m
+[ 75%] [1m[32mLinking CXX executable GCNDisasmLabels[0m
+[ 76%] [32mBuilding CXX object tests/amdasm/CMakeFiles/GCNDisasmOpcodes.dir/GCNDisasmOpc14.cpp.o[0m
+[ 77%] [1m[32mLinking CXX executable DisasmDataTest[0m
+[ 77%] Built target GCNDisasmLabels
+[ 78%] [32mBuilding CXX object tests/amdasm/CMakeFiles/GCNDisasmOpcodes.dir/GCNDisasmOpc15.cpp.o[0m
+[ 79%] [32mBuilding CXX object tests/amdasm/CMakeFiles/AsmROCmFormat.dir/AsmROCmFormat.cpp.o[0m
+[ 79%] [1m[32mLinking CXX executable GCNDisasmOpcodes[0m
+[ 79%] Built target DisasmDataTest
+[ 79%] [32mBuilding CXX object tests/amdasm/CMakeFiles/GCNAsmOpcodes.dir/GCNAsmOpcodes.cpp.o[0m
+[ 79%] Built target GCNDisasmOpcodes
+[ 79%] [32mBuilding CXX object tests/amdasm/CMakeFiles/AsmRegPool.dir/AsmRegPool.cpp.o[0m
+1 warning generated.
+1 warning generated.
+[ 79%] [1m[32mLinking CXX executable AsmGalliumFormat[0m
+[ 80%] [1m[32mLinking CXX executable AsmExprParse[0m
+1 warning generated.
+1 warning generated.
+[ 81%] [32mBuilding CXX object tests/amdasm/CMakeFiles/AssemblerBasics.dir/AsmBasicsCases1.cpp.o[0m
+[ 82%] [1m[32mLinking CXX executable AsmAmdFormat[0m
+[ 82%] Built target AsmGalliumFormat
+[ 83%] [32mBuilding CXX object tests/amdasm/CMakeFiles/GCNRegVarUsage.dir/GCNRegVarUsage.cpp.o[0m
+[ 83%] Built target AsmExprParse
+1 warning generated.
+[ 83%] [32mBuilding CXX object tests/amdasm/CMakeFiles/AsmCodeFlow.dir/AsmCodeFlow.cpp.o[0m
+[ 83%] [1m[32mLinking CXX executable AsmAmdCL2Format[0m
+[ 83%] Built target AsmAmdFormat
+In file included from /build/source/tests/amdasm/AsmROCmFormat.cpp:28:
+In file included from /build/source/CLRX/amdasm/Assembler.h:41:
+[1m/build/source/CLRX/utils/DTree.h:2405:16: [0m[0;1;35mwarning: [0m[1mvariable 'nodeCount' set but not used [-Wunused-but-set-variable][0m
+ 2405 |         cxuint nodeCount = [0;32m0[0m;[0m
+      | [0;1;32m               ^
+[0m[ 84%] [32mBuilding CXX object tests/amdasm/CMakeFiles/AsmRegAlloc.dir/AsmRegAlloc.cpp.o[0m
+In file included from /build/source/tests/amdasm/GCNAsmOpcodes.cpp:23:
+In file included from /build/source/CLRX/amdasm/Assembler.h:41:
+[1m/build/source/CLRX/utils/DTree.h:2405:16: [0m[0;1;35mwarning: [0m[1mvariable 'nodeCount' set but not used [-Wunused-but-set-variable][0m
+ 2405 |         cxuint nodeCount = [0;32m0[0m;[0m
+      | [0;1;32m               ^
+[0m[ 84%] Built target AsmAmdCL2Format
+[ 84%] [32mBuilding CXX object tests/amdasm/CMakeFiles/AssemblerBasics.dir/AsmBasicsCases2.cpp.o[0m
+In file included from /build/source/tests/amdasm/AsmRegPool.cpp:25:
+In file included from /build/source/CLRX/amdasm/Assembler.h:41:
+[1m/build/source/CLRX/utils/DTree.h:2405:16: [0m[0;1;35mwarning: [0m[1mvariable 'nodeCount' set but not used [-Wunused-but-set-variable][0m
+ 2405 |         cxuint nodeCount = [0;32m0[0m;[0m
+      | [0;1;32m               ^
+[0mIn file included from /build/source/tests/amdasm/AsmBasicsCases1.cpp:23:
+In file included from /build/source/CLRX/amdasm/Assembler.h:41:
+[1m/build/source/CLRX/utils/DTree.h:2405:16: [0m[0;1;35mwarning: [0m[1mvariable 'nodeCount' set but not used [-Wunused-but-set-variable][0m
+ 2405 |         cxuint nodeCount = [0;32m0[0m;[0m
+      | [0;1;32m               ^
+[0mIn file included from /build/source/tests/amdasm/GCNRegVarUsage.cpp:25:
+In file included from /build/source/CLRX/amdasm/Assembler.h:41:
+[1m/build/source/CLRX/utils/DTree.h:2405:16: [0m[0;1;35mwarning: [0m[1mvariable 'nodeCount' set but not used [-Wunused-but-set-variable][0m
+ 2405 |         cxuint nodeCount = [0;32m0[0m;[0m
+      | [0;1;32m               ^
+[0mIn file included from /build/source/tests/amdasm/AsmCodeFlow.cpp:25:
+In file included from /build/source/CLRX/amdasm/Assembler.h:41:
+[1m/build/source/CLRX/utils/DTree.h:2405:16: [0m[0;1;35mwarning: [0m[1mvariable 'nodeCount' set but not used [-Wunused-but-set-variable][0m
+ 2405 |         cxuint nodeCount = [0;32m0[0m;[0m
+      | [0;1;32m               ^
+[0mIn file included from /build/source/tests/amdasm/AsmRegAlloc.cpp:28:
+In file included from /build/source/CLRX/amdasm/Assembler.h:41:
+[1m/build/source/CLRX/utils/DTree.h:2405:16: [0m[0;1;35mwarning: [0m[1mvariable 'nodeCount' set but not used [-Wunused-but-set-variable][0m
+ 2405 |         cxuint nodeCount = [0;32m0[0m;[0m
+      | [0;1;32m               ^
+[0mIn file included from /build/source/tests/amdasm/AsmBasicsCases2.cpp:23:
+In file included from /build/source/CLRX/amdasm/Assembler.h:41:
+[1m/build/source/CLRX/utils/DTree.h:2405:16: [0m[0;1;35mwarning: [0m[1mvariable 'nodeCount' set but not used [-Wunused-but-set-variable][0m
+ 2405 |         cxuint nodeCount = [0;32m0[0m;[0m
+      | [0;1;32m               ^
+[0m1 warning generated.
+[ 85%] [32mBuilding CXX object tests/amdasm/CMakeFiles/GCNAsmOpcodes.dir/GCNAsmOpc11.cpp.o[0m
+[ 86%] [32mBuilding CXX object tests/amdasm/CMakeFiles/GCNAsmOpcodes.dir/GCNAsmOpc12.cpp.o[0m
+1 warning generated.
+[ 86%] [32mBuilding CXX object tests/amdasm/CMakeFiles/GCNAsmOpcodes.dir/GCNAsmOpc14.cpp.o[0m
+[ 86%] [1m[32mLinking CXX executable AsmROCmFormat[0m
+[ 87%] [32mBuilding CXX object tests/amdasm/CMakeFiles/GCNAsmOpcodes.dir/GCNAsmOpc15.cpp.o[0m
+1 warning generated.
+[ 88%] [1m[32mLinking CXX executable AsmRegPool[0m
+[ 88%] Built target AsmROCmFormat
+[ 89%] [32mBuilding CXX object tests/amdasm/CMakeFiles/AsmRegAlloc2.dir/AsmRegAlloc2.cpp.o[0m
+[ 89%] [1m[32mLinking CXX executable GCNAsmOpcodes[0m
+1 warning generated.
+[ 89%] [32mBuilding CXX object tests/amdasm/CMakeFiles/AsmRegAlloc3.dir/AsmRegAlloc3.cpp.o[0m
+[ 89%] Built target AsmRegPool
+[ 90%] [32mBuilding CXX object tests/amdasm/CMakeFiles/AsmSourcePosHandler.dir/AsmSourcePosHandler.cpp.o[0m
+1 warning generated.
+[ 90%] [1m[32mLinking CXX executable GCNRegVarUsage[0m
+[ 90%] Built target GCNAsmOpcodes
+[ 91%] [32mBuilding CXX object tests/amdasm/CMakeFiles/GCNWaitHandle.dir/GCNWaitHandle.cpp.o[0m
+1 warning generated.
+[ 92%] [1m[32mLinking CXX executable AsmCodeFlow[0m
+[ 92%] Built target GCNRegVarUsage
+[ 93%] [32mBuilding CXX object programs/CMakeFiles/clrxdisasm.dir/clrxdisasm.cpp.o[0m
+In file included from /build/source/tests/amdasm/AsmRegAlloc2.cpp:28:
+In file included from /build/source/CLRX/amdasm/Assembler.h:41:
+[1m/build/source/CLRX/utils/DTree.h:2405:16: [0m[0;1;35mwarning: [0m[1mvariable 'nodeCount' set but not used [-Wunused-but-set-variable][0m
+ 2405 |         cxuint nodeCount = [0;32m0[0m;[0m
+      | [0;1;32m               ^
+[0m1 warning generated.
+[ 94%] [1m[32mLinking CXX executable AssemblerBasics[0m
+[ 94%] Built target AsmCodeFlow
+[ 94%] [32mBuilding CXX object programs/CMakeFiles/clrxasm.dir/clrxasm.cpp.o[0m
+In file included from /build/source/tests/amdasm/AsmRegAlloc3.cpp:29:
+In file included from /build/source/CLRX/amdasm/Assembler.h:41:
+[1m/build/source/CLRX/utils/DTree.h:2405:16: [0m[0;1;35mwarning: [0m[1mvariable 'nodeCount' set but not used [-Wunused-but-set-variable][0m
+ 2405 |         cxuint nodeCount = [0;32m0[0m;[0m
+      | [0;1;32m               ^
+[0m[ 94%] Built target AssemblerBasics
+[ 95%] [32mBuilding CXX object tests/amdasm/CMakeFiles/AsmRegAlloc.dir/AsmRegAllocCase1.cpp.o[0m
+In file included from /build/source/tests/amdasm/GCNWaitHandle.cpp:28:
+In file included from /build/source/CLRX/amdasm/Assembler.h:41:
+[1m/build/source/CLRX/utils/DTree.h:2405:16: [0m[0;1;35mwarning: [0m[1mvariable 'nodeCount' set but not used [-Wunused-but-set-variable][0m
+ 2405 |         cxuint nodeCount = [0;32m0[0m;[0m
+      | [0;1;32m               ^
+[0m1 warning generated.
+[ 95%] [32mBuilding CXX object tests/amdasm/CMakeFiles/AsmRegAlloc.dir/AsmRegAllocCase2.cpp.o[0m
+In file included from /build/source/tests/amdasm/AsmRegAllocCase1.cpp:22:
+In file included from /build/source/CLRX/amdasm/Assembler.h:41:
+[1m/build/source/CLRX/utils/DTree.h:2405:16: [0m[0;1;35mwarning: [0m[1mvariable 'nodeCount' set but not used [-Wunused-but-set-variable][0m
+ 2405 |         cxuint nodeCount = [0;32m0[0m;[0m
+      | [0;1;32m               ^
+[0mIn file included from /build/source/programs/clrxasm.cpp:29:
+In file included from /build/source/CLRX/amdasm/Assembler.h:41:
+[1m/build/source/CLRX/utils/DTree.h:2405:16: [0m[0;1;35mwarning: [0m[1mvariable 'nodeCount' set but not used [-Wunused-but-set-variable][0m
+ 2405 |         cxuint nodeCount = [0;32m0[0m;[0m
+      | [0;1;32m               ^
+[0m[ 95%] [1m[32mLinking CXX executable clrxdisasm[0m
+[ 95%] [1m[32mLinking CXX executable AsmSourcePosHandler[0m
+[ 95%] Built target clrxdisasm
+[ 96%] [32mBuilding CXX object tests/amdasm/CMakeFiles/AsmRegAlloc.dir/AsmRegAllocCase3.cpp.o[0m
+In file included from /build/source/tests/amdasm/AsmRegAllocCase2.cpp:22:
+In file included from /build/source/CLRX/amdasm/Assembler.h:41:
+[1m/build/source/CLRX/utils/DTree.h:2405:16: [0m[0;1;35mwarning: [0m[1mvariable 'nodeCount' set but not used [-Wunused-but-set-variable][0m
+ 2405 |         cxuint nodeCount = [0;32m0[0m;[0m
+      | [0;1;32m               ^
+[0m[ 96%] Built target AsmSourcePosHandler
+1 warning generated.
+1 warning generated.
+[ 98%] [1m[32mLinking CXX executable GCNWaitHandle[0m
+[ 98%] [1m[32mLinking CXX executable clrxasm[0m
+In file included from /build/source/tests/amdasm/AsmRegAllocCase3.cpp:22:
+In file included from /build/source/CLRX/amdasm/Assembler.h:41:
+[1m/build/source/CLRX/utils/DTree.h:2405:16: [0m[0;1;35mwarning: [0m[1mvariable 'nodeCount' set but not used [-Wunused-but-set-variable][0m
+ 2405 |         cxuint nodeCount = [0;32m0[0m;[0m
+      | [0;1;32m               ^
+[0m[ 98%] Built target GCNWaitHandle
+[ 98%] Built target clrxasm
+1 warning generated.
+[ 99%] [1m[32mLinking CXX executable AsmRegAlloc2[0m
+[ 99%] Built target AsmRegAlloc2
+1 warning generated.
+1 warning generated.
+1 warning generated.
+[ 99%] [1m[32mLinking CXX executable AsmRegAlloc[0m
+[ 99%] Built target AsmRegAlloc
+1 warning generated.
+[100%] [1m[32mLinking CXX executable AsmRegAlloc3[0m
+[100%] Built target AsmRegAlloc3
+Running phase: checkPhase
+@nix { "action": "setPhase", "phase": "checkPhase" }
+Test project /build/source/build
+      Start  1: GCNDisasmOpcodes
+      Start  2: GCNDisasmLabels
+      Start  3: DisasmDataTest
+      Start  4: AsmExprParse
+      Start  5: AssemblerBasics
+      Start  6: AsmAmdFormat
+      Start  7: AsmAmdCL2Format
+      Start  8: AsmGalliumFormat
+ 1/30 Test  #1: GCNDisasmOpcodes .................   Passed    0.01 sec
+ 2/30 Test  #2: GCNDisasmLabels ..................   Passed    0.00 sec
+ 3/30 Test  #3: DisasmDataTest ...................   Passed    0.00 sec
+ 4/30 Test  #4: AsmExprParse .....................   Passed    0.00 sec
+ 5/30 Test  #6: AsmAmdFormat .....................   Passed    0.00 sec
+      Start  9: AsmROCmFormat
+      Start 10: GCNAsmOpcodes
+      Start 11: AsmRegPool
+      Start 12: GCNRegVarUsage
+      Start 13: AsmCodeFlow
+ 6/30 Test  #5: AssemblerBasics ..................   Passed    0.01 sec
+ 7/30 Test  #7: AsmAmdCL2Format ..................   Passed    0.00 sec
+ 8/30 Test  #8: AsmGalliumFormat .................   Passed    0.00 sec
+      Start 14: AsmRegAlloc
+      Start 15: AsmRegAlloc2
+      Start 16: AsmRegAlloc3
+ 9/30 Test  #9: AsmROCmFormat ....................   Passed    0.00 sec
+10/30 Test #11: AsmRegPool .......................   Passed    0.00 sec
+11/30 Test #13: AsmCodeFlow ......................   Passed    0.00 sec
+      Start 17: AsmSourcePosHandler
+      Start 18: GCNWaitHandle
+      Start 19: GalliumBinGen
+12/30 Test #15: AsmRegAlloc2 .....................   Passed    0.00 sec
+      Start 20: AmdBinGen
+13/30 Test #12: GCNRegVarUsage ...................   Passed    0.01 sec
+14/30 Test #17: AsmSourcePosHandler ..............   Passed    0.00 sec
+      Start 21: AmdBinLoading
+      Start 22: AmdCL2BinGen
+15/30 Test #18: GCNWaitHandle ....................   Passed    0.00 sec
+16/30 Test #19: GalliumBinGen ....................   Passed    0.00 sec
+17/30 Test #21: AmdBinLoading ....................   Passed    0.00 sec
+      Start 23: ROCmBinGen
+      Start 24: ROCmMetadata
+      Start 25: ROCmMsgPack
+18/30 Test #16: AsmRegAlloc3 .....................   Passed    0.01 sec
+19/30 Test #23: ROCmBinGen .......................   Passed    0.00 sec
+      Start 26: ROCmMsgPackWrite
+      Start 27: cstrtofXTest
+20/30 Test #14: AsmRegAlloc ......................   Passed    0.01 sec
+21/30 Test #20: AmdBinGen ........................   Passed    0.01 sec
+22/30 Test #24: ROCmMetadata .....................   Passed    0.00 sec
+      Start 28: CLIParser
+      Start 29: GPUId
+      Start 30: DTree
+23/30 Test #28: CLIParser ........................   Passed    0.00 sec
+24/30 Test #29: GPUId ............................   Passed    0.00 sec
+25/30 Test #22: AmdCL2BinGen .....................   Passed    0.01 sec
+26/30 Test #27: cstrtofXTest .....................   Passed    0.01 sec
+27/30 Test #10: GCNAsmOpcodes ....................   Passed    0.07 sec
+28/30 Test #26: ROCmMsgPackWrite .................   Passed    0.08 sec
+29/30 Test #30: DTree ............................   Passed    0.10 sec
+30/30 Test #25: ROCmMsgPack ......................   Passed    0.16 sec
+
+[0;32m100% tests passed[0;0m, 0 tests failed[0;0m out of 30
+
+Total Test time (real) =   0.17 sec
+Running phase: installPhase
+@nix { "action": "setPhase", "phase": "installPhase" }
+install flags: -j8 SHELL=/nix/store/9ipfvwnqp1q8ijnmi5sxvlx9r8w34lw3-bash-5.3p15/bin/bash install
+[ 10%] Built target CLRXUtilsStatic
+[ 10%] Built target CLRXUtils
+[ 14%] Built target CLRXAmdBinStatic
+[ 16%] Built target cstrtofXTest
+[ 33%] Built target CLRXAmdAsmStatic
+[ 34%] Built target DTree
+[ 36%] Built target GPUId
+[ 36%] Built target CLIParser
+[ 42%] Built target CLRXAmdBin
+[ 44%] Built target ROCmMetadata
+[ 44%] Built target AmdBinLoading
+[ 45%] Built target AmdCL2BinGen
+[ 47%] Built target ROCmMsgPack
+[ 48%] Built target GalliumBinGen
+[ 49%] Built target ROCmBinGen
+[ 50%] Built target AmdBinGen
+[ 51%] Built target ROCmMsgPackWrite
+[ 67%] Built target CLRXAmdAsm
+[ 70%] Built target AsmAmdCL2Format
+[ 70%] Built target DisasmDataTest
+[ 75%] Built target AssemblerBasics
+[ 75%] Built target AsmExprParse
+[ 77%] Built target GCNDisasmOpcodes
+[ 79%] Built target GCNDisasmLabels
+[ 81%] Built target AsmGalliumFormat
+[ 82%] Built target AsmAmdFormat
+[ 85%] Built target GCNAsmOpcodes
+[ 86%] Built target GCNRegVarUsage
+[ 87%] Built target AsmRegPool
+[ 89%] Built target AsmCodeFlow
+[ 89%] Built target AsmROCmFormat
+[ 90%] Built target AsmRegAlloc3
+[ 93%] Built target AsmRegAlloc
+[ 95%] Built target AsmRegAlloc2
+[ 98%] Built target GCNWaitHandle
+[ 98%] Built target clrxasm
+[100%] Built target clrxdisasm
+[100%] Built target AsmSourcePosHandler
+[36mInstall the project...[0m
+-- Install configuration: "Release"
+-- Installing: /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/share/doc/CLRX/AUTHORS
+-- Installing: /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/share/doc/CLRX/CONTRIBUTORS
+-- Installing: /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/share/doc/CLRX/COPYING
+-- Installing: /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/share/doc/CLRX/ChangeLog
+-- Installing: /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/share/doc/CLRX/COPYING.LIB
+-- Installing: /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/share/doc/CLRX/COPYING.DOC
+-- Installing: /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/share/doc/CLRX/INSTALL
+-- Installing: /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/share/doc/CLRX/README
+-- Installing: /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/share/doc/CLRX/README.md
+-- Installing: /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/include/CLRX
+-- Installing: /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/include/CLRX/amdasm
+-- Installing: /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/include/CLRX/amdasm/GCNDefs.h
+-- Installing: /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/include/CLRX/amdasm/Commons.h
+-- Installing: /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/include/CLRX/amdasm/AsmSource.h
+-- Installing: /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/include/CLRX/amdasm/Assembler.h
+-- Installing: /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/include/CLRX/amdasm/AsmFormats.h
+-- Installing: /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/include/CLRX/amdasm/AsmDefs.h
+-- Installing: /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/include/CLRX/amdasm/Disassembler.h
+-- Installing: /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/include/CLRX/clhelper
+-- Installing: /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/include/CLRX/clhelper/CLHelper.h
+-- Installing: /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/include/CLRX/amdbin
+-- Installing: /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/include/CLRX/amdbin/AmdBinaries.h
+-- Installing: /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/include/CLRX/amdbin/Commons.h
+-- Installing: /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/include/CLRX/amdbin/AmdCL2BinGen.h
+-- Installing: /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/include/CLRX/amdbin/AmdCL2Binaries.h
+-- Installing: /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/include/CLRX/amdbin/GalliumBinaries.h
+-- Installing: /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/include/CLRX/amdbin/ROCmBinaries.h
+-- Installing: /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/include/CLRX/amdbin/Amd3Binaries.h
+-- Installing: /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/include/CLRX/amdbin/ElfBinaries.h
+-- Installing: /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/include/CLRX/amdbin/Elf.h
+-- Installing: /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/include/CLRX/amdbin/AmdBinGen.h
+-- Installing: /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/include/CLRX/utils
+-- Installing: /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/include/CLRX/utils/CLIParser.h
+-- Installing: /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/include/CLRX/utils/Containers.h
+-- Installing: /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/include/CLRX/utils/Utilities.h
+-- Installing: /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/include/CLRX/utils/GPUId.h
+-- Installing: /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/include/CLRX/utils/InputOutput.h
+-- Installing: /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/include/CLRX/utils/MemAccess.h
+-- Installing: /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/include/CLRX/utils/DTree.h
+-- Installing: /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/include/CLRX/utils/CString.h
+-- Installing: /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/include/CLRX/Config.h
+-- Installing: /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/lib64/libCLRXUtils.so.0.1.9
+-- Installing: /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/lib64/libCLRXUtils.so.0
+-- Set non-toolchain portion of runtime path of "/nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/lib64/libCLRXUtils.so.0.1.9" to "/nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/lib64"
+-- Installing: /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/lib64/libCLRXUtils.so
+-- Installing: /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/lib64/libCLRXUtils.a
+-- Installing: /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/lib64/libCLRXAmdBin.so.0.1.9
+-- Installing: /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/lib64/libCLRXAmdBin.so.0
+-- Set non-toolchain portion of runtime path of "/nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/lib64/libCLRXAmdBin.so.0.1.9" to "/nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/lib64"
+-- Installing: /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/lib64/libCLRXAmdBin.so
+-- Installing: /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/lib64/libCLRXAmdBin.a
+-- Installing: /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/lib64/libCLRXAmdAsm.so.0.1.9
+-- Installing: /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/lib64/libCLRXAmdAsm.so.0
+-- Set non-toolchain portion of runtime path of "/nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/lib64/libCLRXAmdAsm.so.0.1.9" to "/nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/lib64"
+-- Installing: /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/lib64/libCLRXAmdAsm.so
+-- Installing: /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/lib64/libCLRXAmdAsm.a
+-- Installing: /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/share/CLRX/editors/clrx.vim
+-- Installing: /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/share/CLRX/editors/gedit.lang
+-- Installing: /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/share/CLRX/editors/kate.xml
+-- Installing: /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/share/CLRX/editors/notepad++.xml
+-- Installing: /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/share/CLRX/editors/README
+-- Installing: /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/bin/clrxdisasm
+-- Set non-toolchain portion of runtime path of "/nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/bin/clrxdisasm" to "/nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/lib64"
+-- Installing: /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/bin/clrxasm
+-- Set non-toolchain portion of runtime path of "/nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/bin/clrxasm" to "/nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/lib64"
+-- Installing: /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/lib64/pkgconfig/clrxamdasm.pc
+-- Installing: /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/lib64/pkgconfig/clrxamdbin.pc
+-- Installing: /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/lib64/pkgconfig/clrxutils.pc
+Running phase: fixupPhase
+@nix { "action": "setPhase", "phase": "fixupPhase" }
+shrinking RPATHs of ELF executables and libraries in /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9
+shrinking /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/lib64/libCLRXAmdAsm.so.0.1.9
+shrinking /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/lib64/libCLRXUtils.so.0.1.9
+shrinking /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/lib64/libCLRXAmdBin.so.0.1.9
+shrinking /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/bin/clrxasm
+shrinking /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/bin/clrxdisasm
+checking for references to /build/ in /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9...
+moving /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/lib64/* to /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/lib
+patching script interpreter paths in /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9
+stripping (with command strip and flags -S -p) in /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/lib /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/lib64 /nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/bin

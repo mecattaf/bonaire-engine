@@ -42,6 +42,8 @@ jobs:
           tools/runtime-test -- python -m unittest discover -s tests -p test_extensions.py -v
           tools/runtime-test -- python -m unittest discover -s tests -p test_prepared_weights.py -v
           tools/runtime-test -- python -m unittest discover -s tests -p test_io_paths.py -v
+          tools/runtime-test -- python -m unittest discover -s tests -p test_bonsai2b_io.py -v
+          tools/runtime-test -- python -m unittest discover -s tests -p test_direct_isa_audit.py -v
       - name: Build host tools for Jaguar
         run: |
           cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DCMAKE_C_FLAGS=-Werror

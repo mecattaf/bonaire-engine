@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "location": "lab-cpu-actual-header",
+  "actual_inventory_accepted": true,
+  "mutated_one_sign_rejected": true,
+  "source_model_identity_unchanged": true,
+  "contains_gpu_execution": false,
+  "ps4_qualified": false,
+  "source_hashes": {
+    "/tmp/bonaire-models-dec04/packages/inventories/bonsai-9b-ptq.json": "58de0bce3fe06799e22ef8a49f8c2a4c05fd0dfdc48da6a041ef2391b02387b8",
+    "/tmp/bonaire-prepared-dec04-v4/ternary-bonsai-2-9b-ptq/source.header.bin": "d6071370d575b077b822fef89db38544e91110e6c43cd0f1d924f40bc3b150c9",
+    "/tmp/bonaire-models-dec04/references/verify_io_paths.py": "0f9efb81dcbd98026cc74f511d068acf0ecce2dca3e2ec7356b892e7f25e83a8",
+    "/tmp/bonaire-io-review-dec04/io-review-inventory.py": "512154fbd72a58bd254b05baaf95ceae97035ef1bb8fa44bf56631046264cb29"
+  }
+}

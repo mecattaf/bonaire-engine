@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "status": "audited",
+  "kernel_count": 1,
+  "text_bytes": 1636,
+  "text_sha256": "1042c4f492756112af8e767d3bd32e4607906ab9705705dd9b554c23567de236",
+  "scratch_kernels": [],
+  "assembly_audit": {
+    "forbidden_instruction_count": 0,
+    "assembly_sha256": "6f29bd330788f8c85206cbad568768b2215047699738d416d19e47e2c1e068c6"
+  },
+  "kernels": [
+    {
+      "name": "ptq_embedding",
+      "entry_offset": 0,
+      "text_bytes": 792,
+      "scratch_bytes": 0,
+      "declared_lds_bytes": 0,
+      "kernarg_size": 40,
+      "rsrc1": 11272387,
+      "rsrc2": 140,
+      "descriptor_properties": 9
+    }
+  ]
+}

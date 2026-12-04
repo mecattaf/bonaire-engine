@@ -1,0 +1,26 @@
+{
+  "binary_sha256": "f649df3567ad061d957eadcbc8ebf019697ef64a7e14426d4069a404938ccaff",
+  "command": [
+    "/nix/store/w88q44gqd1qg5wmkk7v0h97rpiqvam0l-gcc-wrapper-15.3.0/bin/gcc",
+    "-O2",
+    "-fPIC",
+    "-shared",
+    "-ffp-contract=off",
+    "-fno-fast-math",
+    "/tmp/bonaire-models-dec04/references/prism/dequant_oracle.c",
+    "-lm",
+    "-o",
+    "/tmp/bonaire-io-lab-dec04/dequant.so"
+  ],
+  "compiler": {
+    "executable": "/nix/store/w88q44gqd1qg5wmkk7v0h97rpiqvam0l-gcc-wrapper-15.3.0/bin/gcc",
+    "sha256": "a6bae38b6f7ecfc085b9716ca4c238a8d20e3d45ae0db46d5a1e355c9ca37632",
+    "version": "gcc (GCC) 15.3.0"
+  },
+  "libm": {
+    "path": "/nix/store/n51dhmdbik1kfrsm62j5knavmigwrl1a-glibc-2.42-84/lib/libm.so.6",
+    "sha256": "6b750bd68b01a4205569d14d2952c3ada4fdf0316a875d02a59d2f680dc5f205"
+  },
+  "schema_version": 1,
+  "source_sha256": "b31d2f2de5f2dbb13b0f3ca0898c673f7aca19246aa3f925693b23568b96b0d7"
+}

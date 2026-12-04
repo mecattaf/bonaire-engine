@@ -1,0 +1,245 @@
+{
+  "cases": [
+    {
+      "decode_bit_mismatches": 0,
+      "inverse_fwht_bit_mismatches": 0,
+      "kind": "embedding",
+      "pass_gate": true,
+      "token_id": 0
+    },
+    {
+      "decode_bit_mismatches": 0,
+      "inverse_fwht_bit_mismatches": 0,
+      "kind": "embedding",
+      "pass_gate": true,
+      "token_id": 1
+    },
+    {
+      "decode_bit_mismatches": 0,
+      "inverse_fwht_bit_mismatches": 0,
+      "kind": "embedding",
+      "pass_gate": true,
+      "token_id": 63
+    },
+    {
+      "decode_bit_mismatches": 0,
+      "inverse_fwht_bit_mismatches": 0,
+      "kind": "embedding",
+      "pass_gate": true,
+      "token_id": 64
+    },
+    {
+      "decode_bit_mismatches": 0,
+      "inverse_fwht_bit_mismatches": 0,
+      "kind": "embedding",
+      "pass_gate": true,
+      "token_id": 127
+    },
+    {
+      "decode_bit_mismatches": 0,
+      "inverse_fwht_bit_mismatches": 0,
+      "kind": "embedding",
+      "pass_gate": true,
+      "token_id": 128
+    },
+    {
+      "decode_bit_mismatches": 0,
+      "inverse_fwht_bit_mismatches": 0,
+      "kind": "embedding",
+      "pass_gate": true,
+      "token_id": 1000
+    },
+    {
+      "decode_bit_mismatches": 0,
+      "inverse_fwht_bit_mismatches": 0,
+      "kind": "embedding",
+      "pass_gate": true,
+      "token_id": 248319
+    },
+    {
+      "fixture": 0,
+      "kind": "head-input",
+      "norm_nmse": 3.862965082414325e-15,
+      "pass_gate": true,
+      "transformed_nmse": 2.071031210835666e-14
+    },
+    {
+      "fixture": 1,
+      "kind": "head-input",
+      "norm_nmse": 2.0924212398054992e-15,
+      "pass_gate": true,
+      "transformed_nmse": 1.709043911991622e-14
+    },
+    {
+      "fixture": 2,
+      "kind": "head-input",
+      "norm_nmse": 3.342292420344409e-15,
+      "pass_gate": true,
+      "transformed_nmse": 1.7057857271927356e-14
+    },
+    {
+      "fixture": 0,
+      "kind": "full-vocabulary-head",
+      "nmse": 8.972244001697054e-14,
+      "pass_gate": true,
+      "reference_top10_ids": [
+        1388,
+        99013,
+        148750,
+        217062,
+        2174,
+        97515,
+        5899,
+        89808,
+        39746,
+        165098
+      ],
+      "rows": 248320,
+      "top10_ids": [
+        1388,
+        99013,
+        148750,
+        217062,
+        2174,
+        97515,
+        5899,
+        89808,
+        39746,
+        165098
+      ],
+      "weight_decode_bit_mismatches": 0
+    },
+    {
+      "fixture": 1,
+      "kind": "full-vocabulary-head",
+      "nmse": 9.404854489203101e-14,
+      "pass_gate": true,
+      "reference_top10_ids": [
+        74667,
+        152257,
+        151287,
+        10265,
+        52672,
+        100392,
+        200287,
+        114406,
+        93878,
+        151835
+      ],
+      "rows": 248320,
+      "top10_ids": [
+        74667,
+        152257,
+        151287,
+        10265,
+        52672,
+        100392,
+        200287,
+        114406,
+        93878,
+        151835
+      ],
+      "weight_decode_bit_mismatches": 0
+    },
+    {
+      "fixture": 2,
+      "kind": "full-vocabulary-head",
+      "nmse": 9.51754560340244e-14,
+      "pass_gate": true,
+      "reference_top10_ids": [
+        115322,
+        838,
+        41543,
+        20174,
+        12942,
+        131007,
+        57259,
+        113526,
+        154321,
+        176749
+      ],
+      "rows": 248320,
+      "top10_ids": [
+        115322,
+        838,
+        41543,
+        20174,
+        12942,
+        131007,
+        57259,
+        113526,
+        154321,
+        176749
+      ],
+      "weight_decode_bit_mismatches": 0
+    }
+  ],
+  "contains_full_model_execution": false,
+  "criteria": {
+    "embedding_decode_bit_mismatches": 0,
+    "greedy_and_top10_ids_equal": true,
+    "inverse_fwht_bit_mismatches": 0,
+    "nmse_max": 1e-07
+  },
+  "evidence_location": "lab-cpu-actual-weights",
+  "fwht_oracle_sha256": "8c90cd6f293482255a4a96cfb3454d5f3d930eccfa94df1d957396587ae7e8b0",
+  "gate": "published-9b-io-slice-cpu",
+  "head_tensor_sha256": "37a9c8c736a301807fe77cf2fb08bf76924d8ca243e0777462ecdaa927a75215",
+  "negative_controls": [
+    {
+      "kind": "wrong-head-scale",
+      "nmse": 1.0000785571069265e-06,
+      "rejected": true
+    },
+    {
+      "bit_mismatches": 3629,
+      "kind": "wrong-token-row",
+      "rejected": true
+    }
+  ],
+  "oracle": {
+    "binary_sha256": "f649df3567ad061d957eadcbc8ebf019697ef64a7e14426d4069a404938ccaff",
+    "command": [
+      "/nix/store/w88q44gqd1qg5wmkk7v0h97rpiqvam0l-gcc-wrapper-15.3.0/bin/gcc",
+      "-O2",
+      "-fPIC",
+      "-shared",
+      "-ffp-contract=off",
+      "-fno-fast-math",
+      "/tmp/bonaire-models-dec04/references/prism/dequant_oracle.c",
+      "-lm",
+      "-o",
+      "/tmp/bonaire-io-lab-dec04/dequant.so"
+    ],
+    "compiler": {
+      "executable": "/nix/store/w88q44gqd1qg5wmkk7v0h97rpiqvam0l-gcc-wrapper-15.3.0/bin/gcc",
+      "sha256": "a6bae38b6f7ecfc085b9716ca4c238a8d20e3d45ae0db46d5a1e355c9ca37632",
+      "version": "gcc (GCC) 15.3.0"
+    },
+    "libm": {
+      "path": "/nix/store/n51dhmdbik1kfrsm62j5knavmigwrl1a-glibc-2.42-84/lib/libm.so.6",
+      "sha256": "6b750bd68b01a4205569d14d2952c3ada4fdf0316a875d02a59d2f680dc5f205"
+    },
+    "schema_version": 1,
+    "source_sha256": "b31d2f2de5f2dbb13b0f3ca0898c673f7aca19246aa3f925693b23568b96b0d7"
+  },
+  "prepared_manifest_sha256": "6792e4ac3702362e28d815cbdf1a9bf8e34e970a9caeda1918d8e63c20e55bf4",
+  "protocol_sha256": "0f9efb81dcbd98026cc74f511d068acf0ecce2dca3e2ec7356b892e7f25e83a8",
+  "ps4_qualified": false,
+  "runtime": {
+    "numpy": "2.5.1",
+    "openblas_num_threads": "1",
+    "python": "3.14.7 (main, Aug  5 2026, 10:29:49) [GCC 15.3.0]"
+  },
+  "schema_version": 1,
+  "source": {
+    "file": "Ternary-Bonsai-2-9B-PTQ1_0.gguf",
+    "published_file_bytes": 1997486976,
+    "published_sha256": "3561df7ac7d26a71ffa991ac2db740b10841c3a350aa2676ccd3ff5d428b4e8b",
+    "repo": "prism-ml/Ternary-Bonsai-2-9B-gguf",
+    "revision": "82265ccc78ddaac4700286a35e9badcc32376dd9"
+  },
+  "source_sha256": "10f754071dc1560fd5291a2229fc129f047fb3864e47595da44b46efc19df380",
+  "source_whole_file_digest_verified": true,
+  "status": "pass"
+}

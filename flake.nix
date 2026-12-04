@@ -48,6 +48,9 @@
             BONAIRE_DIAG="$out/bin/bonaire-diag" \
             BONAIRE_GOVERNOR="$out/bin/bonaire-governor" \
             python3 ../tests/test_diag.py
+          BONAIRE_EMULATOR='qemu-x86_64 -cpu max,-avx2,-fma,-fma4,-bmi2,-avx512f' \
+            BONAIRE_CONTROL="$out/bin/bonaire-control" \
+            python3 ../tests/test_control_cli.py
         '';
         meta.license = pkgs.lib.licenses.gpl3Only;
       };
@@ -93,6 +96,7 @@
         PATH=${pkgs.binutils}/bin:$PATH python3 -m unittest discover -s ${self}/tests -p test_jaguar_isa.py -v
         python3 -m unittest discover -s ${self}/tests -p test_linux_vm_bundle.py -v
         python3 -m unittest discover -s ${self}/tests -p test_mtp_acceptance.py -v
+        python3 -m unittest discover -s ${self}/tests -p test_mtp_recurrent.py -v
         python3 -m unittest discover -s ${self}/tests -p test_bonsai27b_plan.py -v
         python3 ${self}/references/tokenizer_asset_tests.py -v
         python3 -m unittest discover -s ${self}/engines/qwen35/tests -p test_tuning.py -v

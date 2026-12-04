@@ -653,6 +653,11 @@ int bq_package_ready(const bq_package *p, bnr_error *e) {
         return failure(e, 30, "mock backend cannot execute control inference");
     if (p->session.poisoned || p->executor.poisoned)
         return failure(e, 20, "control state is poisoned by a prior device failure");
+    /* A main-model Orbis recipe does not qualify the extra MTP shapes,
+     * acceptance/replay or head carry. Only the explicit Linux trial currently
+     * drives that path; the qualified prompt API does not feed its head. */
+    if (p->plan.options.mtp_index_path)
+        return failure(e, 30, "qualified MTP replay/tuning is unverified; explicit Linux trial required");
     return 0;
 }
 static int stage_row(bq_package *p, uint32_t token, uint32_t slot, bnr_error *e) {

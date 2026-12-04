@@ -16,10 +16,21 @@ plain-target fallback after rejection when it changes the distribution.
 Strided non-power-of-two vocabularies, cross-lane ties and K3 source bounds
 are checked separately from the original-console runtime's K2 policy.
 
+Three additional source-functional recurrent tests compare the unchanged
+ordinary and MTP convolution/DeltaNet functions. Across 24 verification
+fixtures, speculative verification leaves persistent state bitwise unchanged;
+84 prefix commits match ordinary prefix state exactly. Sixty wrong-full-commit
+controls detect rejected proposals incorrectly entering persistent state.
+Rows 1–4, zero/nonzero initial state, a 257-channel convolution tail and
+malformed/NaN bounds are covered. The CPU harness explicitly maps `rsq` to
+`1/sqrtf`; these relative CPU results do not prove GFX7 fast-math equality.
+
 ```sh
 python3 references/mtp/build_oracle.py --out /tmp/mtp-cpu
 BONAIRE_MTP_ACCEPTANCE_SO=/tmp/mtp-cpu/libmtp-acceptance-cpu.so \
   python3 -m unittest discover -s tests -p test_mtp_acceptance.py -v
+BONAIRE_MTP_ACCEPTANCE_SO=/tmp/mtp-cpu/libmtp-acceptance-cpu.so \
+  python3 -m unittest discover -s tests -p test_mtp_recurrent.py -v
 ```
 
 Run compilation and tests on the designated compute host through runtime-test.

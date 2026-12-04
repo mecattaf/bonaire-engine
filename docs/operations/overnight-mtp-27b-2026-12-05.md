@@ -21,7 +21,9 @@ advances by **accepted drafts + 1**, never all proposed rows. The original
 console policy uses K2. A partial failure poisons continuation and retains any
 outstanding accepted fence. MTP is opt-in; ordinary scalar execution remains
 the default. The strict Orbis-input qualification gate remains intact, and
-the Linux source-input trial remains explicitly unqualified.
+the Linux source-input trial remains explicitly unqualified. The qualified
+MTP path explicitly refuses admission: a main-model Orbis tuning recipe
+cannot establish the extra MTP shapes, replay and carry proof.
 
 The full 16K MTP plan requires 3,598,483,456 GTT bytes against the recorded
 3,623,415,808-byte usable map: a **24,932,352-byte margin**. VRAM remains
@@ -39,10 +41,18 @@ Validation:
   rejection/residual sampling, truncated/strided vocabularies, stop/frontier
   handling and confidence-based draft stopping, against an independent
   categorical reference. These use host libm, not GPU fast-math.
-- 19 host C tests, full static Jaguar instruction audit, offline checks and
-  six restricted-QEMU tests pass. Failure tests cover governor refusal,
+- Three further recurrent source tests cover 24 verification fixtures and
+  84 prefix-state commits with bitwise equality to ordinary decoding; 60
+  wrong-full-commit controls detect rejected proposals entering state.
+- 21 host C tests, full static Jaguar instruction audit, offline checks and
+  six diagnostic and three control restricted-QEMU tests pass. Failure tests cover governor refusal,
   incorrect acceptance receipts, and real mock-driver accepted-timeout
   ownership that stays poisoned after retirement.
+
+Hosted CI caught missing format arguments in the new receipt identity fields.
+They were corrected; format warnings are now fatal, and a real C-plan-to-JSON
+contract parses both scalar and MTP output. The corrected Debug build and
+21 C tests pass. No warning-bearing binary was released.
 
 [MTP source/build receipts](../../qualification/evidence/2026-12-05/mtp-native/).
 The exact canonical GPU kernel bundle remains unchanged; its separately
@@ -52,6 +62,11 @@ There is **no PS4 MTP throughput result**. The earlier **24.780024 tok/s**
 measurement over 256 output tokens remains a non-MTP result. Garlic's
 31–39 tok/s MTP claim has not been matched or exceeded by a measured Bonaire
 MTP run. Full numerical and thermal admission still require an attended run.
+The next comparison uses the [frozen matched-run protocol](../../qualification/mtp-matched-protocol.json).
+It requires the same greedy prompt/weights/context, exact generated IDs,
+accepted-prefix state, complete decode timing and native governor policy.
+The exact MTP data and index have been staged read-only on NAS-backed model
+storage; they were not loaded or GPU-verified by the PS4 tonight.
 
 ## Bonsai 2.5 / Qwen3.8-derived 27B
 

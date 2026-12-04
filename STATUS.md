@@ -6,8 +6,9 @@ Qwen3.5-9B MTP now has an explicit package/CLI implementation with pinned
 head loading, native draft/verify/accept/commit/carry and failure ownership.
 264 donor trace cases match 84,937 dispatches byte-for-byte; the original
 control's 182-case regression still passes. The full 16K plan fits the
-recorded GPU map with 24,932,352 GTT bytes spare. 19 host C tests, eight
-acceptance-source CPU tests, static Jaguar and offline checks pass.
+recorded GPU map with 24,932,352 GTT bytes spare. 21 host C tests, eight
+acceptance-source and three recurrent-source CPU tests, static Jaguar and
+offline checks pass.
 This is source/host evidence: no PS4 MTP execution or speed measurement.
 
 The independent 27B PTQ/PQ slice validates its own 64 layers and 851 tensors.

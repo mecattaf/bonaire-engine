@@ -23,6 +23,9 @@ add_subdirectory(diag)
 if(BUILD_TESTING AND TARGET bonaire-diag)
   find_package(Python3 COMPONENTS Interpreter)
   if(Python3_FOUND)
+    add_test(NAME control_cli_admission_contract
+      COMMAND ${CMAKE_COMMAND} -E env BONAIRE_CONTROL=$<TARGET_FILE:bonaire-control>
+        ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/tests/test_control_cli.py)
     add_test(NAME diagnostic_results_contract
       COMMAND ${CMAKE_COMMAND} -E env
         BONAIRE_DIAG=$<TARGET_FILE:bonaire-diag>

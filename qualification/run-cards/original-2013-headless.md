@@ -181,7 +181,14 @@ domain tests and zero-mismatch requirements; preserve their flush sequence.
 
 Increase allocation only after the previous run completes and telemetry,
 free memory, TTM counters and correctness are reviewed. Freeze a safe
-per-stage headroom budget before each command. A3's 128-MiB minimum is an
+per-stage headroom budget before each command. The current capacity probe
+requires actual `MemAvailable` for pending GTT backing plus the existing
+400-MiB OS reserve and 32-MiB diagnostic context budget before allocation.
+It rechecks those snapshots before each allocation and touch; these checks
+do not reserve pages against unrelated processes. VRAM backing retains its
+separate ledger and is not subtracted from system `MemAvailable`.
+
+A3's historical 128-MiB minimum remains an
 absolute criterion in the old capacity probe, not permission to consume
 all but 128 MiB during first bring-up. Small-stage qualification does not
 admit a seven-GiB request. The final target requires the separate reviewed

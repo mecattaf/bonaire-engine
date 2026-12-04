@@ -31,7 +31,8 @@
   "writer": "/nix/store/62xv4ag3acgllinh6xlvp5h922gzrf4j-ps4-usb/bin/ps4-usb",
   "validation": [
     "Nix build exit0",
-    "Guarded USB writer read-only image plan exit0; full SHA256 and partition/label parse"
+    "Guarded USB writer read-only image plan exit0; full SHA256 and partition/label parse",
+    "Generic-PC USB root/stage2/fleet-startup VM passed; no PS4 hardware emulation"
   ],
   "physical_usb_written": false,
   "physical_ps4_booted": false,
@@ -41,6 +42,12 @@
     "New image hash differs from November27 artifact; do not reuse historical checksum",
     "No physical USB identity has been selected",
     "Actual firmware, southbridge and network must be recorded before write/boot",
-    "Old generic-PC boot test has not yet been rerun for this image"
-  ]
+    "The VM does not test PS4 payload execution, Aeolia Ethernet, Liverpool GPU, fan control or Orbis recovery"
+  ],
+  "generic_pc_vm": {
+    "passed": true,
+    "elapsed_seconds": 20.832,
+    "hardware_qualified": false,
+    "receipt": "qualification/evidence/2026-12-04/usb-root-vm/receipt.json"
+  }
 }

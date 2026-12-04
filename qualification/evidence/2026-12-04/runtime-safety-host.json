@@ -1,0 +1,89 @@
+{
+  "format": "BONAIRE-HOST-VALIDATION-1",
+  "recorded_at_utc": "2026-12-04T11:50:42.797527+00:00",
+  "target": "original-2013-ps4-liverpool",
+  "execution_host": "strix-coordinator",
+  "execution_kind": "CPU mocks; private runtime-test PID/IPC/runtime namespace; no GPU access",
+  "hardware_evidence": false,
+  "source_sha256": {
+    "device/runtime.c": "bac3b9d4a7cff2881f1ca89a40c6777551f234f754ea91675d1b16fc4e770ed7",
+    "device/tests/test_device.c": "1ab0b267b0fbbdfb148311729067cf5bad36467bfc7ea5c79b37b80b6af0679e",
+    "diag/main.c": "8bc6ab38b3d91e9b45cd5a802699acec338e51fc94b5b7901445dfb1fe51d0de",
+    "diag/probes.c": "be2e77601a64428e6a66aa9e2d56d850141b59e99a07e74e1fc6ab3ee6b336ec",
+    "diag/probes.h": "655d14972405c9ead00ba22c9446597efb40e99bb661d23681dbed7cfee51784",
+    "diag/test_capacity.c": "301961b29d1693549813ad73efa5adfc329e35fc98a5cb1780d28cf43115eb54",
+    "diag/CMakeLists.txt": "455a36e9ac40d50d2221205ce53ca51ffe201c19295df3a8ad91661102c6c766"
+  },
+  "compiler": "Clang 21.1.8",
+  "libdrm": "2.4.125",
+  "configure": [
+    "nix",
+    "develop",
+    "--command",
+    "cmake",
+    "-S",
+    ".",
+    "-B",
+    "/tmp/bonaire-safety-build-dec04",
+    "-DCMAKE_BUILD_TYPE=Debug",
+    "-DCMAKE_C_FLAGS=-Werror"
+  ],
+  "build": [
+    "nix",
+    "develop",
+    "--command",
+    "cmake",
+    "--build",
+    "/tmp/bonaire-safety-build-dec04",
+    "--target",
+    "device_test",
+    "device_span_test",
+    "capacity_preflight_test",
+    "--parallel",
+    "4"
+  ],
+  "test": [
+    "nix",
+    "develop",
+    "--command",
+    "runtime-test",
+    "--",
+    "ctest",
+    "--test-dir",
+    "/tmp/bonaire-safety-build-dec04",
+    "-R",
+    "^(device_|capacity_)",
+    "--output-on-failure"
+  ],
+  "result": {
+    "ctest_entries": 3,
+    "passed": 3,
+    "failed": 0,
+    "exit_code": 0
+  },
+  "negative_control": {
+    "scope": "new pre-submit lease-revocation assertion against old device/runtime.c implementation",
+    "expected_exit_code": 1,
+    "observed_exit_code": 1,
+    "failure": "device/tests/test_device.c:165: bnr_submit(d,&ib,buffers,3,1,1,&f,&e)==40",
+    "restored_positive_control_passed": true
+  },
+  "new_cases": [
+    "lease revocation during IB preparation prevents all backend submission and releases private IB",
+    "low/missing/malformed/overflowing MemAvailable rejects full capacity probe before any backend BO operation",
+    "exact headroom boundary and one-KiB-below rejection",
+    "changed MemAvailable snapshot is re-read and rejects remaining backing",
+    "VRAM backing is not charged to system MemAvailable; separate VRAM device ledger remains required"
+  ],
+  "policy": {
+    "os_reserve_bytes": 419430400,
+    "context_budget_bytes": 33554432,
+    "old_a3_minimum_mem_available_bytes": 134217728
+  },
+  "limits": [
+    "No PS4 contacted and no console GPU/thermal/fan behavior measured",
+    "Changed-snapshot test checks the same read-only helper used at each allocation boundary; it does not simulate concurrent live OS memory pressure",
+    "Snapshots are admission checks, not OS memory reservations",
+    "Root must run integrated suite after combining shared-checkout changes"
+  ]
+}

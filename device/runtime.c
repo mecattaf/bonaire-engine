@@ -651,6 +651,24 @@ int bnr_submit(bnr_device *d, const bnr_pm4 *ib, bnr_bo *const *resources, size_
     }
     handles[n] = ((struct bnr_bo_private *)p->ib->private_data)->handle;
     bnr_cpu_write_complete();
+    /* Stream validation and IB allocation/mapping can block. A lease that
+     * was fresh before that work may have expired or been revoked by now.
+     * Nothing is in flight yet, so refuse and release only this private IB. */
+    if (d->gate.lease_check(d->gate.lease_userdata)) {
+        bnr_error cleanup_error = {0};
+        int cleanup = bnr_bo_free(p->ib, &cleanup_error);
+        free(handles);
+        free(p->resources);
+        free(p);
+        if (cleanup) {
+            d->poisoned = true;
+            return bnr_error_set(e, BNR_INFRA, cleanup,
+                                 "governor stopped before submit; IB cleanup failed: %s",
+                                 cleanup_error.message);
+        }
+        return bnr_error_set(e, BNR_GOVERNOR_STOP, 0,
+                             "governor lease changed during submission preparation");
+    }
     rc = d->ops->submit(d->backend, handles[n], p->ib->gpu_va, (uint32_t)(padded / 4), handles,
                         n + 1, &f->sequence);
     free(handles);

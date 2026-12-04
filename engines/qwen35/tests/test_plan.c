@@ -2,6 +2,7 @@
 #include "package.h"
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #define CHECK(c)                                                                                   \
     do {                                                                                           \
         if (!(c)) {                                                                                \
@@ -13,10 +14,22 @@ static int lease(void *unused) {
     (void)unused;
     return 0;
 }
-int main(void) {
+int main(int argc, char **argv) {
     bq_descriptor d;
     bnr_error e = {0};
     CHECK(!bq_read_control_index(BQ_ORACLE_INDEX, &d, &e));
+    if (argc == 2 && !strcmp(argv[1], "--emit-plans")) {
+        bq_package_options options = {.context_cap = 16384, .prefill_rows = 32,
+            .weight_domain = BNR_GTT_USWC, .working_domain = BNR_GTT_USWC,
+            .weight_vram_bytes = UINT64_C(896) << 20};
+        bq_package_plan plan;
+        CHECK(!bq_plan_control(&d, &options, &plan, &e));
+        CHECK(!bq_plan_json(stdout, &plan, &e));
+        options.mtp_index_path = BQ_TEST_MTP_INDEX;
+        CHECK(!bq_plan_control(&d, &options, &plan, &e));
+        CHECK(!bq_plan_json(stdout, &plan, &e));
+        return 0;
+    }
     bnr_caps caps = {.gtt_total = UINT64_C(3) << 30,
                      .vram_total = UINT64_C(4096) << 20,
                      .vram_used_snapshot = UINT64_C(30) << 20};

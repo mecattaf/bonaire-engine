@@ -20,6 +20,9 @@ if(BUILD_TESTING)
   target_compile_definitions(qwen35_plan_test PRIVATE BQ_ORACLE_INDEX="${CMAKE_CURRENT_SOURCE_DIR}/tests/donor/model.idx")
   target_compile_definitions(qwen35_plan_test PRIVATE BQ_TEST_MTP_INDEX="${CMAKE_CURRENT_SOURCE_DIR}/tests/donor/mtp.idx")
   add_test(NAME qwen35_control_allocation_plan COMMAND qwen35_plan_test)
+  find_package(Python3 COMPONENTS Interpreter REQUIRED)
+  add_test(NAME qwen35_plan_json_contract
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_plan_json.py $<TARGET_FILE:qwen35_plan_test>)
   add_executable(qwen35_package_test tests/test_package.c)
   target_link_libraries(qwen35_package_test PRIVATE bonaire_qwen35 bonaire_mock)
   target_compile_definitions(qwen35_package_test PRIVATE

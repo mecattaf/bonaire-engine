@@ -239,7 +239,8 @@ int bq_plan_json(FILE *f, const bq_package_plan *p, bnr_error *e) {
             p->options.context_cap, p->options.prefill_rows, p->resident_weights, p->file_weights,
             p->tq_low_plane, p->tq_high_plane, p->omitted_unused_orbis_reservation, p->gtt_bytes,
             p->vram_bytes, p->host_bytes, p->total_bytes, p->runtime_aux_gtt_bytes,
-            p->options.mtp_index_path ? "true" : "false", p->mtp_total_bytes, p->mtp_weight_bytes,
+            p->options.mtp_index_path ? "true" : "false", p->mtp_total_bytes,
+            p->options.mtp_index_path ? BQ_MTP_INDEX_SHA256 : "", p->mtp_weight_bytes,
             p->mtp_cache_bytes, p->options.weight_vram_bytes);
     return ferror(f) ? failure(e, 20, "plan report write failed") : 0;
 }

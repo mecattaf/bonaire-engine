@@ -426,6 +426,8 @@ static int run(arguments *a, bnr_error *e) {
                 ? (double)(produced ? produced - 1 : 0) * 1e9 / (decode_end - decode_start)
                 : 0,
             r ? r->pieces_gpu_verified : 0, mr ? mr->pieces_gpu_verified : 0, WEIGHTS_SHA,
+            a->mtp_index ? BQ_MTP_INDEX_SHA256 : "",
+            a->mtp_index ? BQ_MTP_WEIGHTS_SHA256 : "",
             profile_sha, package ? bq_package_rope_sha256(package) : "", rc);
         if (close_result(summary) && !rc)
             rc = 20;

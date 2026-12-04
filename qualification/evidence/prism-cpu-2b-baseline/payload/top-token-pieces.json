@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "vocab_only": true,
+  "load_mode": "none",
+  "context_created": false,
+  "contains_model_execution": false,
+  "cpu_backend_devices": [
+    "CPU"
+  ],
+  "vocabulary_size": 248320,
+  "token_cases": [],
+  "chat_cases": [],
+  "eog_ids": [
+    248044,
+    248046,
+    248063,
+    248064,
+    248065
+  ],
+  "selected_ids": [
+    {
+      "id": 279,
+      "text": "Ġthe",
+      "attributes": 4,
+      "eog": false,
+      "piece_bytes_hex": "20746865"
+    },
+    {
+      "id": 48017,
+      "text": "ĠJupiter",
+      "attributes": 4,
+      "eog": false,
+      "piece_bytes_hex": "204a757069746572"
+    },
+    {
+      "id": 8964,
+      "text": "ĠEarth",
+      "attributes": 4,
+      "eog": false,
+      "piece_bytes_hex": "204561727468"
+    },
+    {
+      "id": 42120,
+      "text": "ĠMercury",
+      "attributes": 4,
+      "eog": false,
+      "piece_bytes_hex": "204d657263757279"
+    },
+    {
+      "id": 1076,
+      "text": "...",
+      "attributes": 4,
+      "eog": false,
+      "piece_bytes_hex": "2e2e2e"
+    },
+    {
+      "id": 25,
+      "text": ":",
+      "attributes": 4,
+      "eog": false,
+      "piece_bytes_hex": "3a"
+    },
+    {
+      "id": 248046,
+      "text": "<|im_end|>",
+      "attributes": 8,
+      "eog": true,
+      "piece_bytes_hex": "3c7c696d5f656e647c3e"
+    },
+    {
+      "id": 198,
+      "text": "Ċ",
+      "attributes": 4,
+      "eog": false,
+      "piece_bytes_hex": "0a"
+    },
+    {
+      "id": 2972,
+      "text": "Ġ**",
+      "attributes": 4,
+      "eog": false,
+      "piece_bytes_hex": "202a2a"
+    },
+    {
+      "id": 264,
+      "text": "Ġa",
+      "attributes": 4,
+      "eog": false,
+      "piece_bytes_hex": "2061"
+    }
+  ],
+  "source_file_mapping_present": false
+}

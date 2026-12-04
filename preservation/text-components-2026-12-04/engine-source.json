@@ -1,0 +1,18 @@
+{
+  "format": "BONAIRE-TEXT-COMPONENT-SOURCE-1",
+  "repository": "https://github.com/mecattaf/bonaire-engine",
+  "revision": "37cf2a727503b02342544faec55892e796512f12",
+  "tree_digest": "sha256:daddb2d5a82432c6c94fcb91122d1a8af23e260549db971dc83d0218dbf03e3b",
+  "critical_tool_sources": {
+    "packages/gguf_inventory.py": "5553b03b6e06877dfc1fdce654656a033cb416cc863f7a1427d9cd15750a6070",
+    "references/tokenizer_assets.py": "ecdb92523b6f3a7f7b11dc5fd90199debc6bd932bbb8915efab7e0ef44ec36b4",
+    "references/tokenizer_cases.json": "9ba75c40b6041312f0fed59976d60a82db361cc1e8801c71c97c5a2d6a922133",
+    "references/tokenizer_check.py": "91ec61203f0939415af1e70aa6ab14480a2983f5ac641552260247f19421cccc",
+    "references/tokenizer_native_fixture.cpp": "e80fe700086f61f2265316645cb5b07294e9911f8dcb097cbca92984968814c6",
+    "references/tokenizer_reference.py": "2ea3c9ab4ee9c918b5cc2d3175b43a02ec18e7be5a803e4f1a4d383fc1e7e021"
+  },
+  "inner_component_manifest_sha256": "da80ea747f99ace6e3b80f833e7d8920b4e53b97835cd6408c5ee2658af039b0",
+  "contains_model_weights": false,
+  "inference_supported": false,
+  "console_qualified": false
+}

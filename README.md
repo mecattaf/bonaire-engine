@@ -48,6 +48,10 @@ preparation passed, but its weight publication is held for licence material.
 The [model roadmap](docs/MODEL-ROADMAP.md) defines the remaining graph and
 frontend work. [Contributing](CONTRIBUTING.md) explains the source/receipt
 binding and the separate hosted versus attended-console review path.
+The [shared exact text component](preservation/text-components-2026-12-04/README.md)
+is also published and fully recovered, with native CPU frontend evidence.
+For arrival, use the [one-page checklist](docs/operations/ARRIVAL-CHECKLIST.md)
+alongside the full two-phase guide.
 The older no-weight preservation previews remain unchanged:
 
 | Preparation preview | Current scope |

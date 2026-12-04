@@ -1,0 +1,18 @@
+{
+  "format": "BONAIRE-TEXT-COMPONENT-PUBLICATION-1",
+  "repository": "mecattaf/Bonaire-Bonsai-Text-Components",
+  "revision": "42843729bed2c9f4f1ef40260a61de0639be3817",
+  "source_revision": "37cf2a727503b02342544faec55892e796512f12",
+  "component_tokenizer_sha256": "9a23afdee6c3df28b4209f00471caa7420c542d7dbd87f1e0e93dbe27cfbb213",
+  "contains_model_weights": false,
+  "inference_supported": false,
+  "console_qualified": false,
+  "uploaded_files": 80,
+  "public_files_recovered": 81,
+  "public_bytes_recovered": 11927524,
+  "public_recovery_checks": 311,
+  "full_public_recovery_pass": true,
+  "checksums_sha256": "c4a80fd0ce03b76dd26eb6b31a9c5c955e78c3fee48c93f62a154f75ed14f2a8",
+  "recovery_receipt_sha256": "f8f139fd0927fc1b2b6f444ed066628df90284b44f930e2ec2a9eb2db0846c81",
+  "semantic_scope": "25 text and 8 text-only chat fixtures; 108 native checks; 248,320 lookup IDs; 243 unused IDs have lookup-only coverage"
+}

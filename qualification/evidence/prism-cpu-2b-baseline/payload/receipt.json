@@ -1,0 +1,165 @@
+{
+  "Bonaire_execution": false,
+  "FP32_Bonaire_logit_acceptance_established": false,
+  "GPU_execution": false,
+  "PS4_execution": false,
+  "activation_precision": "PTQ CPU vec_dot_type Q8_0; not an F32 activation oracle",
+  "chat_template_applied": false,
+  "chat_template_sha256": null,
+  "committed_prompt_tokens": 8,
+  "configured_context": 16384,
+  "decoded_continuation_tokens": 0,
+  "elapsed_seconds": 1.0072144320001826,
+  "full16K_history_validated": false,
+  "input_positions": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "input_token_ids": [
+    760,
+    7526,
+    11247,
+    303,
+    1004,
+    12570,
+    1785,
+    369
+  ],
+  "kind": "native-Prism-CPU-behavior-baseline",
+  "logits": {
+    "all_finite": true,
+    "bytes": 993280,
+    "dtype": "f32le",
+    "file": "logits.f32le.bin",
+    "maximum": 14.796398162841797,
+    "minimum": -13.386449813842773,
+    "sha256": "427653265dc0d9d724ab4fbb35da916573733b020615ae6d3a8f525d1bedeafe",
+    "shape": [
+      1,
+      248320
+    ]
+  },
+  "maximum_child_rss_kib": 737876,
+  "memory_before_kib": {
+    "MemAvailable": 114298128,
+    "MemTotal": 131156836
+  },
+  "native_binary_sha256": "808ee50aca45e0c029c16006bd2179ef47c4d7afc60070d69024d88f4d6ee4b8",
+  "native_build_receipt_sha256": "ac3779ff9456f2c26498e1d449147ef6c83df6b349fc79259fd4a442c98f28af",
+  "native_dependencies": {
+    "libggml-base.so.0.27.0": {
+      "bytes": 961784,
+      "sha256": "b82089c9b9620eff2eebdeaedd511fb24f09f758d4a1e73bac923b96e4d17ae1"
+    },
+    "libggml-cpu.so.0.27.0": {
+      "bytes": 1141000,
+      "sha256": "b691dba482f5cf7b881a541a402fee1403018e4ae4357269b1b30c8c419d7b6e"
+    },
+    "libggml.so.0.27.0": {
+      "bytes": 56088,
+      "sha256": "5594edc13a4badf078179af36d8d512e942f118b26375d72a422a783bf9132f2"
+    },
+    "libllama-common.so.0.7.0": {
+      "bytes": 6592832,
+      "sha256": "cb54c99a628ecbf68fcfea6379a55e10fb31a8ba6cfab9866ece8288964c2f6a"
+    },
+    "libllama.so.0.7.0": {
+      "bytes": 5225408,
+      "sha256": "2f357a60c2ee2f475350614027f096b8afb4471acfea8876bfaa13685ea421ee"
+    }
+  },
+  "native_full_model_execution": true,
+  "native_source_sha256": "aa1512f9df556b8566c4f27be2e23de595156a90a48f06a58cc361e5b31fb392",
+  "observed_cache_policy": "192MiB KV:K96MiB F16/V96MiB F16; recurrent R1.27MiB F32/S18MiB F32",
+  "pending_greedy_token": {
+    "committed_to_state": false,
+    "id": 279,
+    "logit": 14.796398162841797,
+    "piece": " the"
+  },
+  "prompt": "The largest planet in our solar system is",
+  "prompt_utf8_sha256": "6bb7aea054f602cc9590f4d9b8997adf1111f743152f75ba9bf01ed79ff86515",
+  "readiness_promoted": false,
+  "repeat": {
+    "changed_option": "verbosity only",
+    "first_run_sha256": "427653265dc0d9d724ab4fbb35da916573733b020615ae6d3a8f525d1bedeafe",
+    "fresh_process_rows_byte_identical": true,
+    "second_run_sha256": "427653265dc0d9d724ab4fbb35da916573733b020615ae6d3a8f525d1bedeafe"
+  },
+  "sampling": "offline exact argmax of captured raw row; lowest ID breaks equal-logit ties; no penalty/filter/RNG",
+  "schema_version": 1,
+  "short_prompt_only": true,
+  "source_model": {
+    "file": "Ternary-Bonsai-2-2B-PTQ1_0.gguf",
+    "published_file_bytes": 429183456,
+    "published_sha256": "36061ad406df8a4903a6db005be350c50fabfaf717f9ef0acf4b76adcd9929fa",
+    "repo": "prism-ml/Ternary-Bonsai-2-2B-gguf",
+    "revision": "a6032a5089ac27e96be3a80c7b42d1ad0bd89887"
+  },
+  "source_repo": "PrismML-Eng/llama.cpp",
+  "source_revision": "43f31f400c66dd44ce52a044119db77c271fed06",
+  "source_sha256_after": "36061ad406df8a4903a6db005be350c50fabfaf717f9ef0acf4b76adcd9929fa",
+  "source_sha256_before": "36061ad406df8a4903a6db005be350c50fabfaf717f9ef0acf4b76adcd9929fa",
+  "source_worktree_clean": true,
+  "status": "captured",
+  "thread_batch": 4,
+  "threads": 4,
+  "top10": [
+    {
+      "id": 279,
+      "logit": 14.796398162841797,
+      "piece": " the"
+    },
+    {
+      "id": 48017,
+      "logit": 14.447807312011719,
+      "piece": " Jupiter"
+    },
+    {
+      "id": 8964,
+      "logit": 14.094895362854004,
+      "piece": " Earth"
+    },
+    {
+      "id": 42120,
+      "logit": 13.016369819641113,
+      "piece": " Mercury"
+    },
+    {
+      "id": 1076,
+      "logit": 12.492658615112305,
+      "piece": "..."
+    },
+    {
+      "id": 25,
+      "logit": 12.196171760559082,
+      "piece": ":"
+    },
+    {
+      "id": 248046,
+      "logit": 12.167579650878906,
+      "piece": "<|im_end|>"
+    },
+    {
+      "id": 198,
+      "logit": 11.665250778198242,
+      "piece": "\n"
+    },
+    {
+      "id": 2972,
+      "logit": 11.552224159240723,
+      "piece": " **"
+    },
+    {
+      "id": 264,
+      "logit": 11.31784725189209,
+      "piece": " a"
+    }
+  ]
+}

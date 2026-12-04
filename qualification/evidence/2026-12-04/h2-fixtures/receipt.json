@@ -1,0 +1,54 @@
+{
+  "format": "BONAIRE-H2-ON-IMAGE-FIXTURES-1",
+  "recorded_at_utc": "2026-12-04T14:03:13.237415+00:00",
+  "execution_host": "strix-coordinator",
+  "source_commit": "a3a4b3b25dec0d3c18a1cd49a17d09f3de179d59",
+  "archive_sha256": "bb48c9d06c8df34201070c908f32c06e6ac8ad0eccae13b6844a31a547a1c786",
+  "source_tar_sha256": "a0cdadf41dec08b708a7643eeaabba75fa37cc5a5930669d787a60a20403f8da",
+  "fixture_sources": {
+    "tests/test_diag.py": "8bfc43e7f692513f15a6958121340ed2ad5f92dc3a1de4e7efbbd88e56237069",
+    "bench/results.py": "ce47a7b408128588f445bffd90d685dd46f05323a6b285824ff42c942a06ec92"
+  },
+  "image": "/nix/store/9shf1abbsfwsc66mi5rkhzb7mjalakwv-ps4-dummy-nixos.img/sd-image/ps4-dummy-nixos.img",
+  "image_expected_sha256": "1811866cfb9d40a49d0aa54977ebfe02924b2a76759d1bc68e4909807c38cf72",
+  "python_provenance": {
+    "package": "/nix/store/i68ffirkbqx6jni45barn0sfs4zlqyvg-ps4-host-check",
+    "runtime_input": "/nix/store/rgnappqqc5vbq60gza5fflyk84sylwl6-python3-3.14.6",
+    "observed_version": "3.14.6",
+    "evidence": "Installed wrapper PATH and native nix-store references from the actual pinned image closure"
+  },
+  "native_identities": {
+    "/nix/store/i68ffirkbqx6jni45barn0sfs4zlqyvg-ps4-host-check/bin/ps4-host-check": "b6e066cb8fee0965f28e7dc7d97c1ccf75c9c59d6d562cf5df95f691c590ef1b",
+    "/nix/store/rgnappqqc5vbq60gza5fflyk84sylwl6-python3-3.14.6/bin/python3": "501291a5bad2e855c96aa1b795b1dfd7ba751fa125f14dd07980978a849e5da8",
+    "/tmp/bonaire-h2-fixture-proof-dec04/proof.sh": "2d72c74759055b00d6340de29be8643277769d67e14b54ca4ca847c4eb193864"
+  },
+  "runner_original_sha256": "51974b9a9683dc1ae56873bd28d3d0aa0a6dc45d7822273b2bd8667dc3868638",
+  "original_base_proof_sha256": "6ad61410cecb65e95e3cb96e819c766e2f104271e78c873102899daa1b3bc22a",
+  "recipe_sha256": "ba6aa7112ae294155b37f211666108be5d6ca491c82acf270b5b68f0cbc9e6ad",
+  "generator_sha256": "9a4f1389b4887b8abb89adbd61186fdeb7920a19db2682ccf119a6f0fa189c47",
+  "vm_receipt_sha256": "5ed9c27815775ede42792631fee5ff53c759eebb72af393ade9174768aba0acc",
+  "serial_sha256": "90e2368b3fa2e63ad75fce52b2a89cdd31754853a79b04f3d6b461cb0d1efeb6",
+  "selected_methods": [
+    "DiagnosticIntegration.test_governor_fake_sysfs_and_explicit_revocation",
+    "DiagnosticIntegration.test_only_one_governor_can_issue_a_lease",
+    "DiagnosticIntegration.test_failed_start_revokes_a_predecessor_lease"
+  ],
+  "tests_passed": 3,
+  "tests_failed": 0,
+  "tests_skipped": 0,
+  "test_seconds": 0.087,
+  "vm_elapsed_seconds": 19.83,
+  "guest_uid": "tom (1000), via runuser",
+  "runtime_isolation": "Strix outer runtime-test --allow-kvm; guest unprivileged runtime-test for three methods",
+  "emulator_for_fixture_binaries": "empty; direct static C7 binaries",
+  "drm_methods_run": false,
+  "nic_present": false,
+  "gpu_present": false,
+  "physical_hardware_qualified": false,
+  "image_or_binaries_modified": false,
+  "host_policy_still_required": [
+    "stale/future/foreign-boot lease",
+    "NaN and compiled governor unit policy"
+  ],
+  "h1_sample_snippet": "source reviewed only; --samples301 and >=300 s monotonic span; no real trace run"
+}

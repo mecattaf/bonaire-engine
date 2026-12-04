@@ -104,6 +104,25 @@ trace and investigate unexplained lack of response during later ordinary,
 qualified load; do not heat or obstruct the intake to force a change. Idle
 plausibility is not proof of loaded cooling or live sensor refresh.
 
+After those initial observations, the installed C7 governor can collect the
+bounded trace using its existing option. Use the verified versioned prefix
+and a new UTC-labelled path:
+
+```sh
+/home/tom/.local/bin/runtime-test -- \
+  /var/lib/bonaire-versions/a3a4b3b25dec/bonaire/bin/bonaire-governor \
+  --lease /var/lib/bonaire-versions/a3a4b3b25dec/bonaire/qualification/H1-UTC.lease \
+  --telemetry /var/lib/bonaire-versions/a3a4b3b25dec/bonaire/qualification/H1-UTC.telemetry.csv \
+  --setpoint OBSERVED_SETPOINT_C --samples 301
+```
+
+Require exit 0, all 301 valid samples and at least 300 seconds between the
+first and last `monotonic_ns` fields, alongside the physical/thermal criteria.
+The first sample is immediate. The bounded process revokes its lease at
+exit; it supplies no ongoing H2 admission. Start a fresh continuous governor
+after reviewing the trace. This command is source-reviewed; no real-console
+trace has been collected here.
+
 No setpoint sweep or fan PWM test is authorized here. Retain the observed
 target. The governor reads and checks it; it does not replace the firmware's
 fan loop. If fan authority is still unproven, remain attended and do not
@@ -155,11 +174,32 @@ not an independent fan watchdog, fan-RPM measurement or hardware shutdown
 guarantee. Read timestamps cannot prove that a physically stuck sensor has
 changed its measurement. Keep the physical and natural-load response gates.
 
-Exercise missing sensor, target mismatch, stale/foreign/future lease and
-governor termination using synthetic sysfs/proc fixtures under
-runtime-test. Do not rename live hwmon files, unload fan drivers, block the
-air intake or deliberately kill a busy GPU process. Keep these synthetic
-results separate from console thermal evidence.
+Review the exact-drop host evidence for missing sensors, stale/foreign/future
+leases, NaN and policy/lifecycle behavior as a prerequisite. Those compiled
+unit-test programs are not installed in the preview; do not invent commands
+or build them on the console.
+
+For the prepared Nix image, [the verified standalone H2 recipe](../evidence/2026-12-04/h2-fixtures/h2-fixtures.sh)
+repeats three available governor-only integration methods. From NAS, transfer
+that exact script from the pinned guide checkout over the already trusted SSH
+connection. Its SHA256 is
+`ba6aa7112ae294155b37f211666108be5d6ca491c82acf270b5b68f0cbc9e6ad`.
+As unprivileged `tom`, inspect and hash it, then execute it as a complete
+standalone script with `sh`; do not source a fragment. It verifies the C7
+binaries/source, extracts only two hash-bound stdlib files into a new private
+directory, and invokes the three selected methods through the on-target
+runtime-test wrapper. It uses the exact Python runtime of the pinned host
+checker, so Python is not assumed to be on PATH. Missing/mismatched tools or
+hashes leave H2 open.
+
+[The recipe's generic USB-root VM evidence](../evidence/2026-12-04/h2-fixtures/README.md)
+passed 3/3 with the actual image and C7 binaries. This proves neither PS4
+hardware nor real cooling. The tests cover fake fan-target handling,
+revocation and producer ownership; they do not replace the other host policy
+tests. Never run the whole test module or its DRM methods as a shortcut.
+Retain the printed fixture directory and complete result log. Do not rename
+live hwmon files, unload fan drivers, block intake or deliberately kill a busy
+GPU process. Keep synthetic evidence separate from console thermal evidence.
 
 The current governor acquires a native exclusive lock for its lease path.
 Keep its stable `<lease>.lock` file in place: deleting it can create a second

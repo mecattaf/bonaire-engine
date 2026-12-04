@@ -176,5 +176,12 @@
     "source_revision": "a3a4b3b25dec0d3c18a1cd49a17d09f3de179d59",
     "contains_weights": false,
     "console_qualified": false
+  },
+  "text_components_publication": {
+    "path": "preservation/text-components-2026-12-04/publication.json",
+    "sha256": "955d0997404f63a1c3f3d66e37e7da09d61885b17074ba67f74772c90de6ab77",
+    "contains_model_weights": false,
+    "inference_supported": false,
+    "console_qualified": false
   }
 }

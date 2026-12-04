@@ -1,0 +1,47 @@
+{
+  "format": "BONAIRE-EXTENSION-1",
+  "name": "bonsai-2.5-27b",
+  "version": "0.1.0",
+  "description": "Published Bonsai 2.5 27B PTQ1_0 preparation; complete graph and capacity qualification remain open.",
+  "maintainers": [
+    "@mecattaf"
+  ],
+  "target": {
+    "os": "linux",
+    "arch": "x86_64",
+    "device": "ps4-original-2013",
+    "gpu": "liverpool",
+    "isa": "gfx704",
+    "package_contract": 1
+  },
+  "source": {
+    "repository": "https://github.com/mecattaf/bonaire-engine",
+    "revision": "fe25829b35ee89eb0747693754441ccfb842ef92",
+    "tree_digest": "sha256:3cdf2ce0b8e84b06796f32f3a4baea9c5dd1b504add3130e11639641289cc8e3"
+  },
+  "licenses": {
+    "source": {
+      "spdx": "GPL-3.0-only",
+      "url": "https://github.com/mecattaf/bonaire-engine/blob/fe25829b35ee89eb0747693754441ccfb842ef92/LICENSE"
+    },
+    "weights": {
+      "spdx": "Apache-2.0",
+      "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF/blob/28a7093cc25bc151cc2b284c5570f12ce343fdcf/README.md"
+    }
+  },
+  "source_weights": {
+    "repo": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+    "revision": "28a7093cc25bc151cc2b284c5570f12ce343fdcf",
+    "file": "Ternary-Bonsai-2.5-27B-PTQ1_0.gguf",
+    "published_sha256": "929560ec9d37cf3cadd4b00cc87b51c570082a628dd830b4692dc0b2ed18dbbe",
+    "published_file_bytes": 5993834848
+  },
+  "recipe": {
+    "path": "packages/recipes/bonsai-2.5-27b.json",
+    "sha256": "36dced3f13cd661d549778ecbde60ed39fd1f6334bedf5db59814e75188ea65e"
+  },
+  "prepared_receipt": {
+    "path": "qualification/evidence/prepared/bonsai-2.5-27b-ptq.json",
+    "sha256": "df49f546d6783c7567d1851e234d3cfa702d418da89c935110249b2e2e281296"
+  }
+}

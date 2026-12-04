@@ -18,6 +18,7 @@ import urllib.request
 TYPES = {0: ('F32', 1, 4), 1: ('F16', 1, 2), 2: ('Q4_0', 32, 18),
          8: ('Q8_0', 32, 34), 12: ('Q4_K', 256, 144),
          14: ('Q6_K', 256, 210), 30: ('BF16', 1, 2),
+         34: ('TQ1_0', 256, 54), 35: ('TQ2_0', 256, 66),
          142: ('PQ2_0', 128, 34), 143: ('PTQ1_0', 128, 28)}
 # Private GGML type IDs are validated against the pinned Prism source below;
 # never silently interpret an unknown private ID as a standard type.

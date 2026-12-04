@@ -50,7 +50,9 @@ guide, precautions and specifications](https://manuals.playstation.net/document/
 
 Have the working TV/HDMI cable, a paired controller and a data-capable USB
 cable, Ethernet, and the identified boot USB available together. A USB
-keyboard helps at the first Linux console. Keep these reachable after the
+keyboard helps at the first Linux console. Use an ambient-air thermometer
+at the console's inlet for cooling qualification; a surface or APU reading
+does not supply that air temperature. Keep recovery equipment reachable after the
 move: the present exploit route is not a demonstrated unattended cold boot.
 
 Select and hash a complete boot set before writing USB. The earlier NixOS

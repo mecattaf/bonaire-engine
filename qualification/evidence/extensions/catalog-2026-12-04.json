@@ -1,0 +1,52 @@
+{
+  "format": "BONAIRE-EXTENSION-CHECK-1",
+  "checked_at": "2026-12-04",
+  "status": "pass",
+  "execution_host": "strix-coordinator",
+  "python_version": "3.14.7",
+  "test_command": [
+    "nix",
+    "develop",
+    "--command",
+    "runtime-test",
+    "--",
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_extensions.py",
+    "-v"
+  ],
+  "tests_run": 23,
+  "failures": 0,
+  "catalog_entries": 4,
+  "catalog_command": [
+    "python3",
+    "tools/extensions.py",
+    "check"
+  ],
+  "source_digest_check": {
+    "revision": "fe25829b35ee89eb0747693754441ccfb842ef92",
+    "tree_digest": "sha256:3cdf2ce0b8e84b06796f32f3a4baea9c5dd1b504add3130e11639641289cc8e3",
+    "result": "matches local clean git archive on compute",
+    "remote_provenance_checked": false
+  },
+  "source_files": {
+    "tools/extensions.py": "4ec4088d26592f41181d8ec60e587259e446e5e9da1fbf37246c41ec72589f65",
+    "tests/test_extensions.py": "3bc5378b17bc6b2874f81b3dcbfd2d607b522d7d0c88a03da1729b13e3cc9d04",
+    "extensions/schema.json": "23409908e79d5359633a614624c0d64079fff0cae048e0bcc066d3b71748c249",
+    "extensions/index.json": "04455ba2b3eecc3e29b08717d541b8c829f51400a86dbdcfd55cfff827b2547c"
+  },
+  "scope": "Metadata and source-content checks only; no model, GPU, console, compiler or source-install execution",
+  "inference_supported": false,
+  "console_qualified": false,
+  "catalog_states": {
+    "research": 1,
+    "prepared": 3
+  },
+  "jsonschema_version": "4.26.0",
+  "schema_regression": "Real Draft202012Validator validates schema, every current entry, semantic-version examples and HTTPS examples against manual checker; corrected doubled backslashes in declarative regexes."
+}

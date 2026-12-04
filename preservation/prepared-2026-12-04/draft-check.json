@@ -1,0 +1,77 @@
+{
+  "format": "BONAIRE-PUBLICATION-DRAFT-CHECK-1",
+  "checked_utc": "2026-12-04T12:04:54.893443+00:00",
+  "families": [
+    "bonsai-2b",
+    "bonsai-9b",
+    "bonsai-27b",
+    "maple-preview",
+    "qwen3-06b",
+    "ornith-9b"
+  ],
+  "json_documents_parsed": 3,
+  "license_file_hashes_match": true,
+  "readiness_flags_explicit": true,
+  "source_commit_bound": false,
+  "final_payloads_selected": false,
+  "external_writes": false,
+  "destination_lookup": [
+    {
+      "repository": "mecattaf/Ternary-Bonsai-2-2B-Bonaire-Prepared",
+      "http_status": 401,
+      "publicly_accessible": false,
+      "existence": "not-established-by-unauthenticated-response"
+    },
+    {
+      "repository": "mecattaf/Ternary-Bonsai-2-9B-Bonaire-Prepared",
+      "http_status": 401,
+      "publicly_accessible": false,
+      "existence": "not-established-by-unauthenticated-response"
+    },
+    {
+      "repository": "mecattaf/Ternary-Bonsai-2.5-27B-Bonaire-Prepared",
+      "http_status": 401,
+      "publicly_accessible": false,
+      "existence": "not-established-by-unauthenticated-response"
+    },
+    {
+      "repository": "mecattaf/Maple-Preview-Bonaire-Prepared",
+      "http_status": 401,
+      "publicly_accessible": false,
+      "existence": "not-established-by-unauthenticated-response"
+    },
+    {
+      "repository": "mecattaf/Qwen3-0.6B-Bonaire-Prepared",
+      "http_status": 401,
+      "publicly_accessible": false,
+      "existence": "not-established-by-unauthenticated-response"
+    },
+    {
+      "repository": "mecattaf/Ornith-1.5-9B-Bonaire-Prepared",
+      "http_status": 401,
+      "publicly_accessible": false,
+      "existence": "not-established-by-unauthenticated-response"
+    }
+  ],
+  "destination_lookup_scope": "Unauthenticated401 can mean absent or private. Root must verify with the authenticated native client before treating a destination as new.",
+  "authenticated_namespace_search": {
+    "command": [
+      "hf",
+      "models",
+      "ls",
+      "--author",
+      "mecattaf",
+      "--search",
+      "Bonaire-Prepared",
+      "--expand",
+      "private,sha",
+      "--limit",
+      "100",
+      "--format",
+      "json"
+    ],
+    "exit_code": 0,
+    "result": [],
+    "scope": "Read-only owner-filtered search; perform an exact authenticated destination check again before upload"
+  }
+}

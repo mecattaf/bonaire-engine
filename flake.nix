@@ -5,7 +5,7 @@
     let
       system = "x86_64-linux";
       pkgs = import nixpkgs { inherit system; };
-      pythonEnv = pkgs.python3.withPackages (p: [ p.numpy ]);
+      pythonEnv = pkgs.python3.withPackages (p: [ p.numpy p.jsonschema ]);
       labRuntime = assert pkgs.rocmPackages.clr.version == "7.2.3"; pkgs.rocmPackages.clr;
       labLinker = assert pkgs.rocmPackages.llvm.lld.version == "22.0.0-rocm"; pkgs.rocmPackages.llvm.lld;
       kernelCompiler = pkgs.llvmPackages_21.clang.cc;
@@ -81,7 +81,7 @@
           ${self}/references/prism/kquant_oracle.c -o "$TMPDIR/kquant-oracle.so"
         export PRISM_ORACLE_SO="$TMPDIR/prism-oracle.so"
         export KQUANT_ORACLE_SO="$TMPDIR/kquant-oracle.so"
-        for fixture in test_kernel_package.py test_codec.py test_codec_conventions.py test_codec_kquant.py test_package_pipeline.py; do
+        for fixture in test_kernel_package.py test_compile_pipeline.py test_codec.py test_codec_conventions.py test_codec_kquant.py test_package_pipeline.py test_prepared_weights.py test_extensions.py; do
           python3 -m unittest discover -s ${self}/tests -p "$fixture" -v
         done
         python3 -m unittest discover -s ${self}/engines/qwen35/tests -p test_tuning.py -v

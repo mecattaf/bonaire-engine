@@ -1,0 +1,44 @@
+{
+  "format": "BONAIRE-EXTENSION-1",
+  "name": "ternary-bonsai-2-2b-pq2",
+  "version": "0.1.0",
+  "description": "Exact reversible published Ternary-Bonsai-2-2B-PQ2_0.gguf weight preparation; complete graph and device qualification remain open.",
+  "maintainers": [
+    "@mecattaf"
+  ],
+  "target": {
+    "os": "linux",
+    "arch": "x86_64",
+    "device": "ps4-original-2013",
+    "gpu": "liverpool",
+    "isa": "gfx704",
+    "package_contract": 1
+  },
+  "source": {
+    "repository": "https://github.com/mecattaf/bonaire-engine",
+    "revision": "fe25829b35ee89eb0747693754441ccfb842ef92",
+    "tree_digest": "sha256:3cdf2ce0b8e84b06796f32f3a4baea9c5dd1b504add3130e11639641289cc8e3"
+  },
+  "licenses": {
+    "source": {
+      "spdx": "GPL-3.0-only",
+      "url": "https://github.com/mecattaf/bonaire-engine/blob/fe25829b35ee89eb0747693754441ccfb842ef92/LICENSE"
+    },
+    "weights": {
+      "spdx": "Apache-2.0",
+      "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2-2B-gguf/blob/a6032a5089ac27e96be3a80c7b42d1ad0bd89887/README.md"
+    }
+  },
+  "source_weights": {
+    "file": "Ternary-Bonsai-2-2B-PQ2_0.gguf",
+    "published_file_bytes": 517312992,
+    "published_sha256": "d5f01a4ecaf49239653308ee732ad1a0c5f802c0ddb997549fc7b694c8b45928",
+    "repo": "prism-ml/Ternary-Bonsai-2-2B-gguf",
+    "revision": "a6032a5089ac27e96be3a80c7b42d1ad0bd89887"
+  },
+  "recipe": null,
+  "prepared_receipt": {
+    "path": "qualification/evidence/prepared/ternary-bonsai-2-2b-pq2.json",
+    "sha256": "5d39a016c77a2f0406db32772716fbccf5ae4d9c3d55ba0e8fb9f5595a40dfbb"
+  }
+}

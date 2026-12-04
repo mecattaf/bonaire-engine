@@ -206,6 +206,11 @@ class Elf:
             name = symbol[:-3]
             if name not in self.symbols or self.symbols[name][0] != text_index:
                 raise ValueError(f'{name}: missing .text entry symbol')
+            entry, entry_size = self.symbols[name][1:3]
+            if not entry_size or entry > len(text) - entry_size:
+                raise ValueError(f'{name}: kernel symbol range outside .text')
+            if size != 64:
+                raise ValueError(f'{name}: AMDHSA descriptor symbol must cover 64 bytes')
             section = self.section_data(sec)
             kd = section[offset:offset + 64]
             if len(kd) != 64:
@@ -232,7 +237,9 @@ def audit_assembly(assembly: str) -> dict:
     forbidden = []
     for no, line in enumerate(assembly.splitlines(), 1):
         instruction = line.strip().split(';', 1)[0].split('//', 1)[0].strip()
-        if re.match(r'(flat_|ds_(?:read|write)_b128\b|scratch_)', instruction):
+        # LLVM's -enable-ds128 feature controls b128 selection only. GFX7
+        # b96 selection is independent, so audit both PS4-prohibited widths.
+        if re.match(r'(flat_|ds_(?:read|write)_b(?:96|128)\b|scratch_)', instruction):
             forbidden.append(dict(line=no, instruction=instruction))
     if forbidden:
         raise ValueError(f'forbidden Bonaire instructions: {forbidden[:8]}')

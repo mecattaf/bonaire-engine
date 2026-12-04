@@ -1,5 +1,34 @@
 # Model package pipeline
 
+`prepare_weights.py` is the portable CPU path for reversible weight preparation.
+It emits `BONAIRE-PREPARED-WEIGHTS-1`, with complete `weights.bin`, a distinct
+`BNR-WEIGHT-IDX-1` index, the exact source GGUF header and all source padding.
+Prism PTQ uses the 64-row t1p layout; Maple TQ1 uses its separate codec and
+interleave. Other codecs retain their exact published blocks. An optional
+existing descriptor binds the one-time head-row import, and every tensor is
+inverted to reproduce the pinned whole GGUF SHA256 before publication.
+
+For example, with the pinned Maple source already downloaded outside Git:
+
+```sh
+python3 packages/prepare_weights.py prepare \
+  --source /path/to/maple-preview-TQ1_0-head-Q4_K.gguf \
+  --inventory packages/inventories/maple-preview-tq1.json \
+  --package maple-preview-tq1 --output /path/to/new-prepared-output
+python3 packages/prepare_weights.py verify /path/to/new-prepared-output
+```
+
+Preparation needs Python and NumPy, and runs on ordinary CPU hosts. Operator
+workflows choose the preparation machine; the format has no private hostname
+requirement. Outputs must be new directories outside the source checkout.
+The converter freezes its source closure and refuses publication if those
+files change during the run. Prepared weights always declare
+`contains_weights:true` and `inference_supported:false`. They have no native
+`model.idx`, compiled graph or console qualification. The existing runnable
+assembler's graph, provider, convention and numerical gates below remain in
+force. The 2B Bonsai source has a different tied-head/Hadamard-v2 convention;
+its source-order preparation does not bind it to the 9B graph.
+
 `gguf_inventory.py` records a pinned source's complete tensor table with bounded
 HTTP ranges. A published LFS SHA is recorded separately from a locally verified
 whole-file hash. `build_descriptor.py` derives qwen35 shapes and conventions;

@@ -1,8 +1,14 @@
 # Bonaire engine
 
-A hardware-specific Linux amdgpu runtime and model-package toolchain for PS4 Bonaire (gfx704). Garlic upstream is the primary kernel and numerical reference; the implementation re-expresses its scheduling on an explicit BO/GPU-VA/GFX-ring boundary.
+A Linux amdgpu runtime and offline model-extension toolchain for the original
+2013 PS4's Liverpool GPU, using Bonaire/gfx704 kernels. Garlic upstream is
+the primary kernel and numerical reference; the implementation expresses
+its scheduling on an explicit BO/GPU-VA/GFX-ring boundary.
 
-The target is standalone Garlic-equivalent inference on Linux, bypassing Orbis. Gufo and FastFlowLM supply selected reference ideas; neither is a required host, server or plugin framework. Prepared Hugging Face packages target Bonaire's own runtime contract.
+The target is standalone Garlic-equivalent inference on Linux, bypassing
+Orbis. The [extension catalogue](docs/EXTENSIONS.md) follows Gufo's pinned
+source, component and contribution contracts while retaining Bonaire's own
+constrained runtime. Gufo and FastFlowLM are references, not required hosts.
 
 The first package is the unchanged Garlic Qwen3.5-9B control. Published-precision Ternary-Bonsai-2-9B, Ornith-1.5-9B and Bonsai 2.5 27B follow in gate order. Every model runs whole on one console.
 
@@ -12,7 +18,11 @@ Source, tests, donor provenance, numerical receipts and the adaptation map live 
 
 The [initial lab preview release](https://github.com/mecattaf/bonaire-engine/releases/tag/lab-preview-2026-11-27) preserves compiled drops, source and checksums. It is unqualified on PS4 and is not a complete model-inference release.
 
-Start with [package formats and current outputs](docs/PACKAGES.md),
+Start with the [two-phase original-console arrival plan](docs/operations/original-2013-arrival.md),
+[supervised headless run card](qualification/run-cards/original-2013-headless.md),
+[extension guide](docs/EXTENSIONS.md),
+[Gufo automation lessons](docs/GUFO-AUTOMATION.md),
+[package formats and current outputs](docs/PACKAGES.md),
 [recovery instructions](docs/RECOVERY.md), the
 [pinned public artifact catalog](preservation/catalog.json) and the
 [archived research context](docs/research/README.md).

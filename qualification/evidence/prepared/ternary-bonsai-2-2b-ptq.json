@@ -1,0 +1,54 @@
+{
+  "artifact_format": "BONAIRE-PREPARED-WEIGHTS-1",
+  "contains_weights": true,
+  "files": {
+    "source.header.bin": {
+      "bytes": 10999008,
+      "sha256": "a9412af8015eb3919ce2724365688699d3eecca15c0a13a156dd2a494ff4786d"
+    },
+    "source.padding.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "weights.bin": {
+      "bytes": 418191360,
+      "sha256": "66d2ad2bd95787dbfa2dbd8b6cb884a2c8bdeaa674cf266c96e7fefbb1cf21c3"
+    },
+    "weights.index.json": {
+      "bytes": 168295,
+      "sha256": "a4cb06c5d415c288b24c370da99528c7b3ccc43451f1cca0cad4c55c63680624"
+    }
+  },
+  "format": "BONAIRE-PREPARED-WEIGHTS-RECEIPT-1",
+  "inference_supported": false,
+  "manifest_sha256": "7e150ea8d12e8d669015164126c7ba476279436fbdd5c534934230c0af91b282",
+  "package": "ternary-bonsai-2-2b-ptq",
+  "qualification": "offline-byte-reconstruction; no device or inference evidence",
+  "schema_version": 1,
+  "source": {
+    "file": "Ternary-Bonsai-2-2B-PTQ1_0.gguf",
+    "published_file_bytes": 429183456,
+    "published_sha256": "36061ad406df8a4903a6db005be350c50fabfaf717f9ef0acf4b76adcd9929fa",
+    "repo": "prism-ml/Ternary-Bonsai-2-2B-gguf",
+    "revision": "a6032a5089ac27e96be3a80c7b42d1ad0bd89887"
+  },
+  "source_reconstruction": {
+    "byte_exact": true,
+    "bytes": 429183456,
+    "sha256": "36061ad406df8a4903a6db005be350c50fabfaf717f9ef0acf4b76adcd9929fa"
+  },
+  "source_whole_file_digest_verified": true,
+  "state": "prepared",
+  "status": "pass",
+  "tensor_count": 320,
+  "tool_sources": {
+    "engines/qwen35/conventions.py": "7a11eeeb7da82110068f898f97b7cc13658f42948fb5aaf51b41740860e5b309",
+    "packages/build_descriptor.py": "09e7a40178dec4794677df5fee8ea5eca7b7455fef42aa6107de4417c4fbc045",
+    "packages/build_package.py": "7a70aca5fb0efb9d9b7f8d1c9143a5eac45da364edb0913e207e85e7561db5b3",
+    "packages/gguf_inventory.py": "5553b03b6e06877dfc1fdce654656a033cb416cc863f7a1427d9cd15750a6070",
+    "packages/prepare_weights.py": "37b54f37b2871bd7f37bcfa4a0bf5a28bf23bb1c5aa4676cc8f05057ae84284f",
+    "references/maple_codec.py": "31abaa1b9c73e7b9143501c118e15dd839f91b204c9fe78d009eaf4d32db4755",
+    "references/ptq_codec.py": "329f41c26ef206bd12020655c0d7aaebffeea8ecec149d2d10ebd6990f878a6f",
+    "tools/compile/pkrn.py": "3b99222b779d2273578f097c48723ceec48d82874bf77ba55b265edb9f8b2593"
+  }
+}

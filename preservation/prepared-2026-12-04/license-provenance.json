@@ -1,0 +1,118 @@
+{
+  "format": "BONAIRE-PREPARED-LICENSE-PROVENANCE-1",
+  "recorded_utc": "2026-12-04T12:02:34.612513+00:00",
+  "families": {
+    "bonsai-2b": {
+      "declared_license": "apache-2.0",
+      "publication_hold": false,
+      "documents": {
+        "LICENSE.model.txt": {
+          "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2-2B-gguf/resolve/a6032a5089ac27e96be3a80c7b42d1ad0bd89887/LICENSE",
+          "repo": "prism-ml/Ternary-Bonsai-2-2B-gguf",
+          "revision": "a6032a5089ac27e96be3a80c7b42d1ad0bd89887",
+          "path": "LICENSE",
+          "bytes": 10174,
+          "sha256": "69849221bfb90053de2134ef5e6d540287b4b98062326492f1f96f5da685524b",
+          "local_path": "licenses/bonsai-2b-LICENSE.model.txt"
+        },
+        "NOTICE.model.txt": {
+          "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2-2B-gguf/resolve/a6032a5089ac27e96be3a80c7b42d1ad0bd89887/NOTICE.txt",
+          "repo": "prism-ml/Ternary-Bonsai-2-2B-gguf",
+          "revision": "a6032a5089ac27e96be3a80c7b42d1ad0bd89887",
+          "path": "NOTICE.txt",
+          "bytes": 409,
+          "sha256": "316012fa6094c03c7b0600bec258bffb675a9261d86f37bc86e15763a1fabc99",
+          "local_path": "licenses/bonsai-2b-NOTICE.model.txt"
+        }
+      }
+    },
+    "bonsai-9b": {
+      "declared_license": "apache-2.0",
+      "publication_hold": false,
+      "documents": {
+        "LICENSE.model.txt": {
+          "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2-9B-gguf/resolve/82265ccc78ddaac4700286a35e9badcc32376dd9/LICENSE",
+          "repo": "prism-ml/Ternary-Bonsai-2-9B-gguf",
+          "revision": "82265ccc78ddaac4700286a35e9badcc32376dd9",
+          "path": "LICENSE",
+          "bytes": 10174,
+          "sha256": "69849221bfb90053de2134ef5e6d540287b4b98062326492f1f96f5da685524b",
+          "local_path": "licenses/bonsai-9b-LICENSE.model.txt"
+        },
+        "NOTICE.model.txt": {
+          "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2-9B-gguf/resolve/82265ccc78ddaac4700286a35e9badcc32376dd9/NOTICE.txt",
+          "repo": "prism-ml/Ternary-Bonsai-2-9B-gguf",
+          "revision": "82265ccc78ddaac4700286a35e9badcc32376dd9",
+          "path": "NOTICE.txt",
+          "bytes": 599,
+          "sha256": "faeae3bdec6f2b0188734dcb7ddd06f60635625718ce30b0a6233370282776c6",
+          "local_path": "licenses/bonsai-9b-NOTICE.model.txt"
+        }
+      }
+    },
+    "bonsai-27b": {
+      "declared_license": "apache-2.0",
+      "publication_hold": false,
+      "documents": {
+        "LICENSE.model.txt": {
+          "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF/resolve/28a7093cc25bc151cc2b284c5570f12ce343fdcf/LICENSE",
+          "repo": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+          "revision": "28a7093cc25bc151cc2b284c5570f12ce343fdcf",
+          "path": "LICENSE",
+          "bytes": 10174,
+          "sha256": "69849221bfb90053de2134ef5e6d540287b4b98062326492f1f96f5da685524b",
+          "local_path": "licenses/bonsai-27b-LICENSE.model.txt"
+        },
+        "NOTICE.model.txt": {
+          "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF/resolve/28a7093cc25bc151cc2b284c5570f12ce343fdcf/NOTICE.txt",
+          "repo": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+          "revision": "28a7093cc25bc151cc2b284c5570f12ce343fdcf",
+          "path": "NOTICE.txt",
+          "bytes": 665,
+          "sha256": "b0b9b627d531fbd3d9d39946ffa61dd386d94878dac8f809daacb8c1d6227196",
+          "local_path": "licenses/bonsai-27b-NOTICE.model.txt"
+        }
+      }
+    },
+    "maple-preview": {
+      "declared_license": "mit",
+      "publication_hold": false,
+      "documents": {
+        "LICENSE.model.txt": {
+          "url": "https://huggingface.co/deepgrove/maple-preview/resolve/ac1ddd79d2b5cb4406f5d2bebdf95406ce505a07/LICENSE",
+          "repo": "deepgrove/maple-preview",
+          "revision": "ac1ddd79d2b5cb4406f5d2bebdf95406ce505a07",
+          "path": "LICENSE",
+          "bytes": 1066,
+          "sha256": "5055f030043b8b06b00be5508f5f6c0b78e00b1ef26170e463eb77869231ee76",
+          "local_path": "licenses/maple-preview-LICENSE.model.txt"
+        }
+      }
+    },
+    "qwen3-06b": {
+      "declared_license": "apache-2.0",
+      "publication_hold": false,
+      "documents": {
+        "LICENSE.model.txt": {
+          "url": "https://huggingface.co/Qwen/Qwen3-0.6B-GGUF/resolve/23749fefcc72300e3a2ad315e1317431b06b590a/LICENSE",
+          "repo": "Qwen/Qwen3-0.6B-GGUF",
+          "revision": "23749fefcc72300e3a2ad315e1317431b06b590a",
+          "path": "LICENSE",
+          "bytes": 11544,
+          "sha256": "5de36594c10839788a8c589443a8ef9d8b8d17c65a1b5807206ae037fc36c6bd",
+          "local_path": "licenses/qwen3-06b-LICENSE.model.txt"
+        }
+      }
+    },
+    "ornith-9b": {
+      "declared_license": "mit-declared-by-model-card-only",
+      "publication_hold": true,
+      "documents": {
+        "LICENSE.model.txt": {
+          "url": "https://huggingface.co/ornith-ai/Ornith-1.5-9B-GGUF/resolve/abdd624b12ebf020b767fff532ff44fe552b28c3/LICENSE",
+          "error": "HTTP Error 404: Not Found"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "format": "BONAIRE-KERNEL-CONTRACT-HOST-1",
+  "recorded_at_utc": "2026-12-04T12:07:26.441895+00:00",
+  "execution_host": "strix-coordinator",
+  "gpu_opened": false,
+  "hardware_qualified": false,
+  "frozen_parser_sha256": "3b99222b779d2273578f097c48723ceec48d82874bf77ba55b265edb9f8b2593",
+  "parser_tests_sha256": "d34b8f1864637998114a82a6cb9e723ab806f123e837310a5acfe0d5015c2b41",
+  "parser_tests": {
+    "passed": 11,
+    "failed": 0,
+    "exit_code": 0,
+    "command": [
+      "nix",
+      "develop",
+      "--command",
+      "runtime-test",
+      "--",
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_kernel_package.py",
+      "-v"
+    ]
+  },
+  "negative_control": {
+    "baseline": "31b7fb2",
+    "test": "test_instruction_scan",
+    "exit_code": 1,
+    "observed_failure": "ValueError not raised for ds_read_b96"
+  },
+  "native_lds96": {
+    "compiler_version": "clang version 21.1.8",
+    "compiler": "/nix/store/603yaax3l2jmc0hfv6g3hgjr1qk5jfxk-clang-21.1.8/bin/clang",
+    "compiler_sha256": "5cfddac103090ef6a8ba2967db67c5ef5a2c220707ad2f370d07323ef510ae45",
+    "source_sha256": "99adc0d76f8c1424e04f92f7ba7d0e360c9680b884f644a4d07b3dfb71a6ca91",
+    "assembly_sha256": "3c75ddf73e675402db9e50220d940df3ef5e5afa6468b45a75a0d8fbed716dd6",
+    "flag": "-Xclang -target-feature -Xclang -enable-ds128",
+    "ds_write_b96_count": 2,
+    "ds_read_b96_count": 2,
+    "compile_bundle_exit_code": 20,
+    "bundle_promoted": false
+  },
+  "references": {
+    "ps4_lds_width_policy": "https://github.com/kamdog6414/jupi/blob/20a5b195d3637a07fe2fa272d9c46178c8bb4010/benchmarks/2026-11-22-fc-nods128/FC-NODS128-aco.patch",
+    "llvm_feature_definition": "https://github.com/llvm/llvm-project/blob/llvmorg-21.1.8/llvm/lib/Target/AMDGPU/AMDGPU.td",
+    "llvm_96_vs_128_selection": "https://github.com/llvm/llvm-project/blob/llvmorg-21.1.8/llvm/lib/Target/AMDGPU/SIISelLowering.cpp#L1864",
+    "llvm_disassembly_limit": "https://github.com/llvm/llvm-project/blob/llvmorg-21.1.8/llvm/lib/Target/AMDGPU/Disassembler/AMDGPUDisassembler.cpp#L54"
+  },
+  "artifact_checksums": {
+    "kernel-retrospective.json": "f680f1c48b70692762976db6eaa86ce4a3f7910ed6ef6782759145556b1fb084",
+    "lds96.cl": "99adc0d76f8c1424e04f92f7ba7d0e360c9680b884f644a4d07b3dfb71a6ca91",
+    "lds96-rejected.s": "3c75ddf73e675402db9e50220d940df3ef5e5afa6468b45a75a0d8fbed716dd6",
+    "save-temps-check.json": "f5a97c2b27e183ab48b9c1dc63d061b6e0576e0f0d3d966554832e7c124fafc8",
+    "single-pipeline.json": "af4a4bb6b2134d93606e6630107c9d830a3cf009c76fe79c16c6c4012d5ec9d7"
+  },
+  "canonical_control": {
+    "unchanged": true,
+    "direct_instruction_audit": "required; no byte-identical assembly provenance available",
+    "rejected_source_rebuild_new_mnemonic_policy": "pass; not canonical instruction identity"
+  },
+  "notes": [
+    "The compiler flag alone does not exclude b96; the actual compile exercises this gap",
+    "Eight retained native assembly hashes match old manifests; their corresponding object exports reproduce committed bundle hashes",
+    "The existing resource and ABI guards remain enabled",
+    "No historical receipt or native bundle was rewritten"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "format": "BONAIRE-OFFLINE-CONTRACT-INTEGRATION-1",
+  "recorded_utc": "2026-12-04T12:24:38.125642+00:00",
+  "host": "strix-coordinator",
+  "runtime_isolation": "runtime-test",
+  "source_sha256": {
+    "tools/extensions.py": "4ec4088d26592f41181d8ec60e587259e446e5e9da1fbf37246c41ec72589f65",
+    "tests/test_extensions.py": "3bc5378b17bc6b2874f81b3dcbfd2d607b522d7d0c88a03da1729b13e3cc9d04",
+    "extensions/schema.json": "23409908e79d5359633a614624c0d64079fff0cae048e0bcc066d3b71748c249",
+    "extensions/index.json": "17434039d82df8c01313c5df193a5604d24b23fa44b1786c1bee6e89c1125ec7",
+    "packages/prepare_weights.py": "37b54f37b2871bd7f37bcfa4a0bf5a28bf23bb1c5aa4676cc8f05057ae84284f",
+    "tests/test_prepared_weights.py": "92208d5bf9d4d5511dccecec161a25e89e47b53c4862965b7088898af67ef528",
+    "tools/compile/pkrn.py": "3b99222b779d2273578f097c48723ceec48d82874bf77ba55b265edb9f8b2593",
+    "tests/test_kernel_package.py": "d34b8f1864637998114a82a6cb9e723ab806f123e837310a5acfe0d5015c2b41"
+  },
+  "tests": {
+    "preparation": {
+      "passed": 18,
+      "failed": 0
+    },
+    "extension_schema_and_semantics": {
+      "passed": 23,
+      "failed": 0
+    },
+    "kernel_parser_and_instruction_policy": {
+      "passed": 11,
+      "failed": 0
+    }
+  },
+  "catalog_entries": 9,
+  "catalog_states": {
+    "research": 0,
+    "prepared": 9
+  },
+  "inference_supported": false,
+  "console_qualified": false,
+  "limits": [
+    "Source provider pins are advanced in the following source-binding commit",
+    "No model graph or GPU execution in these tests",
+    "Actual complete-payload reconstruction is recorded separately in qualification/evidence/prepared"
+  ]
+}

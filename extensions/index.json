@@ -1,0 +1,446 @@
+{
+  "extensions": [
+    {
+      "console_qualified": false,
+      "description": "Exact reversible published Ternary-Bonsai-2.5-27B-PQ2_0.gguf weight preparation; complete graph and device qualification remain open.",
+      "format": "BONAIRE-EXTENSION-1",
+      "inference_supported": false,
+      "licenses": {
+        "source": {
+          "spdx": "GPL-3.0-only",
+          "url": "https://github.com/mecattaf/bonaire-engine/blob/fe25829b35ee89eb0747693754441ccfb842ef92/LICENSE"
+        },
+        "weights": {
+          "spdx": "Apache-2.0",
+          "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF/blob/28a7093cc25bc151cc2b284c5570f12ce343fdcf/README.md"
+        }
+      },
+      "maintainers": [
+        "@mecattaf"
+      ],
+      "name": "bonsai-2.5-27b-pq2",
+      "prepared_receipt": {
+        "path": "qualification/evidence/prepared/bonsai-2.5-27b-pq2.json",
+        "sha256": "3864ec898f1b87ff1099b624de7f86e55eb57e42dbbef30af573d730476f83b0"
+      },
+      "recipe": null,
+      "source": {
+        "repository": "https://github.com/mecattaf/bonaire-engine",
+        "revision": "fe25829b35ee89eb0747693754441ccfb842ef92",
+        "tree_digest": "sha256:3cdf2ce0b8e84b06796f32f3a4baea9c5dd1b504add3130e11639641289cc8e3"
+      },
+      "source_digest_verified": false,
+      "source_weights": {
+        "file": "Ternary-Bonsai-2.5-27B-PQ2_0.gguf",
+        "published_file_bytes": 7253354848,
+        "published_sha256": "103a11c94324029d8bae3f8152f30bba414730064cfb77438f8589db72e1aa85",
+        "repo": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+        "revision": "28a7093cc25bc151cc2b284c5570f12ce343fdcf"
+      },
+      "state": "prepared",
+      "target": {
+        "arch": "x86_64",
+        "device": "ps4-original-2013",
+        "gpu": "liverpool",
+        "isa": "gfx704",
+        "os": "linux",
+        "package_contract": 1
+      },
+      "version": "0.1.0"
+    },
+    {
+      "console_qualified": false,
+      "description": "Published Bonsai 2.5 27B PTQ1_0 preparation; complete graph and capacity qualification remain open.",
+      "format": "BONAIRE-EXTENSION-1",
+      "inference_supported": false,
+      "licenses": {
+        "source": {
+          "spdx": "GPL-3.0-only",
+          "url": "https://github.com/mecattaf/bonaire-engine/blob/fe25829b35ee89eb0747693754441ccfb842ef92/LICENSE"
+        },
+        "weights": {
+          "spdx": "Apache-2.0",
+          "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF/blob/28a7093cc25bc151cc2b284c5570f12ce343fdcf/README.md"
+        }
+      },
+      "maintainers": [
+        "@mecattaf"
+      ],
+      "name": "bonsai-2.5-27b",
+      "prepared_receipt": {
+        "path": "qualification/evidence/prepared/bonsai-2.5-27b-ptq.json",
+        "sha256": "df49f546d6783c7567d1851e234d3cfa702d418da89c935110249b2e2e281296"
+      },
+      "recipe": {
+        "path": "packages/recipes/bonsai-2.5-27b.json",
+        "sha256": "36dced3f13cd661d549778ecbde60ed39fd1f6334bedf5db59814e75188ea65e"
+      },
+      "source": {
+        "repository": "https://github.com/mecattaf/bonaire-engine",
+        "revision": "fe25829b35ee89eb0747693754441ccfb842ef92",
+        "tree_digest": "sha256:3cdf2ce0b8e84b06796f32f3a4baea9c5dd1b504add3130e11639641289cc8e3"
+      },
+      "source_digest_verified": false,
+      "source_weights": {
+        "file": "Ternary-Bonsai-2.5-27B-PTQ1_0.gguf",
+        "published_file_bytes": 5993834848,
+        "published_sha256": "929560ec9d37cf3cadd4b00cc87b51c570082a628dd830b4692dc0b2ed18dbbe",
+        "repo": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+        "revision": "28a7093cc25bc151cc2b284c5570f12ce343fdcf"
+      },
+      "state": "prepared",
+      "target": {
+        "arch": "x86_64",
+        "device": "ps4-original-2013",
+        "gpu": "liverpool",
+        "isa": "gfx704",
+        "os": "linux",
+        "package_contract": 1
+      },
+      "version": "0.1.0"
+    },
+    {
+      "console_qualified": false,
+      "description": "Exact reversible Maple TQ1_0 weight preparation with separate codec; complete graph and native kernel qualification remain open.",
+      "format": "BONAIRE-EXTENSION-1",
+      "inference_supported": false,
+      "licenses": {
+        "source": {
+          "spdx": "GPL-3.0-only",
+          "url": "https://github.com/mecattaf/bonaire-engine/blob/fe25829b35ee89eb0747693754441ccfb842ef92/LICENSE"
+        },
+        "weights": {
+          "spdx": "MIT",
+          "url": "https://huggingface.co/deepgrove/maple-preview-GGUF/blob/f5466f918e0c50cdb9d4d47a6f35813509a42a30/LICENSE"
+        }
+      },
+      "maintainers": [
+        "@mecattaf"
+      ],
+      "name": "maple-preview-tq1",
+      "prepared_receipt": {
+        "path": "qualification/evidence/prepared/maple-preview-tq1.json",
+        "sha256": "bce32b48b0e7b594ef1299607b7fc6eb56ea86538d27d2dd86b570776ed2aa55"
+      },
+      "recipe": null,
+      "source": {
+        "repository": "https://github.com/mecattaf/bonaire-engine",
+        "revision": "fe25829b35ee89eb0747693754441ccfb842ef92",
+        "tree_digest": "sha256:3cdf2ce0b8e84b06796f32f3a4baea9c5dd1b504add3130e11639641289cc8e3"
+      },
+      "source_digest_verified": false,
+      "source_weights": {
+        "file": "maple-preview-TQ1_0-head-Q4_K.gguf",
+        "published_file_bytes": 4984016416,
+        "published_sha256": "54016e4d543bd688829e67103fc85b8396db94b7f8eb3f81fa95884e44393872",
+        "repo": "deepgrove/maple-preview-GGUF",
+        "revision": "f5466f918e0c50cdb9d4d47a6f35813509a42a30"
+      },
+      "state": "prepared",
+      "target": {
+        "arch": "x86_64",
+        "device": "ps4-original-2013",
+        "gpu": "liverpool",
+        "isa": "gfx704",
+        "os": "linux",
+        "package_contract": 1
+      },
+      "version": "0.1.0"
+    },
+    {
+      "console_qualified": false,
+      "description": "Published Ornith 1.5 9B Q4_K_M preparation; the model graph and exact K-quant import remain open.",
+      "format": "BONAIRE-EXTENSION-1",
+      "inference_supported": false,
+      "licenses": {
+        "source": {
+          "spdx": "GPL-3.0-only",
+          "url": "https://github.com/mecattaf/bonaire-engine/blob/fe25829b35ee89eb0747693754441ccfb842ef92/LICENSE"
+        },
+        "weights": {
+          "spdx": "MIT",
+          "url": "https://huggingface.co/ornith-ai/Ornith-1.5-9B-GGUF/blob/abdd624b12ebf020b767fff532ff44fe552b28c3/README.md"
+        }
+      },
+      "maintainers": [
+        "@mecattaf"
+      ],
+      "name": "ornith-1.5-9b",
+      "prepared_receipt": {
+        "path": "qualification/evidence/prepared/ornith-1.5-9b-q4km.json",
+        "sha256": "4d53676d89538e2c41e1a43b113453d4c473333ce688765e8286dc340e9b64b5"
+      },
+      "recipe": {
+        "path": "packages/recipes/ornith-1.5-9b.json",
+        "sha256": "715595da212bbd470d566c05350d1b6332f7ec658183d11010ec88037219fa57"
+      },
+      "source": {
+        "repository": "https://github.com/mecattaf/bonaire-engine",
+        "revision": "fe25829b35ee89eb0747693754441ccfb842ef92",
+        "tree_digest": "sha256:3cdf2ce0b8e84b06796f32f3a4baea9c5dd1b504add3130e11639641289cc8e3"
+      },
+      "source_digest_verified": false,
+      "source_weights": {
+        "file": "Ornith-1.5-9B-Q4_K_M.gguf",
+        "published_file_bytes": 5780090816,
+        "published_sha256": "70c112196e0b7023803c9762752e46d29e612a92c83f995bc3ba1ceb07e8fab6",
+        "repo": "ornith-ai/Ornith-1.5-9B-GGUF",
+        "revision": "abdd624b12ebf020b767fff532ff44fe552b28c3"
+      },
+      "state": "prepared",
+      "target": {
+        "arch": "x86_64",
+        "device": "ps4-original-2013",
+        "gpu": "liverpool",
+        "isa": "gfx704",
+        "os": "linux",
+        "package_contract": 1
+      },
+      "version": "0.1.0"
+    },
+    {
+      "console_qualified": false,
+      "description": "Exact reversible published Qwen3-0.6B-Q8_0.gguf weight preparation; complete graph and device qualification remain open.",
+      "format": "BONAIRE-EXTENSION-1",
+      "inference_supported": false,
+      "licenses": {
+        "source": {
+          "spdx": "GPL-3.0-only",
+          "url": "https://github.com/mecattaf/bonaire-engine/blob/fe25829b35ee89eb0747693754441ccfb842ef92/LICENSE"
+        },
+        "weights": {
+          "spdx": "Apache-2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-0.6B-GGUF/blob/23749fefcc72300e3a2ad315e1317431b06b590a/README.md"
+        }
+      },
+      "maintainers": [
+        "@mecattaf"
+      ],
+      "name": "qwen3-0.6b-q8",
+      "prepared_receipt": {
+        "path": "qualification/evidence/prepared/qwen3-0.6b-q8.json",
+        "sha256": "19f9d622c50a619a6ea7c711abec86b38db713af8a6a0d8345128332ea763586"
+      },
+      "recipe": null,
+      "source": {
+        "repository": "https://github.com/mecattaf/bonaire-engine",
+        "revision": "fe25829b35ee89eb0747693754441ccfb842ef92",
+        "tree_digest": "sha256:3cdf2ce0b8e84b06796f32f3a4baea9c5dd1b504add3130e11639641289cc8e3"
+      },
+      "source_digest_verified": false,
+      "source_weights": {
+        "file": "Qwen3-0.6B-Q8_0.gguf",
+        "published_file_bytes": 639446688,
+        "published_sha256": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031",
+        "repo": "Qwen/Qwen3-0.6B-GGUF",
+        "revision": "23749fefcc72300e3a2ad315e1317431b06b590a"
+      },
+      "state": "prepared",
+      "target": {
+        "arch": "x86_64",
+        "device": "ps4-original-2013",
+        "gpu": "liverpool",
+        "isa": "gfx704",
+        "os": "linux",
+        "package_contract": 1
+      },
+      "version": "0.1.0"
+    },
+    {
+      "console_qualified": false,
+      "description": "Exact reversible published Ternary-Bonsai-2-2B-PQ2_0.gguf weight preparation; complete graph and device qualification remain open.",
+      "format": "BONAIRE-EXTENSION-1",
+      "inference_supported": false,
+      "licenses": {
+        "source": {
+          "spdx": "GPL-3.0-only",
+          "url": "https://github.com/mecattaf/bonaire-engine/blob/fe25829b35ee89eb0747693754441ccfb842ef92/LICENSE"
+        },
+        "weights": {
+          "spdx": "Apache-2.0",
+          "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2-2B-gguf/blob/a6032a5089ac27e96be3a80c7b42d1ad0bd89887/README.md"
+        }
+      },
+      "maintainers": [
+        "@mecattaf"
+      ],
+      "name": "ternary-bonsai-2-2b-pq2",
+      "prepared_receipt": {
+        "path": "qualification/evidence/prepared/ternary-bonsai-2-2b-pq2.json",
+        "sha256": "5d39a016c77a2f0406db32772716fbccf5ae4d9c3d55ba0e8fb9f5595a40dfbb"
+      },
+      "recipe": null,
+      "source": {
+        "repository": "https://github.com/mecattaf/bonaire-engine",
+        "revision": "fe25829b35ee89eb0747693754441ccfb842ef92",
+        "tree_digest": "sha256:3cdf2ce0b8e84b06796f32f3a4baea9c5dd1b504add3130e11639641289cc8e3"
+      },
+      "source_digest_verified": false,
+      "source_weights": {
+        "file": "Ternary-Bonsai-2-2B-PQ2_0.gguf",
+        "published_file_bytes": 517312992,
+        "published_sha256": "d5f01a4ecaf49239653308ee732ad1a0c5f802c0ddb997549fc7b694c8b45928",
+        "repo": "prism-ml/Ternary-Bonsai-2-2B-gguf",
+        "revision": "a6032a5089ac27e96be3a80c7b42d1ad0bd89887"
+      },
+      "state": "prepared",
+      "target": {
+        "arch": "x86_64",
+        "device": "ps4-original-2013",
+        "gpu": "liverpool",
+        "isa": "gfx704",
+        "os": "linux",
+        "package_contract": 1
+      },
+      "version": "0.1.0"
+    },
+    {
+      "console_qualified": false,
+      "description": "Published Bonsai 2 2B PTQ1_0 exact weight preparation; complete graph and device qualification remain open.",
+      "format": "BONAIRE-EXTENSION-1",
+      "inference_supported": false,
+      "licenses": {
+        "source": {
+          "spdx": "GPL-3.0-only",
+          "url": "https://github.com/mecattaf/bonaire-engine/blob/fe25829b35ee89eb0747693754441ccfb842ef92/LICENSE"
+        },
+        "weights": {
+          "spdx": "Apache-2.0",
+          "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2-2B-gguf/blob/a6032a5089ac27e96be3a80c7b42d1ad0bd89887/README.md"
+        }
+      },
+      "maintainers": [
+        "@mecattaf"
+      ],
+      "name": "ternary-bonsai-2-2b",
+      "prepared_receipt": {
+        "path": "qualification/evidence/prepared/ternary-bonsai-2-2b-ptq.json",
+        "sha256": "9f57b74fdd1a552e903f126633b2d2a77e3d669a7396acd5cd23249066ded394"
+      },
+      "recipe": null,
+      "source": {
+        "repository": "https://github.com/mecattaf/bonaire-engine",
+        "revision": "fe25829b35ee89eb0747693754441ccfb842ef92",
+        "tree_digest": "sha256:3cdf2ce0b8e84b06796f32f3a4baea9c5dd1b504add3130e11639641289cc8e3"
+      },
+      "source_digest_verified": false,
+      "source_weights": {
+        "file": "Ternary-Bonsai-2-2B-PTQ1_0.gguf",
+        "published_file_bytes": 429183456,
+        "published_sha256": "36061ad406df8a4903a6db005be350c50fabfaf717f9ef0acf4b76adcd9929fa",
+        "repo": "prism-ml/Ternary-Bonsai-2-2B-gguf",
+        "revision": "a6032a5089ac27e96be3a80c7b42d1ad0bd89887"
+      },
+      "state": "prepared",
+      "target": {
+        "arch": "x86_64",
+        "device": "ps4-original-2013",
+        "gpu": "liverpool",
+        "isa": "gfx704",
+        "os": "linux",
+        "package_contract": 1
+      },
+      "version": "0.1.0"
+    },
+    {
+      "console_qualified": false,
+      "description": "Exact reversible published Ternary-Bonsai-2-9B-PQ2_0.gguf weight preparation; complete graph and device qualification remain open.",
+      "format": "BONAIRE-EXTENSION-1",
+      "inference_supported": false,
+      "licenses": {
+        "source": {
+          "spdx": "GPL-3.0-only",
+          "url": "https://github.com/mecattaf/bonaire-engine/blob/fe25829b35ee89eb0747693754441ccfb842ef92/LICENSE"
+        },
+        "weights": {
+          "spdx": "Apache-2.0",
+          "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2-9B-gguf/blob/82265ccc78ddaac4700286a35e9badcc32376dd9/README.md"
+        }
+      },
+      "maintainers": [
+        "@mecattaf"
+      ],
+      "name": "ternary-bonsai-2-9b-pq2",
+      "prepared_receipt": {
+        "path": "qualification/evidence/prepared/ternary-bonsai-2-9b-pq2.json",
+        "sha256": "c43b4f1bedec6d767797c00cc9b536f869bc407491c7aec08ccd340f840482dc"
+      },
+      "recipe": null,
+      "source": {
+        "repository": "https://github.com/mecattaf/bonaire-engine",
+        "revision": "fe25829b35ee89eb0747693754441ccfb842ef92",
+        "tree_digest": "sha256:3cdf2ce0b8e84b06796f32f3a4baea9c5dd1b504add3130e11639641289cc8e3"
+      },
+      "source_digest_verified": false,
+      "source_weights": {
+        "file": "Ternary-Bonsai-2-9B-PQ2_0.gguf",
+        "published_file_bytes": 2416851840,
+        "published_sha256": "7a89ab48f5038c704480f60781f9b8d4035351f5f6beb7d11fad80001fde23f9",
+        "repo": "prism-ml/Ternary-Bonsai-2-9B-gguf",
+        "revision": "82265ccc78ddaac4700286a35e9badcc32376dd9"
+      },
+      "state": "prepared",
+      "target": {
+        "arch": "x86_64",
+        "device": "ps4-original-2013",
+        "gpu": "liverpool",
+        "isa": "gfx704",
+        "os": "linux",
+        "package_contract": 1
+      },
+      "version": "0.1.0"
+    },
+    {
+      "console_qualified": false,
+      "description": "Published Bonsai 2 9B PTQ1_0 preparation and qwen35 model adaptation.",
+      "format": "BONAIRE-EXTENSION-1",
+      "inference_supported": false,
+      "licenses": {
+        "source": {
+          "spdx": "GPL-3.0-only",
+          "url": "https://github.com/mecattaf/bonaire-engine/blob/fe25829b35ee89eb0747693754441ccfb842ef92/LICENSE"
+        },
+        "weights": {
+          "spdx": "Apache-2.0",
+          "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2-9B-gguf/blob/82265ccc78ddaac4700286a35e9badcc32376dd9/README.md"
+        }
+      },
+      "maintainers": [
+        "@mecattaf"
+      ],
+      "name": "ternary-bonsai-2-9b",
+      "prepared_receipt": {
+        "path": "qualification/evidence/prepared/ternary-bonsai-2-9b-ptq.json",
+        "sha256": "32e88a6961c9207d43ca20ee991b4563d6f1cd1d3accc65ad9b9b35ad5f5e3a4"
+      },
+      "recipe": {
+        "path": "packages/recipes/ternary-bonsai-2-9b.json",
+        "sha256": "48b9647947af2795679cbf17a83365749c972bdecfafae95f9e57a22555ed00a"
+      },
+      "source": {
+        "repository": "https://github.com/mecattaf/bonaire-engine",
+        "revision": "fe25829b35ee89eb0747693754441ccfb842ef92",
+        "tree_digest": "sha256:3cdf2ce0b8e84b06796f32f3a4baea9c5dd1b504add3130e11639641289cc8e3"
+      },
+      "source_digest_verified": false,
+      "source_weights": {
+        "file": "Ternary-Bonsai-2-9B-PTQ1_0.gguf",
+        "published_file_bytes": 1997486976,
+        "published_sha256": "3561df7ac7d26a71ffa991ac2db740b10841c3a350aa2676ccd3ff5d428b4e8b",
+        "repo": "prism-ml/Ternary-Bonsai-2-9B-gguf",
+        "revision": "82265ccc78ddaac4700286a35e9badcc32376dd9"
+      },
+      "state": "prepared",
+      "target": {
+        "arch": "x86_64",
+        "device": "ps4-original-2013",
+        "gpu": "liverpool",
+        "isa": "gfx704",
+        "os": "linux",
+        "package_contract": 1
+      },
+      "version": "0.1.0"
+    }
+  ],
+  "format": "BONAIRE-EXTENSION-CATALOG-1"
+}

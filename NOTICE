@@ -19,6 +19,14 @@ Revision: 9faf2a84717aeb80930f9305f675f3c0c8dd3f40
 License: MIT. Lifecycle/cache reference only; no Gufo host or SDK dependency.
 The live service is outside scope.
 
+Gufo extension/distribution contracts reviewed on 2026-12-04:
+Gufo acb3d058e3d4ed0e999b40f11d754ad961ab628a and registry
+https://github.com/gufo-org/gufo-extension at
+787c38208c05bb78eb7f8a88a9b3fdb9ce207ee2, both MIT.
+Pinned source-tree digests, component locks and contribution/release separation
+are references for the authored offline Bonaire extension catalogue.
+No Gufo host, native module loader or live service is imported.
+
 Model weights and reference runtimes retain their own licenses. No model
 weights are distributed in this repository. File-specific derivative notices
 and source pins accompany harvested artifacts.

@@ -1,5 +1,12 @@
 # Original PS4 Linux 9B engineering trial
 
+[Downloadable static trial and exact build sources](https://github.com/mecattaf/bonaire-engine/releases/tag/linux-trial-qwen9b-2026-12-04).
+[Preservation identities](../../preservation/live-linux-qwen9b-2026-12-04.json).
+The final tools and audited bundles are installed on the live PS4 under
+`/var/lib/bonaire/candidates/qwen9b-20261204`. Its native `--help` and memory-only
+`plan` check passed after installation, without GPU allocation or submission.
+The final optional batched path still has host-only evidence.
+
 On 2026-12-04, a live original CUH-1003A running NixOS and amdgpu generated
 text through Bonaire using the exact Garlic Qwen3.5-9B Q4/Q3 control weights.
 The first short run returned `El número secreto es 735` at 25.187538 tok/s

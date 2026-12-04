@@ -87,6 +87,7 @@
           test -f "${self}/tests/$fixture"
           python3 -m unittest discover -s ${self}/tests -p "$fixture" -v
         done
+        python3 ${self}/references/tokenizer_asset_tests.py -v
         python3 -m unittest discover -s ${self}/engines/qwen35/tests -p test_tuning.py -v
         python3 -m unittest discover -s ${self}/tests -p test_lab_dependencies.py -v
         python3 -m unittest discover -s ${self}/tests -p test_runtime_guard.py -v

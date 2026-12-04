@@ -1,0 +1,138 @@
+{
+  "console_qualified": false,
+  "contains_model_weights": false,
+  "files": {
+    "chat_template.jinja": {
+      "bytes": 7756,
+      "sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"
+    },
+    "source-documents/source-0/LICENSE.model.txt": {
+      "bytes": 10174,
+      "sha256": "69849221bfb90053de2134ef5e6d540287b4b98062326492f1f96f5da685524b"
+    },
+    "source-documents/source-0/NOTICE.model.txt": {
+      "bytes": 409,
+      "sha256": "316012fa6094c03c7b0600bec258bffb675a9261d86f37bc86e15763a1fabc99"
+    },
+    "source-documents/source-0/SOURCE_MODEL_CARD.md": {
+      "bytes": 8755,
+      "sha256": "ab5e17b22b4b5d4c3c917454eaa4cff28089dfed22a457a73e2a442602e1c084"
+    },
+    "source-documents/source-0/source-documents.json": {
+      "bytes": 1277,
+      "sha256": "240503ca8621ca88dad9dda1507aa97a261e76dbeb48ea2ad9bc6aabdb32db94"
+    },
+    "source-documents/source-1/LICENSE.model.txt": {
+      "bytes": 10174,
+      "sha256": "69849221bfb90053de2134ef5e6d540287b4b98062326492f1f96f5da685524b"
+    },
+    "source-documents/source-1/NOTICE.model.txt": {
+      "bytes": 599,
+      "sha256": "faeae3bdec6f2b0188734dcb7ddd06f60635625718ce30b0a6233370282776c6"
+    },
+    "source-documents/source-1/SOURCE_MODEL_CARD.md": {
+      "bytes": 10160,
+      "sha256": "6493c7080c4bb5d12dd3418ccb148a8c9907909ebee3f77e2ba6fc9d5e84a5fb"
+    },
+    "source-documents/source-1/source-documents.json": {
+      "bytes": 1278,
+      "sha256": "62f5ce260829caacb2baa9f8aa9b18aecbd4b1f9d938c901fb16c543f45dd8cf"
+    },
+    "tokenizer.gguf": {
+      "bytes": 10941280,
+      "sha256": "9a23afdee6c3df28b4209f00471caa7420c542d7dbd87f1e0e93dbe27cfbb213"
+    }
+  },
+  "format": "BONAIRE-TOKENIZER-ASSETS-1",
+  "header_parser_sha256": "5553b03b6e06877dfc1fdce654656a033cb416cc863f7a1427d9cd15750a6070",
+  "inference_supported": false,
+  "license_material_attached": true,
+  "license_material_sources": [
+    {
+      "bytes": 10174,
+      "file": "source-documents/source-0/LICENSE.model.txt",
+      "sha256": "69849221bfb90053de2134ef5e6d540287b4b98062326492f1f96f5da685524b",
+      "source_index": 0
+    },
+    {
+      "bytes": 10174,
+      "file": "source-documents/source-1/LICENSE.model.txt",
+      "sha256": "69849221bfb90053de2134ef5e6d540287b4b98062326492f1f96f5da685524b",
+      "source_index": 1
+    }
+  ],
+  "metadata_record_sha256": {
+    "general.architecture": "396f3daf43e028afccaf4e1d0e6ceee4640268736e4f428ef3d37403a5224cc1",
+    "tokenizer.chat_template": "b67aa5fb71bcdb7ffa029de8c22e91a097f1ee0605455cc976d513a1e7849a81",
+    "tokenizer.ggml.add_bos_token": "91e718cd6074cd2c196a3c70c3d0720bc0fb6d0ac32365e59570d7556c91a820",
+    "tokenizer.ggml.bos_token_id": "e57398149f9aa2d47f175b12c97b7b6cf44fe82920580462558a849d8688a181",
+    "tokenizer.ggml.eos_token_id": "373e663094405f7d0138ad438f7ee0e8b2d405c7703d9c6b3dfd7323e80662dd",
+    "tokenizer.ggml.merges": "a724f2937fb1adcf8ad4d6c2461d6b10a94847182cc2d1ffedd8f5d8082512be",
+    "tokenizer.ggml.model": "0f384efcbf1157be6c063ea506f81e0afa58f71c1ebde0c4f13952b45f2a37a3",
+    "tokenizer.ggml.padding_token_id": "5d5ce4cb756534bf23703cca65e48e9b45901f465c06ccdddb7a9bd72512d6e4",
+    "tokenizer.ggml.pre": "031e77b9847190f73c1a2923c2991467f9427a3a04d3e8a1b6c6ca9b677fa44b",
+    "tokenizer.ggml.token_type": "0706e6f285ddfec41056cf955bb3c73e166a10158ee626761b8471aae8f6fe38",
+    "tokenizer.ggml.tokens": "6ec5119ca7c8702c28533db65cefad03bc55c382b3c236b5e2779bd7ce5ebefb"
+  },
+  "native_format": "GGUF",
+  "native_tensor_count": 0,
+  "schema_version": 1,
+  "source_records_copied_verbatim": true,
+  "source_tool_sha256": "ecdb92523b6f3a7f7b11dc5fd90199debc6bd932bbb8915efab7e0ef44ec36b4",
+  "sources": [
+    {
+      "inventory_sha256": "83e4467fdaeb94290b4e1c0b326a50a4eb0e3e638cb0b34d4be608afe6ece097",
+      "original_weight_file_verified_by_this_tool": false,
+      "source": {
+        "file": "Ternary-Bonsai-2-2B-PTQ1_0.gguf",
+        "published_file_bytes": 429183456,
+        "published_sha256": "36061ad406df8a4903a6db005be350c50fabfaf717f9ef0acf4b76adcd9929fa",
+        "repo": "prism-ml/Ternary-Bonsai-2-2B-gguf",
+        "revision": "a6032a5089ac27e96be3a80c7b42d1ad0bd89887"
+      },
+      "source_header_sha256": "a9412af8015eb3919ce2724365688699d3eecca15c0a13a156dd2a494ff4786d",
+      "source_header_verification_scope": "exact archived header versus measured inventory",
+      "source_header_verified": true
+    },
+    {
+      "inventory_sha256": "64f085e98118819b954c4b428c3ac08ebdc9a0732a362d8ff56882af05034144",
+      "original_weight_file_verified_by_this_tool": false,
+      "source": {
+        "file": "Ternary-Bonsai-2-9B-PTQ1_0.gguf",
+        "published_file_bytes": 1997486976,
+        "published_sha256": "3561df7ac7d26a71ffa991ac2db740b10841c3a350aa2676ccd3ff5d428b4e8b",
+        "repo": "prism-ml/Ternary-Bonsai-2-9B-gguf",
+        "revision": "82265ccc78ddaac4700286a35e9badcc32376dd9"
+      },
+      "source_header_sha256": "d6071370d575b077b822fef89db38544e91110e6c43cd0f1d924f40bc3b150c9",
+      "source_header_verification_scope": "exact archived header versus measured inventory",
+      "source_header_verified": true
+    }
+  ],
+  "state": "prepared",
+  "tokenizer_metadata": {
+    "general.architecture": "qwen35",
+    "tokenizer.ggml.add_bos_token": false,
+    "tokenizer.ggml.bos_token_id": 248044,
+    "tokenizer.ggml.eos_token_id": 248046,
+    "tokenizer.ggml.merges": {
+      "count": 247587,
+      "element_type": 8,
+      "encoded_sha256": "a03ec8e1a8fc69401c889dcbe881f59aa304a924aeb9e6a18e991d3ce771e218"
+    },
+    "tokenizer.ggml.model": "gpt2",
+    "tokenizer.ggml.padding_token_id": 248044,
+    "tokenizer.ggml.pre": "qwen35",
+    "tokenizer.ggml.token_type": {
+      "count": 248320,
+      "element_type": 5,
+      "encoded_sha256": "d54439ef48197cc1a23022aa95794bfd0c5094988f43ed1eac6e5facc0a406d4"
+    },
+    "tokenizer.ggml.tokens": {
+      "count": 248320,
+      "element_type": 8,
+      "encoded_sha256": "b7f4906b5bf6a845baf3f41fdcdcd70f0f2f234eb702aabb830ce1536604e5d6"
+    }
+  },
+  "tokenizer_template_utf8_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"
+}

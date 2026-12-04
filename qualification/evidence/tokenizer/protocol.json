@@ -1,0 +1,49 @@
+{
+  "acceptance": {
+    "all_declared_negative_controls_rejected": true,
+    "common_Jinja_rendered_bytes": "exact",
+    "context_created": false,
+    "decoded_UTF8_bytes": "exact",
+    "model_source_mapped": false,
+    "native_original_component_results": "exact",
+    "only_CPU_backends": true,
+    "token_ids": "exact"
+  },
+  "asset_manifest_sha256": "9613649a69733f73fadab06c26d64ba6f452ea47d1fe73230ca536fd1d57792f",
+  "expected_case_count": 108,
+  "expected_sha256": "c74fcc99a96b95c6323864af7aa5da95341e16b72b9cdcb84cc4ac371b02c736",
+  "full_original_weight_hash_required": true,
+  "native_build_sha256": "ac3779ff9456f2c26498e1d449147ef6c83df6b349fc79259fd4a442c98f28af",
+  "native_shared_library_resolution": "all loader SONAME and lib*.so* targets must resolve to hashed build records; CPU backend only",
+  "prior_incompatible_HF_NFC_protocol_sha256": "31058b96658ff3f947cd5b6b643047342c943f9af5a1f84eeaa2808e3ffd2f61",
+  "protocol": "BONAIRE-TOKENIZER-CPU-1",
+  "reference_contract": "published GGUF/pinned Prism43 raw-byte qwen35 BPE, Rust normalizer=None plus GGUF added-token policy; no unmodified HF pipeline compatibility claim",
+  "required_negative_controls": 5,
+  "schema_version": 1,
+  "scope": "CPU vocabulary-only and full common Jinja text fixtures; no model evaluation, sampler, tools, multimodal or PS4 qualification",
+  "sources": [
+    {
+      "file": "Ternary-Bonsai-2-2B-PTQ1_0.gguf",
+      "published_file_bytes": 429183456,
+      "published_sha256": "36061ad406df8a4903a6db005be350c50fabfaf717f9ef0acf4b76adcd9929fa",
+      "repo": "prism-ml/Ternary-Bonsai-2-2B-gguf",
+      "revision": "a6032a5089ac27e96be3a80c7b42d1ad0bd89887"
+    },
+    {
+      "file": "Ternary-Bonsai-2-9B-PTQ1_0.gguf",
+      "published_file_bytes": 1997486976,
+      "published_sha256": "3561df7ac7d26a71ffa991ac2db740b10841c3a350aa2676ccd3ff5d428b4e8b",
+      "repo": "prism-ml/Ternary-Bonsai-2-9B-gguf",
+      "revision": "82265ccc78ddaac4700286a35e9badcc32376dd9"
+    }
+  ],
+  "tools": {
+    "packages/gguf_inventory.py": "5553b03b6e06877dfc1fdce654656a033cb416cc863f7a1427d9cd15750a6070",
+    "references/tokenizer_assets.py": "ecdb92523b6f3a7f7b11dc5fd90199debc6bd932bbb8915efab7e0ef44ec36b4",
+    "references/tokenizer_cases.json": "9ba75c40b6041312f0fed59976d60a82db361cc1e8801c71c97c5a2d6a922133",
+    "references/tokenizer_check.py": "91ec61203f0939415af1e70aa6ab14480a2983f5ac641552260247f19421cccc",
+    "references/tokenizer_native_fixture.cpp": "e80fe700086f61f2265316645cb5b07294e9911f8dcb097cbca92984968814c6",
+    "references/tokenizer_reference.py": "2ea3c9ab4ee9c918b5cc2d3175b43a02ec18e7be5a803e4f1a4d383fc1e7e021"
+  },
+  "unused_row_encoding_reference": false
+}

@@ -1,0 +1,102 @@
+{
+  "sha256": "63ed952ff338996cf0bdf24a7b10015124273f75c6dc9bb427356aa3f67ec62c",
+  "bytes": 5928682,
+  "tensor_count": 0,
+  "parsed_header_bytes": 5928682,
+  "aligned_data_offset": 5928704,
+  "metadata_keys": [
+    "general.architecture",
+    "general.name",
+    "qwen2.block_count",
+    "qwen2.context_length",
+    "qwen2.embedding_length",
+    "qwen2.feed_forward_length",
+    "qwen2.attention.head_count",
+    "qwen2.attention.head_count_kv",
+    "qwen2.rope.freq_base",
+    "qwen2.attention.layer_norm_rms_epsilon",
+    "general.file_type",
+    "tokenizer.ggml.model",
+    "tokenizer.ggml.pre",
+    "tokenizer.ggml.tokens",
+    "tokenizer.ggml.token_type",
+    "tokenizer.ggml.merges",
+    "tokenizer.ggml.eos_token_id",
+    "tokenizer.ggml.padding_token_id",
+    "tokenizer.ggml.bos_token_id",
+    "tokenizer.chat_template"
+  ],
+  "tokenizer_comparison": {
+    "tokenizer.ggml.add_bos_token": {
+      "candidate": null,
+      "actual": false,
+      "equal": false
+    },
+    "tokenizer.ggml.bos_token_id": {
+      "candidate": 151643,
+      "actual": 248044,
+      "equal": false
+    },
+    "tokenizer.ggml.eos_token_id": {
+      "candidate": 151643,
+      "actual": 248046,
+      "equal": false
+    },
+    "tokenizer.ggml.merges": {
+      "candidate": {
+        "count": 151387,
+        "element_type": 8,
+        "encoded_sha256": "907981a313a6e78ef2223229042674a39cd4995ee4c4ed40a31b58754e82c26c"
+      },
+      "actual": {
+        "count": 247587,
+        "element_type": 8,
+        "encoded_sha256": "a03ec8e1a8fc69401c889dcbe881f59aa304a924aeb9e6a18e991d3ce771e218"
+      },
+      "equal": false
+    },
+    "tokenizer.ggml.model": {
+      "candidate": "gpt2",
+      "actual": "gpt2",
+      "equal": true
+    },
+    "tokenizer.ggml.padding_token_id": {
+      "candidate": 151643,
+      "actual": 248044,
+      "equal": false
+    },
+    "tokenizer.ggml.pre": {
+      "candidate": "qwen35",
+      "actual": "qwen35",
+      "equal": true
+    },
+    "tokenizer.ggml.token_type": {
+      "candidate": {
+        "count": 151936,
+        "element_type": 5,
+        "encoded_sha256": "eaffb8cb3fd9f2a55813556c6d4909b7fa326c8ea24f0c09a383513c9c041676"
+      },
+      "actual": {
+        "count": 248320,
+        "element_type": 5,
+        "encoded_sha256": "d54439ef48197cc1a23022aa95794bfd0c5094988f43ed1eac6e5facc0a406d4"
+      },
+      "equal": false
+    },
+    "tokenizer.ggml.tokens": {
+      "candidate": {
+        "count": 151936,
+        "element_type": 8,
+        "encoded_sha256": "84b39a9554a32ce6bd119691e252f9416845b6a3d3c72ee6f9aa35ae5c058fd4"
+      },
+      "actual": {
+        "count": 248320,
+        "element_type": 8,
+        "encoded_sha256": "b7f4906b5bf6a845baf3f41fdcdcd70f0f2f234eb702aabb830ce1536604e5d6"
+      },
+      "equal": false
+    }
+  },
+  "candidate_template_characters": 327,
+  "template_equal": false
+}

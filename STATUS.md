@@ -32,6 +32,15 @@ bundle only has offline build evidence. The [model roadmap](docs/MODEL-ROADMAP.m
 sequences tokenizer/template, graph, sampler and physical-device work without
 treating 2B as a smaller drop-in 9B.
 
+A separate zero-tensor GGUF component now preserves the exact shared 2B/9B
+vocabulary and Jinja template. Native vocabulary-only/common-Jinja checks
+pass 108 comparisons over 25 text and eight text-chat fixtures; independent
+lookup checks cover all 248,320 IDs. The GGUF/Prism contract preserves UTF8
+bytes, while the unmodified HF base JSON applies NFC; the original failed
+comparison and explicit negative controls remain preserved. Unused rows
+have lookup evidence only. No weights, inference context or model provider
+is included. [Frontend evidence](qualification/evidence/tokenizer/README.md).
+
 Runtime admission now rechecks the thermal lease immediately before GPU
 submission and requires pending GTT plus 432 MiB OS/context headroom before
 allocation/touch. The governor checks the actual fan target, synchronously

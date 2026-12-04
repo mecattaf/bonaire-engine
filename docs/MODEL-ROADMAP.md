@@ -219,3 +219,26 @@ must include those costs and measured per-unit limits before loading. Keep
 the 16K floor; a smaller diagnostic input cannot establish the advertised
 context capacity. Follow the [arrival and headless plan](operations/original-2013-arrival.md)
 and its gated thermal sequence before any console execution.
+
+## Tokenizer follow-up on 4 December
+
+The [frontend qualification](../qualification/evidence/tokenizer/README.md)
+now preserves an exact zero-tensor native GGUF tokenizer component shared by
+the actual 2B and 9B sources. It keeps all 248320 token rows and the exact
+7756-byte template, with source licences/notices attached. CPU-only native
+CLI/vocabulary and full common Jinja fixtures are separate from model execution.
+
+The investigation found three real incompatibilities: the upstream file named
+`ggml-vocab-qwen35.gguf` has the wrong vocabulary; base HF JSON omits 250 GGUF
+rows; and base2B's template has a different default for thinking. It also found
+an input-normalization difference: HF JSON uses NFC, while pinned Prism43
+qwen35 BPE preserves the original bytes. The failed HF-NFC run remains
+preserved. The qualified reference explicitly implements the GGUF/Prism
+contract with normalizer=None and the exact GGUF added-token policy; it makes
+no unmodified-HF-pipeline parity claim.
+
+That gives the next frontend implementation a concrete asset and behavior
+contract. It does not satisfy the blocked graph recipe's `tokenizer.json`
+format/loader integration. Preserve native prompt-part input-origin semantics
+before adding a serving interface, and keep tool/multimodal behavior outside
+the text-only qualification until separately implemented and tested.

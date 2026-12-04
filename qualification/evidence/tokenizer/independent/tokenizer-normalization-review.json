@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "contains_gpu_execution": false,
+  "contains_model_execution": false,
+  "console_qualified": false,
+  "fixture_utf8_hex": "65cc8120c3a9",
+  "native_ids": [
+    68,
+    52033,
+    3825
+  ],
+  "rust_without_nfc_ids": [
+    68,
+    52033,
+    3825
+  ],
+  "unmodified_hf_nfc_ids": [
+    933,
+    3825
+  ],
+  "native_preserves_input_bytes": true,
+  "unmodified_hf_nfc_rejected": true,
+  "scope": "One plain-text normalization seam; no special-token or broad encoder qualification",
+  "source_hashes": {
+    "/tmp/bonaire-tokenizer-review-dec04-v2/tokenizer-normalization-review.py": "3b175f23dabf08a7a8fdc1ab83a93a2c8eee0a3eeba7614b4346a0c2416d11a3",
+    "/tmp/bonaire-tokenizer-dec04/base-assets/Qwen3.5-2B/tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+    "/tmp/bonaire-tokenizer-dec04/native-fixture": "99c43bfeacb51294be2607ffe9d2e3cedef2072df159dc7fb7b7446a08727dc8",
+    "/tmp/bonaire-tokenizer-dec04/actual-assets-v3/tokenizer.gguf": "9a23afdee6c3df28b4209f00471caa7420c542d7dbd87f1e0e93dbe27cfbb213",
+    "/tmp/bonaire-tokenizer-review-dec04-v2/normalization-native.json": "2431a211cfc74d7b6166344c0d21d13ee10e447c4b7b0ba7884e1103777935bf"
+  }
+}

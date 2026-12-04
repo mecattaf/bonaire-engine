@@ -1,0 +1,278 @@
+{
+  "schema_version": 1,
+  "protocol": "BONAIRE-TOKENIZER-CPU-1",
+  "token_cases": [
+    {
+      "name": "empty-special-false",
+      "text": "",
+      "parse_special": false,
+      "independent_reference": "Rust BPE with actual GGUF added-token policy"
+    },
+    {
+      "name": "empty-special-true",
+      "text": "",
+      "parse_special": true,
+      "independent_reference": "Rust BPE with actual GGUF added-token policy"
+    },
+    {
+      "name": "ascii-special-false",
+      "text": "Hello, world!",
+      "parse_special": false,
+      "independent_reference": "Rust BPE with actual GGUF added-token policy"
+    },
+    {
+      "name": "ascii-special-true",
+      "text": "Hello, world!",
+      "parse_special": true,
+      "independent_reference": "Rust BPE with actual GGUF added-token policy"
+    },
+    {
+      "name": "spaces-special-false",
+      "text": "  leading\tspaces \n\n",
+      "parse_special": false,
+      "independent_reference": "Rust BPE with actual GGUF added-token policy"
+    },
+    {
+      "name": "spaces-special-true",
+      "text": "  leading\tspaces \n\n",
+      "parse_special": true,
+      "independent_reference": "Rust BPE with actual GGUF added-token policy"
+    },
+    {
+      "name": "contractions-special-false",
+      "text": "I'm WE'RE can't she'd we'll",
+      "parse_special": false,
+      "independent_reference": "Rust BPE with actual GGUF added-token policy"
+    },
+    {
+      "name": "contractions-special-true",
+      "text": "I'm WE'RE can't she'd we'll",
+      "parse_special": true,
+      "independent_reference": "Rust BPE with actual GGUF added-token policy"
+    },
+    {
+      "name": "combining-special-false",
+      "text": "é é Å Å ́ हिन्दी हिंदी भारत संस्कृत श्री ภาษาไทย สวัสดี",
+      "parse_special": false,
+      "independent_reference": "Rust BPE with actual GGUF added-token policy"
+    },
+    {
+      "name": "combining-special-true",
+      "text": "é é Å Å ́ हिन्दी हिंदी भारत संस्कृत श्री ภาษาไทย สวัสดี",
+      "parse_special": true,
+      "independent_reference": "Rust BPE with actual GGUF added-token policy"
+    },
+    {
+      "name": "japanese-special-false",
+      "text": "日本語の文章です。漢字とひらがな、カタカナ。",
+      "parse_special": false,
+      "independent_reference": "Rust BPE with actual GGUF added-token policy"
+    },
+    {
+      "name": "japanese-special-true",
+      "text": "日本語の文章です。漢字とひらがな、カタカナ。",
+      "parse_special": true,
+      "independent_reference": "Rust BPE with actual GGUF added-token policy"
+    },
+    {
+      "name": "emoji-special-false",
+      "text": "👩🏽‍🚀🙂🏳️‍🌈",
+      "parse_special": false,
+      "independent_reference": "Rust BPE with actual GGUF added-token policy"
+    },
+    {
+      "name": "emoji-special-true",
+      "text": "👩🏽‍🚀🙂🏳️‍🌈",
+      "parse_special": true,
+      "independent_reference": "Rust BPE with actual GGUF added-token policy"
+    },
+    {
+      "name": "digits-special-false",
+      "text": "1234567890 １２３٤٥٦",
+      "parse_special": false,
+      "independent_reference": "Rust BPE with actual GGUF added-token policy"
+    },
+    {
+      "name": "digits-special-true",
+      "text": "1234567890 １２３٤٥٦",
+      "parse_special": true,
+      "independent_reference": "Rust BPE with actual GGUF added-token policy"
+    },
+    {
+      "name": "nul-special-false",
+      "text": "a\u0000b",
+      "parse_special": false,
+      "independent_reference": "Rust BPE with actual GGUF added-token policy"
+    },
+    {
+      "name": "nul-special-true",
+      "text": "a\u0000b",
+      "parse_special": true,
+      "independent_reference": "Rust BPE with actual GGUF added-token policy"
+    },
+    {
+      "name": "literal-control-special-false",
+      "text": "<|im_start|>user\nhello<|im_end|>",
+      "parse_special": false,
+      "independent_reference": "Rust BPE with actual GGUF added-token policy"
+    },
+    {
+      "name": "literal-control-special-true",
+      "text": "<|im_start|>user\nhello<|im_end|>",
+      "parse_special": true,
+      "independent_reference": "Rust BPE with actual GGUF added-token policy"
+    },
+    {
+      "name": "thinking-tags-special-false",
+      "text": "<think>理由</think>回答",
+      "parse_special": false,
+      "independent_reference": "Rust BPE with actual GGUF added-token policy"
+    },
+    {
+      "name": "thinking-tags-special-true",
+      "text": "<think>理由</think>回答",
+      "parse_special": true,
+      "independent_reference": "Rust BPE with actual GGUF added-token policy"
+    },
+    {
+      "name": "tool-markers-special-false",
+      "text": "<tool_call><function=echo><parameter=x>hi</parameter></function></tool_call>",
+      "parse_special": false,
+      "independent_reference": "Rust BPE with actual GGUF added-token policy"
+    },
+    {
+      "name": "tool-markers-special-true",
+      "text": "<tool_call><function=echo><parameter=x>hi</parameter></function></tool_call>",
+      "parse_special": true,
+      "independent_reference": "Rust BPE with actual GGUF added-token policy"
+    },
+    {
+      "name": "gguf-extra-audio-control",
+      "text": "<|audio_start|>hi<|audio_end|>",
+      "parse_special": true,
+      "independent_reference": "Rust BPE with actual GGUF added-token policy"
+    }
+  ],
+  "chat_cases": [
+    {
+      "name": "thinking-default",
+      "messages": [
+        {
+          "role": "system",
+          "content": "簡潔に回答。"
+        },
+        {
+          "role": "user",
+          "content": "こんにちは 👋 é"
+        }
+      ]
+    },
+    {
+      "name": "thinking-on",
+      "messages": [
+        {
+          "role": "system",
+          "content": "簡潔に回答。"
+        },
+        {
+          "role": "user",
+          "content": "こんにちは 👋 é"
+        }
+      ],
+      "enable_thinking": true
+    },
+    {
+      "name": "thinking-off",
+      "messages": [
+        {
+          "role": "system",
+          "content": "簡潔に回答。"
+        },
+        {
+          "role": "user",
+          "content": "こんにちは 👋 é"
+        }
+      ],
+      "enable_thinking": false
+    },
+    {
+      "name": "history-thinking-off",
+      "enable_thinking": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "A?"
+        },
+        {
+          "role": "assistant",
+          "content": "A."
+        },
+        {
+          "role": "user",
+          "content": "B?"
+        }
+      ]
+    },
+    {
+      "name": "no-generation-suffix",
+      "enable_thinking": false,
+      "add_generation_prompt": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "hello"
+        },
+        {
+          "role": "assistant",
+          "content": "answer"
+        }
+      ]
+    },
+    {
+      "name": "empty-messages-rejected",
+      "messages": [],
+      "expect_error": true
+    },
+    {
+      "name": "late-system-rejected",
+      "messages": [
+        {
+          "role": "user",
+          "content": "hi"
+        },
+        {
+          "role": "system",
+          "content": "late"
+        }
+      ],
+      "expect_error": true
+    },
+    {
+      "name": "unknown-role-rejected",
+      "messages": [
+        {
+          "role": "user",
+          "content": "hi"
+        },
+        {
+          "role": "spock",
+          "content": "no"
+        }
+      ],
+      "expect_error": true
+    }
+  ],
+  "selected_ids": [
+    0,
+    63,
+    64,
+    248044,
+    248045,
+    248046,
+    248068,
+    248069,
+    248070,
+    248076,
+    248319
+  ]
+}

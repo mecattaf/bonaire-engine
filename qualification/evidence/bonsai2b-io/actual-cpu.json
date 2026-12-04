@@ -1,0 +1,319 @@
+{
+  "acceptance": {
+    "decoded_weight_bit_mismatches": 0,
+    "greedy_and_top10_ids_equal": true,
+    "nmse_max": 1e-07,
+    "ordered_inverse_bit_mismatches": 0,
+    "prepared_norm_byte_mismatches": 0
+  },
+  "cases": [
+    {
+      "byte_mismatches": 0,
+      "bytes": 8192,
+      "kind": "prepared-final-norm",
+      "pass_gate": true
+    },
+    {
+      "decode_bit_mismatches": 0,
+      "dense_walsh_nmse": 6.132398293155965e-15,
+      "kind": "embedding",
+      "ordered_inverse_bit_mismatches": 0,
+      "pass_gate": true,
+      "token_id": 0
+    },
+    {
+      "decode_bit_mismatches": 0,
+      "dense_walsh_nmse": 5.716978315360347e-15,
+      "kind": "embedding",
+      "ordered_inverse_bit_mismatches": 0,
+      "pass_gate": true,
+      "token_id": 1
+    },
+    {
+      "decode_bit_mismatches": 0,
+      "dense_walsh_nmse": 5.4348794311660356e-15,
+      "kind": "embedding",
+      "ordered_inverse_bit_mismatches": 0,
+      "pass_gate": true,
+      "token_id": 63
+    },
+    {
+      "decode_bit_mismatches": 0,
+      "dense_walsh_nmse": 6.0328447273712184e-15,
+      "kind": "embedding",
+      "ordered_inverse_bit_mismatches": 0,
+      "pass_gate": true,
+      "token_id": 64
+    },
+    {
+      "decode_bit_mismatches": 0,
+      "dense_walsh_nmse": 5.906027685214138e-15,
+      "kind": "embedding",
+      "ordered_inverse_bit_mismatches": 0,
+      "pass_gate": true,
+      "token_id": 127
+    },
+    {
+      "decode_bit_mismatches": 0,
+      "dense_walsh_nmse": 5.401055759343249e-15,
+      "kind": "embedding",
+      "ordered_inverse_bit_mismatches": 0,
+      "pass_gate": true,
+      "token_id": 128
+    },
+    {
+      "decode_bit_mismatches": 0,
+      "dense_walsh_nmse": 6.150486175300552e-15,
+      "kind": "embedding",
+      "ordered_inverse_bit_mismatches": 0,
+      "pass_gate": true,
+      "token_id": 1000
+    },
+    {
+      "decode_bit_mismatches": 0,
+      "dense_walsh_nmse": 6.5194247408544725e-15,
+      "kind": "embedding",
+      "ordered_inverse_bit_mismatches": 0,
+      "pass_gate": true,
+      "token_id": 248319
+    },
+    {
+      "dense_walsh_nmse": 1.0397611921136011e-14,
+      "fixture": 0,
+      "kind": "head-input",
+      "norm_nmse": 1.9663327007909794e-15,
+      "ordered_transform_bit_mismatches": 0,
+      "pass_gate": true
+    },
+    {
+      "dense_walsh_nmse": 1.0224769599044384e-14,
+      "fixture": 1,
+      "kind": "head-input",
+      "norm_nmse": 2.0213085167444897e-15,
+      "ordered_transform_bit_mismatches": 0,
+      "pass_gate": true
+    },
+    {
+      "dense_walsh_nmse": 1.1093404804710658e-14,
+      "fixture": 2,
+      "kind": "head-input",
+      "norm_nmse": 1.8582777671250153e-15,
+      "ordered_transform_bit_mismatches": 0,
+      "pass_gate": true
+    },
+    {
+      "fixture": 0,
+      "kind": "full-tied-vocabulary-head",
+      "nmse": 8.224146428795234e-14,
+      "pass_gate": true,
+      "reference_top10_ids": [
+        96058,
+        12571,
+        4202,
+        38564,
+        24095,
+        2843,
+        247895,
+        6567,
+        14920,
+        26600
+      ],
+      "rows": 248320,
+      "top10_ids": [
+        96058,
+        12571,
+        4202,
+        38564,
+        24095,
+        2843,
+        247895,
+        6567,
+        14920,
+        26600
+      ],
+      "weight_decode_bit_mismatches": 0
+    },
+    {
+      "fixture": 1,
+      "kind": "full-tied-vocabulary-head",
+      "nmse": 1.1117638289249109e-14,
+      "pass_gate": true,
+      "reference_top10_ids": [
+        0,
+        6115,
+        729,
+        30,
+        220,
+        2834,
+        8687,
+        13,
+        15836,
+        14343
+      ],
+      "rows": 248320,
+      "top10_ids": [
+        0,
+        6115,
+        729,
+        30,
+        220,
+        2834,
+        8687,
+        13,
+        15836,
+        14343
+      ],
+      "weight_decode_bit_mismatches": 0
+    },
+    {
+      "fixture": 2,
+      "kind": "full-tied-vocabulary-head",
+      "nmse": 8.929719674742571e-14,
+      "pass_gate": true,
+      "reference_top10_ids": [
+        140025,
+        167972,
+        56603,
+        46881,
+        164808,
+        3167,
+        69883,
+        197249,
+        212930,
+        22869
+      ],
+      "rows": 248320,
+      "top10_ids": [
+        140025,
+        167972,
+        56603,
+        46881,
+        164808,
+        3167,
+        69883,
+        197249,
+        212930,
+        22869
+      ],
+      "weight_decode_bit_mismatches": 0
+    }
+  ],
+  "contains_full_model_execution": false,
+  "contains_gpu_execution": false,
+  "negative_controls": [
+    {
+      "kind": "inverse-before-tied-head",
+      "nmse": 2.0948201295769255,
+      "rejected": true
+    },
+    {
+      "kind": "whole-width-2048-instead-of-block512",
+      "nmse": 2.0240573692236317,
+      "rejected": true
+    },
+    {
+      "kind": "norm-refolded-by-adding-one",
+      "nmse": 0.07871066518760922,
+      "rejected": true
+    },
+    {
+      "kind": "forward-after-embedding-lookup",
+      "nmse": 1.87670253631161,
+      "rejected": true
+    },
+    {
+      "bit_mismatches": 1823,
+      "kind": "wrong-token-row",
+      "rejected": true
+    },
+    {
+      "kind": "inventory-sign-mutation",
+      "rejected": true
+    }
+  ],
+  "numpy_version": "2.5.1",
+  "oracle": {
+    "binary_sha256": "f649df3567ad061d957eadcbc8ebf019697ef64a7e14426d4069a404938ccaff",
+    "command": [
+      "/nix/store/w88q44gqd1qg5wmkk7v0h97rpiqvam0l-gcc-wrapper-15.3.0/bin/gcc",
+      "-O2",
+      "-fPIC",
+      "-shared",
+      "-ffp-contract=off",
+      "-fno-fast-math",
+      "/tmp/bonaire-models-dec04/references/prism/dequant_oracle.c",
+      "-lm",
+      "-o",
+      "/tmp/bonaire-io-lab-dec04/dequant.so"
+    ],
+    "compiler": {
+      "executable": "/nix/store/w88q44gqd1qg5wmkk7v0h97rpiqvam0l-gcc-wrapper-15.3.0/bin/gcc",
+      "sha256": "a6bae38b6f7ecfc085b9716ca4c238a8d20e3d45ae0db46d5a1e355c9ca37632",
+      "version": "gcc (GCC) 15.3.0"
+    },
+    "libm": {
+      "path": "/nix/store/n51dhmdbik1kfrsm62j5knavmigwrl1a-glibc-2.42-84/lib/libm.so.6",
+      "sha256": "6b750bd68b01a4205569d14d2952c3ada4fdf0316a875d02a59d2f680dc5f205"
+    },
+    "schema_version": 1,
+    "source_sha256": "b31d2f2de5f2dbb13b0f3ca0898c673f7aca19246aa3f925693b23568b96b0d7"
+  },
+  "prepared_manifest_sha256": "7e150ea8d12e8d669015164126c7ba476279436fbdd5c534934230c0af91b282",
+  "prepared_verification_sha256": "9f57b74fdd1a552e903f126633b2d2a77e3d669a7396acd5cd23249066ded394",
+  "protocol": "BONAIRE-BONSAI2B-IO-CPU-1",
+  "protocol_sha256": "174fbac3604607e777392a0f124236c3519db0f840d4650510365e52d4b6075d",
+  "ps4_qualified": false,
+  "schema_version": 1,
+  "semantic_donor": {
+    "files": [
+      {
+        "bytes": 62794,
+        "path": "src/models/qwen35.cpp",
+        "sha256": "7836a151145aad443f6d7a648821770ea8d7024d8ff260d35a53cf4723b2ff43",
+        "url": "https://raw.githubusercontent.com/PrismML-Eng/llama.cpp/43f31f400c66dd44ce52a044119db77c271fed06/src/models/qwen35.cpp"
+      },
+      {
+        "bytes": 194079,
+        "path": "src/llama-model.cpp",
+        "sha256": "a972362518bce3d23bb2b2e31bc690b1700f12cd33ce5b7651b5edd27cb43b21",
+        "url": "https://raw.githubusercontent.com/PrismML-Eng/llama.cpp/43f31f400c66dd44ce52a044119db77c271fed06/src/llama-model.cpp"
+      },
+      {
+        "bytes": 166389,
+        "path": "src/llama-graph.cpp",
+        "sha256": "a19518bf0b02c403c7d316e75163837e20800f2b4d6bde3f6abf1bc0e42ba347",
+        "url": "https://raw.githubusercontent.com/PrismML-Eng/llama.cpp/43f31f400c66dd44ce52a044119db77c271fed06/src/llama-graph.cpp"
+      }
+    ],
+    "repo": "PrismML-Eng/llama.cpp",
+    "revision": "43f31f400c66dd44ce52a044119db77c271fed06"
+  },
+  "semantic_donor_graph_executed": false,
+  "source": {
+    "file": "Ternary-Bonsai-2-2B-PTQ1_0.gguf",
+    "published_file_bytes": 429183456,
+    "published_sha256": "36061ad406df8a4903a6db005be350c50fabfaf717f9ef0acf4b76adcd9929fa",
+    "repo": "prism-ml/Ternary-Bonsai-2-2B-gguf",
+    "revision": "a6032a5089ac27e96be3a80c7b42d1ad0bd89887"
+  },
+  "source_header_sha256": "a9412af8015eb3919ce2724365688699d3eecca15c0a13a156dd2a494ff4786d",
+  "source_tied_table_sha256": "4aed6a3dad4757ed69c6bcffae08e70c105c0beb28382b86bf0f7fab54d09b20",
+  "status": "pass",
+  "tied_table": {
+    "bytes": 111247360,
+    "embedding_tensor": "token_embd.weight",
+    "head_tensor": "token_embd.weight",
+    "packed_offset": 8192,
+    "second_weight_copy": false
+  },
+  "tool_sources": {
+    "packages/gguf_inventory.py": "5553b03b6e06877dfc1fdce654656a033cb416cc863f7a1427d9cd15750a6070",
+    "references/bonsai2b_io_oracle.py": "13b57d4460b49030a9081d19ba94e9a5b19cc4e4c2ba1f99532fd1234e8c635f",
+    "references/fwht.py": "8c90cd6f293482255a4a96cfb3454d5f3d930eccfa94df1d957396587ae7e8b0",
+    "references/io_paths.py": "10f754071dc1560fd5291a2229fc129f047fb3864e47595da44b46efc19df380",
+    "references/io_paths_v2.py": "42012238137a49a2c85bd9e1cdb54a3e87a072e475aa979ec03108260d375a39",
+    "references/prism/dequant_oracle.c": "b31d2f2de5f2dbb13b0f3ca0898c673f7aca19246aa3f925693b23568b96b0d7",
+    "references/verify_bonsai2b_io.py": "1578b211c77ae475911c2cfc31d39db2d4715cd9939ed090bd4f480ceabcde42",
+    "references/verify_io_paths.py": "0f9efb81dcbd98026cc74f511d068acf0ecce2dca3e2ec7356b892e7f25e83a8"
+  }
+}

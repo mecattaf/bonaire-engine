@@ -24,6 +24,14 @@ top-10 identities. Wrong-row/scale controls are rejected. Independent review
 also checks codec edge cases, actual header-bound signs/norm and native
 40-byte kernel ABI. This is not a GPU execution or whole-model result.
 
+The distinct 2B tied-table/Hadamard-v2 path now passes 15 actual-weight CPU
+cases and six wrong-adaptation controls, with all 248,320 head rows decoded
+exactly, exact top-10 identities and worst NMSE 8.93e-14. Independent review
+adds 24 Walsh basis cases and two native ABI checks. Its block-512 transform
+bundle only has offline build evidence. The [model roadmap](docs/MODEL-ROADMAP.md)
+sequences tokenizer/template, graph, sampler and physical-device work without
+treating 2B as a smaller drop-in 9B.
+
 Runtime admission now rechecks the thermal lease immediately before GPU
 submission and requires pending GTT plus 432 MiB OS/context headroom before
 allocation/touch. The governor checks the actual fan target, synchronously

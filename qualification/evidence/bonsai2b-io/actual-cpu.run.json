@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "exit_code": 0,
+  "unexpected_error": null,
+  "elapsed_seconds": 27.584043112001382,
+  "maximum_rss_kib": 78760,
+  "platform": "linux",
+  "evidence_location": "Strix CPU preparation fixture; not console capacity"
+}

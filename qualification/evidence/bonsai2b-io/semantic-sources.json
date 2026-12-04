@@ -1,0 +1,78 @@
+{
+  "repo": "PrismML-Eng/llama.cpp",
+  "revision": "43f31f400c66dd44ce52a044119db77c271fed06",
+  "files": [
+    {
+      "path": "include/llama.h",
+      "url": "https://raw.githubusercontent.com/PrismML-Eng/llama.cpp/43f31f400c66dd44ce52a044119db77c271fed06/include/llama.h",
+      "bytes": 92287,
+      "sha256": "24719bd7d8c919f75c4d44c0b70adb74631d35cfb7bdd2006a502181f1f0674f"
+    },
+    {
+      "path": "src/llama-vocab.cpp",
+      "url": "https://raw.githubusercontent.com/PrismML-Eng/llama.cpp/43f31f400c66dd44ce52a044119db77c271fed06/src/llama-vocab.cpp",
+      "bytes": 207353,
+      "sha256": "9cd7874651e10e0c154eeac9d31e947c5b6cc821bad332ae48cc0bd1db5fdefa"
+    },
+    {
+      "path": "src/llama-sampler.cpp",
+      "url": "https://raw.githubusercontent.com/PrismML-Eng/llama.cpp/43f31f400c66dd44ce52a044119db77c271fed06/src/llama-sampler.cpp",
+      "bytes": 153277,
+      "sha256": "6313214bf0a4146036f3d62846299cba4fa9804757c353140a04de52130cf496"
+    },
+    {
+      "path": "common/sampling.cpp",
+      "url": "https://raw.githubusercontent.com/PrismML-Eng/llama.cpp/43f31f400c66dd44ce52a044119db77c271fed06/common/sampling.cpp",
+      "bytes": 53481,
+      "sha256": "3b61cbed6325bd68e786ac229a6d61193ba606bfb05c7b91aa2d85583dc727d6"
+    },
+    {
+      "path": "common/chat.cpp",
+      "url": "https://raw.githubusercontent.com/PrismML-Eng/llama.cpp/43f31f400c66dd44ce52a044119db77c271fed06/common/chat.cpp",
+      "bytes": 80728,
+      "sha256": "fd215c6243027ba616a3e42ae3c9b332021e91eede086e1a93b39412f01652fd"
+    },
+    {
+      "path": "src/models/qwen35.cpp",
+      "url": "https://raw.githubusercontent.com/PrismML-Eng/llama.cpp/43f31f400c66dd44ce52a044119db77c271fed06/src/models/qwen35.cpp",
+      "bytes": 62794,
+      "sha256": "7836a151145aad443f6d7a648821770ea8d7024d8ff260d35a53cf4723b2ff43"
+    },
+    {
+      "path": "src/llama-model.cpp",
+      "url": "https://raw.githubusercontent.com/PrismML-Eng/llama.cpp/43f31f400c66dd44ce52a044119db77c271fed06/src/llama-model.cpp",
+      "bytes": 194079,
+      "sha256": "a972362518bce3d23bb2b2e31bc690b1700f12cd33ce5b7651b5edd27cb43b21"
+    },
+    {
+      "path": "src/llama-graph.cpp",
+      "url": "https://raw.githubusercontent.com/PrismML-Eng/llama.cpp/43f31f400c66dd44ce52a044119db77c271fed06/src/llama-graph.cpp",
+      "bytes": 166389,
+      "sha256": "a19518bf0b02c403c7d316e75163837e20800f2b4d6bde3f6abf1bc0e42ba347"
+    },
+    {
+      "path": "src/unicode.cpp",
+      "url": "https://raw.githubusercontent.com/PrismML-Eng/llama.cpp/43f31f400c66dd44ce52a044119db77c271fed06/src/unicode.cpp",
+      "bytes": 65529,
+      "sha256": "bac986de7abfc4f5701fd56993b2acfb33370cd5d4fc2ca19879e11f506bc6e8"
+    },
+    {
+      "path": "common/common.h",
+      "url": "https://raw.githubusercontent.com/PrismML-Eng/llama.cpp/43f31f400c66dd44ce52a044119db77c271fed06/common/common.h",
+      "bytes": 59422,
+      "sha256": "215deb70a4202d41627395e2f75ef176155e77a31565d41c91f82deb3c70a1fe"
+    },
+    {
+      "path": "common/sampling.h",
+      "url": "https://raw.githubusercontent.com/PrismML-Eng/llama.cpp/43f31f400c66dd44ce52a044119db77c271fed06/common/sampling.h",
+      "bytes": 6922,
+      "sha256": "031dc01214e4b25573023dff53a7a60efea3a78cbb984df9de48ab8aa2072ecd"
+    },
+    {
+      "path": "common/chat.h",
+      "url": "https://raw.githubusercontent.com/PrismML-Eng/llama.cpp/43f31f400c66dd44ce52a044119db77c271fed06/common/chat.h",
+      "bytes": 19831,
+      "sha256": "7e1a0a2dd930d748cadc3eb85b6544950b432da63da6651369f453dad4d36cd1"
+    }
+  ]
+}

@@ -22,6 +22,7 @@
     "confirm_button": null,
     "cancel_button": null,
     "system_update_download_disabled": false,
+    "connect_to_internet_disabled_for_initial_inventory": false,
     "automatic_restart_disabled": false,
     "queued_update_state": "uninspected",
     "psn_sign_in_required": false,
@@ -35,6 +36,8 @@
   },
   "network_private": {
     "wired_mac": null,
+    "wireless_mac_if_saved_wifi_exists": null,
+    "saved_wifi_offline_inventory_path_verified": false,
     "be550_hardware_firmware": null,
     "be550_lan_prefix": null,
     "dhcp_reserved_address": null,

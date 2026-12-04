@@ -5,6 +5,11 @@ Scope: one original CUH-10xx, Liverpool/Aeolia unit already through
 is claimed by this card. Record the exact source/drop, private unit receipt,
 boot ID and command line before a run. Keep one serial workload active.
 
+The final-location H0–H2 evidence collected at the end of Phase A may be
+reused only for that same uninterrupted Linux boot and unchanged placement.
+A clean shutdown, another exploit/Linux launch or a change to the cooling
+arrangement requires fresh H0–H2 evidence before any GPU submission.
+
 Codex runs on NAS, and uses the existing pinned SSH identity to the PS4.
 Compilation/model conversion runs on Strix. The PS4 runs only the named
 bounded stage. A network drop does not authorize an automatic replay.
@@ -91,8 +96,13 @@ Take a fixed 300-s idle trace at 1 Hz with inlet temperature and placement
 recorded. This is a test window, not a setup-time estimate. Require all
 samples, stable management, no new kernel faults and no abnormal continuing
 temperature rise. Review raw sensor offsets; do not calibrate two sensors
-by forcing them to agree. Missing/flatlined/implausible readings or a large
-unexplained disagreement keep the gate open.
+by forcing them to agree. Missing/implausible readings, read failures or a
+large unexplained disagreement keep the gate open. The pinned fan driver
+reports whole-Celsius temperature steps: equal samples at idle alone cannot
+distinguish a stable temperature from a stuck measurement. Preserve the raw
+trace and investigate unexplained lack of response during later ordinary,
+qualified load; do not heat or obstruct the intake to force a change. Idle
+plausibility is not proof of loaded cooling or live sensor refresh.
 
 No setpoint sweep or fan PWM test is authorized here. Retain the observed
 target. The governor reads and checks it; it does not replace the firmware's

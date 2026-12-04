@@ -55,6 +55,15 @@ at the console's inlet for cooling qualification; a surface or APU reading
 does not supply that air temperature. Keep recovery equipment reachable after the
 move: the present exploit route is not a demonstrated unattended cold boot.
 
+For either console already used at home, account for saved Wi-Fi before its
+first power-on there. An unplugged Ethernet cable does not prevent a saved
+wireless connection. Apply the previously verified per-device Internet
+denial to its wireless identity too, or perform the initial inventory where
+that saved network cannot be joined. Do not change the household's SSID or
+disconnect everybody's network. At the TV, uncheck **Settings → Network →
+Connect to the Internet** until the reviewed A3 LAN path is ready.
+[Sony's PS4 wireless-disconnection setting](https://www.playstation.com/en-gb/legal/ecodesign/)
+
 Select and hash a complete boot set before writing USB. The earlier NixOS
 work is [dotfiles PR 819](https://github.com/mecattaf/dotfiles/pull/819), source
 `326941685e1fb58938da82341ca357afdb8fc2a7`. Its default kernel targets a
@@ -70,6 +79,10 @@ from the November image: use the new receipt. The writer's read-only image
 inspection passed; physical USB writing and console boot remain untested.
 Before each later `nix build`, check Strix `/nix` free space and stop below
 25 GB. No NAS build fallback.
+That receipt also identifies the kernel/modules and FAT-root boot files,
+including the loader source and ELF/BIN hashes. Those included payloads
+still need the actual firmware/launcher check in A2/A4; a rebuilt image
+does not qualify an exploit entrance or a 14.02 payload automatically.
 Use the branch's guarded USB writer: inspect its plan, match the selected
 whole USB's serial and byte capacity, then perform the explicit attended
 write and complete readback hash. Preserve the internal Sony disk.
@@ -106,7 +119,7 @@ transformer as a generic workaround. [Sony Japanese launch specifications](https
 Connect HDMI and controller while equipment is off, then power up on the
 ventilated TV-side surface. Follow the on-screen button legends; do not
 hard-code cross as confirm or circle as cancel on an imported system. Leave
-the network disconnected for this first inventory.
+the network disconnected, including saved Wi-Fi, for this first inventory.
 
 ### A2 Preserve firmware and choose its actual entrance
 
@@ -161,7 +174,9 @@ behavior. Prove that the chosen per-device policy preserves NAS access while
 denying Internet access, or use a previously verified isolated LAN entrance.
 Do not disconnect the household WAN, change the router's LAN subnet or
 replace everybody's DNS as a shortcut. Automatic-update checkboxes alone are
-not network isolation.
+not network isolation. Check every active path, including IPv6 if present;
+a DNS failure alone does not demonstrate WAN denial. Keep the saved wireless
+identity covered until Orbis is deliberately using the reviewed wired path.
 [BE550 V1 HomeShield profile pause, page 59](https://static.tp-link.com/upload/manual/2023/202307/20230721/1910013423_Archer%20BE550_UG_REV1.0.0.pdf#page=63)
 
 On the BE550, retain its existing subnet and DHCP server. Add a reservation
@@ -260,10 +275,13 @@ running console to preserve a Linux session.
 
 At the final shelf, use a temporary display/HDMI extension and controller
 for the attended Orbis → HEN → Linux launch. This second physical launch
-is still **Phase A**. Recheck the LAN identity, new boot ID, host key,
-root identity, sensors and inlet arrangement. Repeat the HDMI-removal check
-there. The TV can then be removed from ordinary use while the recovery
-equipment remains reachable.
+is still **Phase A**. Repeat H0–H2 for the new boot: LAN identity, boot ID,
+host key, root identity, sensors/setpoint and physical airflow, the full
+300-s idle trace in the final inlet arrangement, and a fresh governor with
+a new telemetry file and boot-bound lease. The earlier location's trace or
+lease does not pass this step. Repeat the HDMI-removal check there. The TV
+can then be removed from ordinary use while recovery equipment remains
+reachable.
 
 Phase A passes when all receipt gates are explicitly passed: correct
 physical unit/power, preserved firmware/recovery, matched Linux boot set,

@@ -83,6 +83,8 @@
           ${self}/references/prism/kquant_oracle.c -o "$TMPDIR/kquant-oracle.so"
         export PRISM_ORACLE_SO="$TMPDIR/prism-oracle.so"
         export KQUANT_ORACLE_SO="$TMPDIR/kquant-oracle.so"
+        python3 ${self}/references/mtp/build_oracle.py --out "$TMPDIR/mtp-cpu"
+        export BONAIRE_MTP_ACCEPTANCE_SO="$TMPDIR/mtp-cpu/libmtp-acceptance-cpu.so"
         for fixture in test_kernel_package.py test_compile_pipeline.py test_codec.py test_codec_conventions.py test_codec_kquant.py test_package_pipeline.py test_prepared_weights.py test_extensions.py test_io_paths.py test_bonsai2b_io.py test_direct_isa_audit.py; do
           test -f "${self}/tests/$fixture"
           python3 -m unittest discover -s ${self}/tests -p "$fixture" -v
@@ -90,6 +92,8 @@
         # This fixture assembles real instructions before disassembly.
         PATH=${pkgs.binutils}/bin:$PATH python3 -m unittest discover -s ${self}/tests -p test_jaguar_isa.py -v
         python3 -m unittest discover -s ${self}/tests -p test_linux_vm_bundle.py -v
+        python3 -m unittest discover -s ${self}/tests -p test_mtp_acceptance.py -v
+        python3 -m unittest discover -s ${self}/tests -p test_bonsai27b_plan.py -v
         python3 ${self}/references/tokenizer_asset_tests.py -v
         python3 -m unittest discover -s ${self}/engines/qwen35/tests -p test_tuning.py -v
         python3 -m unittest discover -s ${self}/tests -p test_lab_dependencies.py -v

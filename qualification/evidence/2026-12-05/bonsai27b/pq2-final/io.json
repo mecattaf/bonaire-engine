@@ -1,0 +1,269 @@
+{
+  "cases": [
+    {
+      "decoded_weight_bit_mismatches": 0,
+      "dense_inverse_nmse": 0.0,
+      "kind": "embedding",
+      "ordered_inverse_bit_mismatches": 0,
+      "pass_gate": true,
+      "token_id": 0
+    },
+    {
+      "decoded_weight_bit_mismatches": 0,
+      "dense_inverse_nmse": 0.0,
+      "kind": "embedding",
+      "ordered_inverse_bit_mismatches": 0,
+      "pass_gate": true,
+      "token_id": 1
+    },
+    {
+      "decoded_weight_bit_mismatches": 0,
+      "dense_inverse_nmse": 0.0,
+      "kind": "embedding",
+      "ordered_inverse_bit_mismatches": 0,
+      "pass_gate": true,
+      "token_id": 63
+    },
+    {
+      "decoded_weight_bit_mismatches": 0,
+      "dense_inverse_nmse": 0.0,
+      "kind": "embedding",
+      "ordered_inverse_bit_mismatches": 0,
+      "pass_gate": true,
+      "token_id": 64
+    },
+    {
+      "decoded_weight_bit_mismatches": 0,
+      "dense_inverse_nmse": 0.0,
+      "kind": "embedding",
+      "ordered_inverse_bit_mismatches": 0,
+      "pass_gate": true,
+      "token_id": 127
+    },
+    {
+      "decoded_weight_bit_mismatches": 0,
+      "dense_inverse_nmse": 0.0,
+      "kind": "embedding",
+      "ordered_inverse_bit_mismatches": 0,
+      "pass_gate": true,
+      "token_id": 128
+    },
+    {
+      "decoded_weight_bit_mismatches": 0,
+      "dense_inverse_nmse": 0.0,
+      "kind": "embedding",
+      "ordered_inverse_bit_mismatches": 0,
+      "pass_gate": true,
+      "token_id": 1000
+    },
+    {
+      "decoded_weight_bit_mismatches": 0,
+      "dense_inverse_nmse": 0.0,
+      "kind": "embedding",
+      "ordered_inverse_bit_mismatches": 0,
+      "pass_gate": true,
+      "token_id": 248319
+    },
+    {
+      "fixture": "gaussian_seed_2705",
+      "kind": "head-input",
+      "norm_nmse": 1.953504114040502e-15,
+      "pass_gate": true,
+      "transform_nmse": 9.915037608163562e-15
+    },
+    {
+      "fixture": "embedding_token_0",
+      "kind": "head-input",
+      "norm_nmse": 1.802762946287065e-15,
+      "pass_gate": true,
+      "transform_nmse": 1.058626263249008e-14
+    },
+    {
+      "fixture": "alternating_quarter",
+      "kind": "head-input",
+      "norm_nmse": 5.762734144895897e-16,
+      "pass_gate": true,
+      "transform_nmse": 8.466567844103953e-15
+    },
+    {
+      "fixture": "gaussian_seed_2705",
+      "kind": "full-vocabulary-head",
+      "nmse": 8.879926011394808e-14,
+      "pass_gate": true,
+      "reference_top10_ids": [
+        3783,
+        113712,
+        39783,
+        22439,
+        6647,
+        1082,
+        42901,
+        74536,
+        140650,
+        160423
+      ],
+      "rows": 248320,
+      "top10_ids": [
+        3783,
+        113712,
+        39783,
+        22439,
+        6647,
+        1082,
+        42901,
+        74536,
+        140650,
+        160423
+      ],
+      "weight_decode_bit_mismatches": 0
+    },
+    {
+      "fixture": "embedding_token_0",
+      "kind": "full-vocabulary-head",
+      "nmse": 8.689927688210224e-14,
+      "pass_gate": true,
+      "reference_top10_ids": [
+        167319,
+        12542,
+        106936,
+        161287,
+        101211,
+        136497,
+        34431,
+        213951,
+        89791,
+        80589
+      ],
+      "rows": 248320,
+      "top10_ids": [
+        167319,
+        12542,
+        106936,
+        161287,
+        101211,
+        136497,
+        34431,
+        213951,
+        89791,
+        80589
+      ],
+      "weight_decode_bit_mismatches": 0
+    },
+    {
+      "fixture": "alternating_quarter",
+      "kind": "full-vocabulary-head",
+      "nmse": 8.419127585526821e-14,
+      "pass_gate": true,
+      "reference_top10_ids": [
+        49719,
+        108478,
+        838,
+        20999,
+        10317,
+        122751,
+        109927,
+        97745,
+        103512,
+        45864
+      ],
+      "rows": 248320,
+      "top10_ids": [
+        49719,
+        108478,
+        838,
+        20999,
+        10317,
+        122751,
+        109927,
+        97745,
+        103512,
+        45864
+      ],
+      "weight_decode_bit_mismatches": 0
+    }
+  ],
+  "codec": "PQ2_0",
+  "console_qualified": false,
+  "contains_full_model_execution": false,
+  "criteria": {
+    "decoded_weight_bit_mismatches": 0,
+    "greedy_and_top10_ids_equal": true,
+    "nmse_max": 1e-07,
+    "ordered_inverse_bit_mismatches": 0,
+    "prepared_norm_byte_mismatches": 0
+  },
+  "evidence_location": "Strix-cpu-actual-weights",
+  "gate": "published-27b-io-cpu",
+  "gpu_execution": false,
+  "negative_controls": [
+    {
+      "kind": "wrong_512_block",
+      "nmse": 2.1363543594231054,
+      "rejected": true
+    },
+    {
+      "kind": "wrong_scale",
+      "nmse": 9.999871173385573e-07,
+      "rejected": true
+    },
+    {
+      "bit_mismatches": 4552,
+      "kind": "wrong_token_row",
+      "rejected": true
+    },
+    {
+      "kind": "tied_head_alias",
+      "rejected": true
+    }
+  ],
+  "oracle_binary_sha256": "0303262d58e434947d508380757b2f26c7ca69d339ab5fc5b0d91456bdd19d08",
+  "oracle_build": {
+    "binary_sha256": "0303262d58e434947d508380757b2f26c7ca69d339ab5fc5b0d91456bdd19d08",
+    "command": [
+      "/nix/store/w88q44gqd1qg5wmkk7v0h97rpiqvam0l-gcc-wrapper-15.3.0/bin/gcc",
+      "-std=c11",
+      "-O2",
+      "-fPIC",
+      "-shared",
+      "-ffp-contract=off",
+      "-fno-fast-math",
+      "/tmp/bonaire-overnight-27b/source/engines/bonsai27b/oracle.c",
+      "-lm",
+      "-o",
+      "/tmp/bonaire-overnight-27b/oracle-bound.so"
+    ],
+    "compiler": {
+      "executable": "/nix/store/w88q44gqd1qg5wmkk7v0h97rpiqvam0l-gcc-wrapper-15.3.0/bin/gcc",
+      "sha256": "a6bae38b6f7ecfc085b9716ca4c238a8d20e3d45ae0db46d5a1e355c9ca37632",
+      "version": "gcc (GCC) 15.3.0"
+    },
+    "schema_version": 1,
+    "source_files": {
+      "engines/bonsai27b/oracle-provenance.json": "eeb3f8dd686fa2eb87fcf348a2ca9353b39b0bd974f80d4cffea4b3c08911aec",
+      "engines/bonsai27b/oracle.c": "963d4184c423902112efc4383df487db85c633800feb83a0f9b58e99591cb4d9",
+      "references/prism/dequant_oracle.c": "b31d2f2de5f2dbb13b0f3ca0898c673f7aca19246aa3f925693b23568b96b0d7"
+    }
+  },
+  "prepared_manifest_sha256": "473d088f960ce4b000d0f24c307fd6d98ed721742f958a8db5336f450dde6503",
+  "prepared_norm_byte_mismatches": 0,
+  "protocol_sha256": "14edf48482ceec3a139bca9be1141fb680e7340c5052a4eb35fa9fe008de9e22",
+  "schema_version": 1,
+  "source": {
+    "file": "Ternary-Bonsai-2.5-27B-PQ2_0.gguf",
+    "published_file_bytes": 7253354848,
+    "published_sha256": "103a11c94324029d8bae3f8152f30bba414730064cfb77438f8589db72e1aa85",
+    "repo": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+    "revision": "28a7093cc25bc151cc2b284c5570f12ce343fdcf"
+  },
+  "source_whole_file_digest_verified": true,
+  "status": "pass",
+  "tool_sources": {
+    "engines/bonsai27b/io.py": "dcb9d30cfba4066c64cf4ac3335ba6cfbea5d4121702d13dc4758d1545531dfa",
+    "engines/bonsai27b/oracle.c": "963d4184c423902112efc4383df487db85c633800feb83a0f9b58e99591cb4d9",
+    "engines/bonsai27b/plan.py": "c565886bd8b9abb06a8b439900049b531b00c1ab7d32f1aff6d2bd5a9e0e1eeb",
+    "engines/bonsai27b/verify_io.py": "04267f196ab470eebcdbd0543b6853157a32b2f53cce1663204ad69595d384e6",
+    "references/fwht.py": "8c90cd6f293482255a4a96cfb3454d5f3d930eccfa94df1d957396587ae7e8b0",
+    "references/io_paths.py": "10f754071dc1560fd5291a2229fc129f047fb3864e47595da44b46efc19df380",
+    "references/prism/dequant_oracle.c": "b31d2f2de5f2dbb13b0f3ca0898c673f7aca19246aa3f925693b23568b96b0d7"
+  }
+}

@@ -3,6 +3,7 @@
  * Orbis voice-lending reservation is omitted, retaining every accessed TQ
  * address offset, scalar split, kernel, weight and numerical representation.
  */
+#include "hash.h"
 #include "package.h"
 #include <inttypes.h>
 #include <stdio.h>
@@ -18,6 +19,53 @@ static int failure(bnr_error *e, int status, const char *msg) {
         snprintf(e->message, sizeof(e->message), "%s", msg);
     }
     return status;
+}
+static uint32_t mtp_u32(const unsigned char *p) {
+    return (uint32_t)p[0] | (uint32_t)p[1] << 8 | (uint32_t)p[2] << 16 | (uint32_t)p[3] << 24;
+}
+static uint64_t mtp_u64(const unsigned char *p) {
+    return mtp_u32(p) | (uint64_t)mtp_u32(p + 4) << 32;
+}
+int bq_read_mtp_index(const char *path, bq_spec_descriptor *d, bnr_error *e) {
+    if (!path || !d)
+        return failure(e, 20, "MTP index path and descriptor required");
+    unsigned char data[588], digest[32];
+    char hex[65];
+    FILE *f = fopen(path, "rb");
+    if (!f)
+        return failure(e, 20, "cannot open pinned MTP index");
+    size_t n = fread(data, 1, sizeof(data), f);
+    int extra = fgetc(f), bad = ferror(f);
+    fclose(f);
+    if (bad || n != sizeof(data) || extra != EOF || memcmp(data, "PMTP", 4))
+        return failure(e, 10, "bounded PMTP index extent or magic differs");
+    bnr_sha256 sha;
+    bnr_sha256_init(&sha);
+    bnr_sha256_update(&sha, data, n);
+    bnr_sha256_final(&sha, digest);
+    bnr_sha256_hex(digest, hex);
+    if (strcmp(hex, BQ_MTP_INDEX_SHA256))
+        return failure(e, 10, "MTP index SHA256 differs from pinned control asset");
+    memset(d, 0, sizeof(*d));
+    d->draft_rows = mtp_u32(data + 4);
+    d->weight_bytes = mtp_u64(data + 136);
+    d->table_bytes = mtp_u64(data + 144);
+    if (d->draft_rows != 32768 || d->weight_bytes != 136923136 || d->table_bytes != 75497472 ||
+        mtp_u32(data + 152) != BQ_SPEC_TENSOR_COUNT)
+        return failure(e, 10, "MTP descriptor differs from control geometry");
+    for (unsigned i = 0; i < BQ_SPEC_TENSOR_COUNT; ++i) {
+        const unsigned char *r = data + 156 + i * 36;
+        bq_tensor *t = &d->tensors[i];
+        t->offset = mtp_u64(r);
+        t->bytes = mtp_u64(r + 8);
+        t->rows = mtp_u32(r + 16);
+        t->columns = mtp_u32(r + 20);
+        t->scales = mtp_u64(r + 24);
+        t->format = mtp_u32(r + 32);
+        if (t->offset > d->weight_bytes || !t->bytes || t->bytes > d->weight_bytes - t->offset)
+            return failure(e, 10, "MTP tensor exceeds pinned weight extent");
+    }
+    return 0;
 }
 static void placed(bq_package_plan *p, uint64_t n, enum bnr_domain domain) {
     if (domain == BNR_VRAM)
@@ -39,6 +87,8 @@ int bq_plan_control(const bq_descriptor *d, const bq_package_options *o, bq_pack
         (o->weight_domain != BNR_GTT_USWC || (o->weight_vram_bytes & 4095) ||
          o->weight_vram_bytes > d->resident_weight_bytes))
         return failure(e, 10, "invalid control VRAM weight prefix");
+    if (o->mtp_index_path && o->prefill_rows < BQ_SPEC_KMAX + 1)
+        return failure(e, 10, "MTP requires at least four native prefill rows");
     memset(p, 0, sizeof(*p));
     p->options = *o;
     p->provisional = true;
@@ -120,6 +170,36 @@ int bq_plan_control(const bq_descriptor *d, const bq_package_options *o, bq_pack
         p->kernel_code_bytes + p->kernarg_bytes + p->readback_bytes + p->runtime_aux_gtt_bytes;
     p->host_bytes = 64 * MIB + 4 * MIB + 4096ull * (d->hidden / 2 + d->hidden / 16) + 4096 * 4 +
                     (uint64_t)d->vocab * 4 + MIB;
+    if (o->mtp_index_path) {
+        int rc = bq_read_mtp_index(o->mtp_index_path, &p->mtp_descriptor, e);
+        if (rc)
+            return rc;
+        p->mtp_weight_bytes = p->mtp_descriptor.weight_bytes + p->mtp_descriptor.table_bytes;
+        /* The donor always reserves both 8K TQ halves for its head. */
+        p->mtp_cache_bytes = 4 * kb;
+        uint64_t *m = p->mtp_workspace_bytes;
+        uint64_t h = d->hidden, r = o->prefill_rows;
+        m[BQS_E] = m[BQS_X] = m[BQS_XN] = m[BQS_OUTPUT] = r * h * 4;
+        m[BQS_HC] = (r + 1) * h * 4;
+        m[BQS_X_CAT] = r * 2 * h * 4;
+        m[BQS_ATTN] = r * d->query_heads * d->head_dim * 4;
+        m[BQS_DRAFT_LOGITS] = BQ_SPEC_KMAX * (uint64_t)p->mtp_descriptor.draft_rows * 4;
+        m[BQS_VERIFY_LOGITS] = (BQ_SPEC_KMAX + 1) * (uint64_t)d->tensors[d->head_index].rows * 4;
+        uint32_t linear = d->layers - full, ld = 0;
+        for (uint32_t i = 0; i < d->layers; ++i)
+            if (!(d->attention_mask >> i & 1))
+                ld = d->tensors[d->layer_base[i] + 2].rows;
+        m[BQS_RAW] = (uint64_t)linear * (BQ_SPEC_KMAX + 1) * conv * 4;
+        m[BQS_XS] = (uint64_t)linear * (BQ_SPEC_KMAX + 1) * ld * 4;
+        m[BQS_STATE] = 256;
+        p->mtp_total_bytes = pages(p->mtp_descriptor.weight_bytes) +
+                             pages(p->mtp_descriptor.table_bytes) + pages(p->mtp_cache_bytes);
+        for (unsigned i = 0; i < BQS_WORKSPACE_COUNT; ++i)
+            p->mtp_total_bytes += pages(m[i]);
+        /* MTP tensors/cache stay GTT; STATE uses a cached readback BO. */
+        p->gtt_bytes += p->mtp_total_bytes;
+        p->host_bytes += 16384; /* descriptor, bound kernel records, receipts and CPU cycle state */
+    }
     p->total_bytes = p->gtt_bytes + p->vram_bytes + p->host_bytes;
     return 0;
 }
@@ -152,11 +232,14 @@ int bq_plan_json(FILE *f, const bq_package_plan *p, bnr_error *e) {
             ",\"omitted_unused_orbis_reservation_bytes\":%" PRIu64 ",\"gtt_package_bytes\":%" PRIu64
             ",\"vram_package_bytes\":%" PRIu64 ",\"host_package_bytes\":%" PRIu64
             ",\"total_package_bytes\":%" PRIu64 ",\"runtime_aux_gtt_bytes\":%" PRIu64
-            ",\"weight_vram_prefix_bytes\":%" PRIu64
+            ",\"mtp_enabled\":%s,\"mtp_additional_gtt_bytes\":%" PRIu64
+            ",\"mtp_index_sha256\":\"%s\",\"mtp_weight_bytes\":%" PRIu64
+            ",\"mtp_cache_bytes\":%" PRIu64 ",\"weight_vram_prefix_bytes\":%" PRIu64
             ",\"cpu_gpu_addresses_separate\":true,\"whole_model_on_one_console\":true}\n",
             p->options.context_cap, p->options.prefill_rows, p->resident_weights, p->file_weights,
             p->tq_low_plane, p->tq_high_plane, p->omitted_unused_orbis_reservation, p->gtt_bytes,
             p->vram_bytes, p->host_bytes, p->total_bytes, p->runtime_aux_gtt_bytes,
-            p->options.weight_vram_bytes);
+            p->options.mtp_index_path ? "true" : "false", p->mtp_total_bytes, p->mtp_weight_bytes,
+            p->mtp_cache_bytes, p->options.weight_vram_bytes);
     return ferror(f) ? failure(e, 20, "plan report write failed") : 0;
 }

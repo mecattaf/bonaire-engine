@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "status": "source-applicability-only; not-approved-for-hardware-use",
+  "kernel": {
+    "repository": "https://github.com/feeRnt/ps4-linux-12xx",
+    "revision": "d70956c5002f1872343eaffd3276ba11b0a229cb",
+    "version": "6.15.4-crashnt-2",
+    "source_nar_hash": "sha256-qINV+onUmtxfBvY1rBWmggQ/8upusYEMhjI8SHVhtM8=",
+    "config_sha256": "8973659af0b2286f2c33924d7c7ddbb098259c4e36704ecd326b5fa5cba80526",
+    "config": {
+      "CONFIG_X86_PS4": "y",
+      "CONFIG_SKY2": "y",
+      "CONFIG_NET_POLL_CONTROLLER": "y"
+    }
+  },
+  "patch": {
+    "file": "aeolia-sky2-irq.patch",
+    "sha256": "815dadbd11c92b008c3061ddaf3cc89d7d79903cf6a459697c374744ec2b3805",
+    "upstream_commit": "be47dca76248c2a8704aeaffbb07972f10e56708",
+    "author": "rmux <armandas.kvietkus@proton.me>",
+    "repository": "https://github.com/meerzulee/linux-psx",
+    "container_revision": "886e35141787c26c2eb5df0558109d3ac35d38ad",
+    "source_path": "platforms/ps4/patches/rmux-7.1.7/0045-net-sky2-fix-interrupt-storm-on-PS4-Aeolia-CXD90025G.patch",
+    "verbatim": true
+  },
+  "source_sha256": {
+    "drivers/net/ethernet/marvell/sky2.c": {
+      "before": "f612016f91d72e7f10261f6ad89c2f501d32a61c71666c0b41f62804d9a5e141",
+      "after": "94f4700b2dab9eb389a2d570e69005dd7a73e3603850b8cc40d125f44a2b2369"
+    },
+    "drivers/net/ethernet/marvell/sky2.h": {
+      "before": "c532406745813bb34208c00a94a30b6c1a576bcb291317e974ecb1d45fbbe8f7",
+      "after": "a4418570b27748cf2a43ce6abf2e2872751188b02c921e58bbed4d2e57ec6dd4"
+    }
+  },
+  "validation": {
+    "execution_host": "strix-coordinator",
+    "runtime_isolated": true,
+    "dry_run_succeeded": true,
+    "application_succeeded": true,
+    "patch_fuzz": 0,
+    "c_hunk_line_offset": 2,
+    "header_hunk_line_offset": 0,
+    "driver_compiled": false,
+    "kernel_image_built": false,
+    "console_contacted": false,
+    "gpu_executed": false,
+    "hardware_success": false
+  },
+  "source_findings": {
+    "fix_already_present": false,
+    "entry_mask_precedes_status_read": true,
+    "normal_napi_completion_rearms": true,
+    "spurious_irq_path_rearms_aeolia": false,
+    "existing_reset_write_at_0x0068": "0x63b9c",
+    "later_patch_0166_touches_sky2": false
+  },
+  "unresolved": [
+    "No hardware proof for stated 0x0068 command semantics",
+    "Spurious IRQ path masks Aeolia but has no matching rearm",
+    "Existing reset initialization uses the same register offset with 0x63b9c",
+    "Compile-time guard is broader than Sony/Aeolia runtime device identity",
+    "Native NAPI/netpoll interactions and NFS-root recovery require review"
+  ],
+  "console_qualified": false
+}

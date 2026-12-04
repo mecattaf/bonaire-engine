@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "scope": "actual published27B PTQ/PQ CPU I/O and source-bound graph/capacity slice",
+  "full_model_execution": false,
+  "gpu_execution": false,
+  "console_qualified": false,
+  "tests": {
+    "host_tests": 10,
+    "host_status": "pass"
+  },
+  "variants": {
+    "ptq": {
+      "status": "pass",
+      "positive_cases": 14,
+      "negative_controls_rejected": 4,
+      "worst_head_nmse": 8.879926011394808e-14,
+      "head_weight_bit_mismatches": 0,
+      "observed_all_resident_fits": false,
+      "hypothetical6GiB_all_resident_capacity_fits": true,
+      "source_sha256": "929560ec9d37cf3cadd4b00cc87b51c570082a628dd830b4692dc0b2ed18dbbe"
+    },
+    "pq2": {
+      "status": "pass",
+      "positive_cases": 14,
+      "negative_controls_rejected": 4,
+      "worst_head_nmse": 8.879926011394808e-14,
+      "head_weight_bit_mismatches": 0,
+      "observed_all_resident_fits": false,
+      "hypothetical6GiB_all_resident_capacity_fits": false,
+      "source_sha256": "103a11c94324029d8bae3f8152f30bba414730064cfb77438f8589db72e1aa85"
+    }
+  }
+}

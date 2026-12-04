@@ -1,0 +1,29 @@
+{
+  "source_repo": "https://github.com/Fanom2813/garlic-llm",
+  "source_pin": "0dbdb782c57c2e686d8e2320cbd1dc78231a48ee",
+  "source_file": "chat/engine_spec.inc",
+  "license": "GPL-3.0-only",
+  "source_sha256": "4714930ebb4e22dc610437d266fc1d0363b7fadb7edd4c1bcb6a804d0835549c",
+  "functions": {
+    "mtp_rows": "9e69e657bbc261ea93136af7c9a1521e10a55341190e8c4e2d2a4f05e445de8a",
+    "draft_logits": "e2f747806d39acc1518b5df5a56b72bd6dbf98163c9cc3a8d980c77c00478382",
+    "draft_chain": "8d87b8717a187536bc255658511e78ddb2a0ee6d7c9a585232c33e8481a56df1",
+    "spec_prefill": "0c2273af93df080bb54577230f4433800c955e15fe795958bce09816bc1ac906",
+    "ST": "f7fe4f0f99fbf50b05c681aebedddf443ba63a1cf512bdaa3b01691de74b38f5",
+    "spec_draft": "21d48e3c3ee6227f589b9f1feca30b49829ff31bdd42343a86c3f719ebc3a0ff",
+    "spec_verify": "33fbd0f554bc231db21a590616181494fb2718ade718e7bb37cc39aec1231f83",
+    "engine_spec_step": "8d71a29a668d242028beeea711dc8b01dae97cb9e88f7b6e91cac1ea83554d23"
+  },
+  "output_sha256": "8cbc977eaf2e1b671ffbca2ebe000df7d701238e8bc2a64dc45ab86941356e55",
+  "contains_gpu_execution": false,
+  "matrix_helpers_reused_from": "schedule.inc (upstream e8263d9)",
+  "matrix_helpers_byte_identical_to_fork": {
+    "args_v": "c4bf12e72e6505647024d51daaa8111a523ded3890727701173ec84ce0e10771",
+    "W": "7e33ee4a3ad5a07ad794efe175b6feb5bc32b98ea4bcab701fb958ecbb815823",
+    "swar_variant": "ce07e5bfec675584959a119a876e2f2b81225c46c7be5f25374c1e46350b5285",
+    "swar_chunk": "9b3e97a1cb4a69c0799baf9b52284d7276835ef955e765d1cbfc59a15a5921f6",
+    "swar_mm": "c9595f314fc108911b5b7bd9505aba01dfff1f3db9ac4a4d5ea054c3d524f1c7",
+    "mm_with": "063c982c57d5b4fb426233e1069dab56549bcbc96f131c941891c51aba75bc67",
+    "mmr": "d4cc9bc448e8937a8681beabeff157871e3e3620641b2939afc4ac276ce7ca66"
+  }
+}

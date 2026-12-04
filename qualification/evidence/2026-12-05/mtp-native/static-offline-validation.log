@@ -1,0 +1,22 @@
+bonaire-offline-fixtures> Ran 8 tests in 0.208s
+bonaire-engine-static-x86_64-unknown-linux-musl> [ 84%] Building C object engines/qwen35/CMakeFiles/qwen35_mtp_package_test.dir/tests/test_mtp_package.c.o
+bonaire-engine-static-x86_64-unknown-linux-musl> [ 93%] Linking C executable qwen35_mtp_package_test
+bonaire-engine-static-x86_64-unknown-linux-musl> [ 95%] Built target qwen35_mtp_package_test
+bonaire-engine-static-x86_64-unknown-linux-musl>       Start 11: qwen35_mtp_donor_schedule
+bonaire-engine-static-x86_64-unknown-linux-musl>       Start 15: qwen35_mtp_full_allocation
+bonaire-engine-static-x86_64-unknown-linux-musl>       Start 16: qwen35_mtp_acceptance_frontier
+bonaire-engine-static-x86_64-unknown-linux-musl>  9/19 Test #16: qwen35_mtp_acceptance_frontier ........   Passed    0.00 sec
+bonaire-engine-static-x86_64-unknown-linux-musl> 15/19 Test #11: qwen35_mtp_donor_schedule .............   Passed    0.06 sec
+bonaire-engine-static-x86_64-unknown-linux-musl> 19/19 Test #15: qwen35_mtp_full_allocation ............   Passed    0.86 sec
+bonaire-engine-static-x86_64-unknown-linux-musl> 100% tests passed, 0 tests failed out of 19
+bonaire-engine-static-x86_64-unknown-linux-musl>       Start 15: qwen35_mtp_full_allocation
+bonaire-engine-static-x86_64-unknown-linux-musl>       Start 11: qwen35_mtp_donor_schedule
+bonaire-engine-static-x86_64-unknown-linux-musl>       Start 16: qwen35_mtp_acceptance_frontier
+bonaire-engine-static-x86_64-unknown-linux-musl> 11/19 Test #16: qwen35_mtp_acceptance_frontier ........   Passed    0.00 sec
+bonaire-engine-static-x86_64-unknown-linux-musl> 15/19 Test #11: qwen35_mtp_donor_schedule .............   Passed    0.06 sec
+bonaire-offline-fixtures> Ran 8 tests in 0.731s
+bonaire-offline-fixtures> Ran 10 tests in 0.272s
+bonaire-engine-static-x86_64-unknown-linux-musl> 19/19 Test #15: qwen35_mtp_full_allocation ............   Passed    0.83 sec
+bonaire-engine-static-x86_64-unknown-linux-musl> 100% tests passed, 0 tests failed out of 19
+bonaire-engine-static-x86_64-unknown-linux-musl> [ 89%] Built target qwen35_mtp_package_test
+bonaire-engine-static-x86_64-unknown-linux-musl> Ran 6 tests in 0.354s

@@ -175,6 +175,47 @@ bool bq_control_has_kernel(const char *name) {
             return true;
     return false;
 }
+bool bq_control_kernel_template(const char *symbol, bne_kernel *kernel) {
+    if (!symbol || !kernel)
+        return false;
+    for (size_t i = 0; i < sizeof(bq_kernel_facts) / sizeof(bq_kernel_facts[0]); ++i) {
+        const bq_kernel_fact *f = &bq_kernel_facts[i];
+        if (strcmp(symbol, f->symbol))
+            continue;
+        memset(kernel, 0, sizeof(*kernel));
+        snprintf(kernel->symbol, sizeof(kernel->symbol), "%s", f->symbol);
+        snprintf(kernel->argument_spec, sizeof(kernel->argument_spec), "%s", f->spec);
+        snprintf(kernel->interface_name, sizeof(kernel->interface_name), "%s", f->interface_name);
+        memcpy(kernel->bundle_sha256, BQ_CONTROL_BUNDLE_SHA256, 65);
+        kernel->entry_offset = f->entry;
+        kernel->device = (bnr_kernel){.rsrc1 = f->rsrc1,
+                                      .rsrc2 = f->rsrc2,
+                                      .user_sgprs = f->user_sgprs,
+                                      .kernarg_sgpr = f->kernarg_sgpr,
+                                      .kernarg_size = f->kernarg_bytes,
+                                      .lds_bytes = f->lds_bytes,
+                                      .scratch_bytes = f->scratch_bytes,
+                                      .local = {f->local[0], f->local[1], f->local[2]}};
+        return true;
+    }
+    return false;
+}
+const bne_kernel *bq_control_kernel(const bq_control *c, const char *symbol) {
+    if (!c || !symbol)
+        return NULL;
+    for (unsigned i = 0; i < BQ_KERNEL_COUNT; ++i)
+        if (c->kernels[i] && !strcmp(c->kernels[i]->symbol, symbol))
+            return c->kernels[i];
+    return NULL;
+}
+int bq_emit_named(bq_control *c, const char *symbol, uint32_t groups, uint32_t threads,
+                  const bne_arg *arguments, unsigned count, bnr_error *e) {
+    const bne_kernel *kernel = bq_control_kernel(c, symbol);
+    if (!kernel)
+        return failure(e, 30, "required control kernel is absent");
+    return bne_call_emit_range(c->sink, kernel, c->emitting_layer, c->emitting_position,
+                               c->emitting_count, groups, threads, arguments, count, e);
+}
 size_t bq_kernel_templates(bne_kernel *k, size_t capacity) {
     if (!k || capacity < BQ_KERNEL_COUNT)
         return BQ_KERNEL_COUNT;
@@ -315,15 +356,18 @@ static int variant(const bq_control *c, const bq_tensor *t, uint32_t n) {
             return c->tuning[i].variant[n - 1];
     return t->rows >= 16384 ? 0 : 1;
 }
-static int product(bq_control *c, uint32_t tensor, bne_ref input, bne_ref output, uint32_t count,
-                   uint32_t acc, bnr_error *e) {
-    const bq_tensor *t = &c->descriptor->tensors[tensor];
-    bne_ref weights = W(tensor);
+int bq_emit_product(bq_control *c, const bq_tensor *t, bne_ref weights, bne_ref input,
+                    bne_ref output, uint32_t count, uint32_t acc, bne_ref gate, bnr_error *e) {
+    if (!c || !t || !weights.buffer || !input.buffer || !output.buffer || !count || count > 32 ||
+        !t->rows || !t->columns || (t->columns & 31) || acc > 1)
+        return failure(e, 10, "invalid shared control product bounds");
+    if (gate.buffer && t->format != 6 && t->format != 8)
+        return failure(e, 30, "gated control product requires the native SWAR format");
     bne_ref scales = bne_ref_add(weights, t->scales);
     if (t->format == 6 || t->format == 8) {
         uint32_t nb = t->columns / 32;
         CALL(QUANT, (count * nb + 255) / 256, 256, P(input), P(B(BQ_X8)), P(B(BQ_DX8)),
-             P(B(BQ_INIT8)), U(count * nb), N(((bne_ref){0, 0})));
+             P(B(BQ_INIT8)), U(count * nb), N(gate));
         static const uint32_t waves[] = {4, 8, 16, 8, 8}, parts[] = {1, 1, 1, 2, 4};
         uint32_t original_position = c->emitting_position, original_count = c->emitting_count;
         for (uint32_t start = 0; start < count; start += 4) {
@@ -342,10 +386,10 @@ static int product(bq_control *c, uint32_t tensor, bne_ref input, bne_ref output
                  P(bne_ref_add(B(BQ_X8), (uint64_t)start * t->columns * 4)),
                  P(bne_ref_add(B(BQ_DX8), (uint64_t)start * nb * 4)),
                  P(bne_ref_add(B(BQ_INIT8), (uint64_t)start * nb * 4)), P(split > 1 ? B(BQ_YP) : y),
-                 U(t->columns), U(t->rows), U(acc), N(((bne_ref){0, 0})));
+                 U(t->columns), U(t->rows), U(acc), N(gate));
             if (split > 1)
                 CALL(SUMSPLIT, (n * t->rows + 255) / 256, 256, P(B(BQ_YP)), P(y), U(n * t->rows),
-                     U(split), U(acc), N(((bne_ref){0, 0})));
+                     U(split), U(acc), N(gate));
         }
         c->emitting_position = original_position;
         c->emitting_count = original_count;
@@ -366,6 +410,11 @@ static int product(bq_control *c, uint32_t tensor, bne_ref input, bne_ref output
     }
     CALL(MV, t->rows / 4, 64, P(weights), P(scales), P(input), P(output), U(t->columns));
     return 0;
+}
+static int product(bq_control *c, uint32_t tensor, bne_ref input, bne_ref output, uint32_t count,
+                   uint32_t acc, bnr_error *e) {
+    return bq_emit_product(c, &c->descriptor->tensors[tensor], W(tensor), input, output, count, acc,
+                           (bne_ref){0, 0}, e);
 }
 static int finish_sample(bq_control *c, bne_ref x, float inv, uint32_t seed, bnr_error *e) {
     const bq_descriptor *d = c->descriptor;

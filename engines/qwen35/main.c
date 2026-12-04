@@ -11,7 +11,7 @@
 static void usage(FILE *f) {
     fputs(
         "usage: bonaire-control plan --index FILE [--render-node NODE] "
-        "[--context 8192|16384] [--prefill-rows N] [--weight-vram-mib N]\n"
+        "[--context 8192|16384] [--prefill-rows N] [--weight-vram-mib N] [--mtp-index FILE]\n"
         "Queries memory and validates the control allocation plan. "
         "No GPU allocation, submission or inference.\n"
         "bonaire-control calibrate --diag-kernels FILE --lease FILE --expected-gtt-bytes N --out "
@@ -21,6 +21,7 @@ static void usage(FILE *f) {
         "  --expected-gtt-bytes N --cost-profile FILE --prompt-tokens FILE --tokenizer FILE\n"
         "  --out NEWDIR [--max-new N] [--context 8192|16384] [--weight-vram-mib N]\n"
         "  [--prefill-batch 1|4|8|16] [--prefill-idle-ms 0..1000]\n"
+        "  [--mtp-index FILE --mtp-weights FILE] (explicit unqualified K2 MTP trial)\n"
         "Linux trials preserve weight/device guards and do not establish Orbis input parity.\n",
         f);
 }
@@ -68,6 +69,8 @@ int main(int argc, char **argv) {
         const char *name = argv[i], *value = argv[i + 1];
         if (!strcmp(name, "--index"))
             index = value;
+        else if (!strcmp(name, "--mtp-index"))
+            options.mtp_index_path = value;
         else if (!strcmp(name, "--render-node"))
             render = value;
         else {

@@ -80,6 +80,14 @@ bool bq_control_has_kernel(const char *symbol);
 int bq_bind_control(bq_control *control, const bq_descriptor *descriptor, const bne_kernel *kernels,
                     size_t kernel_count, bne_sink sink, bnr_error *error);
 int bq_control_validate(const bq_control *control, bnr_error *error);
+/* Shared pinned manifest selection/emission for optional control features. */
+bool bq_control_kernel_template(const char *symbol, bne_kernel *kernel);
+const bne_kernel *bq_control_kernel(const bq_control *control, const char *symbol);
+int bq_emit_named(bq_control *control, const char *symbol, uint32_t groups, uint32_t threads,
+                  const bne_arg *arguments, unsigned count, bnr_error *error);
+int bq_emit_product(bq_control *control, const bq_tensor *tensor, bne_ref weights, bne_ref input,
+                    bne_ref output, uint32_t count, uint32_t accumulate, bne_ref gate,
+                    bnr_error *error);
 int bq_emit_step(bq_control *control, uint32_t position, uint32_t forced_token,
                  uint32_t staging_slot, bool sample, float inverse_temperature, uint32_t seed,
                  bnr_error *error);

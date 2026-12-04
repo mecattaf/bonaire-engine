@@ -1,0 +1,313 @@
+Start testing: Dec 05 00:30 CET
+----------------------------------------------------------
+1/19 Testing: hash_known_vectors
+1/19 Test: hash_known_vectors
+Command: "/tmp/bonaire-overnight-mtp-package/build/hash_test"
+Directory: /tmp/bonaire-overnight-mtp-package/build
+"hash_known_vectors" start time: Dec 05 00:30 CET
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"hash_known_vectors" end time: Dec 05 00:30 CET
+"hash_known_vectors" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/19 Testing: diagnostic_results_contract
+2/19 Test: diagnostic_results_contract
+Command: "/nix/store/908kvhj55s5z7laavf4pddxrxl62rrgl-cmake-4.3.4/bin/cmake" "-E" "env" "BONAIRE_DIAG=/tmp/bonaire-overnight-mtp-package/build/diag/bonaire-diag" "BONAIRE_GOVERNOR=/tmp/bonaire-overnight-mtp-package/build/governor/bonaire-governor" "/nix/store/l82gv351b9akxnmhqlxj3a931gnyijd6-python3-3.14.7-env/bin/python3.14" "/tmp/bonaire-overnight-mtp-package/source/tests/test_diag.py"
+Directory: /tmp/bonaire-overnight-mtp-package/build
+"diagnostic_results_contract" start time: Dec 05 00:30 CET
+Output:
+----------------------------------------------------------
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.068s
+
+OK
+<end of output>
+Test time =   0.12 sec
+----------------------------------------------------------
+Test Passed.
+"diagnostic_results_contract" end time: Dec 05 00:30 CET
+"diagnostic_results_contract" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/19 Testing: governor_policy_and_lease
+3/19 Test: governor_policy_and_lease
+Command: "/tmp/bonaire-overnight-mtp-package/build/governor/governor_test"
+Directory: /tmp/bonaire-overnight-mtp-package/build/governor
+"governor_policy_and_lease" start time: Dec 05 00:30 CET
+Output:
+----------------------------------------------------------
+governor policy, hysteresis, missing sensors, reset latch and boot-bound lease pass
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"governor_policy_and_lease" end time: Dec 05 00:30 CET
+"governor_policy_and_lease" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/19 Testing: device_mock_and_pm4
+4/19 Test: device_mock_and_pm4
+Command: "/tmp/bonaire-overnight-mtp-package/build/device/device_test"
+Directory: /tmp/bonaire-overnight-mtp-package/build/device
+"device_mock_and_pm4" start time: Dec 05 00:30 CET
+Output:
+----------------------------------------------------------
+PASS device PM4 golden packets, ABI/bounds, allocation rollback, ledger, lease, fence retention and reset evidence (CPU mock only)
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"device_mock_and_pm4" end time: Dec 05 00:30 CET
+"device_mock_and_pm4" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/19 Testing: device_contiguous_va_spans
+5/19 Test: device_contiguous_va_spans
+Command: "/tmp/bonaire-overnight-mtp-package/build/device/device_span_test"
+Directory: /tmp/bonaire-overnight-mtp-package/build/device
+"device_contiguous_va_spans" start time: Dec 05 00:30 CET
+Output:
+----------------------------------------------------------
+GPU VA spans: bounded BOs, exact head extent, holes/overlap/resources, rollback, fenced reservations and placement budgets pass (CPU mock)
+<end of output>
+Test time =   0.10 sec
+----------------------------------------------------------
+Test Passed.
+"device_contiguous_va_spans" end time: Dec 05 00:30 CET
+"device_contiguous_va_spans" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/19 Testing: engine_bindings_governor_and_state
+6/19 Test: engine_bindings_governor_and_state
+Command: "/tmp/bonaire-overnight-mtp-package/build/engines/common/engine_common_test"
+Directory: /tmp/bonaire-overnight-mtp-package/build/engines/common
+"engine_bindings_governor_and_state" start time: Dec 05 00:30 CET
+Output:
+----------------------------------------------------------
+typed buffer bindings, static kernel ABI, policy shedding, fencing and session ownership pass
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"engine_bindings_governor_and_state" end time: Dec 05 00:30 CET
+"engine_bindings_governor_and_state" time elapsed: 00:00:00
+----------------------------------------------------------
+
+7/19 Testing: engine_bounded_load
+7/19 Test: engine_bounded_load
+Command: "/tmp/bonaire-overnight-mtp-package/build/engines/common/engine_load_test"
+Directory: /tmp/bonaire-overnight-mtp-package/build/engines/common
+"engine_bounded_load" start time: Dec 05 00:30 CET
+Output:
+----------------------------------------------------------
+bounded staged load, sparse source pieces, SHA rejection before verification and checksum receipts pass (CPU mock only)
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"engine_bounded_load" end time: Dec 05 00:30 CET
+"engine_bounded_load" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/19 Testing: engine_weight_visibility_adapter
+8/19 Test: engine_weight_visibility_adapter
+Command: "/tmp/bonaire-overnight-mtp-package/build/engines/common/engine_visibility_test"
+Directory: /tmp/bonaire-overnight-mtp-package/build/engines/common
+"engine_weight_visibility_adapter" start time: Dec 05 00:30 CET
+Output:
+----------------------------------------------------------
+visibility adapter: pinnedkernel/profile, GTT/VRAM, mock refusal, loadcallback, governor/cost and acceptedtimeout retention pass (CPU mock only)
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"engine_weight_visibility_adapter" end time: Dec 05 00:30 CET
+"engine_weight_visibility_adapter" time elapsed: 00:00:00
+----------------------------------------------------------
+
+9/19 Testing: engine_linux_vm_weight_visibility
+9/19 Test: engine_linux_vm_weight_visibility
+Command: "/tmp/bonaire-overnight-mtp-package/build/engines/common/engine_visibility_test" "--linux-vm"
+Directory: /tmp/bonaire-overnight-mtp-package/build/engines/common
+"engine_linux_vm_weight_visibility" start time: Dec 05 00:30 CET
+Output:
+----------------------------------------------------------
+visibility adapter: pinnedkernel/profile, GTT/VRAM, mock refusal, loadcallback, governor/cost and acceptedtimeout retention pass (CPU mock only)
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"engine_linux_vm_weight_visibility" end time: Dec 05 00:30 CET
+"engine_linux_vm_weight_visibility" time elapsed: 00:00:00
+----------------------------------------------------------
+
+10/19 Testing: qwen35_donor_schedule
+10/19 Test: qwen35_donor_schedule
+Command: "/tmp/bonaire-overnight-mtp-package/build/engines/qwen35/qwen35_schedule_test"
+Directory: /tmp/bonaire-overnight-mtp-package/build/engines/qwen35
+"qwen35_donor_schedule" start time: Dec 05 00:30 CET
+Output:
+----------------------------------------------------------
+{"provenance":"lab-recording-only","source_pin":"e8263d9cea086297d826092b668d5c86a89a793a","cases":182,"trace_cases":170,"unsupported_context_cases":12,"native_prompt_cases":9,"dispatches_compared":132926,"mismatches":0,"negative_control_detected":true,"gpu_executed":false,"mtp_replay_parity":false}
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"qwen35_donor_schedule" end time: Dec 05 00:30 CET
+"qwen35_donor_schedule" time elapsed: 00:00:00
+----------------------------------------------------------
+
+11/19 Testing: qwen35_mtp_donor_schedule
+11/19 Test: qwen35_mtp_donor_schedule
+Command: "/tmp/bonaire-overnight-mtp-package/build/engines/qwen35/qwen35_spec_schedule_test"
+Directory: /tmp/bonaire-overnight-mtp-package/build/engines/qwen35
+"qwen35_mtp_donor_schedule" start time: Dec 05 00:30 CET
+Output:
+----------------------------------------------------------
+{"provenance":"cpu-recording-only","mtp_trace_cases":264,"matched_dispatches":84937,"kernarg_bytes_exact":true,"gpu_executed":false,"console_qualified":false}
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"qwen35_mtp_donor_schedule" end time: Dec 05 00:30 CET
+"qwen35_mtp_donor_schedule" time elapsed: 00:00:00
+----------------------------------------------------------
+
+12/19 Testing: qwen35_control_allocation_plan
+12/19 Test: qwen35_control_allocation_plan
+Command: "/tmp/bonaire-overnight-mtp-package/build/engines/qwen35/qwen35_plan_test"
+Directory: /tmp/bonaire-overnight-mtp-package/build/engines/qwen35
+"qwen35_control_allocation_plan" start time: Dec 05 00:30 CET
+Output:
+----------------------------------------------------------
+{"schema_version":1,"model":"garlic-qwen35-9b-control","provisional":true,"context_cap":8192,"prefill_rows":32,"resident_weights_bytes":4068630528,"file_weights_bytes":4641752088,"tq_low_plane_bytes":69206016,"tq_high_plane_bytes":0,"omitted_unused_orbis_reservation_bytes":101187584,"gtt_package_bytes":14016512,"vram_package_bytes":4206469120,"host_package_bytes":82797592,"total_package_bytes":4303283224,"runtime_aux_gtt_bytes":8388608,"mtp_enabled":false,"mtp_additional_gtt_bytes":0,"mtp_index_sha256":"(null)","mtp_weight_bytes":0,"mtp_cache_bytes":0,"weight_vram_prefix_bytes":140737488330304,"cpu_gpu_addresses_separate":true,"whole_model_on_one_console":true}
+{"schema_version":1,"model":"garlic-qwen35-9b-control","provisional":true,"context_cap":16384,"prefill_rows":32,"resident_weights_bytes":4068630528,"file_weights_bytes":4641752088,"tq_low_plane_bytes":69206016,"tq_high_plane_bytes":69206016,"omitted_unused_orbis_reservation_bytes":31981568,"gtt_package_bytes":14016512,"vram_package_bytes":4277772288,"host_package_bytes":82797592,"total_package_bytes":4374586392,"runtime_aux_gtt_bytes":8388608,"mtp_enabled":false,"mtp_additional_gtt_bytes":0,"mtp_index_sha256":"(null)","mtp_weight_bytes":0,"mtp_cache_bytes":0,"weight_vram_prefix_bytes":140737488330304,"cpu_gpu_addresses_separate":true,"whole_model_on_one_console":true}
+{"schema_version":1,"model":"garlic-qwen35-9b-control","provisional":true,"context_cap":16384,"prefill_rows":32,"resident_weights_bytes":4068630528,"file_weights_bytes":4641752088,"tq_low_plane_bytes":69206016,"tq_high_plane_bytes":69206016,"omitted_unused_orbis_reservation_bytes":31981568,"gtt_package_bytes":223158272,"vram_package_bytes":4068630528,"host_package_bytes":82797592,"total_package_bytes":4374586392,"runtime_aux_gtt_bytes":8388608,"mtp_enabled":false,"mtp_additional_gtt_bytes":0,"mtp_index_sha256":"(null)","mtp_weight_bytes":0,"mtp_cache_bytes":0,"weight_vram_prefix_bytes":140737488330304,"cpu_gpu_addresses_separate":true,"whole_model_on_one_console":true}
+{"schema_version":1,"model":"garlic-qwen35-9b-control","provisional":true,"context_cap":16384,"prefill_rows":32,"resident_weights_bytes":4068630528,"file_weights_bytes":4641752088,"tq_low_plane_bytes":69206016,"tq_high_plane_bytes":69206016,"omitted_unused_orbis_reservation_bytes":31981568,"gtt_package_bytes":4291788800,"vram_package_bytes":0,"host_package_bytes":82797592,"total_package_bytes":4374586392,"runtime_aux_gtt_bytes":8388608,"mtp_enabled":false,"mtp_additional_gtt_bytes":0,"mtp_index_sha256":"(null)","mtp_weight_bytes":0,"mtp_cache_bytes":0,"weight_vram_prefix_bytes":140737488330304,"cpu_gpu_addresses_separate":true,"whole_model_on_one_console":true}
+{"schema_version":1,"model":"garlic-qwen35-9b-control","provisional":true,"context_cap":16384,"prefill_rows":32,"resident_weights_bytes":4068630528,"file_weights_bytes":4641752088,"tq_low_plane_bytes":69206016,"tq_high_plane_bytes":69206016,"omitted_unused_orbis_reservation_bytes":31981568,"gtt_package_bytes":3352264704,"vram_package_bytes":939524096,"host_package_bytes":82797592,"total_package_bytes":4374586392,"runtime_aux_gtt_bytes":8388608,"mtp_enabled":false,"mtp_additional_gtt_bytes":0,"mtp_index_sha256":"(null)","mtp_weight_bytes":0,"mtp_cache_bytes":939524096,"weight_vram_prefix_bytes":140737488330304,"cpu_gpu_addresses_separate":true,"whole_model_on_one_console":true}
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"qwen35_control_allocation_plan" end time: Dec 05 00:30 CET
+"qwen35_control_allocation_plan" time elapsed: 00:00:00
+----------------------------------------------------------
+
+13/19 Testing: qwen35_control_load_failure_cleanup
+13/19 Test: qwen35_control_load_failure_cleanup
+Command: "/tmp/bonaire-overnight-mtp-package/build/engines/qwen35/qwen35_package_test"
+Directory: /tmp/bonaire-overnight-mtp-package/build/engines/qwen35
+"qwen35_control_load_failure_cleanup" start time: Dec 05 00:30 CET
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"qwen35_control_load_failure_cleanup" end time: Dec 05 00:30 CET
+"qwen35_control_load_failure_cleanup" time elapsed: 00:00:00
+----------------------------------------------------------
+
+14/19 Testing: qwen35_control_mixed_placement
+14/19 Test: qwen35_control_mixed_placement
+Command: "/tmp/bonaire-overnight-mtp-package/build/engines/qwen35/qwen35_package_test" "--allocate-mixed"
+Directory: /tmp/bonaire-overnight-mtp-package/build/engines/qwen35
+"qwen35_control_mixed_placement" start time: Dec 05 00:30 CET
+Output:
+----------------------------------------------------------
+{"provenance":"cpu-mock","control_sized_allocation":true,"physical_mock_bos":93,"gpu_va_reservations":78,"weights_opened":false,"gpu_executed":false,"console_qualified":false,"mixed_weight_placement":true}
+<end of output>
+Test time =   0.70 sec
+----------------------------------------------------------
+Test Passed.
+"qwen35_control_mixed_placement" end time: Dec 05 00:30 CET
+"qwen35_control_mixed_placement" time elapsed: 00:00:00
+----------------------------------------------------------
+
+15/19 Testing: qwen35_mtp_full_allocation
+15/19 Test: qwen35_mtp_full_allocation
+Command: "/tmp/bonaire-overnight-mtp-package/build/engines/qwen35/qwen35_package_test" "--allocate-mtp"
+Directory: /tmp/bonaire-overnight-mtp-package/build/engines/qwen35
+"qwen35_mtp_full_allocation" start time: Dec 05 00:30 CET
+Output:
+----------------------------------------------------------
+{"provenance":"cpu-mock","control_sized_allocation":true,"physical_mock_bos":108,"gpu_va_reservations":93,"weights_opened":false,"gpu_executed":false,"console_qualified":false,"mixed_weight_placement":true}
+<end of output>
+Test time =   0.75 sec
+----------------------------------------------------------
+Test Passed.
+"qwen35_mtp_full_allocation" end time: Dec 05 00:30 CET
+"qwen35_mtp_full_allocation" time elapsed: 00:00:00
+----------------------------------------------------------
+
+16/19 Testing: qwen35_mtp_acceptance_frontier
+16/19 Test: qwen35_mtp_acceptance_frontier
+Command: "/tmp/bonaire-overnight-mtp-package/build/engines/qwen35/qwen35_mtp_package_test"
+Directory: /tmp/bonaire-overnight-mtp-package/build/engines/qwen35
+"qwen35_mtp_acceptance_frontier" start time: Dec 05 00:30 CET
+Output:
+----------------------------------------------------------
+{"provenance":"cpu-host","mtp_frontier_cases":10,"gtt_bytes":3598483456,"gpu_executed":false,"console_qualified":false}
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"qwen35_mtp_acceptance_frontier" end time: Dec 05 00:30 CET
+"qwen35_mtp_acceptance_frontier" time elapsed: 00:00:00
+----------------------------------------------------------
+
+17/19 Testing: qwen35_tuning_fixture
+17/19 Test: qwen35_tuning_fixture
+Command: "/tmp/bonaire-overnight-mtp-package/build/engines/qwen35/qwen35_tuning_test"
+Directory: /tmp/bonaire-overnight-mtp-package/build/engines/qwen35
+"qwen35_tuning_fixture" start time: Dec 05 00:30 CET
+Output:
+----------------------------------------------------------
+BTUN Cparser: exactsource/binary pins, shape/provider bounds and corruption controls pass (syntheticfixture)
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"qwen35_tuning_fixture" end time: Dec 05 00:30 CET
+"qwen35_tuning_fixture" time elapsed: 00:00:00
+----------------------------------------------------------
+
+18/19 Testing: capacity_headroom_before_allocation
+18/19 Test: capacity_headroom_before_allocation
+Command: "/tmp/bonaire-overnight-mtp-package/build/diag/capacity_preflight_test"
+Directory: /tmp/bonaire-overnight-mtp-package/build/diag
+"capacity_headroom_before_allocation" start time: Dec 05 00:30 CET
+Output:
+----------------------------------------------------------
+capacity budget: strict live snapshots, reserve/overflow/VRAM semantics, rejection before BOs (CPU mock only)
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"capacity_headroom_before_allocation" end time: Dec 05 00:30 CET
+"capacity_headroom_before_allocation" time elapsed: 00:00:00
+----------------------------------------------------------
+
+19/19 Testing: control_bundle_loader
+19/19 Test: control_bundle_loader
+Command: "/tmp/bonaire-overnight-mtp-package/build/diag/pkrn_test" "/tmp/bonaire-overnight-mtp-package/source/kernels/garlic-control/kernels.bin"
+Directory: /tmp/bonaire-overnight-mtp-package/build/diag
+"control_bundle_loader" start time: Dec 05 00:30 CET
+Output:
+----------------------------------------------------------
+control bundle hash, text, ABI, 64-bit binding and rejection gates pass
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"control_bundle_loader" end time: Dec 05 00:30 CET
+"control_bundle_loader" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 05 00:30 CET

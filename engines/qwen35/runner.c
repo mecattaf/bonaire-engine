@@ -22,7 +22,7 @@
 #define TOKENIZER_SHA "e6bea74cc5bd47274e5913dce70b147d8bf945a1be92064ed3eed7abe23e3715"
 typedef struct {
     const char *index, *weights, *bundle, *manifest, *diag, *lease, *prompt, *tokenizer, *cost,
-        *out, *render;
+        *out, *render, *mtp_index, *mtp_weights, *verification_component;
     uint64_t expected_gtt, weight_vram, gtt_cost, vram_cost;
     uint32_t cap, max_new, prefill_batch, prefill_idle_ms;
     char boot[64];
@@ -101,8 +101,9 @@ static int verify_piece(void *userdata, bnr_bo *bo, const bne_piece_receipt *exp
     int rc = bne_visibility_verify(a->visibility, bo, expected, e);
     const bne_visibility_receipt *r = bne_visibility_last_receipt(a->visibility);
     fprintf(a->pieces,
-            "{\"file_offset\":%" PRIu64 ",\"bytes\":%" PRIu64
+            "{\"component\":\"%s\",\"file_offset\":%" PRIu64 ",\"bytes\":%" PRIu64
             ",\"sha256\":\"%s\",\"domain\":%u,\"gpu_verified\":%s,\"status\":%d}\n",
+            a->verification_component ? a->verification_component : "control",
             expected->file_offset, expected->bytes, expected->sha256, (unsigned)bo->domain,
             r && r->gpu_verified ? "true" : "false", rc);
     if (fflush(a->pieces) || ferror(a->pieces))
@@ -219,6 +220,24 @@ static void *read_bounded(const char *path, size_t limit, size_t *bytes) {
     fclose(f);
     return p;
 }
+static int emit_token(const Tokenizer *tokenizer, uint32_t token, FILE *tokens, FILE *text,
+                      bnr_error *e) {
+    if (token >= tokenizer->n_vocab)
+        return fail(e, 10, "generated token is outside pinned tokenizer");
+    if (tokenizer->special[token] &&
+        ((tokenizer->raw_len[token] == 10 && !memcmp(tokenizer->raw[token], "<|im_end|>", 10)) ||
+         (tokenizer->raw_len[token] == 13 && !memcmp(tokenizer->raw[token], "<|endoftext|>", 13))))
+        return 1;
+    if (fwrite(&token, 4, 1, tokens) != 1)
+        return fail(e, 20, "cannot write generated token");
+    const uint8_t *piece = NULL;
+    int length = tok_piece(tokenizer, token, &piece);
+    if (length > 0 &&
+        (fwrite(piece, 1, (size_t)length, text) != (size_t)length ||
+         fwrite(piece, 1, (size_t)length, stdout) != (size_t)length || fflush(stdout)))
+        return fail(e, 20, "cannot write decoded token text");
+    return 0;
+}
 static int run(arguments *a, bnr_error *e) {
     char profile_sha[65], tokenizer_sha[65];
     int rc = load_cost(a, profile_sha, e);
@@ -240,7 +259,8 @@ static int run(arguments *a, bnr_error *e) {
                                   .weight_domain = BNR_GTT_USWC,
                                   .working_domain = BNR_GTT_USWC,
                                   .weight_vram_bytes = a->weight_vram,
-                                  .linux_vm = true};
+                                  .linux_vm = true,
+                                  .mtp_index_path = a->mtp_index};
     bnr_gate gate;
     rc = bq_read_control_index(a->index, &descriptor, e);
     if (!rc)
@@ -269,6 +289,10 @@ static int run(arguments *a, bnr_error *e) {
             bne_visibility_create_linux_vm(device, a->diag, policy, a, &profile, &a->visibility, e);
     if (!rc)
         rc = bq_package_load(package, a->weights, WEIGHTS_SHA, verify_piece, a, e);
+    if (!rc && a->mtp_index) {
+        a->verification_component = "mtp";
+        rc = bq_package_load_mtp(package, a->mtp_weights, verify_piece, a, e);
+    }
     if (!rc)
         rc = bq_package_linux_trial_inputs(package, e);
     uint64_t loaded = bnr_monotonic_ns(), prefill_start = loaded, decode_start = 0, decode_end = 0;
@@ -297,8 +321,9 @@ static int run(arguments *a, bnr_error *e) {
         fprintf(steps,
                 "{\"phase\":\"%s\",\"position\":%u,\"count\":%u,\"next\":%u,"
                 "\"wall_ns\":%" PRIu64 ",\"gpu_ticks\":%" PRIu64 ",\"status\":%d}\n",
-                count == 1 ? "prefill-scalar" : "prefill-batch", position, count, next,
-                bnr_monotonic_ns() - before, gpu_ticks, rc);
+                a->mtp_index ? "prefill-mtp-rows"
+                             : (count == 1 ? "prefill-scalar" : "prefill-batch"),
+                position, count, next, bnr_monotonic_ns() - before, gpu_ticks, rc);
         fflush(steps);
         if (!rc) {
             position += count;
@@ -313,71 +338,95 @@ static int run(arguments *a, bnr_error *e) {
         }
     }
     uint64_t prefilled = bnr_monotonic_ns();
-    for (unsigned i = 0; !rc && i < a->max_new; ++i) {
+    bool output_stop = false;
+    while (!rc && !output_stop && produced < a->max_new) {
         uint32_t token = next;
-        if (token >= tokenizer.n_vocab) {
-            rc = fail(e, 10, "generated token is outside pinned tokenizer");
+        int emitted = emit_token(&tokenizer, token, tokens, text, e);
+        if (emitted == 1)
             break;
-        }
-        if (tokenizer.special[token] &&
-            ((tokenizer.raw_len[token] == 10 && !memcmp(tokenizer.raw[token], "<|im_end|>", 10)) ||
-             (tokenizer.raw_len[token] == 13 &&
-              !memcmp(tokenizer.raw[token], "<|endoftext|>", 13))))
+        if (emitted) {
+            rc = emitted;
             break;
-        if (fwrite(&token, 4, 1, tokens) != 1) {
-            rc = fail(e, 20, "cannot write generated token");
-            break;
-        }
-        const uint8_t *piece = NULL;
-        int length = tok_piece(&tokenizer, token, &piece);
-        if (length > 0) {
-            fwrite(piece, 1, (size_t)length, text);
-            fwrite(piece, 1, (size_t)length, stdout);
-            fflush(stdout);
         }
         ++produced;
-        if (i + 1 == a->max_new)
+        if (produced == a->max_new)
             break;
         uint64_t before = bnr_monotonic_ns();
         if (!decode_start)
             decode_start = before;
-        rc = bq_package_decode_linux_trial(package, token, position++, 0, 1, UINT64_C(500000000),
-                                           &next, e);
-        uint64_t gpu_ticks = bq_package_last_gpu_ticks(package);
-        if (!rc && (!gpu_ticks || gpu_ticks > UINT64_C(50000000)))
-            rc = fail(e, 30, "decode exceeded calibrated 500ms GPU work cap or omitted timestamps");
-        decode_end = bnr_monotonic_ns();
-        if (!rc)
-            ++decode_steps;
-        fprintf(steps,
-                "{\"phase\":\"decode\",\"position\":%u,\"next\":%u,"
-                "\"wall_ns\":%" PRIu64 ",\"gpu_ticks\":%" PRIu64 ",\"status\":%d}\n",
-                position - 1, next, decode_end - before, gpu_ticks, rc);
+        if (a->mtp_index) {
+            bq_mtp_step_receipt cycle;
+            rc = bq_package_mtp_step_linux_trial(package, token, position, 0, 1,
+                                                 a->max_new - produced, UINT64_C(500000000), &cycle,
+                                                 e);
+            decode_end = bnr_monotonic_ns();
+            if (!rc) {
+                position += cycle.committed;
+                decode_steps += cycle.committed;
+                next = cycle.next_token;
+                for (uint32_t i = 0; !rc && i < cycle.accepted; ++i) {
+                    emitted = emit_token(&tokenizer, cycle.accepted_tokens[i], tokens, text, e);
+                    if (emitted == 1) {
+                        output_stop = true;
+                        break;
+                    }
+                    if (emitted)
+                        rc = emitted;
+                    else
+                        ++produced;
+                }
+            }
+            fprintf(steps,
+                    "{\"phase\":\"mtp-cycle\",\"position\":%u,\"proposed\":%u,"
+                    "\"accepted\":%u,\"committed\":%u,\"next\":%u,\"wall_ns\":%" PRIu64
+                    ",\"gpu_ticks\":%" PRIu64 ",\"status\":%d}\n",
+                    position, cycle.proposed, cycle.accepted, cycle.committed, next,
+                    decode_end - before, cycle.gpu_ticks, rc);
+        } else {
+            rc = bq_package_decode_linux_trial(package, token, position, 0, 1, UINT64_C(500000000),
+                                               &next, e);
+            uint64_t gpu_ticks = bq_package_last_gpu_ticks(package);
+            if (!rc && (!gpu_ticks || gpu_ticks > UINT64_C(50000000)))
+                rc = fail(e, 30,
+                          "decode exceeded calibrated 500ms GPU work cap or omitted timestamps");
+            decode_end = bnr_monotonic_ns();
+            if (!rc) {
+                ++decode_steps;
+                ++position;
+            }
+            fprintf(steps,
+                    "{\"phase\":\"decode\",\"position\":%u,\"next\":%u,"
+                    "\"wall_ns\":%" PRIu64 ",\"gpu_ticks\":%" PRIu64 ",\"status\":%d}\n",
+                    position ? position - 1 : 0, next, decode_end - before, gpu_ticks, rc);
+        }
         fflush(steps);
     }
     FILE *summary = result_file(a, "run.json");
     if (summary) {
         const bne_load_receipt *r = package ? bq_package_load_receipt(package) : NULL;
-        fprintf(summary,
-                "{\"schema_version\":1,\"platform\":\"ps4-linux\","
-                "\"model\":\"garlic-qwen35-9b-q4s\",\"console_qualified\":false,"
-                "\"orbis_input_parity\":false,\"input_origin\":\"linux-source-formula-and-donor-"
-                "default-swar\","
-                "\"mtp\":false,\"context_cap\":%u,\"prefill_batch\":%u,\"prefill_idle_ms\":%u,"
-                "\"prompt_tokens\":%u,\"committed_prompt_tokens\":%u,\"output_tokens\":%u,"
-                "\"decode_steps\":%u,\"load_ns\":%" PRIu64 ",\"prefill_ns\":%" PRIu64
-                ",\"decode_ns\":%" PRIu64 ",\"decode_tok_s\":%.6f,"
-                "\"pieces_gpu_verified\":%zu,\"weights_sha256\":\"%s\","
-                "\"checksum_profile_sha256\":\"%s\",\"rope_sha256\":\"%s\",\"status\":%d}\n",
-                a->cap, a->prefill_batch, a->prefill_idle_ms, prompt_count,
-                position < prompt_count ? position : prompt_count, produced, decode_steps,
-                loaded - load_start, prefilled - prefill_start,
-                decode_start && decode_end > decode_start ? decode_end - decode_start : 0,
-                decode_start && decode_end > decode_start
-                    ? (double)decode_steps * 1e9 / (decode_end - decode_start)
-                    : 0,
-                r ? r->pieces_gpu_verified : 0, WEIGHTS_SHA, profile_sha,
-                package ? bq_package_rope_sha256(package) : "", rc);
+        const bne_load_receipt *mr = package ? bq_package_mtp_load_receipt(package) : NULL;
+        fprintf(
+            summary,
+            "{\"schema_version\":1,\"platform\":\"ps4-linux\","
+            "\"model\":\"garlic-qwen35-9b-q4s\",\"console_qualified\":false,"
+            "\"orbis_input_parity\":false,\"input_origin\":\"linux-source-formula-and-donor-"
+            "default-swar\","
+            "\"mtp\":%s,\"context_cap\":%u,\"prefill_batch\":%u,\"prefill_idle_ms\":%u,"
+            "\"prompt_tokens\":%u,\"committed_prompt_tokens\":%u,\"output_tokens\":%u,"
+            "\"decode_steps\":%u,\"load_ns\":%" PRIu64 ",\"prefill_ns\":%" PRIu64
+            ",\"decode_ns\":%" PRIu64 ",\"decode_tok_s\":%.6f,"
+            "\"pieces_gpu_verified\":%zu,\"mtp_pieces_gpu_verified\":%zu,\"weights_sha256\":\"%s\","
+            "\"mtp_index_sha256\":\"%s\",\"mtp_weights_sha256\":\"%s\",\"checksum_profile_sha256\":"
+            "\"%s\",\"rope_sha256\":\"%s\",\"status\":%d}\n",
+            a->mtp_index ? "true" : "false", a->cap, a->prefill_batch, a->prefill_idle_ms,
+            prompt_count, position < prompt_count ? position : prompt_count, produced, decode_steps,
+            loaded - load_start, prefilled - prefill_start,
+            decode_start && decode_end > decode_start ? decode_end - decode_start : 0,
+            decode_start && decode_end > decode_start
+                ? (double)(produced ? produced - 1 : 0) * 1e9 / (decode_end - decode_start)
+                : 0,
+            r ? r->pieces_gpu_verified : 0, mr ? mr->pieces_gpu_verified : 0, WEIGHTS_SHA,
+            profile_sha, package ? bq_package_rope_sha256(package) : "", rc);
         if (close_result(summary) && !rc)
             rc = 20;
     } else if (!rc)
@@ -439,6 +488,10 @@ int bq_run_cli(int argc, char **argv) {
             a.lease = v;
         else if (!strcmp(name, "--prompt-tokens"))
             a.prompt = v;
+        else if (!strcmp(name, "--mtp-index"))
+            a.mtp_index = v;
+        else if (!strcmp(name, "--mtp-weights"))
+            a.mtp_weights = v;
         else if (!strcmp(name, "--tokenizer"))
             a.tokenizer = v;
         else if (!strcmp(name, "--cost-profile"))
@@ -469,7 +522,8 @@ int bq_run_cli(int argc, char **argv) {
                 return 20;
         }
     }
-    if (!a.diag || !a.lease || !a.out || strlen(a.out) > 1000 || !a.expected_gtt ||
+    if (!!a.mtp_index != !!a.mtp_weights || !a.diag || !a.lease || !a.out || strlen(a.out) > 1000 ||
+        !a.expected_gtt ||
         (!calibration && (!a.source_inputs || !a.index || !a.weights || !a.bundle || !a.manifest ||
                           !a.prompt || !a.tokenizer || !a.cost))) {
         fputs("calibrate/run-linux-trial requires explicit lease, pinned artifacts, map and new "

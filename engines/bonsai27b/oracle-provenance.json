@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/PrismML-Eng/llama.cpp",
+  "revision": "43f31f400c66dd44ce52a044119db77c271fed06",
+  "source_file": "ggml/src/ggml-quants.c",
+  "source_file_sha256": "ef8484e699e9b4c514967c04c53946ecd8bc7d70b6a4c30f303273359185fd20",
+  "function": "dequantize_row_pq2_0",
+  "function_sha256": "64bf793bd5ba6661c6c93fd061611f8d5105896fcd7357b08821e795e343be79",
+  "function_verbatim_equal": true,
+  "license": "MIT",
+  "existing_ptq_oracle": "references/prism/dequant_oracle.c",
+  "pq2_block_bytes": 34
+}

@@ -26,7 +26,8 @@ static int policy(void *unused, bne_submission_policy *p, bnr_error *e) {
     return 0;
 }
 int main(int argc, char **argv) {
-    bool mixed = argc == 2 && !strcmp(argv[1], "--allocate-mixed");
+    bool mtp = argc == 2 && !strcmp(argv[1], "--allocate-mtp");
+    bool mixed = mtp || (argc == 2 && !strcmp(argv[1], "--allocate-mixed"));
     bool full = mixed || (argc == 2 && !strcmp(argv[1], "--allocate"));
     bq_descriptor descriptor;
     bnr_error e = {0};
@@ -39,6 +40,7 @@ int main(int argc, char **argv) {
     if (mixed)
         options.weight_vram_bytes = UINT64_C(896) << 20;
     options.linux_vm = mixed;
+    options.mtp_index_path = mtp ? BQ_TEST_MTP_INDEX : NULL;
     CHECK(!bq_plan_control(&descriptor, &options, &plan, &e));
     bnr_caps caps = {.pci_id = 0x9923,
                      .gfx_major = 7,
@@ -89,9 +91,17 @@ int main(int argc, char **argv) {
         bnr_mock_stats stats;
         CHECK(!bnr_mock_get_stats(device, &stats));
         CHECK(stats.submissions == 0);
-        unsigned expected_bos = 93;
+        if (mtp) {
+            CHECK(bq_package_load_mtp(package, "/nonexistent/mtp-weights", NULL, NULL, &e) == 20);
+            const bne_load_receipt *mr = bq_package_mtp_load_receipt(package);
+            CHECK(mr && !mr->file_hash_matched && !mr->pieces_written && !mr->pieces_gpu_verified);
+            bq_mtp_step_receipt cycle;
+            CHECK(bq_package_mtp_step_linux_trial(package, 1, 0, 0, 1, 16, 1000000, &cycle, &e) ==
+                  30);
+        }
+        unsigned expected_bos = mtp ? 108 : 93;
         CHECK(stats.live_bos == expected_bos && stats.live_cpu_maps == expected_bos &&
-              stats.live_gpu_maps == expected_bos && stats.live_vas == 78);
+              stats.live_gpu_maps == expected_bos && stats.live_vas == (mtp ? 93u : 78u));
         CHECK(bq_package_rope_sha256(package) && strlen(bq_package_rope_sha256(package)) == 64);
         CHECK(bq_package_accept_rope_hash(
                   package, "0000000000000000000000000000000000000000000000000000000000000000",
@@ -104,9 +114,9 @@ int main(int argc, char **argv) {
         CHECK(actual && actual->total_bytes == plan.total_bytes);
         CHECK(!bq_package_free(package, &e));
         printf("{\"provenance\":\"cpu-mock\",\"control_sized_allocation\":true,\"physical_mock_"
-               "bos\":%u,\"gpu_va_reservations\":78,\"weights_opened\":false,\"gpu_executed\":"
+               "bos\":%u,\"gpu_va_reservations\":%u,\"weights_opened\":false,\"gpu_executed\":"
                "false,\"console_qualified\":false,\"mixed_weight_placement\":%s}\n",
-               expected_bos, mixed ? "true" : "false");
+               expected_bos, mtp ? 93u : 78u, mixed ? "true" : "false");
     }
     bnr_mock_stats stats;
     CHECK(!bnr_mock_get_stats(device, &stats));

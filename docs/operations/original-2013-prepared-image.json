@@ -1,0 +1,46 @@
+{
+  "format": "BONAIRE-PS4-BOOT-PREPARATION-1",
+  "recorded_at_utc": "2026-12-04T11:45:00.244502+00:00",
+  "target": "original-2013-ps4-aeolia",
+  "dotfiles_source_revision": "326941685e1fb58938da82341ca357afdb8fc2a7",
+  "tracked_source_archive_sha256": "fb6629f9e09494d99beb69e2b2ea81787a14417898173db2affd3a5dcbb40124",
+  "build_host": "strix-coordinator",
+  "free_nix_gib_before_build": 311,
+  "source_staging": "/tmp/ps4-arrival-build-dec04",
+  "source_form": "staged tracked files without Git metadata",
+  "build_argv": [
+    "nix",
+    "build",
+    ".#ps4-dummy-universal-usb-image",
+    ".#ps4-installer",
+    "--out-link",
+    "/tmp/ps4-arrival-build-dec04/prepared"
+  ],
+  "image": {
+    "variant": "universal",
+    "path": "/nix/store/4cx8d5kw83dzq3np23ll3mxv5qzyj87v-ps4-dummy-nixos.img/sd-image/ps4-dummy-nixos.img",
+    "bytes": 9920577536,
+    "sha256": "8d9418c2c97968d7fd96e0966684d43e3802d4c7578936f74c89ecf06ac0dbed",
+    "minimum_nominal_usb_gb": 16,
+    "labels": [
+      "PS4BOOT",
+      "ps4-nixos"
+    ],
+    "grow_on_boot": false
+  },
+  "writer": "/nix/store/62xv4ag3acgllinh6xlvp5h922gzrf4j-ps4-usb/bin/ps4-usb",
+  "validation": [
+    "Nix build exit0",
+    "Guarded USB writer read-only image plan exit0; full SHA256 and partition/label parse"
+  ],
+  "physical_usb_written": false,
+  "physical_ps4_booted": false,
+  "kernel_hardware_qualified": false,
+  "historical_image_byte_identity": false,
+  "limitations": [
+    "New image hash differs from November27 artifact; do not reuse historical checksum",
+    "No physical USB identity has been selected",
+    "Actual firmware, southbridge and network must be recorded before write/boot",
+    "Old generic-PC boot test has not yet been rerun for this image"
+  ]
+}

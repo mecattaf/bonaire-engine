@@ -27,7 +27,7 @@ void bnr_governor_init(bnr_governor *g, double setpoint_c) {
 }
 bnr_governor_action bnr_governor_step(bnr_governor *g, const bnr_telemetry *t) {
     if (!isfinite(t->now) || (g->initialized && t->now < g->last_at) || !isfinite(g->setpoint_c) ||
-        g->setpoint_c < 40 || g->setpoint_c > 90) {
+        g->setpoint_c < 40 || g->setpoint_c > 85) {
         g->level = 4;
         return action(4);
     }
@@ -36,13 +36,26 @@ bnr_governor_action bnr_governor_step(bnr_governor *g, const bnr_telemetry *t) {
         g->initialized = true;
     }
     g->last_at = t->now;
+    /* A guessed/stale operator target must never authorize GPU submissions.
+     * The kernel exposes the firmware fan target in millidegrees at
+     * ps4_fan/temp1_crit. We only read it, and require the recorded target.
+     * A change needs a new attended qualification, so latch the refusal. */
+    if (!t->fan_setpoint_valid || !isfinite(t->fan_setpoint_c) ||
+        t->fan_setpoint_c < 20 || t->fan_setpoint_c > 85 ||
+        fabs(t->fan_setpoint_c - g->setpoint_c) > 0.001) {
+        g->level = 4;
+        return action(4);
+    }
     bool valid[2] = {t->ps4_valid && isfinite(t->ps4_c) && t->ps4_c >= -10 && t->ps4_c <= 125,
                      t->k10_valid && isfinite(t->k10_c) && t->k10_c >= -10 && t->k10_c <= 125};
     double temps[2] = {t->ps4_c + g->ps4_offset_c, t->k10_c + g->k10_offset_c};
     double hot = -INFINITY;
     bool lost = false;
     for (int i = 0; i < 2; ++i) {
-        if (valid[i] && isfinite(temps[i])) {
+        /* Calibration must not turn a valid raw reading into an absent or
+         * implausible temperature while the other sensor authorizes work. */
+        valid[i] = valid[i] && isfinite(temps[i]) && temps[i] >= -10 && temps[i] <= 125;
+        if (valid[i]) {
             g->missing_since[i] = -1;
             if (temps[i] > hot)
                 hot = temps[i];
@@ -143,7 +156,7 @@ static bool read_u64(const char *path, uint64_t *value) {
 int bnr_telemetry_read(const char *sys_root, const char *proc_root, bnr_telemetry *t) {
     memset(t, 0, sizeof(*t));
     t->now = (double)bnr_monotonic_ns() / 1e9;
-    t->ps4_c = t->k10_c = NAN;
+    t->ps4_c = t->k10_c = t->fan_setpoint_c = NAN;
     char dirpath[1024], path[1200], name[128];
     int written = snprintf(dirpath, sizeof(dirpath), "%s/class/hwmon", sys_root);
     if (written < 0 || (size_t)written >= sizeof(dirpath))
@@ -172,6 +185,13 @@ int bnr_telemetry_read(const char *sys_root, const char *proc_root, bnr_telemetr
             if (ps4) {
                 t->ps4_c = milli / 1000.0;
                 t->ps4_valid = true;
+                written = snprintf(path, sizeof(path), "%s/%s/temp1_crit", dirpath, de->d_name);
+                if (written >= 0 && (size_t)written < sizeof(path) &&
+                    read_u64(path, &milli) && milli >= 20000 && milli <= 85000 &&
+                    milli % 1000 == 0) {
+                    t->fan_setpoint_c = milli / 1000.0;
+                    t->fan_setpoint_valid = true;
+                }
             } else {
                 t->k10_c = milli / 1000.0;
                 t->k10_valid = true;
@@ -204,7 +224,7 @@ int bnr_telemetry_read(const char *sys_root, const char *proc_root, bnr_telemetr
                 t->dying_cgroups = count;
         fclose(f);
     }
-    return t->ps4_valid && t->k10_valid ? 0 : -1;
+    return t->ps4_valid && t->k10_valid && t->fan_setpoint_valid ? 0 : -1;
 }
 static int valid_boot(const char *s) {
     size_t n = strlen(s);

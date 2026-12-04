@@ -1,5 +1,33 @@
 # Bonaire engine implementation
 
+## Current direction from Tom on 4 December 2026
+
+The target is the original 2013 PS4 only. Do not spend this session on PS4
+Slim or PS4 Pro qualification. Keep CUH, board/southbridge, firmware and
+power-label differences explicit, including Japanese and US units.
+
+Tom now wants the standalone Bonaire runtime and model packages to move
+closer to Gufo's extension system, and wants Gufo's community automation and
+contribution lessons reused. This supersedes the earlier prohibition on
+extension-system design below; it does not by itself require Gufo's large
+machine host, C++ ABI or scheduling runtime. Prefer existing contracts and
+native tool features over another framework.
+
+The authorized work includes further model conversion/preparation, an exact
+two-phase arrival plan (A: TV-attached setup until safe closet placement on
+Ethernet through BE550 to NAS; B: genuinely headless operation), and a
+Codex-supervised test sequence including fan and thermal checks. No console
+is currently connected. Preparation and simulated checks must not be reported
+as hardware results. A closeable door is not proof of adequate cooling.
+
+Keep the published-codec/scale-bit preservation rules, FP16 KV, FP32 state,
+16K validation floor and existing readiness gates. Preparation artifacts may
+be emitted with an explicit unqualified state; missing graph or device proof
+must never be converted into an inference-ready claim.
+
+The project CLI remains disabled. Root integrates shared-checkout changes;
+agents own disjoint paths and must coordinate before changing contracts.
+
 Portable implementation contract: this file, STATUS.md and ADAPTATION-COVERAGE.md. The original 2026-11-27 brief is archived at docs/research/handoff-afternoon.md; later user decisions recorded here supersede it. No private journal path is needed to recover the project. Primary donor: Garlic upstream e8263d9. Fork 0dbdb78 supplies archived Orbis reference instrumentation and GRW1.
 
 Latest user correction supersedes the brief's Gufo-host/extension direction: Gufo is reference only, designed for more powerful AMD machines. Build standalone Garlic-equivalent inference on Bonaire/Linux, bypassing Orbis. Do not require Gufo's server, plugin API, provider registration, C++ ABI or scheduling framework. Selectively learn cache/lifetime/cancellation ideas; package/runtime contracts belong to Bonaire. Existing Orbis reference artifacts are archived comparison tools, not runtime dependencies.

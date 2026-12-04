@@ -24,7 +24,7 @@
 typedef struct {
     const char *probe, *out, *render, *sys, *proc, *bundle, *diag_bundle, *lease, *cuh,
         *southbridge, *firmware, *config;
-    bool dry;
+    bool dry, linux_vm;
     uint64_t expected_gtt, memtotal, target_mib;
     unsigned rounds;
     enum bnr_domain domain;
@@ -178,8 +178,9 @@ static int write_run(const options *o, int code, const char *verdict, const char
     quoted(f, o->kernels.text_sha256[0] ? o->kernels.text_sha256 : NULL);
     fputs(",\"model_package_hashes\":{},\"prompt_sha256\":null},\"settings\":{\"kv_codec\":null,"
           "\"context_cap\":null,\"mtp\":false,\"tokens_per_submission\":0,\"temperature\":0,"
-          "\"seed\":1}}\n",
+          "\"seed\":1,\"linux_vm_descriptors\":",
           f);
+    fputs(o->linux_vm ? "true}}\n" : "false}}\n", f);
     int fail = ferror(f);
     if (fflush(f) || fsync(fileno(f)))
         fail = 1;
@@ -332,6 +333,10 @@ int main(int argc, char **argv) {
             o.dry = true;
             continue;
         }
+        if (!strcmp(a, "--linux-vm")) {
+            o.linux_vm = true;
+            continue;
+        }
         if (i + 1 >= argc) {
             usage();
             return 20;
@@ -451,8 +456,10 @@ int main(int argc, char **argv) {
             rc = 20;
             snprintf(e.message, sizeof(e.message),
                      "selftest requires pinned --kernels, --expected-gtt-bytes and a live --lease");
-        } else if ((rc = bnr_bundle_load(o.bundle, BNR_CONTROL_BUNDLE_SHA256, &o.kernels, &e)) ==
-                   0) {
+        } else if ((rc = bnr_bundle_load(o.bundle,
+                                         o.linux_vm ? BNR_CONTROL_LINUX_BUNDLE_SHA256
+                                                    : BNR_CONTROL_BUNDLE_SHA256,
+                                         &o.kernels, &e)) == 0) {
             bnr_gate gate = {.expected_gtt_bytes = o.expected_gtt,
                              .memtotal_bytes = o.memtotal,
                              .os_reserve_bytes = BNR_DIAG_OS_RESERVE_BYTES,
@@ -497,17 +504,19 @@ int main(int argc, char **argv) {
             snprintf(
                 e.message, sizeof(e.message),
                 "GPU probe requires pinned --diag-kernels, --expected-gtt-bytes and live --lease");
-        } else if ((rc = bnr_bundle_load(o.diag_bundle, BNR_DIAG_BUNDLE_SHA256, &o.kernels, &e)) ==
-                   0) {
-            bnr_gate gate = {.expected_gtt_bytes = o.expected_gtt,
-                             .memtotal_bytes = o.memtotal,
-                             .os_reserve_bytes = BNR_DIAG_OS_RESERVE_BYTES,
-                             .package_bytes =
-                                 BNR_DIAG_CONTEXT_BUDGET_BYTES + (!strcmp(o.probe, "capacity")
-                                                             ? o.target_mib * (UINT64_C(1) << 20)
-                                                             : 0),
-                             .lease_check = callback,
-                             .lease_userdata = &o};
+        } else if ((rc = bnr_bundle_load(o.diag_bundle,
+                                         o.linux_vm ? BNR_DIAG_LINUX_BUNDLE_SHA256
+                                                    : BNR_DIAG_BUNDLE_SHA256,
+                                         &o.kernels, &e)) == 0) {
+            bnr_gate gate = {
+                .expected_gtt_bytes = o.expected_gtt,
+                .memtotal_bytes = o.memtotal,
+                .os_reserve_bytes = BNR_DIAG_OS_RESERVE_BYTES,
+                .package_bytes =
+                    BNR_DIAG_CONTEXT_BUDGET_BYTES +
+                    (!strcmp(o.probe, "capacity") ? o.target_mib * (UINT64_C(1) << 20) : 0),
+                .lease_check = callback,
+                .lease_userdata = &o};
             if (o.domain == BNR_VRAM && strcmp(o.probe, "clocks")) {
                 gate.placement_aware = true;
                 gate.gtt_package_bytes = BNR_DIAG_CONTEXT_BUDGET_BYTES;
@@ -526,7 +535,8 @@ int main(int argc, char **argv) {
                                         .proc_root = o.proc,
                                         .target_bytes = o.target_mib * (UINT64_C(1) << 20),
                                         .rounds = o.rounds,
-                                        .domain = o.domain};
+                                        .domain = o.domain,
+                                        .linux_vm = o.linux_vm};
                 if (!strcmp(o.probe, "capacity"))
                     rc = bnr_probe_capacity(d, &po, f, &e);
                 else if (!strcmp(o.probe, "coherence"))

@@ -1,0 +1,1 @@
+{"target_bytes":268435456,"allocated_bytes":268435456,"checked_bos":1,"total_bos":1,"minimum_mem_available_bytes":5692968960,"os_reserve_bytes":419430400,"context_budget_bytes":33554432,"checksum_algorithm":"mix-sum32-xor32-v1","background_load_qualified":false,"ttm_swapout_observation":null,"max_gpu_ticks":304308,"max_wall_ns":5979465,"status":0}

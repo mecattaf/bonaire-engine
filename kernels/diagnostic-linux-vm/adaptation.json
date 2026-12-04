@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "kind": "diagnostic",
+  "source_bundle_sha256": "fcabd3b377c3dcdda3be23233270d5dc0b63cac4267a0181468c971459c877a5",
+  "bundle_sha256": "cafb5790290823f8cd591cf6d154d8e0b2da4f61d46a11e4456d3bf64439e803",
+  "text_sha256": "6af7f411b9b05a788d1af3e2b9f2f896c2132d900c182222d7089c3bac06cdb0",
+  "transformation": "gfx7-buffer-descriptor-atc-clear-for-linux-vm",
+  "changed_bit": 24,
+  "literal_text_offsets": [
+    48,
+    164,
+    336,
+    1172,
+    1284,
+    2160,
+    2916,
+    3608
+  ],
+  "arithmetic_instructions_changed": false,
+  "kernel_records_changed": false,
+  "contains_gpu_execution": false,
+  "console_qualified": false
+}

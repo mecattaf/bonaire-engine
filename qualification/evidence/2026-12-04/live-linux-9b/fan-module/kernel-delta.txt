@@ -1,0 +1,5 @@
+[ 4329.304521] sudo[19945]:      tom : PWD=/var/lib/bonaire/qualification/runs/ps4-dummy/takeover-20261204-fan-module ; USER=root ; COMMAND=/etc/profiles/per-user/tom/bin/install -d -m 0755 /var/lib/bonaire/kernel-modules/6.15.4-crashnt-2
+[ 4329.473601] sudo[19948]:      tom : PWD=/var/lib/bonaire/qualification/runs/ps4-dummy/takeover-20261204-fan-module ; USER=root ; COMMAND=/etc/profiles/per-user/tom/bin/install -m 0644 /tmp/bonaire-ps4-fan.ko /var/lib/bonaire/kernel-modules/6.15.4-crashnt-2/ps4-fan.ko
+[ 4329.676623] sudo[19953]:      tom : PWD=/var/lib/bonaire/qualification/runs/ps4-dummy/takeover-20261204-fan-module ; USER=root ; COMMAND=/run/current-system/sw/bin/insmod /var/lib/bonaire/kernel-modules/6.15.4-crashnt-2/ps4-fan.ko
+[ 4329.725071] ps4-fan ps4-fan: PS4 fan hwmon ready — temp1_input, temp1_crit (45–85°C), fan1_input
+[ 4329.834964] sudo[19956]:      tom : PWD=/var/lib/bonaire/qualification/runs/ps4-dummy/takeover-20261204-fan-module ; USER=root ; COMMAND=/run/current-system/sw/bin/dmesg

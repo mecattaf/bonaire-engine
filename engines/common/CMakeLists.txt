@@ -26,8 +26,11 @@ if(BUILD_TESTING)
   add_test(NAME engine_bounded_load COMMAND engine_load_test)
   add_executable(engine_visibility_test tests/test_visibility.c)
   target_link_libraries(engine_visibility_test PRIVATE bonaire_engine_common bonaire_mock)
-  target_compile_definitions(engine_visibility_test PRIVATE BNE_TEST_BUNDLE="${CMAKE_CURRENT_SOURCE_DIR}/../../kernels/diagnostic/kernels.bin")
+  target_compile_definitions(engine_visibility_test PRIVATE
+    BNE_TEST_BUNDLE="${CMAKE_CURRENT_SOURCE_DIR}/../../kernels/diagnostic/kernels.bin"
+    BNE_TEST_LINUX_BUNDLE="${CMAKE_CURRENT_SOURCE_DIR}/../../kernels/diagnostic-linux-vm/kernels.bin")
   add_test(NAME engine_weight_visibility_adapter COMMAND engine_visibility_test)
+  add_test(NAME engine_linux_vm_weight_visibility COMMAND engine_visibility_test --linux-vm)
 endif()
 if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
   add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/../qwen35 ${CMAKE_CURRENT_BINARY_DIR}/qwen35)

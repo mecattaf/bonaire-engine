@@ -26,7 +26,8 @@ static int policy(void *unused, bne_submission_policy *p, bnr_error *e) {
     return 0;
 }
 int main(int argc, char **argv) {
-    bool full = argc == 2 && !strcmp(argv[1], "--allocate");
+    bool mixed = argc == 2 && !strcmp(argv[1], "--allocate-mixed");
+    bool full = mixed || (argc == 2 && !strcmp(argv[1], "--allocate"));
     bq_descriptor descriptor;
     bnr_error e = {0};
     CHECK(!bq_read_control_index(BQ_ORACLE_INDEX, &descriptor, &e));
@@ -35,6 +36,9 @@ int main(int argc, char **argv) {
                                   .weight_domain = BNR_GTT_USWC,
                                   .working_domain = BNR_GTT_USWC};
     bq_package_plan plan;
+    if (mixed)
+        options.weight_vram_bytes = UINT64_C(896) << 20;
+    options.linux_vm = mixed;
     CHECK(!bq_plan_control(&descriptor, &options, &plan, &e));
     bnr_caps caps = {.pci_id = 0x9923,
                      .gfx_major = 7,
@@ -43,8 +47,14 @@ int main(int argc, char **argv) {
                      .gtt_total = UINT64_C(1900544) * 4096,
                      .vram_total = UINT64_C(128) << 20};
     bnr_gate gate;
-    CHECK(!bq_plan_gate(&plan, &caps, caps.gtt_total, UINT64_C(7789) << 20, UINT64_C(400) << 20, 0,
-                        lease, NULL, &gate, &e));
+    if (mixed) {
+        caps.gtt_total = UINT64_C(3623415808);
+        caps.vram_total = UINT64_C(1055588352);
+        caps.vram_used_snapshot = UINT64_C(9904128);
+    }
+    CHECK(!bq_plan_gate(&plan, &caps, caps.gtt_total,
+                        mixed ? UINT64_C(7260979200) : UINT64_C(7789) << 20, UINT64_C(400) << 20,
+                        mixed ? UINT64_C(64) << 20 : 0, lease, NULL, &gate, &e));
     if (!full) {
         gate.placement_aware = false;
         gate.gtt_package_bytes = gate.vram_package_bytes = gate.host_package_bytes =
@@ -54,8 +64,14 @@ int main(int argc, char **argv) {
     bnr_device *device = NULL;
     CHECK(!bnr_mock_open(&caps, &gate, &device, &e));
     bq_package *package = NULL;
-    int rc = bq_package_allocate(device, BQ_ORACLE_INDEX, BQ_TEST_BUNDLE, BQ_TEST_MANIFEST,
-                                 &options, policy, NULL, &package, &e);
+    if (mixed) {
+        CHECK(bq_package_allocate(device, BQ_ORACLE_INDEX, BQ_TEST_BUNDLE, BQ_TEST_MANIFEST,
+                                  &options, policy, NULL, &package, &e) == 10);
+        CHECK(!package);
+    }
+    int rc =
+        bq_package_allocate(device, BQ_ORACLE_INDEX, mixed ? BQ_TEST_LINUX_BUNDLE : BQ_TEST_BUNDLE,
+                            BQ_TEST_MANIFEST, &options, policy, NULL, &package, &e);
     if (!full) {
         CHECK(rc == 10 && !package);
     } else {
@@ -63,10 +79,16 @@ int main(int argc, char **argv) {
             fprintf(stderr, "allocation: %s\n", e.message);
         CHECK(!rc && package);
         CHECK(bq_package_ready(package, &e) == 30);
+        CHECK(bq_package_linux_trial_inputs(package, &e) == (mixed ? 0 : 30));
+        CHECK(bq_package_ready(package, &e) == 30);
+        uint32_t next = 0;
+        CHECK(bq_package_decode_linux_trial(package, 1, 0, 0, 1, 1000000, &next, &e) == 30);
         bnr_mock_stats stats;
         CHECK(!bnr_mock_get_stats(device, &stats));
-        CHECK(stats.live_bos == 93 && stats.live_cpu_maps == 93 && stats.live_gpu_maps == 93 &&
-              stats.live_vas == 78);
+        CHECK(stats.submissions == 0);
+        unsigned expected_bos = 93;
+        CHECK(stats.live_bos == expected_bos && stats.live_cpu_maps == expected_bos &&
+              stats.live_gpu_maps == expected_bos && stats.live_vas == 78);
         CHECK(bq_package_rope_sha256(package) && strlen(bq_package_rope_sha256(package)) == 64);
         CHECK(bq_package_accept_rope_hash(
                   package, "0000000000000000000000000000000000000000000000000000000000000000",
@@ -79,8 +101,9 @@ int main(int argc, char **argv) {
         CHECK(actual && actual->total_bytes == plan.total_bytes);
         CHECK(!bq_package_free(package, &e));
         printf("{\"provenance\":\"cpu-mock\",\"control_sized_allocation\":true,\"physical_mock_"
-               "bos\":93,\"gpu_va_reservations\":78,\"weights_opened\":false,\"gpu_executed\":"
-               "false,\"console_qualified\":false}\n");
+               "bos\":%u,\"gpu_va_reservations\":78,\"weights_opened\":false,\"gpu_executed\":"
+               "false,\"console_qualified\":false,\"mixed_weight_placement\":%s}\n",
+               expected_bos, mixed ? "true" : "false");
     }
     bnr_mock_stats stats;
     CHECK(!bnr_mock_get_stats(device, &stats));

@@ -53,10 +53,11 @@ static int close_context(context *c, bnr_error *e) {
     bnr_bundle_free(&c->bundle);
     return result;
 }
-static int open_context(bnr_device *d, const char *path, context *c, bnr_error *e) {
+static int open_context(bnr_device *d, const char *path, bool linux_vm, context *c, bnr_error *e) {
     memset(c, 0, sizeof(*c));
     c->device = d;
-    int rc = bnr_bundle_load(path, BNR_DIAG_BUNDLE_SHA256, &c->bundle, e);
+    int rc = bnr_bundle_load(path, linux_vm ? BNR_DIAG_LINUX_BUNDLE_SHA256 : BNR_DIAG_BUNDLE_SHA256,
+                             &c->bundle, e);
     if (rc)
         return rc;
     rc = bnr_bo_alloc(d, c->bundle.text_bytes, 4096, BNR_GTT_USWC, BNR_CODE, &c->code, e);
@@ -330,13 +331,13 @@ int bnr_probe_capacity(bnr_device *d, const bnr_probe_options *o, FILE *out, bnr
     /* Reject before even the diagnostic code/argument/readback BOs. Snapshot
      * checks cannot reserve pages against unrelated processes; re-read them
      * at every allocation/touch boundary as well. */
-    rc = bnr_probe_capacity_headroom(o->proc_root, o->domain,
-                                     (remaining + 4095) & ~UINT64_C(4095), &available, e);
+    rc = bnr_probe_capacity_headroom(o->proc_root, o->domain, (remaining + 4095) & ~UINT64_C(4095),
+                                     &available, e);
     if (available < minimum_available)
         minimum_available = available;
     if (rc)
         goto done;
-    rc = open_context(d, o->bundle_path, &c, e);
+    rc = open_context(d, o->bundle_path, o->linux_vm, &c, e);
     if (rc)
         goto done;
     context_open = true;
@@ -387,6 +388,12 @@ int bnr_probe_capacity(bnr_device *d, const bnr_probe_options *o, FILE *out, bnr
         rc = checksum(&c, buffers[j], sum, x, &t, e);
         if (rc)
             goto done;
+        if (o->timing_out) {
+            if (t.ticks > o->timing_out->max_gpu_ticks)
+                o->timing_out->max_gpu_ticks = t.ticks;
+            if (t.wall_ns > o->timing_out->max_wall_ns)
+                o->timing_out->max_wall_ns = t.wall_ns;
+        }
         ++checked;
     }
     {
@@ -405,8 +412,8 @@ done:
             ",\"checksum_algorithm\":\"mix-sum32-xor32-v1\",\"background_load_qualified\":false,"
             "\"ttm_swapout_observation\":null",
             o->target_bytes, allocated, checked, count,
-            minimum_available == UINT64_MAX ? 0 : minimum_available,
-            BNR_DIAG_OS_RESERVE_BYTES, BNR_DIAG_CONTEXT_BUDGET_BYTES);
+            minimum_available == UINT64_MAX ? 0 : minimum_available, BNR_DIAG_OS_RESERVE_BYTES,
+            BNR_DIAG_CONTEXT_BUDGET_BYTES);
     for (unsigned j = 0; j < count; ++j) {
         bnr_error local = {0};
         int cleanup = bnr_bo_free(buffers[j], &local);
@@ -435,7 +442,7 @@ done:
 }
 int bnr_probe_coherence(bnr_device *d, const bnr_probe_options *o, FILE *out, bnr_error *e) {
     context c;
-    int rc = open_context(d, o->bundle_path, &c, e);
+    int rc = open_context(d, o->bundle_path, o->linux_vm, &c, e);
     if (rc)
         return rc;
     bnr_bo *data = NULL;
@@ -496,7 +503,7 @@ done:
 }
 int bnr_probe_clocks(bnr_device *d, const bnr_probe_options *o, FILE *out, bnr_error *e) {
     context c;
-    int rc = open_context(d, o->bundle_path, &c, e);
+    int rc = open_context(d, o->bundle_path, o->linux_vm, &c, e);
     if (rc)
         return rc;
     const uint32_t loops[3] = {32768, 65536, 131072};

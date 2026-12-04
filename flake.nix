@@ -42,7 +42,7 @@
           ctest --output-on-failure
         '';
         postInstall = ''
-          python3 ../tools/check_jaguar.py "$out/bin/bonaire-diag" "$out/bin/bonaire-governor" \
+          python3 ../tools/check_jaguar.py "$out/bin/bonaire-diag" "$out/bin/bonaire-governor" "$out/bin/bonaire-control" \
             --out "$out/share/bonaire/jaguar-isa.json"
           BONAIRE_EMULATOR='qemu-x86_64 -cpu max,-avx2,-fma,-fma4,-bmi2,-avx512f' \
             BONAIRE_DIAG="$out/bin/bonaire-diag" \
@@ -73,7 +73,7 @@
         };
       };
       checks.${system}.offline-fixtures = pkgs.runCommand "bonaire-offline-fixtures" {
-        nativeBuildInputs = [ pythonEnv pkgs.gcc pkgs.bash ];
+        nativeBuildInputs = [ pythonEnv pkgs.gcc pkgs.bash pkgs.zstd pkgs.binutils ];
       } ''
         export PYTHONDONTWRITEBYTECODE=1
         export PYTHONPATH=${self}
@@ -87,6 +87,9 @@
           test -f "${self}/tests/$fixture"
           python3 -m unittest discover -s ${self}/tests -p "$fixture" -v
         done
+        # This fixture assembles real instructions before disassembly.
+        PATH=${pkgs.binutils}/bin:$PATH python3 -m unittest discover -s ${self}/tests -p test_jaguar_isa.py -v
+        python3 -m unittest discover -s ${self}/tests -p test_linux_vm_bundle.py -v
         python3 ${self}/references/tokenizer_asset_tests.py -v
         python3 -m unittest discover -s ${self}/engines/qwen35/tests -p test_tuning.py -v
         python3 -m unittest discover -s ${self}/tests -p test_lab_dependencies.py -v

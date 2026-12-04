@@ -1,0 +1,67 @@
+# Original PS4 Linux 9B engineering trial
+
+On 2026-12-04, a live original CUH-1003A running NixOS and amdgpu generated
+text through Bonaire using the exact Garlic Qwen3.5-9B Q4/Q3 control weights.
+The first short run returned `El número secreto es 735` at 25.187538 tok/s
+over seven measured decode steps. It deliberately stopped at eight output
+tokens, before the answer finished. This is physical GPU inference evidence,
+not an exact Orbis parity or complete console qualification claim.
+
+[Raw receipts](../../qualification/evidence/2026-12-04/live-linux-9b/)
+include the pinned weight identity, every GPU visibility check, token IDs,
+per-step timings and the preserved failed clock cross-check.
+
+## Runtime changes
+
+The live map exposes 3,623,415,808 bytes usable GTT and 1,055,588,352 bytes
+usable carveout VRAM. A page-aligned 896 MiB weight prefix is placed in VRAM,
+with the remainder in GTT under one contiguous GPU VA span. The 16K plan uses
+3,352,264,704 GTT bytes, 939,524,096 VRAM bytes and 82,797,592 host bytes.
+No tensor codec, scale, shader arithmetic or control KV/state precision changes.
+
+Linux's graphics VM needs ATC clear in the donor's buffer descriptors. The
+explicit `linux_vm_bundle.py` adapter validates the exact pinned source and
+complete CLRX disassembly, then clears only bit 24 in decoded descriptor
+literals: eight diagnostic and 495 control edits. New fixed SHA identities
+select these variants; the canonical bundles and qualified path remain.
+Both variants disassemble and reassemble exactly with pinned CLRX.
+
+The loaded matching-kernel native fan module makes the real hwmon telemetry
+available to the unchanged governor. The actual fan target remains 80 C.
+See [module source and provenance](../../device/ps4-telemetry/README.md).
+
+The runner's explicit `run-linux-trial --allow-linux-source-inputs` mode uses
+the source RoPE formula and donor-default SWAR choices. It leaves
+`bq_package_ready`'s Orbis-input requirements intact. Trial receipts report
+`console_qualified:false`, `orbis_input_parity:false` and `mtp:false`.
+Pinned whole-file hashes, every resident BO's actual GPU checksum, live
+memory/thermal leases and fence ownership rules still apply. The loader
+accepts only a checksum cost profile measured on this boot/device/map.
+
+## Comparison boundaries
+
+The donor's 31–39 tok/s text claim uses speculative MTP; its voice-mode
+non-speculative description is about 22 tok/s. Bonaire's current measured
+path has no MTP. Its seven-step 25.2 tok/s result is consistent with the
+project's 17–25 non-MTP range but is too short to establish sustained speed.
+A subsequent 256-token generation run measured **24.780024 tok/s** across
+255 decode steps, with coherent text and no GPU faults/reset/timeout. Actual
+4K/16K prompt recall is still pending here.
+16K allocation alone does not establish 16K inference correctness.
+
+The clock probe's dependent-add cross-check failed and remains preserved.
+Shader-free EOP calibration independently passed at about 100 MHz; do not
+substitute the reported 27 MHz counter for EOP timing. The initial core-2
+softirq spin is unresolved. Full A1/A5, Orbis parity and long thermal/correctness
+gates remain open. No GPU fault, timeout or reset occurred in the first run.
+
+## Operator entry points
+
+`bonaire-control --help` documents `plan`, `calibrate` and `run-linux-trial`.
+Use the installed `bonaire-governor` with its real fan target and a bounded
+foreground sample count, then pass its fresh lease explicitly to both
+commands. Calibration measures 256 MiB checksums in GTT and VRAM and emits
+`checksum.cost` beside its actual EOP and checksum receipts. Every trial
+requires a new output directory; no retry or background inference service is
+installed. Run through `runtime-test --allow-render /dev/dri/renderD128 --`.
+Model weights and the pinned tokenizer asset must be supplied outside Git.

@@ -66,8 +66,9 @@ int bne_visibility_destroy(bne_visibility *c, bnr_error *e) {
     free(c);
     return 0;
 }
-int bne_visibility_create(bnr_device *d, const char *path, bne_policy_fn policy, void *userdata,
-                          const bne_cost_profile *profile, bne_visibility **out, bnr_error *e) {
+static int create(bnr_device *d, const char *path, bne_policy_fn policy, void *userdata,
+                  const bne_cost_profile *profile, bne_visibility **out, bool linux_vm,
+                  bnr_error *e) {
     if (!out)
         return failure(e, 20, "visibility context output is required");
     *out = NULL;
@@ -88,7 +89,9 @@ int bne_visibility_create(bnr_device *d, const char *path, bne_policy_fn policy,
         free(c);
         return failure(e, 10, "diagnostic bundle extent/type differs from pinned artifact");
     }
-    int rc = bnr_bundle_load(path, BNE_VISIBILITY_BUNDLE_SHA256, &c->bundle, e);
+    int rc = bnr_bundle_load(path,
+                             linux_vm ? BNR_DIAG_LINUX_BUNDLE_SHA256 : BNE_VISIBILITY_BUNDLE_SHA256,
+                             &c->bundle, e);
     if (rc)
         goto failed;
     if (c->bundle.text_bytes != 3668) {
@@ -122,10 +125,10 @@ int bne_visibility_create(bnr_device *d, const char *path, bne_policy_fn policy,
                              .argument_spec = "ppu",
                              .interface_name = "memory.checksum/u32/u32.mix-sum32-xor32-v1",
                              .entry_offset = 256,
-                             .bundle_sha256 = BNE_VISIBILITY_BUNDLE_SHA256,
                              .source_sha256 =
                                  "07f5d70a3ff696276a4a9b18ee6731bb2fe48f67f18617e8ee8857c89902c03b",
                              .device = actual};
+    memcpy(c->kernel.bundle_sha256, c->bundle.sha256, 65);
     *out = c;
     return 0;
 failed: {
@@ -139,6 +142,15 @@ failed: {
     }
     return rc;
 }
+}
+int bne_visibility_create(bnr_device *d, const char *path, bne_policy_fn policy, void *userdata,
+                          const bne_cost_profile *profile, bne_visibility **out, bnr_error *e) {
+    return create(d, path, policy, userdata, profile, out, false, e);
+}
+int bne_visibility_create_linux_vm(bnr_device *d, const char *path, bne_policy_fn policy,
+                                   void *userdata, const bne_cost_profile *profile,
+                                   bne_visibility **out, bnr_error *e) {
+    return create(d, path, policy, userdata, profile, out, true, e);
 }
 int bne_visibility_retire(bne_visibility *c, uint64_t timeout, bnr_error *e) {
     if (!c || !timeout || timeout > UINT64_C(2000000000))
@@ -239,7 +251,7 @@ int bne_visibility_verify(void *userdata, bnr_bo *source, const bne_piece_receip
     c->receipt = (bne_visibility_receipt){.mock = bnr_device_caps(c->device)->mock,
                                           .pieces_verified = pieces,
                                           .bytes_verified = bytes};
-    memcpy(c->receipt.kernel_bundle_sha256, BNE_VISIBILITY_BUNDLE_SHA256, 65);
+    memcpy(c->receipt.kernel_bundle_sha256, c->bundle.sha256, 65);
     memcpy(c->receipt.cost_profile_sha256, c->profile_sha256, 65);
     if (source) {
         c->receipt.bytes = source->size;

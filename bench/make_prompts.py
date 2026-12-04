@@ -30,13 +30,13 @@ def main():
         subprocess.run([args.cc, "-std=c11", "-O2", "-march=btver2", "-Wall", "-Wextra",
                         "-I", str(args.donor / "chat"), str(Path(__file__).with_name("prompt_gen.c")),
                         str(args.donor / "chat/tokenizer.c"), "-o", str(binary)], check=True)
-        for name in ("short", "4k", "16k"):
+        for name in ("short", "4k", "16k", "generation"):
             dest = args.out / (name + ".u32")
             subprocess.run([str(binary), str(tokenizer), name, str(dest)], check=True)
             count = dest.stat().st_size // 4
             manifest["prompts"].append({"id": name, "context_class": name, "file": dest.name,
-                                        "tokens": count, "sha256": sha(dest), "max_new": 128,
-                                        "minimum_cap": 8192 if name != "16k" else 16384})
+                                        "tokens": count, "sha256": sha(dest), "max_new": 256 if name == "generation" else 128,
+                                        "minimum_cap": 16384 if name in ("16k", "generation") else 8192})
     (args.out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
 
 if __name__ == "__main__": main()

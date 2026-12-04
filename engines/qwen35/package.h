@@ -9,6 +9,9 @@
 typedef struct {
     uint32_t context_cap, prefill_rows;
     enum bnr_domain weight_domain, working_domain;
+    /* Page-aligned VRAM prefix in an otherwise GTT weight span. */
+    uint64_t weight_vram_bytes;
+    bool linux_vm;
 } bq_package_options;
 typedef struct {
     bq_package_options options;
@@ -38,6 +41,10 @@ int bq_package_allocate(bnr_device *device, const char *index_path, const char *
 int bq_package_load(bq_package *package, const char *weights_path, const char *expected_sha256,
                     bne_verify_loaded_fn verify, void *verify_userdata, bnr_error *error);
 int bq_package_ready(const bq_package *package, bnr_error *error);
+/* Explicit engineering path using the source formula for Linux RoPE and
+ * donor-default SWAR choices. Does not establish Orbis input identity or make
+ * bq_package_ready succeed. All weight/device/visibility/lease guards remain. */
+int bq_package_linux_trial_inputs(bq_package *package, bnr_error *error);
 /* Set a manual recording/lab table; this does not establish Orbis tuning
  * identity or readiness. Empty explicitly selects donor defaults. */
 int bq_package_set_tuning(bq_package *package, const bq_swar_tuning *tuning, size_t count,
@@ -54,6 +61,10 @@ const char *bq_package_tuning_sha256(const bq_package *package);
 int bq_package_decode(bq_package *package, uint32_t token, uint32_t position,
                       float inverse_temperature, uint32_t seed, uint64_t estimated_gpu_ns,
                       uint32_t *next_token, bnr_error *error);
+int bq_package_decode_linux_trial(bq_package *package, uint32_t token, uint32_t position,
+                                  float inverse_temperature, uint32_t seed,
+                                  uint64_t estimated_gpu_ns, uint32_t *next_token,
+                                  bnr_error *error);
 typedef struct {
     char cost_profile_sha256[65];
     uint32_t original_batches, committed_input_tokens;
@@ -69,6 +80,9 @@ int bq_package_run(bq_package *package, const uint32_t *tokens, uint32_t count,
 int bq_package_free(bq_package *package, bnr_error *error);
 const bq_package_plan *bq_package_memory_plan(const bq_package *package);
 const bne_load_receipt *bq_package_load_receipt(const bq_package *package);
+/* Raw EOP ticks from the last completed submission. Zero while uncommitted,
+ * GPU-owned, poisoned, or destroyed. Conversion requires device calibration. */
+uint64_t bq_package_last_gpu_ticks(const bq_package *package);
 /* Direct control row mapping is never inherited by published full-head models. */
 uint32_t bq_package_token_of_row(const bq_package *package, uint32_t row);
 int32_t bq_package_row_of_token(const bq_package *package, uint32_t token);

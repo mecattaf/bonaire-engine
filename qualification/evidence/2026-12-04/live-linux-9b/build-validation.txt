@@ -1,0 +1,11 @@
+bonaire-engine-static-x86_64-unknown-linux-musl>       Start  9: engine_linux_vm_weight_visibility
+bonaire-engine-static-x86_64-unknown-linux-musl>  7/16 Test  #9: engine_linux_vm_weight_visibility .....   Passed    0.00 sec
+bonaire-engine-static-x86_64-unknown-linux-musl>       Start 13: qwen35_control_mixed_placement
+bonaire-engine-static-x86_64-unknown-linux-musl> 16/16 Test #13: qwen35_control_mixed_placement ........   Passed    0.77 sec
+bonaire-engine-static-x86_64-unknown-linux-musl> 100% tests passed, 0 tests failed out of 16
+bonaire-engine-static-x86_64-unknown-linux-musl>       Start 13: qwen35_control_mixed_placement
+bonaire-engine-static-x86_64-unknown-linux-musl>       Start  9: engine_linux_vm_weight_visibility
+bonaire-engine-static-x86_64-unknown-linux-musl> 10/16 Test  #9: engine_linux_vm_weight_visibility .....   Passed    0.00 sec
+bonaire-engine-static-x86_64-unknown-linux-musl> 16/16 Test #13: qwen35_control_mixed_placement ........   Passed    0.74 sec
+bonaire-engine-static-x86_64-unknown-linux-musl> 100% tests passed, 0 tests failed out of 16
+bonaire-engine-static-x86_64-unknown-linux-musl> Ran 6 tests in 0.366s

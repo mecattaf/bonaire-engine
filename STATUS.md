@@ -1,5 +1,21 @@
 # Implementation frontier
 
+## 4 December 2026: first physical Linux 9B inference
+
+The original CUH-1003A now generates text through Bonaire on its live NixOS
+boot. The first eight-token quantized Qwen3.5-9B control trial measured
+25.19 tok/s over seven decode steps, after exact weight SHA validation and
+16 actual per-BO GPU checksums. No GPU fault/reset/timeout occurred.
+A subsequent 256-token run sustained 24.78 tok/s over 255 decode steps,
+with coherent output and no GPU faults. 4K/16K prompt correctness remains pending. The 16K
+allocation fits the live 3.62 GB GTT / 1.06 GB VRAM map with mixed placement.
+[Changes, limitations and receipts](docs/operations/live-linux-9b.md).
+
+This explicit Linux source-input trial does not qualify exact Orbis input
+parity, the MTP path, other prepared model families or the full console gates.
+The earlier preparation-only statements below describe their original
+checkpoint, before the live console was connected.
+
 ## 4 December 2026: original 2013 console preparation
 
 Current operator entry point: [two distinct arrival phases](docs/operations/original-2013-arrival.md),

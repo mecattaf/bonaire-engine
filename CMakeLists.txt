@@ -41,3 +41,4 @@ install(DIRECTORY qualification/run-cards qualification/templates qualification/
 install(FILES qualification/gates.json DESTINATION share/bonaire/qualification)
 install(FILES kernels/garlic-control/manifest.json DESTINATION share/bonaire/garlic-control)
 install(FILES kernels/diagnostic/kernels.bin kernels/diagnostic/manifest.json DESTINATION share/bonaire/diagnostic)
+install(DIRECTORY kernels/diagnostic-linux-vm kernels/garlic-control-linux-vm DESTINATION share/bonaire)

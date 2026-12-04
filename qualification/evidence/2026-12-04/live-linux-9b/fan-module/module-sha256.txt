@@ -1,0 +1,1 @@
+485f1e61718bcf347d0d997432d380b6b5a3dad044fc7ff7e038b15810904537  /var/lib/bonaire/kernel-modules/6.15.4-crashnt-2/ps4-fan.ko

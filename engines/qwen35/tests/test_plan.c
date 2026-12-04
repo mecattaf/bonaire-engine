@@ -54,6 +54,28 @@ int main(void) {
     options.weight_domain = BNR_GTT_CACHED;
     CHECK(bq_plan_control(&d, &options, &p, &e) == 10);
     options.weight_domain = BNR_GTT_USWC;
+    caps.gtt_total = UINT64_C(3623415808);
+    caps.vram_total = UINT64_C(1055588352);
+    caps.vram_used_snapshot = UINT64_C(9904128);
+    CHECK(!bq_plan_control(&d, &options, &p, &e));
+    CHECK(bq_plan_gate(&p, &caps, caps.gtt_total, UINT64_C(7260979200), UINT64_C(400) << 20,
+                       UINT64_C(64) << 20, lease, NULL, &gate, &e) == 10);
+    options.weight_vram_bytes = UINT64_C(896) << 20;
+    CHECK(!bq_plan_control(&d, &options, &p, &e));
+    CHECK(p.vram_bytes == options.weight_vram_bytes);
+    CHECK(p.gtt_bytes + p.vram_bytes == UINT64_C(4291788800));
+    CHECK(!bq_plan_gate(&p, &caps, caps.gtt_total, UINT64_C(7260979200), UINT64_C(400) << 20,
+                        UINT64_C(64) << 20, lease, NULL, &gate, &e));
+    CHECK(!bq_plan_json(stdout, &p, &e));
+    options.weight_vram_bytes++;
+    CHECK(bq_plan_control(&d, &options, &p, &e) == 10);
+    options.weight_vram_bytes = d.resident_weight_bytes + 4096;
+    CHECK(bq_plan_control(&d, &options, &p, &e) == 10);
+    options.weight_vram_bytes = UINT64_C(896) << 20;
+    options.weight_domain = BNR_VRAM;
+    CHECK(bq_plan_control(&d, &options, &p, &e) == 10);
+    options.weight_domain = BNR_GTT_USWC;
+    options.weight_vram_bytes = 0;
     options.context_cap = 24576;
     CHECK(bq_plan_control(&d, &options, &p, &e) == 10);
     return 0;

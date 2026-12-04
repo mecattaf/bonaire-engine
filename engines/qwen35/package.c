@@ -41,7 +41,8 @@ struct bq_package {
     int32_t *row_tags;
     int weights_fd;
     struct stat weights_identity;
-    bool executor_initialized, host_loaded, tuning_imported, rope_verified, destroying;
+    bool executor_initialized, host_loaded, tuning_imported, rope_verified, destroying,
+        linux_trial_inputs;
     char package_sha256[65], rope_sha256[65], tuning_source_sha256[65], tuning_binary_sha256[65];
     uint32_t last_row;
 };
@@ -105,10 +106,14 @@ static void identity(bq_package *p) {
     const char *parts[] = {
         p->load.file_sha256,          p->rope_sha256,
         p->tuning_source_sha256,      p->tuning_binary_sha256,
-        BQ_CONTROL_INDEX_SHA256,      BQ_CONTROL_BUNDLE_SHA256,
+        BQ_CONTROL_INDEX_SHA256,      p->bundle.sha256,
         bq_control_manifest_sha256(), "raw-token-ids-v1;TQ4;FP32-state;int8-SWAR;garlic-control"};
     for (unsigned i = 0; i < sizeof(parts) / sizeof(parts[0]); ++i)
         bnr_sha256_update(&s, parts[i], strlen(parts[i]) + 1);
+    if (p->linux_trial_inputs) {
+        static const char origin[] = "linux-source-formula;donor-default-swar;unqualified";
+        bnr_sha256_update(&s, origin, sizeof(origin));
+    }
     uint32_t options[] = {p->plan.options.context_cap, p->plan.options.prefill_rows,
                           (uint32_t)p->control.tuning_count};
     bnr_sha256_update(&s, options, sizeof(options));
@@ -148,11 +153,14 @@ int bq_package_allocate(bnr_device *device, const char *index, const char *bundl
         rc = failure(e, 10, "control kernel manifest differs from compiled recipe");
         goto failed;
     }
-    rc = bnr_bundle_load(bundle, BQ_CONTROL_BUNDLE_SHA256, &p->bundle, e);
+    rc = bnr_bundle_load(
+        bundle, options->linux_vm ? BNR_CONTROL_LINUX_BUNDLE_SHA256 : BQ_CONTROL_BUNDLE_SHA256,
+        &p->bundle, e);
     if (rc)
         goto failed;
     if (p->bundle.count != 130 || p->bundle.text_bytes != 411460 ||
-        strcmp(p->bundle.text_sha256, BNR_CONTROL_TEXT_SHA256)) {
+        strcmp(p->bundle.text_sha256,
+               options->linux_vm ? BNR_CONTROL_LINUX_TEXT_SHA256 : BNR_CONTROL_TEXT_SHA256)) {
         rc = failure(e, 10, "control kernel payload differs from pinned text");
         goto failed;
     }
@@ -167,9 +175,14 @@ int bq_package_allocate(bnr_device *device, const char *index, const char *bundl
         uint64_t bytes = p->plan.resident_weights - offset;
         if (bytes > (UINT64_C(256) << 20))
             bytes = UINT64_C(256) << 20;
+        enum bnr_domain domain = options->weight_domain;
+        if (offset < options->weight_vram_bytes) {
+            domain = BNR_VRAM;
+            if (bytes > options->weight_vram_bytes - offset)
+                bytes = options->weight_vram_bytes - offset;
+        }
         bnr_bo *bo = NULL;
-        rc = bnr_bo_alloc_in_span(p->weights, offset, bytes, 4096, options->weight_domain,
-                                  BNR_WEIGHTS, &bo, e);
+        rc = bnr_bo_alloc_in_span(p->weights, offset, bytes, 4096, domain, BNR_WEIGHTS, &bo, e);
         if (rc)
             goto failed;
         p->owned[p->owned_count++] = bo;
@@ -229,6 +242,7 @@ int bq_package_allocate(bnr_device *device, const char *index, const char *bundl
             goto failed;
         }
         p->kernels[i].device = actual;
+        memcpy(p->kernels[i].bundle_sha256, p->bundle.sha256, 65);
     }
     rc = bq_bind_control(&p->control, &p->descriptor, p->kernels, BQ_KERNEL_COUNT,
                          (bne_sink){bne_executor_emit, &p->executor}, e);
@@ -380,6 +394,7 @@ int bq_package_set_tuning(bq_package *p, const bq_swar_tuning *tuning, size_t co
     p->control.forced_swar_variant = -1;
     p->control.partial_rows = 12416;
     p->tuning_source_sha256[0] = p->tuning_binary_sha256[0] = 0;
+    p->linux_trial_inputs = false;
     if (p->host_loaded) {
         identity(p);
         return bne_session_init(&p->session, p->package_sha256, p->descriptor.context_cap,
@@ -546,9 +561,35 @@ static int stage_row(bq_package *p, uint32_t token, uint32_t slot, bnr_error *e)
     }
     return 0;
 }
-int bq_package_decode(bq_package *p, uint32_t token, uint32_t position, float inv, uint32_t seed,
-                      uint64_t cost, uint32_t *next, bnr_error *e) {
-    int rc = bq_package_ready(p, e);
+int bq_package_linux_trial_inputs(bq_package *p, bnr_error *e) {
+    if (!p || p->destroying || !p->plan.options.linux_vm || p->session.committed ||
+        p->session.in_flight || p->executor.fence.private_data || !rope_hash_valid(p->rope_sha256))
+        return failure(e, 30, "Linux source inputs require a fresh Linux-VM package");
+    int rc = bq_package_set_tuning(p, NULL, 0, e);
+    if (!rc)
+        p->linux_trial_inputs = true;
+    if (!rc && p->host_loaded) {
+        identity(p);
+        rc = bne_session_init(&p->session, p->package_sha256, p->descriptor.context_cap,
+                              bq_recurrent_state_bytes(&p->control, false), e);
+    }
+    return rc;
+}
+static int trial_ready(const bq_package *p, bnr_error *e) {
+    if (!p || !p->host_loaded || !p->load.file_hash_matched ||
+        p->load.pieces_gpu_verified != p->piece_count || !p->linux_trial_inputs ||
+        !p->plan.options.linux_vm)
+        return failure(
+            e, 30, "Linux trial requires pinned weights, GPU checksums and explicit source inputs");
+    if (p->destroying || p->session.poisoned || p->executor.poisoned)
+        return failure(e, 20, "Linux trial package is retained or poisoned");
+    if (bnr_device_caps(p->device)->mock)
+        return failure(e, 30, "mock backend cannot execute Linux trial inference");
+    return 0;
+}
+static int decode(bq_package *p, uint32_t token, uint32_t position, float inv, uint32_t seed,
+                  uint64_t cost, uint32_t *next, bool trial, bnr_error *e) {
+    int rc = trial ? trial_ready(p, e) : bq_package_ready(p, e);
     if (rc)
         return rc;
     if (!next || !cost || cost > UINT64_C(500000000))
@@ -598,6 +639,14 @@ int bq_package_decode(bq_package *p, uint32_t token, uint32_t position, float in
     p->last_row = row;
     *next = bq_package_token_of_row(p, row);
     return 0;
+}
+int bq_package_decode(bq_package *p, uint32_t token, uint32_t position, float inv, uint32_t seed,
+                      uint64_t cost, uint32_t *next, bnr_error *e) {
+    return decode(p, token, position, inv, seed, cost, next, false, e);
+}
+int bq_package_decode_linux_trial(bq_package *p, uint32_t token, uint32_t position, float inv,
+                                  uint32_t seed, uint64_t cost, uint32_t *next, bnr_error *e) {
+    return decode(p, token, position, inv, seed, cost, next, true, e);
 }
 static void add_stream_stats(bne_stream_stats *total, const bne_stream_stats *part) {
     total->calls += part->calls;
@@ -736,6 +785,15 @@ const bq_package_plan *bq_package_memory_plan(const bq_package *p) {
 }
 const bne_load_receipt *bq_package_load_receipt(const bq_package *p) {
     return p ? &p->load : NULL;
+}
+uint64_t bq_package_last_gpu_ticks(const bq_package *p) {
+    if (!p || p->destroying || !p->session.committed || p->session.in_flight ||
+        p->session.poisoned || p->executor.poisoned || p->executor.fence.private_data)
+        return 0;
+    uint64_t before, after;
+    memcpy(&before, p->readback->cpu, sizeof(before));
+    memcpy(&after, (const unsigned char *)p->readback->cpu + 8, sizeof(after));
+    return after > before ? after - before : 0;
 }
 uint32_t bq_package_token_of_row(const bq_package *p, uint32_t row) {
     return p && p->host_loaded && row < p->descriptor.vocab ? p->ids[row] : row;

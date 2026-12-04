@@ -35,6 +35,10 @@ int bq_plan_control(const bq_descriptor *d, const bq_package_options *o, bq_pack
         (o->weight_domain != BNR_GTT_USWC && o->weight_domain != BNR_VRAM) ||
         (o->working_domain != BNR_GTT_USWC && o->working_domain != BNR_VRAM))
         return failure(e, 10, "invalid control context/prefill/placement options");
+    if (o->weight_vram_bytes &&
+        (o->weight_domain != BNR_GTT_USWC || (o->weight_vram_bytes & 4095) ||
+         o->weight_vram_bytes > d->resident_weight_bytes))
+        return failure(e, 10, "invalid control VRAM weight prefix");
     memset(p, 0, sizeof(*p));
     p->options = *o;
     p->provisional = true;
@@ -99,7 +103,9 @@ int bq_plan_control(const bq_descriptor *d, const bq_package_options *o, bq_pack
     p->kernarg_bytes = 4 * MIB;
     p->readback_bytes = 4096;
     p->runtime_aux_gtt_bytes = 8 * MIB;
-    placed(p, p->resident_weights, o->weight_domain);
+    placed(p, p->resident_weights - o->weight_vram_bytes, o->weight_domain);
+    if (o->weight_vram_bytes)
+        placed(p, o->weight_vram_bytes, BNR_VRAM);
     placed(p, p->tq_low_plane + p->tq_high_plane, o->working_domain);
     for (uint32_t i = 0; i < d->layers; ++i)
         if (!(d->attention_mask >> i & 1)) {
@@ -146,9 +152,11 @@ int bq_plan_json(FILE *f, const bq_package_plan *p, bnr_error *e) {
             ",\"omitted_unused_orbis_reservation_bytes\":%" PRIu64 ",\"gtt_package_bytes\":%" PRIu64
             ",\"vram_package_bytes\":%" PRIu64 ",\"host_package_bytes\":%" PRIu64
             ",\"total_package_bytes\":%" PRIu64 ",\"runtime_aux_gtt_bytes\":%" PRIu64
+            ",\"weight_vram_prefix_bytes\":%" PRIu64
             ",\"cpu_gpu_addresses_separate\":true,\"whole_model_on_one_console\":true}\n",
             p->options.context_cap, p->options.prefill_rows, p->resident_weights, p->file_weights,
             p->tq_low_plane, p->tq_high_plane, p->omitted_unused_orbis_reservation, p->gtt_bytes,
-            p->vram_bytes, p->host_bytes, p->total_bytes, p->runtime_aux_gtt_bytes);
+            p->vram_bytes, p->host_bytes, p->total_bytes, p->runtime_aux_gtt_bytes,
+            p->options.weight_vram_bytes);
     return ferror(f) ? failure(e, 20, "plan report write failed") : 0;
 }

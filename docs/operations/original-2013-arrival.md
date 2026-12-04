@@ -222,6 +222,19 @@ nominal reservation. Do not copy a new dynamic-GTT recommendation onto the
 old pinned kernel without checking its actual support. Do not select Sony's
 *Format as Extended Storage* for the prepared USB.
 
+The prepared 128 MiB carve-out is an experimental configuration for this
+headless compute path. WebKitty now recommends 512 MiB for current kernels
+using GTT; that is separate community guidance, not a result for this image.
+The pinned psX documentation distinguishes an existing GTT allocation path
+from true runtime resizing of the physical carve-out, which it does not
+provide. Selecting a 512 MiB-named payload while `vram.txt` remains 128 does
+not change the experiment. A different carve-out needs its own complete
+hashed boot set, actual memory map, A1 review and capacity budget; use the
+paired 1024 MiB recovery set only through its documented complete-file
+procedure. No carve-out size has passed this project's original console.
+[WebKitty recommendation](https://github.com/ArabPixel/WebKitty/pull/54),
+[pinned psX memory contract](https://github.com/meerzulee/linux-psx/blob/886e35141787c26c2eb5df0558109d3ac35d38ad/docs/PS4-DYNAMIC-MEMORY.md)
+
 At the Linux console, record boot ID, kernel, command line, CUH, GPU/southbridge,
 root mount and modules. Keep internal SATA disabled under the first NixOS
 profile. Record the newly generated SSH host fingerprint on the physical

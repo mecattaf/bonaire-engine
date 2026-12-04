@@ -76,7 +76,7 @@ cancellation recovery or cache reuse just because a manifest names them.
 
 Gufo's kernel-resource checker detects compiler-introduced scratch and fails
 when no kernels were found. Bonaire's stricter existing GFX7 audit also forbids
-FLAT and LDS128, so reuse the fail-closed method while retaining the actual
+FLAT and LDS96/128, so reuse the fail-closed method while retaining the actual
 console restrictions. A compiler upgrade needs new resource evidence even if
 the source is unchanged. [Resource checker](https://github.com/gufo-org/gufo/blob/acb3d058e3d4ed0e999b40f11d754ad961ab628a/tools/ci/check-kernel-resources.py).
 

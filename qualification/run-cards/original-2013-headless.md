@@ -150,6 +150,10 @@ The standalone governor reads hwmon and memory counters, not the kernel's
 GPU-error log. Device/caller reset observations must still reach admission
 policy, and NAS supervision must review new ring-fault/reset evidence. A
 fresh temperature lease by itself does not attest that no reset occurred.
+It also attests only the software's recent successful sensor reads: it is
+not an independent fan watchdog, fan-RPM measurement or hardware shutdown
+guarantee. Read timestamps cannot prove that a physically stuck sensor has
+changed its measurement. Keep the physical and natural-load response gates.
 
 Exercise missing sensor, target mismatch, stale/foreign/future lease and
 governor termination using synthetic sysfs/proc fixtures under

@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "scope": "read-only-prepared-boot-metadata",
+  "physical_usb_written": false,
+  "ps4_hardware_qualified": false,
+  "metadata_sha256": "11503229881101b8f73ee07312ef75e9eef13ff4e62d7fe255ed1172a4f37ad5",
+  "protocol_sha256": "40b4a24a6890f11e33f2340b3555551abf1cd021af1f86160a0398fa7edeb663",
+  "checked_files": [
+    {
+      "file": "bzImage",
+      "bytes": 11609088,
+      "sha256_matches": true
+    },
+    {
+      "file": "initramfs.cpio.gz",
+      "bytes": 1377010,
+      "sha256_matches": true
+    },
+    {
+      "file": "bootargs.txt",
+      "bytes": 242,
+      "sha256_matches": true
+    },
+    {
+      "file": "vram.txt",
+      "bytes": 4,
+      "sha256_matches": true
+    },
+    {
+      "file": "payloads/linux-128mb.elf",
+      "bytes": 538208,
+      "sha256_matches": true
+    },
+    {
+      "file": "payloads/linux-128mb.bin",
+      "bytes": 529856,
+      "sha256_matches": true
+    },
+    {
+      "file": "payloads/linux-1024mb.elf",
+      "bytes": 538208,
+      "sha256_matches": true
+    },
+    {
+      "file": "payloads/linux-1024mb.bin",
+      "bytes": 529856,
+      "sha256_matches": true
+    }
+  ],
+  "first_line_and_vram_match": true,
+  "module_release_matches": true
+}

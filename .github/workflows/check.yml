@@ -26,8 +26,13 @@ jobs:
       - name: Install host test dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install --yes bubblewrap cmake pkg-config libdrm-dev
+          sudo apt-get install --yes bubblewrap apparmor-profiles apparmor-utils cmake pkg-config libdrm-dev
           python -m pip install numpy==2.5.1 jsonschema==4.26.0
+      - name: Enable Ubuntu's packaged Bubblewrap user-namespace profile
+        run: |
+          sudo install -m 0644 /usr/share/apparmor/extra-profiles/bwrap-userns-restrict /etc/apparmor.d/bwrap-userns-restrict
+          sudo apparmor_parser -r /etc/apparmor.d/bwrap-userns-restrict
+          tools/runtime-test -- true
       - name: Check extension declarations and generated index
         run: python tools/extensions.py check
       - name: Check preparation and extension contracts without model downloads

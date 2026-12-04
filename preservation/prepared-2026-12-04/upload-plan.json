@@ -1,12 +1,22 @@
 {
   "format": "BONAIRE-PREPARED-PUBLICATION-PLAN-1",
   "recorded_utc": "2026-12-04T12:02:34.612513+00:00",
-  "status": "draft-awaiting-final-artifacts-and-source-pin",
+  "status": "source-pinned-awaiting-publication",
   "target": "ps4-original-2013-liverpool-gfx704",
   "engine_source": {
     "repository": "https://github.com/mecattaf/bonaire-engine",
-    "revision": null,
-    "tool_sources": null
+    "revision": "9c667c96a9fbf13275fc22b2788da8ceb5cc6767",
+    "tool_sources": {
+      "engines/qwen35/conventions.py": "7a11eeeb7da82110068f898f97b7cc13658f42948fb5aaf51b41740860e5b309",
+      "packages/build_descriptor.py": "09e7a40178dec4794677df5fee8ea5eca7b7455fef42aa6107de4417c4fbc045",
+      "packages/build_package.py": "7a70aca5fb0efb9d9b7f8d1c9143a5eac45da364edb0913e207e85e7561db5b3",
+      "packages/gguf_inventory.py": "5553b03b6e06877dfc1fdce654656a033cb416cc863f7a1427d9cd15750a6070",
+      "packages/prepare_weights.py": "37b54f37b2871bd7f37bcfa4a0bf5a28bf23bb1c5aa4676cc8f05057ae84284f",
+      "references/maple_codec.py": "31abaa1b9c73e7b9143501c118e15dd839f91b204c9fe78d009eaf4d32db4755",
+      "references/ptq_codec.py": "329f41c26ef206bd12020655c0d7aaebffeea8ecec149d2d10ebd6990f878a6f",
+      "tools/compile/pkrn.py": "3b99222b779d2273578f097c48723ceec48d82874bf77ba55b265edb9f8b2593"
+    },
+    "tree_digest": "sha256:c3d722e0dff453207f774c3b3f765ca18fdd91a2508fa95ad94d3913bc9c9c18"
   },
   "client": {
     "command": "hf upload",
@@ -15,7 +25,7 @@
     "credentials_host": "NAS only",
     "background_scheduling": false
   },
-  "source_payload_directory_on_compute": "/tmp/bonaire-prepared-dec04-v3",
+  "source_payload_directory_on_compute": "/tmp/bonaire-prepared-dec04-v4",
   "destinations": [
     {
       "family": "bonsai-2b",
@@ -26,7 +36,7 @@
         "ternary-bonsai-2-2b-pq2"
       ],
       "model_license": "apache-2.0",
-      "publication_state": "pending-final-payload-and-source-pin",
+      "publication_state": "source-pinned-ready-to-stage",
       "staging_directory": "/tmp/bonaire-publication-dec04/bonsai-2b",
       "card": "cards/bonsai-2b.md",
       "upload_argv": [
@@ -51,7 +61,7 @@
         "ternary-bonsai-2-9b-pq2"
       ],
       "model_license": "apache-2.0",
-      "publication_state": "pending-final-payload-and-source-pin",
+      "publication_state": "source-pinned-ready-to-stage",
       "staging_directory": "/tmp/bonaire-publication-dec04/bonsai-9b",
       "card": "cards/bonsai-9b.md",
       "upload_argv": [
@@ -76,7 +86,7 @@
         "bonsai-2.5-27b-pq2"
       ],
       "model_license": "apache-2.0",
-      "publication_state": "pending-final-payload-and-source-pin",
+      "publication_state": "source-pinned-ready-to-stage",
       "staging_directory": "/tmp/bonaire-publication-dec04/bonsai-27b",
       "card": "cards/bonsai-27b.md",
       "upload_argv": [
@@ -100,7 +110,7 @@
         "maple-preview-tq1"
       ],
       "model_license": "mit",
-      "publication_state": "pending-final-payload-and-source-pin",
+      "publication_state": "source-pinned-ready-to-stage",
       "staging_directory": "/tmp/bonaire-publication-dec04/maple-preview",
       "card": "cards/maple-preview.md",
       "upload_argv": [
@@ -124,7 +134,7 @@
         "qwen3-0.6b-q8"
       ],
       "model_license": "apache-2.0",
-      "publication_state": "pending-final-payload-and-source-pin",
+      "publication_state": "source-pinned-ready-to-stage",
       "staging_directory": "/tmp/bonaire-publication-dec04/qwen3-06b",
       "card": "cards/qwen3-06b.md",
       "upload_argv": [
@@ -194,5 +204,5 @@
     "Record precisely which files were re-downloaded; never infer complete remote restoration from successful upload"
   ],
   "no_external_writes_performed_by_this_audit": true,
-  "source_payload_directory_status": "Expected final path confirmed by model-preparation lane; verify all final receipts before selecting it"
+  "source_payload_directory_status": "All nine final v4 receipts frozen in the exact published engine revision"
 }

@@ -1,0 +1,10 @@
+{
+  "format": "BONAIRE-EXTENSION-SOURCE-BINDING-1",
+  "source_revision": "9c667c96a9fbf13275fc22b2788da8ceb5cc6767",
+  "tree_digest": "sha256:c3d722e0dff453207f774c3b3f765ca18fdd91a2508fa95ad94d3913bc9c9c18",
+  "archive_sha256": "f45b10d17d8bfa59d0c695c0333830f27de18ef3d31527b1e998147c991874e9",
+  "entry_count": 9,
+  "source_digest_verified": true,
+  "inference_supported": false,
+  "console_qualified": false
+}

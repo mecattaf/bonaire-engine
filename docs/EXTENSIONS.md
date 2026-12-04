@@ -106,7 +106,9 @@ remote provenance. Normal `check` and the generated catalogue therefore keep
 `source_digest_verified:false`.
 
 Source pins describe the provider/preparation implementation, not a mutable
-branch. The initial entries bind the preserved November 27 provider snapshot.
+branch. The current entries bind preparation source checkpoint
+`9c667c96a9fbf13275fc22b2788da8ceb5cc6767`, whose nine final prepared
+receipts reconstruct the pinned model sources exactly.
 When preparation code changes, commit that source first, then update the
 catalogue's pin and digest in a later commit. This avoids embedding a digest
 of a tree inside the tree it hashes.

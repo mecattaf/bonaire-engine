@@ -12,7 +12,10 @@ constrained runtime. Gufo and FastFlowLM are references, not required hosts.
 
 The first package is the unchanged Garlic Qwen3.5-9B control. Published-precision Ternary-Bonsai-2-9B, Ornith-1.5-9B and Bonsai 2.5 27B follow in gate order. Every model runs whole on one console.
 
-This repository is under implementation. No console qualification has been performed. See STATUS.md for the measured frontier and exact next commands.
+The first [physical Linux 9B engineering trial](docs/operations/live-linux-9b.md)
+generates text on the original PS4 GPU. Full console qualification, exact
+Orbis parity and the other prepared model families remain open. See STATUS.md
+for the measured frontier and operator entry points.
 
 Source, tests, donor provenance, numerical receipts and the adaptation map live in this public repository. Compiled diagnostic drops and exact laboratory binaries are preserved as release assets. Incomplete preparation work is public on Hugging Face; runnable model packages remain gated. Weights stay outside this Git repository.
 

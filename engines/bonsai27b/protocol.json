@@ -1,0 +1,19 @@
+{
+  "protocol": "BONAIRE-BONSAI27B-IO-CPU-1",
+  "schema_version": 1,
+  "source_revision": "28a7093cc25bc151cc2b284c5570f12ce343fdcf",
+  "variants": ["PTQ1_0", "PQ2_0"],
+  "tokens": [0, 1, 63, 64, 127, 128, 1000, 248319],
+  "fixtures": ["gaussian_seed_2705", "embedding_token_0", "alternating_quarter"],
+  "acceptance": {
+    "decoded_weight_bit_mismatches": 0,
+    "ordered_inverse_bit_mismatches": 0,
+    "prepared_norm_byte_mismatches": 0,
+    "nmse_max": 1e-7,
+    "greedy_and_top10_ids_equal": true
+  },
+  "negative_controls": ["wrong_512_block", "wrong_scale", "wrong_token_row", "tied_head_alias"],
+  "full_model_execution": false,
+  "gpu_execution": false,
+  "console_qualified": false
+}

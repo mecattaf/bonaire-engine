@@ -12,7 +12,9 @@ import subprocess
 
 BMI2 = {"bzhi", "pdep", "pext", "mulx", "sarx", "shlx", "shrx", "rorx"}
 AVX2 = {"vpermd", "vpermps", "vpermq", "vpermpd", "vperm2i128", "vextracti128", "vinserti128", "vbroadcasti128", "vpmaskmovd", "vpmaskmovq", "vpsllvd", "vpsllvq", "vpsravd", "vpsrlvd", "vpsrlvq"}
-AVX1_PERMUTES = {"vpermilps", "vpermilpd", "vperm2f128"}
+# VPTEST has a 256-bit AVX encoding; integer YMM operands alone do not
+# imply AVX2. LLVM 21.1.8 avxintrin.h exposes it with target("avx").
+AVX1_YMM_EXCEPTIONS = {"vpermilps", "vpermilpd", "vperm2f128", "vptest"}
 INSTRUCTION = re.compile(r"^\s*([0-9a-f]+):\s+(?:[0-9a-f]{2}\s+)+([a-z][a-z0-9_.]*)\s*(.*)$")
 
 def audit(path, objdump="objdump"):
@@ -34,7 +36,7 @@ def audit(path, objdump="objdump"):
             reason = "AVX512"
         elif op in AVX2 or op.startswith(("vpbroadcast", "vpgather")):
             reason = "AVX2"
-        elif op.startswith("vp") and "ymm" in operands and op not in AVX1_PERMUTES:
+        elif op.startswith("vp") and "ymm" in operands and op not in AVX1_YMM_EXCEPTIONS:
             reason = "AVX2 integer YMM"
         if reason:
             rejected.append(dict(address=address, instruction=op, operands=operands, reason=reason))

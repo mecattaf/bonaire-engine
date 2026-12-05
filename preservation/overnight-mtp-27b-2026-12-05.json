@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "release": "https://github.com/mecattaf/bonaire-engine/releases/tag/overnight-mtp-27b-2026-12-05",
+  "review": "https://github.com/mecattaf/bonaire-engine/pull/2",
+  "author_verified": "mecattaf",
+  "build_source_commit": "a6c658bee89d80305c7f22d3bb384c2b1dbed81c",
+  "bonaire_control_sha256": "ff84159bbff9c32811092f27399d029633128f65f23463786a0b0d24c22cd608",
+  "assets": {
+    "bonaire-overnight-mtp-27b-20261205.tar.zst": "6b0acaddd41ea042e1abfc49234cb28f5d76931c5b6b04262880e4211dde1fb9",
+    "bonaire-overnight-build-source-20261205.tar.zst": "e5bb14b53566ccf250558a5ebd4a2dd2ec12bba7681e77a4c769668db56e9d23"
+  },
+  "hosted_ci": "https://github.com/mecattaf/bonaire-engine/actions/runs/47450693307",
+  "hosted_ci_conclusion": "success",
+  "mtp": "Native Linux-trial implementation and source/host evidence; no PS4 MTP run or throughput result",
+  "bonsai27b": "Both actual PTQ/PQ CPU I/O protocols pass; no complete graph or GPU execution",
+  "hardware_changes": false,
+  "model_weights_included": false,
+  "lab_oracles": "Included exact CPU reference libraries and licenses; not device runtimes",
+  "matched_future_protocol": "qualification/mtp-matched-protocol.json",
+  "findings": "docs/operations/overnight-mtp-27b-2026-12-05.md"
+}

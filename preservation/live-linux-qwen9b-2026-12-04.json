@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "release": "https://github.com/mecattaf/bonaire-engine/releases/tag/linux-trial-qwen9b-2026-12-04",
+  "pull_request": "https://github.com/mecattaf/bonaire-engine/pull/2",
+  "author_verified": "mecattaf",
+  "source_commit": "b291f77c8f7dfc5f7e4b0e729349af753f488c31",
+  "assets": {
+    "bonaire-linux-qwen9b-trial-20261204.tar.zst": "89cadaee86f4238649251af2bc27c1dc8d249f0130fa41676a50b1b37ed35512",
+    "bonaire-linux-qwen9b-build-source-20261204.tar.zst": "d81d2d486759e6f0a32aec8fccae3df82a98e27e1c93d22498c884a5034052ed"
+  },
+  "candidate_installed": "/var/lib/bonaire/candidates/qwen9b-20261204",
+  "final_runner_sha256": "4e7853a3fdd6bb83d1830c923f6a72c2721b2374d6b0fedbdcce8a6854f82e16",
+  "final_binary_live_query_only_passed": true,
+  "final_runner_gpu_executed": false,
+  "benchmark": {
+    "model": "Garlic Qwen3.5-9B Q4/Q3 control",
+    "output_tokens": 256,
+    "decode_steps": 255,
+    "decode_tok_s": 24.780024,
+    "mtp": false,
+    "console_qualified": false
+  },
+  "limits": [
+    "4K thermal stop after458 prompt positions at85C; no GPU fault",
+    "16K allocation verified; 16K prompt correctness unverified",
+    "Factory80C fan target and clocks retained",
+    "Exact Orbis tuning/RoPE parity unverified",
+    "MTP absent",
+    "Clock cross-check and Ethernet softirq spin remain open"
+  ],
+  "hosted_ci": "https://github.com/mecattaf/bonaire-engine/actions/runs/47443536195",
+  "hosted_ci_conclusion": "success"
+}

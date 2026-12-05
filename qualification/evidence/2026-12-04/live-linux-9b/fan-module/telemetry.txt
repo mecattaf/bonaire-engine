@@ -1,0 +1,6 @@
+/sys/class/hwmon/hwmon1 k10temp
+69250
+100000
+/sys/class/hwmon/hwmon2 ps4_fan
+69000
+80000

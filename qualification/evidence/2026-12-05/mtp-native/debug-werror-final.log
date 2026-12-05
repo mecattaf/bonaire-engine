@@ -1,0 +1,154 @@
+-- The C compiler identification is Clang 21.1.8
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /nix/store/w021fbcg4z6vxihnp6gb6vijyifl051f-clang-wrapper-21.1.8/bin/clang - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Found PkgConfig: /nix/store/7fx93fz9c809w8yjxb0934zw6xcjis58-pkg-config-wrapper-0.29.2/bin/pkg-config (found version "0.29.2")
+-- Checking for module 'libdrm_amdgpu'
+--   Found libdrm_amdgpu, version 2.4.125
+-- Checking for module 'libdrm'
+--   Found libdrm, version 2.4.125
+-- Found Python3: /nix/store/l82gv351b9akxnmhqlxj3a931gnyijd6-python3-3.14.7-env/bin/python3.14 (found version "3.14.7") found components: Interpreter
+-- Configuring done (0.8s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/ps4-bonaire-takeover-dec04/overnight-fix-build
+-- Configuring done (0.3s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/ps4-bonaire-takeover-dec04/overnight-fix-build
+[  1%] Building C object CMakeFiles/bonaire_hash.dir/common/hash.c.o
+[  3%] Building C object governor/CMakeFiles/bonaire_governor.dir/governor.c.o
+[  4%] Building C object device/CMakeFiles/bonaire_device.dir/runtime.c.o
+[  6%] Building C object device/CMakeFiles/bonaire_device.dir/pm4.c.o
+[  7%] Building C object device/CMakeFiles/bonaire_device.dir/drm.c.o
+[  9%] Linking C static library libbonaire_hash.a
+[  9%] Built target bonaire_hash
+[ 10%] Linking C static library libbonaire_governor.a
+[ 12%] Building C object CMakeFiles/hash_test.dir/common/test_hash.c.o
+[ 12%] Built target bonaire_governor
+[ 13%] Building C object diag/CMakeFiles/bonaire_pkrn.dir/pkrn.c.o
+[ 15%] Linking C executable hash_test
+[ 16%] Building C object governor/CMakeFiles/bonaire-governor.dir/main.c.o
+[ 18%] Linking C static library libbonaire_device.a
+[ 18%] Built target bonaire_device
+[ 21%] Linking C static library libbonaire_pkrn.a
+[ 21%] Building C object governor/CMakeFiles/governor_test.dir/test_governor.c.o
+[ 21%] Built target hash_test
+[ 22%] Linking C executable bonaire-governor
+[ 22%] Built target bonaire_pkrn
+[ 24%] Building C object device/CMakeFiles/bonaire_mock.dir/mock.c.o
+[ 25%] Building C object engines/common/CMakeFiles/bonaire_engine_common.dir/engine.c.o
+[ 27%] Linking C executable governor_test
+[ 27%] Built target bonaire-governor
+[ 28%] Building C object diag/CMakeFiles/pkrn_test.dir/test_pkrn.c.o
+[ 30%] Linking C static library libbonaire_mock.a
+[ 30%] Built target bonaire_mock
+[ 30%] Built target governor_test
+[ 31%] Building C object device/CMakeFiles/device_test.dir/tests/test_device.c.o
+[ 33%] Linking C executable pkrn_test
+[ 34%] Building C object device/CMakeFiles/device_span_test.dir/tests/test_spans.c.o
+[ 36%] Building C object engines/common/CMakeFiles/bonaire_engine_common.dir/load.c.o
+[ 36%] Built target pkrn_test
+[ 37%] Building C object diag/CMakeFiles/bonaire-diag.dir/main.c.o
+[ 39%] Linking C executable device_span_test
+[ 40%] Linking C executable device_test
+[ 42%] Building C object engines/common/CMakeFiles/bonaire_engine_common.dir/stream.c.o
+[ 42%] Built target device_span_test
+[ 42%] Built target device_test
+[ 43%] Building C object diag/CMakeFiles/capacity_preflight_test.dir/test_capacity.c.o
+[ 45%] Building C object diag/CMakeFiles/bonaire-diag.dir/selftest.c.o
+[ 46%] Building C object diag/CMakeFiles/bonaire-diag.dir/probes.c.o
+[ 48%] Building C object engines/common/CMakeFiles/bonaire_engine_common.dir/visibility.c.o
+[ 50%] Building C object diag/CMakeFiles/capacity_preflight_test.dir/probes.c.o
+[ 51%] Linking C static library libbonaire_engine_common.a
+[ 51%] Built target bonaire_engine_common
+[ 53%] Building C object engines/common/CMakeFiles/engine_load_test.dir/tests/test_load.c.o
+[ 54%] Building C object engines/common/CMakeFiles/engine_common_test.dir/tests/test_engine.c.o
+[ 56%] Linking C executable bonaire-diag
+[ 57%] Linking C executable engine_load_test
+[ 60%] Linking C executable engine_common_test
+[ 60%] Linking C executable capacity_preflight_test
+[ 60%] Built target bonaire-diag
+[ 62%] Building C object engines/common/CMakeFiles/engine_visibility_test.dir/tests/test_visibility.c.o
+[ 62%] Built target engine_load_test
+[ 63%] Building C object engines/qwen35/CMakeFiles/bonaire_qwen35.dir/control.c.o
+[ 63%] Built target engine_common_test
+[ 63%] Built target capacity_preflight_test
+[ 65%] Building C object engines/qwen35/CMakeFiles/bonaire_qwen35.dir/plan.c.o
+[ 66%] Building C object engines/qwen35/CMakeFiles/bonaire_qwen35.dir/package.c.o
+[ 68%] Linking C executable engine_visibility_test
+[ 69%] Building C object engines/qwen35/CMakeFiles/bonaire_qwen35.dir/tuning.c.o
+[ 69%] Built target engine_visibility_test
+[ 71%] Building C object engines/qwen35/CMakeFiles/bonaire_qwen35.dir/prompt.c.o
+[ 72%] Building C object engines/qwen35/CMakeFiles/bonaire_qwen35.dir/spec.c.o
+[ 74%] Linking C static library libbonaire_qwen35.a
+[ 74%] Built target bonaire_qwen35
+[ 75%] Building C object engines/qwen35/CMakeFiles/bonaire-control.dir/main.c.o
+[ 77%] Building C object engines/qwen35/CMakeFiles/qwen35_spec_schedule_test.dir/tests/test_spec_schedule.c.o
+[ 78%] Building C object engines/qwen35/CMakeFiles/qwen35_plan_test.dir/tests/test_plan.c.o
+[ 80%] Building C object engines/qwen35/CMakeFiles/qwen35_schedule_test.dir/tests/test_schedule.c.o
+[ 81%] Building C object engines/qwen35/CMakeFiles/bonaire-control.dir/runner.c.o
+[ 83%] Linking C executable qwen35_plan_test
+[ 83%] Built target qwen35_plan_test
+[ 84%] Building C object engines/qwen35/CMakeFiles/qwen35_package_test.dir/tests/test_package.c.o
+[ 86%] Building C object engines/qwen35/CMakeFiles/bonaire-control.dir/garlic_tokenizer.c.o
+[ 87%] Linking C executable qwen35_package_test
+[ 89%] Linking C executable qwen35_schedule_test
+[ 89%] Built target qwen35_package_test
+[ 90%] Building C object engines/qwen35/CMakeFiles/qwen35_mtp_package_test.dir/tests/test_mtp_package.c.o
+[ 92%] Building C object engines/qwen35/CMakeFiles/bonaire-control.dir/__/__/diag/probes.c.o
+[ 92%] Built target qwen35_schedule_test
+[ 93%] Building C object engines/qwen35/CMakeFiles/qwen35_tuning_test.dir/tests/test_tuning_reader.c.o
+[ 95%] Linking C executable qwen35_mtp_package_test
+[ 96%] Linking C executable qwen35_spec_schedule_test
+[ 98%] Linking C executable qwen35_tuning_test
+[ 98%] Built target qwen35_mtp_package_test
+[ 98%] Built target qwen35_spec_schedule_test
+[ 98%] Built target qwen35_tuning_test
+[100%] Linking C executable bonaire-control
+[100%] Built target bonaire-control
+Test project /tmp/ps4-bonaire-takeover-dec04/overnight-fix-build
+      Start  1: hash_known_vectors
+ 1/20 Test  #1: hash_known_vectors ....................   Passed    0.00 sec
+      Start  2: diagnostic_results_contract
+ 2/20 Test  #2: diagnostic_results_contract ...........   Passed    0.10 sec
+      Start  3: governor_policy_and_lease
+ 3/20 Test  #3: governor_policy_and_lease .............   Passed    0.00 sec
+      Start  4: device_mock_and_pm4
+ 4/20 Test  #4: device_mock_and_pm4 ...................   Passed    0.00 sec
+      Start  5: device_contiguous_va_spans
+ 5/20 Test  #5: device_contiguous_va_spans ............   Passed    0.10 sec
+      Start  6: engine_bindings_governor_and_state
+ 6/20 Test  #6: engine_bindings_governor_and_state ....   Passed    0.00 sec
+      Start  7: engine_bounded_load
+ 7/20 Test  #7: engine_bounded_load ...................   Passed    0.00 sec
+      Start  8: engine_weight_visibility_adapter
+ 8/20 Test  #8: engine_weight_visibility_adapter ......   Passed    0.00 sec
+      Start  9: engine_linux_vm_weight_visibility
+ 9/20 Test  #9: engine_linux_vm_weight_visibility .....   Passed    0.00 sec
+      Start 10: qwen35_donor_schedule
+10/20 Test #10: qwen35_donor_schedule .................   Passed    0.03 sec
+      Start 11: qwen35_mtp_donor_schedule
+11/20 Test #11: qwen35_mtp_donor_schedule .............   Passed    0.03 sec
+      Start 12: qwen35_control_allocation_plan
+12/20 Test #12: qwen35_control_allocation_plan ........   Passed    0.00 sec
+      Start 13: qwen35_plan_json_contract
+13/20 Test #13: qwen35_plan_json_contract .............   Passed    0.02 sec
+      Start 14: qwen35_control_load_failure_cleanup
+14/20 Test #14: qwen35_control_load_failure_cleanup ...   Passed    0.00 sec
+      Start 15: qwen35_control_mixed_placement
+15/20 Test #15: qwen35_control_mixed_placement ........   Passed    0.67 sec
+      Start 16: qwen35_mtp_full_allocation
+16/20 Test #16: qwen35_mtp_full_allocation ............   Passed    0.70 sec
+      Start 17: qwen35_mtp_acceptance_frontier
+17/20 Test #17: qwen35_mtp_acceptance_frontier ........   Passed    0.00 sec
+      Start 18: qwen35_tuning_fixture
+18/20 Test #18: qwen35_tuning_fixture .................   Passed    0.00 sec
+      Start 19: capacity_headroom_before_allocation
+19/20 Test #19: capacity_headroom_before_allocation ...   Passed    0.00 sec
+      Start 20: control_bundle_loader
+20/20 Test #20: control_bundle_loader .................   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 20
+
+Total Test time (real) =   1.69 sec

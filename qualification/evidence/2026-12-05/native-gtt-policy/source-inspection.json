@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "source_repo": "https://github.com/feeRnt/ps4-linux-12xx",
+  "source_revision": "d70956c5002f1872343eaffd3276ba11b0a229cb",
+  "live_kernel": "6.15.4-crashnt-2",
+  "evidence": "read-only exact pinned source inspection, no console contact or configuration writes",
+  "observed_live_gtt_usable_bytes": 3623415808,
+  "native_initialization_contract": [
+    "TTM defaults its page limit to half of Linux MemTotal",
+    "ttm.pages_limit counts pages and is a native module parameter",
+    "amdgpu snapshots that TTM limit when initializing its GTT resource manager",
+    "amdgpu.gttsize is deprecated in this exact kernel; its diagnostic recommends ttm.pages_limit",
+    "libdrm usable GTT subtracts kernel GART pinned bytes from the initialized manager size",
+    "Writing a module parameter later does not reconstruct the already initialized manager"
+  ],
+  "hypothesis_only": {
+    "future_parameter": "ttm.pages_limit=1572864",
+    "page_bytes": 4096,
+    "nominal_gtt_bytes": 6442450944,
+    "usable_gtt_requires_requery": true,
+    "boot_change_performed": false,
+    "original_ps4_allocation_verified": false
+  },
+  "sources": [
+    {
+      "path": "drivers/gpu/drm/ttm/ttm_device.c",
+      "sha256": "3dee4666f648001770dd6147f11223b0aa15f3e5c0d619f7b0dacf6f84e66b1f",
+      "first_line": 75,
+      "last_line": 101,
+      "excerpt": "\tif (++ttm_glob_use_count > 1)\n\t\tgoto out;\n\n\tsi_meminfo(&si);\n\n\tttm_debugfs_root = debugfs_create_dir(\"ttm\", NULL);\n\tif (IS_ERR(ttm_debugfs_root)) {\n\t\tttm_debugfs_root = NULL;\n\t}\n\n\t/* Limit the number of pages in the pool to about 50% of the total\n\t * system memory.\n\t */\n\tnum_pages = ((u64)si.totalram * si.mem_unit) >> PAGE_SHIFT;\n\tnum_pages /= 2;\n\n\t/* But for DMA32 we limit ourself to only use 2GiB maximum. */\n\tnum_dma32 = (u64)(si.totalram - si.totalhigh) * si.mem_unit\n\t\t>> PAGE_SHIFT;\n\tnum_dma32 = min(num_dma32, 2UL << (30 - PAGE_SHIFT));\n\n\tttm_pool_mgr_init(num_pages);\n\tttm_tt_mgr_init(num_pages, num_dma32);\n\n\tglob->dummy_read_page = alloc_page(__GFP_ZERO | GFP_DMA32 |\n\t\t\t\t\t   __GFP_NOWARN);\n",
+      "license": "GPL-2.0-only Linux kernel source"
+    },
+    {
+      "path": "drivers/gpu/drm/ttm/ttm_tt.c",
+      "sha256": "e110f7902bad0ea57f81d0cb0b6217329bf570ec0bdaee03a16218d850609236",
+      "first_line": 49,
+      "last_line": 57,
+      "excerpt": "static unsigned long ttm_pages_limit;\n\nMODULE_PARM_DESC(pages_limit, \"Limit for the allocated pages\");\nmodule_param_named(pages_limit, ttm_pages_limit, ulong, 0644);\n\nstatic unsigned long ttm_dma32_pages_limit;\n\nMODULE_PARM_DESC(dma32_pages_limit, \"Limit for the allocated DMA32 pages\");\nmodule_param_named(dma32_pages_limit, ttm_dma32_pages_limit, ulong, 0644);",
+      "license": "GPL-2.0-only Linux kernel source"
+    },
+    {
+      "path": "drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c",
+      "sha256": "25c0d761a88faa771ce306fc1090c9b4f49bd3508ab7ca10add9ef42a038190e",
+      "first_line": 1964,
+      "last_line": 1983,
+      "excerpt": "\t/* Compute GTT size, either based on TTM limit\n\t * or whatever the user passed on module init.\n\t */\n\tgtt_size = ttm_tt_pages_limit() << PAGE_SHIFT;\n\tif (amdgpu_gtt_size != -1) {\n\t\tuint64_t configured_size = (uint64_t)amdgpu_gtt_size << 20;\n\n\t\tdrm_warn(&adev->ddev,\n\t\t\t\"Configuring gttsize via module parameter is deprecated, please use ttm.pages_limit\\n\");\n\t\tif (gtt_size != configured_size)\n\t\t\tdrm_warn(&adev->ddev,\n\t\t\t\t\"GTT size has been set as %llu but TTM size has been set as %llu, this is unusual\\n\",\n\t\t\t\tconfigured_size, gtt_size);\n\n\t\tgtt_size = configured_size;\n\t}\n\n\t/* Initialize GTT memory pool */\n\tr = amdgpu_gtt_mgr_init(adev, gtt_size);\n\tif (r) {",
+      "license": "GPL-2.0-only Linux kernel source"
+    },
+    {
+      "path": "drivers/gpu/drm/amd/amdgpu/amdgpu_kms.c",
+      "sha256": "3effc38e3593fd0c6269c22022e7057a3c691d46dee1a2913017f7329b26ab52",
+      "first_line": 771,
+      "last_line": 777,
+      "excerpt": "\t\tmem.gtt.total_heap_size = gtt_man->size;\n\t\tmem.gtt.usable_heap_size = mem.gtt.total_heap_size -\n\t\t\tatomic64_read(&adev->gart_pin_size);\n\t\tmem.gtt.heap_usage = ttm_resource_manager_usage(gtt_man);\n\t\tmem.gtt.max_allocation = mem.gtt.usable_heap_size * 3 / 4;\n\n\t\treturn copy_to_user(out, &mem,",
+      "license": "GPL-2.0-only Linux kernel source"
+    }
+  ]
+}

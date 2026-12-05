@@ -1,0 +1,1 @@
+{"schema_version":1,"probe":"selftest","dry_run":false,"checked_elements":82048,"mismatches":0,"addresses_differ":true,"chained_add_pass":true,"rewrite_pass":true,"copy_pass":true,"rmsnorm_pass":true,"q4s_pass":true,"selftest_complete":true,"exit_code":0,"message":"unchanged control copy, chained-add, rewrite, RMSNorm and Q4S fixtures passed"}

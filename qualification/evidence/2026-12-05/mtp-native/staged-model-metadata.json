@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "component": "Garlic Qwen3.5-9B MTP head and draft table",
+  "bytes": 212420608,
+  "sha256": "881482286945e0b3252a5dda58f4e7a2f22f41b1733b2aff0bdb408a8c2987fc",
+  "index_sha256": "b1cba005b3ddb585c4044efdc11a2614010407bd9f59c67814db5562e6ae5e44",
+  "model_path": "/var/lib/bonaire/models/qwen3.5-9b-mtp.bin",
+  "index_path": "/var/lib/bonaire/models/qwen3.5-9b-mtp.idx",
+  "staging": "read-only files on NAS-backed model storage; SHA verified after transfer",
+  "loaded_by_console": false,
+  "gpu_verified": false,
+  "contains_weights": false
+}

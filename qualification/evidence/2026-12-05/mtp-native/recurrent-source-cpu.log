@@ -1,0 +1,22 @@
+/tmp/bonaire-mtp-recurrent/oracle/libmtp-acceptance-cpu.so
+test_exact_residual_identity_including_tail_and_min_p (test_mtp_acceptance.AcceptanceDistribution.test_exact_residual_identity_including_tail_and_min_p) ... ok
+test_source_pins_and_named_extraction (test_mtp_acceptance.AcceptanceDistribution.test_source_pins_and_named_extraction) ... ok
+test_draft_confidence_stops_and_proposals (test_mtp_acceptance.AcceptanceSource.test_draft_confidence_stops_and_proposals) ... ok
+test_greedy_accept_reject_ties_stop_and_frontier (test_mtp_acceptance.AcceptanceSource.test_greedy_accept_reject_ties_stop_and_frontier) ... ok
+test_k3_and_draft_vocabulary_tail_stochastic_draws (test_mtp_acceptance.AcceptanceSource.test_k3_and_draft_vocabulary_tail_stochastic_draws) ... ok
+test_malformed_proposal_refused_before_shader_access (test_mtp_acceptance.AcceptanceSource.test_malformed_proposal_refused_before_shader_access) ... ok
+test_stochastic_residual_truncated_vocab_seeded_draws (test_mtp_acceptance.AcceptanceSource.test_stochastic_residual_truncated_vocab_seeded_draws) ... ok
+test_strided_non_power_of_two_rows_and_cross_lane_ties (test_mtp_acceptance.AcceptanceSource.test_strided_non_power_of_two_rows_and_cross_lane_ties) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.703s
+
+OK
+test_conv_verify_preserves_state_and_commit_matches_every_prefix (test_mtp_recurrent.RecurrentSource.test_conv_verify_preserves_state_and_commit_matches_every_prefix) ... ok
+test_delta_verify_outputs_match_and_never_mutate_persistent_state (test_mtp_recurrent.RecurrentSource.test_delta_verify_outputs_match_and_never_mutate_persistent_state) ... ok
+test_zero_count_is_noop_and_malformed_geometry_refused (test_mtp_recurrent.RecurrentSource.test_zero_count_is_noop_and_malformed_geometry_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.836s
+
+OK

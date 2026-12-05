@@ -1,0 +1,1 @@
+{"schema_version":1,"probe":"coherence","dry_run":false,"measurements":{"rounds_requested":1,"rounds_completed":1,"mismatches":0,"bo_domain":1,"flush_sequence":"sfence; initial ACQUIRE_MEM; CS_PARTIAL_FLUSH+ACQUIRE_MEM; EOP writeback/invalidate; DRM fence; mfence+lfence","minimal_flush_sequence_qualified":false},"exit_code":0,"message":""}

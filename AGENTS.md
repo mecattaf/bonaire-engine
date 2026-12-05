@@ -1,5 +1,20 @@
 # Bonaire engine implementation
 
+## Overnight scope confirmed by Tom on 5 December 2026
+
+Garlic capability parity is the target, including its Qwen3.5-9B MTP path.
+MTP was an implementation gap, not an operator scoping omission. The separate
+published-precision Bonsai 2.5 / Qwen3.8-derived 27B target remains in scope;
+do not infer its graph or memory layout from Garlic's 9B control.
+
+Tom authorized one additional hour with parallel subagents while unsupervised.
+Keep the live PS4 idle after its thermal cutoff. Its placement stays fixed,
+factory fan target remains 80 C, and no fan/clock/boot setting may be changed.
+Do not renew a governor to evade the recorded cooldown latch. Build and test
+on Strix, preserve actual limits and publish source/build evidence as mecattaf.
+Source preparation or CPU tests must never be reported as measured MTP speed
+or a working 27B console runtime.
+
 ## Current direction from Tom on 4 December 2026
 
 The target is the original 2013 PS4 only. Do not spend this session on PS4

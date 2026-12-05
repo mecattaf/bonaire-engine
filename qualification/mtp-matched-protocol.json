@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "protocol": "BONAIRE-LINUX-MTP-MATCHED-1",
+  "state": "frozen-before-attended-device-run",
+  "platform": "original CUH-1003A Linux amdgpu",
+  "model": "Garlic Qwen3.5-9B Q4/Q3 control",
+  "weights_sha256": "3c06c19a93a00648c8032fa751324d6964ca84e4a19e08dcc62895391fef4bed",
+  "mtp_index_sha256": "b1cba005b3ddb585c4044efdc11a2614010407bd9f59c67814db5562e6ae5e44",
+  "mtp_weights_sha256": "881482286945e0b3252a5dda58f4e7a2f22f41b1733b2aff0bdb408a8c2987fc",
+  "prompt": {
+    "id": "generation",
+    "context_class": "short",
+    "file": "generation.u32",
+    "tokens": 58,
+    "sha256": "49774b67ea9081de9d356649bbe6f061e62789bafeb08ef3d493880efb1e8146",
+    "max_new": 256,
+    "minimum_cap": 16384
+  },
+  "context_cap": 16384,
+  "inverse_temperature": 0,
+  "seed": 1,
+  "target_mtp_k": 2,
+  "output_tokens": 256,
+  "matched_settings": [
+    "same model and kernel bundle bytes",
+    "same token IDs and prompt hash",
+    "same tokenizer and template",
+    "same 16K context allocation",
+    "same native fan target and factory clocks",
+    "same prefill batch/pacing arguments; MTP native row-prefill hook recorded",
+    "same live map and fresh governor policy; level/time histories preserved"
+  ],
+  "admission": [
+    "physical operator present; no unattended resume",
+    "recorded thermal cooldown completed: both sensors below72C after previous85C intervention",
+    "current fan target read back; no fan or clock changes",
+    "matching boot/map EOP and checksum cost profile",
+    "all16 main and2 MTP weight pieces actually GPU-verified",
+    "short8-token trial reviewed before256-token measurement",
+    "no pending/poisoned fence or stale lease"
+  ],
+  "acceptance": {
+    "main_and_mtp_weight_sha_match": true,
+    "greedy_generated_token_ids_match_scalar_baseline": true,
+    "acceptance_commit_frontier_equals_kept_plus_one": true,
+    "rejected_drafts_not_in_recurrent_state": true,
+    "kernel_fault_timeout_reset_count": 0,
+    "governor_level3_or4_during_run": false,
+    "decode_wall_scope": "all accepted tokens and sampled successors, including draft/verify/carry submissions, fence waits, governor gaps and token logging; exclude load and prompt processing",
+    "decode_numerator": "generated non-EOG tokens after initial prompt-produced token; identical denominator definition in scalar/MTP modes"
+  },
+  "stop_behavior": "On thermal/governor/visibility/token/fence failure, stop and retain failed receipts; no automatic retry or reset. Do not compare incomplete or faulted throughput as a passing result.",
+  "comparison_boundaries": [
+    "Old measured24.780024tok/s is non-MTP over255decode steps, not sustainedthermalqualification",
+    "Garlic31-39tok/s is reported MTP on different runs; matching that number alone does not establish exact cross-platformparity",
+    "Exact Orbis tuning/RoPE and GPU numerical replay remain separate unverifiedgates"
+  ],
+  "gpu_run_performed": false,
+  "console_qualified": false
+}

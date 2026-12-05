@@ -1,0 +1,10 @@
+filename:       /var/lib/bonaire/kernel-modules/6.15.4-crashnt-2/ps4-fan.ko
+alias:          platform:ps4-fan
+description:    PS4 Aeolia/Belize fan threshold and RPM hwmon driver
+author:         rmux <armandas.kvietkus@proton.me>
+license:        GPL
+depends:        
+intree:         Y
+name:           ps4_fan
+retpoline:      Y
+vermagic:       6.15.4-crashnt-2 SMP preempt mod_unload 

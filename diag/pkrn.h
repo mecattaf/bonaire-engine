@@ -2,6 +2,7 @@
 #ifndef BNR_PKRN_H
 #define BNR_PKRN_H
 #include "bonaire_device.h"
+#include "linux_vm_bundles.h"
 #define BNR_CONTROL_BUNDLE_SHA256 "5e06cd28a07f37ed858bf77c9e1feee079a5d5cf8f953f93c053a62cee8e20fa"
 #define BNR_CONTROL_TEXT_SHA256 "1bfafc89262aecd93ea02e2465ba562cf4c650c12f59c604e36abb28bd10873d"
 typedef struct {

@@ -2,6 +2,7 @@
 #define _POSIX_C_SOURCE 200809L
 #include "bonaire_mock.h"
 #include "hash.h"
+#include "linux_vm_bundles.h"
 #include "visibility.h"
 #include <errno.h>
 #include <stdio.h>
@@ -22,6 +23,7 @@ static int lease(void *unused) {
 typedef struct {
     uint64_t cost;
     unsigned level, seen_gtt, seen_vram;
+    const char *bundle_sha;
 } controls;
 static int policy(void *userdata, bne_submission_policy *p, bnr_error *e) {
     (void)e;
@@ -33,7 +35,7 @@ static int cost(void *userdata, const bne_call *call, uint64_t *ns, bnr_error *e
     (void)e;
     controls *c = userdata;
     CHECK(!strcmp(call->kernel->symbol, "checksum_u32"));
-    CHECK(!strcmp(call->kernel->bundle_sha256, BNE_VISIBILITY_BUNDLE_SHA256));
+    CHECK(!strcmp(call->kernel->bundle_sha256, c->bundle_sha));
     CHECK(call->groups[0] == 64 && call->local[0] == 256 && call->argument_count == 3);
     if (call->arguments[0].value.ref.buffer == BNE_VISIBILITY_SOURCE_GTT)
         c->seen_gtt++;
@@ -44,7 +46,12 @@ static int cost(void *userdata, const bne_call *call, uint64_t *ns, bnr_error *e
     *ns = c->cost;
     return 0;
 }
-int main(void) {
+int main(int argc, char **argv) {
+    bool linux_vm = argc == 2 && !strcmp(argv[1], "--linux-vm");
+    const char *bundle = linux_vm ? BNE_TEST_LINUX_BUNDLE : BNE_TEST_BUNDLE;
+    int (*create)(bnr_device *, const char *, bne_policy_fn, void *, const bne_cost_profile *,
+                  bne_visibility **, bnr_error *) =
+        linux_vm ? bne_visibility_create_linux_vm : bne_visibility_create;
     bnr_gate gate = {.expected_gtt_bytes = UINT64_C(1900544) * 4096,
                      .memtotal_bytes = UINT64_C(7789) << 20,
                      .os_reserve_bytes = UINT64_C(400) << 20,
@@ -53,27 +60,28 @@ int main(void) {
     bnr_device *device = NULL;
     bnr_error e = {0};
     CHECK(!bnr_mock_open(NULL, &gate, &device, &e));
-    controls control = {.cost = 1000000};
+    controls control = {.cost = 1000000,
+                        .bundle_sha =
+                            linux_vm ? BNR_DIAG_LINUX_BUNDLE_SHA256 : BNE_VISIBILITY_BUNDLE_SHA256};
     bne_cost_profile profile = {
         .sha256 = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
         .estimate = cost,
         .userdata = &control,
         .submission_overhead_ns = 1000};
     bne_visibility *context = NULL;
-    CHECK(bne_visibility_create(device, BNE_TEST_BUNDLE, policy, &control, NULL, &context, &e) ==
-              30 &&
-          !context);
+    CHECK(create(device, bundle, policy, &control, NULL, &context, &e) == 30 && !context);
     char badpath[] = "/tmp/bne-visibility-bundle-XXXXXX";
     int badfd = mkstemp(badpath);
     CHECK(badfd >= 0);
     unsigned char badbundle[3836] = {0};
     CHECK(write(badfd, badbundle, sizeof(badbundle)) == sizeof(badbundle));
     CHECK(!close(badfd));
-    CHECK(bne_visibility_create(device, badpath, policy, &control, &profile, &context, &e) == 10 &&
-          !context);
+    CHECK(create(device, badpath, policy, &control, &profile, &context, &e) == 10 && !context);
     CHECK(!unlink(badpath));
-    CHECK(
-        !bne_visibility_create(device, BNE_TEST_BUNDLE, policy, &control, &profile, &context, &e));
+    CHECK(create(device, linux_vm ? BNE_TEST_BUNDLE : BNE_TEST_LINUX_BUNDLE, policy, &control,
+                 &profile, &context, &e) == 10 &&
+          !context);
+    CHECK(!create(device, bundle, policy, &control, &profile, &context, &e));
     bnr_mock_stats stats;
     CHECK(!bnr_mock_get_stats(device, &stats));
     CHECK(stats.live_bos == 3);
@@ -94,7 +102,7 @@ int main(void) {
         CHECK(verified == 30);
         const bne_visibility_receipt *r = bne_visibility_last_receipt(context);
         CHECK(r && r->mock && !r->gpu_verified && !r->fence_retained && r->stream.submissions == 1);
-        CHECK(!strcmp(r->kernel_bundle_sha256, BNE_VISIBILITY_BUNDLE_SHA256));
+        CHECK(!strcmp(r->kernel_bundle_sha256, control.bundle_sha));
         CHECK(!strcmp(r->cost_profile_sha256, profile.sha256) &&
               !strcmp(r->piece_sha256, expected.sha256));
         CHECK(r->observed_sum == expected.mixed_sum && r->observed_xor == expected.mixed_xor);

@@ -1,0 +1,1 @@
+{"samples_completed":4,"samples":[{"eop_ticks":636914305416,"monotonic_ns":6218632825855},{"eop_ticks":636916501504,"monotonic_ns":6218654824185},{"eop_ticks":636921668040,"monotonic_ns":6218706652947},{"eop_ticks":636931837000,"monotonic_ns":6218808597165}],"interval_hz":[99829759.804494,99684727.179090,99750237.919330],"eop_100mhz_calibrated":true}

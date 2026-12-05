@@ -19,7 +19,7 @@ static uint32_t special(const char *s) {
     fprintf(stderr, "missing special token %s\n", s); exit(20);
 }
 int main(int argc, char **argv) {
-    if (argc != 4) { fprintf(stderr, "usage: prompt-gen tokenizer.bin short|4k|16k out.u32\n"); return 20; }
+    if (argc != 4) { fprintf(stderr, "usage: prompt-gen tokenizer.bin short|4k|16k|generation out.u32\n"); return 20; }
     FILE *f = fopen(argv[1], "rb");
     if (!f || fseek(f, 0, SEEK_END)) return 20;
     long sz = ftell(f); rewind(f);
@@ -30,6 +30,13 @@ int main(int argc, char **argv) {
     if (tok_load(&tok, data, (size_t)sz)) return 20;
     uint32_t im_start = special("<|im_start|>"), im_end = special("<|im_end|>");
     ids[n++] = im_start;
+    if (!strcmp(argv[2], "generation")) {
+        text("user\nWrite a detailed explanation of how a language model generates text, "
+             "from tokenization through attention to sampling. Include concrete examples "
+             "and explain the difference between training and inference. Write at least "
+             "six paragraphs and do not stop after a short summary.");
+        goto assistant;
+    }
     text("user\nLee este texto con atención. El número secreto es 7351.\n");
     const char *filler = "La lluvia caía despacio sobre los tejados del pueblo mientras los vecinos conversaban en la plaza "
                          "sobre la cosecha, el precio del pan y las fiestas del verano que pronto llegarían. ";
@@ -49,6 +56,7 @@ int main(int argc, char **argv) {
     }
     text(target > 4300 ? "\n¿Cuál es el número secreto, cuál es la palabra secreta, cuál es el color secreto y cuál es el animal secreto? Responde en una línea."
                        : "\n¿Cuál es el número secreto y cuál es la palabra secreta? Responde en una línea.");
+assistant:
     ids[n++] = im_end; text("\n"); ids[n++] = im_start; text("assistant\n");
     ids[n++] = special("<think>"); text("\n\n"); ids[n++] = special("</think>"); text("\n\n");
     f = fopen(argv[3], "wb");

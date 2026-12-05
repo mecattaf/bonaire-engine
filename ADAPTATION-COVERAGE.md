@@ -5,6 +5,13 @@ the feasibility study's 22-operation map and the donor audits. It is also the
 work order for subsequent Codex sessions. It does not assert model readiness.
 `STATUS.md` and source-bound receipts record the current passing frontier.
 
+The 5 December build adds source/host-verified native Garlic MTP and a distinct
+27B PTQ/PQ input/head and capacity slice. MTP remains a required Garlic-parity
+target; no console MTP speed or complete 27B execution is claimed. The
+[overnight findings](docs/operations/overnight-mtp-27b-2026-12-05.md) bind
+264 MTP trace cases, recurrent prefix-state proof and both actual 27B I/O
+protocols. Factory fan/clock/boot settings remain unchanged.
+
 Tom's December 4 direction combines **standalone Garlic-equivalent inference
 on Bonaire/Linux, bypassing Orbis**, with a Gufo-like contribution and extension
 system. The [metadata contract](docs/EXTENSIONS.md) and
@@ -94,7 +101,7 @@ native gfx704 execution evidence. Complete model qualification remains open.
 | RMSNorm, sigmoid gate, SwiGLU, residuals | Native primitives and actual 9B full-block composition. | All-layer integration, full logits and graph-equivalent fusion proofs. |
 | Named tensor roles and graph execution | Typed interfaces, descriptors, provider-bound recipes and blocked package plans exist. | The executable C family path currently implements the Garlic control; published Bonsai/Ornith graphs remain to implement. |
 | One-pass/chunked prompt execution | Control donor batching has host recording parity; bounded common stream drains preserve dispatch order. | Numerical Bonsai chunk equivalence, complete 16K frontier, reset/restore and next-logit equality. |
-| MTP graph, primal draft basis and shared head | Published descriptors keep MTP off; Orbis observes the original control's MTP. | Qualified Q4_0 27B/Q8_0 9B draft kernels, inverse embedding, draft graph and shared transformed trunk head. |
+| MTP graph, primal draft basis and shared head | Garlic control MTP has a native draft/verify/accept/commit/carry implementation with source/host proof; physical MTP execution remains unverified. Published model descriptors keep their own MTP off. | Qualified Q4_0 27B/Q8_0 9B draft kernels, inverse embedding, draft graph and shared transformed trunk head. |
 | Replay/commit and acceptance | Source donor and instrumentation exist. | Linux control/Bonsai draft and sequential committed-state equivalence, rejection rollback and acceptance tests. |
 | Hybrid prefix KV and recurrent tails | Session identity/frontier guards and control copy scheduling exist. | Physical ownership, guarded sharing or bounded copies, snapshots, divergent branches and cancel-one/continue-other tests. |
 | Single weight copy and physical lifetime ledger | Bounded loader, VA spans, placement-aware ledger, source hashes and reusable GPU visibility adapter exist; host failure tests pass. | Actual PS4 high-water load/prefill/decode/restore measurements. Separate recipes account for embeddings, snapshots and MTP. |
@@ -172,8 +179,9 @@ The next implementation sequence is concrete:
 | Prepared model release | Complete providers, graph/conventions/logits and packaging identities | Reproducible candidate payload, model card and licenses; PS4 operator qualification promotes its evidence state. |
 
 Operator platform work can proceed independently using the immutable preview.
-Measured-cost optimization follows passing inference. Optional MTP and speech
-retain their own recipes and qualification gates.
+Measured-cost optimization follows passing inference. Garlic MTP is part of
+the parity target and retains its own recipe and qualification gates. Speech
+capabilities likewise require their own recipes and evidence.
 
 ## Prepared Hugging Face artifact
 

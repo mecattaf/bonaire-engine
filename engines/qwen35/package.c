@@ -24,6 +24,16 @@ struct bq_package {
     bq_descriptor descriptor;
     bq_package_plan plan;
     bq_control control;
+    bq_spec spec;
+    bne_kernel spec_kernels[BQ_SPEC_KERNEL_COUNT];
+    bnr_bo *mtp_model, *mtp_table, *mtp_cache, *mtp_workspace[BQS_WORKSPACE_COUNT];
+    bne_load_piece mtp_pieces[2];
+    bne_piece_receipt mtp_piece_receipts[2];
+    bne_load_receipt mtp_load;
+    int mtp_fd;
+    struct stat mtp_identity;
+    bool mtp_loaded, mtp_drafted;
+    uint64_t mtp_cycles, mtp_gpu_ticks;
     bne_kernel kernels[BQ_KERNEL_COUNT];
     bnr_bundle bundle;
     bnr_va_span *weights;
@@ -41,7 +51,8 @@ struct bq_package {
     int32_t *row_tags;
     int weights_fd;
     struct stat weights_identity;
-    bool executor_initialized, host_loaded, tuning_imported, rope_verified, destroying;
+    bool executor_initialized, host_loaded, tuning_imported, rope_verified, destroying,
+        linux_trial_inputs;
     char package_sha256[65], rope_sha256[65], tuning_source_sha256[65], tuning_binary_sha256[65];
     uint32_t last_row;
 };
@@ -105,10 +116,20 @@ static void identity(bq_package *p) {
     const char *parts[] = {
         p->load.file_sha256,          p->rope_sha256,
         p->tuning_source_sha256,      p->tuning_binary_sha256,
-        BQ_CONTROL_INDEX_SHA256,      BQ_CONTROL_BUNDLE_SHA256,
+        BQ_CONTROL_INDEX_SHA256,      p->bundle.sha256,
         bq_control_manifest_sha256(), "raw-token-ids-v1;TQ4;FP32-state;int8-SWAR;garlic-control"};
     for (unsigned i = 0; i < sizeof(parts) / sizeof(parts[0]); ++i)
         bnr_sha256_update(&s, parts[i], strlen(parts[i]) + 1);
+    if (p->plan.options.mtp_index_path) {
+        static const char mtp[] = "garlic-mtp;K2;theta0.5;source-0dbdb78;unqualified";
+        bnr_sha256_update(&s, mtp, sizeof(mtp));
+        bnr_sha256_update(&s, BQ_MTP_INDEX_SHA256, 65);
+        bnr_sha256_update(&s, p->mtp_load.file_sha256, 65);
+    }
+    if (p->linux_trial_inputs) {
+        static const char origin[] = "linux-source-formula;donor-default-swar;unqualified";
+        bnr_sha256_update(&s, origin, sizeof(origin));
+    }
     uint32_t options[] = {p->plan.options.context_cap, p->plan.options.prefill_rows,
                           (uint32_t)p->control.tuning_count};
     bnr_sha256_update(&s, options, sizeof(options));
@@ -133,6 +154,7 @@ int bq_package_allocate(bnr_device *device, const char *index, const char *bundl
         return failure(e, 20, "control package allocation failed");
     p->device = device;
     p->weights_fd = -1;
+    p->mtp_fd = -1;
     int rc = bq_read_control_index(index, &p->descriptor, e);
     if (rc)
         goto failed;
@@ -148,11 +170,14 @@ int bq_package_allocate(bnr_device *device, const char *index, const char *bundl
         rc = failure(e, 10, "control kernel manifest differs from compiled recipe");
         goto failed;
     }
-    rc = bnr_bundle_load(bundle, BQ_CONTROL_BUNDLE_SHA256, &p->bundle, e);
+    rc = bnr_bundle_load(
+        bundle, options->linux_vm ? BNR_CONTROL_LINUX_BUNDLE_SHA256 : BQ_CONTROL_BUNDLE_SHA256,
+        &p->bundle, e);
     if (rc)
         goto failed;
     if (p->bundle.count != 130 || p->bundle.text_bytes != 411460 ||
-        strcmp(p->bundle.text_sha256, BNR_CONTROL_TEXT_SHA256)) {
+        strcmp(p->bundle.text_sha256,
+               options->linux_vm ? BNR_CONTROL_LINUX_TEXT_SHA256 : BNR_CONTROL_TEXT_SHA256)) {
         rc = failure(e, 10, "control kernel payload differs from pinned text");
         goto failed;
     }
@@ -167,9 +192,14 @@ int bq_package_allocate(bnr_device *device, const char *index, const char *bundl
         uint64_t bytes = p->plan.resident_weights - offset;
         if (bytes > (UINT64_C(256) << 20))
             bytes = UINT64_C(256) << 20;
+        enum bnr_domain domain = options->weight_domain;
+        if (offset < options->weight_vram_bytes) {
+            domain = BNR_VRAM;
+            if (bytes > options->weight_vram_bytes - offset)
+                bytes = options->weight_vram_bytes - offset;
+        }
         bnr_bo *bo = NULL;
-        rc = bnr_bo_alloc_in_span(p->weights, offset, bytes, 4096, options->weight_domain,
-                                  BNR_WEIGHTS, &bo, e);
+        rc = bnr_bo_alloc_in_span(p->weights, offset, bytes, 4096, domain, BNR_WEIGHTS, &bo, e);
         if (rc)
             goto failed;
         p->owned[p->owned_count++] = bo;
@@ -229,6 +259,7 @@ int bq_package_allocate(bnr_device *device, const char *index, const char *bundl
             goto failed;
         }
         p->kernels[i].device = actual;
+        memcpy(p->kernels[i].bundle_sha256, p->bundle.sha256, 65);
     }
     rc = bq_bind_control(&p->control, &p->descriptor, p->kernels, BQ_KERNEL_COUNT,
                          (bne_sink){bne_executor_emit, &p->executor}, e);
@@ -272,6 +303,70 @@ int bq_package_allocate(bnr_device *device, const char *index, const char *bundl
             p->control.key_cache[i] = (bne_ref){100 + 2 * i, 0};
             p->control.value_cache[i] = (bne_ref){101 + 2 * i, 0};
         }
+    }
+    if (options->mtp_index_path) {
+        rc = own(p, p->plan.mtp_descriptor.weight_bytes, BNR_GTT_USWC, BNR_WEIGHTS, &p->mtp_model,
+                 e);
+        if (!rc)
+            rc = own(p, p->plan.mtp_descriptor.table_bytes, BNR_GTT_USWC, BNR_WEIGHTS,
+                     &p->mtp_table, e);
+        if (!rc)
+            rc = own(p, p->plan.mtp_cache_bytes, BNR_GTT_USWC, BNR_STATE, &p->mtp_cache, e);
+        if (rc)
+            goto failed;
+        rc = binding(p, 200, p->mtp_model, NULL, p->mtp_model->size, e);
+        if (!rc)
+            rc = binding(p, 201, p->mtp_table, NULL, p->mtp_table->size, e);
+        if (!rc)
+            rc = binding(p, 202, p->mtp_cache, NULL, p->mtp_cache->size, e);
+        if (rc)
+            goto failed;
+        for (unsigned i = 0; i < BQS_WORKSPACE_COUNT; ++i) {
+            rc = own(p, p->plan.mtp_workspace_bytes[i],
+                     i == BQS_STATE ? BNR_GTT_CACHED : BNR_GTT_USWC,
+                     i == BQS_STATE ? BNR_READBACK : BNR_WORKSPACE, &p->mtp_workspace[i], e);
+            if (!rc)
+                rc = binding(p, 203 + i, p->mtp_workspace[i], NULL, p->mtp_workspace[i]->size, e);
+            if (rc)
+                goto failed;
+        }
+        if (bq_spec_kernel_templates(p->spec_kernels, BQ_SPEC_KERNEL_COUNT) !=
+            BQ_SPEC_KERNEL_COUNT) {
+            rc = failure(e, 20, "MTP kernel template inventory differs");
+            goto failed;
+        }
+        for (unsigned i = 0; i < BQ_SPEC_KERNEL_COUNT; ++i) {
+            bnr_kernel actual, expected = p->spec_kernels[i].device;
+            rc = bnr_bundle_kernel(&p->bundle, p->spec_kernels[i].symbol, p->code->gpu_va,
+                                   expected.kernarg_size, expected.local, &actual, e);
+            if (rc)
+                goto failed;
+            if (actual.rsrc1 != expected.rsrc1 || actual.rsrc2 != expected.rsrc2 ||
+                actual.user_sgprs != expected.user_sgprs ||
+                actual.kernarg_sgpr != expected.kernarg_sgpr ||
+                actual.lds_bytes != expected.lds_bytes ||
+                actual.scratch_bytes != expected.scratch_bytes ||
+                actual.gpu_entry - p->code->gpu_va != p->spec_kernels[i].entry_offset) {
+                rc = failure(e, 10, "MTP bundle resources differ from pinned manifest");
+                goto failed;
+            }
+            p->spec_kernels[i].device = actual;
+            memcpy(p->spec_kernels[i].bundle_sha256, p->bundle.sha256, 65);
+        }
+        rc = bq_spec_bind(&p->spec, &p->control, &p->plan.mtp_descriptor, p->spec_kernels,
+                          BQ_SPEC_KERNEL_COUNT, e);
+        if (rc)
+            goto failed;
+        for (unsigned i = 0; i < BQ_SPEC_TENSOR_COUNT; ++i)
+            p->spec.tensors[i] = (bne_ref){200, p->plan.mtp_descriptor.tensors[i].offset};
+        for (unsigned i = 0; i < BQS_WORKSPACE_COUNT; ++i)
+            p->spec.workspace[i] = (bne_ref){203 + i, 0};
+        p->spec.table = (bne_ref){201, 0};
+        p->spec.key_cache = (bne_ref){202, 0};
+        p->spec.value_cache = (bne_ref){202, kb};
+        p->spec.tq_split = 2 * kb;
+        p->mtp_pieces[0] = (bne_load_piece){p->mtp_model, 0};
+        p->mtp_pieces[1] = (bne_load_piece){p->mtp_table, p->plan.mtp_descriptor.weight_bytes};
     }
     static const uint32_t tq_table[40] = {
         0xc02d6e45u, 0xc0039f58u, 0xbfce1f1du, 0xbfa0262eu, 0xbf705f2du, 0xbf2790a4u, 0xbec60879u,
@@ -355,8 +450,49 @@ int bq_package_load(bq_package *p, const char *path, const char *expected,
             return failure(e, 10, "control token map refers beyond embedding rows");
     p->host_loaded = true;
     identity(p);
+    return bne_session_init(
+        &p->session, p->package_sha256, p->descriptor.context_cap,
+        bq_recurrent_state_bytes(&p->control, p->plan.options.mtp_index_path != NULL), e);
+}
+int bq_package_load_mtp(bq_package *p, const char *path, bne_verify_loaded_fn verify,
+                        void *userdata, bnr_error *e) {
+    if (!p || !path || !p->plan.options.mtp_index_path || !p->host_loaded || p->mtp_loaded ||
+        p->mtp_fd >= 0 || p->destroying || p->session.committed || p->session.in_flight ||
+        p->executor.fence.private_data)
+        return failure(e, 20, "MTP load requires an explicitly allocated fresh control package");
+    p->mtp_fd = open(path, O_RDONLY | O_CLOEXEC);
+    if (p->mtp_fd < 0 || fstat(p->mtp_fd, &p->mtp_identity))
+        return failure(e, 20, "cannot open/identify pinned MTP weights");
+    int rc = bne_load_fd(p->mtp_fd, p->plan.mtp_weight_bytes, BQ_MTP_WEIGHTS_SHA256, p->mtp_pieces,
+                         2, p->mtp_piece_receipts, &p->mtp_load, verify, userdata, e);
+    if (rc)
+        return rc;
+    p->mtp_loaded = true;
+    uint32_t *state = p->mtp_workspace[BQS_STATE]->cpu;
+    const uint32_t stops[] = {248046, 248044, 248069, UINT32_MAX};
+    for (unsigned i = 0; i < 4; ++i) {
+        int32_t row = stops[i] == UINT32_MAX ? -1 : bq_package_row_of_token(p, stops[i]);
+        state[BQS_ST_STOPROWS + i] = row < 0 ? UINT32_MAX : (uint32_t)row;
+    }
+    bnr_cpu_write_complete();
+    identity(p);
     return bne_session_init(&p->session, p->package_sha256, p->descriptor.context_cap,
-                            bq_recurrent_state_bytes(&p->control, false), e);
+                            bq_recurrent_state_bytes(&p->control, true), e);
+}
+const bne_load_receipt *bq_package_mtp_load_receipt(const bq_package *p) {
+    return p && p->plan.options.mtp_index_path ? &p->mtp_load : NULL;
+}
+static int mtp_ready(const bq_package *p, bnr_error *e) {
+    if (!p->plan.options.mtp_index_path)
+        return 0;
+    if (!p->mtp_loaded || !p->mtp_load.file_hash_matched || p->mtp_load.pieces_gpu_verified != 2)
+        return failure(e, 30, "MTP requires pinned weights and both actual GPU checksums");
+    struct stat now;
+    if (p->mtp_fd < 0 || fstat(p->mtp_fd, &now) || now.st_size != p->mtp_identity.st_size ||
+        now.st_mtim.tv_sec != p->mtp_identity.st_mtim.tv_sec ||
+        now.st_mtim.tv_nsec != p->mtp_identity.st_mtim.tv_nsec)
+        return failure(e, 10, "MTP source changed after pinned load");
+    return bq_spec_validate(&p->spec, e);
 }
 int bq_package_set_tuning(bq_package *p, const bq_swar_tuning *tuning, size_t count, bnr_error *e) {
     if (!p || p->destroying || count > 24 || (count && !tuning) || p->session.in_flight ||
@@ -380,10 +516,12 @@ int bq_package_set_tuning(bq_package *p, const bq_swar_tuning *tuning, size_t co
     p->control.forced_swar_variant = -1;
     p->control.partial_rows = 12416;
     p->tuning_source_sha256[0] = p->tuning_binary_sha256[0] = 0;
+    p->linux_trial_inputs = false;
     if (p->host_loaded) {
         identity(p);
-        return bne_session_init(&p->session, p->package_sha256, p->descriptor.context_cap,
-                                bq_recurrent_state_bytes(&p->control, false), e);
+        return bne_session_init(
+            &p->session, p->package_sha256, p->descriptor.context_cap,
+            bq_recurrent_state_bytes(&p->control, p->plan.options.mtp_index_path != NULL), e);
     }
     return 0;
 }
@@ -454,8 +592,9 @@ int bq_package_import_rope(bq_package *p, const char *path, const char *expected
     bnr_cpu_write_complete();
     if (p->host_loaded) {
         identity(p);
-        return bne_session_init(&p->session, p->package_sha256, p->descriptor.context_cap,
-                                bq_recurrent_state_bytes(&p->control, false), e);
+        return bne_session_init(
+            &p->session, p->package_sha256, p->descriptor.context_cap,
+            bq_recurrent_state_bytes(&p->control, p->plan.options.mtp_index_path != NULL), e);
     }
     return 0;
 }
@@ -484,8 +623,9 @@ int bq_package_import_tuning(bq_package *p, const char *path, const char *binary
     memcpy(p->tuning_binary_sha256, fixture.binary_sha256, 65);
     if (p->host_loaded) {
         identity(p);
-        return bne_session_init(&p->session, p->package_sha256, p->descriptor.context_cap,
-                                bq_recurrent_state_bytes(&p->control, false), e);
+        return bne_session_init(
+            &p->session, p->package_sha256, p->descriptor.context_cap,
+            bq_recurrent_state_bytes(&p->control, p->plan.options.mtp_index_path != NULL), e);
     }
     return 0;
 }
@@ -493,6 +633,11 @@ const char *bq_package_tuning_sha256(const bq_package *p) {
     return p ? p->tuning_source_sha256 : NULL;
 }
 int bq_package_ready(const bq_package *p, bnr_error *e) {
+    if (p) {
+        int rc = mtp_ready(p, e);
+        if (rc)
+            return rc;
+    }
     if (p && p->destroying)
         return failure(e, 20, "control package is being released after a failure");
     if (!p || !p->host_loaded || !p->load.file_hash_matched)
@@ -508,6 +653,11 @@ int bq_package_ready(const bq_package *p, bnr_error *e) {
         return failure(e, 30, "mock backend cannot execute control inference");
     if (p->session.poisoned || p->executor.poisoned)
         return failure(e, 20, "control state is poisoned by a prior device failure");
+    /* A main-model Orbis recipe does not qualify the extra MTP shapes,
+     * acceptance/replay or head carry. Only the explicit Linux trial currently
+     * drives that path; the qualified prompt API does not feed its head. */
+    if (p->plan.options.mtp_index_path)
+        return failure(e, 30, "qualified MTP replay/tuning is unverified; explicit Linux trial required");
     return 0;
 }
 static int stage_row(bq_package *p, uint32_t token, uint32_t slot, bnr_error *e) {
@@ -546,24 +696,71 @@ static int stage_row(bq_package *p, uint32_t token, uint32_t slot, bnr_error *e)
     }
     return 0;
 }
-int bq_package_decode(bq_package *p, uint32_t token, uint32_t position, float inv, uint32_t seed,
-                      uint64_t cost, uint32_t *next, bnr_error *e) {
-    int rc = bq_package_ready(p, e);
+int bq_package_linux_trial_inputs(bq_package *p, bnr_error *e) {
+    if (!p || p->destroying || !p->plan.options.linux_vm || p->session.committed ||
+        p->session.in_flight || p->executor.fence.private_data || !rope_hash_valid(p->rope_sha256))
+        return failure(e, 30, "Linux source inputs require a fresh Linux-VM package");
+    int rc = bq_package_set_tuning(p, NULL, 0, e);
+    if (!rc)
+        p->linux_trial_inputs = true;
+    if (!rc && p->host_loaded) {
+        identity(p);
+        rc = bne_session_init(
+            &p->session, p->package_sha256, p->descriptor.context_cap,
+            bq_recurrent_state_bytes(&p->control, p->plan.options.mtp_index_path != NULL), e);
+    }
+    return rc;
+}
+static int trial_ready(const bq_package *p, bnr_error *e) {
+    if (p) {
+        int rc = mtp_ready(p, e);
+        if (rc)
+            return rc;
+    }
+    if (!p || !p->host_loaded || !p->load.file_hash_matched ||
+        p->load.pieces_gpu_verified != p->piece_count || !p->linux_trial_inputs ||
+        !p->plan.options.linux_vm)
+        return failure(
+            e, 30, "Linux trial requires pinned weights, GPU checksums and explicit source inputs");
+    if (p->destroying || p->session.poisoned || p->executor.poisoned)
+        return failure(e, 20, "Linux trial package is retained or poisoned");
+    if (bnr_device_caps(p->device)->mock)
+        return failure(e, 30, "mock backend cannot execute Linux trial inference");
+    return 0;
+}
+static int execute(bq_package *p, const uint32_t *tokens, uint32_t count, uint32_t position,
+                   float inv, uint32_t seed, uint64_t cost, uint32_t *next, bool trial,
+                   bool batched, bnr_error *e) {
+    int rc = trial ? trial_ready(p, e) : bq_package_ready(p, e);
     if (rc)
         return rc;
-    if (!next || !cost || cost > UINT64_C(500000000))
+    if (!tokens || !count || count > p->plan.options.prefill_rows || (!batched && count != 1) ||
+        !next || !cost || cost > UINT64_C(500000000))
         return failure(e, 10, "control decode requires output and qualified bounded work estimate");
-    rc = stage_row(p, token, 0, e);
-    if (rc)
-        return rc;
-    rc = bne_session_begin(&p->session, position, 1, e);
+    if (p->plan.options.mtp_index_path)
+        batched = true;
+    for (uint32_t i = 0; i < count; ++i) {
+        rc = stage_row(p, tokens[i], i, e);
+        if (rc)
+            return rc;
+    }
+    rc = bne_session_begin(&p->session, position, count, e);
     if (rc)
         return rc;
     rc = bne_executor_begin(&p->executor, e);
+    if (!rc) {
+        if (batched)
+            rc = bq_emit_prefill(&p->control, p->control.workspace[BQ_STAGING], tokens, count,
+                                 position, true, inv, seed, e);
+        else
+            rc = bq_emit_step(&p->control, position, tokens[0], 0, true, inv, seed, e);
+    }
+    if (!rc && p->plan.options.mtp_index_path) {
+        rc = bq_spec_emit_prefill(&p->spec, p->control.workspace[BQ_STAGING], count, position, e);
+        p->mtp_drafted = false;
+    }
     if (!rc)
-        rc = bq_emit_step(&p->control, position, token, 0, true, inv, seed, e);
-    if (!rc)
-        rc = bne_executor_submit(&p->executor, 1, 0, cost, e);
+        rc = bne_executor_submit(&p->executor, count, batched ? count : 0, cost, e);
     if (rc) {
         if (!p->executor.fence.private_data) {
             bnr_error discarded = {0};
@@ -599,6 +796,211 @@ int bq_package_decode(bq_package *p, uint32_t token, uint32_t position, float in
     *next = bq_package_token_of_row(p, row);
     return 0;
 }
+int bq_package_decode(bq_package *p, uint32_t token, uint32_t position, float inv, uint32_t seed,
+                      uint64_t cost, uint32_t *next, bnr_error *e) {
+    return execute(p, &token, 1, position, inv, seed, cost, next, false, false, e);
+}
+int bq_package_decode_linux_trial(bq_package *p, uint32_t token, uint32_t position, float inv,
+                                  uint32_t seed, uint64_t cost, uint32_t *next, bnr_error *e) {
+    return execute(p, &token, 1, position, inv, seed, cost, next, true, false, e);
+}
+int bq_package_prefill_linux_trial(bq_package *p, const uint32_t *tokens, uint32_t count,
+                                   uint32_t position, float inv, uint32_t seed, uint64_t cost,
+                                   uint32_t *next, bnr_error *e) {
+    return execute(p, tokens, count, position, inv, seed, cost, next, true, true, e);
+}
+/* Exact per-cycle ownership: D (if absent), V/accept/recurrent commit, carry, D.
+ * This engineering path is unqualified until real device numerical evidence. */
+static uint32_t *mtp_state(bq_package *p) {
+    return p->mtp_workspace[BQS_STATE]->cpu;
+}
+int bq_mtp_fail_stage(bne_session *session, bne_executor *executor, int status, bnr_error *e) {
+    if (!session || !executor || !status)
+        return failure(e, 10, "MTP failure requires session, executor and nonzero status");
+    session->poisoned = true;
+    if (!executor->fence.private_data) {
+        bnr_error discarded = {0};
+        int rc = bne_executor_discard(executor, &discarded);
+        if (rc) {
+            if (e)
+                *e = discarded;
+            return rc;
+        }
+    }
+    return status;
+}
+static int mtp_submit(bq_package *p, uint32_t rows, uint64_t cost, bnr_error *e) {
+    int rc = bne_executor_submit(&p->executor, rows, rows, cost, e);
+    if (!rc)
+        rc = bne_executor_wait(&p->executor, UINT64_C(2000000000), e);
+    if (!rc) {
+        uint64_t before, after;
+        memcpy(&before, p->readback->cpu, 8);
+        memcpy(&after, (const unsigned char *)p->readback->cpu + 8, 8);
+        if (after <= before || after - before > UINT64_C(50000000))
+            rc = failure(e, 30, "MTP submission exceeds calibrated 500ms cap or has no timestamp");
+        else
+            p->mtp_gpu_ticks += after - before;
+    }
+    if (rc)
+        return bq_mtp_fail_stage(&p->session, &p->executor, rc, e);
+    return rc;
+}
+static int mtp_draft(bq_package *p, const uint32_t *rows, uint32_t n, uint32_t first,
+                     uint32_t token, bool staged, float inv, uint32_t seed, uint64_t cost,
+                     bnr_error *e) {
+    int rc = staged ? stage_row(p, token, 0, e) : 0;
+    if (!rc)
+        rc = bnr_bo_cpu_write_begin(p->mtp_workspace[BQS_STATE], e);
+    if (rc)
+        return rc;
+    /* Do not let a draft-chain position index the RoPE table beyond context. */
+    if (first >= p->descriptor.context_cap || n > p->descriptor.context_cap - first)
+        return failure(e, 10, "MTP pair-cache context exhausted");
+    uint32_t room = p->descriptor.context_cap - first - n;
+    p->spec.kmax = room ? 2 : 1;
+    uint32_t *st = mtp_state(p);
+    st[BQS_ST_STOP] = p->spec.kmax ? 0 : 1;
+    st[BQS_ST_K] = 0;
+    bnr_cpu_write_complete();
+    rc = bne_executor_begin(&p->executor, e);
+    if (!rc)
+        rc = bq_spec_emit_draft(&p->spec, rows, n, first, staged, inv,
+                                seed * UINT32_C(2654435761) + 17, e);
+    if (!rc)
+        rc = mtp_submit(p, n, cost, e);
+    if (!rc)
+        p->mtp_drafted = true;
+    return rc;
+}
+int bq_mtp_commit_acceptance(bne_session *session, uint32_t proposed, uint32_t vocab,
+                             const uint32_t *state, uint32_t *accepted, uint32_t *next_row,
+                             bnr_error *e) {
+    if (!session || !state || !accepted || !next_row || !vocab || proposed > 2 ||
+        !session->in_flight || session->poisoned || session->pending != proposed + 1)
+        return failure(e, 10, "MTP acceptance requires an aligned in-flight K2 session");
+    uint32_t kept = state[BQS_ST_J], row = state[BQS_ST_NEXT];
+    if (kept > proposed || row >= vocab || state[BQS_ST_COMMIT] != kept + 1) {
+        session->poisoned = true;
+        return failure(e, 10, "MTP acceptance/frontier receipt is invalid");
+    }
+    session->pending = kept + 1;
+    int rc = bne_session_commit(session, 0, e);
+    if (!rc) {
+        *accepted = kept;
+        *next_row = row;
+    }
+    return rc;
+}
+int bq_package_mtp_step_linux_trial(bq_package *p, uint32_t token, uint32_t position, float inv,
+                                    uint32_t seed, uint32_t max_new, uint64_t cost,
+                                    bq_mtp_step_receipt *receipt, bnr_error *e) {
+    if (!receipt)
+        return failure(e, 10, "MTP cycle receipt is required");
+    memset(receipt, 0, sizeof(*receipt));
+    int rc = trial_ready(p, e);
+    if (rc)
+        return rc;
+    if (!p->plan.options.mtp_index_path || !max_new || !cost || cost > UINT64_C(500000000) ||
+        !isfinite(inv) || inv < 0 || !position || position != p->session.committed ||
+        position >= p->descriptor.context_cap || p->session.in_flight)
+        return failure(e, 10, "MTP requires an aligned, bounded, nonempty prompt frontier");
+    rc = source_unchanged(p, e);
+    if (rc)
+        return rc;
+    p->mtp_gpu_ticks = 0;
+    int32_t row0 = bq_package_row_of_token(p, token);
+    bool staged = row0 < 0 || (uint32_t)row0 >= p->plan.mtp_descriptor.draft_rows;
+    uint32_t rr = row0 < 0 ? 0 : (uint32_t)row0;
+    if (!p->mtp_drafted)
+        rc = mtp_draft(p, &rr, 1, position - 1, token, staged, inv, seed, cost, e);
+    if (rc)
+        goto poisoned;
+    uint32_t *st = mtp_state(p);
+    uint32_t proposed = st[BQS_ST_STOP] && !st[BQS_ST_K] ? 0 : st[BQS_ST_K];
+    if (proposed > 2 || proposed > BQ_SPEC_KMAX) {
+        rc = failure(e, 10, "MTP draft count exceeds base-console K2");
+        goto poisoned;
+    }
+    uint32_t room = p->descriptor.context_cap - position - 1;
+    if (proposed > room)
+        proposed = room;
+    if (proposed >= max_new)
+        proposed = max_new - 1;
+    uint32_t draft[BQ_SPEC_KMAX] = {0};
+    for (uint32_t i = 0; i < proposed; ++i) {
+        draft[i] = st[BQS_ST_D + i];
+        if (draft[i] >= p->plan.mtp_descriptor.draft_rows) {
+            rc = failure(e, 10, "MTP draft row exceeds pinned draft table");
+            goto poisoned;
+        }
+    }
+    if (staged)
+        rc = stage_row(p, token, 0, e);
+    if (!rc)
+        rc = bnr_bo_cpu_write_begin(p->mtp_workspace[BQS_STATE], e);
+    if (rc)
+        goto poisoned;
+    st[BQS_ST_K] = proposed;
+    st[BQS_ST_J] = st[BQS_ST_NEXT] = UINT32_MAX;
+    st[BQS_ST_COMMIT] = 0;
+    bnr_cpu_write_complete();
+    rc = bne_session_begin(&p->session, position, proposed + 1, e);
+    if (!rc)
+        rc = bne_executor_begin(&p->executor, e);
+    if (!rc)
+        rc = bq_spec_emit_verify(&p->spec, rr, staged, position, proposed, inv, seed, e);
+    if (!rc)
+        rc = mtp_submit(p, proposed + 1, cost, e);
+    if (rc)
+        goto poisoned;
+    uint32_t accepted = 0, next_row = 0;
+    rc = bq_mtp_commit_acceptance(&p->session, proposed, p->descriptor.vocab, st, &accepted,
+                                  &next_row, e);
+    if (rc)
+        goto poisoned;
+    uint32_t next = bq_package_token_of_row(p, next_row);
+    bool stop = false;
+    for (unsigned i = 0; i < 4; ++i)
+        stop |= st[BQS_ST_STOPROWS + i] == next_row;
+    if (stop) {
+        rc = bne_executor_begin(&p->executor, e);
+        if (!rc)
+            rc = bq_spec_emit_stop_carry(&p->spec, draft, accepted, position, e);
+        if (!rc)
+            rc = mtp_submit(p, accepted + 1, cost, e);
+        p->mtp_drafted = false;
+    } else {
+        rc = bne_executor_begin(&p->executor, e);
+        if (!rc)
+            rc = bq_spec_emit_shift_carry(&p->spec, accepted, e);
+        if (!rc)
+            rc = mtp_submit(p, accepted + 1, cost, e);
+        uint32_t rows[BQ_SPEC_KMAX + 1];
+        for (uint32_t i = 0; i < accepted; ++i)
+            rows[i] = draft[i];
+        rows[accepted] = next_row;
+        if (!rc)
+            rc = mtp_draft(p, rows, accepted + 1, position, next,
+                           next_row >= p->plan.mtp_descriptor.draft_rows, inv, seed, cost, e);
+    }
+    if (rc)
+        goto poisoned;
+    p->last_row = next_row;
+    receipt->proposed = proposed;
+    receipt->accepted = accepted;
+    receipt->committed = accepted + 1;
+    receipt->next_token = next;
+    for (uint32_t i = 0; i < accepted; ++i)
+        receipt->accepted_tokens[i] = bq_package_token_of_row(p, draft[i]);
+    receipt->gpu_ticks = p->mtp_gpu_ticks;
+    receipt->cycles = ++p->mtp_cycles;
+    return 0;
+poisoned:
+    /* A later D/carry failure poisons even an already committed main frontier. */
+    return bq_mtp_fail_stage(&p->session, &p->executor, rc, e);
+}
+
 static void add_stream_stats(bne_stream_stats *total, const bne_stream_stats *part) {
     total->calls += part->calls;
     total->submissions += part->submissions;
@@ -612,6 +1014,8 @@ int bq_package_run(bq_package *p, const uint32_t *tokens, uint32_t n, uint32_t f
     if (!receipt)
         return failure(e, 10, "control prompt requires a run receipt");
     memset(receipt, 0, sizeof(*receipt));
+    if (p && p->plan.options.mtp_index_path)
+        return failure(e, 30, "MTP requires the explicit native batched prefill/trial API");
     int rc = bq_package_ready(p, e);
     if (rc)
         return rc;
@@ -723,6 +1127,12 @@ int bq_package_free(bq_package *p, bnr_error *e) {
         if (close(fd))
             return failure(e, 20, "closing control weights FD failed");
     }
+    if (p->mtp_fd >= 0) {
+        int fd = p->mtp_fd;
+        p->mtp_fd = -1;
+        if (close(fd))
+            return failure(e, 20, "closing pinned MTP weights failed");
+    }
     bnr_bundle_free(&p->bundle);
     free(p->commands);
     free(p->ids);
@@ -736,6 +1146,15 @@ const bq_package_plan *bq_package_memory_plan(const bq_package *p) {
 }
 const bne_load_receipt *bq_package_load_receipt(const bq_package *p) {
     return p ? &p->load : NULL;
+}
+uint64_t bq_package_last_gpu_ticks(const bq_package *p) {
+    if (!p || p->destroying || !p->session.committed || p->session.in_flight ||
+        p->session.poisoned || p->executor.poisoned || p->executor.fence.private_data)
+        return 0;
+    uint64_t before, after;
+    memcpy(&before, p->readback->cpu, sizeof(before));
+    memcpy(&after, (const unsigned char *)p->readback->cpu + 8, sizeof(after));
+    return after > before ? after - before : 0;
 }
 uint32_t bq_package_token_of_row(const bq_package *p, uint32_t row) {
     return p && p->host_loaded && row < p->descriptor.vocab ? p->ids[row] : row;

@@ -1,5 +1,43 @@
 # Implementation frontier
 
+## 5 December 2026: native MTP build and distinct 27B CPU slice
+
+Qwen3.5-9B MTP now has an explicit package/CLI implementation with pinned
+head loading, native draft/verify/accept/commit/carry and failure ownership.
+264 donor trace cases match 84,937 dispatches byte-for-byte; the original
+control's 182-case regression still passes. The full 16K plan fits the
+recorded GPU map with 24,932,352 GTT bytes spare. 21 host C tests, eight
+acceptance-source and three recurrent-source CPU tests, static Jaguar and
+offline checks pass.
+This is source/host evidence: no PS4 MTP execution or speed measurement.
+
+The independent 27B PTQ/PQ slice validates its own 64 layers and 851 tensors.
+Both actual full-vocabulary I/O protocols pass with zero head-weight bit
+mismatches, exact top-10 IDs and worst head NMSE8.88e-14. Current GPU residency
+does not fit; native GTT configuration yields an explicit PTQ capacity
+hypothesis while preserving FP16 KV, FP32 state and the 16K floor.
+No full 27B inference or GPU result is claimed. The live PS4 stayed idle and
+factory fan/clock/boot settings stayed unchanged.
+[Full overnight findings and proof boundaries](docs/operations/overnight-mtp-27b-2026-12-05.md).
+
+## 4 December 2026: first physical Linux 9B inference
+
+The original CUH-1003A now generates text through Bonaire on its live NixOS
+boot. The first eight-token quantized Qwen3.5-9B control trial measured
+25.19 tok/s over seven decode steps, after exact weight SHA validation and
+16 actual per-BO GPU checksums. No GPU fault/reset/timeout occurred.
+A subsequent 256-token run sustained 24.78 tok/s over 255 decode steps,
+with coherent output and no GPU faults. The first 4K attempt correctly stopped
+at the native 85 C thermal cutoff after 458 prompt tokens. No GPU fault
+occurred; 4K/16K prompt correctness remains pending. The 16K
+allocation fits the live 3.62 GB GTT / 1.06 GB VRAM map with mixed placement.
+[Changes, limitations and receipts](docs/operations/live-linux-9b.md).
+
+This explicit Linux source-input trial does not qualify exact Orbis input
+parity, the MTP path, other prepared model families or the full console gates.
+The earlier preparation-only statements below describe their original
+checkpoint, before the live console was connected.
+
 ## 4 December 2026: original 2013 console preparation
 
 Current operator entry point: [two distinct arrival phases](docs/operations/original-2013-arrival.md),

@@ -1,0 +1,15 @@
+test_27b_h1024_basis_stays_inside_five_blocks (test_bonsai27b_plan.IoTests.test_27b_h1024_basis_stays_inside_five_blocks) ... ok
+test_embedding_token_identity_and_untied_head_are_explicit (test_bonsai27b_plan.IoTests.test_embedding_token_identity_and_untied_head_are_explicit) ... ok
+test_nonfinite_head_inputs_rejected_in_both_source_formats (test_bonsai27b_plan.IoTests.test_nonfinite_head_inputs_rejected_in_both_source_formats) ... ok
+test_pq2_direct_decode_matches_independent_existing_mlx_consumer_bits (test_bonsai27b_plan.IoTests.test_pq2_direct_decode_matches_independent_existing_mlx_consumer_bits) ... ok
+test_archived_header_is_required_not_inventory_claim (test_bonsai27b_plan.PlanTests.test_archived_header_is_required_not_inventory_claim) ... ok
+test_context_precision_reserves_and_bounded_slots_are_not_shortcuts (test_bonsai27b_plan.PlanTests.test_context_precision_reserves_and_bounded_slots_are_not_shortcuts) ... ok
+test_derived_state_and_actual_map_admission (test_bonsai27b_plan.PlanTests.test_derived_state_and_actual_map_admission) ... ok
+test_exact_published_shapes_and_full_tensor_set (test_bonsai27b_plan.PlanTests.test_exact_published_shapes_and_full_tensor_set) ... ok
+test_native_six_gib_map_is_only_a_hypothesis (test_bonsai27b_plan.PlanTests.test_native_six_gib_map_is_only_a_hypothesis) ... ok
+test_rejects_wrong_9b_alias_codec_dimensions_extra_and_duplicates (test_bonsai27b_plan.PlanTests.test_rejects_wrong_9b_alias_codec_dimensions_extra_and_duplicates) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.274s
+
+OK

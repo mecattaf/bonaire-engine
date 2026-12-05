@@ -30,6 +30,11 @@ int bne_visibility_create(bnr_device *device, const char *diagnostic_bundle_path
                           bne_policy_fn policy, void *policy_userdata,
                           const bne_cost_profile *profile, bne_visibility **context,
                           bnr_error *error);
+/* Same visibility contract, pinned to the Linux-VM descriptor adaptation. */
+int bne_visibility_create_linux_vm(bnr_device *device, const char *diagnostic_bundle_path,
+                                   bne_policy_fn policy, void *policy_userdata,
+                                   const bne_cost_profile *profile, bne_visibility **context,
+                                   bnr_error *error);
 /* Direct bne_verify_loaded_fn adapter. No CPU checksum fallback. Mock calls may
  * exercise the submission path but always return unsupported, even if their
  * synthetic readback happens to equal the expected checksum. */

@@ -39,3 +39,39 @@ musl 1.2.6, https://musl.libc.org/releases/musl-1.2.6.tar.gz
 Complete upstream COPYRIGHT: LICENSES/musl-1.2.6.txt.
 Exact source and notice hashes: LICENSES/static-notices.json.
 These files are installed under share/bonaire/licenses in the static drop.
+
+Linux 9B trial (2026-12-04):
+engines/qwen35/garlic_tokenizer.c and tokenizer.h are verbatim from
+Garlic fork 0dbdb782c57c2e686d8e2320cbd1dc78231a48ee, chat/tokenizer.c/.h,
+under its GPL-3.0 license. The pinned PTOK vocabulary asset is supplied
+separately, not committed. The runner and Linux descriptor adapter are
+Bonaire implementations; the adapter preserves all donor shader arithmetic.
+
+device/ps4-telemetry/fan-driver.patch contains the two new files from
+rmxunet/rmux's signed-off patch cffa82383c66063cfdfeed63e368004da2e92d3c,
+"drivers/ps4: add Aeolia/Belize fan threshold and RPM hwmon driver",
+dated 2026-03-18, GPL-2.0-only. Retrieved from meerzulee/linux-psx
+886e35141787c26c2eb5df0558109d3ac35d38ad, patch 0049 under
+platforms/ps4/patches/rmux-7.1.7/. Only its Makefile hunk and mail envelope
+are omitted for this module backport. The C/header code is unchanged.
+The matching kernel source is feeRnt/ps4-linux-12xx
+d70956c5002f1872343eaffd3276ba11b0a229cb, GPL-2.0-only.
+This separate Linux module is not linked into the GPL-3.0 Bonaire binaries.
+
+Overnight MTP scheduling (2026-12-05): engines/qwen35/spec.c re-expresses
+Garlic fork 0dbdb782c57c2e686d8e2320cbd1dc78231a48ee engine_spec.inc,
+GPL-3.0-only. The recording-only donor fixture and exact source/function
+digests accompany tests/donor/spec-schedule.inc and spec-provenance.json.
+The 588-byte PMTP fixture contains tensor metadata, not neural weights.
+references/mtp compiles only named pinned shader functions for CPU contract
+tests; no compiled GPU arithmetic or console qualification is implied.
+
+engines/bonsai27b/oracle.c adds Prism's dequantize_row_pq2_0 verbatim from
+PrismML-Eng/llama.cpp 43f31f400c66dd44ce52a044119db77c271fed06,
+ggml/src/ggml-quants.c, MIT. Its function-body source digest is recorded in
+engines/bonsai27b/oracle-provenance.json. The original MIT notice remains in
+references/prism/LICENSE.llama.cpp. The existing PTQ oracle is reused.
+
+device/ps4-kernel/aeolia-sky2-irq.patch preserves rmux's GPL-2.0-only patch
+be47dca76248c2a8704aeaffbb07972f10e56708 for source review. It is not applied
+to the live kernel or approved for hardware use; see its source-review.json.

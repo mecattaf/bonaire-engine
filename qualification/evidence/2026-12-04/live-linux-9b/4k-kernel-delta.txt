@@ -1,0 +1,1 @@
+[ 7289.173771] sudo[20714]:      tom : PWD=/home/tom ; USER=root ; COMMAND=/run/current-system/sw/bin/dmesg

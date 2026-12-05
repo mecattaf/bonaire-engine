@@ -42,12 +42,15 @@
           ctest --output-on-failure
         '';
         postInstall = ''
-          python3 ../tools/check_jaguar.py "$out/bin/bonaire-diag" "$out/bin/bonaire-governor" \
+          python3 ../tools/check_jaguar.py "$out/bin/bonaire-diag" "$out/bin/bonaire-governor" "$out/bin/bonaire-control" \
             --out "$out/share/bonaire/jaguar-isa.json"
           BONAIRE_EMULATOR='qemu-x86_64 -cpu max,-avx2,-fma,-fma4,-bmi2,-avx512f' \
             BONAIRE_DIAG="$out/bin/bonaire-diag" \
             BONAIRE_GOVERNOR="$out/bin/bonaire-governor" \
             python3 ../tests/test_diag.py
+          BONAIRE_EMULATOR='qemu-x86_64 -cpu max,-avx2,-fma,-fma4,-bmi2,-avx512f' \
+            BONAIRE_CONTROL="$out/bin/bonaire-control" \
+            python3 ../tests/test_control_cli.py
         '';
         meta.license = pkgs.lib.licenses.gpl3Only;
       };
@@ -73,7 +76,7 @@
         };
       };
       checks.${system}.offline-fixtures = pkgs.runCommand "bonaire-offline-fixtures" {
-        nativeBuildInputs = [ pythonEnv pkgs.gcc pkgs.bash ];
+        nativeBuildInputs = [ pythonEnv pkgs.gcc pkgs.bash pkgs.zstd pkgs.binutils ];
       } ''
         export PYTHONDONTWRITEBYTECODE=1
         export PYTHONPATH=${self}
@@ -83,10 +86,18 @@
           ${self}/references/prism/kquant_oracle.c -o "$TMPDIR/kquant-oracle.so"
         export PRISM_ORACLE_SO="$TMPDIR/prism-oracle.so"
         export KQUANT_ORACLE_SO="$TMPDIR/kquant-oracle.so"
+        python3 ${self}/references/mtp/build_oracle.py --out "$TMPDIR/mtp-cpu"
+        export BONAIRE_MTP_ACCEPTANCE_SO="$TMPDIR/mtp-cpu/libmtp-acceptance-cpu.so"
         for fixture in test_kernel_package.py test_compile_pipeline.py test_codec.py test_codec_conventions.py test_codec_kquant.py test_package_pipeline.py test_prepared_weights.py test_extensions.py test_io_paths.py test_bonsai2b_io.py test_direct_isa_audit.py; do
           test -f "${self}/tests/$fixture"
           python3 -m unittest discover -s ${self}/tests -p "$fixture" -v
         done
+        # This fixture assembles real instructions before disassembly.
+        PATH=${pkgs.binutils}/bin:$PATH python3 -m unittest discover -s ${self}/tests -p test_jaguar_isa.py -v
+        python3 -m unittest discover -s ${self}/tests -p test_linux_vm_bundle.py -v
+        python3 -m unittest discover -s ${self}/tests -p test_mtp_acceptance.py -v
+        python3 -m unittest discover -s ${self}/tests -p test_mtp_recurrent.py -v
+        python3 -m unittest discover -s ${self}/tests -p test_bonsai27b_plan.py -v
         python3 ${self}/references/tokenizer_asset_tests.py -v
         python3 -m unittest discover -s ${self}/engines/qwen35/tests -p test_tuning.py -v
         python3 -m unittest discover -s ${self}/tests -p test_lab_dependencies.py -v

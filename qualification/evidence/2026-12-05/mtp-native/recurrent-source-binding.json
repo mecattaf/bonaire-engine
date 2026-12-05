@@ -1,0 +1,41 @@
+{
+  "sources": {
+    "common.h": "abdcf9c63e97450c83708b74845b172fad876f3db359791fdbfe1498559b78c1",
+    "spec.h": "760cf5114d71296289f90ea801823109c7040c59b85859f83bfbf0ad6485bfe2",
+    "prefill.h": "6e99e4a237126033bf993e3cb94e4c3db9ae0958949a28fa72857dc714ee15dd"
+  },
+  "functions": {
+    "common.h": [
+      "exp_",
+      "group_sum",
+      "group_max",
+      "hash32"
+    ],
+    "spec.h": [
+      "row_stats",
+      "row_p",
+      "uniform01",
+      "draw",
+      "draft_sample",
+      "spec_accept",
+      "conv_silu_rows_v",
+      "conv_commit",
+      "delta_rows_v"
+    ],
+    "prefill.h": [
+      "conv_silu_rows",
+      "delta_rows"
+    ]
+  },
+  "generated_sha256": "760035987b191bc141cc5577813ed4228511de969552c1a4a4ebf3d8ac9f9b31",
+  "transformations": [
+    "address-space annotations erased",
+    "workgroup local arrays shared static",
+    "GPU unroll hints erased",
+    "LID/GID supplied by CPU harness",
+    "rsq mapped to 1.0f/sqrtf(x)"
+  ],
+  "cpu_source_functional_only": true,
+  "gpu_executed": false,
+  "gpu_fast_math_equality_proven": false
+}

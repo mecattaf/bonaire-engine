@@ -1,5 +1,14 @@
 # From prepared Bonsai weights to an executable extension
 
+The Bonsai 2.5 / Qwen3.8-derived 27B target is active alongside Garlic 9B
+feature parity, including MTP. Its distinct 64-layer/851-tensor path now has
+actual PTQ/PQ full-vocabulary CPU I/O and source-bound capacity proofs.
+Complete 27B execution remains unimplemented; the current live GPU map does
+not fit full residency. The exact kernel's native TTM configuration provides
+a PTQ capacity hypothesis to test with an attended future boot before
+introducing a streaming runtime. See the
+[overnight findings](operations/overnight-mtp-27b-2026-12-05.md).
+
 The next executable graph should build on the 9B descriptor and its existing
 actual-weight layer fixtures. The 2B model is a useful parallel target because
 its state and KV allocations are smaller, but its tied head and Hadamard-v2

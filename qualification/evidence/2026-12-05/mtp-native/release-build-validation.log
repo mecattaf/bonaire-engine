@@ -1,0 +1,31 @@
+bonaire-offline-fixtures> Ran 3 tests in 0.003s
+bonaire-offline-fixtures> Ran 8 tests in 0.216s
+bonaire-engine-static-x86_64-unknown-linux-musl> [ 84%] Building C object engines/qwen35/CMakeFiles/qwen35_mtp_package_test.dir/tests/test_mtp_package.c.o
+bonaire-engine-static-x86_64-unknown-linux-musl> [ 93%] Linking C executable qwen35_mtp_package_test
+bonaire-engine-static-x86_64-unknown-linux-musl> [ 95%] Built target qwen35_mtp_package_test
+bonaire-offline-fixtures> Ran 3 tests in 0.026s
+bonaire-engine-static-x86_64-unknown-linux-musl>       Start  2: control_cli_admission_contract
+bonaire-engine-static-x86_64-unknown-linux-musl>       Start 12: qwen35_mtp_donor_schedule
+bonaire-engine-static-x86_64-unknown-linux-musl>       Start 17: qwen35_mtp_full_allocation
+bonaire-engine-static-x86_64-unknown-linux-musl>       Start 18: qwen35_mtp_acceptance_frontier
+bonaire-engine-static-x86_64-unknown-linux-musl> 11/21 Test #18: qwen35_mtp_acceptance_frontier ........   Passed    0.00 sec
+bonaire-engine-static-x86_64-unknown-linux-musl> 15/21 Test  #2: control_cli_admission_contract ........   Passed    0.06 sec
+bonaire-engine-static-x86_64-unknown-linux-musl> 17/21 Test #12: qwen35_mtp_donor_schedule .............   Passed    0.06 sec
+bonaire-offline-fixtures> Ran 3 tests in 0.275s
+bonaire-engine-static-x86_64-unknown-linux-musl> 21/21 Test #17: qwen35_mtp_full_allocation ............   Passed    0.85 sec
+bonaire-engine-static-x86_64-unknown-linux-musl> 100% tests passed, 0 tests failed out of 21
+bonaire-engine-static-x86_64-unknown-linux-musl>       Start 17: qwen35_mtp_full_allocation
+bonaire-engine-static-x86_64-unknown-linux-musl>       Start 12: qwen35_mtp_donor_schedule
+bonaire-engine-static-x86_64-unknown-linux-musl>       Start  2: control_cli_admission_contract
+bonaire-engine-static-x86_64-unknown-linux-musl>  7/21 Test #12: qwen35_mtp_donor_schedule .............   Passed    0.06 sec
+bonaire-engine-static-x86_64-unknown-linux-musl>       Start 18: qwen35_mtp_acceptance_frontier
+bonaire-engine-static-x86_64-unknown-linux-musl> 13/21 Test #18: qwen35_mtp_acceptance_frontier ........   Passed    0.00 sec
+bonaire-engine-static-x86_64-unknown-linux-musl> 17/21 Test  #2: control_cli_admission_contract ........   Passed    0.07 sec
+bonaire-offline-fixtures> Ran 8 tests in 0.724s
+bonaire-engine-static-x86_64-unknown-linux-musl> 21/21 Test #17: qwen35_mtp_full_allocation ............   Passed    0.85 sec
+bonaire-engine-static-x86_64-unknown-linux-musl> 100% tests passed, 0 tests failed out of 21
+bonaire-engine-static-x86_64-unknown-linux-musl> [ 77%] Built target qwen35_mtp_package_test
+bonaire-offline-fixtures> Ran 3 tests in 0.867s
+bonaire-offline-fixtures> Ran 10 tests in 0.267s
+bonaire-engine-static-x86_64-unknown-linux-musl> Ran 6 tests in 0.349s
+bonaire-engine-static-x86_64-unknown-linux-musl> Ran 3 tests in 0.054s

@@ -6,6 +6,8 @@ The final tools and audited bundles are installed on the live PS4 under
 `/var/lib/bonaire/candidates/qwen9b-20261204`. Its native `--help` and memory-only
 `plan` check passed after installation, without GPU allocation or submission.
 The final optional batched path still has host-only evidence.
+The later [MTP and 27B overnight build](overnight-mtp-27b-2026-12-05.md)
+is published separately and has not been installed or executed on the PS4.
 
 On 2026-12-04, a live original CUH-1003A running NixOS and amdgpu generated
 text through Bonaire using the exact Garlic Qwen3.5-9B Q4/Q3 control weights.
@@ -39,7 +41,8 @@ See [module source and provenance](../../device/ps4-telemetry/README.md).
 
 The runner's explicit `run-linux-trial --allow-linux-source-inputs` mode uses
 the source RoPE formula and donor-default SWAR choices. It leaves
-`bq_package_ready`'s Orbis-input requirements intact. Trial receipts report
+`bq_package_ready`'s Orbis-input requirements intact. The recorded December 4
+scalar trial receipts report
 `console_qualified:false`, `orbis_input_parity:false` and `mtp:false`.
 Pinned whole-file hashes, every resident BO's actual GPU checksum, live
 memory/thermal leases and fence ownership rules still apply. The loader

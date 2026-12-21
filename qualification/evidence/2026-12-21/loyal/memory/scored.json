@@ -1,0 +1,660 @@
+{
+  "scope": "Strix lab. One trusted batch, greedy. Synthetic admission. No PS4.",
+  "continuous": true,
+  "binary": "761049d499559069874f11d485806a3175d1fc19cc7c1e15501527c26de1d503",
+  "console_qualified": false,
+  "refusals": {
+    "different": {
+      "exit": 3,
+      "emitted": 0
+    },
+    "empty_suffix": {
+      "exit": 3,
+      "emitted": 0
+    },
+    "invalid": {
+      "exit": 3,
+      "emitted": 0
+    },
+    "hot_at_start": {
+      "exit": 40,
+      "emitted": 0
+    },
+    "hot_before_second": {
+      "exit": 40,
+      "emitted": 1
+    }
+  },
+  "directory_192": {
+    "console_qualified": false,
+    "slots": 2618,
+    "state_bytes": 66175712,
+    "load_ms": 3167.768,
+    "prefix_ms": 11602.946,
+    "prefix_expert_bytes": 5769366016,
+    "prefix": 192,
+    "expert_bytes": 17701115904,
+    "queries": [
+      {
+        "scores_sha256": "2000a7157fb273a29652025e7f73b244797fdd8e9c5ecc0d5ddd2aeb7becdff9",
+        "ids": [
+          38261,
+          248046
+        ],
+        "positions": 239,
+        "rank_sha256": "0799e7948f19724cbe03dc6fc82f3e31c7cdfe75ebfc6e2bd9b7b632ff79a9f5",
+        "prompt_ms": 2832.652,
+        "decode_ms": 216.287,
+        "prompt_bytes": 1090582016,
+        "decode_bytes": 32326144,
+        "peak_kib": 5052408
+      },
+      {
+        "scores_sha256": "55b36d1ee799bcabbffae958cf1e04ffffb0df572354f687a176ca8bd62bdef3",
+        "ids": [
+          3758,
+          337,
+          248046
+        ],
+        "positions": 237,
+        "rank_sha256": "d4172a838fab681e2d051281815c27d52ad8dfceab6e98b6dda9c833a629ee17",
+        "prompt_ms": 2520.868,
+        "decode_ms": 400.983,
+        "prompt_bytes": 865149696,
+        "decode_bytes": 64652288,
+        "peak_kib": 5052736
+      },
+      {
+        "scores_sha256": "06516cd4b9142da5f924bc02b3452f00a405efa9e0548c9f6713e50279784c08",
+        "ids": [
+          49,
+          617,
+          248046
+        ],
+        "positions": 237,
+        "rank_sha256": "6f4f24969c7d00d6ddd9739b61bcf8feb368c08e156e72cbc190cf9bedc61185",
+        "prompt_ms": 2352.41,
+        "decode_ms": 448.273,
+        "prompt_bytes": 871104512,
+        "decode_bytes": 71457792,
+        "peak_kib": 5052736
+      },
+      {
+        "scores_sha256": "ec3fbd6e653583c020409335f021fbfa03da42191a85b602e11db8cc7b199e7b",
+        "ids": [
+          27925,
+          379,
+          248046
+        ],
+        "positions": 240,
+        "rank_sha256": "5dc799ceba9214515ef3f4926bab284b81775ff51d69d9b53cb0bb0be19690d5",
+        "prompt_ms": 3990.911,
+        "decode_ms": 576.601,
+        "prompt_bytes": 1007214592,
+        "decode_bytes": 58697472,
+        "peak_kib": 5052736
+      },
+      {
+        "scores_sha256": "c02e3b8e8d68abd93546b713d99021f98ee50fdb42b5faf4ffe86dd365cb7184",
+        "ids": [
+          57590,
+          248046
+        ],
+        "positions": 240,
+        "rank_sha256": "80daa646c04c9333b984fe96e93c4e65a511a0c29bf27aea9e8763b511971352",
+        "prompt_ms": 4049.492,
+        "decode_ms": 306.721,
+        "prompt_bytes": 1011468032,
+        "decode_bytes": 39131648,
+        "peak_kib": 5052736
+      },
+      {
+        "scores_sha256": "938532fa0036efd9153dee5e27de7a2cc1cc69a28ce627f35944ce81865fbbe5",
+        "ids": [
+          68916,
+          248046
+        ],
+        "positions": 237,
+        "rank_sha256": "dddaa587363a51ab62ba374d046a3ef8f512d023849728607078d60f5727c68d",
+        "prompt_ms": 3689.917,
+        "decode_ms": 305.437,
+        "prompt_bytes": 871104512,
+        "decode_bytes": 26371328,
+        "peak_kib": 5052736
+      },
+      {
+        "scores_sha256": "8d2f637201f5dc2625b1e7292ea70adbaf132c24b95b368a0a27ab4c4454434d",
+        "ids": [
+          51076,
+          15560,
+          248046
+        ],
+        "positions": 237,
+        "rank_sha256": "3e0f1919356fb4e69244e44f5f8dbb725f3f974befead503a6c21a5a035622fb",
+        "prompt_ms": 3577.44,
+        "decode_ms": 568.084,
+        "prompt_bytes": 854090752,
+        "decode_bytes": 70607104,
+        "peak_kib": 5052736
+      },
+      {
+        "scores_sha256": "dd72092564ee377fac42c05ccf53c81ef7bb2501eebd4929eb9039eb9fac1d6e",
+        "ids": [
+          34,
+          24736,
+          248046
+        ],
+        "positions": 240,
+        "rank_sha256": "8fdea805c7336308fc01d99f21a9cd9b9aaccb0ece6c790c97f26e3c46298451",
+        "prompt_ms": 4051.209,
+        "decode_ms": 617.551,
+        "prompt_bytes": 1008915968,
+        "decode_bytes": 71457792,
+        "peak_kib": 5052736
+      },
+      {
+        "scores_sha256": "9b18138409931fa5b462b337e6a914c928ab262315af0e461437fb264f5dc522",
+        "ids": [
+          43,
+          7287,
+          248046
+        ],
+        "positions": 239,
+        "rank_sha256": "d8daf0ba4811c86abd0e249902211d85b42d207b82de94d9be0344625b60fa84",
+        "prompt_ms": 3869.214,
+        "decode_ms": 629.649,
+        "prompt_bytes": 998707712,
+        "decode_bytes": 67204352,
+        "peak_kib": 5052736
+      },
+      {
+        "scores_sha256": "57077d1e61b4b4d8d7226177f8fa40d3226b0c4aa6115e4bf892d7e112d80ed6",
+        "ids": [
+          91149,
+          248046
+        ],
+        "positions": 237,
+        "rank_sha256": "0511b494c9aec7dbf1df03e73569f668473da446e5a6ec6e6403c878e15f7750",
+        "prompt_ms": 3756.514,
+        "decode_ms": 305.273,
+        "prompt_bytes": 880462080,
+        "decode_bytes": 24669952,
+        "peak_kib": 5052736
+      },
+      {
+        "scores_sha256": "660c7b11ca72ef18e8e4d4c5155fac42b87493b09b3bb51d35724314d1dbddab",
+        "ids": [
+          43,
+          284,
+          5782,
+          248046
+        ],
+        "positions": 237,
+        "rank_sha256": "aaff1d842bdfe26257b677a2ecbde29ef1b1a8808c785e1e5b14fcf4e216c3d5",
+        "prompt_ms": 3543.042,
+        "decode_ms": 927.31,
+        "prompt_bytes": 818361856,
+        "decode_bytes": 95277056,
+        "peak_kib": 5052736
+      },
+      {
+        "scores_sha256": "31f00dde9234bfbc14d60ec22babfa5d94f86a8b5506a0965de9e6291496959e",
+        "ids": [
+          62160,
+          248046
+        ],
+        "positions": 240,
+        "rank_sha256": "82bd6bdb128da8dcbdee89d0f37f13a6a91eed3a5066a2ab8cc5dbe5a3d52e25",
+        "prompt_ms": 3851.209,
+        "decode_ms": 318.551,
+        "prompt_bytes": 1005513216,
+        "decode_bytes": 27222016,
+        "peak_kib": 5052736
+      }
+    ]
+  },
+  "directory_0": {
+    "console_qualified": false,
+    "slots": 2618,
+    "state_bytes": 66175712,
+    "load_ms": 5317.53,
+    "prefix_ms": 22.07,
+    "prefix_expert_bytes": 0,
+    "prefix": 0,
+    "expert_bytes": 63303096832,
+    "queries": [
+      {
+        "scores_sha256": "2000a7157fb273a29652025e7f73b244797fdd8e9c5ecc0d5ddd2aeb7becdff9",
+        "ids": [
+          38261,
+          248046
+        ],
+        "positions": 239,
+        "rank_sha256": "f3ae2614ec0522e11a9191e7835c068ec3d248e72446936ad81f8495edde789d",
+        "prompt_ms": 21123.758,
+        "decode_ms": 303.38,
+        "prompt_bytes": 6859948032,
+        "decode_bytes": 32326144,
+        "peak_kib": 5055112
+      },
+      {
+        "scores_sha256": "55b36d1ee799bcabbffae958cf1e04ffffb0df572354f687a176ca8bd62bdef3",
+        "ids": [
+          3758,
+          337,
+          248046
+        ],
+        "positions": 237,
+        "rank_sha256": "56ee1c6006cc8fb9a682f5c212ab842ab0bdb0cc7990e226b4efe43bedde5a49",
+        "prompt_ms": 19195.624,
+        "decode_ms": 620.181,
+        "prompt_bytes": 4984180992,
+        "decode_bytes": 67204352,
+        "peak_kib": 5055288
+      },
+      {
+        "scores_sha256": "06516cd4b9142da5f924bc02b3452f00a405efa9e0548c9f6713e50279784c08",
+        "ids": [
+          49,
+          617,
+          248046
+        ],
+        "positions": 237,
+        "rank_sha256": "e75d4a007122abc0cb7da9f22d7bcdc0cae51ba0a7806077eade829de99ecb3d",
+        "prompt_ms": 19298.98,
+        "decode_ms": 656.5,
+        "prompt_bytes": 5030968832,
+        "decode_bytes": 79113984,
+        "peak_kib": 5055288
+      },
+      {
+        "scores_sha256": "ec3fbd6e653583c020409335f021fbfa03da42191a85b602e11db8cc7b199e7b",
+        "ids": [
+          27925,
+          379,
+          248046
+        ],
+        "positions": 240,
+        "rank_sha256": "972dcf4ee2f9062c129d9fa74055438d17d0f6140b0834e4f42f90d6ab8a378a",
+        "prompt_ms": 19598.317,
+        "decode_ms": 629.146,
+        "prompt_bytes": 5142408960,
+        "decode_bytes": 62950912,
+        "peak_kib": 5055528
+      },
+      {
+        "scores_sha256": "c02e3b8e8d68abd93546b713d99021f98ee50fdb42b5faf4ffe86dd365cb7184",
+        "ids": [
+          57590,
+          248046
+        ],
+        "positions": 240,
+        "rank_sha256": "1454bb4a2729f354b29c9c22ca854e5b3cde88c81e3c8e46fc6a1543a079531a",
+        "prompt_ms": 13849.57,
+        "decode_ms": 224.57,
+        "prompt_bytes": 5150065152,
+        "decode_bytes": 38280960,
+        "peak_kib": 5056376
+      },
+      {
+        "scores_sha256": "938532fa0036efd9153dee5e27de7a2cc1cc69a28ce627f35944ce81865fbbe5",
+        "ids": [
+          68916,
+          248046
+        ],
+        "positions": 237,
+        "rank_sha256": "12c83c2b6e033afe51a5bdd01e8ef788f206977d3a21955092160aa357f481bd",
+        "prompt_ms": 12570.229,
+        "decode_ms": 197.697,
+        "prompt_bytes": 5007149568,
+        "decode_bytes": 29774080,
+        "peak_kib": 5056376
+      },
+      {
+        "scores_sha256": "8d2f637201f5dc2625b1e7292ea70adbaf132c24b95b368a0a27ab4c4454434d",
+        "ids": [
+          51076,
+          15560,
+          248046
+        ],
+        "positions": 237,
+        "rank_sha256": "a76123391e61540331e8b9503b02201e11139e4756fda13d616b6475d62e746b",
+        "prompt_ms": 12994.109,
+        "decode_ms": 398.427,
+        "prompt_bytes": 5044579840,
+        "decode_bytes": 68905728,
+        "peak_kib": 5056376
+      },
+      {
+        "scores_sha256": "dd72092564ee377fac42c05ccf53c81ef7bb2501eebd4929eb9039eb9fac1d6e",
+        "ids": [
+          34,
+          24736,
+          248046
+        ],
+        "positions": 240,
+        "rank_sha256": "7f13259254292258b98c2183d9780abd79ed3cfdda846f5c6ea34494d857666a",
+        "prompt_ms": 13689.779,
+        "decode_ms": 450.43,
+        "prompt_bytes": 5145811712,
+        "decode_bytes": 73159168,
+        "peak_kib": 5056380
+      },
+      {
+        "scores_sha256": "9b18138409931fa5b462b337e6a914c928ab262315af0e461437fb264f5dc522",
+        "ids": [
+          43,
+          7287,
+          248046
+        ],
+        "positions": 239,
+        "rank_sha256": "bd13b64a35adaeaa35279022615f3008e9ced617cb584ad2c8fc8daa5fd39522",
+        "prompt_ms": 13119.15,
+        "decode_ms": 498.947,
+        "prompt_bytes": 5115186944,
+        "decode_bytes": 69756416,
+        "peak_kib": 5056380
+      },
+      {
+        "scores_sha256": "57077d1e61b4b4d8d7226177f8fa40d3226b0c4aa6115e4bf892d7e112d80ed6",
+        "ids": [
+          91149,
+          248046
+        ],
+        "positions": 237,
+        "rank_sha256": "13c4309446fa5c05bf882b999997dcacb08827b95ff79b3560265a3eddf03992",
+        "prompt_ms": 13428.979,
+        "decode_ms": 217.12,
+        "prompt_bytes": 4995239936,
+        "decode_bytes": 24669952,
+        "peak_kib": 5056380
+      },
+      {
+        "scores_sha256": "660c7b11ca72ef18e8e4d4c5155fac42b87493b09b3bb51d35724314d1dbddab",
+        "ids": [
+          43,
+          284,
+          5782,
+          248046
+        ],
+        "positions": 237,
+        "rank_sha256": "807ab6024fff2aadf46a0d8c012e86a1e0ee8da7e48c63054d8a110ae006043b",
+        "prompt_ms": 12906.221,
+        "decode_ms": 651.478,
+        "prompt_bytes": 5015656448,
+        "decode_bytes": 93575680,
+        "peak_kib": 5056380
+      },
+      {
+        "scores_sha256": "31f00dde9234bfbc14d60ec22babfa5d94f86a8b5506a0965de9e6291496959e",
+        "ids": [
+          62160,
+          248046
+        ],
+        "positions": 240,
+        "rank_sha256": "8ee9645127445e00309fcc2e1f77780ac958497bee951312a1a908b7c084c040",
+        "prompt_ms": 13969.694,
+        "decode_ms": 202.643,
+        "prompt_bytes": 5143259648,
+        "decode_bytes": 28923392,
+        "peak_kib": 5056380
+      }
+    ]
+  },
+  "roles": {
+    "console_qualified": false,
+    "slots": 2618,
+    "state_bytes": 66175712,
+    "load_ms": 3445.701,
+    "prefix_ms": 9830.222,
+    "prefix_expert_bytes": 4941646592,
+    "prefix": 126,
+    "expert_bytes": 17542887936,
+    "queries": [
+      {
+        "scores_sha256": "4fbc8c8bc2c19e62574ee6a1e2c5ce51cd05e3d56be99cc0ff4b9f091e13bbf0",
+        "ids": [
+          550,
+          561,
+          3377,
+          440,
+          279,
+          3889,
+          271,
+          63,
+          9353,
+          63,
+          682,
+          874,
+          13854,
+          11988,
+          11,
+          874,
+          16000,
+          25343,
+          11,
+          321,
+          424,
+          47733,
+          14995,
+          883,
+          26946,
+          13,
+          20543,
+          369,
+          264,
+          68342,
+          2243,
+          13,
+          271,
+          71093,
+          66,
+          198,
+          1032,
+          361,
+          26593,
+          834,
+          29,
+          198,
+          1032,
+          361,
+          30401,
+          834,
+          29,
+          198,
+          1032
+        ],
+        "positions": 148,
+        "rank_sha256": "4c2d1c13ab9a5819663bd0f897c1074f6443d657d5ce54f458f787ad6a60db24",
+        "prompt_ms": 2350.321,
+        "decode_ms": 13199.11,
+        "prompt_bytes": 1105894400,
+        "decode_bytes": 2289201408,
+        "peak_kib": 5049748
+      },
+      {
+        "scores_sha256": "47882bef829dac701ba6a616f1c389364a4665b2a4e5c79bff170d498817d003",
+        "ids": [
+          550,
+          5339,
+          11,
+          279,
+          33633,
+          3070,
+          914,
+          944,
+          271,
+          12,
+          220,
+          16,
+          15,
+          17,
+          19,
+          15,
+          23985,
+          220,
+          23,
+          20,
+          15,
+          21,
+          23,
+          23,
+          283,
+          2972,
+          23,
+          11,
+          22,
+          16,
+          16,
+          11,
+          23,
+          21,
+          20,
+          11,
+          21,
+          15,
+          15,
+          5639,
+          211614,
+          220,
+          23,
+          13,
+          16,
+          18295,
+          332,
+          314,
+          4202
+        ],
+        "positions": 148,
+        "rank_sha256": "d8ccec6b8bd6ddf6386c4a556bcce91f30148bdb13cc9495b7f2250cc5442e86",
+        "prompt_ms": 1713.385,
+        "decode_ms": 11800.421,
+        "prompt_bytes": 906833408,
+        "decode_bytes": 2012727808,
+        "peak_kib": 5050020
+      },
+      {
+        "scores_sha256": "dd061320900c2b0432da7cb0ac96dc873538655ee9c0b35f9d48cdf317bd1b92",
+        "ids": [
+          2,
+          71946,
+          54087,
+          4274,
+          4744,
+          18887,
+          1892,
+          6424,
+          54087,
+          95081,
+          73802,
+          19537,
+          271,
+          550,
+          220,
+          15,
+          13,
+          561,
+          1558,
+          11,
+          2645,
+          639,
+          271,
+          71093,
+          198,
+          44616,
+          283,
+          220,
+          23,
+          20,
+          15,
+          21,
+          23,
+          23,
+          5639,
+          220,
+          318,
+          23,
+          18,
+          17,
+          28497,
+          33,
+          283,
+          220,
+          17,
+          15,
+          23,
+          23985,
+          220
+        ],
+        "positions": 149,
+        "rank_sha256": "5edcdd936b691fe4f04ce0cc201f1df658925823e3932eca5cb09c30f6eaa6fe",
+        "prompt_ms": 3136.822,
+        "decode_ms": 16071.788,
+        "prompt_bytes": 1146727424,
+        "decode_bytes": 2029741568,
+        "peak_kib": 5050020
+      },
+      {
+        "scores_sha256": "2c349c7f3e5ef163d5f2af413b24a38c385660c17b1fefa77d332794a249790d",
+        "ids": [
+          2,
+          6765,
+          286,
+          264,
+          22109,
+          4581,
+          27864,
+          6297,
+          271,
+          550,
+          220,
+          15,
+          13,
+          3437,
+          279,
+          1970,
+          10426,
+          586,
+          271,
+          760,
+          6396,
+          369,
+          264,
+          2972,
+          21343,
+          40252,
+          562,
+          11,
+          850,
+          20834,
+          290,
+          829,
+          327,
+          159034,
+          14095,
+          15448,
+          25,
+          271,
+          16,
+          13,
+          2972,
+          760,
+          999,
+          369,
+          264,
+          18054,
+          1898,
+          159029,
+          1510
+        ],
+        "positions": 151,
+        "rank_sha256": "04cc9da8b88c5e8774d59a5be6b40875e0865e0dc5b7c156cf94fe5ea7b32092",
+        "prompt_ms": 2271.554,
+        "decode_ms": 12770.713,
+        "prompt_bytes": 1142473984,
+        "decode_bytes": 1967641344,
+        "peak_kib": 5050544
+      }
+    ]
+  }
+}

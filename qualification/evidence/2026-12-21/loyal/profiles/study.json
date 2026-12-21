@@ -1,0 +1,729 @@
+{
+  "scope": "Trace replay. Same C task and checkpoint, held-out role, fixed 48 feedback positions. No shared prefix included in training. Each miss costs one logical file record. No speed, quality or hardware inference.",
+  "console_qualified": false,
+  "file_bytes": 850688,
+  "slots": 2618,
+  "feedback_positions": 48,
+  "prefix_excluded": 126,
+  "sha256": "2729886589843afdd21f115b82788a9a1ef3a5b3885934208104d93a49cae9c5",
+  "standard_serial_misses": 22127,
+  "cold": [
+    {
+      "held_out": "implement",
+      "trained_on": [
+        "review",
+        "test",
+        "design"
+      ],
+      "suffix_tokens": 22,
+      "grouped_requests": 17763,
+      "distinct": 4258,
+      "unseen_in_training": 483,
+      "cold_suffix": 2403,
+      "feedback": {
+        "lru": 2690,
+        "frequency": 2644,
+        "admit": 2555,
+        "seed_admit": 2535,
+        "feedback_seed_admit": 2526,
+        "shifted_seed_admit": 2567,
+        "seed": 2619,
+        "bias": 2738,
+        "feedback_bias": 2686,
+        "shifted": 2917
+      },
+      "oracle_including_suffix": 4258,
+      "static": {
+        "preload": 2618,
+        "used": 2025,
+        "already_resident_misses": 5462,
+        "paid_preload": 8080,
+        "on_demand": 7487
+      },
+      "oracle_static": {
+        "preload": 2618,
+        "used": 2618,
+        "already_resident_misses": 1794,
+        "paid_preload": 4412,
+        "on_demand": 4412
+      }
+    },
+    {
+      "held_out": "review",
+      "trained_on": [
+        "implement",
+        "test",
+        "design"
+      ],
+      "suffix_tokens": 22,
+      "grouped_requests": 17702,
+      "distinct": 4272,
+      "unseen_in_training": 433,
+      "cold_suffix": 2342,
+      "feedback": {
+        "lru": 2387,
+        "frequency": 2442,
+        "admit": 2345,
+        "seed_admit": 2316,
+        "feedback_seed_admit": 2309,
+        "shifted_seed_admit": 2351,
+        "seed": 2402,
+        "bias": 2551,
+        "feedback_bias": 2467,
+        "shifted": 2563
+      },
+      "oracle_including_suffix": 4272,
+      "static": {
+        "preload": 2618,
+        "used": 2199,
+        "already_resident_misses": 4825,
+        "paid_preload": 7443,
+        "on_demand": 7024
+      },
+      "oracle_static": {
+        "preload": 2618,
+        "used": 2618,
+        "already_resident_misses": 1654,
+        "paid_preload": 4272,
+        "on_demand": 4272
+      }
+    },
+    {
+      "held_out": "test",
+      "trained_on": [
+        "implement",
+        "review",
+        "design"
+      ],
+      "suffix_tokens": 23,
+      "grouped_requests": 17838,
+      "distinct": 4353,
+      "unseen_in_training": 299,
+      "cold_suffix": 2478,
+      "feedback": {
+        "lru": 2427,
+        "frequency": 2437,
+        "admit": 2352,
+        "seed_admit": 2306,
+        "feedback_seed_admit": 2301,
+        "shifted_seed_admit": 2344,
+        "seed": 2397,
+        "bias": 2430,
+        "feedback_bias": 2313,
+        "shifted": 2590
+      },
+      "oracle_including_suffix": 4353,
+      "static": {
+        "preload": 2618,
+        "used": 2288,
+        "already_resident_misses": 4001,
+        "paid_preload": 6619,
+        "on_demand": 6289
+      },
+      "oracle_static": {
+        "preload": 2618,
+        "used": 2618,
+        "already_resident_misses": 1815,
+        "paid_preload": 4433,
+        "on_demand": 4433
+      }
+    },
+    {
+      "held_out": "design",
+      "trained_on": [
+        "implement",
+        "review",
+        "test"
+      ],
+      "suffix_tokens": 25,
+      "grouped_requests": 17919,
+      "distinct": 4072,
+      "unseen_in_training": 305,
+      "cold_suffix": 2559,
+      "feedback": {
+        "lru": 2181,
+        "frequency": 2255,
+        "admit": 2073,
+        "seed_admit": 2041,
+        "feedback_seed_admit": 2037,
+        "shifted_seed_admit": 2078,
+        "seed": 2218,
+        "bias": 2230,
+        "feedback_bias": 2122,
+        "shifted": 2471
+      },
+      "oracle_including_suffix": 4072,
+      "static": {
+        "preload": 2618,
+        "used": 2044,
+        "already_resident_misses": 4421,
+        "paid_preload": 7039,
+        "on_demand": 6465
+      },
+      "oracle_static": {
+        "preload": 2618,
+        "used": 2618,
+        "already_resident_misses": 1454,
+        "paid_preload": 4072,
+        "on_demand": 4072
+      }
+    }
+  ],
+  "serial": {
+    "common_cost": 5809,
+    "orders": [
+      {
+        "order": [
+          "implement",
+          "review",
+          "test",
+          "design"
+        ],
+        "paid_before_last": 16966,
+        "suffix": 1343,
+        "feedback": {
+          "frequency": 2313,
+          "seed": 2269,
+          "admit": 2149,
+          "seed_admit": 2102,
+          "double_admit": 2153,
+          "last_seed_admit": 2084,
+          "shifted_seed_admit": 2149,
+          "feedback_seed_admit": 2103,
+          "bias": 2400,
+          "feedback_bias": 2301,
+          "shifted": 2670
+        }
+      },
+      {
+        "order": [
+          "implement",
+          "review",
+          "design",
+          "test"
+        ],
+        "paid_before_last": 17028,
+        "suffix": 1119,
+        "feedback": {
+          "frequency": 2234,
+          "seed": 2177,
+          "admit": 2171,
+          "seed_admit": 2136,
+          "double_admit": 2130,
+          "last_seed_admit": 2101,
+          "shifted_seed_admit": 2191,
+          "feedback_seed_admit": 2127,
+          "bias": 2196,
+          "feedback_bias": 2071,
+          "shifted": 2453
+        }
+      },
+      {
+        "order": [
+          "implement",
+          "test",
+          "review",
+          "design"
+        ],
+        "paid_before_last": 16682,
+        "suffix": 1431,
+        "feedback": {
+          "frequency": 2381,
+          "seed": 2339,
+          "admit": 2189,
+          "seed_admit": 2131,
+          "double_admit": 2205,
+          "last_seed_admit": 2181,
+          "shifted_seed_admit": 2191,
+          "feedback_seed_admit": 2134,
+          "bias": 2426,
+          "feedback_bias": 2349,
+          "shifted": 2734
+        }
+      },
+      {
+        "order": [
+          "implement",
+          "test",
+          "design",
+          "review"
+        ],
+        "paid_before_last": 16945,
+        "suffix": 1069,
+        "feedback": {
+          "frequency": 2213,
+          "seed": 2160,
+          "admit": 2135,
+          "seed_admit": 2091,
+          "double_admit": 2069,
+          "last_seed_admit": 2066,
+          "shifted_seed_admit": 2149,
+          "feedback_seed_admit": 2048,
+          "bias": 2302,
+          "feedback_bias": 2160,
+          "shifted": 2411
+        }
+      },
+      {
+        "order": [
+          "implement",
+          "design",
+          "review",
+          "test"
+        ],
+        "paid_before_last": 16432,
+        "suffix": 1355,
+        "feedback": {
+          "frequency": 2378,
+          "seed": 2284,
+          "admit": 2416,
+          "seed_admit": 2345,
+          "double_admit": 2458,
+          "last_seed_admit": 2434,
+          "shifted_seed_admit": 2434,
+          "feedback_seed_admit": 2327,
+          "bias": 2244,
+          "feedback_bias": 2107,
+          "shifted": 2573
+        }
+      },
+      {
+        "order": [
+          "implement",
+          "design",
+          "test",
+          "review"
+        ],
+        "paid_before_last": 16500,
+        "suffix": 1239,
+        "feedback": {
+          "frequency": 2148,
+          "seed": 2074,
+          "admit": 2108,
+          "seed_admit": 2053,
+          "double_admit": 2018,
+          "last_seed_admit": 2020,
+          "shifted_seed_admit": 2120,
+          "feedback_seed_admit": 1994,
+          "bias": 2211,
+          "feedback_bias": 2087,
+          "shifted": 2315
+        }
+      },
+      {
+        "order": [
+          "review",
+          "implement",
+          "test",
+          "design"
+        ],
+        "paid_before_last": 17116,
+        "suffix": 1344,
+        "feedback": {
+          "frequency": 2307,
+          "seed": 2265,
+          "admit": 2147,
+          "seed_admit": 2102,
+          "double_admit": 2152,
+          "last_seed_admit": 2085,
+          "shifted_seed_admit": 2151,
+          "feedback_seed_admit": 2103,
+          "bias": 2398,
+          "feedback_bias": 2307,
+          "shifted": 2661
+        }
+      },
+      {
+        "order": [
+          "review",
+          "implement",
+          "design",
+          "test"
+        ],
+        "paid_before_last": 17007,
+        "suffix": 1093,
+        "feedback": {
+          "frequency": 2236,
+          "seed": 2181,
+          "admit": 2173,
+          "seed_admit": 2136,
+          "double_admit": 2127,
+          "last_seed_admit": 2099,
+          "shifted_seed_admit": 2188,
+          "feedback_seed_admit": 2117,
+          "bias": 2226,
+          "feedback_bias": 2098,
+          "shifted": 2466
+        }
+      },
+      {
+        "order": [
+          "review",
+          "test",
+          "implement",
+          "design"
+        ],
+        "paid_before_last": 17271,
+        "suffix": 1204,
+        "feedback": {
+          "frequency": 2187,
+          "seed": 2138,
+          "admit": 2056,
+          "seed_admit": 1990,
+          "double_admit": 2036,
+          "last_seed_admit": 1976,
+          "shifted_seed_admit": 2061,
+          "feedback_seed_admit": 1976,
+          "bias": 2110,
+          "feedback_bias": 1990,
+          "shifted": 2584
+        }
+      },
+      {
+        "order": [
+          "review",
+          "test",
+          "design",
+          "implement"
+        ],
+        "paid_before_last": 17023,
+        "suffix": 1087,
+        "feedback": {
+          "frequency": 2394,
+          "seed": 2354,
+          "admit": 2321,
+          "seed_admit": 2287,
+          "double_admit": 2212,
+          "last_seed_admit": 2197,
+          "shifted_seed_admit": 2324,
+          "feedback_seed_admit": 2259,
+          "bias": 2504,
+          "feedback_bias": 2453,
+          "shifted": 2694
+        }
+      },
+      {
+        "order": [
+          "review",
+          "design",
+          "implement",
+          "test"
+        ],
+        "paid_before_last": 16918,
+        "suffix": 1123,
+        "feedback": {
+          "frequency": 2367,
+          "seed": 2300,
+          "admit": 2321,
+          "seed_admit": 2252,
+          "double_admit": 2317,
+          "last_seed_admit": 2276,
+          "shifted_seed_admit": 2308,
+          "feedback_seed_admit": 2230,
+          "bias": 2307,
+          "feedback_bias": 2194,
+          "shifted": 2654
+        }
+      },
+      {
+        "order": [
+          "review",
+          "design",
+          "test",
+          "implement"
+        ],
+        "paid_before_last": 16786,
+        "suffix": 1209,
+        "feedback": {
+          "frequency": 2689,
+          "seed": 2650,
+          "admit": 2585,
+          "seed_admit": 2518,
+          "double_admit": 2598,
+          "last_seed_admit": 2538,
+          "shifted_seed_admit": 2585,
+          "feedback_seed_admit": 2512,
+          "bias": 2932,
+          "feedback_bias": 2958,
+          "shifted": 3087
+        }
+      },
+      {
+        "order": [
+          "test",
+          "implement",
+          "review",
+          "design"
+        ],
+        "paid_before_last": 16970,
+        "suffix": 1421,
+        "feedback": {
+          "frequency": 2375,
+          "seed": 2343,
+          "admit": 2186,
+          "seed_admit": 2131,
+          "double_admit": 2205,
+          "last_seed_admit": 2178,
+          "shifted_seed_admit": 2188,
+          "feedback_seed_admit": 2133,
+          "bias": 2426,
+          "feedback_bias": 2350,
+          "shifted": 2730
+        }
+      },
+      {
+        "order": [
+          "test",
+          "implement",
+          "design",
+          "review"
+        ],
+        "paid_before_last": 16916,
+        "suffix": 1051,
+        "feedback": {
+          "frequency": 2209,
+          "seed": 2167,
+          "admit": 2139,
+          "seed_admit": 2091,
+          "double_admit": 2071,
+          "last_seed_admit": 2066,
+          "shifted_seed_admit": 2146,
+          "feedback_seed_admit": 2050,
+          "bias": 2326,
+          "feedback_bias": 2193,
+          "shifted": 2413
+        }
+      },
+      {
+        "order": [
+          "test",
+          "review",
+          "implement",
+          "design"
+        ],
+        "paid_before_last": 17026,
+        "suffix": 1202,
+        "feedback": {
+          "frequency": 2189,
+          "seed": 2143,
+          "admit": 2055,
+          "seed_admit": 1992,
+          "double_admit": 2038,
+          "last_seed_admit": 1976,
+          "shifted_seed_admit": 2060,
+          "feedback_seed_admit": 1977,
+          "bias": 2119,
+          "feedback_bias": 2002,
+          "shifted": 2586
+        }
+      },
+      {
+        "order": [
+          "test",
+          "review",
+          "design",
+          "implement"
+        ],
+        "paid_before_last": 16841,
+        "suffix": 1094,
+        "feedback": {
+          "frequency": 2392,
+          "seed": 2357,
+          "admit": 2321,
+          "seed_admit": 2290,
+          "double_admit": 2211,
+          "last_seed_admit": 2197,
+          "shifted_seed_admit": 2327,
+          "feedback_seed_admit": 2263,
+          "bias": 2518,
+          "feedback_bias": 2464,
+          "shifted": 2696
+        }
+      },
+      {
+        "order": [
+          "test",
+          "design",
+          "implement",
+          "review"
+        ],
+        "paid_before_last": 16772,
+        "suffix": 1068,
+        "feedback": {
+          "frequency": 2359,
+          "seed": 2283,
+          "admit": 2286,
+          "seed_admit": 2204,
+          "double_admit": 2258,
+          "last_seed_admit": 2179,
+          "shifted_seed_admit": 2277,
+          "feedback_seed_admit": 2157,
+          "bias": 2405,
+          "feedback_bias": 2282,
+          "shifted": 2563
+        }
+      },
+      {
+        "order": [
+          "test",
+          "design",
+          "review",
+          "implement"
+        ],
+        "paid_before_last": 16573,
+        "suffix": 1291,
+        "feedback": {
+          "frequency": 2709,
+          "seed": 2656,
+          "admit": 2599,
+          "seed_admit": 2528,
+          "double_admit": 2620,
+          "last_seed_admit": 2592,
+          "shifted_seed_admit": 2603,
+          "feedback_seed_admit": 2510,
+          "bias": 2917,
+          "feedback_bias": 2903,
+          "shifted": 3095
+        }
+      },
+      {
+        "order": [
+          "design",
+          "implement",
+          "review",
+          "test"
+        ],
+        "paid_before_last": 16478,
+        "suffix": 1349,
+        "feedback": {
+          "frequency": 2386,
+          "seed": 2285,
+          "admit": 2416,
+          "seed_admit": 2353,
+          "double_admit": 2465,
+          "last_seed_admit": 2438,
+          "shifted_seed_admit": 2437,
+          "feedback_seed_admit": 2330,
+          "bias": 2246,
+          "feedback_bias": 2107,
+          "shifted": 2573
+        }
+      },
+      {
+        "order": [
+          "design",
+          "implement",
+          "test",
+          "review"
+        ],
+        "paid_before_last": 16541,
+        "suffix": 1234,
+        "feedback": {
+          "frequency": 2154,
+          "seed": 2072,
+          "admit": 2109,
+          "seed_admit": 2051,
+          "double_admit": 2022,
+          "last_seed_admit": 2021,
+          "shifted_seed_admit": 2120,
+          "feedback_seed_admit": 1997,
+          "bias": 2211,
+          "feedback_bias": 2089,
+          "shifted": 2311
+        }
+      },
+      {
+        "order": [
+          "design",
+          "review",
+          "implement",
+          "test"
+        ],
+        "paid_before_last": 16862,
+        "suffix": 1128,
+        "feedback": {
+          "frequency": 2373,
+          "seed": 2301,
+          "admit": 2319,
+          "seed_admit": 2256,
+          "double_admit": 2321,
+          "last_seed_admit": 2281,
+          "shifted_seed_admit": 2312,
+          "feedback_seed_admit": 2234,
+          "bias": 2304,
+          "feedback_bias": 2190,
+          "shifted": 2664
+        }
+      },
+      {
+        "order": [
+          "design",
+          "review",
+          "test",
+          "implement"
+        ],
+        "paid_before_last": 16595,
+        "suffix": 1206,
+        "feedback": {
+          "frequency": 2696,
+          "seed": 2653,
+          "admit": 2587,
+          "seed_admit": 2520,
+          "double_admit": 2598,
+          "last_seed_admit": 2540,
+          "shifted_seed_admit": 2588,
+          "feedback_seed_admit": 2513,
+          "bias": 2935,
+          "feedback_bias": 2952,
+          "shifted": 3097
+        }
+      },
+      {
+        "order": [
+          "design",
+          "test",
+          "implement",
+          "review"
+        ],
+        "paid_before_last": 16827,
+        "suffix": 1079,
+        "feedback": {
+          "frequency": 2364,
+          "seed": 2273,
+          "admit": 2291,
+          "seed_admit": 2207,
+          "double_admit": 2261,
+          "last_seed_admit": 2181,
+          "shifted_seed_admit": 2277,
+          "feedback_seed_admit": 2156,
+          "bias": 2381,
+          "feedback_bias": 2258,
+          "shifted": 2557
+        }
+      },
+      {
+        "order": [
+          "design",
+          "test",
+          "review",
+          "implement"
+        ],
+        "paid_before_last": 16315,
+        "suffix": 1288,
+        "feedback": {
+          "frequency": 2709,
+          "seed": 2653,
+          "admit": 2602,
+          "seed_admit": 2529,
+          "double_admit": 2626,
+          "last_seed_admit": 2594,
+          "shifted_seed_admit": 2609,
+          "feedback_seed_admit": 2510,
+          "bias": 2923,
+          "feedback_bias": 2914,
+          "shifted": 3106
+        }
+      }
+    ]
+  }
+}

@@ -36,10 +36,30 @@ class ExpertCache {
 public:
     ExpertCache(int slots,int mode):limit(slots),protected_limit(mode==1?slots*3/4:0),admitting(mode==2),
         index(40*256),data(new uint8_t[size_t(slots)*LOYAL_SLOT_BYTES]) {}
+#ifdef PUPS_PROFILE_LAB
+    // At most 15 completed branches of 63 feedback positions each.
+    std::array<uint16_t,10240> prior{};
+    unsigned observed=0;
+    bool collecting=false;
+    void seed_feedback() {
+        require(admitting && !collecting,"cache profile phase");
+        if (!observed) return;
+        double half=std::min(32.,std::max(4.,1.5*limit/320.));
+        double denom=observed*(1.-std::pow(.5,1./half));
+        for (size_t i=0;i<prior.size();++i) scores[i]+=prior[i]/denom;
+    }
+#endif
     // Bound a cold scan to one layer's fair share. Use only observed
     // top-eight counts. Weak arrivals can run directly from verified
     // scratch instead of displacing useful slots. No speculative I/O.
     void prepare(int layer,const std::vector<int> &ids,bool prompt) {
+#ifdef PUPS_PROFILE_LAB
+        if (collecting) {
+            require(ids.size()==8 && admitting,"cache profile needs single-token feedback");
+            for (int id:ids) ++prior[layer*256+id];
+            if (layer==39) ++observed;
+        }
+#endif
         if (!admitting) return;
         if (!prompt) {
             // Transfer to one global LRU so decode traffic can use the

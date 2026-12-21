@@ -26,3 +26,13 @@ TEST_HOT=1 ./test-pups missing missing mock missing 1 && exit 1 || test "$?" = 4
 "$CXX" "${flags[@]}" -std=c++17 -static "$dir/test_runtime.cpp" governor.o \
     -pthread -lm -Wl,--wrap=bnr_monotonic_ns -o test-runtime
 ./test-runtime
+# Only the mock lab binary can evaluate multiple suffixes.
+"$CXX" "${flags[@]}" -std=c++17 -static -s "$dir/branches.cpp" "${objs[@]}" \
+    -pthread -lm -DPUPS_LAB test_inputs.o -Wl,--wrap=bnr_telemetry_read,--wrap=bnr_lease_read -o test-branches
+python3 "$src/tools/check_jaguar.py" test-branches --objdump "$OBJDUMP" --out branches-audit.json
+sha256sum test-branches
+"$CXX" "${flags[@]}" -std=c++17 -static -s "$dir/branches.cpp" "${objs[@]}" \
+    -pthread -lm -DPUPS_LAB -DPUPS_PROFILE_LAB test_inputs.o \
+    -Wl,--wrap=bnr_telemetry_read,--wrap=bnr_lease_read -o test-profile
+python3 "$src/tools/check_jaguar.py" test-profile --objdump "$OBJDUMP" --out profile-audit.json
+sha256sum test-profile

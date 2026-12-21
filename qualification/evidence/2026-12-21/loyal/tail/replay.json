@@ -1,0 +1,65 @@
+{
+  "scope": "Host-only synthetic projections and stub Model. Real BranchPoint and index.c. Visits all ten attention index states through position count 2056. No actual weights, KV values, logits or thermal admission.",
+  "console_qualified": false,
+  "flags": [
+    "-O3",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-math-errno",
+    "-ffp-contract=off"
+  ],
+  "results": {
+    "x86-64": [
+      {
+        "prefix": 2049,
+        "pending_rows": 1,
+        "matched_layer_steps": 70,
+        "stale_layers_diverging_at_2052": 10
+      },
+      {
+        "prefix": 2050,
+        "pending_rows": 2,
+        "matched_layer_steps": 60,
+        "stale_layers_diverging_at_2052": 10
+      },
+      {
+        "prefix": 2051,
+        "pending_rows": 3,
+        "matched_layer_steps": 50,
+        "stale_layers_diverging_at_2052": 10
+      }
+    ],
+    "btver2": [
+      {
+        "prefix": 2049,
+        "pending_rows": 1,
+        "matched_layer_steps": 70,
+        "stale_layers_diverging_at_2052": 10
+      },
+      {
+        "prefix": 2050,
+        "pending_rows": 2,
+        "matched_layer_steps": 60,
+        "stale_layers_diverging_at_2052": 10
+      },
+      {
+        "prefix": 2051,
+        "pending_rows": 3,
+        "matched_layer_steps": 50,
+        "stale_layers_diverging_at_2052": 10
+      }
+    ]
+  },
+  "versions": {
+    "gcc": "16.2.0",
+    "g++": "16.2.0"
+  },
+  "sha256": {
+    "engines/loyal/index.c": "fb461c8d90cee8c0050f3fb5e841e11dbc5accbc8794b7b29ad1ee10fdf71e95",
+    "tests/loyal_branch_tail.cpp": "8237d973be8d98ade8fc0beebed28b35293b8635163db8d7c8f080036b54b388",
+    "engines/loyal/index.h": "2ba479b758c231b62ed1816ac638ac951e597bd7ab461d0d34518a67163db74c",
+    "engines/loyal/storage/records.h": "8b5af9528bffc610c2c9f881c1c9448b064fc2b126370df5fc5ace6c143cd3ce",
+    "engines/loyal/pups/branch_point.h": "9305e71241bfcbcb5484b617630dd637cc56975a4a82f79ff3c6a4667a9be375"
+  }
+}

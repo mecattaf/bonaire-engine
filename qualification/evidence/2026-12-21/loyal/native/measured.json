@@ -1,0 +1,217 @@
+{
+  "scope": "Strix, Jaguar-targeted GCC16.2.0, synthetic telemetry, 2701 slots, 4 readers, 64-token chunks, unregulated host cache. Segmented used earlier serial cold loader and equivalent Engram decoding. Compare paired LRU and admission with identical runtime.",
+  "roles": {
+    "implement": {
+      "lru": {
+        "prompt": 148,
+        "decode": 48,
+        "load_ms": 2537.597,
+        "peak_kib": 5121528,
+        "prompt_ms": 15605.997,
+        "decode_ms": 16220.062,
+        "prompt_experts": 9753,
+        "decode_experts": 2595,
+        "engram_bytes": 12480512,
+        "blocked_ms": 11359.656,
+        "ranks_sha256": "844edf8fb98df60331377c7884b3d4df82f988f196d32f17de5cbe6c068bc676",
+        "logits_sha256": "27f93dded01c2321362d33bd56c6b26e0508056c82bfd54e5bcb778da28cebc2",
+        "top5_sha256": "79955d7c199eab33bd6e978fddf011de130dc5d358c7b61cf5c53ede5e9e70fb"
+      },
+      "admit": {
+        "prompt": 148,
+        "decode": 48,
+        "load_ms": 2505.537,
+        "peak_kib": 5119992,
+        "prompt_ms": 12073.577,
+        "decode_ms": 14883.899,
+        "prompt_experts": 6971,
+        "decode_experts": 2507,
+        "engram_bytes": 12480512,
+        "blocked_ms": 8528.761,
+        "ranks_sha256": "844edf8fb98df60331377c7884b3d4df82f988f196d32f17de5cbe6c068bc676",
+        "logits_sha256": "27f93dded01c2321362d33bd56c6b26e0508056c82bfd54e5bcb778da28cebc2",
+        "top5_sha256": "79955d7c199eab33bd6e978fddf011de130dc5d358c7b61cf5c53ede5e9e70fb"
+      },
+      "segmented": {
+        "prompt": 148,
+        "decode": 48,
+        "load_ms": 7327.697,
+        "peak_kib": 5120960,
+        "prompt_ms": 13466.713,
+        "decode_ms": 15304.424,
+        "prompt_experts": 9120,
+        "decode_experts": 2681,
+        "engram_bytes": 12480512,
+        "blocked_ms": 10075.187,
+        "ranks_sha256": "844edf8fb98df60331377c7884b3d4df82f988f196d32f17de5cbe6c068bc676",
+        "logits_sha256": "27f93dded01c2321362d33bd56c6b26e0508056c82bfd54e5bcb778da28cebc2",
+        "top5_sha256": "79955d7c199eab33bd6e978fddf011de130dc5d358c7b61cf5c53ede5e9e70fb"
+      }
+    },
+    "review": {
+      "lru": {
+        "prompt": 148,
+        "decode": 48,
+        "load_ms": 2656.407,
+        "peak_kib": 5121752,
+        "prompt_ms": 16062.583,
+        "decode_ms": 15137.636,
+        "prompt_experts": 9675,
+        "decode_experts": 2335,
+        "engram_bytes": 12480512,
+        "blocked_ms": 10343.967,
+        "ranks_sha256": "68b4b11a52e82436fb391e24949f1aa2967a3fc078ff0e0c87b8fb27f41c75bb",
+        "logits_sha256": "210f7b60856c26ea594772daaf6ea4fa5be4b163a22a52933550d8945752cd3b",
+        "top5_sha256": "a9c5c0bb13dd80776589f521a471bc513dd9e1ff40c53286c8c045128326706c"
+      },
+      "admit": {
+        "prompt": 148,
+        "decode": 48,
+        "load_ms": 2826.358,
+        "peak_kib": 5120448,
+        "prompt_ms": 12870.502,
+        "decode_ms": 15424.75,
+        "prompt_experts": 7060,
+        "decode_experts": 2331,
+        "engram_bytes": 12480512,
+        "blocked_ms": 8469.099,
+        "ranks_sha256": "68b4b11a52e82436fb391e24949f1aa2967a3fc078ff0e0c87b8fb27f41c75bb",
+        "logits_sha256": "210f7b60856c26ea594772daaf6ea4fa5be4b163a22a52933550d8945752cd3b",
+        "top5_sha256": "a9c5c0bb13dd80776589f521a471bc513dd9e1ff40c53286c8c045128326706c"
+      },
+      "segmented": {
+        "prompt": 148,
+        "decode": 48,
+        "load_ms": 7298.743,
+        "peak_kib": 5121200,
+        "prompt_ms": 13856.667,
+        "decode_ms": 14600.609,
+        "prompt_experts": 9238,
+        "decode_experts": 2406,
+        "engram_bytes": 12480512,
+        "blocked_ms": 9625.867,
+        "ranks_sha256": "68b4b11a52e82436fb391e24949f1aa2967a3fc078ff0e0c87b8fb27f41c75bb",
+        "logits_sha256": "210f7b60856c26ea594772daaf6ea4fa5be4b163a22a52933550d8945752cd3b",
+        "top5_sha256": "a9c5c0bb13dd80776589f521a471bc513dd9e1ff40c53286c8c045128326706c"
+      }
+    },
+    "test": {
+      "lru": {
+        "prompt": 149,
+        "decode": 48,
+        "load_ms": 2834.738,
+        "peak_kib": 5120960,
+        "prompt_ms": 16048.071,
+        "decode_ms": 16153.176,
+        "prompt_experts": 9852,
+        "decode_experts": 2315,
+        "engram_bytes": 12546048,
+        "blocked_ms": 9804.95,
+        "ranks_sha256": "e04bf644fec01bca7300d5888f84b37293ce49fad4b1d73833f0d4b97b23215d",
+        "logits_sha256": "2d4b1d959740615bcd509a1179c40e134538e40b06cc8deda07f2fb1c0606e4b",
+        "top5_sha256": "60b9f1dccfd5435fdf3758af1cac08aef2d380f2ef9a99ccf740d46a96da2549"
+      },
+      "admit": {
+        "prompt": 149,
+        "decode": 48,
+        "load_ms": 2668.245,
+        "peak_kib": 5120348,
+        "prompt_ms": 13212.347,
+        "decode_ms": 15748.105,
+        "prompt_experts": 7031,
+        "decode_experts": 2347,
+        "engram_bytes": 12546048,
+        "blocked_ms": 7931.228,
+        "ranks_sha256": "e04bf644fec01bca7300d5888f84b37293ce49fad4b1d73833f0d4b97b23215d",
+        "logits_sha256": "2d4b1d959740615bcd509a1179c40e134538e40b06cc8deda07f2fb1c0606e4b",
+        "top5_sha256": "60b9f1dccfd5435fdf3758af1cac08aef2d380f2ef9a99ccf740d46a96da2549"
+      },
+      "segmented": {
+        "prompt": 149,
+        "decode": 48,
+        "load_ms": 7349.056,
+        "peak_kib": 5120572,
+        "prompt_ms": 13418.178,
+        "decode_ms": 14654.248,
+        "prompt_experts": 9175,
+        "decode_experts": 2475,
+        "engram_bytes": 12546048,
+        "blocked_ms": 9488.251,
+        "ranks_sha256": "e04bf644fec01bca7300d5888f84b37293ce49fad4b1d73833f0d4b97b23215d",
+        "logits_sha256": "2d4b1d959740615bcd509a1179c40e134538e40b06cc8deda07f2fb1c0606e4b",
+        "top5_sha256": "60b9f1dccfd5435fdf3758af1cac08aef2d380f2ef9a99ccf740d46a96da2549"
+      }
+    },
+    "design": {
+      "lru": {
+        "prompt": 151,
+        "decode": 48,
+        "load_ms": 2596.132,
+        "peak_kib": 5120852,
+        "prompt_ms": 15326.176,
+        "decode_ms": 13770.948,
+        "prompt_experts": 9923,
+        "decode_experts": 2057,
+        "engram_bytes": 12677120,
+        "blocked_ms": 9489.637,
+        "ranks_sha256": "6f5102d003ded5d4142dd9263d5f0285fd01339a12b617687d1e1936501fa459",
+        "logits_sha256": "3a14c683cab42a4474fdcc3e5ff51588d3da438c0d3ec49c6d2cbae0a9ed2b3a",
+        "top5_sha256": "dcff5364b17c0adea83fae1d086e36edcb48da1b3174895c6f3689c16ade9f69"
+      },
+      "admit": {
+        "prompt": 151,
+        "decode": 48,
+        "load_ms": 2748.636,
+        "peak_kib": 5120708,
+        "prompt_ms": 12674.742,
+        "decode_ms": 14055.3,
+        "prompt_experts": 7106,
+        "decode_experts": 2095,
+        "engram_bytes": 12677120,
+        "blocked_ms": 7593.712,
+        "ranks_sha256": "6f5102d003ded5d4142dd9263d5f0285fd01339a12b617687d1e1936501fa459",
+        "logits_sha256": "3a14c683cab42a4474fdcc3e5ff51588d3da438c0d3ec49c6d2cbae0a9ed2b3a",
+        "top5_sha256": "dcff5364b17c0adea83fae1d086e36edcb48da1b3174895c6f3689c16ade9f69"
+      },
+      "segmented": {
+        "prompt": 151,
+        "decode": 48,
+        "load_ms": 7347.118,
+        "peak_kib": 5120664,
+        "prompt_ms": 14104.042,
+        "decode_ms": 15688.509,
+        "prompt_experts": 9215,
+        "decode_experts": 2339,
+        "engram_bytes": 12677120,
+        "blocked_ms": 9568.707,
+        "ranks_sha256": "6f5102d003ded5d4142dd9263d5f0285fd01339a12b617687d1e1936501fa459",
+        "logits_sha256": "3a14c683cab42a4474fdcc3e5ff51588d3da438c0d3ec49c6d2cbae0a9ed2b3a",
+        "top5_sha256": "dcff5364b17c0adea83fae1d086e36edcb48da1b3174895c6f3689c16ade9f69"
+      }
+    }
+  },
+  "totals": {
+    "lru": {
+      "prompt_experts": 39203,
+      "decode_experts": 9302,
+      "prompt_ms": 63042.827,
+      "decode_ms": 61281.822,
+      "blocked_ms": 40998.21
+    },
+    "admit": {
+      "prompt_experts": 28168,
+      "decode_experts": 9280,
+      "prompt_ms": 50831.168,
+      "decode_ms": 60112.054,
+      "blocked_ms": 32522.8
+    },
+    "segmented": {
+      "prompt_experts": 36748,
+      "decode_experts": 9901,
+      "prompt_ms": 54845.6,
+      "decode_ms": 60247.79,
+      "blocked_ms": 38758.012
+    }
+  },
+  "console_qualified": false
+}

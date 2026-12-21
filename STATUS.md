@@ -1,6 +1,14 @@
 # Implementation frontier
 
-## 21 December 2026 — single-console Loyal 6GB first
+## 21 December 2026 — guarded Pack of Pups trial
+
+[Native results and reproduction](docs/PUPS-NATIVE.md) cover CPU generation,
+the Linux storage trial, 16K recall on Strix and the Bonaire executor.
+The [new fork audit](docs/PUPS-FORK-AUDIT.md) includes native cache checks.
+Start with one original PS4 using existing NAS storage and Linux.
+No Pups console result, live cost profile or admission provider exists.
+
+## 21 December 2026 — dense Loyal 6GB
 
 [Dense 27B results](docs/LOYAL.md#original-loyal-6gb-on-one-machine) include
 repeatable CPU generation, native vocabulary decoding, three dense gfx704 kernels
@@ -8,7 +16,7 @@ and a host memory replay of the exact 6.16 GB GGUF. The Strix lab used
 real weights across every TQ1_0 shape. The full Bonaire graph and console
 measurements are open. Control admission and thermal limits are unchanged.
 
-## 21 December 2026 — Loyal Pack of Pups
+## Earlier routing baseline — Loyal Pack of Pups
 
 [Cache, routed kernels and short-prompt traces](docs/LOYAL.md) cover the
 pinned Qwen4 MoE checkpoint. Six kernels build for gfx704. A sibling

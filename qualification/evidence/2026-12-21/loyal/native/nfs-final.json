@@ -1,0 +1,70 @@
+{
+  "scope": "Strix lab via existing NAS NFS4.2, 1 MiB reads, uncontrolled server and client cache and host load, synthetic telemetry, 2701 slots, depth 4. 54 prompt positions, 7 feedback positions. Hash includes positions, top5, printed logits, byte counts and input reads.",
+  "order": "posix aio buffered buffered aio posix",
+  "posix": "POSIX direct for expert bank and Engram",
+  "aio": "AIO overlap direct for expert bank and POSIX random for Engram",
+  "buffered": "POSIX random for both",
+  "runs": {
+    "final-aio-0": {
+      "prompt": 11532.474,
+      "load": 2295.78,
+      "decode_ms": 1374.833,
+      "blocked_ms": 10149.949,
+      "major_faults": 0,
+      "input_reads": 21,
+      "trace_sha": "88fccb3cc177261f4704f89e27ebf9b3b97624a7284c582a114e3d38e24f0345",
+      "routes_sha": "98633d8e785f67967e72b13ebfad8e3ad0a9011a413b14d070360c1ec978c011"
+    },
+    "final-aio-1": {
+      "prompt": 11532.466,
+      "load": 2295.197,
+      "decode_ms": 1429.721,
+      "blocked_ms": 10089.227,
+      "major_faults": 0,
+      "input_reads": 21,
+      "trace_sha": "88fccb3cc177261f4704f89e27ebf9b3b97624a7284c582a114e3d38e24f0345",
+      "routes_sha": "98633d8e785f67967e72b13ebfad8e3ad0a9011a413b14d070360c1ec978c011"
+    },
+    "final-buffered-0": {
+      "prompt": 2962.307,
+      "load": 2297.345,
+      "decode_ms": 906.296,
+      "blocked_ms": 1253.362,
+      "major_faults": 0,
+      "input_reads": 21,
+      "trace_sha": "88fccb3cc177261f4704f89e27ebf9b3b97624a7284c582a114e3d38e24f0345",
+      "routes_sha": "98633d8e785f67967e72b13ebfad8e3ad0a9011a413b14d070360c1ec978c011"
+    },
+    "final-buffered-1": {
+      "prompt": 2954.162,
+      "load": 2310.442,
+      "decode_ms": 877.115,
+      "blocked_ms": 1164.983,
+      "major_faults": 0,
+      "input_reads": 21,
+      "trace_sha": "88fccb3cc177261f4704f89e27ebf9b3b97624a7284c582a114e3d38e24f0345",
+      "routes_sha": "98633d8e785f67967e72b13ebfad8e3ad0a9011a413b14d070360c1ec978c011"
+    },
+    "final-posix-0": {
+      "prompt": 13487.068,
+      "load": 2308.165,
+      "decode_ms": 1542.482,
+      "blocked_ms": 12301.248,
+      "major_faults": 0,
+      "input_reads": 21,
+      "trace_sha": "88fccb3cc177261f4704f89e27ebf9b3b97624a7284c582a114e3d38e24f0345",
+      "routes_sha": "98633d8e785f67967e72b13ebfad8e3ad0a9011a413b14d070360c1ec978c011"
+    },
+    "final-posix-1": {
+      "prompt": 12434.684,
+      "load": 2586.787,
+      "decode_ms": 1479.117,
+      "blocked_ms": 10955.446,
+      "major_faults": 0,
+      "input_reads": 21,
+      "trace_sha": "88fccb3cc177261f4704f89e27ebf9b3b97624a7284c582a114e3d38e24f0345",
+      "routes_sha": "98633d8e785f67967e72b13ebfad8e3ad0a9011a413b14d070360c1ec978c011"
+    }
+  },
+  "console_qualified": false
+}

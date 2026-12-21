@@ -2,7 +2,7 @@
 
 The [guarded Jaguar CPU trial](../engines/loyal/jaguar/README.md) covers the original and same-size CHiPS checkpoints. The [native scheduler](../engines/loyal/STAGE.md) checked 2,000 operations during [real CHiPS replay](../qualification/evidence/2026-12-21/loyal/chips-stage.json). The [Q3_K GPU output head](../kernels/loyal-head/README.md) matched the ordered top ten for both on Strix. Full GPU integration remains open.
 
-**Start with the dense Loyal 6GB 27B on one original PS4.** It fits the physical memory estimate with local staging. The model generated text on Strix using the publisher's CPU reference. PS4 inference remains unverified. Pack of Pups exceeds a single machine's RAM and the measured prompt traffic makes a network-backed expert cache unattractive.
+**[Pack of Pups on the existing Linux and NAS setup](PUPS-NATIVE.md)** is the current single-console experiment. It streams the experts and Engram. Loyal 6GB is a separate dense 27B control. Neither has a PS4 inference result.
 
 ## What fits
 
@@ -76,7 +76,7 @@ The C replay used the real bank on Strix with 256 slots and zero host cache. It 
 
 A gfx1151 sibling on Strix ran the six-stage routed branch with eight real layer-zero experts, external inputs and supplied route weights. [Final normalized MSE](../kernels/loyal/lab/receipt.json) was 5.94e-14 against the packed FP64 formula. [CPU emulation](../references/loyal_kernel/strix-cpu.json) across four shards and five trit phases found at most 4.15e-7 relative L2 error against the FP32 weight-side reference and 0.001756 against donor-style BF16 export. Moving H512 onto activations changes rounding. The [fused alternative](../kernels/loyal-fused/lab/receipt.json) also differs at FP32 rounding precision. Preserve the controls until full-model comparisons are available.
 
-For a runnable Linux graph, connect the dense, Engram, attention, recurrence and routing operations to device bindings. Implement the long-context indexer and verify all stages against an independent donor. Before any slot reuse, retire GPU readers, verify the next payload and establish visibility. Check the actual map, storage misses, prompt and generated-token traces, temperature and governor admission on an attended console. The prior 4K trial stopped at 85 °C. No PS4 execution took place in this study. [Garlic and fork findings](GARLIC-UPDATE.md) cover further candidates.
+The [executor](PUPS-EXECUTOR.md) now connects the text graph and long-context indexer. Verify all stages against an independent donor and establish device qualification. Before any slot reuse, retire GPU readers, verify the next payload and establish visibility. Check the actual map, storage misses, prompt and generated-token traces, temperature and governor admission on an attended console. The prior 4K trial stopped at 85 °C. No PS4 execution took place in this study. [Garlic and fork findings](GARLIC-UPDATE.md) cover further candidates.
 
 ## Reproduction on compute
 

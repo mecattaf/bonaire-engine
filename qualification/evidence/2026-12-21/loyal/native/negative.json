@@ -1,0 +1,38 @@
+{
+  "no_lease": {
+    "exit": 40,
+    "message": "refused: need a fresh level-0 lease, cold sensors, 80 C target and free memory"
+  },
+  "hot_initial": {
+    "exit": 40,
+    "message": "refused: need a fresh level-0 lease, cold sensors, 80 C target and free memory"
+  },
+  "unknown_option": {
+    "exit": 3,
+    "message": "stopped: invalid trial option"
+  },
+  "too_many_steps": {
+    "exit": 3,
+    "message": "stopped: invalid run limit"
+  },
+  "midrun_hot": {
+    "exit": 40,
+    "message": "stopped: admission withdrawn"
+  },
+  "short": {
+    "exit": 3,
+    "message": "stopped: invalid prompt length"
+  },
+  "invalid": {
+    "exit": 3,
+    "message": "stopped: invalid token"
+  },
+  "context": {
+    "exit": 3,
+    "message": "stopped: invalid prompt length"
+  },
+  "corrupt_input": {
+    "exit": 3,
+    "message": "stopped: input row or checksum"
+  }
+}

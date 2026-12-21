@@ -1,0 +1,247 @@
+// SPDX-License-Identifier: GPL-3.0-only
+#pragma once
+#include "weights.h"
+#include "simd/project.h"
+#include <list>
+
+// Host-only. One cache slot owns a complete verified expert. Observe the
+// multiplicity of each batched request before admitting it. Keep up to 75%
+// for reused slots. The remaining queue absorbs single-use prompt traffic.
+class ExpertCache {
+    struct Entry {
+        int slot=-1;
+        bool hot=false;
+        std::list<int>::iterator it;
+    };
+    int limit, protected_limit, used=0;
+    std::list<int> recent, hot;
+    std::vector<int> free_slots;
+    std::array<double,10240> scores{};
+    std::array<bool,10240> keep{};
+    bool admitting;
+    std::vector<Entry> index;
+    std::unique_ptr<uint8_t[]> data;
+
+    void touch(int key,bool reused) {
+        Entry &e=index[key];
+        auto &src=e.hot?hot:recent;
+        e.hot|=reused && protected_limit;
+        auto &dst=e.hot?hot:recent;
+        dst.splice(dst.end(),src,e.it);
+        if (int(hot.size())>protected_limit) {
+            index[hot.front()].hot=false;
+            recent.splice(recent.end(),hot,hot.begin());
+        }
+    }
+public:
+    ExpertCache(int slots,int mode):limit(slots),protected_limit(mode==1?slots*3/4:0),admitting(mode==2),
+        index(40*256),data(new uint8_t[size_t(slots)*LOYAL_SLOT_BYTES]) {}
+    // Bound a cold scan to one layer's fair share. Use only observed
+    // top-eight counts. Weak arrivals can run directly from verified
+    // scratch instead of displacing useful slots. No speculative I/O.
+    void prepare(int layer,const std::vector<int> &ids,bool prompt) {
+        if (!admitting) return;
+        if (!prompt) {
+            // Transfer to one global LRU so decode traffic can use the
+            // entire budget. Populate from least to most valuable.
+            for (int k=0;k<10240;k++) if (index[k].slot>=0) recent.push_back(k);
+            recent.sort([&](int a,int b){return scores[a]<scores[b];});
+            for (auto it=recent.begin();it!=recent.end();++it) index[*it].it=it;
+            admitting=false;
+            return;
+        }
+        int first=layer*256, count=ids.size()/8;
+        double half=std::min(32.,std::max(4.,1.5*limit/320.));
+        double decay=std::pow(.5,1./half);
+        std::vector<int> eligible;
+        for (int k=first;k<first+256;k++) {
+            scores[k]*=std::pow(decay,count);
+            keep[k]=index[k].slot>=0;
+        }
+        for (int t=0;t<count;t++) {
+            double weight=std::pow(decay,count-1-t);
+            for (int j=0;j<8;j++) {
+                int k=first+ids[t*8+j];
+                scores[k]+=weight;
+                keep[k]=true;
+            }
+        }
+        for (int k=first;k<first+256;k++) if (keep[k]) eligible.push_back(k);
+        std::stable_sort(eligible.begin(),eligible.end(),[&](int a,int b){return scores[a]>scores[b];});
+        int cap=limit/40+(layer<limit%40);
+        for (int i=cap;i<int(eligible.size());i++) keep[eligible[i]]=false;
+    }
+    void retire(int layer) {
+        if (!admitting) return;
+        for (int k=layer*256;k<layer*256+256;k++) if (!keep[k] && index[k].slot>=0) {
+            free_slots.push_back(index[k].slot);
+            index[k].slot=-1;
+        }
+    }
+    const uint8_t *find(int key) {
+        Entry &e=index[key];
+        if (e.slot<0) return nullptr;
+        if (!admitting) touch(key,true);
+        return data.get()+size_t(e.slot)*LOYAL_SLOT_BYTES;
+    }
+    const uint8_t *put(int key,int count,const uint8_t *verified) {
+        Entry &e=index[key];
+        require(e.slot<0,"duplicate slot");
+        if (admitting && !keep[key]) return verified;
+        if (!free_slots.empty()) {
+            e.slot=free_slots.back();
+            free_slots.pop_back();
+        } else if (used==limit) {
+            require(!admitting && !recent.empty(),"cache admission overflow");
+            Entry &victim=index[recent.front()];
+            e.slot=victim.slot;
+            victim.slot=-1;
+            recent.pop_front();
+        } else e.slot=used++;
+        uint8_t *dst=data.get()+size_t(e.slot)*LOYAL_SLOT_BYTES;
+        memcpy(dst,verified,LOYAL_SLOT_BYTES);
+        if (admitting) return dst;
+        recent.push_back(key);
+        e.it=std::prev(recent.end());
+        e.hot=false;
+        touch(key,count>1);
+        return dst;
+    }
+};
+
+struct Experts {
+    Workers &pool;
+    Storage storage;
+    ExpertCache cache;
+    Bytes lut,signs512,signs2048;
+    uint8_t parts[5][512]{};
+    Bytes scratch[2];
+#ifndef PUPS_LEGACY_IO
+    FetchLane lane;
+#endif
+    uint64_t hits=0, unique=0, exposed=0;
+
+    Experts(Workers &p,const string &dir,int slots,int policy,int depth,loyal_io_mode mode,
+            loyal_io_backend backend):
+        pool(p),storage(p.gate,dir,false,depth,mode,backend),cache(slots,policy),
+        lut(verified(p.gate,dir+"/steps.f32",5184,
+            "1d72f89d78fc7a0899c9bc90fbc276cd28bb0478f761641f866eea76db6e25a2")),
+        signs512(verified(p.gate,dir+"/signs-512.f32",2048,
+            "da1e1126b36ce3d9b5cace27bf0e2e229cc2b2636020d848fb7176f75988a0ca")),
+        signs2048(verified(p.gate,dir+"/signs-2048.f32",8192,
+            "654accd4e5a95f8fedbf82e1acad39645d867e2ffdbbeb492ad79bd12d4ebc0d")) {
+        for (int j=0,pow=1;j<5;j++,pow*=3) for (int b=0;b<243;b++) {
+            parts[j][b]=b/pow%81;
+            parts[j][256+b]=b*(243/pow)%81;
+        }
+        for (auto &s:scratch) s.resize(8*LOYAL_SLOT_BYTES);
+    }
+
+    struct Group {
+        int key;
+        const uint8_t *base;
+        const std::vector<int> *uses;
+    };
+    void evaluate(const Group *groups,int ng,const Row &rot,Row &out) {
+        if (!ng) return;
+        int offset[9]{};
+        for (int j=0;j<ng;j++) offset[j+1]=offset[j]+groups[j].uses->size();
+        Row middle(offset[ng]*1024);
+        auto multiply=[&](auto width) {
+            constexpr bool down=decltype(width)::value==512;
+            constexpr int rows=down?2048:1024;
+            int tile=ng==1?32:128;
+            pool.run(ng*rows,tile,[&](int a,int b) {
+                int g=a/rows;
+                const Group &group=groups[g];
+                const float *src[B]; float *dst[B];
+                int n=group.uses->size();
+                for (int i=0;i<n;++i) {
+                    int idx=(*group.uses)[i];
+                    float *buf=middle.data()+(offset[g]+i)*1024;
+                    src[i]=down?buf:rot.data()+(idx/8)*D;
+                    dst[i]=down?out.data()+idx*D:buf;
+                }
+                pups_simd::project<decltype(width)::value>(group.base,group.key,a-g*rows,b-g*rows,
+                                                            src,dst,n,parts,(const float*)lut.data());
+            });
+        };
+        multiply(std::integral_constant<int,2048>{});
+        pool.run(offset[ng],1,[&](int a,int b) {
+            for (int i=a;i<b;++i) {
+                auto *x=middle.data()+i*1024;
+                for (int j=0;j<512;j++) x[j]=silu(x[j])*x[512+j];
+                rotate(x,512,(const float*)signs512.data());
+            }
+        });
+        multiply(std::integral_constant<int,512>{});
+    }
+
+    template<class Shared>
+    Row run(int layer,Row &x,const std::vector<int> &ids,const Row &prob,bool prompt,Shared shared) {
+        int n=x.size()/D;
+        std::array<std::vector<int>,256> by_id;
+        for (int i=0;i<8*n;i++) by_id[ids[i]].push_back(i);
+        cache.prepare(layer,ids,prompt);
+        Group ready[256];
+        uint32_t missing[256];
+        int nr=0,nm=0;
+        for (int id=0;id<256;id++) if (!by_id[id].empty()) {
+            int k=layer*256+id;
+            if (const auto *ptr=cache.find(k)) ready[nr++]={k,ptr,&by_id[id]};
+            else missing[nm++]=k;
+        }
+        hits+=nr;
+        unique+=nr+nm;
+        // Submit only real misses. Hit pointers stay valid through their
+        // final multiply. Never evict or admit a slot while it is in use.
+#ifdef PUPS_LEGACY_IO
+        std::future<void> inflight;
+#else
+        FetchLane::Scope scope{lane};
+#endif
+        auto submit=[&](int i,int dest) {
+            if (i>=nm) return;
+            auto fn=[&,i,dest]{
+                storage.read(missing+i,std::min(nm-i,8),scratch[dest].data());
+            };
+#ifdef PUPS_LEGACY_IO
+            inflight=std::async(std::launch::async,fn);
+#else
+            lane.submit(fn);
+#endif
+        };
+        submit(0,0);
+        Row result=shared();
+        for (int t=0;t<n;t++) rotate(x.data()+t*D,D,(const float*)signs2048.data());
+        Row out(n*8*D);
+        for (int i=0;i<nr;i+=8) evaluate(ready+i,std::min(8,nr-i),x,out);
+        cache.retire(layer);
+        for (int i=0,buf=0;i<nm;i+=8,buf^=1) {
+            uint64_t before=bnr_monotonic_ns();
+#ifdef PUPS_LEGACY_IO
+            inflight.get();
+#else
+            lane.finish();
+#endif
+            exposed+=bnr_monotonic_ns()-before;
+            pool.gate.check();
+            submit(i+8,buf^1);
+            Group batch[8];
+            int count=std::min(nm-i,8);
+            for (int j=0;j<count;++j) {
+                int key=missing[i+j];
+                auto &group=by_id[key%256];
+                auto *ptr=cache.put(key,group.size(),scratch[buf].data()+j*LOYAL_SLOT_BYTES);
+                batch[j]={key,ptr,&group};
+            }
+            evaluate(batch,count,x,out);
+        }
+        for (int t=0;t<n;t++) for (int j=0;j<D;j++) {
+            float sum=0;
+            for (int k=t*8;k<t*8+8;k++) sum+=prob[k]*out[k*D+j];
+            result[t*D+j]+=sum;
+        }
+        return result;
+    }
+};

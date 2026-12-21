@@ -1,0 +1,211 @@
+{
+  "slots": 5400,
+  "roles": {
+    "implement": {
+      "prompt": 148,
+      "decode": 48,
+      "policies": {
+        "lru": {
+          "prompt_misses": 5740,
+          "decode_misses": 1160,
+          "mean_decode_MB": 20.55829333333333
+        },
+        "scan": {
+          "prompt_misses": 5790,
+          "decode_misses": 1106,
+          "mean_decode_MB": 19.60126933333333
+        },
+        "segmented": {
+          "prompt_misses": 5740,
+          "decode_misses": 1076,
+          "mean_decode_MB": 19.069589333333333
+        },
+        "frequency": {
+          "prompt_misses": 5851,
+          "decode_misses": 1179,
+          "mean_decode_MB": 20.895024
+        },
+        "rank": {
+          "prompt_misses": 5852,
+          "decode_misses": 1225,
+          "mean_decode_MB": 21.71026666666667
+        },
+        "global": {
+          "prompt_misses": 5740,
+          "decode_misses": 1090,
+          "mean_decode_MB": 19.317706666666666
+        },
+        "global-decay": {
+          "prompt_misses": 5740,
+          "decode_misses": 1076,
+          "mean_decode_MB": 19.069589333333333
+        },
+        "hybrid": {
+          "prompt_misses": 5851,
+          "decode_misses": 1185,
+          "mean_decode_MB": 21.00136
+        },
+        "admit": {
+          "prompt_misses": 5851,
+          "decode_misses": 1105,
+          "mean_decode_MB": 19.583546666666667
+        }
+      }
+    },
+    "review": {
+      "prompt": 148,
+      "decode": 48,
+      "policies": {
+        "lru": {
+          "prompt_misses": 5876,
+          "decode_misses": 1006,
+          "mean_decode_MB": 17.829002666666668
+        },
+        "scan": {
+          "prompt_misses": 5937,
+          "decode_misses": 1049,
+          "mean_decode_MB": 18.59107733333333
+        },
+        "segmented": {
+          "prompt_misses": 5876,
+          "decode_misses": 996,
+          "mean_decode_MB": 17.651776
+        },
+        "frequency": {
+          "prompt_misses": 5980,
+          "decode_misses": 1104,
+          "mean_decode_MB": 19.565824
+        },
+        "rank": {
+          "prompt_misses": 5992,
+          "decode_misses": 1116,
+          "mean_decode_MB": 19.778496
+        },
+        "global": {
+          "prompt_misses": 5876,
+          "decode_misses": 1007,
+          "mean_decode_MB": 17.84672533333333
+        },
+        "global-decay": {
+          "prompt_misses": 5876,
+          "decode_misses": 995,
+          "mean_decode_MB": 17.63405333333333
+        },
+        "hybrid": {
+          "prompt_misses": 5980,
+          "decode_misses": 1106,
+          "mean_decode_MB": 19.60126933333333
+        },
+        "admit": {
+          "prompt_misses": 5980,
+          "decode_misses": 1005,
+          "mean_decode_MB": 17.81128
+        }
+      }
+    },
+    "test": {
+      "prompt": 149,
+      "decode": 48,
+      "policies": {
+        "lru": {
+          "prompt_misses": 5770,
+          "decode_misses": 991,
+          "mean_decode_MB": 17.563162666666667
+        },
+        "scan": {
+          "prompt_misses": 5822,
+          "decode_misses": 958,
+          "mean_decode_MB": 16.97831466666667
+        },
+        "segmented": {
+          "prompt_misses": 5770,
+          "decode_misses": 913,
+          "mean_decode_MB": 16.180794666666667
+        },
+        "frequency": {
+          "prompt_misses": 5884,
+          "decode_misses": 1066,
+          "mean_decode_MB": 18.892362666666667
+        },
+        "rank": {
+          "prompt_misses": 5895,
+          "decode_misses": 1087,
+          "mean_decode_MB": 19.264538666666667
+        },
+        "global": {
+          "prompt_misses": 5770,
+          "decode_misses": 896,
+          "mean_decode_MB": 15.879509333333335
+        },
+        "global-decay": {
+          "prompt_misses": 5770,
+          "decode_misses": 907,
+          "mean_decode_MB": 16.074458666666665
+        },
+        "hybrid": {
+          "prompt_misses": 5884,
+          "decode_misses": 1068,
+          "mean_decode_MB": 18.927808
+        },
+        "admit": {
+          "prompt_misses": 5884,
+          "decode_misses": 945,
+          "mean_decode_MB": 16.74792
+        }
+      }
+    },
+    "design": {
+      "prompt": 151,
+      "decode": 48,
+      "policies": {
+        "lru": {
+          "prompt_misses": 5815,
+          "decode_misses": 994,
+          "mean_decode_MB": 17.616330666666666
+        },
+        "scan": {
+          "prompt_misses": 5873,
+          "decode_misses": 893,
+          "mean_decode_MB": 15.826341333333334
+        },
+        "segmented": {
+          "prompt_misses": 5815,
+          "decode_misses": 932,
+          "mean_decode_MB": 16.517525333333335
+        },
+        "frequency": {
+          "prompt_misses": 5933,
+          "decode_misses": 1036,
+          "mean_decode_MB": 18.36068266666667
+        },
+        "rank": {
+          "prompt_misses": 5945,
+          "decode_misses": 1047,
+          "mean_decode_MB": 18.555632
+        },
+        "global": {
+          "prompt_misses": 5815,
+          "decode_misses": 980,
+          "mean_decode_MB": 17.368213333333333
+        },
+        "global-decay": {
+          "prompt_misses": 5815,
+          "decode_misses": 937,
+          "mean_decode_MB": 16.606138666666666
+        },
+        "hybrid": {
+          "prompt_misses": 5933,
+          "decode_misses": 1034,
+          "mean_decode_MB": 18.325237333333334
+        },
+        "admit": {
+          "prompt_misses": 5933,
+          "decode_misses": 959,
+          "mean_decode_MB": 16.996037333333334
+        }
+      }
+    }
+  },
+  "console_qualified": false,
+  "scope": "Host-only trace replay. Frequency and rank divide the slot budget evenly by layer. Does not estimate elapsed time or two-tier transfers."
+}

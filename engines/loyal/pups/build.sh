@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-only
+# From an empty compute-side build directory. Use a musl Jaguar toolchain.
+set -euo pipefail
+dir=$(cd "$(dirname "$0")" && pwd)
+src=$(cd "$dir/../../.." && pwd)
+: "${CC:?musl gcc}" "${CXX:?musl g++}" "${OBJDUMP:?binutils objdump}"
+python3 "$dir/layout.py" "${1:?verified Loyal v2 source directory}" >layout.inc
+flags=(-O3 -march=btver2 -mtune=btver2 -mno-avx2 -mno-fma -mno-bmi2
+       -fno-strict-aliasing -ffp-contract=off -fno-math-errno -Wall -Wextra -Werror
+       -I. -I"$src" -I"$src/common" -I"$src/engines/loyal")
+objs=()
+for item in governor/governor common/hash engines/loyal/{bank,readers,index,storage/storage,storage/records,cold/cold}; do
+    obj="${item##*/}.o"
+    "$CC" "${flags[@]}" -std=gnu11 -c "$src/$item.c" -o "$obj"
+    objs+=("$obj")
+done
+link=("${flags[@]}" -std=c++17 -static -s "$dir/trial.cpp" "${objs[@]}" -pthread -lm)
+"$CXX" "${link[@]}" -o pups-trial
+python3 "$src/tools/check_jaguar.py" pups-trial --objdump "$OBJDUMP" --out pups-audit.json
+sha256sum pups-trial
+"$CC" "${flags[@]}" -std=gnu11 -c "$src/engines/loyal/jaguar/test_inputs.c" -o test_inputs.o
+"$CXX" "${link[@]}" -DPUPS_LAB test_inputs.o -Wl,--wrap=bnr_telemetry_read,--wrap=bnr_lease_read -o test-pups
+./pups-trial missing missing missing missing 1 && exit 1 || test "$?" = 40
+TEST_HOT=1 ./test-pups missing missing mock missing 1 && exit 1 || test "$?" = 40
+"$CXX" "${flags[@]}" -std=c++17 -static "$dir/test_runtime.cpp" governor.o \
+    -pthread -lm -Wl,--wrap=bnr_monotonic_ns -o test-runtime
+./test-runtime

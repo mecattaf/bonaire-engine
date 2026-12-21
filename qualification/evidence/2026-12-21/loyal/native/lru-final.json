@@ -1,0 +1,81 @@
+{
+  "scope": "Strix synthetic telemetry, original v2 weights. First prompt prediction and 48 further greedy positions per role. No cache flush. All 256 ranks per layer and printed top-five scores and IDs match the pre-SIMD LRU baseline.",
+  "console_qualified": false,
+  "roles": {
+    "implement": {
+      "prompt": 148,
+      "decode": 48,
+      "load_ms": 2482.741,
+      "prompt_ms": 9443.324,
+      "decode_ms": 7962.63,
+      "prompt_experts": 9753,
+      "decode_experts": 2595,
+      "input_reads": 115,
+      "peak_kib": 5059156,
+      "engram_bytes": 11440128,
+      "blocked_ms": 7005.176,
+      "ranks_sha256": "844edf8fb98df60331377c7884b3d4df82f988f196d32f17de5cbe6c068bc676",
+      "logits_sha256": "27f93dded01c2321362d33bd56c6b26e0508056c82bfd54e5bcb778da28cebc2",
+      "top5_sha256": "79955d7c199eab33bd6e978fddf011de130dc5d358c7b61cf5c53ede5e9e70fb"
+    },
+    "review": {
+      "prompt": 148,
+      "decode": 48,
+      "load_ms": 2320.336,
+      "prompt_ms": 9185.549,
+      "decode_ms": 7480.85,
+      "prompt_experts": 9675,
+      "decode_experts": 2335,
+      "input_reads": 103,
+      "peak_kib": 5058260,
+      "engram_bytes": 11436032,
+      "blocked_ms": 6507.423,
+      "ranks_sha256": "68b4b11a52e82436fb391e24949f1aa2967a3fc078ff0e0c87b8fb27f41c75bb",
+      "logits_sha256": "210f7b60856c26ea594772daaf6ea4fa5be4b163a22a52933550d8945752cd3b",
+      "top5_sha256": "a9c5c0bb13dd80776589f521a471bc513dd9e1ff40c53286c8c045128326706c"
+    },
+    "test": {
+      "prompt": 149,
+      "decode": 48,
+      "load_ms": 2313.247,
+      "prompt_ms": 9280.386,
+      "decode_ms": 7444.951,
+      "prompt_experts": 9852,
+      "decode_experts": 2315,
+      "input_reads": 114,
+      "peak_kib": 5059796,
+      "engram_bytes": 11603968,
+      "blocked_ms": 6556.2,
+      "ranks_sha256": "e04bf644fec01bca7300d5888f84b37293ce49fad4b1d73833f0d4b97b23215d",
+      "logits_sha256": "2d4b1d959740615bcd509a1179c40e134538e40b06cc8deda07f2fb1c0606e4b",
+      "top5_sha256": "60b9f1dccfd5435fdf3758af1cac08aef2d380f2ef9a99ccf740d46a96da2549"
+    },
+    "design": {
+      "prompt": 151,
+      "decode": 48,
+      "load_ms": 2309.805,
+      "prompt_ms": 9415.68,
+      "decode_ms": 7286.014,
+      "prompt_experts": 9923,
+      "decode_experts": 2057,
+      "input_reads": 118,
+      "peak_kib": 5059136,
+      "engram_bytes": 12156928,
+      "blocked_ms": 6467.156,
+      "ranks_sha256": "6f5102d003ded5d4142dd9263d5f0285fd01339a12b617687d1e1936501fa459",
+      "logits_sha256": "3a14c683cab42a4474fdcc3e5ff51588d3da438c0d3ec49c6d2cbae0a9ed2b3a",
+      "top5_sha256": "dcff5364b17c0adea83fae1d086e36edcb48da1b3174895c6f3689c16ade9f69"
+    }
+  },
+  "totals": {
+    "prompt": 596,
+    "decode": 192,
+    "prompt_ms": 37324.939,
+    "decode_ms": 30174.445,
+    "prompt_experts": 39203,
+    "decode_experts": 9302,
+    "input_reads": 450,
+    "engram_bytes": 46637056,
+    "blocked_ms": 26535.955
+  }
+}

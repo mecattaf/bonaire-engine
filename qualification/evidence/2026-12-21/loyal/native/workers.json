@@ -1,0 +1,72 @@
+{
+  "scope": "Strix lab. Jaguar static musl, six compute lanes, depth 4 POSIX random, 2701 slots, synthetic telemetry, warm local files. Other lab jobs active. No PS4 timing.",
+  "console_qualified": false,
+  "order": "legacy futex io threads threads io futex legacy",
+  "legacy": "condition variables and async batches",
+  "io": "futex compute and async batches",
+  "threads": "condition variables and persistent reader",
+  "futex": "futex compute and persistent reader",
+  "prompt": 54,
+  "decode": 19,
+  "routes": 2920,
+  "ordered_routes_sha256": "b392d54c8c73b62968e59c0c6afdb5548b2da402314efa7f721230d6d63b9473",
+  "all_routes_top5_printed_logits_and_byte_counts_identical": true,
+  "runs": {
+    "legacy": [
+      {
+        "prompt_ms": 4678.824,
+        "decode_ms": 4283.664,
+        "median_step_ms": 225.237,
+        "peak_kib": 5105516
+      },
+      {
+        "prompt_ms": 4130.978,
+        "decode_ms": 4069.623,
+        "median_step_ms": 213.452,
+        "peak_kib": 5103988
+      }
+    ],
+    "futex": [
+      {
+        "prompt_ms": 4053.231,
+        "decode_ms": 3493.012,
+        "median_step_ms": 176.3,
+        "peak_kib": 5103992
+      },
+      {
+        "prompt_ms": 3452.909,
+        "decode_ms": 3310.496,
+        "median_step_ms": 167.38,
+        "peak_kib": 5103816
+      }
+    ],
+    "io": [
+      {
+        "prompt_ms": 4606.883,
+        "decode_ms": 4365.344,
+        "median_step_ms": 224.135,
+        "peak_kib": 5104840
+      },
+      {
+        "prompt_ms": 4617.526,
+        "decode_ms": 4082.238,
+        "median_step_ms": 210.924,
+        "peak_kib": 5104284
+      }
+    ],
+    "threads": [
+      {
+        "prompt_ms": 3688.905,
+        "decode_ms": 3597.287,
+        "median_step_ms": 183.731,
+        "peak_kib": 5104112
+      },
+      {
+        "prompt_ms": 4070.756,
+        "decode_ms": 3659.019,
+        "median_step_ms": 192.796,
+        "peak_kib": 5105064
+      }
+    ]
+  }
+}

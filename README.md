@@ -10,12 +10,12 @@ Orbis. The [extension catalogue](docs/EXTENSIONS.md) follows Gufo's pinned
 source, component and contribution contracts while retaining Bonaire's own
 constrained runtime. Gufo and FastFlowLM are references, not required hosts.
 
-[Loyal 6GB on one original PS4](docs/LOYAL.md#original-loyal-6gb-on-one-machine)
-is the priority. Strix ran the original 27B CPU reference and verified
-the dense kernel samples and weight placement.
-
-[Loyal Pack of Pups](docs/LOYAL.md) has a verified expert cache, six offline
-gfx704 kernels and two CPU routing traces. PS4 execution remains open.
+[Pack of Pups on one original PS4](docs/PUPS-NATIVE.md) now has a guarded
+CPU trial, a native GPU schedule and a 16K recall result on Strix.
+[The fork audit](docs/PUPS-FORK-AUDIT.md) covers 61 Garlic descendants,
+DarkGarlic and Vampyre. PS4 execution is unverified. The
+[dense Loyal 6GB 27B](docs/LOYAL.md#original-loyal-6gb-on-one-machine)
+is a separate single-console candidate.
 
 The first package is the unchanged Garlic Qwen3.5-9B control. Published-precision Ternary-Bonsai-2-9B, Ornith-1.5-9B and Bonsai 2.5 27B follow in gate order. Every model runs whole on one console.
 

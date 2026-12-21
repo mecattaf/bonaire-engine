@@ -1,0 +1,2555 @@
+{
+  "scope": "Identical Loyal IDs, alternative offsets and sizes only. No quantization. Warm Linux memfd pread and SHA-256 on synthetic bytes. No PS4 inference.",
+  "loyal": "0fd0bfd5114e9bb85a1423a2908c6eac22ccdc66",
+  "qwen": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+  "native_file_and_byte_offsets": [
+    [
+      1,
+      1936
+    ],
+    [
+      1,
+      320009104
+    ],
+    [
+      1,
+      1280030608
+    ],
+    [
+      1,
+      1600037776
+    ],
+    [
+      1,
+      1920044944
+    ],
+    [
+      1,
+      2240052112
+    ],
+    [
+      1,
+      2560059280
+    ],
+    [
+      1,
+      2880066448
+    ],
+    [
+      1,
+      3200073616
+    ],
+    [
+      1,
+      3520080784
+    ],
+    [
+      1,
+      640016272
+    ],
+    [
+      1,
+      960023440
+    ],
+    [
+      2,
+      1952
+    ],
+    [
+      2,
+      320009120
+    ],
+    [
+      2,
+      640016288
+    ],
+    [
+      2,
+      960023456
+    ],
+    [
+      2,
+      1280030624
+    ],
+    [
+      2,
+      1600037792
+    ],
+    [
+      2,
+      1920044960
+    ],
+    [
+      2,
+      2240052128
+    ],
+    [
+      2,
+      2560059296
+    ],
+    [
+      2,
+      2880066464
+    ],
+    [
+      2,
+      3200073632
+    ],
+    [
+      2,
+      3520080800
+    ],
+    [
+      3,
+      1952
+    ],
+    [
+      3,
+      320009120
+    ],
+    [
+      3,
+      640016288
+    ],
+    [
+      3,
+      960023456
+    ],
+    [
+      3,
+      1280030624
+    ],
+    [
+      3,
+      1600037792
+    ],
+    [
+      3,
+      1920044960
+    ],
+    [
+      3,
+      2240052128
+    ],
+    [
+      3,
+      2560059296
+    ],
+    [
+      3,
+      2880066464
+    ],
+    [
+      3,
+      3200073632
+    ],
+    [
+      3,
+      3520080800
+    ],
+    [
+      4,
+      1952
+    ],
+    [
+      4,
+      320009120
+    ],
+    [
+      4,
+      640016288
+    ],
+    [
+      4,
+      960023456
+    ],
+    [
+      4,
+      1280030624
+    ],
+    [
+      4,
+      1600037792
+    ],
+    [
+      4,
+      1920044960
+    ],
+    [
+      4,
+      2240052128
+    ],
+    [
+      4,
+      2560059296
+    ],
+    [
+      4,
+      2880066464
+    ],
+    [
+      4,
+      3200073632
+    ],
+    [
+      4,
+      3520080800
+    ],
+    [
+      5,
+      1952
+    ],
+    [
+      5,
+      320009120
+    ],
+    [
+      5,
+      640016288
+    ],
+    [
+      5,
+      960023456
+    ],
+    [
+      5,
+      1280030624
+    ],
+    [
+      5,
+      1600037792
+    ],
+    [
+      5,
+      1920044960
+    ],
+    [
+      5,
+      2240052128
+    ],
+    [
+      5,
+      2560059296
+    ],
+    [
+      5,
+      2880066464
+    ],
+    [
+      5,
+      3200073632
+    ],
+    [
+      5,
+      3520080800
+    ],
+    [
+      6,
+      1952
+    ],
+    [
+      6,
+      320009120
+    ],
+    [
+      6,
+      640016288
+    ],
+    [
+      6,
+      960023456
+    ],
+    [
+      6,
+      1280030624
+    ],
+    [
+      6,
+      1600037792
+    ],
+    [
+      6,
+      1920044960
+    ],
+    [
+      6,
+      2240052128
+    ],
+    [
+      6,
+      2560059296
+    ],
+    [
+      6,
+      2880066464
+    ],
+    [
+      6,
+      3200073632
+    ],
+    [
+      6,
+      3520080800
+    ],
+    [
+      7,
+      1952
+    ],
+    [
+      7,
+      320009120
+    ],
+    [
+      7,
+      640016288
+    ],
+    [
+      7,
+      960023456
+    ],
+    [
+      7,
+      1280030624
+    ],
+    [
+      7,
+      1600037792
+    ],
+    [
+      7,
+      1920044960
+    ],
+    [
+      7,
+      2240052128
+    ],
+    [
+      7,
+      2560059296
+    ],
+    [
+      7,
+      2880066464
+    ],
+    [
+      7,
+      3200073632
+    ],
+    [
+      7,
+      3520080800
+    ],
+    [
+      8,
+      1952
+    ],
+    [
+      8,
+      320009120
+    ],
+    [
+      8,
+      640016288
+    ],
+    [
+      8,
+      960023456
+    ],
+    [
+      8,
+      1280030624
+    ],
+    [
+      8,
+      1600037792
+    ],
+    [
+      8,
+      1920044960
+    ],
+    [
+      8,
+      2240052128
+    ],
+    [
+      8,
+      2560059296
+    ],
+    [
+      8,
+      2880066464
+    ],
+    [
+      8,
+      3200073632
+    ],
+    [
+      8,
+      3520080800
+    ],
+    [
+      9,
+      2560059304
+    ],
+    [
+      9,
+      2880066472
+    ],
+    [
+      9,
+      3200073640
+    ],
+    [
+      9,
+      3520080808
+    ],
+    [
+      9,
+      1960
+    ],
+    [
+      9,
+      320009128
+    ],
+    [
+      9,
+      640016296
+    ],
+    [
+      9,
+      960023464
+    ],
+    [
+      9,
+      1280030632
+    ],
+    [
+      9,
+      1600037800
+    ],
+    [
+      9,
+      1920044968
+    ],
+    [
+      9,
+      2240052136
+    ],
+    [
+      10,
+      1960
+    ],
+    [
+      10,
+      320009128
+    ],
+    [
+      10,
+      640016296
+    ],
+    [
+      10,
+      960023464
+    ],
+    [
+      10,
+      1280030632
+    ],
+    [
+      10,
+      1600037800
+    ],
+    [
+      10,
+      1920044968
+    ],
+    [
+      10,
+      2240052136
+    ],
+    [
+      10,
+      2560059304
+    ],
+    [
+      10,
+      2880066472
+    ],
+    [
+      10,
+      3200073640
+    ],
+    [
+      10,
+      3520080808
+    ],
+    [
+      11,
+      1077955056
+    ],
+    [
+      11,
+      1397962224
+    ],
+    [
+      11,
+      1717969392
+    ],
+    [
+      11,
+      2037976560
+    ],
+    [
+      11,
+      2357983728
+    ],
+    [
+      11,
+      2677990896
+    ],
+    [
+      11,
+      2997998064
+    ],
+    [
+      11,
+      3318005232
+    ]
+  ],
+  "fixed_row_cache_budget": 296960,
+  "checked_prepared_pages": 5356,
+  "layouts": {
+    "loyal_raw": {
+      "packet_bytes": 32,
+      "payload_per_token": 441.6,
+      "table_bytes": 4416098944,
+      "fixed_sets": 2048,
+      "fixed_cache_bytes": 296960,
+      "fixed_rows": 8192,
+      "dense_sets": 2048,
+      "dense_rows": 8192,
+      "dense_cache_bytes": 296960,
+      "same_rows_bytes": 296960,
+      "no_cache": {
+        "phases": {
+          "prompt": {
+            "requests": 18298,
+            "distinct_per_role": 17532,
+            "miss_rows": 9184,
+            "extra_page_spans": 9188,
+            "distinct_union": 5792
+          },
+          "feedback": {
+            "requests": 6145,
+            "distinct_per_role": 5980,
+            "miss_rows": 3072,
+            "extra_page_spans": 3073,
+            "distinct_union": 5552
+          }
+        },
+        "roles": {
+          "implement": {
+            "prompt": 4543,
+            "feedback": 1536,
+            "distinct": 5537
+          },
+          "review": {
+            "prompt": 4542,
+            "feedback": 1537,
+            "distinct": 5527
+          },
+          "test": {
+            "prompt": 4574,
+            "feedback": 1536,
+            "distinct": 5605
+          },
+          "design": {
+            "prompt": 4639,
+            "feedback": 1536,
+            "distinct": 5876
+          }
+        },
+        "requests": 24443,
+        "bytes": 100118528,
+        "distinct_union": 10549,
+        "distinct_per_role": 22545
+      },
+      "same_rows": {
+        "phases": {
+          "prompt": {
+            "requests": 17602,
+            "distinct_per_role": 17532,
+            "miss_rows": 8832,
+            "extra_page_spans": 8836,
+            "distinct_union": 5792
+          },
+          "feedback": {
+            "requests": 5117,
+            "distinct_per_role": 5103,
+            "miss_rows": 2558,
+            "extra_page_spans": 2559,
+            "distinct_union": 4881
+          }
+        },
+        "roles": {
+          "implement": {
+            "prompt": 4369,
+            "feedback": 1204,
+            "distinct": 5537
+          },
+          "review": {
+            "prompt": 4368,
+            "feedback": 1203,
+            "distinct": 5527
+          },
+          "test": {
+            "prompt": 4400,
+            "feedback": 1252,
+            "distinct": 5605
+          },
+          "design": {
+            "prompt": 4465,
+            "feedback": 1458,
+            "distinct": 5876
+          }
+        },
+        "requests": 22719,
+        "bytes": 93057024,
+        "distinct_union": 10549,
+        "distinct_per_role": 22545
+      },
+      "fixed_bytes": {
+        "phases": {
+          "prompt": {
+            "requests": 17602,
+            "distinct_per_role": 17532,
+            "miss_rows": 8832,
+            "extra_page_spans": 8836,
+            "distinct_union": 5792
+          },
+          "feedback": {
+            "requests": 5117,
+            "distinct_per_role": 5103,
+            "miss_rows": 2558,
+            "extra_page_spans": 2559,
+            "distinct_union": 4881
+          }
+        },
+        "roles": {
+          "implement": {
+            "prompt": 4369,
+            "feedback": 1204,
+            "distinct": 5537
+          },
+          "review": {
+            "prompt": 4368,
+            "feedback": 1203,
+            "distinct": 5527
+          },
+          "test": {
+            "prompt": 4400,
+            "feedback": 1252,
+            "distinct": 5605
+          },
+          "design": {
+            "prompt": 4465,
+            "feedback": 1458,
+            "distinct": 5876
+          }
+        },
+        "requests": 22719,
+        "bytes": 93057024,
+        "distinct_union": 10549,
+        "distinct_per_role": 22545
+      },
+      "dense_bytes": {
+        "phases": {
+          "prompt": {
+            "requests": 17602,
+            "distinct_per_role": 17532,
+            "miss_rows": 8832,
+            "extra_page_spans": 8836,
+            "distinct_union": 5792
+          },
+          "feedback": {
+            "requests": 5117,
+            "distinct_per_role": 5103,
+            "miss_rows": 2558,
+            "extra_page_spans": 2559,
+            "distinct_union": 4881
+          }
+        },
+        "roles": {
+          "implement": {
+            "prompt": 4369,
+            "feedback": 1204,
+            "distinct": 5537
+          },
+          "review": {
+            "prompt": 4368,
+            "feedback": 1203,
+            "distinct": 5527
+          },
+          "test": {
+            "prompt": 4400,
+            "feedback": 1252,
+            "distinct": 5605
+          },
+          "design": {
+            "prompt": 4465,
+            "feedback": 1458,
+            "distinct": 5876
+          }
+        },
+        "requests": 22719,
+        "bytes": 93057024,
+        "distinct_union": 10549,
+        "distinct_per_role": 22545
+      }
+    },
+    "loyal_prepared": {
+      "packet_bytes": 32,
+      "payload_per_token": 441.6,
+      "table_bytes": 4428660736,
+      "fixed_sets": 2048,
+      "fixed_cache_bytes": 296960,
+      "fixed_rows": 8192,
+      "dense_sets": 2048,
+      "dense_rows": 8192,
+      "dense_cache_bytes": 296960,
+      "same_rows_bytes": 296960,
+      "no_cache": {
+        "phases": {
+          "prompt": {
+            "requests": 9180,
+            "distinct_per_role": 8821,
+            "miss_rows": 9184,
+            "extra_page_spans": 0,
+            "distinct_union": 2921
+          },
+          "feedback": {
+            "requests": 3072,
+            "distinct_per_role": 2999,
+            "miss_rows": 3072,
+            "extra_page_spans": 0,
+            "distinct_union": 2802
+          }
+        },
+        "roles": {
+          "implement": {
+            "prompt": 2279,
+            "feedback": 768,
+            "distinct": 2788
+          },
+          "review": {
+            "prompt": 2279,
+            "feedback": 768,
+            "distinct": 2786
+          },
+          "test": {
+            "prompt": 2295,
+            "feedback": 768,
+            "distinct": 2827
+          },
+          "design": {
+            "prompt": 2327,
+            "feedback": 768,
+            "distinct": 2962
+          }
+        },
+        "requests": 12252,
+        "bytes": 50184192,
+        "distinct_union": 5356,
+        "distinct_per_role": 11363
+      },
+      "same_rows": {
+        "phases": {
+          "prompt": {
+            "requests": 8828,
+            "distinct_per_role": 8821,
+            "miss_rows": 8832,
+            "extra_page_spans": 0,
+            "distinct_union": 2921
+          },
+          "feedback": {
+            "requests": 2558,
+            "distinct_per_role": 2558,
+            "miss_rows": 2558,
+            "extra_page_spans": 0,
+            "distinct_union": 2461
+          }
+        },
+        "roles": {
+          "implement": {
+            "prompt": 2191,
+            "feedback": 602,
+            "distinct": 2788
+          },
+          "review": {
+            "prompt": 2191,
+            "feedback": 601,
+            "distinct": 2786
+          },
+          "test": {
+            "prompt": 2207,
+            "feedback": 626,
+            "distinct": 2827
+          },
+          "design": {
+            "prompt": 2239,
+            "feedback": 729,
+            "distinct": 2962
+          }
+        },
+        "requests": 11386,
+        "bytes": 46637056,
+        "distinct_union": 5356,
+        "distinct_per_role": 11363
+      },
+      "fixed_bytes": {
+        "phases": {
+          "prompt": {
+            "requests": 8828,
+            "distinct_per_role": 8821,
+            "miss_rows": 8832,
+            "extra_page_spans": 0,
+            "distinct_union": 2921
+          },
+          "feedback": {
+            "requests": 2558,
+            "distinct_per_role": 2558,
+            "miss_rows": 2558,
+            "extra_page_spans": 0,
+            "distinct_union": 2461
+          }
+        },
+        "roles": {
+          "implement": {
+            "prompt": 2191,
+            "feedback": 602,
+            "distinct": 2788
+          },
+          "review": {
+            "prompt": 2191,
+            "feedback": 601,
+            "distinct": 2786
+          },
+          "test": {
+            "prompt": 2207,
+            "feedback": 626,
+            "distinct": 2827
+          },
+          "design": {
+            "prompt": 2239,
+            "feedback": 729,
+            "distinct": 2962
+          }
+        },
+        "requests": 11386,
+        "bytes": 46637056,
+        "distinct_union": 5356,
+        "distinct_per_role": 11363
+      },
+      "dense_bytes": {
+        "phases": {
+          "prompt": {
+            "requests": 8828,
+            "distinct_per_role": 8821,
+            "miss_rows": 8832,
+            "extra_page_spans": 0,
+            "distinct_union": 2921
+          },
+          "feedback": {
+            "requests": 2558,
+            "distinct_per_role": 2558,
+            "miss_rows": 2558,
+            "extra_page_spans": 0,
+            "distinct_union": 2461
+          }
+        },
+        "roles": {
+          "implement": {
+            "prompt": 2191,
+            "feedback": 602,
+            "distinct": 2788
+          },
+          "review": {
+            "prompt": 2191,
+            "feedback": 601,
+            "distinct": 2786
+          },
+          "test": {
+            "prompt": 2207,
+            "feedback": 626,
+            "distinct": 2827
+          },
+          "design": {
+            "prompt": 2239,
+            "feedback": 729,
+            "distinct": 2962
+          }
+        },
+        "requests": 11386,
+        "bytes": 46637056,
+        "distinct_union": 5356,
+        "distinct_per_role": 11363
+      }
+    },
+    "bf16_native": {
+      "packet_bytes": 256,
+      "payload_per_token": 4096,
+      "table_bytes": 40960917504,
+      "fixed_sets": 256,
+      "fixed_cache_bytes": 266496,
+      "fixed_rows": 1024,
+      "dense_sets": 285,
+      "dense_rows": 1140,
+      "dense_cache_bytes": 296685,
+      "same_rows_bytes": 2131968,
+      "no_cache": {
+        "phases": {
+          "prompt": {
+            "requests": 9720,
+            "distinct_per_role": 9343,
+            "miss_rows": 9184,
+            "extra_page_spans": 540,
+            "distinct_union": 3102
+          },
+          "feedback": {
+            "requests": 3254,
+            "distinct_per_role": 3179,
+            "miss_rows": 3072,
+            "extra_page_spans": 182,
+            "distinct_union": 2976
+          }
+        },
+        "roles": {
+          "implement": {
+            "prompt": 2410,
+            "feedback": 815,
+            "distinct": 2952
+          },
+          "review": {
+            "prompt": 2413,
+            "feedback": 811,
+            "distinct": 2953
+          },
+          "test": {
+            "prompt": 2432,
+            "feedback": 811,
+            "distinct": 2993
+          },
+          "design": {
+            "prompt": 2465,
+            "feedback": 817,
+            "distinct": 3147
+          }
+        },
+        "requests": 12974,
+        "bytes": 53141504,
+        "distinct_union": 5693,
+        "distinct_per_role": 12045
+      },
+      "same_rows": {
+        "phases": {
+          "prompt": {
+            "requests": 9344,
+            "distinct_per_role": 9343,
+            "miss_rows": 8832,
+            "extra_page_spans": 516,
+            "distinct_union": 3102
+          },
+          "feedback": {
+            "requests": 2709,
+            "distinct_per_role": 2709,
+            "miss_rows": 2558,
+            "extra_page_spans": 151,
+            "distinct_union": 2608
+          }
+        },
+        "roles": {
+          "implement": {
+            "prompt": 2316,
+            "feedback": 638,
+            "distinct": 2952
+          },
+          "review": {
+            "prompt": 2319,
+            "feedback": 635,
+            "distinct": 2953
+          },
+          "test": {
+            "prompt": 2338,
+            "feedback": 658,
+            "distinct": 2993
+          },
+          "design": {
+            "prompt": 2371,
+            "feedback": 778,
+            "distinct": 3147
+          }
+        },
+        "requests": 12053,
+        "bytes": 49369088,
+        "distinct_union": 5693,
+        "distinct_per_role": 12045
+      },
+      "fixed_bytes": {
+        "phases": {
+          "prompt": {
+            "requests": 9404,
+            "distinct_per_role": 9343,
+            "miss_rows": 8892,
+            "extra_page_spans": 516,
+            "distinct_union": 3102
+          },
+          "feedback": {
+            "requests": 3140,
+            "distinct_per_role": 3139,
+            "miss_rows": 2961,
+            "extra_page_spans": 179,
+            "distinct_union": 2951
+          }
+        },
+        "roles": {
+          "implement": {
+            "prompt": 2331,
+            "feedback": 763,
+            "distinct": 2952
+          },
+          "review": {
+            "prompt": 2334,
+            "feedback": 793,
+            "distinct": 2953
+          },
+          "test": {
+            "prompt": 2353,
+            "feedback": 787,
+            "distinct": 2993
+          },
+          "design": {
+            "prompt": 2386,
+            "feedback": 797,
+            "distinct": 3147
+          }
+        },
+        "requests": 12544,
+        "bytes": 51380224,
+        "distinct_union": 5693,
+        "distinct_per_role": 12045
+      },
+      "dense_bytes": {
+        "phases": {
+          "prompt": {
+            "requests": 9384,
+            "distinct_per_role": 9343,
+            "miss_rows": 8872,
+            "extra_page_spans": 516,
+            "distinct_union": 3102
+          },
+          "feedback": {
+            "requests": 3123,
+            "distinct_per_role": 3123,
+            "miss_rows": 2944,
+            "extra_page_spans": 179,
+            "distinct_union": 2940
+          }
+        },
+        "roles": {
+          "implement": {
+            "prompt": 2326,
+            "feedback": 762,
+            "distinct": 2952
+          },
+          "review": {
+            "prompt": 2329,
+            "feedback": 782,
+            "distinct": 2953
+          },
+          "test": {
+            "prompt": 2348,
+            "feedback": 783,
+            "distinct": 2993
+          },
+          "design": {
+            "prompt": 2381,
+            "feedback": 796,
+            "distinct": 3147
+          }
+        },
+        "requests": 12507,
+        "bytes": 51228672,
+        "distinct_union": 5693,
+        "distinct_per_role": 12045
+      }
+    },
+    "bf16_aligned": {
+      "packet_bytes": 256,
+      "payload_per_token": 4096,
+      "table_bytes": 40960917504,
+      "fixed_sets": 256,
+      "fixed_cache_bytes": 266496,
+      "fixed_rows": 1024,
+      "dense_sets": 285,
+      "dense_rows": 1140,
+      "dense_cache_bytes": 296685,
+      "same_rows_bytes": 2131968,
+      "no_cache": {
+        "phases": {
+          "prompt": {
+            "requests": 9180,
+            "distinct_per_role": 8827,
+            "miss_rows": 9184,
+            "extra_page_spans": 0,
+            "distinct_union": 2926
+          },
+          "feedback": {
+            "requests": 3072,
+            "distinct_per_role": 3000,
+            "miss_rows": 3072,
+            "extra_page_spans": 0,
+            "distinct_union": 2808
+          }
+        },
+        "roles": {
+          "implement": {
+            "prompt": 2279,
+            "feedback": 768,
+            "distinct": 2791
+          },
+          "review": {
+            "prompt": 2279,
+            "feedback": 768,
+            "distinct": 2791
+          },
+          "test": {
+            "prompt": 2295,
+            "feedback": 768,
+            "distinct": 2831
+          },
+          "design": {
+            "prompt": 2327,
+            "feedback": 768,
+            "distinct": 2966
+          }
+        },
+        "requests": 12252,
+        "bytes": 50184192,
+        "distinct_union": 5374,
+        "distinct_per_role": 11379
+      },
+      "same_rows": {
+        "phases": {
+          "prompt": {
+            "requests": 8828,
+            "distinct_per_role": 8827,
+            "miss_rows": 8832,
+            "extra_page_spans": 0,
+            "distinct_union": 2926
+          },
+          "feedback": {
+            "requests": 2558,
+            "distinct_per_role": 2558,
+            "miss_rows": 2558,
+            "extra_page_spans": 0,
+            "distinct_union": 2462
+          }
+        },
+        "roles": {
+          "implement": {
+            "prompt": 2191,
+            "feedback": 602,
+            "distinct": 2791
+          },
+          "review": {
+            "prompt": 2191,
+            "feedback": 601,
+            "distinct": 2791
+          },
+          "test": {
+            "prompt": 2207,
+            "feedback": 626,
+            "distinct": 2831
+          },
+          "design": {
+            "prompt": 2239,
+            "feedback": 729,
+            "distinct": 2966
+          }
+        },
+        "requests": 11386,
+        "bytes": 46637056,
+        "distinct_union": 5374,
+        "distinct_per_role": 11379
+      },
+      "fixed_bytes": {
+        "phases": {
+          "prompt": {
+            "requests": 8888,
+            "distinct_per_role": 8827,
+            "miss_rows": 8892,
+            "extra_page_spans": 0,
+            "distinct_union": 2926
+          },
+          "feedback": {
+            "requests": 2961,
+            "distinct_per_role": 2960,
+            "miss_rows": 2961,
+            "extra_page_spans": 0,
+            "distinct_union": 2783
+          }
+        },
+        "roles": {
+          "implement": {
+            "prompt": 2206,
+            "feedback": 718,
+            "distinct": 2791
+          },
+          "review": {
+            "prompt": 2206,
+            "feedback": 750,
+            "distinct": 2791
+          },
+          "test": {
+            "prompt": 2222,
+            "feedback": 745,
+            "distinct": 2831
+          },
+          "design": {
+            "prompt": 2254,
+            "feedback": 748,
+            "distinct": 2966
+          }
+        },
+        "requests": 11849,
+        "bytes": 48533504,
+        "distinct_union": 5374,
+        "distinct_per_role": 11379
+      },
+      "dense_bytes": {
+        "phases": {
+          "prompt": {
+            "requests": 8868,
+            "distinct_per_role": 8827,
+            "miss_rows": 8872,
+            "extra_page_spans": 0,
+            "distinct_union": 2926
+          },
+          "feedback": {
+            "requests": 2944,
+            "distinct_per_role": 2944,
+            "miss_rows": 2944,
+            "extra_page_spans": 0,
+            "distinct_union": 2772
+          }
+        },
+        "roles": {
+          "implement": {
+            "prompt": 2201,
+            "feedback": 717,
+            "distinct": 2791
+          },
+          "review": {
+            "prompt": 2201,
+            "feedback": 739,
+            "distinct": 2791
+          },
+          "test": {
+            "prompt": 2217,
+            "feedback": 741,
+            "distinct": 2831
+          },
+          "design": {
+            "prompt": 2249,
+            "feedback": 747,
+            "distinct": 2966
+          }
+        },
+        "requests": 11812,
+        "bytes": 48381952,
+        "distinct_union": 5374,
+        "distinct_per_role": 11379
+      }
+    },
+    "q4_row": {
+      "packet_bytes": 66,
+      "payload_per_token": 1056,
+      "table_bytes": 10560236544,
+      "fixed_sets": 1024,
+      "fixed_cache_bytes": 287744,
+      "fixed_rows": 4096,
+      "dense_sets": 1056,
+      "dense_rows": 4224,
+      "dense_cache_bytes": 296736,
+      "same_rows_bytes": 575488,
+      "no_cache": {
+        "phases": {
+          "prompt": {
+            "requests": 9267,
+            "distinct_per_role": 8913,
+            "miss_rows": 9184,
+            "extra_page_spans": 87,
+            "distinct_union": 2954
+          },
+          "feedback": {
+            "requests": 3122,
+            "distinct_per_role": 3047,
+            "miss_rows": 3072,
+            "extra_page_spans": 50,
+            "distinct_union": 2853
+          }
+        },
+        "roles": {
+          "implement": {
+            "prompt": 2300,
+            "feedback": 784,
+            "distinct": 2822
+          },
+          "review": {
+            "prompt": 2298,
+            "feedback": 778,
+            "distinct": 2817
+          },
+          "test": {
+            "prompt": 2317,
+            "feedback": 777,
+            "distinct": 2860
+          },
+          "design": {
+            "prompt": 2352,
+            "feedback": 783,
+            "distinct": 3006
+          }
+        },
+        "requests": 12389,
+        "bytes": 50745344,
+        "distinct_union": 5439,
+        "distinct_per_role": 11505
+      },
+      "same_rows": {
+        "phases": {
+          "prompt": {
+            "requests": 8915,
+            "distinct_per_role": 8913,
+            "miss_rows": 8832,
+            "extra_page_spans": 87,
+            "distinct_union": 2954
+          },
+          "feedback": {
+            "requests": 2600,
+            "distinct_per_role": 2600,
+            "miss_rows": 2558,
+            "extra_page_spans": 42,
+            "distinct_union": 2502
+          }
+        },
+        "roles": {
+          "implement": {
+            "prompt": 2212,
+            "feedback": 612,
+            "distinct": 2822
+          },
+          "review": {
+            "prompt": 2210,
+            "feedback": 609,
+            "distinct": 2817
+          },
+          "test": {
+            "prompt": 2229,
+            "feedback": 635,
+            "distinct": 2860
+          },
+          "design": {
+            "prompt": 2264,
+            "feedback": 744,
+            "distinct": 3006
+          }
+        },
+        "requests": 11515,
+        "bytes": 47165440,
+        "distinct_union": 5439,
+        "distinct_per_role": 11505
+      },
+      "fixed_bytes": {
+        "phases": {
+          "prompt": {
+            "requests": 8919,
+            "distinct_per_role": 8913,
+            "miss_rows": 8836,
+            "extra_page_spans": 87,
+            "distinct_union": 2954
+          },
+          "feedback": {
+            "requests": 2665,
+            "distinct_per_role": 2665,
+            "miss_rows": 2622,
+            "extra_page_spans": 43,
+            "distinct_union": 2558
+          }
+        },
+        "roles": {
+          "implement": {
+            "prompt": 2213,
+            "feedback": 639,
+            "distinct": 2822
+          },
+          "review": {
+            "prompt": 2211,
+            "feedback": 628,
+            "distinct": 2817
+          },
+          "test": {
+            "prompt": 2230,
+            "feedback": 653,
+            "distinct": 2860
+          },
+          "design": {
+            "prompt": 2265,
+            "feedback": 745,
+            "distinct": 3006
+          }
+        },
+        "requests": 11584,
+        "bytes": 47448064,
+        "distinct_union": 5439,
+        "distinct_per_role": 11505
+      },
+      "dense_bytes": {
+        "phases": {
+          "prompt": {
+            "requests": 8919,
+            "distinct_per_role": 8913,
+            "miss_rows": 8836,
+            "extra_page_spans": 87,
+            "distinct_union": 2954
+          },
+          "feedback": {
+            "requests": 2669,
+            "distinct_per_role": 2669,
+            "miss_rows": 2625,
+            "extra_page_spans": 44,
+            "distinct_union": 2564
+          }
+        },
+        "roles": {
+          "implement": {
+            "prompt": 2213,
+            "feedback": 633,
+            "distinct": 2822
+          },
+          "review": {
+            "prompt": 2211,
+            "feedback": 635,
+            "distinct": 2817
+          },
+          "test": {
+            "prompt": 2230,
+            "feedback": 657,
+            "distinct": 2860
+          },
+          "design": {
+            "prompt": 2265,
+            "feedback": 744,
+            "distinct": 3006
+          }
+        },
+        "requests": 11588,
+        "bytes": 47464448,
+        "distinct_union": 5439,
+        "distinct_per_role": 11505
+      }
+    },
+    "q8_row": {
+      "packet_bytes": 130,
+      "payload_per_token": 2080,
+      "table_bytes": 20800465920,
+      "fixed_sets": 512,
+      "fixed_cache_bytes": 274944,
+      "fixed_rows": 2048,
+      "dense_sets": 552,
+      "dense_rows": 2208,
+      "dense_cache_bytes": 296424,
+      "same_rows_bytes": 1099776,
+      "no_cache": {
+        "phases": {
+          "prompt": {
+            "requests": 9485,
+            "distinct_per_role": 9127,
+            "miss_rows": 9184,
+            "extra_page_spans": 305,
+            "distinct_union": 3028
+          },
+          "feedback": {
+            "requests": 3156,
+            "distinct_per_role": 3084,
+            "miss_rows": 3072,
+            "extra_page_spans": 84,
+            "distinct_union": 2888
+          }
+        },
+        "roles": {
+          "implement": {
+            "prompt": 2355,
+            "feedback": 783,
+            "distinct": 2880
+          },
+          "review": {
+            "prompt": 2354,
+            "feedback": 796,
+            "distinct": 2887
+          },
+          "test": {
+            "prompt": 2370,
+            "feedback": 789,
+            "distinct": 2921
+          },
+          "design": {
+            "prompt": 2406,
+            "feedback": 788,
+            "distinct": 3063
+          }
+        },
+        "requests": 12641,
+        "bytes": 51777536,
+        "distinct_union": 5544,
+        "distinct_per_role": 11751
+      },
+      "same_rows": {
+        "phases": {
+          "prompt": {
+            "requests": 9129,
+            "distinct_per_role": 9127,
+            "miss_rows": 8832,
+            "extra_page_spans": 301,
+            "distinct_union": 3028
+          },
+          "feedback": {
+            "requests": 2630,
+            "distinct_per_role": 2630,
+            "miss_rows": 2558,
+            "extra_page_spans": 72,
+            "distinct_union": 2532
+          }
+        },
+        "roles": {
+          "implement": {
+            "prompt": 2266,
+            "feedback": 616,
+            "distinct": 2880
+          },
+          "review": {
+            "prompt": 2265,
+            "feedback": 623,
+            "distinct": 2887
+          },
+          "test": {
+            "prompt": 2281,
+            "feedback": 643,
+            "distinct": 2921
+          },
+          "design": {
+            "prompt": 2317,
+            "feedback": 748,
+            "distinct": 3063
+          }
+        },
+        "requests": 11759,
+        "bytes": 48164864,
+        "distinct_union": 5544,
+        "distinct_per_role": 11751
+      },
+      "fixed_bytes": {
+        "phases": {
+          "prompt": {
+            "requests": 9149,
+            "distinct_per_role": 9127,
+            "miss_rows": 8852,
+            "extra_page_spans": 301,
+            "distinct_union": 3028
+          },
+          "feedback": {
+            "requests": 2881,
+            "distinct_per_role": 2881,
+            "miss_rows": 2802,
+            "extra_page_spans": 79,
+            "distinct_union": 2742
+          }
+        },
+        "roles": {
+          "implement": {
+            "prompt": 2271,
+            "feedback": 704,
+            "distinct": 2880
+          },
+          "review": {
+            "prompt": 2270,
+            "feedback": 707,
+            "distinct": 2887
+          },
+          "test": {
+            "prompt": 2286,
+            "feedback": 717,
+            "distinct": 2921
+          },
+          "design": {
+            "prompt": 2322,
+            "feedback": 753,
+            "distinct": 3063
+          }
+        },
+        "requests": 12030,
+        "bytes": 49274880,
+        "distinct_union": 5544,
+        "distinct_per_role": 11751
+      },
+      "dense_bytes": {
+        "phases": {
+          "prompt": {
+            "requests": 9141,
+            "distinct_per_role": 9127,
+            "miss_rows": 8844,
+            "extra_page_spans": 301,
+            "distinct_union": 3028
+          },
+          "feedback": {
+            "requests": 2866,
+            "distinct_per_role": 2866,
+            "miss_rows": 2787,
+            "extra_page_spans": 79,
+            "distinct_union": 2735
+          }
+        },
+        "roles": {
+          "implement": {
+            "prompt": 2269,
+            "feedback": 686,
+            "distinct": 2880
+          },
+          "review": {
+            "prompt": 2268,
+            "feedback": 705,
+            "distinct": 2887
+          },
+          "test": {
+            "prompt": 2284,
+            "feedback": 722,
+            "distinct": 2921
+          },
+          "design": {
+            "prompt": 2320,
+            "feedback": 753,
+            "distinct": 3063
+          }
+        },
+        "requests": 12007,
+        "bytes": 49180672,
+        "distinct_union": 5544,
+        "distinct_per_role": 11751
+      }
+    },
+    "q4_group": {
+      "packet_bytes": 72,
+      "payload_per_token": 1152,
+      "table_bytes": 11520258048,
+      "fixed_sets": 512,
+      "fixed_cache_bytes": 156160,
+      "fixed_rows": 2048,
+      "dense_sets": 973,
+      "dense_rows": 3892,
+      "dense_cache_bytes": 296765,
+      "same_rows_bytes": 624640,
+      "no_cache": {
+        "phases": {
+          "prompt": {
+            "requests": 9318,
+            "distinct_per_role": 8956,
+            "miss_rows": 9184,
+            "extra_page_spans": 138,
+            "distinct_union": 2973
+          },
+          "feedback": {
+            "requests": 3107,
+            "distinct_per_role": 3033,
+            "miss_rows": 3072,
+            "extra_page_spans": 35,
+            "distinct_union": 2837
+          }
+        },
+        "roles": {
+          "implement": {
+            "prompt": 2315,
+            "feedback": 772,
+            "distinct": 2828
+          },
+          "review": {
+            "prompt": 2311,
+            "feedback": 775,
+            "distinct": 2823
+          },
+          "test": {
+            "prompt": 2329,
+            "feedback": 780,
+            "distinct": 2869
+          },
+          "design": {
+            "prompt": 2363,
+            "feedback": 780,
+            "distinct": 3012
+          }
+        },
+        "requests": 12425,
+        "bytes": 50892800,
+        "distinct_union": 5444,
+        "distinct_per_role": 11532
+      },
+      "same_rows": {
+        "phases": {
+          "prompt": {
+            "requests": 8958,
+            "distinct_per_role": 8956,
+            "miss_rows": 8832,
+            "extra_page_spans": 130,
+            "distinct_union": 2973
+          },
+          "feedback": {
+            "requests": 2587,
+            "distinct_per_role": 2587,
+            "miss_rows": 2558,
+            "extra_page_spans": 29,
+            "distinct_union": 2491
+          }
+        },
+        "roles": {
+          "implement": {
+            "prompt": 2225,
+            "feedback": 606,
+            "distinct": 2828
+          },
+          "review": {
+            "prompt": 2221,
+            "feedback": 605,
+            "distinct": 2823
+          },
+          "test": {
+            "prompt": 2239,
+            "feedback": 635,
+            "distinct": 2869
+          },
+          "design": {
+            "prompt": 2273,
+            "feedback": 741,
+            "distinct": 3012
+          }
+        },
+        "requests": 11545,
+        "bytes": 47288320,
+        "distinct_union": 5444,
+        "distinct_per_role": 11532
+      },
+      "fixed_bytes": {
+        "phases": {
+          "prompt": {
+            "requests": 8978,
+            "distinct_per_role": 8956,
+            "miss_rows": 8852,
+            "extra_page_spans": 130,
+            "distinct_union": 2973
+          },
+          "feedback": {
+            "requests": 2833,
+            "distinct_per_role": 2833,
+            "miss_rows": 2802,
+            "extra_page_spans": 31,
+            "distinct_union": 2693
+          }
+        },
+        "roles": {
+          "implement": {
+            "prompt": 2230,
+            "feedback": 693,
+            "distinct": 2828
+          },
+          "review": {
+            "prompt": 2226,
+            "feedback": 685,
+            "distinct": 2823
+          },
+          "test": {
+            "prompt": 2244,
+            "feedback": 709,
+            "distinct": 2869
+          },
+          "design": {
+            "prompt": 2278,
+            "feedback": 746,
+            "distinct": 3012
+          }
+        },
+        "requests": 11811,
+        "bytes": 48377856,
+        "distinct_union": 5444,
+        "distinct_per_role": 11532
+      },
+      "dense_bytes": {
+        "phases": {
+          "prompt": {
+            "requests": 8962,
+            "distinct_per_role": 8956,
+            "miss_rows": 8836,
+            "extra_page_spans": 130,
+            "distinct_union": 2973
+          },
+          "feedback": {
+            "requests": 2655,
+            "distinct_per_role": 2655,
+            "miss_rows": 2625,
+            "extra_page_spans": 30,
+            "distinct_union": 2553
+          }
+        },
+        "roles": {
+          "implement": {
+            "prompt": 2226,
+            "feedback": 630,
+            "distinct": 2828
+          },
+          "review": {
+            "prompt": 2222,
+            "feedback": 623,
+            "distinct": 2823
+          },
+          "test": {
+            "prompt": 2240,
+            "feedback": 659,
+            "distinct": 2869
+          },
+          "design": {
+            "prompt": 2274,
+            "feedback": 743,
+            "distinct": 3012
+          }
+        },
+        "requests": 11617,
+        "bytes": 47583232,
+        "distinct_union": 5444,
+        "distinct_per_role": 11532
+      }
+    },
+    "q8_group": {
+      "packet_bytes": 136,
+      "payload_per_token": 2176,
+      "table_bytes": 21760487424,
+      "fixed_sets": 512,
+      "fixed_cache_bytes": 287232,
+      "fixed_rows": 2048,
+      "dense_sets": 529,
+      "dense_rows": 2116,
+      "dense_cache_bytes": 296769,
+      "same_rows_bytes": 1148928,
+      "no_cache": {
+        "phases": {
+          "prompt": {
+            "requests": 9452,
+            "distinct_per_role": 9086,
+            "miss_rows": 9184,
+            "extra_page_spans": 272,
+            "distinct_union": 3010
+          },
+          "feedback": {
+            "requests": 3149,
+            "distinct_per_role": 3077,
+            "miss_rows": 3072,
+            "extra_page_spans": 77,
+            "distinct_union": 2880
+          }
+        },
+        "roles": {
+          "implement": {
+            "prompt": 2347,
+            "feedback": 784,
+            "distinct": 2870
+          },
+          "review": {
+            "prompt": 2347,
+            "feedback": 789,
+            "distinct": 2873
+          },
+          "test": {
+            "prompt": 2361,
+            "feedback": 789,
+            "distinct": 2910
+          },
+          "design": {
+            "prompt": 2397,
+            "feedback": 787,
+            "distinct": 3052
+          }
+        },
+        "requests": 12601,
+        "bytes": 51613696,
+        "distinct_union": 5521,
+        "distinct_per_role": 11705
+      },
+      "same_rows": {
+        "phases": {
+          "prompt": {
+            "requests": 9088,
+            "distinct_per_role": 9086,
+            "miss_rows": 8832,
+            "extra_page_spans": 260,
+            "distinct_union": 3010
+          },
+          "feedback": {
+            "requests": 2625,
+            "distinct_per_role": 2625,
+            "miss_rows": 2558,
+            "extra_page_spans": 67,
+            "distinct_union": 2527
+          }
+        },
+        "roles": {
+          "implement": {
+            "prompt": 2256,
+            "feedback": 616,
+            "distinct": 2870
+          },
+          "review": {
+            "prompt": 2256,
+            "feedback": 618,
+            "distinct": 2873
+          },
+          "test": {
+            "prompt": 2270,
+            "feedback": 643,
+            "distinct": 2910
+          },
+          "design": {
+            "prompt": 2306,
+            "feedback": 748,
+            "distinct": 3052
+          }
+        },
+        "requests": 11713,
+        "bytes": 47976448,
+        "distinct_union": 5521,
+        "distinct_per_role": 11705
+      },
+      "fixed_bytes": {
+        "phases": {
+          "prompt": {
+            "requests": 9108,
+            "distinct_per_role": 9086,
+            "miss_rows": 8852,
+            "extra_page_spans": 260,
+            "distinct_union": 3010
+          },
+          "feedback": {
+            "requests": 2873,
+            "distinct_per_role": 2873,
+            "miss_rows": 2802,
+            "extra_page_spans": 71,
+            "distinct_union": 2733
+          }
+        },
+        "roles": {
+          "implement": {
+            "prompt": 2261,
+            "feedback": 704,
+            "distinct": 2870
+          },
+          "review": {
+            "prompt": 2261,
+            "feedback": 698,
+            "distinct": 2873
+          },
+          "test": {
+            "prompt": 2275,
+            "feedback": 718,
+            "distinct": 2910
+          },
+          "design": {
+            "prompt": 2311,
+            "feedback": 753,
+            "distinct": 3052
+          }
+        },
+        "requests": 11981,
+        "bytes": 49074176,
+        "distinct_union": 5521,
+        "distinct_per_role": 11705
+      },
+      "dense_bytes": {
+        "phases": {
+          "prompt": {
+            "requests": 9104,
+            "distinct_per_role": 9086,
+            "miss_rows": 8848,
+            "extra_page_spans": 260,
+            "distinct_union": 3010
+          },
+          "feedback": {
+            "requests": 2871,
+            "distinct_per_role": 2871,
+            "miss_rows": 2800,
+            "extra_page_spans": 71,
+            "distinct_union": 2728
+          }
+        },
+        "roles": {
+          "implement": {
+            "prompt": 2260,
+            "feedback": 692,
+            "distinct": 2870
+          },
+          "review": {
+            "prompt": 2260,
+            "feedback": 704,
+            "distinct": 2873
+          },
+          "test": {
+            "prompt": 2274,
+            "feedback": 720,
+            "distinct": 2910
+          },
+          "design": {
+            "prompt": 2310,
+            "feedback": 755,
+            "distinct": 3052
+          }
+        },
+        "requests": 11975,
+        "bytes": 49049600,
+        "distinct_union": 5521,
+        "distinct_per_role": 11705
+      }
+    },
+    "q4_group_paged": {
+      "packet_bytes": 72,
+      "payload_per_token": 1152,
+      "table_bytes": 11703119872,
+      "fixed_sets": 512,
+      "fixed_cache_bytes": 156160,
+      "fixed_rows": 2048,
+      "dense_sets": 973,
+      "dense_rows": 3892,
+      "dense_cache_bytes": 296765,
+      "same_rows_bytes": 624640,
+      "no_cache": {
+        "phases": {
+          "prompt": {
+            "requests": 9180,
+            "distinct_per_role": 8825,
+            "miss_rows": 9184,
+            "extra_page_spans": 0,
+            "distinct_union": 2924
+          },
+          "feedback": {
+            "requests": 3072,
+            "distinct_per_role": 3000,
+            "miss_rows": 3072,
+            "extra_page_spans": 0,
+            "distinct_union": 2807
+          }
+        },
+        "roles": {
+          "implement": {
+            "prompt": 2279,
+            "feedback": 768,
+            "distinct": 2789
+          },
+          "review": {
+            "prompt": 2279,
+            "feedback": 768,
+            "distinct": 2790
+          },
+          "test": {
+            "prompt": 2295,
+            "feedback": 768,
+            "distinct": 2830
+          },
+          "design": {
+            "prompt": 2327,
+            "feedback": 768,
+            "distinct": 2966
+          }
+        },
+        "requests": 12252,
+        "bytes": 50184192,
+        "distinct_union": 5370,
+        "distinct_per_role": 11375
+      },
+      "same_rows": {
+        "phases": {
+          "prompt": {
+            "requests": 8828,
+            "distinct_per_role": 8825,
+            "miss_rows": 8832,
+            "extra_page_spans": 0,
+            "distinct_union": 2924
+          },
+          "feedback": {
+            "requests": 2558,
+            "distinct_per_role": 2558,
+            "miss_rows": 2558,
+            "extra_page_spans": 0,
+            "distinct_union": 2462
+          }
+        },
+        "roles": {
+          "implement": {
+            "prompt": 2191,
+            "feedback": 602,
+            "distinct": 2789
+          },
+          "review": {
+            "prompt": 2191,
+            "feedback": 601,
+            "distinct": 2790
+          },
+          "test": {
+            "prompt": 2207,
+            "feedback": 626,
+            "distinct": 2830
+          },
+          "design": {
+            "prompt": 2239,
+            "feedback": 729,
+            "distinct": 2966
+          }
+        },
+        "requests": 11386,
+        "bytes": 46637056,
+        "distinct_union": 5370,
+        "distinct_per_role": 11375
+      },
+      "fixed_bytes": {
+        "phases": {
+          "prompt": {
+            "requests": 8848,
+            "distinct_per_role": 8825,
+            "miss_rows": 8852,
+            "extra_page_spans": 0,
+            "distinct_union": 2924
+          },
+          "feedback": {
+            "requests": 2802,
+            "distinct_per_role": 2802,
+            "miss_rows": 2802,
+            "extra_page_spans": 0,
+            "distinct_union": 2664
+          }
+        },
+        "roles": {
+          "implement": {
+            "prompt": 2196,
+            "feedback": 689,
+            "distinct": 2789
+          },
+          "review": {
+            "prompt": 2196,
+            "feedback": 680,
+            "distinct": 2790
+          },
+          "test": {
+            "prompt": 2212,
+            "feedback": 699,
+            "distinct": 2830
+          },
+          "design": {
+            "prompt": 2244,
+            "feedback": 734,
+            "distinct": 2966
+          }
+        },
+        "requests": 11650,
+        "bytes": 47718400,
+        "distinct_union": 5370,
+        "distinct_per_role": 11375
+      },
+      "dense_bytes": {
+        "phases": {
+          "prompt": {
+            "requests": 8832,
+            "distinct_per_role": 8825,
+            "miss_rows": 8836,
+            "extra_page_spans": 0,
+            "distinct_union": 2924
+          },
+          "feedback": {
+            "requests": 2625,
+            "distinct_per_role": 2625,
+            "miss_rows": 2625,
+            "extra_page_spans": 0,
+            "distinct_union": 2523
+          }
+        },
+        "roles": {
+          "implement": {
+            "prompt": 2192,
+            "feedback": 626,
+            "distinct": 2789
+          },
+          "review": {
+            "prompt": 2192,
+            "feedback": 619,
+            "distinct": 2790
+          },
+          "test": {
+            "prompt": 2208,
+            "feedback": 649,
+            "distinct": 2830
+          },
+          "design": {
+            "prompt": 2240,
+            "feedback": 731,
+            "distinct": 2966
+          }
+        },
+        "requests": 11457,
+        "bytes": 46927872,
+        "distinct_union": 5370,
+        "distinct_per_role": 11375
+      }
+    },
+    "q8_group_paged": {
+      "packet_bytes": 136,
+      "payload_per_token": 2176,
+      "table_bytes": 21845823488,
+      "fixed_sets": 512,
+      "fixed_cache_bytes": 287232,
+      "fixed_rows": 2048,
+      "dense_sets": 529,
+      "dense_rows": 2116,
+      "dense_cache_bytes": 296769,
+      "same_rows_bytes": 1148928,
+      "no_cache": {
+        "phases": {
+          "prompt": {
+            "requests": 9180,
+            "distinct_per_role": 8826,
+            "miss_rows": 9184,
+            "extra_page_spans": 0,
+            "distinct_union": 2925
+          },
+          "feedback": {
+            "requests": 3072,
+            "distinct_per_role": 3000,
+            "miss_rows": 3072,
+            "extra_page_spans": 0,
+            "distinct_union": 2808
+          }
+        },
+        "roles": {
+          "implement": {
+            "prompt": 2279,
+            "feedback": 768,
+            "distinct": 2791
+          },
+          "review": {
+            "prompt": 2279,
+            "feedback": 768,
+            "distinct": 2790
+          },
+          "test": {
+            "prompt": 2295,
+            "feedback": 768,
+            "distinct": 2829
+          },
+          "design": {
+            "prompt": 2327,
+            "feedback": 768,
+            "distinct": 2966
+          }
+        },
+        "requests": 12252,
+        "bytes": 50184192,
+        "distinct_union": 5371,
+        "distinct_per_role": 11376
+      },
+      "same_rows": {
+        "phases": {
+          "prompt": {
+            "requests": 8828,
+            "distinct_per_role": 8826,
+            "miss_rows": 8832,
+            "extra_page_spans": 0,
+            "distinct_union": 2925
+          },
+          "feedback": {
+            "requests": 2558,
+            "distinct_per_role": 2558,
+            "miss_rows": 2558,
+            "extra_page_spans": 0,
+            "distinct_union": 2462
+          }
+        },
+        "roles": {
+          "implement": {
+            "prompt": 2191,
+            "feedback": 602,
+            "distinct": 2791
+          },
+          "review": {
+            "prompt": 2191,
+            "feedback": 601,
+            "distinct": 2790
+          },
+          "test": {
+            "prompt": 2207,
+            "feedback": 626,
+            "distinct": 2829
+          },
+          "design": {
+            "prompt": 2239,
+            "feedback": 729,
+            "distinct": 2966
+          }
+        },
+        "requests": 11386,
+        "bytes": 46637056,
+        "distinct_union": 5371,
+        "distinct_per_role": 11376
+      },
+      "fixed_bytes": {
+        "phases": {
+          "prompt": {
+            "requests": 8848,
+            "distinct_per_role": 8826,
+            "miss_rows": 8852,
+            "extra_page_spans": 0,
+            "distinct_union": 2925
+          },
+          "feedback": {
+            "requests": 2802,
+            "distinct_per_role": 2802,
+            "miss_rows": 2802,
+            "extra_page_spans": 0,
+            "distinct_union": 2665
+          }
+        },
+        "roles": {
+          "implement": {
+            "prompt": 2196,
+            "feedback": 689,
+            "distinct": 2791
+          },
+          "review": {
+            "prompt": 2196,
+            "feedback": 680,
+            "distinct": 2790
+          },
+          "test": {
+            "prompt": 2212,
+            "feedback": 699,
+            "distinct": 2829
+          },
+          "design": {
+            "prompt": 2244,
+            "feedback": 734,
+            "distinct": 2966
+          }
+        },
+        "requests": 11650,
+        "bytes": 47718400,
+        "distinct_union": 5371,
+        "distinct_per_role": 11376
+      },
+      "dense_bytes": {
+        "phases": {
+          "prompt": {
+            "requests": 8844,
+            "distinct_per_role": 8826,
+            "miss_rows": 8848,
+            "extra_page_spans": 0,
+            "distinct_union": 2925
+          },
+          "feedback": {
+            "requests": 2800,
+            "distinct_per_role": 2800,
+            "miss_rows": 2800,
+            "extra_page_spans": 0,
+            "distinct_union": 2660
+          }
+        },
+        "roles": {
+          "implement": {
+            "prompt": 2195,
+            "feedback": 678,
+            "distinct": 2791
+          },
+          "review": {
+            "prompt": 2195,
+            "feedback": 686,
+            "distinct": 2790
+          },
+          "test": {
+            "prompt": 2211,
+            "feedback": 700,
+            "distinct": 2829
+          },
+          "design": {
+            "prompt": 2243,
+            "feedback": 736,
+            "distinct": 2966
+          }
+        },
+        "requests": 11644,
+        "bytes": 47693824,
+        "distinct_union": 5371,
+        "distinct_per_role": 11376
+      }
+    }
+  },
+  "warm_synthetic_64mib": {
+    "loyal_raw": {
+      "wall_ns": [
+        71393035,
+        74744035,
+        71740401,
+        72449468,
+        75940079,
+        73428133,
+        70616241,
+        79965560,
+        74383425,
+        74912682
+      ],
+      "median_ns": 73905779.0
+    },
+    "loyal_prepared": {
+      "wall_ns": [
+        36427777,
+        34045906,
+        36456261,
+        35725883,
+        35810854,
+        34821638,
+        35457387,
+        36610261,
+        34404000,
+        42075055
+      ],
+      "median_ns": 35768368.5
+    },
+    "bf16_native": {
+      "wall_ns": [
+        37373530,
+        39258734,
+        41613054,
+        38994977,
+        39777713,
+        38251666,
+        41257444,
+        39849087,
+        38732021,
+        44800494
+      ],
+      "median_ns": 39518223.5
+    },
+    "bf16_aligned": {
+      "wall_ns": [
+        34361300,
+        36454026,
+        39419027,
+        35666972,
+        36848830,
+        34870941,
+        40819017,
+        39103752,
+        36063510,
+        37913729
+      ],
+      "median_ns": 36651428.0
+    },
+    "q4_row": {
+      "wall_ns": [
+        34380266,
+        38736059,
+        35914829,
+        36700190,
+        35524283,
+        37453992,
+        42185905,
+        40118646,
+        38504423,
+        34071855
+      ],
+      "median_ns": 37077091.0
+    },
+    "q8_row": {
+      "wall_ns": [
+        36102333,
+        37344285,
+        40542265,
+        40263309,
+        38915117,
+        40808898,
+        40750067,
+        44285183,
+        38150455,
+        34719576
+      ],
+      "median_ns": 39589213.0
+    },
+    "q4_group": {
+      "wall_ns": [
+        36046468,
+        35646995,
+        41348405,
+        41238768,
+        38953158,
+        43015689,
+        37074666,
+        41747558,
+        37829470,
+        33915640
+      ],
+      "median_ns": 38391314.0
+    },
+    "q8_group": {
+      "wall_ns": [
+        40313294,
+        37099503,
+        36097023,
+        37031455,
+        37751463,
+        35866639,
+        41241954,
+        42428842,
+        36994936,
+        34708175
+      ],
+      "median_ns": 37065479.0
+    },
+    "q4_group_paged": {
+      "wall_ns": [
+        36900999,
+        35380001,
+        36820558,
+        36742851,
+        35748797,
+        36479765,
+        37433854,
+        41518375,
+        39813330,
+        33224797
+      ],
+      "median_ns": 36781704.5
+    },
+    "q8_group_paged": {
+      "wall_ns": [
+        35655861,
+        35857972,
+        35451004,
+        38674333,
+        36438026,
+        36685754,
+        36275209,
+        39063266,
+        41149941,
+        33780906
+      ],
+      "median_ns": 36356617.5
+    }
+  }
+}

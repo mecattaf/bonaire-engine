@@ -1,0 +1,632 @@
+{
+  "scope": "Fixed Loyal layer 0, Qwen BF16 versus Loyal lexical rows only. Loyal projections and gates, FP32 CPU. No downstream logits, KV or quality test.",
+  "qwen": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+  "loyal": "0fd0bfd5114e9bb85a1423a2908c6eac22ccdc66",
+  "numpy": "2.5.1",
+  "tokenizers": "0.22.2",
+  "verified_layer_zero_slots": 197,
+  "proof_sha256": {
+    "model-00001-of-00033.safetensors": "ffaf84759587e6a0806d2ef4c3b7c2f20a015e5bbec623df2bbda25d8682dc2b",
+    "model-00002-of-00033.safetensors": "3dbc9b93035d20c8c947353b3dc43c1062d3c95bc37f350881f60d6375d8b4e9",
+    "model-00003-of-00033.safetensors": "67a2239f2b393301d75de83e19fa489356850629760dedc90950159e63bf9c3e",
+    "model-00004-of-00033.safetensors": "7596a0fec4f9365f2eccc1cb65401d37a5f362be8ba64808b1ccc02168336dcb",
+    "model-00005-of-00033.safetensors": "0c78c1fdf884f9885e3b6742ff8c704dde7e84b6adedab16adce5ec5d9e3cf8e",
+    "model-00006-of-00033.safetensors": "629807c44d156e9246dcbcd4576bb1950c1346a66a7e4fb3b6925dee046d4b4d",
+    "model-00007-of-00033.safetensors": "175a7a006a42697bd3b35e98003439f62f0bc1caf77c3f34a22265ae92fb746c",
+    "model-00008-of-00033.safetensors": "80d3868af7ead25f17117c1c9c3bbdf3d417f40df74f853156a8f8e694a5c1cb",
+    "model-00009-of-00033.safetensors": "c9b748e4e496c3dd590663647b565ad1ef56d8964c098f822d8b14cc945791ff",
+    "model-00010-of-00033.safetensors": "ecc4c15bdfd7b952e3bff125f28f8e4c1a41b49f8200e57f988201b828f05d82",
+    "model-00011-of-00033.safetensors": "9513dc121f52925e507b37e2428cc2394556976f9be341648a51cad630ea7898"
+  },
+  "touched_shards": [
+    "model-00001-of-00033.safetensors",
+    "model-00002-of-00033.safetensors",
+    "model-00003-of-00033.safetensors",
+    "model-00004-of-00033.safetensors",
+    "model-00005-of-00033.safetensors",
+    "model-00006-of-00033.safetensors",
+    "model-00007-of-00033.safetensors",
+    "model-00008-of-00033.safetensors",
+    "model-00009-of-00033.safetensors",
+    "model-00010-of-00033.safetensors",
+    "model-00011-of-00033.safetensors"
+  ],
+  "prompts": {
+    "arithmetic": {
+      "text": "def add(a, b):\n    return a + b\n\ndef subtract(a, b):\n    return a - b\n\ndef multiply(a, b):\n    return a * b\n\ndef divide(a, b):\n    return a / float(b)\n",
+      "token_ids": [
+        727,
+        884,
+        2784,
+        11,
+        292,
+        1590,
+        198,
+        262,
+        460,
+        264,
+        478,
+        292,
+        271,
+        727,
+        31192,
+        2784,
+        11,
+        292,
+        1590,
+        198,
+        262,
+        460,
+        264,
+        471,
+        292,
+        271,
+        727,
+        29283,
+        2784,
+        11,
+        292,
+        1590,
+        198,
+        262,
+        460,
+        264,
+        348,
+        292,
+        271,
+        727,
+        21078,
+        2784,
+        11,
+        292,
+        1590,
+        198,
+        262,
+        460,
+        264,
+        593,
+        2153,
+        1818,
+        8,
+        198
+      ],
+      "unique_rows": 504,
+      "rows_sha256": "e61fbb60021989f776da7a4f34b57316cf0d421bff94b2ef0faddf872b54d237",
+      "tokens": 54,
+      "stages": {
+        "lookup": {
+          "relative_l2": 0.43062538226430697,
+          "cosine": 0.9025307815271619,
+          "median_token_relative_l2": 0.43170086581819767,
+          "max_token_relative_l2": 0.43936350864171747
+        },
+        "key": {
+          "relative_l2": 0.11914925376975591,
+          "cosine": 0.9928763619807749,
+          "median_token_relative_l2": 0.11772514293540609,
+          "max_token_relative_l2": 0.15274592020894368
+        },
+        "value": {
+          "relative_l2": 0.35432379912168965,
+          "cosine": 0.9377654793135949,
+          "median_token_relative_l2": 0.38357261779647234,
+          "max_token_relative_l2": 0.4384021135723761
+        },
+        "gate": {
+          "relative_l2": 0.07684414076169992,
+          "cosine": 0.9972061958607744,
+          "median_token_relative_l2": 0.06222536524628879,
+          "max_token_relative_l2": 0.15256779588418423
+        },
+        "direct": {
+          "relative_l2": 0.3969423096050139,
+          "cosine": 0.9181984129791493,
+          "median_token_relative_l2": 0.38185625275325175,
+          "max_token_relative_l2": 0.4401124457100804
+        },
+        "conv": {
+          "relative_l2": 0.168810390149896,
+          "cosine": 0.9856590118084767,
+          "median_token_relative_l2": 0.17238531267650029,
+          "max_token_relative_l2": 0.24152013980604087
+        },
+        "addition": {
+          "relative_l2": 0.33041224162566357,
+          "cosine": 0.9439163073019239,
+          "median_token_relative_l2": 0.2478574839148773,
+          "max_token_relative_l2": 0.42209993166305615
+        },
+        "residual": {
+          "relative_l2": 0.08715862068555064,
+          "cosine": 0.9961970238500507,
+          "median_token_relative_l2": 0.059191739467937265,
+          "max_token_relative_l2": 0.16314066917107883
+        },
+        "gate_only": {
+          "relative_l2": 0.06072533414530276,
+          "cosine": 0.9982108403724854,
+          "median_token_relative_l2": 0.04511420812935289,
+          "max_token_relative_l2": 0.1175339090461048
+        },
+        "value_only": {
+          "relative_l2": 0.3274730632593584,
+          "cosine": 0.9450925754851364,
+          "median_token_relative_l2": 0.2483481098039521,
+          "max_token_relative_l2": 0.4139018884829724
+        }
+      },
+      "gates": {
+        "count": 216,
+        "mean_abs_gap": 0.0014450934511976946,
+        "max_abs_gap": 0.01666225492954254,
+        "at_least_01": 0,
+        "half_crossings": 0
+      }
+    },
+    "prose": {
+      "text": "At sunset the river rose and the boats drifted toward the river bank. We walked slowly for a while and then stopped near the old stone bridge. A child pointed to a bright red kite caught in a willow tree, and her father lifted her up to reach it.",
+      "token_ids": [
+        1597,
+        41564,
+        279,
+        14367,
+        15537,
+        321,
+        279,
+        30592,
+        88408,
+        8574,
+        279,
+        14367,
+        5883,
+        13,
+        1165,
+        14428,
+        13569,
+        364,
+        264,
+        1345,
+        321,
+        1179,
+        10184,
+        3043,
+        279,
+        2235,
+        9506,
+        13759,
+        13,
+        357,
+        1623,
+        13874,
+        310,
+        264,
+        9613,
+        2438,
+        94736,
+        10255,
+        303,
+        264,
+        668,
+        358,
+        4757,
+        11,
+        321,
+        1024,
+        6764,
+        28761,
+        1024,
+        685,
+        310,
+        5372,
+        424,
+        13
+      ],
+      "unique_rows": 856,
+      "rows_sha256": "beb672a93af6413229a3e157db5219b12500bedbd529b686c761d259e4952c56",
+      "tokens": 54,
+      "stages": {
+        "lookup": {
+          "relative_l2": 0.4317453520144081,
+          "cosine": 0.9019955882251319,
+          "median_token_relative_l2": 0.4317599329391888,
+          "max_token_relative_l2": 0.4501720203535913
+        },
+        "key": {
+          "relative_l2": 0.12880154286668474,
+          "cosine": 0.9916795203447861,
+          "median_token_relative_l2": 0.12699298039368867,
+          "max_token_relative_l2": 0.21597693314508395
+        },
+        "value": {
+          "relative_l2": 0.38366190459049715,
+          "cosine": 0.92456047327552,
+          "median_token_relative_l2": 0.4093959282110397,
+          "max_token_relative_l2": 0.4411757300789752
+        },
+        "gate": {
+          "relative_l2": 0.07893530344229313,
+          "cosine": 0.9970603351195267,
+          "median_token_relative_l2": 0.05445534263360555,
+          "max_token_relative_l2": 0.25318304539182596
+        },
+        "direct": {
+          "relative_l2": 0.4108711705564844,
+          "cosine": 0.9118321445917636,
+          "median_token_relative_l2": 0.4118363541883664,
+          "max_token_relative_l2": 0.47293391469342816
+        },
+        "conv": {
+          "relative_l2": 0.18453087743964325,
+          "cosine": 0.9828666705789368,
+          "median_token_relative_l2": 0.18915924657100738,
+          "max_token_relative_l2": 0.22670028068566744
+        },
+        "addition": {
+          "relative_l2": 0.33472043048613653,
+          "cosine": 0.942393975790094,
+          "median_token_relative_l2": 0.27472938704604793,
+          "max_token_relative_l2": 0.4209216412344611
+        },
+        "residual": {
+          "relative_l2": 0.0639343300476589,
+          "cosine": 0.9979547872938004,
+          "median_token_relative_l2": 0.042978780264034386,
+          "max_token_relative_l2": 0.14429005349338436
+        },
+        "gate_only": {
+          "relative_l2": 0.06864152788084966,
+          "cosine": 0.9976799605778854,
+          "median_token_relative_l2": 0.03656501274399261,
+          "max_token_relative_l2": 0.21108618825356024
+        },
+        "value_only": {
+          "relative_l2": 0.33045054059388557,
+          "cosine": 0.944019970672481,
+          "median_token_relative_l2": 0.2749086910826761,
+          "max_token_relative_l2": 0.42174561669820726
+        }
+      },
+      "gates": {
+        "count": 216,
+        "mean_abs_gap": 0.001456375439576934,
+        "max_abs_gap": 0.02167615294456482,
+        "at_least_01": 0,
+        "half_crossings": 0
+      }
+    },
+    "lists": {
+      "text": "def recent_items(items, cutoff):\n    result = []\n    for key, stamp in items.items():\n        if stamp >= cutoff:\n            result.append((stamp, key))\n    result.sort(reverse=True)\n    return result[:10]\n",
+      "token_ids": [
+        727,
+        3110,
+        11789,
+        23573,
+        11,
+        42809,
+        1590,
+        198,
+        262,
+        1067,
+        283,
+        2958,
+        198,
+        262,
+        364,
+        1328,
+        11,
+        20555,
+        303,
+        3470,
+        9328,
+        4406,
+        198,
+        285,
+        413,
+        20555,
+        2518,
+        42809,
+        25,
+        198,
+        309,
+        1067,
+        1989,
+        1148,
+        47464,
+        11,
+        1328,
+        578,
+        198,
+        262,
+        1067,
+        10299,
+        45562,
+        3497,
+        8,
+        198,
+        262,
+        460,
+        1067,
+        3337,
+        16,
+        15,
+        60,
+        198
+      ],
+      "unique_rows": 824,
+      "rows_sha256": "ea34feb736c1f048a15fdd653e7be2024ab1a6dfa93a7610e4e0687aa5359f2f",
+      "tokens": 54,
+      "stages": {
+        "lookup": {
+          "relative_l2": 0.43190491955998195,
+          "cosine": 0.9019191777929659,
+          "median_token_relative_l2": 0.4307731756837203,
+          "max_token_relative_l2": 0.4492055427128315
+        },
+        "key": {
+          "relative_l2": 0.12408064787211573,
+          "cosine": 0.9922727819893074,
+          "median_token_relative_l2": 0.11554755801636335,
+          "max_token_relative_l2": 0.18335635130223224
+        },
+        "value": {
+          "relative_l2": 0.34763316983154124,
+          "cosine": 0.940794036908552,
+          "median_token_relative_l2": 0.39490380970757466,
+          "max_token_relative_l2": 0.4431887790056597
+        },
+        "gate": {
+          "relative_l2": 0.07223192524454784,
+          "cosine": 0.9982865662259465,
+          "median_token_relative_l2": 0.046169862177708354,
+          "max_token_relative_l2": 0.22474250963107323
+        },
+        "direct": {
+          "relative_l2": 0.39668502348640866,
+          "cosine": 0.9179795122527504,
+          "median_token_relative_l2": 0.396127499982889,
+          "max_token_relative_l2": 0.47516069961248686
+        },
+        "conv": {
+          "relative_l2": 0.17178168038442546,
+          "cosine": 0.9851658991634572,
+          "median_token_relative_l2": 0.1773877925178974,
+          "max_token_relative_l2": 0.2531549193331923
+        },
+        "addition": {
+          "relative_l2": 0.3317345416606664,
+          "cosine": 0.9433778636575384,
+          "median_token_relative_l2": 0.25214900816900043,
+          "max_token_relative_l2": 0.40889666696466215
+        },
+        "residual": {
+          "relative_l2": 0.07763937071640079,
+          "cosine": 0.9969819137426523,
+          "median_token_relative_l2": 0.05990498342843449,
+          "max_token_relative_l2": 0.16314066917107883
+        },
+        "gate_only": {
+          "relative_l2": 0.057873172625148364,
+          "cosine": 0.9985872122560677,
+          "median_token_relative_l2": 0.03487351812714863,
+          "max_token_relative_l2": 0.1552320951427402
+        },
+        "value_only": {
+          "relative_l2": 0.33054647759346295,
+          "cosine": 0.9440494987610535,
+          "median_token_relative_l2": 0.26002365592685844,
+          "max_token_relative_l2": 0.4079599475608007
+        }
+      },
+      "gates": {
+        "count": 216,
+        "mean_abs_gap": 0.001393638551235199,
+        "max_abs_gap": 0.01971711963415146,
+        "at_least_01": 0,
+        "half_crossings": 0
+      }
+    },
+    "refrain": {
+      "text": "We stood near the bank and watched the river rise. We stood near the bank and watched the ferry leave. We stood near the bank and watched the moon appear. We stood near the bank and watched the rain fall. We stood near the bank and watched the water.",
+      "token_ids": [
+        1596,
+        14217,
+        3043,
+        279,
+        5883,
+        321,
+        14936,
+        279,
+        14367,
+        9704,
+        13,
+        1165,
+        14217,
+        3043,
+        279,
+        5883,
+        321,
+        14936,
+        279,
+        49813,
+        5106,
+        13,
+        1165,
+        14217,
+        3043,
+        279,
+        5883,
+        321,
+        14936,
+        279,
+        17257,
+        4833,
+        13,
+        1165,
+        14217,
+        3043,
+        279,
+        5883,
+        321,
+        14936,
+        279,
+        10849,
+        4255,
+        13,
+        1165,
+        14217,
+        3043,
+        279,
+        5883,
+        321,
+        14936,
+        279,
+        2919,
+        13
+      ],
+      "unique_rows": 416,
+      "rows_sha256": "1f9ddae50602f5833d43890b13f24cc53f66ac73b2adc4d71e550bf18dfb0cf5",
+      "tokens": 54,
+      "stages": {
+        "lookup": {
+          "relative_l2": 0.4332834773629039,
+          "cosine": 0.9012578049816549,
+          "median_token_relative_l2": 0.43311534174478644,
+          "max_token_relative_l2": 0.4474026654497998
+        },
+        "key": {
+          "relative_l2": 0.12755297838003385,
+          "cosine": 0.9918332792648801,
+          "median_token_relative_l2": 0.12249359428599206,
+          "max_token_relative_l2": 0.17320512624159573
+        },
+        "value": {
+          "relative_l2": 0.3867907500368354,
+          "cosine": 0.9231087577558648,
+          "median_token_relative_l2": 0.4037238605193465,
+          "max_token_relative_l2": 0.44391605430329695
+        },
+        "gate": {
+          "relative_l2": 0.06621830865407667,
+          "cosine": 0.9983234933837369,
+          "median_token_relative_l2": 0.05177536273157529,
+          "max_token_relative_l2": 0.1764281297007699
+        },
+        "direct": {
+          "relative_l2": 0.40159952058210596,
+          "cosine": 0.9158389933423172,
+          "median_token_relative_l2": 0.4077388918674786,
+          "max_token_relative_l2": 0.44507989091369465
+        },
+        "conv": {
+          "relative_l2": 0.18328462512253965,
+          "cosine": 0.9831046405084527,
+          "median_token_relative_l2": 0.18782433147951316,
+          "max_token_relative_l2": 0.2231040108250512
+        },
+        "addition": {
+          "relative_l2": 0.33424156510916603,
+          "cosine": 0.9425047424660287,
+          "median_token_relative_l2": 0.29345217667653134,
+          "max_token_relative_l2": 0.4018792346529636
+        },
+        "residual": {
+          "relative_l2": 0.06607305186135295,
+          "cosine": 0.9978153140389641,
+          "median_token_relative_l2": 0.04735421015990379,
+          "max_token_relative_l2": 0.12398613936389768
+        },
+        "gate_only": {
+          "relative_l2": 0.05848420818172631,
+          "cosine": 0.9983956270014955,
+          "median_token_relative_l2": 0.03243772552015903,
+          "max_token_relative_l2": 0.15889975396671183
+        },
+        "value_only": {
+          "relative_l2": 0.33114714559273123,
+          "cosine": 0.9437564682861436,
+          "median_token_relative_l2": 0.29447085216926927,
+          "max_token_relative_l2": 0.39836272522694444
+        }
+      },
+      "gates": {
+        "count": 216,
+        "mean_abs_gap": 0.001424680053686542,
+        "max_abs_gap": 0.017136134207248688,
+        "at_least_01": 0,
+        "half_crossings": 0
+      }
+    }
+  },
+  "pooled": {
+    "tokens": 216,
+    "stages": {
+      "lookup": {
+        "relative_l2": 0.4318476874347159,
+        "cosine": 0.9019465940301163,
+        "median_token_relative_l2": 0.43170086581819767,
+        "max_token_relative_l2": 0.4501720203535913
+      },
+      "key": {
+        "relative_l2": 0.12497126259846657,
+        "cosine": 0.9921619121894826,
+        "median_token_relative_l2": 0.11932129253279222,
+        "max_token_relative_l2": 0.21597693314508395
+      },
+      "value": {
+        "relative_l2": 0.36484096002108285,
+        "cosine": 0.9331062002434124,
+        "median_token_relative_l2": 0.3986782877365997,
+        "max_token_relative_l2": 0.44391605430329695
+      },
+      "gate": {
+        "relative_l2": 0.07339528501991757,
+        "cosine": 0.9977032517905111,
+        "median_token_relative_l2": 0.05634370924505097,
+        "max_token_relative_l2": 0.25318304539182596
+      },
+      "direct": {
+        "relative_l2": 0.401359050934447,
+        "cosine": 0.9160203641287952,
+        "median_token_relative_l2": 0.39983449574332874,
+        "max_token_relative_l2": 0.47516069961248686
+      },
+      "conv": {
+        "relative_l2": 0.17724869442693955,
+        "cosine": 0.9841957177893574,
+        "median_token_relative_l2": 0.17955910120326832,
+        "max_token_relative_l2": 0.2531549193331923
+      },
+      "addition": {
+        "relative_l2": 0.3327763253496229,
+        "cosine": 0.9430411449564038,
+        "median_token_relative_l2": 0.26950768152378224,
+        "max_token_relative_l2": 0.42209993166305615
+      },
+      "residual": {
+        "relative_l2": 0.07196073643371233,
+        "cosine": 0.9974082460459122,
+        "median_token_relative_l2": 0.05033204522427642,
+        "max_token_relative_l2": 0.16314066917107883
+      },
+      "gate_only": {
+        "relative_l2": 0.06144741964326487,
+        "cosine": 0.9982134651228315,
+        "median_token_relative_l2": 0.0374561525913155,
+        "max_token_relative_l2": 0.21108618825356024
+      },
+      "value_only": {
+        "relative_l2": 0.32991816215535663,
+        "cosine": 0.9442245661635743,
+        "median_token_relative_l2": 0.26892097174315965,
+        "max_token_relative_l2": 0.42174561669820726
+      }
+    },
+    "gates": {
+      "count": 864,
+      "mean_abs_gap": 0.0014299468739240925,
+      "max_abs_gap": 0.02167615294456482,
+      "at_least_01": 0,
+      "half_crossings": 0
+    }
+  }
+}

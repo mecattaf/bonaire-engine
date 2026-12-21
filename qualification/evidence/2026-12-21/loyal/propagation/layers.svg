@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="600" viewBox="0 0 1040 600">
+<title>Effect of changing only the lexical rows on two Loyal v2 prefills</title>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g font-family="DejaVu Sans,sans-serif" fill="#192b3a">
+<text x="32" y="38" text-anchor="start" font-size="23">Through 40 Loyal blocks with only the Engram rows changed</text>
+<text x="32" y="65" text-anchor="start" font-size="15">Each prompt has 54 fixed input positions. The two runs match at block 0.</text>
+<polyline points="705.00,60.00 745.00,60.00" stroke="#006b79" fill="none" stroke-width="3"/>
+<text x="753" y="65" text-anchor="start" font-size="15">Python</text>
+<polyline points="869.00,60.00 909.00,60.00" stroke="#bb4918" fill="none" stroke-width="3" stroke-dasharray="8 4"/>
+<text x="917" y="65" text-anchor="start" font-size="15">Prose</text>
+<text x="32" y="110" text-anchor="start" font-size="17">Relative change in the residual stream</text>
+<polyline points="77.00,130.00 974.00,130.00" stroke="#dce4ec" fill="none" stroke-width="1"/>
+<text x="67" y="135" text-anchor="end" font-size="14">40%</text>
+<polyline points="77.00,170.00 974.00,170.00" stroke="#dce4ec" fill="none" stroke-width="1"/>
+<text x="67" y="175" text-anchor="end" font-size="14">30%</text>
+<polyline points="77.00,210.00 974.00,210.00" stroke="#dce4ec" fill="none" stroke-width="1"/>
+<text x="67" y="215" text-anchor="end" font-size="14">20%</text>
+<polyline points="77.00,250.00 974.00,250.00" stroke="#dce4ec" fill="none" stroke-width="1"/>
+<text x="67" y="255" text-anchor="end" font-size="14">10%</text>
+<polyline points="77.00,290.00 974.00,290.00" stroke="#dce4ec" fill="none" stroke-width="1"/>
+<text x="67" y="295" text-anchor="end" font-size="14">0%</text>
+<text x="77" y="312" text-anchor="middle" font-size="14">0</text>
+<text x="192" y="312" text-anchor="middle" font-size="14">5</text>
+<text x="307" y="312" text-anchor="middle" font-size="14">10</text>
+<text x="422" y="312" text-anchor="middle" font-size="14">15</text>
+<text x="537" y="312" text-anchor="middle" font-size="14">20</text>
+<text x="652" y="312" text-anchor="middle" font-size="14">25</text>
+<text x="767" y="312" text-anchor="middle" font-size="14">30</text>
+<text x="882" y="312" text-anchor="middle" font-size="14">35</text>
+<text x="974" y="312" text-anchor="middle" font-size="14">39</text>
+<polyline points="77.00,290.00 100.00,252.17 123.00,247.58 146.00,244.35 169.00,170.44 192.00,176.78 215.00,180.58 238.00,182.01 261.00,184.44 284.00,186.78 307.00,191.23 330.00,203.74 353.00,206.53 376.00,204.61 399.00,225.50 422.00,224.54 445.00,220.94 468.00,209.18 491.00,208.50 514.00,204.72 537.00,201.06 560.00,190.93 583.00,183.43 606.00,178.54 629.00,176.92 652.00,186.13 675.00,189.82 698.00,189.08 721.00,189.74 744.00,199.87 767.00,199.30 790.00,197.91 813.00,195.28 836.00,213.36 859.00,212.05 882.00,212.31 905.00,212.33 928.00,213.27 951.00,214.90 974.00,215.51" stroke="#006b79" fill="none" stroke-width="3"/>
+<polyline points="77.00,290.00 100.00,262.65 123.00,258.43 146.00,256.12 169.00,249.25 192.00,249.70 215.00,249.99 238.00,249.57 261.00,249.22 284.00,248.00 307.00,248.49 330.00,251.65 353.00,249.14 376.00,243.24 399.00,248.80 422.00,248.05 445.00,244.23 468.00,232.00 491.00,234.25 514.00,231.07 537.00,227.50 560.00,219.97 583.00,214.39 606.00,209.10 629.00,211.15 652.00,222.32 675.00,226.37 698.00,226.47 721.00,228.81 744.00,233.22 767.00,233.38 790.00,233.02 813.00,233.18 836.00,242.07 859.00,242.24 882.00,242.08 905.00,242.16 928.00,242.73 951.00,243.01 974.00,244.23" stroke="#bb4918" fill="none" stroke-width="3" stroke-dasharray="8 4"/>
+<text x="32" y="348" text-anchor="start" font-size="17">Positions where the set of eight selected experts changed</text>
+<polyline points="77.00,368.00 974.00,368.00" stroke="#dce4ec" fill="none" stroke-width="1"/>
+<text x="67" y="373" text-anchor="end" font-size="14">100%</text>
+<polyline points="77.00,408.00 974.00,408.00" stroke="#dce4ec" fill="none" stroke-width="1"/>
+<text x="67" y="413" text-anchor="end" font-size="14">75%</text>
+<polyline points="77.00,448.00 974.00,448.00" stroke="#dce4ec" fill="none" stroke-width="1"/>
+<text x="67" y="453" text-anchor="end" font-size="14">50%</text>
+<polyline points="77.00,488.00 974.00,488.00" stroke="#dce4ec" fill="none" stroke-width="1"/>
+<text x="67" y="493" text-anchor="end" font-size="14">25%</text>
+<polyline points="77.00,528.00 974.00,528.00" stroke="#dce4ec" fill="none" stroke-width="1"/>
+<text x="67" y="533" text-anchor="end" font-size="14">0%</text>
+<text x="77" y="550" text-anchor="middle" font-size="14">0</text>
+<text x="192" y="550" text-anchor="middle" font-size="14">5</text>
+<text x="307" y="550" text-anchor="middle" font-size="14">10</text>
+<text x="422" y="550" text-anchor="middle" font-size="14">15</text>
+<text x="537" y="550" text-anchor="middle" font-size="14">20</text>
+<text x="652" y="550" text-anchor="middle" font-size="14">25</text>
+<text x="767" y="550" text-anchor="middle" font-size="14">30</text>
+<text x="882" y="550" text-anchor="middle" font-size="14">35</text>
+<text x="974" y="550" text-anchor="middle" font-size="14">39</text>
+<polyline points="77.00,528.00 100.00,418.37 123.00,433.19 146.00,433.19 169.00,424.30 192.00,421.33 215.00,418.37 238.00,400.59 261.00,430.22 284.00,450.96 307.00,400.59 330.00,421.33 353.00,415.41 376.00,418.37 399.00,453.93 422.00,403.56 445.00,397.63 468.00,430.22 491.00,421.33 514.00,415.41 537.00,412.44 560.00,403.56 583.00,409.48 606.00,397.63 629.00,400.59 652.00,409.48 675.00,412.44 698.00,412.44 721.00,394.67 744.00,388.74 767.00,391.70 790.00,391.70 813.00,403.56 836.00,400.59 859.00,385.78 882.00,403.56 905.00,391.70 928.00,403.56 951.00,421.33 974.00,415.41" stroke="#006b79" fill="none" stroke-width="3"/>
+<polyline points="77.00,528.00 100.00,456.89 123.00,436.15 146.00,439.11 169.00,462.81 192.00,439.11 215.00,450.96 238.00,442.07 261.00,471.70 284.00,474.67 307.00,450.96 330.00,462.81 353.00,474.67 376.00,459.85 399.00,480.59 422.00,442.07 445.00,445.04 468.00,450.96 491.00,459.85 514.00,439.11 537.00,450.96 560.00,442.07 583.00,430.22 606.00,421.33 629.00,430.22 652.00,448.00 675.00,459.85 698.00,436.15 721.00,453.93 744.00,442.07 767.00,430.22 790.00,448.00 813.00,445.04 836.00,439.11 859.00,456.89 882.00,465.78 905.00,453.93 928.00,468.74 951.00,486.52 974.00,489.48" stroke="#bb4918" fill="none" stroke-width="3" stroke-dasharray="8 4"/>
+<text x="523" y="578" text-anchor="middle" font-size="14">Block index · Strix CPU · Original BF16 rows compared with published ternary rows</text>
+</g>
+</svg>

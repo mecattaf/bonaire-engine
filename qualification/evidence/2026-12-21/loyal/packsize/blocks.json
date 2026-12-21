@@ -1,0 +1,31 @@
+{
+  "scope": "Authenticated prepared 128 KiB units, in-memory only. One compression per unique unit. Reweight by request multiplicity after deduplication per batch.",
+  "loyal": "0fd0bfd5114e9bb85a1423a2908c6eac22ccdc66",
+  "zstd": [
+    1,
+    5,
+    7
+  ],
+  "unique_blocks": 4957,
+  "cold_blocks": 11288,
+  "blocks_per_role_cache": 10922,
+  "sha256": "ef26398ec2d92da108e31b983abe080cf6b091bd6dfb10ca4877c213a131976e",
+  "levels": {
+    "3": {
+      "zstd_bytes": 1425770484,
+      "raw_fallback_bytes": 1425770484,
+      "aligned_bytes": 1433284608,
+      "aligned_bytes_with_indefinite_per_role_cache": 1386811392,
+      "encode_cpu_ns_unique": 630788931,
+      "decode_cpu_ns_unique": 383156078
+    },
+    "15": {
+      "zstd_bytes": 1415468325,
+      "raw_fallback_bytes": 1415468325,
+      "aligned_bytes": 1433120768,
+      "aligned_bytes_with_indefinite_per_role_cache": 1386655744,
+      "encode_cpu_ns_unique": 16784155668,
+      "decode_cpu_ns_unique": 450734253
+    }
+  }
+}

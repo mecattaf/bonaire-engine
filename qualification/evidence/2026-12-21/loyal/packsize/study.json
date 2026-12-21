@@ -1,0 +1,307 @@
+{
+  "scope": "Strix single-process in-memory Zstd frames. No model, filesystem or PS4 changes.",
+  "loyal": "0fd0bfd5114e9bb85a1423a2908c6eac22ccdc66",
+  "qwen": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+  "python": "3.14.6",
+  "zstd": [
+    1,
+    5,
+    7
+  ],
+  "samples": {
+    "published_trits": {
+      "sha256": "18eaf76c544830d51d48f500da07234e82391e8129627bf3625524d26a3633d0",
+      "tests": {
+        "4096-3": {
+          "frames": 8192,
+          "smaller_frames": 8174,
+          "bytes_in": 33554432,
+          "bytes_zstd": 32931943,
+          "bytes_with_raw_fallback": 32931763,
+          "bytes_aligned_with_fallback": 33554432,
+          "encode_cpu_ns": 59989769,
+          "decode_cpu_ns": 30958753
+        },
+        "4096-15": {
+          "frames": 8192,
+          "smaller_frames": 8192,
+          "bytes_in": 33554432,
+          "bytes_zstd": 32900372,
+          "bytes_with_raw_fallback": 32900372,
+          "bytes_aligned_with_fallback": 33554432,
+          "encode_cpu_ns": 587706394,
+          "decode_cpu_ns": 31297245
+        },
+        "131072-3": {
+          "frames": 256,
+          "smaller_frames": 256,
+          "bytes_in": 33554432,
+          "bytes_zstd": 32379696,
+          "bytes_with_raw_fallback": 32379696,
+          "bytes_aligned_with_fallback": 32505856,
+          "encode_cpu_ns": 23126631,
+          "decode_cpu_ns": 17228107
+        },
+        "131072-15": {
+          "frames": 256,
+          "smaller_frames": 256,
+          "bytes_in": 33554432,
+          "bytes_zstd": 32407936,
+          "bytes_with_raw_fallback": 32407936,
+          "bytes_aligned_with_fallback": 32505856,
+          "encode_cpu_ns": 743558096,
+          "decode_cpu_ns": 20039835
+        }
+      }
+    },
+    "published_scales": {
+      "sha256": "e034f7bfeefb530322335ac7db4560455343f392c8e39a6b3ea169b7d8df3996",
+      "tests": {
+        "4096-3": {
+          "frames": 4096,
+          "smaller_frames": 4096,
+          "bytes_in": 16777216,
+          "bytes_zstd": 11902094,
+          "bytes_with_raw_fallback": 11902094,
+          "bytes_aligned_with_fallback": 16777216,
+          "encode_cpu_ns": 36516940,
+          "decode_cpu_ns": 16345622
+        },
+        "4096-15": {
+          "frames": 4096,
+          "smaller_frames": 4096,
+          "bytes_in": 16777216,
+          "bytes_zstd": 11889690,
+          "bytes_with_raw_fallback": 11889690,
+          "bytes_aligned_with_fallback": 16777216,
+          "encode_cpu_ns": 408824709,
+          "decode_cpu_ns": 19124531
+        },
+        "131072-3": {
+          "frames": 128,
+          "smaller_frames": 128,
+          "bytes_in": 16777216,
+          "bytes_zstd": 11638025,
+          "bytes_with_raw_fallback": 11638025,
+          "bytes_aligned_with_fallback": 12054528,
+          "encode_cpu_ns": 24636598,
+          "decode_cpu_ns": 6308452
+        },
+        "131072-15": {
+          "frames": 128,
+          "smaller_frames": 128,
+          "bytes_in": 16777216,
+          "bytes_zstd": 11606607,
+          "bytes_with_raw_fallback": 11606607,
+          "bytes_aligned_with_fallback": 11919360,
+          "encode_cpu_ns": 584686860,
+          "decode_cpu_ns": 10705762
+        }
+      }
+    },
+    "prepared": {
+      "sha256": "aece0c688660524ed3b0c54069df6c264b53cff55f82f3e9297e9bc88da9238a",
+      "tests": {
+        "4096-3": {
+          "frames": 4096,
+          "smaller_frames": 4093,
+          "bytes_in": 16777216,
+          "bytes_zstd": 16458515,
+          "bytes_with_raw_fallback": 16458485,
+          "bytes_aligned_with_fallback": 16777216,
+          "encode_cpu_ns": 34094474,
+          "decode_cpu_ns": 15671516
+        },
+        "4096-15": {
+          "frames": 4096,
+          "smaller_frames": 4096,
+          "bytes_in": 16777216,
+          "bytes_zstd": 16427267,
+          "bytes_with_raw_fallback": 16427267,
+          "bytes_aligned_with_fallback": 16777216,
+          "encode_cpu_ns": 304560561,
+          "decode_cpu_ns": 16993991
+        },
+        "131072-3": {
+          "frames": 128,
+          "smaller_frames": 128,
+          "bytes_in": 16777216,
+          "bytes_zstd": 16169331,
+          "bytes_with_raw_fallback": 16169331,
+          "bytes_aligned_with_fallback": 16252928,
+          "encode_cpu_ns": 14245579,
+          "decode_cpu_ns": 8833899
+        },
+        "131072-15": {
+          "frames": 128,
+          "smaller_frames": 128,
+          "bytes_in": 16777216,
+          "bytes_zstd": 16052666,
+          "bytes_with_raw_fallback": 16052666,
+          "bytes_aligned_with_fallback": 16252928,
+          "encode_cpu_ns": 402003222,
+          "decode_cpu_ns": 10704471
+        }
+      }
+    },
+    "qwen_bf16": {
+      "sha256": "668a81ed30d2ab773a61afac622d9af89b98070fc60ab8c718e61d7bd42f9bdc",
+      "tests": {
+        "4096-3": {
+          "frames": 2048,
+          "smaller_frames": 2048,
+          "bytes_in": 8388608,
+          "bytes_zstd": 6651980,
+          "bytes_with_raw_fallback": 6651980,
+          "bytes_aligned_with_fallback": 8388608,
+          "encode_cpu_ns": 14650351,
+          "decode_cpu_ns": 7774018
+        },
+        "4096-15": {
+          "frames": 2048,
+          "smaller_frames": 2048,
+          "bytes_in": 8388608,
+          "bytes_zstd": 6670502,
+          "bytes_with_raw_fallback": 6670502,
+          "bytes_aligned_with_fallback": 8388608,
+          "encode_cpu_ns": 172538486,
+          "decode_cpu_ns": 8944230
+        },
+        "131072-3": {
+          "frames": 64,
+          "smaller_frames": 64,
+          "bytes_in": 8388608,
+          "bytes_zstd": 6518789,
+          "bytes_with_raw_fallback": 6518789,
+          "bytes_aligned_with_fallback": 6553600,
+          "encode_cpu_ns": 5359954,
+          "decode_cpu_ns": 4132873
+        },
+        "131072-15": {
+          "frames": 64,
+          "smaller_frames": 64,
+          "bytes_in": 8388608,
+          "bytes_zstd": 6530518,
+          "bytes_with_raw_fallback": 6530518,
+          "bytes_aligned_with_fallback": 6553600,
+          "encode_cpu_ns": 249331332,
+          "decode_cpu_ns": 4873041
+        }
+      }
+    },
+    "actual_requests": {
+      "sha256": "d3e2794902ad196d32423b08acda01913dc780111ac0bcfa1aca4d7796f5007f",
+      "tests": {
+        "4096-3": {
+          "frames": 11386,
+          "smaller_frames": 11373,
+          "bytes_in": 46637056,
+          "bytes_zstd": 45751742,
+          "bytes_with_raw_fallback": 45751612,
+          "bytes_aligned_with_fallback": 46637056,
+          "encode_cpu_ns": 94878527,
+          "decode_cpu_ns": 42847135
+        },
+        "4096-15": {
+          "frames": 11386,
+          "smaller_frames": 11386,
+          "bytes_in": 46637056,
+          "bytes_zstd": 45664404,
+          "bytes_with_raw_fallback": 45664404,
+          "bytes_aligned_with_fallback": 46637056,
+          "encode_cpu_ns": 843743349,
+          "decode_cpu_ns": 46396659
+        }
+      }
+    }
+  },
+  "weighted_published_ratio": {
+    "4096-3": {
+      "bytes_zstd": 0.9617361868052235,
+      "bytes_with_raw_fallback": 0.9617312111131356,
+      "bytes_aligned_with_fallback": 1.0
+    },
+    "4096-15": {
+      "bytes_zstd": 0.9608099029825955,
+      "bytes_with_raw_fallback": 0.9608099029825955,
+      "bytes_aligned_with_fallback": 1.0
+    },
+    "131072-3": {
+      "bytes_zstd": 0.9453300091943309,
+      "bytes_with_raw_fallback": 0.9453300091943309,
+      "bytes_aligned_with_fallback": 0.950616366726497
+    },
+    "131072-15": {
+      "bytes_zstd": 0.945974940090295,
+      "bytes_with_raw_fallback": 0.945974940090295,
+      "bytes_aligned_with_fallback": 0.9500325521918378
+    }
+  },
+  "replay": {
+    "prompt": {
+      "pages": 8828,
+      "blocks": 8730,
+      "bytes_4k": 36159488,
+      "bytes_128k": 1144258560,
+      "distinct_pages": 2921,
+      "distinct_blocks": 2810,
+      "tie_ratio": 0.031600801832760594
+    },
+    "feedback": {
+      "pages": 2558,
+      "blocks": 2558,
+      "bytes_4k": 10477568,
+      "bytes_128k": 335282176,
+      "distinct_pages": 2461,
+      "distinct_blocks": 2364,
+      "tie_ratio": 0.03125
+    },
+    "all": {
+      "pages": 11386,
+      "blocks": 11288,
+      "bytes_4k": 46637056,
+      "bytes_128k": 1479540736,
+      "distinct_pages": 5356,
+      "distinct_blocks": 4957,
+      "tie_ratio": 0.03152130581148122
+    },
+    "by_role": {
+      "implement": {
+        "pages": 2793,
+        "blocks": 2768,
+        "bytes_4k": 11440128,
+        "bytes_128k": 362807296,
+        "distinct_pages": 2788,
+        "distinct_blocks": 2678,
+        "tie_ratio": 0.03153224349710983
+      },
+      "review": {
+        "pages": 2792,
+        "blocks": 2766,
+        "bytes_4k": 11436032,
+        "bytes_128k": 362545152,
+        "distinct_pages": 2786,
+        "distinct_blocks": 2683,
+        "tie_ratio": 0.031543745480838756
+      },
+      "test": {
+        "pages": 2833,
+        "blocks": 2810,
+        "bytes_4k": 11603968,
+        "bytes_128k": 368312320,
+        "distinct_pages": 2827,
+        "distinct_blocks": 2717,
+        "tie_ratio": 0.03150578291814947
+      },
+      "design": {
+        "pages": 2968,
+        "blocks": 2944,
+        "bytes_4k": 12156928,
+        "bytes_128k": 385875968,
+        "distinct_pages": 2962,
+        "distinct_blocks": 2844,
+        "tie_ratio": 0.03150475543478261
+      }
+    }
+  }
+}

@@ -1,0 +1,575 @@
+{
+  "scope": "Independent recount of saved binary outcomes, no donor execution or model inference",
+  "console_qualified": false,
+  "revision": "7c8df4e183c700354147fd5f5e41081cd60fe160",
+  "followup_revision": "f757a536f8ff2b8d195cecf1a570cf399a66fcaf",
+  "locked_inputs": {
+    "run3": [
+      "analyze_bench.py",
+      "analyze_edit.py",
+      "analyze_scale.py",
+      "locked_config.json",
+      "run.py",
+      "smem.py"
+    ],
+    "confirm_para": [
+      "analyze_bench.py",
+      "analyze_edit.py",
+      "analyze_scale.py",
+      "confirm_para.py",
+      "locked_config.json",
+      "run.py",
+      "smem.py"
+    ],
+    "after_para": [
+      "after_para.py",
+      "analyze_bench.py",
+      "analyze_edit.py",
+      "analyze_scale.py",
+      "confirm_para.py",
+      "locked_config.json",
+      "run.py",
+      "smem.py"
+    ]
+  },
+  "locked_manifest_sha256": {
+    "run3": "844f3ba8f431df718802b58ba6822933bf3d09e1c77a3e627f66dac9fe198992",
+    "confirm_para": "47ed354f0714e4a03685d5c5c6115137c2ec5e268435b8735fccca4d605833f6",
+    "after_para": "551de61ed791e07c2c34ca2bfbd3b98f8949e735b92621b799dea9bdb9a5dcc8"
+  },
+  "record_sha256": {
+    "edit": "727a9755672df7bb523f9aefbe12c8d61eb0f2af6e43dd04547a36b8dc322d27",
+    "bench": "f00413acaaddf76757cfba7aa484c797673c0cc5745e2c8bbeb882024e2cb4de",
+    "scale": "a06511eb3ff914d399fc4e32aeacf082ac6f7018bd15179e7097b3d35c89dad6",
+    "confirm_para": "d8f509f5c4ce2728ad29ba9babe857a778993bb64471ede41ae0bdb6e0c79d2c",
+    "confirm_para_bench": "bcea44437033a40b3bfda66824eef00544517df1f1edf6ae89e5dd359579284f",
+    "after_para": "683461a69614cb6041a4750f69e773f8a2af949cadbd96b53ad16c896161b132",
+    "after_para_bench": "2bed7d80ef5c2dc874a71c55ae5e5e5408d411316186378818425d98358158a6",
+    "one_word_keys": "9efca2321821fef34e18a7710f2c312cafcb4b95e7941ce9a592a3df587851e5",
+    "original_keys": "c64a86ec64c72f8f600f40a85aeaddc89662c6892d432eb3337e303855de7b91"
+  },
+  "transfers_pp": {
+    "edit": {
+      "sentences": {
+        "mc": {
+          "n": 1080,
+          "before": 116,
+          "after": 793,
+          "gained": 691,
+          "lost": 14,
+          "change_pp": 62.68519
+        },
+        "chat_free": {
+          "n": 1080,
+          "before": 6,
+          "after": 551,
+          "gained": 546,
+          "lost": 1,
+          "change_pp": 50.46296
+        }
+      },
+      "paragraphs": {
+        "mc": {
+          "n": 1080,
+          "before": 116,
+          "after": 157,
+          "gained": 92,
+          "lost": 51,
+          "change_pp": 3.7963
+        },
+        "chat_free": {
+          "n": 1080,
+          "before": 6,
+          "after": 11,
+          "gained": 10,
+          "lost": 5,
+          "change_pp": 0.46296
+        }
+      }
+    },
+    "confirm_para": {
+      "plain": {
+        "mc": {
+          "n": 1080,
+          "before": 97,
+          "after": 385,
+          "gained": 296,
+          "lost": 8,
+          "change_pp": 26.66667
+        },
+        "chat_free": {
+          "n": 1080,
+          "before": 12,
+          "after": 218,
+          "gained": 212,
+          "lost": 6,
+          "change_pp": 19.07407
+        },
+        "reverse": {
+          "n": 1080,
+          "before": 110,
+          "after": 112,
+          "gained": 21,
+          "lost": 19,
+          "change_pp": 0.18519
+        }
+      },
+      "stem": {
+        "mc": {
+          "n": 1080,
+          "before": 102,
+          "after": 318,
+          "gained": 233,
+          "lost": 17,
+          "change_pp": 20.0
+        },
+        "chat_free": {
+          "n": 1080,
+          "before": 8,
+          "after": 200,
+          "gained": 198,
+          "lost": 6,
+          "change_pp": 17.77778
+        },
+        "reverse": {
+          "n": 1080,
+          "before": 115,
+          "after": 116,
+          "gained": 13,
+          "lost": 12,
+          "change_pp": 0.09259
+        }
+      },
+      "double": {
+        "mc": {
+          "n": 1080,
+          "before": 93,
+          "after": 383,
+          "gained": 306,
+          "lost": 16,
+          "change_pp": 26.85185
+        },
+        "chat_free": {
+          "n": 1080,
+          "before": 12,
+          "after": 222,
+          "gained": 215,
+          "lost": 5,
+          "change_pp": 19.44444
+        },
+        "reverse": {
+          "n": 1080,
+          "before": 117,
+          "after": 115,
+          "gained": 19,
+          "lost": 21,
+          "change_pp": -0.18519
+        }
+      }
+    }
+  },
+  "oldest": {
+    "n": 1200,
+    "before": 112,
+    "after": 808,
+    "gained": 716,
+    "lost": 20,
+    "change_pp": 58.0
+  },
+  "replay": {
+    "plain_0": {
+      "questions": 1620,
+      "flips": 0
+    },
+    "plain_3": {
+      "questions": 1620,
+      "flips": 59
+    },
+    "stem_0": {
+      "questions": 1620,
+      "flips": 0
+    },
+    "stem_3": {
+      "questions": 1620,
+      "flips": 26
+    }
+  },
+  "benchmarks": {
+    "bench": {
+      "setup": {
+        "A": {
+          "change_pp": -4.54634,
+          "tasks_pp": {
+            "mmlu": -4.47368,
+            "winogrande": -1.81531,
+            "piqa": -3.04679,
+            "arc_challenge": -13.3959,
+            "hellaswag": 0.0
+          }
+        },
+        "B": {
+          "change_pp": -1.14976,
+          "tasks_pp": {
+            "mmlu": -0.78947,
+            "winogrande": 0.07893,
+            "piqa": -0.27203,
+            "arc_challenge": -4.26621,
+            "hellaswag": -0.5
+          }
+        },
+        "C": {
+          "change_pp": -5.68742,
+          "tasks_pp": {
+            "mmlu": -7.01754,
+            "winogrande": -3.15706,
+            "piqa": -4.24374,
+            "arc_challenge": -11.51877,
+            "hellaswag": -2.5
+          }
+        }
+      },
+      "scaled": {
+        "A": {
+          "change_pp": -5.93286,
+          "tasks_pp": {
+            "mmlu": -7.54386,
+            "winogrande": -3.15706,
+            "piqa": -4.57018,
+            "arc_challenge": -13.99317,
+            "hellaswag": -0.4
+          }
+        },
+        "B": {
+          "change_pp": -1.69621,
+          "tasks_pp": {
+            "mmlu": -1.84211,
+            "winogrande": -0.39463,
+            "piqa": -0.38085,
+            "arc_challenge": -4.86348,
+            "hellaswag": -1.0
+          }
+        },
+        "C": {
+          "change_pp": -7.85841,
+          "tasks_pp": {
+            "mmlu": -10.70175,
+            "winogrande": -5.20916,
+            "piqa": -7.88901,
+            "arc_challenge": -11.09215,
+            "hellaswag": -4.4
+          }
+        }
+      }
+    },
+    "confirm_para_bench": {
+      "plain": {
+        "A": {
+          "change_pp": -1.06238,
+          "tasks_pp": {
+            "mmlu": -1.46199,
+            "winogrande": -1.42068,
+            "piqa": -0.92492,
+            "arc_challenge": -1.13766,
+            "hellaswag": -0.36667
+          }
+        },
+        "B": {
+          "change_pp": -0.13592,
+          "tasks_pp": {
+            "mmlu": -0.20468,
+            "winogrande": 0.05262,
+            "piqa": 0.18136,
+            "arc_challenge": -0.14221,
+            "hellaswag": -0.56667
+          }
+        },
+        "C": {
+          "change_pp": -1.98812,
+          "tasks_pp": {
+            "mmlu": -1.92982,
+            "winogrande": -2.52565,
+            "piqa": -2.52086,
+            "arc_challenge": -1.56428,
+            "hellaswag": -1.4
+          }
+        }
+      },
+      "stem": {
+        "A": {
+          "change_pp": -0.30004,
+          "tasks_pp": {
+            "mmlu": -0.73099,
+            "winogrande": 0.31571,
+            "piqa": -0.27203,
+            "arc_challenge": -0.31286,
+            "hellaswag": -0.5
+          }
+        },
+        "B": {
+          "change_pp": -0.17417,
+          "tasks_pp": {
+            "mmlu": -0.20468,
+            "winogrande": -0.23678,
+            "piqa": 0.10881,
+            "arc_challenge": 0.02844,
+            "hellaswag": -0.56667
+          }
+        },
+        "C": {
+          "change_pp": -0.56904,
+          "tasks_pp": {
+            "mmlu": -0.4386,
+            "winogrande": -0.99974,
+            "piqa": -0.5078,
+            "arc_challenge": -0.19909,
+            "hellaswag": -0.7
+          }
+        }
+      },
+      "double": {
+        "A": {
+          "change_pp": -0.99578,
+          "tasks_pp": {
+            "mmlu": -2.01754,
+            "winogrande": -0.68403,
+            "piqa": -0.8161,
+            "arc_challenge": -1.19454,
+            "hellaswag": -0.26667
+          }
+        },
+        "B": {
+          "change_pp": -0.12334,
+          "tasks_pp": {
+            "mmlu": -0.11696,
+            "winogrande": -0.18416,
+            "piqa": 0.0,
+            "arc_challenge": 0.28441,
+            "hellaswag": -0.6
+          }
+        },
+        "C": {
+          "change_pp": -2.05845,
+          "tasks_pp": {
+            "mmlu": -2.83626,
+            "winogrande": -1.86793,
+            "piqa": -2.19441,
+            "arc_challenge": -1.39363,
+            "hellaswag": -2.0
+          }
+        }
+      }
+    },
+    "after_para_bench": {
+      "plain-off": {
+        "A": {
+          "change_pp": -1.22609,
+          "tasks_pp": {
+            "mmlu": -2.14912,
+            "winogrande": -1.57853,
+            "piqa": -0.83424,
+            "arc_challenge": -1.15188,
+            "hellaswag": -0.41667
+          }
+        },
+        "B": {
+          "change_pp": -0.35297,
+          "tasks_pp": {
+            "mmlu": -0.54094,
+            "winogrande": -0.35517,
+            "piqa": 0.07254,
+            "arc_challenge": -0.3413,
+            "hellaswag": -0.6
+          }
+        },
+        "C": {
+          "change_pp": -1.99806,
+          "tasks_pp": {
+            "mmlu": -1.92982,
+            "winogrande": -2.18364,
+            "piqa": -2.57526,
+            "arc_challenge": -1.73493,
+            "hellaswag": -1.56667
+          }
+        }
+      },
+      "plain-setup": {
+        "A": {
+          "change_pp": -0.16371,
+          "tasks_pp": {
+            "mmlu": -0.68713,
+            "winogrande": -0.15785,
+            "piqa": 0.09068,
+            "arc_challenge": -0.01422,
+            "hellaswag": -0.05
+          }
+        },
+        "B": {
+          "change_pp": -0.21706,
+          "tasks_pp": {
+            "mmlu": -0.33626,
+            "winogrande": -0.40779,
+            "piqa": -0.10881,
+            "arc_challenge": -0.19909,
+            "hellaswag": -0.03333
+          }
+        },
+        "C": {
+          "change_pp": -0.00994,
+          "tasks_pp": {
+            "mmlu": 0.0,
+            "winogrande": 0.34202,
+            "piqa": -0.05441,
+            "arc_challenge": -0.17065,
+            "hellaswag": -0.16667
+          }
+        }
+      },
+      "stem-off": {
+        "A": {
+          "change_pp": -0.37779,
+          "tasks_pp": {
+            "mmlu": -1.00877,
+            "winogrande": 0.03946,
+            "piqa": -0.2539,
+            "arc_challenge": -0.19909,
+            "hellaswag": -0.46667
+          }
+        },
+        "B": {
+          "change_pp": -0.1334,
+          "tasks_pp": {
+            "mmlu": -0.11696,
+            "winogrande": -0.15785,
+            "piqa": 0.12695,
+            "arc_challenge": 0.01422,
+            "hellaswag": -0.53333
+          }
+        },
+        "C": {
+          "change_pp": -0.49559,
+          "tasks_pp": {
+            "mmlu": -0.42398,
+            "winogrande": -0.71034,
+            "piqa": -0.63475,
+            "arc_challenge": -0.14221,
+            "hellaswag": -0.56667
+          }
+        }
+      },
+      "stem-setup": {
+        "A": {
+          "change_pp": -0.07776,
+          "tasks_pp": {
+            "mmlu": -0.27778,
+            "winogrande": -0.27624,
+            "piqa": 0.01814,
+            "arc_challenge": 0.11377,
+            "hellaswag": 0.03333
+          }
+        },
+        "B": {
+          "change_pp": 0.04078,
+          "tasks_pp": {
+            "mmlu": 0.08772,
+            "winogrande": 0.07893,
+            "piqa": 0.01814,
+            "arc_challenge": -0.01422,
+            "hellaswag": 0.03333
+          }
+        },
+        "C": {
+          "change_pp": 0.07346,
+          "tasks_pp": {
+            "mmlu": 0.01462,
+            "winogrande": 0.2894,
+            "piqa": -0.12695,
+            "arc_challenge": 0.05688,
+            "hellaswag": 0.13333
+          }
+        }
+      }
+    }
+  },
+  "word_keys": {
+    "original_keys": {
+      "percent": {
+        "qwen35->qwen35": {
+          "unwritten_trained": 6.6667,
+          "unwritten_held": 7.2222,
+          "written_trained": 100,
+          "written_held": 11.6667
+        },
+        "qwen35->tinyllama": {
+          "unwritten_trained": 11.6667,
+          "unwritten_held": 10.0,
+          "written_trained": 93.3333,
+          "written_held": 8.3333
+        },
+        "tinyllama->qwen35": {
+          "unwritten_trained": 11.6667,
+          "unwritten_held": 6.1111,
+          "written_trained": 88.3333,
+          "written_held": 6.1111
+        },
+        "tinyllama->tinyllama": {
+          "unwritten_trained": 8.3333,
+          "unwritten_held": 8.3333,
+          "written_trained": 100,
+          "written_held": 9.4444
+        }
+      },
+      "wikitext_perplexity": {
+        "tinyllama": {
+          "off": 21.9141,
+          "setup": 46.0478,
+          "after_all_writes": 38.1972
+        },
+        "qwen35": {
+          "off": 26.0493,
+          "setup": 74.4132,
+          "after_all_writes": 44.9743
+        }
+      }
+    },
+    "one_word_keys": {
+      "percent": {
+        "qwen35->qwen35": {
+          "unwritten_trained": 5.0,
+          "unwritten_held": 8.8889,
+          "written_trained": 100,
+          "written_held": 77.7778
+        },
+        "qwen35->tinyllama": {
+          "unwritten_trained": 3.3333,
+          "unwritten_held": 10.0,
+          "written_trained": 55.0,
+          "written_held": 38.8889
+        },
+        "tinyllama->qwen35": {
+          "unwritten_trained": 11.6667,
+          "unwritten_held": 8.3333,
+          "written_trained": 80.0,
+          "written_held": 72.7778
+        },
+        "tinyllama->tinyllama": {
+          "unwritten_trained": 6.6667,
+          "unwritten_held": 9.4444,
+          "written_trained": 100,
+          "written_held": 64.4444
+        }
+      },
+      "wikitext_perplexity": {
+        "tinyllama": {
+          "off": 21.9141,
+          "setup": 41.3377,
+          "after_all_writes": 38.6944
+        },
+        "qwen35": {
+          "off": 26.0493,
+          "setup": 24.4599,
+          "after_all_writes": 25.187
+        }
+      }
+    }
+  }
+}

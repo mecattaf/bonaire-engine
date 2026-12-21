@@ -1,0 +1,45 @@
+# Could Pack of Pups learn a new fact through Engram?
+
+**For an unchanged checkpoint, measure which prompts would share an edit and keep live facts in a versioned source the worker can query.** EngramEdit shows a way to train a separate collection of corrections for one model. It leaves the base tables intact but changes predictions. The published corrections target LongCat. Applying this idea to Pups would require a separately qualified model variant.
+
+## What was demonstrated
+
+Hongru Cai and coauthors from Hong Kong Polytechnic University, Hangzhou Diagens Biotechnology and the University of Science and Technology of China published [EngramEdit on 7 October 2026](https://arxiv.org/abs/2610.10533v1). The work uses the conditional memory idea described in [DeepSeek Engram](https://arxiv.org/abs/2601.07372). All the paper's experiments use **LongCat-Flash-Lite**, a 68.5B MoE including 31.4B n-gram parameters. [Appendix B.4](https://arxiv.org/pdf/2610.10533v1#page=29) reports two RTX PRO 6000 GPUs. This is the authors' experimental setup. It sets no minimum hardware requirement for using a trained correction.
+
+| Experiment | What the paper reports | Interpretation |
+|---|---|---|
+| [CounterFact, Table 1](https://arxiv.org/pdf/2610.10533v1#page=7) | After 2,000 edits, 99.5% efficacy, 97.0% generalization, 85.2% specificity | A prompt succeeds when the new answer outranks the old one by mean token log probability. On unrelated prompts the preference should reverse. |
+| [ZsRE, Table 1 and metric definition](https://arxiv.org/pdf/2610.10533v1#page=27) | After 2,000 edits, 97.3% efficacy, 93.7% generalization, 38.3% specificity | Token accuracy uses a given correct answer prefix. Pre-edit specificity was 41.6%. Neither benchmark measures unconstrained completed tasks. |
+| [MQuAKE, Figure 3](https://arxiv.org/pdf/2610.10533v1#page=8) | 3,000 cases, each potentially involving several facts. With reasoning prompts, 25.2% accuracy versus 8.5% for fine-tuning. | The reported near-tripling is specific to that comparison. [Four-hop accuracy](https://arxiv.org/pdf/2610.10533v1#page=32) was 15.09%. |
+
+The decisive variable for a pilot is **which other inputs activate the same correction**. In the [CounterFact analysis](https://arxiv.org/pdf/2610.10533v1#page=38), 98.05% of 4,000 held-out paraphrases activated a key associated with their fact. The remaining 1.95% accounted for about half of failures. Of 17,534 initially successful neighborhood prompts, 567 regressed. In a separate [5,000-edit run](https://arxiv.org/pdf/2610.10533v1#page=39), 433 facts shared updated n-grams with another fact and accounted for 48 of 49 edit failures. These are associations in LongCat. Coverage alone cannot establish that Pups would answer correctly, preserve unrelated facts or improve coding.
+
+## What the code actually stores
+
+The [MIT-licensed release](https://github.com/ModalityDance/EngramEdit/blob/fb4089be4eec2575847d7e71342ff545ccb70508/LICENSE) separates the model's original hashed table from the learned corrections.
+
+1. For each requested change, the authors generate four alternate wordings. [Target computation](https://github.com/ModalityDance/EngramEdit/blob/fb4089be4eec2575847d7e71342ff545ccb70508/EngramEdit/engramedit_main.py#L107-L278) uses Adam to find a shared change at the last subject token. Answer loss, a distribution-preservation term and a norm penalty guide the search. Computing targets still needs forward and backward passes through the frozen model.
+2. [Key extraction](https://github.com/ModalityDance/EngramEdit/blob/fb4089be4eec2575847d7e71342ff545ccb70508/EngramEdit/data.py#L87-L118) selects exact two-, three- and four-token suffixes ending at that token. Incomplete windows and windows crossing EOS are excluded. [The joint solver](https://github.com/ModalityDance/EngramEdit/blob/fb4089be4eec2575847d7e71342ff545ccb70508/EngramEdit/engramedit_main.py#L283-L359) allocates target changes across shared keys in FP32. [The published configuration](https://github.com/ModalityDance/EngramEdit/blob/fb4089be4eec2575847d7e71342ff545ccb70508/hparams/EngramEdit/longcat-flash-lite_lenfreq.json) penalizes shorter keys more heavily and increases the penalty with corpus frequency. If two facts require different changes at exactly the same set of keys, the joint system cannot satisfy both targets exactly.
+3. [Inference](https://github.com/ModalityDance/EngramEdit/blob/fb4089be4eec2575847d7e71342ff545ccb70508/EngramEdit/memory.py#L39-L111) checks **every position** for matching token sequences and adds their cumulative vectors to the original embedding output. An unrelated sequence hashing to the same base-table row does not receive a correction. Reusing the actual key does. The checkpoint holds cumulative vectors, so deleting one shared key can undo parts of several edits. Restore a known full revision for reliable rollback.
+
+The [authors' collection](https://huggingface.co/collections/ModalityDance/engramedit) provides three MIT-tagged `engramedit_state.pt` files. Sizes below come from public repository metadata. Each requires the [LongCat base and tokenizer](https://huggingface.co/meituan-longcat/LongCat-Flash-Lite/tree/b62b68827ead0b7fef3ba98b57f18484acaaec06). No checkpoint was loaded for this review.
+
+| State | File bytes |
+|---|---:|
+| [CounterFact 2K](https://huggingface.co/ModalityDance/EngramEdit-LongCat-Flash-Lite-MCF-2K/tree/f640176e92c93c597a15979cab10d7ca66491f00) | 59,332,765 |
+| [ZsRE 2K](https://huggingface.co/ModalityDance/EngramEdit-LongCat-Flash-Lite-zsRE-2K/tree/e05d4626cac5fdd127375d73a27e59916dc95fc6) | 34,222,645 |
+| [MQuAKE 3K](https://huggingface.co/ModalityDance/EngramEdit-LongCat-Flash-Lite-MQuAKE-3K/tree/6222d320052e349af9cf76417ebd329da8b5350b) | 93,877,646 |
+
+## Transfer to the original PS4 engine
+
+[LongCat](https://huggingface.co/meituan-longcat/LongCat-Flash-Lite/blob/b62b68827ead0b7fef3ba98b57f18484acaaec06/config.json) combines twelve projected lookups and its token embedding before the first block. Its corrections are 3,072-wide. [Pups v2](https://huggingface.co/LoyalAI/Pack-of-Pups/tree/0fd0bfd5114e9bb85a1423a2908c6eac22ccdc66) uses eight bigram and eight trigram heads. The [native graph](../engines/loyal/pups/graph.h#L34-L83) concatenates sixteen 128-wide decoded rows, projects keys and values, applies context-dependent gates and convolves the result in the second block. Both token IDs and learned directions differ. Copying, truncating or padding a LongCat delta would have no validated meaning here.
+
+What transfers immediately is the authors' **coverage and interference test**. For scale, 9,253 hypothetical 2,048-wide FP16 vectors would take 37,900,288 bytes before keys and metadata. That count comes from the paper's CounterFact analysis. The actual number of keys needed by Pups remains unknown. A future experiment at the input to Pups' key and value projections would need to learn its own corrections against the frozen graph and then check the native packed path. Adding four-token matching would require three prior IDs across chunk and snapshot boundaries, one more than [Pups currently retains](PUPS-SNAPSHOT.md). This would extend the separate matching logic without changing a single trit. The present engine implements no such editing.
+
+### Bounded read-only pilot
+
+1. Use twelve fictional facts, each with a source prompt, a second mapping expression, two unseen paraphrases and two unrelated controls. Include shared subject suffixes and near names. Freeze all 72 texts before measuring. Render with the [pinned template](PUPS-TOKENIZER.md). Mark the final subject token using offsets in the complete rendered sequence.
+2. Build exact suffix sets at the mapping positions. Compare lengths 2–3 with 2–4 as a separate hypothetical extension. Scan every position of the held-out texts, including boilerplate. Report hits for the intended fact only, another fact only, both or neither. Also count [physical row overlap](PUPS-DIALECT.md) separately, including collisions between different tuples. A shared physical address alone would not activate the authors' exact-key correction.
+3. For each changed key set record the first matching position in each prefix. A future edit must prevent reuse of state containing a changed matching position or any later state. The conservative policy binds the entire correction revision to every snapshot and starts fresh on mismatch. The original verified row cache can remain valid if it stores only immutable base rows. Simulate rejection of stale prefixes and rollback to the old revision. Keep active requests pinned to one revision.
+
+These measurements can reveal missing coverage and ambiguous keys. Only answer-level tests could establish learning. A future comparison would need unchanged Pups, Pups with an explicit versioned fact supplied through a tool, and a separately authorized edited variant, tested on the same held-out questions, unrelated regressions and multi-hop cases. No PS4 inference or training claim follows from this review.

@@ -1,0 +1,10 @@
+{
+  "format": "offline-ds4-menu-v1",
+  "unit": "example",
+  "confirm": "cross",
+  "screens": ["home", "functions", "home"],
+  "steps": [
+    {"button": "up", "hold_us": 104000},
+    {"button": "down", "hold_us": 93000}
+  ]
+}

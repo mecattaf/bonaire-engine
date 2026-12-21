@@ -2,6 +2,8 @@
 
 **Keep the console fully off between jobs.** A paired DualShock 4, its data cable, a screen and the existing NAS are enough for the attended route. There is no demonstrated need for an Orbis inference port. A fully automatic cold launch into Linux remains unproven.
 
+Begin with the [NAS and console prerequisites](PUPS-ADMISSION.md). The disabled network root is a blocker even with all model files present. The [USB pad recorder and interactive rehearsal](PUPS-CONTROL.md) capture only an operator’s reproduction of the gestures. Review the [NFS and interrupt evidence](PUPS-PROBE.md) before any workload. The [500 GB disk](PUPS-LOCAL-DISK.md) has no qualified cache directory.
+
 ## What has worked
 
 On the original CUH-1003A, [the December Linux trial](operations/live-linux-9b.md) ran the 9B control on the GPU. Its later long run tripped the thermal limit. The December 5 operator record shows a requested Linux shutdown reaching System Power Off in the journal and subsequent loss of SSH. It omits physical indicator confirmation. Neither a full remote start cycle nor Pack of Pups on hardware was demonstrated.

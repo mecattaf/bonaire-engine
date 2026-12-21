@@ -1,0 +1,2472 @@
+{
+  "3400": {
+    "independent_prompts": {
+      "coding": {
+        "stream_lru": {
+          "file": 2919,
+          "uswc_read": 1372,
+          "uswc_write": 3330,
+          "host_hit": 411,
+          "gpu_hit": 13950
+        },
+        "stream_pin_4": {
+          "file": 2919,
+          "uswc_read": 0,
+          "uswc_write": 7970,
+          "host_hit": 5051,
+          "gpu_hit": 9310
+        },
+        "stream_age_32": {
+          "file": 2919,
+          "uswc_read": 102,
+          "uswc_write": 5002,
+          "host_hit": 2083,
+          "gpu_hit": 12278
+        }
+      },
+      "review": {
+        "stream_lru": {
+          "file": 6107,
+          "uswc_read": 10318,
+          "uswc_write": 12276,
+          "host_hit": 6169,
+          "gpu_hit": 40204
+        },
+        "stream_pin_4": {
+          "file": 6094,
+          "uswc_read": 0,
+          "uswc_write": 24404,
+          "host_hit": 18310,
+          "gpu_hit": 28076
+        },
+        "stream_age_32": {
+          "file": 6094,
+          "uswc_read": 3442,
+          "uswc_write": 16206,
+          "host_hit": 10112,
+          "gpu_hit": 36274
+        }
+      }
+    },
+    "slot_bytes": 850688,
+    "gpu_slots": 1958,
+    "host_slots": 3400,
+    "quota": 43,
+    "transient_decode_slots": 8,
+    "positions": 192,
+    "aggregate_slots": {
+      "native_lru": {
+        "prefill": {
+          "file": 23208,
+          "uswc_read": 15376,
+          "uswc_write": 23208,
+          "host_hit": 0,
+          "gpu_hit": 0
+        },
+        "decode": {
+          "gpu_hit": 46571,
+          "host_hit": 9528,
+          "file": 5341,
+          "uswc_write": 14869,
+          "uswc_read": 14869
+        }
+      },
+      "fixed_lru": {
+        "prefill": {
+          "file": 23208,
+          "uswc_read": 0,
+          "uswc_write": 23208,
+          "host_hit": 0,
+          "gpu_hit": 0
+        },
+        "decode": {
+          "gpu_hit": 33195,
+          "host_hit": 23197,
+          "file": 5048,
+          "uswc_write": 28245
+        }
+      },
+      "fixed_protected": {
+        "prefill": {
+          "file": 23208,
+          "uswc_read": 0,
+          "uswc_write": 23208,
+          "host_hit": 0,
+          "gpu_hit": 0
+        },
+        "decode": {
+          "gpu_hit": 33123,
+          "host_hit": 23987,
+          "file": 4330,
+          "uswc_write": 28317
+        }
+      },
+      "stream_lru": {
+        "prefill": {
+          "file": 23371,
+          "uswc_read": 35014,
+          "uswc_write": 42846,
+          "host_hit": 19475,
+          "gpu_hit": 147874
+        },
+        "decode": {
+          "gpu_hit": 48748,
+          "host_hit": 8630,
+          "file": 4062,
+          "uswc_write": 12692,
+          "uswc_read": 12692
+        }
+      },
+      "stream_pin_2": {
+        "prefill": {
+          "file": 23327,
+          "uswc_read": 0,
+          "uswc_write": 86012,
+          "host_hit": 62685,
+          "gpu_hit": 104708
+        },
+        "decode": {
+          "gpu_hit": 25531,
+          "host_hit": 31958,
+          "file": 3951,
+          "uswc_write": 35909
+        }
+      },
+      "stream_pin_3": {
+        "prefill": {
+          "file": 23327,
+          "uswc_read": 0,
+          "uswc_write": 78876,
+          "host_hit": 55549,
+          "gpu_hit": 111844
+        },
+        "decode": {
+          "gpu_hit": 27627,
+          "host_hit": 29894,
+          "file": 3919,
+          "uswc_write": 33813
+        }
+      },
+      "stream_pin_4": {
+        "prefill": {
+          "file": 23327,
+          "uswc_read": 0,
+          "uswc_write": 78393,
+          "host_hit": 55066,
+          "gpu_hit": 112327
+        },
+        "decode": {
+          "gpu_hit": 27629,
+          "host_hit": 29896,
+          "file": 3915,
+          "uswc_write": 33811
+        }
+      },
+      "stream_pin_6": {
+        "prefill": {
+          "file": 23331,
+          "uswc_read": 0,
+          "uswc_write": 89397,
+          "host_hit": 66066,
+          "gpu_hit": 101323
+        },
+        "decode": {
+          "gpu_hit": 27509,
+          "host_hit": 30017,
+          "file": 3914,
+          "uswc_write": 33931
+        }
+      },
+      "stream_pin_8": {
+        "prefill": {
+          "file": 23967,
+          "uswc_read": 0,
+          "uswc_write": 102171,
+          "host_hit": 78204,
+          "gpu_hit": 88549
+        },
+        "decode": {
+          "gpu_hit": 32695,
+          "host_hit": 24799,
+          "file": 3946,
+          "uswc_write": 28745
+        }
+      },
+      "stream_age_4": {
+        "prefill": {
+          "file": 23327,
+          "uswc_read": 21088,
+          "uswc_write": 52215,
+          "host_hit": 28888,
+          "gpu_hit": 138505
+        },
+        "decode": {
+          "gpu_hit": 47544,
+          "host_hit": 9982,
+          "file": 3914,
+          "uswc_write": 13896,
+          "uswc_read": 9982
+        }
+      },
+      "stream_age_16": {
+        "prefill": {
+          "file": 23327,
+          "uswc_read": 20874,
+          "uswc_write": 52302,
+          "host_hit": 28975,
+          "gpu_hit": 138418
+        },
+        "decode": {
+          "gpu_hit": 47506,
+          "host_hit": 10020,
+          "file": 3914,
+          "uswc_write": 13934,
+          "uswc_read": 9977
+        }
+      },
+      "stream_age_24": {
+        "prefill": {
+          "file": 23327,
+          "uswc_read": 17141,
+          "uswc_write": 54701,
+          "host_hit": 31374,
+          "gpu_hit": 136019
+        },
+        "decode": {
+          "gpu_hit": 45446,
+          "host_hit": 12080,
+          "file": 3914,
+          "uswc_write": 15994,
+          "uswc_read": 7326
+        }
+      },
+      "stream_age_32": {
+        "prefill": {
+          "file": 23327,
+          "uswc_read": 11960,
+          "uswc_write": 58950,
+          "host_hit": 35623,
+          "gpu_hit": 131770
+        },
+        "decode": {
+          "gpu_hit": 43060,
+          "host_hit": 14469,
+          "file": 3911,
+          "uswc_write": 18380,
+          "uswc_read": 5999
+        }
+      },
+      "stream_age_48": {
+        "prefill": {
+          "file": 23327,
+          "uswc_read": 6029,
+          "uswc_write": 63612,
+          "host_hit": 40285,
+          "gpu_hit": 127108
+        },
+        "decode": {
+          "gpu_hit": 38582,
+          "host_hit": 18924,
+          "file": 3934,
+          "uswc_write": 22858,
+          "uswc_read": 4193
+        }
+      },
+      "stream_age_64": {
+        "prefill": {
+          "file": 23327,
+          "uswc_read": 4055,
+          "uswc_write": 70829,
+          "host_hit": 47502,
+          "gpu_hit": 119891
+        },
+        "decode": {
+          "gpu_hit": 35035,
+          "host_hit": 22466,
+          "file": 3939,
+          "uswc_write": 26405,
+          "uswc_read": 2809
+        }
+      }
+    },
+    "roles": {
+      "implement": {
+        "native_lru": {
+          "prefill_slots": {
+            "file": 5743,
+            "uswc_read": 3785,
+            "uswc_write": 5743,
+            "host_hit": 0,
+            "gpu_hit": 0
+          },
+          "decode_slots": {
+            "gpu_hit": 11389,
+            "host_hit": 2482,
+            "file": 1489,
+            "uswc_write": 3971,
+            "uswc_read": 3971
+          }
+        },
+        "fixed_lru": {
+          "prefill_slots": {
+            "file": 5743,
+            "uswc_read": 0,
+            "uswc_write": 5743,
+            "host_hit": 0,
+            "gpu_hit": 0
+          },
+          "decode_slots": {
+            "gpu_hit": 8069,
+            "host_hit": 5901,
+            "file": 1390,
+            "uswc_write": 7291
+          }
+        },
+        "fixed_protected": {
+          "prefill_slots": {
+            "file": 5743,
+            "uswc_read": 0,
+            "uswc_write": 5743,
+            "host_hit": 0,
+            "gpu_hit": 0
+          },
+          "decode_slots": {
+            "gpu_hit": 8017,
+            "host_hit": 6166,
+            "file": 1177,
+            "uswc_write": 7343
+          }
+        },
+        "stream_lru": {
+          "prefill_slots": {
+            "file": 5781,
+            "uswc_read": 8655,
+            "uswc_write": 10613,
+            "host_hit": 4832,
+            "gpu_hit": 36747
+          },
+          "decode_slots": {
+            "gpu_hit": 11882,
+            "host_hit": 2354,
+            "file": 1124,
+            "uswc_write": 3478,
+            "uswc_read": 3478
+          }
+        },
+        "stream_pin_2": {
+          "prefill_slots": {
+            "file": 5767,
+            "uswc_read": 0,
+            "uswc_write": 21333,
+            "host_hit": 15566,
+            "gpu_hit": 26027
+          },
+          "decode_slots": {
+            "gpu_hit": 4401,
+            "host_hit": 9857,
+            "file": 1102,
+            "uswc_write": 10959
+          }
+        },
+        "stream_pin_3": {
+          "prefill_slots": {
+            "file": 5767,
+            "uswc_read": 0,
+            "uswc_write": 19470,
+            "host_hit": 13703,
+            "gpu_hit": 27890
+          },
+          "decode_slots": {
+            "gpu_hit": 6009,
+            "host_hit": 8282,
+            "file": 1069,
+            "uswc_write": 9351
+          }
+        },
+        "stream_pin_4": {
+          "prefill_slots": {
+            "file": 5767,
+            "uswc_read": 0,
+            "uswc_write": 19384,
+            "host_hit": 13617,
+            "gpu_hit": 27976
+          },
+          "decode_slots": {
+            "gpu_hit": 5968,
+            "host_hit": 8331,
+            "file": 1061,
+            "uswc_write": 9392
+          }
+        },
+        "stream_pin_6": {
+          "prefill_slots": {
+            "file": 5768,
+            "uswc_read": 0,
+            "uswc_write": 22110,
+            "host_hit": 16342,
+            "gpu_hit": 25250
+          },
+          "decode_slots": {
+            "gpu_hit": 6124,
+            "host_hit": 8178,
+            "file": 1058,
+            "uswc_write": 9236
+          }
+        },
+        "stream_pin_8": {
+          "prefill_slots": {
+            "file": 5922,
+            "uswc_read": 0,
+            "uswc_write": 25322,
+            "host_hit": 19400,
+            "gpu_hit": 22038
+          },
+          "decode_slots": {
+            "gpu_hit": 7833,
+            "host_hit": 6469,
+            "file": 1058,
+            "uswc_write": 7527
+          }
+        },
+        "stream_age_4": {
+          "prefill_slots": {
+            "file": 5767,
+            "uswc_read": 5235,
+            "uswc_write": 12952,
+            "host_hit": 7185,
+            "gpu_hit": 34408
+          },
+          "decode_slots": {
+            "gpu_hit": 11529,
+            "host_hit": 2773,
+            "file": 1058,
+            "uswc_write": 3831,
+            "uswc_read": 2773
+          }
+        },
+        "stream_age_16": {
+          "prefill_slots": {
+            "file": 5767,
+            "uswc_read": 5136,
+            "uswc_write": 12962,
+            "host_hit": 7195,
+            "gpu_hit": 34398
+          },
+          "decode_slots": {
+            "gpu_hit": 11499,
+            "host_hit": 2803,
+            "file": 1058,
+            "uswc_write": 3861,
+            "uswc_read": 2769
+          }
+        },
+        "stream_age_24": {
+          "prefill_slots": {
+            "file": 5767,
+            "uswc_read": 4215,
+            "uswc_write": 13514,
+            "host_hit": 7747,
+            "gpu_hit": 33846
+          },
+          "decode_slots": {
+            "gpu_hit": 10539,
+            "host_hit": 3764,
+            "file": 1057,
+            "uswc_write": 4821,
+            "uswc_read": 1939
+          }
+        },
+        "stream_age_32": {
+          "prefill_slots": {
+            "file": 5767,
+            "uswc_read": 2950,
+            "uswc_write": 14553,
+            "host_hit": 8786,
+            "gpu_hit": 32807
+          },
+          "decode_slots": {
+            "gpu_hit": 10241,
+            "host_hit": 4058,
+            "file": 1061,
+            "uswc_write": 5119,
+            "uswc_read": 1401
+          }
+        },
+        "stream_age_48": {
+          "prefill_slots": {
+            "file": 5767,
+            "uswc_read": 1480,
+            "uswc_write": 15798,
+            "host_hit": 10031,
+            "gpu_hit": 31562
+          },
+          "decode_slots": {
+            "gpu_hit": 8997,
+            "host_hit": 5286,
+            "file": 1077,
+            "uswc_write": 6363,
+            "uswc_read": 1084
+          }
+        },
+        "stream_age_64": {
+          "prefill_slots": {
+            "file": 5767,
+            "uswc_read": 998,
+            "uswc_write": 17507,
+            "host_hit": 11740,
+            "gpu_hit": 29853
+          },
+          "decode_slots": {
+            "gpu_hit": 8019,
+            "host_hit": 6249,
+            "file": 1092,
+            "uswc_write": 7341,
+            "uswc_read": 737
+          }
+        }
+      },
+      "review": {
+        "native_lru": {
+          "prefill_slots": {
+            "file": 5877,
+            "uswc_read": 3919,
+            "uswc_write": 5877,
+            "host_hit": 0,
+            "gpu_hit": 0
+          },
+          "decode_slots": {
+            "gpu_hit": 12004,
+            "host_hit": 2030,
+            "file": 1326,
+            "uswc_write": 3356,
+            "uswc_read": 3356
+          }
+        },
+        "fixed_lru": {
+          "prefill_slots": {
+            "file": 5877,
+            "uswc_read": 0,
+            "uswc_write": 5877,
+            "host_hit": 0,
+            "gpu_hit": 0
+          },
+          "decode_slots": {
+            "gpu_hit": 8290,
+            "host_hit": 5827,
+            "file": 1243,
+            "uswc_write": 7070
+          }
+        },
+        "fixed_protected": {
+          "prefill_slots": {
+            "file": 5877,
+            "uswc_read": 0,
+            "uswc_write": 5877,
+            "host_hit": 0,
+            "gpu_hit": 0
+          },
+          "decode_slots": {
+            "gpu_hit": 8297,
+            "host_hit": 5966,
+            "file": 1097,
+            "uswc_write": 7063
+          }
+        },
+        "stream_lru": {
+          "prefill_slots": {
+            "file": 5921,
+            "uswc_read": 8655,
+            "uswc_write": 10613,
+            "host_hit": 4692,
+            "gpu_hit": 36747
+          },
+          "decode_slots": {
+            "gpu_hit": 12528,
+            "host_hit": 1818,
+            "file": 1014,
+            "uswc_write": 2832,
+            "uswc_read": 2832
+          }
+        },
+        "stream_pin_2": {
+          "prefill_slots": {
+            "file": 5914,
+            "uswc_read": 0,
+            "uswc_write": 21625,
+            "host_hit": 15711,
+            "gpu_hit": 25735
+          },
+          "decode_slots": {
+            "gpu_hit": 7921,
+            "host_hit": 6448,
+            "file": 991,
+            "uswc_write": 7439
+          }
+        },
+        "stream_pin_3": {
+          "prefill_slots": {
+            "file": 5914,
+            "uswc_read": 0,
+            "uswc_write": 19973,
+            "host_hit": 14059,
+            "gpu_hit": 27387
+          },
+          "decode_slots": {
+            "gpu_hit": 7883,
+            "host_hit": 6486,
+            "file": 991,
+            "uswc_write": 7477
+          }
+        },
+        "stream_pin_4": {
+          "prefill_slots": {
+            "file": 5914,
+            "uswc_read": 0,
+            "uswc_write": 19855,
+            "host_hit": 13941,
+            "gpu_hit": 27505
+          },
+          "decode_slots": {
+            "gpu_hit": 8112,
+            "host_hit": 6249,
+            "file": 999,
+            "uswc_write": 7248
+          }
+        },
+        "stream_pin_6": {
+          "prefill_slots": {
+            "file": 5915,
+            "uswc_read": 0,
+            "uswc_write": 22606,
+            "host_hit": 16691,
+            "gpu_hit": 24754
+          },
+          "decode_slots": {
+            "gpu_hit": 7878,
+            "host_hit": 6482,
+            "file": 1000,
+            "uswc_write": 7482
+          }
+        },
+        "stream_pin_8": {
+          "prefill_slots": {
+            "file": 6073,
+            "uswc_read": 0,
+            "uswc_write": 25762,
+            "host_hit": 19689,
+            "gpu_hit": 21598
+          },
+          "decode_slots": {
+            "gpu_hit": 8493,
+            "host_hit": 5858,
+            "file": 1009,
+            "uswc_write": 6867
+          }
+        },
+        "stream_age_4": {
+          "prefill_slots": {
+            "file": 5914,
+            "uswc_read": 5178,
+            "uswc_write": 13042,
+            "host_hit": 7128,
+            "gpu_hit": 34318
+          },
+          "decode_slots": {
+            "gpu_hit": 12135,
+            "host_hit": 2227,
+            "file": 998,
+            "uswc_write": 3225,
+            "uswc_read": 2227
+          }
+        },
+        "stream_age_16": {
+          "prefill_slots": {
+            "file": 5914,
+            "uswc_read": 5178,
+            "uswc_write": 13042,
+            "host_hit": 7128,
+            "gpu_hit": 34318
+          },
+          "decode_slots": {
+            "gpu_hit": 12135,
+            "host_hit": 2227,
+            "file": 998,
+            "uswc_write": 3225,
+            "uswc_read": 2227
+          }
+        },
+        "stream_age_24": {
+          "prefill_slots": {
+            "file": 5914,
+            "uswc_read": 4269,
+            "uswc_write": 13748,
+            "host_hit": 7834,
+            "gpu_hit": 33612
+          },
+          "decode_slots": {
+            "gpu_hit": 11726,
+            "host_hit": 2634,
+            "file": 1000,
+            "uswc_write": 3634,
+            "uswc_read": 1859
+          }
+        },
+        "stream_age_32": {
+          "prefill_slots": {
+            "file": 5914,
+            "uswc_read": 3003,
+            "uswc_write": 14876,
+            "host_hit": 8962,
+            "gpu_hit": 32484
+          },
+          "decode_slots": {
+            "gpu_hit": 10869,
+            "host_hit": 3495,
+            "file": 996,
+            "uswc_write": 4491,
+            "uswc_read": 1703
+          }
+        },
+        "stream_age_48": {
+          "prefill_slots": {
+            "file": 5914,
+            "uswc_read": 1513,
+            "uswc_write": 16026,
+            "host_hit": 10112,
+            "gpu_hit": 31334
+          },
+          "decode_slots": {
+            "gpu_hit": 10454,
+            "host_hit": 3908,
+            "file": 998,
+            "uswc_write": 4906,
+            "uswc_read": 1097
+          }
+        },
+        "stream_age_64": {
+          "prefill_slots": {
+            "file": 5914,
+            "uswc_read": 1009,
+            "uswc_write": 18003,
+            "host_hit": 12089,
+            "gpu_hit": 29357
+          },
+          "decode_slots": {
+            "gpu_hit": 9530,
+            "host_hit": 4838,
+            "file": 992,
+            "uswc_write": 5830,
+            "uswc_read": 713
+          }
+        }
+      },
+      "test": {
+        "native_lru": {
+          "prefill_slots": {
+            "file": 5771,
+            "uswc_read": 3813,
+            "uswc_write": 5771,
+            "host_hit": 0,
+            "gpu_hit": 0
+          },
+          "decode_slots": {
+            "gpu_hit": 11751,
+            "host_hit": 2351,
+            "file": 1258,
+            "uswc_write": 3609,
+            "uswc_read": 3609
+          }
+        },
+        "fixed_lru": {
+          "prefill_slots": {
+            "file": 5771,
+            "uswc_read": 0,
+            "uswc_write": 5771,
+            "host_hit": 0,
+            "gpu_hit": 0
+          },
+          "decode_slots": {
+            "gpu_hit": 9012,
+            "host_hit": 5168,
+            "file": 1180,
+            "uswc_write": 6348
+          }
+        },
+        "fixed_protected": {
+          "prefill_slots": {
+            "file": 5771,
+            "uswc_read": 0,
+            "uswc_write": 5771,
+            "host_hit": 0,
+            "gpu_hit": 0
+          },
+          "decode_slots": {
+            "gpu_hit": 9019,
+            "host_hit": 5346,
+            "file": 995,
+            "uswc_write": 6341
+          }
+        },
+        "stream_lru": {
+          "prefill_slots": {
+            "file": 5811,
+            "uswc_read": 8794,
+            "uswc_write": 10752,
+            "host_hit": 4941,
+            "gpu_hit": 36928
+          },
+          "decode_slots": {
+            "gpu_hit": 12291,
+            "host_hit": 2116,
+            "file": 953,
+            "uswc_write": 3069,
+            "uswc_read": 3069
+          }
+        },
+        "stream_pin_2": {
+          "prefill_slots": {
+            "file": 5801,
+            "uswc_read": 0,
+            "uswc_write": 21431,
+            "host_hit": 15630,
+            "gpu_hit": 26249
+          },
+          "decode_slots": {
+            "gpu_hit": 7322,
+            "host_hit": 7116,
+            "file": 922,
+            "uswc_write": 8038
+          }
+        },
+        "stream_pin_3": {
+          "prefill_slots": {
+            "file": 5801,
+            "uswc_read": 0,
+            "uswc_write": 19617,
+            "host_hit": 13816,
+            "gpu_hit": 28063
+          },
+          "decode_slots": {
+            "gpu_hit": 7690,
+            "host_hit": 6755,
+            "file": 915,
+            "uswc_write": 7670
+          }
+        },
+        "stream_pin_4": {
+          "prefill_slots": {
+            "file": 5801,
+            "uswc_read": 0,
+            "uswc_write": 19487,
+            "host_hit": 13686,
+            "gpu_hit": 28193
+          },
+          "decode_slots": {
+            "gpu_hit": 7744,
+            "host_hit": 6700,
+            "file": 916,
+            "uswc_write": 7616
+          }
+        },
+        "stream_pin_6": {
+          "prefill_slots": {
+            "file": 5802,
+            "uswc_read": 0,
+            "uswc_write": 22266,
+            "host_hit": 16464,
+            "gpu_hit": 25414
+          },
+          "decode_slots": {
+            "gpu_hit": 7635,
+            "host_hit": 6809,
+            "file": 916,
+            "uswc_write": 7725
+          }
+        },
+        "stream_pin_8": {
+          "prefill_slots": {
+            "file": 5958,
+            "uswc_read": 0,
+            "uswc_write": 25441,
+            "host_hit": 19483,
+            "gpu_hit": 22239
+          },
+          "decode_slots": {
+            "gpu_hit": 8747,
+            "host_hit": 5676,
+            "file": 937,
+            "uswc_write": 6613
+          }
+        },
+        "stream_age_4": {
+          "prefill_slots": {
+            "file": 5801,
+            "uswc_read": 5278,
+            "uswc_write": 13029,
+            "host_hit": 7228,
+            "gpu_hit": 34651
+          },
+          "decode_slots": {
+            "gpu_hit": 12058,
+            "host_hit": 2385,
+            "file": 917,
+            "uswc_write": 3302,
+            "uswc_read": 2385
+          }
+        },
+        "stream_age_16": {
+          "prefill_slots": {
+            "file": 5801,
+            "uswc_read": 5226,
+            "uswc_write": 13041,
+            "host_hit": 7240,
+            "gpu_hit": 34639
+          },
+          "decode_slots": {
+            "gpu_hit": 12050,
+            "host_hit": 2393,
+            "file": 917,
+            "uswc_write": 3310,
+            "uswc_read": 2384
+          }
+        },
+        "stream_age_24": {
+          "prefill_slots": {
+            "file": 5801,
+            "uswc_read": 4293,
+            "uswc_write": 13628,
+            "host_hit": 7827,
+            "gpu_hit": 34052
+          },
+          "decode_slots": {
+            "gpu_hit": 11420,
+            "host_hit": 3025,
+            "file": 915,
+            "uswc_write": 3940,
+            "uswc_read": 1817
+          }
+        },
+        "stream_age_32": {
+          "prefill_slots": {
+            "file": 5801,
+            "uswc_read": 2970,
+            "uswc_write": 14677,
+            "host_hit": 8876,
+            "gpu_hit": 33003
+          },
+          "decode_slots": {
+            "gpu_hit": 10709,
+            "host_hit": 3737,
+            "file": 914,
+            "uswc_write": 4651,
+            "uswc_read": 1515
+          }
+        },
+        "stream_age_48": {
+          "prefill_slots": {
+            "file": 5801,
+            "uswc_read": 1497,
+            "uswc_write": 15767,
+            "host_hit": 9966,
+            "gpu_hit": 31913
+          },
+          "decode_slots": {
+            "gpu_hit": 9321,
+            "host_hit": 5116,
+            "file": 923,
+            "uswc_write": 6039,
+            "uswc_read": 1010
+          }
+        },
+        "stream_age_64": {
+          "prefill_slots": {
+            "file": 5801,
+            "uswc_read": 1015,
+            "uswc_write": 17538,
+            "host_hit": 11737,
+            "gpu_hit": 30142
+          },
+          "decode_slots": {
+            "gpu_hit": 8787,
+            "host_hit": 5653,
+            "file": 920,
+            "uswc_write": 6573,
+            "uswc_read": 624
+          }
+        }
+      },
+      "design": {
+        "native_lru": {
+          "prefill_slots": {
+            "file": 5817,
+            "uswc_read": 3859,
+            "uswc_write": 5817,
+            "host_hit": 0,
+            "gpu_hit": 0
+          },
+          "decode_slots": {
+            "gpu_hit": 11427,
+            "host_hit": 2665,
+            "file": 1268,
+            "uswc_write": 3933,
+            "uswc_read": 3933
+          }
+        },
+        "fixed_lru": {
+          "prefill_slots": {
+            "file": 5817,
+            "uswc_read": 0,
+            "uswc_write": 5817,
+            "host_hit": 0,
+            "gpu_hit": 0
+          },
+          "decode_slots": {
+            "gpu_hit": 7824,
+            "host_hit": 6301,
+            "file": 1235,
+            "uswc_write": 7536
+          }
+        },
+        "fixed_protected": {
+          "prefill_slots": {
+            "file": 5817,
+            "uswc_read": 0,
+            "uswc_write": 5817,
+            "host_hit": 0,
+            "gpu_hit": 0
+          },
+          "decode_slots": {
+            "gpu_hit": 7790,
+            "host_hit": 6509,
+            "file": 1061,
+            "uswc_write": 7570
+          }
+        },
+        "stream_lru": {
+          "prefill_slots": {
+            "file": 5858,
+            "uswc_read": 8910,
+            "uswc_write": 10868,
+            "host_hit": 5010,
+            "gpu_hit": 37452
+          },
+          "decode_slots": {
+            "gpu_hit": 12047,
+            "host_hit": 2342,
+            "file": 971,
+            "uswc_write": 3313,
+            "uswc_read": 3313
+          }
+        },
+        "stream_pin_2": {
+          "prefill_slots": {
+            "file": 5845,
+            "uswc_read": 0,
+            "uswc_write": 21623,
+            "host_hit": 15778,
+            "gpu_hit": 26697
+          },
+          "decode_slots": {
+            "gpu_hit": 5887,
+            "host_hit": 8537,
+            "file": 936,
+            "uswc_write": 9473
+          }
+        },
+        "stream_pin_3": {
+          "prefill_slots": {
+            "file": 5845,
+            "uswc_read": 0,
+            "uswc_write": 19816,
+            "host_hit": 13971,
+            "gpu_hit": 28504
+          },
+          "decode_slots": {
+            "gpu_hit": 6045,
+            "host_hit": 8371,
+            "file": 944,
+            "uswc_write": 9315
+          }
+        },
+        "stream_pin_4": {
+          "prefill_slots": {
+            "file": 5845,
+            "uswc_read": 0,
+            "uswc_write": 19667,
+            "host_hit": 13822,
+            "gpu_hit": 28653
+          },
+          "decode_slots": {
+            "gpu_hit": 5805,
+            "host_hit": 8616,
+            "file": 939,
+            "uswc_write": 9555
+          }
+        },
+        "stream_pin_6": {
+          "prefill_slots": {
+            "file": 5846,
+            "uswc_read": 0,
+            "uswc_write": 22415,
+            "host_hit": 16569,
+            "gpu_hit": 25905
+          },
+          "decode_slots": {
+            "gpu_hit": 5872,
+            "host_hit": 8548,
+            "file": 940,
+            "uswc_write": 9488
+          }
+        },
+        "stream_pin_8": {
+          "prefill_slots": {
+            "file": 6014,
+            "uswc_read": 0,
+            "uswc_write": 25646,
+            "host_hit": 19632,
+            "gpu_hit": 22674
+          },
+          "decode_slots": {
+            "gpu_hit": 7622,
+            "host_hit": 6796,
+            "file": 942,
+            "uswc_write": 7738
+          }
+        },
+        "stream_age_4": {
+          "prefill_slots": {
+            "file": 5845,
+            "uswc_read": 5397,
+            "uswc_write": 13192,
+            "host_hit": 7347,
+            "gpu_hit": 35128
+          },
+          "decode_slots": {
+            "gpu_hit": 11822,
+            "host_hit": 2597,
+            "file": 941,
+            "uswc_write": 3538,
+            "uswc_read": 2597
+          }
+        },
+        "stream_age_16": {
+          "prefill_slots": {
+            "file": 5845,
+            "uswc_read": 5334,
+            "uswc_write": 13257,
+            "host_hit": 7412,
+            "gpu_hit": 35063
+          },
+          "decode_slots": {
+            "gpu_hit": 11822,
+            "host_hit": 2597,
+            "file": 941,
+            "uswc_write": 3538,
+            "uswc_read": 2597
+          }
+        },
+        "stream_age_24": {
+          "prefill_slots": {
+            "file": 5845,
+            "uswc_read": 4364,
+            "uswc_write": 13811,
+            "host_hit": 7966,
+            "gpu_hit": 34509
+          },
+          "decode_slots": {
+            "gpu_hit": 11761,
+            "host_hit": 2657,
+            "file": 942,
+            "uswc_write": 3599,
+            "uswc_read": 1711
+          }
+        },
+        "stream_age_32": {
+          "prefill_slots": {
+            "file": 5845,
+            "uswc_read": 3037,
+            "uswc_write": 14844,
+            "host_hit": 8999,
+            "gpu_hit": 33476
+          },
+          "decode_slots": {
+            "gpu_hit": 11241,
+            "host_hit": 3179,
+            "file": 940,
+            "uswc_write": 4119,
+            "uswc_read": 1380
+          }
+        },
+        "stream_age_48": {
+          "prefill_slots": {
+            "file": 5845,
+            "uswc_read": 1539,
+            "uswc_write": 16021,
+            "host_hit": 10176,
+            "gpu_hit": 32299
+          },
+          "decode_slots": {
+            "gpu_hit": 9810,
+            "host_hit": 4614,
+            "file": 936,
+            "uswc_write": 5550,
+            "uswc_read": 1002
+          }
+        },
+        "stream_age_64": {
+          "prefill_slots": {
+            "file": 5845,
+            "uswc_read": 1033,
+            "uswc_write": 17781,
+            "host_hit": 11936,
+            "gpu_hit": 30539
+          },
+          "decode_slots": {
+            "gpu_hit": 8699,
+            "host_hit": 5726,
+            "file": 935,
+            "uswc_write": 6661,
+            "uswc_read": 735
+          }
+        }
+      }
+    },
+    "scope": "Cold independent workers. Logical traffic only.",
+    "console_qualified": false
+  },
+  "3625": {
+    "independent_prompts": {
+      "coding": {
+        "stream_lru": {
+          "file": 2919,
+          "uswc_read": 1372,
+          "uswc_write": 3330,
+          "host_hit": 411,
+          "gpu_hit": 13950
+        },
+        "stream_pin_4": {
+          "file": 2919,
+          "uswc_read": 0,
+          "uswc_write": 7970,
+          "host_hit": 5051,
+          "gpu_hit": 9310
+        },
+        "stream_age_32": {
+          "file": 2919,
+          "uswc_read": 102,
+          "uswc_write": 5002,
+          "host_hit": 2083,
+          "gpu_hit": 12278
+        }
+      },
+      "review": {
+        "stream_lru": {
+          "file": 6066,
+          "uswc_read": 10318,
+          "uswc_write": 12276,
+          "host_hit": 6210,
+          "gpu_hit": 40204
+        },
+        "stream_pin_4": {
+          "file": 6051,
+          "uswc_read": 0,
+          "uswc_write": 24404,
+          "host_hit": 18353,
+          "gpu_hit": 28076
+        },
+        "stream_age_32": {
+          "file": 6051,
+          "uswc_read": 3442,
+          "uswc_write": 16203,
+          "host_hit": 10152,
+          "gpu_hit": 36277
+        }
+      }
+    },
+    "slot_bytes": 850688,
+    "gpu_slots": 1958,
+    "host_slots": 3625,
+    "quota": 43,
+    "transient_decode_slots": 8,
+    "positions": 192,
+    "aggregate_slots": {
+      "native_lru": {
+        "prefill": {
+          "file": 23208,
+          "uswc_read": 15376,
+          "uswc_write": 23208,
+          "host_hit": 0,
+          "gpu_hit": 0
+        },
+        "decode": {
+          "gpu_hit": 46571,
+          "host_hit": 10095,
+          "file": 4774,
+          "uswc_write": 14869,
+          "uswc_read": 14869
+        }
+      },
+      "fixed_lru": {
+        "prefill": {
+          "file": 23208,
+          "uswc_read": 0,
+          "uswc_write": 23208,
+          "host_hit": 0,
+          "gpu_hit": 0
+        },
+        "decode": {
+          "gpu_hit": 33225,
+          "host_hit": 23598,
+          "file": 4617,
+          "uswc_write": 28215
+        }
+      },
+      "fixed_protected": {
+        "prefill": {
+          "file": 23208,
+          "uswc_read": 0,
+          "uswc_write": 23208,
+          "host_hit": 0,
+          "gpu_hit": 0
+        },
+        "decode": {
+          "gpu_hit": 33031,
+          "host_hit": 24517,
+          "file": 3892,
+          "uswc_write": 28409
+        }
+      },
+      "stream_lru": {
+        "prefill": {
+          "file": 23272,
+          "uswc_read": 35014,
+          "uswc_write": 42846,
+          "host_hit": 19574,
+          "gpu_hit": 147874
+        },
+        "decode": {
+          "gpu_hit": 48748,
+          "host_hit": 9000,
+          "file": 3692,
+          "uswc_write": 12692,
+          "uswc_read": 12692
+        }
+      },
+      "stream_pin_2": {
+        "prefill": {
+          "file": 23258,
+          "uswc_read": 0,
+          "uswc_write": 86012,
+          "host_hit": 62754,
+          "gpu_hit": 104708
+        },
+        "decode": {
+          "gpu_hit": 25531,
+          "host_hit": 32235,
+          "file": 3674,
+          "uswc_write": 35909
+        }
+      },
+      "stream_pin_3": {
+        "prefill": {
+          "file": 23258,
+          "uswc_read": 0,
+          "uswc_write": 78876,
+          "host_hit": 55618,
+          "gpu_hit": 111844
+        },
+        "decode": {
+          "gpu_hit": 27627,
+          "host_hit": 30144,
+          "file": 3669,
+          "uswc_write": 33813
+        }
+      },
+      "stream_pin_4": {
+        "prefill": {
+          "file": 23258,
+          "uswc_read": 0,
+          "uswc_write": 78393,
+          "host_hit": 55135,
+          "gpu_hit": 112327
+        },
+        "decode": {
+          "gpu_hit": 27629,
+          "host_hit": 30147,
+          "file": 3664,
+          "uswc_write": 33811
+        }
+      },
+      "stream_pin_6": {
+        "prefill": {
+          "file": 23258,
+          "uswc_read": 0,
+          "uswc_write": 89397,
+          "host_hit": 66139,
+          "gpu_hit": 101323
+        },
+        "decode": {
+          "gpu_hit": 27509,
+          "host_hit": 30268,
+          "file": 3663,
+          "uswc_write": 33931
+        }
+      },
+      "stream_pin_8": {
+        "prefill": {
+          "file": 23522,
+          "uswc_read": 0,
+          "uswc_write": 102171,
+          "host_hit": 78649,
+          "gpu_hit": 88549
+        },
+        "decode": {
+          "gpu_hit": 32695,
+          "host_hit": 25015,
+          "file": 3730,
+          "uswc_write": 28745
+        }
+      },
+      "stream_age_4": {
+        "prefill": {
+          "file": 23258,
+          "uswc_read": 21142,
+          "uswc_write": 52200,
+          "host_hit": 28942,
+          "gpu_hit": 138520
+        },
+        "decode": {
+          "gpu_hit": 47590,
+          "host_hit": 10187,
+          "file": 3663,
+          "uswc_write": 13850,
+          "uswc_read": 10187
+        }
+      },
+      "stream_age_16": {
+        "prefill": {
+          "file": 23258,
+          "uswc_read": 20927,
+          "uswc_write": 52290,
+          "host_hit": 29032,
+          "gpu_hit": 138430
+        },
+        "decode": {
+          "gpu_hit": 47534,
+          "host_hit": 10243,
+          "file": 3663,
+          "uswc_write": 13906,
+          "uswc_read": 10160
+        }
+      },
+      "stream_age_24": {
+        "prefill": {
+          "file": 23258,
+          "uswc_read": 17147,
+          "uswc_write": 54691,
+          "host_hit": 31433,
+          "gpu_hit": 136029
+        },
+        "decode": {
+          "gpu_hit": 45444,
+          "host_hit": 12333,
+          "file": 3663,
+          "uswc_write": 15996,
+          "uswc_read": 7390
+        }
+      },
+      "stream_age_32": {
+        "prefill": {
+          "file": 23258,
+          "uswc_read": 11960,
+          "uswc_write": 58948,
+          "host_hit": 35690,
+          "gpu_hit": 131772
+        },
+        "decode": {
+          "gpu_hit": 43046,
+          "host_hit": 14731,
+          "file": 3663,
+          "uswc_write": 18394,
+          "uswc_read": 6043
+        }
+      },
+      "stream_age_48": {
+        "prefill": {
+          "file": 23258,
+          "uswc_read": 6029,
+          "uswc_write": 63621,
+          "host_hit": 40363,
+          "gpu_hit": 127099
+        },
+        "decode": {
+          "gpu_hit": 38562,
+          "host_hit": 19207,
+          "file": 3671,
+          "uswc_write": 22878,
+          "uswc_read": 4194
+        }
+      },
+      "stream_age_64": {
+        "prefill": {
+          "file": 23258,
+          "uswc_read": 4055,
+          "uswc_write": 70830,
+          "host_hit": 47572,
+          "gpu_hit": 119890
+        },
+        "decode": {
+          "gpu_hit": 35018,
+          "host_hit": 22748,
+          "file": 3674,
+          "uswc_write": 26422,
+          "uswc_read": 2809
+        }
+      }
+    },
+    "roles": {
+      "implement": {
+        "native_lru": {
+          "prefill_slots": {
+            "file": 5743,
+            "uswc_read": 3785,
+            "uswc_write": 5743,
+            "host_hit": 0,
+            "gpu_hit": 0
+          },
+          "decode_slots": {
+            "gpu_hit": 11389,
+            "host_hit": 2632,
+            "file": 1339,
+            "uswc_write": 3971,
+            "uswc_read": 3971
+          }
+        },
+        "fixed_lru": {
+          "prefill_slots": {
+            "file": 5743,
+            "uswc_read": 0,
+            "uswc_write": 5743,
+            "host_hit": 0,
+            "gpu_hit": 0
+          },
+          "decode_slots": {
+            "gpu_hit": 8049,
+            "host_hit": 6038,
+            "file": 1273,
+            "uswc_write": 7311
+          }
+        },
+        "fixed_protected": {
+          "prefill_slots": {
+            "file": 5743,
+            "uswc_read": 0,
+            "uswc_write": 5743,
+            "host_hit": 0,
+            "gpu_hit": 0
+          },
+          "decode_slots": {
+            "gpu_hit": 7978,
+            "host_hit": 6318,
+            "file": 1064,
+            "uswc_write": 7382
+          }
+        },
+        "stream_lru": {
+          "prefill_slots": {
+            "file": 5749,
+            "uswc_read": 8655,
+            "uswc_write": 10613,
+            "host_hit": 4864,
+            "gpu_hit": 36747
+          },
+          "decode_slots": {
+            "gpu_hit": 11882,
+            "host_hit": 2457,
+            "file": 1021,
+            "uswc_write": 3478,
+            "uswc_read": 3478
+          }
+        },
+        "stream_pin_2": {
+          "prefill_slots": {
+            "file": 5751,
+            "uswc_read": 0,
+            "uswc_write": 21333,
+            "host_hit": 15582,
+            "gpu_hit": 26027
+          },
+          "decode_slots": {
+            "gpu_hit": 4401,
+            "host_hit": 9964,
+            "file": 995,
+            "uswc_write": 10959
+          }
+        },
+        "stream_pin_3": {
+          "prefill_slots": {
+            "file": 5751,
+            "uswc_read": 0,
+            "uswc_write": 19470,
+            "host_hit": 13719,
+            "gpu_hit": 27890
+          },
+          "decode_slots": {
+            "gpu_hit": 6009,
+            "host_hit": 8361,
+            "file": 990,
+            "uswc_write": 9351
+          }
+        },
+        "stream_pin_4": {
+          "prefill_slots": {
+            "file": 5751,
+            "uswc_read": 0,
+            "uswc_write": 19384,
+            "host_hit": 13633,
+            "gpu_hit": 27976
+          },
+          "decode_slots": {
+            "gpu_hit": 5968,
+            "host_hit": 8403,
+            "file": 989,
+            "uswc_write": 9392
+          }
+        },
+        "stream_pin_6": {
+          "prefill_slots": {
+            "file": 5751,
+            "uswc_read": 0,
+            "uswc_write": 22110,
+            "host_hit": 16359,
+            "gpu_hit": 25250
+          },
+          "decode_slots": {
+            "gpu_hit": 6124,
+            "host_hit": 8247,
+            "file": 989,
+            "uswc_write": 9236
+          }
+        },
+        "stream_pin_8": {
+          "prefill_slots": {
+            "file": 5806,
+            "uswc_read": 0,
+            "uswc_write": 25322,
+            "host_hit": 19516,
+            "gpu_hit": 22038
+          },
+          "decode_slots": {
+            "gpu_hit": 7833,
+            "host_hit": 6519,
+            "file": 1008,
+            "uswc_write": 7527
+          }
+        },
+        "stream_age_4": {
+          "prefill_slots": {
+            "file": 5751,
+            "uswc_read": 5242,
+            "uswc_write": 12943,
+            "host_hit": 7192,
+            "gpu_hit": 34417
+          },
+          "decode_slots": {
+            "gpu_hit": 11543,
+            "host_hit": 2828,
+            "file": 989,
+            "uswc_write": 3817,
+            "uswc_read": 2828
+          }
+        },
+        "stream_age_16": {
+          "prefill_slots": {
+            "file": 5751,
+            "uswc_read": 5144,
+            "uswc_write": 12954,
+            "host_hit": 7203,
+            "gpu_hit": 34406
+          },
+          "decode_slots": {
+            "gpu_hit": 11503,
+            "host_hit": 2868,
+            "file": 989,
+            "uswc_write": 3857,
+            "uswc_read": 2821
+          }
+        },
+        "stream_age_24": {
+          "prefill_slots": {
+            "file": 5751,
+            "uswc_read": 4212,
+            "uswc_write": 13509,
+            "host_hit": 7758,
+            "gpu_hit": 33851
+          },
+          "decode_slots": {
+            "gpu_hit": 10512,
+            "host_hit": 3859,
+            "file": 989,
+            "uswc_write": 4848,
+            "uswc_read": 1950
+          }
+        },
+        "stream_age_32": {
+          "prefill_slots": {
+            "file": 5751,
+            "uswc_read": 2950,
+            "uswc_write": 14553,
+            "host_hit": 8802,
+            "gpu_hit": 32807
+          },
+          "decode_slots": {
+            "gpu_hit": 10218,
+            "host_hit": 4153,
+            "file": 989,
+            "uswc_write": 5142,
+            "uswc_read": 1407
+          }
+        },
+        "stream_age_48": {
+          "prefill_slots": {
+            "file": 5751,
+            "uswc_read": 1480,
+            "uswc_write": 15798,
+            "host_hit": 10047,
+            "gpu_hit": 31562
+          },
+          "decode_slots": {
+            "gpu_hit": 8988,
+            "host_hit": 5380,
+            "file": 992,
+            "uswc_write": 6372,
+            "uswc_read": 1084
+          }
+        },
+        "stream_age_64": {
+          "prefill_slots": {
+            "file": 5751,
+            "uswc_read": 998,
+            "uswc_write": 17507,
+            "host_hit": 11756,
+            "gpu_hit": 29853
+          },
+          "decode_slots": {
+            "gpu_hit": 8000,
+            "host_hit": 6365,
+            "file": 995,
+            "uswc_write": 7360,
+            "uswc_read": 737
+          }
+        }
+      },
+      "review": {
+        "native_lru": {
+          "prefill_slots": {
+            "file": 5877,
+            "uswc_read": 3919,
+            "uswc_write": 5877,
+            "host_hit": 0,
+            "gpu_hit": 0
+          },
+          "decode_slots": {
+            "gpu_hit": 12004,
+            "host_hit": 2170,
+            "file": 1186,
+            "uswc_write": 3356,
+            "uswc_read": 3356
+          }
+        },
+        "fixed_lru": {
+          "prefill_slots": {
+            "file": 5877,
+            "uswc_read": 0,
+            "uswc_write": 5877,
+            "host_hit": 0,
+            "gpu_hit": 0
+          },
+          "decode_slots": {
+            "gpu_hit": 8295,
+            "host_hit": 5909,
+            "file": 1156,
+            "uswc_write": 7065
+          }
+        },
+        "fixed_protected": {
+          "prefill_slots": {
+            "file": 5877,
+            "uswc_read": 0,
+            "uswc_write": 5877,
+            "host_hit": 0,
+            "gpu_hit": 0
+          },
+          "decode_slots": {
+            "gpu_hit": 8288,
+            "host_hit": 6096,
+            "file": 976,
+            "uswc_write": 7072
+          }
+        },
+        "stream_lru": {
+          "prefill_slots": {
+            "file": 5907,
+            "uswc_read": 8655,
+            "uswc_write": 10613,
+            "host_hit": 4706,
+            "gpu_hit": 36747
+          },
+          "decode_slots": {
+            "gpu_hit": 12528,
+            "host_hit": 1922,
+            "file": 910,
+            "uswc_write": 2832,
+            "uswc_read": 2832
+          }
+        },
+        "stream_pin_2": {
+          "prefill_slots": {
+            "file": 5897,
+            "uswc_read": 0,
+            "uswc_write": 21625,
+            "host_hit": 15728,
+            "gpu_hit": 25735
+          },
+          "decode_slots": {
+            "gpu_hit": 7921,
+            "host_hit": 6506,
+            "file": 933,
+            "uswc_write": 7439
+          }
+        },
+        "stream_pin_3": {
+          "prefill_slots": {
+            "file": 5897,
+            "uswc_read": 0,
+            "uswc_write": 19973,
+            "host_hit": 14076,
+            "gpu_hit": 27387
+          },
+          "decode_slots": {
+            "gpu_hit": 7883,
+            "host_hit": 6544,
+            "file": 933,
+            "uswc_write": 7477
+          }
+        },
+        "stream_pin_4": {
+          "prefill_slots": {
+            "file": 5897,
+            "uswc_read": 0,
+            "uswc_write": 19855,
+            "host_hit": 13958,
+            "gpu_hit": 27505
+          },
+          "decode_slots": {
+            "gpu_hit": 8112,
+            "host_hit": 6319,
+            "file": 929,
+            "uswc_write": 7248
+          }
+        },
+        "stream_pin_6": {
+          "prefill_slots": {
+            "file": 5897,
+            "uswc_read": 0,
+            "uswc_write": 22606,
+            "host_hit": 16709,
+            "gpu_hit": 24754
+          },
+          "decode_slots": {
+            "gpu_hit": 7878,
+            "host_hit": 6554,
+            "file": 928,
+            "uswc_write": 7482
+          }
+        },
+        "stream_pin_8": {
+          "prefill_slots": {
+            "file": 5976,
+            "uswc_read": 0,
+            "uswc_write": 25762,
+            "host_hit": 19786,
+            "gpu_hit": 21598
+          },
+          "decode_slots": {
+            "gpu_hit": 8493,
+            "host_hit": 5914,
+            "file": 953,
+            "uswc_write": 6867
+          }
+        },
+        "stream_age_4": {
+          "prefill_slots": {
+            "file": 5897,
+            "uswc_read": 5196,
+            "uswc_write": 13043,
+            "host_hit": 7146,
+            "gpu_hit": 34317
+          },
+          "decode_slots": {
+            "gpu_hit": 12148,
+            "host_hit": 2284,
+            "file": 928,
+            "uswc_write": 3212,
+            "uswc_read": 2284
+          }
+        },
+        "stream_age_16": {
+          "prefill_slots": {
+            "file": 5897,
+            "uswc_read": 5196,
+            "uswc_write": 13043,
+            "host_hit": 7146,
+            "gpu_hit": 34317
+          },
+          "decode_slots": {
+            "gpu_hit": 12148,
+            "host_hit": 2284,
+            "file": 928,
+            "uswc_write": 3212,
+            "uswc_read": 2284
+          }
+        },
+        "stream_age_24": {
+          "prefill_slots": {
+            "file": 5897,
+            "uswc_read": 4275,
+            "uswc_write": 13750,
+            "host_hit": 7853,
+            "gpu_hit": 33610
+          },
+          "decode_slots": {
+            "gpu_hit": 11732,
+            "host_hit": 2700,
+            "file": 928,
+            "uswc_write": 3628,
+            "uswc_read": 1896
+          }
+        },
+        "stream_age_32": {
+          "prefill_slots": {
+            "file": 5897,
+            "uswc_read": 3003,
+            "uswc_write": 14873,
+            "host_hit": 8976,
+            "gpu_hit": 32487
+          },
+          "decode_slots": {
+            "gpu_hit": 10891,
+            "host_hit": 3541,
+            "file": 928,
+            "uswc_write": 4469,
+            "uswc_read": 1726
+          }
+        },
+        "stream_age_48": {
+          "prefill_slots": {
+            "file": 5897,
+            "uswc_read": 1513,
+            "uswc_write": 16035,
+            "host_hit": 10138,
+            "gpu_hit": 31325
+          },
+          "decode_slots": {
+            "gpu_hit": 10458,
+            "host_hit": 3969,
+            "file": 933,
+            "uswc_write": 4902,
+            "uswc_read": 1098
+          }
+        },
+        "stream_age_64": {
+          "prefill_slots": {
+            "file": 5897,
+            "uswc_read": 1009,
+            "uswc_write": 18003,
+            "host_hit": 12106,
+            "gpu_hit": 29357
+          },
+          "decode_slots": {
+            "gpu_hit": 9542,
+            "host_hit": 4885,
+            "file": 933,
+            "uswc_write": 5818,
+            "uswc_read": 713
+          }
+        }
+      },
+      "test": {
+        "native_lru": {
+          "prefill_slots": {
+            "file": 5771,
+            "uswc_read": 3813,
+            "uswc_write": 5771,
+            "host_hit": 0,
+            "gpu_hit": 0
+          },
+          "decode_slots": {
+            "gpu_hit": 11751,
+            "host_hit": 2491,
+            "file": 1118,
+            "uswc_write": 3609,
+            "uswc_read": 3609
+          }
+        },
+        "fixed_lru": {
+          "prefill_slots": {
+            "file": 5771,
+            "uswc_read": 0,
+            "uswc_write": 5771,
+            "host_hit": 0,
+            "gpu_hit": 0
+          },
+          "decode_slots": {
+            "gpu_hit": 9048,
+            "host_hit": 5245,
+            "file": 1067,
+            "uswc_write": 6312
+          }
+        },
+        "fixed_protected": {
+          "prefill_slots": {
+            "file": 5771,
+            "uswc_read": 0,
+            "uswc_write": 5771,
+            "host_hit": 0,
+            "gpu_hit": 0
+          },
+          "decode_slots": {
+            "gpu_hit": 9005,
+            "host_hit": 5466,
+            "file": 889,
+            "uswc_write": 6355
+          }
+        },
+        "stream_lru": {
+          "prefill_slots": {
+            "file": 5785,
+            "uswc_read": 8794,
+            "uswc_write": 10752,
+            "host_hit": 4967,
+            "gpu_hit": 36928
+          },
+          "decode_slots": {
+            "gpu_hit": 12291,
+            "host_hit": 2215,
+            "file": 854,
+            "uswc_write": 3069,
+            "uswc_read": 3069
+          }
+        },
+        "stream_pin_2": {
+          "prefill_slots": {
+            "file": 5781,
+            "uswc_read": 0,
+            "uswc_write": 21431,
+            "host_hit": 15650,
+            "gpu_hit": 26249
+          },
+          "decode_slots": {
+            "gpu_hit": 7322,
+            "host_hit": 7170,
+            "file": 868,
+            "uswc_write": 8038
+          }
+        },
+        "stream_pin_3": {
+          "prefill_slots": {
+            "file": 5781,
+            "uswc_read": 0,
+            "uswc_write": 19617,
+            "host_hit": 13836,
+            "gpu_hit": 28063
+          },
+          "decode_slots": {
+            "gpu_hit": 7690,
+            "host_hit": 6802,
+            "file": 868,
+            "uswc_write": 7670
+          }
+        },
+        "stream_pin_4": {
+          "prefill_slots": {
+            "file": 5781,
+            "uswc_read": 0,
+            "uswc_write": 19487,
+            "host_hit": 13706,
+            "gpu_hit": 28193
+          },
+          "decode_slots": {
+            "gpu_hit": 7744,
+            "host_hit": 6748,
+            "file": 868,
+            "uswc_write": 7616
+          }
+        },
+        "stream_pin_6": {
+          "prefill_slots": {
+            "file": 5781,
+            "uswc_read": 0,
+            "uswc_write": 22266,
+            "host_hit": 16485,
+            "gpu_hit": 25414
+          },
+          "decode_slots": {
+            "gpu_hit": 7635,
+            "host_hit": 6857,
+            "file": 868,
+            "uswc_write": 7725
+          }
+        },
+        "stream_pin_8": {
+          "prefill_slots": {
+            "file": 5850,
+            "uswc_read": 0,
+            "uswc_write": 25441,
+            "host_hit": 19591,
+            "gpu_hit": 22239
+          },
+          "decode_slots": {
+            "gpu_hit": 8747,
+            "host_hit": 5730,
+            "file": 883,
+            "uswc_write": 6613
+          }
+        },
+        "stream_age_4": {
+          "prefill_slots": {
+            "file": 5781,
+            "uswc_read": 5290,
+            "uswc_write": 13021,
+            "host_hit": 7240,
+            "gpu_hit": 34659
+          },
+          "decode_slots": {
+            "gpu_hit": 12068,
+            "host_hit": 2424,
+            "file": 868,
+            "uswc_write": 3292,
+            "uswc_read": 2424
+          }
+        },
+        "stream_age_16": {
+          "prefill_slots": {
+            "file": 5781,
+            "uswc_read": 5234,
+            "uswc_write": 13029,
+            "host_hit": 7248,
+            "gpu_hit": 34651
+          },
+          "decode_slots": {
+            "gpu_hit": 12054,
+            "host_hit": 2438,
+            "file": 868,
+            "uswc_write": 3306,
+            "uswc_read": 2417
+          }
+        },
+        "stream_age_24": {
+          "prefill_slots": {
+            "file": 5781,
+            "uswc_read": 4294,
+            "uswc_write": 13621,
+            "host_hit": 7840,
+            "gpu_hit": 34059
+          },
+          "decode_slots": {
+            "gpu_hit": 11448,
+            "host_hit": 3044,
+            "file": 868,
+            "uswc_write": 3912,
+            "uswc_read": 1822
+          }
+        },
+        "stream_age_32": {
+          "prefill_slots": {
+            "file": 5781,
+            "uswc_read": 2970,
+            "uswc_write": 14674,
+            "host_hit": 8893,
+            "gpu_hit": 33006
+          },
+          "decode_slots": {
+            "gpu_hit": 10680,
+            "host_hit": 3812,
+            "file": 868,
+            "uswc_write": 4680,
+            "uswc_read": 1527
+          }
+        },
+        "stream_age_48": {
+          "prefill_slots": {
+            "file": 5781,
+            "uswc_read": 1497,
+            "uswc_write": 15767,
+            "host_hit": 9986,
+            "gpu_hit": 31913
+          },
+          "decode_slots": {
+            "gpu_hit": 9312,
+            "host_hit": 5180,
+            "file": 868,
+            "uswc_write": 6048,
+            "uswc_read": 1010
+          }
+        },
+        "stream_age_64": {
+          "prefill_slots": {
+            "file": 5781,
+            "uswc_read": 1015,
+            "uswc_write": 17539,
+            "host_hit": 11758,
+            "gpu_hit": 30141
+          },
+          "decode_slots": {
+            "gpu_hit": 8777,
+            "host_hit": 5715,
+            "file": 868,
+            "uswc_write": 6583,
+            "uswc_read": 624
+          }
+        }
+      },
+      "design": {
+        "native_lru": {
+          "prefill_slots": {
+            "file": 5817,
+            "uswc_read": 3859,
+            "uswc_write": 5817,
+            "host_hit": 0,
+            "gpu_hit": 0
+          },
+          "decode_slots": {
+            "gpu_hit": 11427,
+            "host_hit": 2802,
+            "file": 1131,
+            "uswc_write": 3933,
+            "uswc_read": 3933
+          }
+        },
+        "fixed_lru": {
+          "prefill_slots": {
+            "file": 5817,
+            "uswc_read": 0,
+            "uswc_write": 5817,
+            "host_hit": 0,
+            "gpu_hit": 0
+          },
+          "decode_slots": {
+            "gpu_hit": 7833,
+            "host_hit": 6406,
+            "file": 1121,
+            "uswc_write": 7527
+          }
+        },
+        "fixed_protected": {
+          "prefill_slots": {
+            "file": 5817,
+            "uswc_read": 0,
+            "uswc_write": 5817,
+            "host_hit": 0,
+            "gpu_hit": 0
+          },
+          "decode_slots": {
+            "gpu_hit": 7760,
+            "host_hit": 6637,
+            "file": 963,
+            "uswc_write": 7600
+          }
+        },
+        "stream_lru": {
+          "prefill_slots": {
+            "file": 5831,
+            "uswc_read": 8910,
+            "uswc_write": 10868,
+            "host_hit": 5037,
+            "gpu_hit": 37452
+          },
+          "decode_slots": {
+            "gpu_hit": 12047,
+            "host_hit": 2406,
+            "file": 907,
+            "uswc_write": 3313,
+            "uswc_read": 3313
+          }
+        },
+        "stream_pin_2": {
+          "prefill_slots": {
+            "file": 5829,
+            "uswc_read": 0,
+            "uswc_write": 21623,
+            "host_hit": 15794,
+            "gpu_hit": 26697
+          },
+          "decode_slots": {
+            "gpu_hit": 5887,
+            "host_hit": 8595,
+            "file": 878,
+            "uswc_write": 9473
+          }
+        },
+        "stream_pin_3": {
+          "prefill_slots": {
+            "file": 5829,
+            "uswc_read": 0,
+            "uswc_write": 19816,
+            "host_hit": 13987,
+            "gpu_hit": 28504
+          },
+          "decode_slots": {
+            "gpu_hit": 6045,
+            "host_hit": 8437,
+            "file": 878,
+            "uswc_write": 9315
+          }
+        },
+        "stream_pin_4": {
+          "prefill_slots": {
+            "file": 5829,
+            "uswc_read": 0,
+            "uswc_write": 19667,
+            "host_hit": 13838,
+            "gpu_hit": 28653
+          },
+          "decode_slots": {
+            "gpu_hit": 5805,
+            "host_hit": 8677,
+            "file": 878,
+            "uswc_write": 9555
+          }
+        },
+        "stream_pin_6": {
+          "prefill_slots": {
+            "file": 5829,
+            "uswc_read": 0,
+            "uswc_write": 22415,
+            "host_hit": 16586,
+            "gpu_hit": 25905
+          },
+          "decode_slots": {
+            "gpu_hit": 5872,
+            "host_hit": 8610,
+            "file": 878,
+            "uswc_write": 9488
+          }
+        },
+        "stream_pin_8": {
+          "prefill_slots": {
+            "file": 5890,
+            "uswc_read": 0,
+            "uswc_write": 25646,
+            "host_hit": 19756,
+            "gpu_hit": 22674
+          },
+          "decode_slots": {
+            "gpu_hit": 7622,
+            "host_hit": 6852,
+            "file": 886,
+            "uswc_write": 7738
+          }
+        },
+        "stream_age_4": {
+          "prefill_slots": {
+            "file": 5829,
+            "uswc_read": 5414,
+            "uswc_write": 13193,
+            "host_hit": 7364,
+            "gpu_hit": 35127
+          },
+          "decode_slots": {
+            "gpu_hit": 11831,
+            "host_hit": 2651,
+            "file": 878,
+            "uswc_write": 3529,
+            "uswc_read": 2651
+          }
+        },
+        "stream_age_16": {
+          "prefill_slots": {
+            "file": 5829,
+            "uswc_read": 5353,
+            "uswc_write": 13264,
+            "host_hit": 7435,
+            "gpu_hit": 35056
+          },
+          "decode_slots": {
+            "gpu_hit": 11829,
+            "host_hit": 2653,
+            "file": 878,
+            "uswc_write": 3531,
+            "uswc_read": 2638
+          }
+        },
+        "stream_age_24": {
+          "prefill_slots": {
+            "file": 5829,
+            "uswc_read": 4366,
+            "uswc_write": 13811,
+            "host_hit": 7982,
+            "gpu_hit": 34509
+          },
+          "decode_slots": {
+            "gpu_hit": 11752,
+            "host_hit": 2730,
+            "file": 878,
+            "uswc_write": 3608,
+            "uswc_read": 1722
+          }
+        },
+        "stream_age_32": {
+          "prefill_slots": {
+            "file": 5829,
+            "uswc_read": 3037,
+            "uswc_write": 14848,
+            "host_hit": 9019,
+            "gpu_hit": 33472
+          },
+          "decode_slots": {
+            "gpu_hit": 11257,
+            "host_hit": 3225,
+            "file": 878,
+            "uswc_write": 4103,
+            "uswc_read": 1383
+          }
+        },
+        "stream_age_48": {
+          "prefill_slots": {
+            "file": 5829,
+            "uswc_read": 1539,
+            "uswc_write": 16021,
+            "host_hit": 10192,
+            "gpu_hit": 32299
+          },
+          "decode_slots": {
+            "gpu_hit": 9804,
+            "host_hit": 4678,
+            "file": 878,
+            "uswc_write": 5556,
+            "uswc_read": 1002
+          }
+        },
+        "stream_age_64": {
+          "prefill_slots": {
+            "file": 5829,
+            "uswc_read": 1033,
+            "uswc_write": 17781,
+            "host_hit": 11952,
+            "gpu_hit": 30539
+          },
+          "decode_slots": {
+            "gpu_hit": 8699,
+            "host_hit": 5783,
+            "file": 878,
+            "uswc_write": 6661,
+            "uswc_read": 735
+          }
+        }
+      }
+    },
+    "scope": "Cold independent workers. Logical traffic only.",
+    "console_qualified": false
+  }
+}

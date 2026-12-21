@@ -1,0 +1,92 @@
+{
+  "checks": [
+    {
+      "host_slots": 3400,
+      "role": "implement",
+      "routes": 7840,
+      "file": 6828,
+      "gpu_hit": 43048,
+      "host_hit": 12844,
+      "uswc_read": 4351,
+      "uswc_write": 19672
+    },
+    {
+      "host_slots": 3400,
+      "role": "review",
+      "routes": 7840,
+      "file": 6910,
+      "gpu_hit": 43353,
+      "host_hit": 12457,
+      "uswc_read": 4706,
+      "uswc_write": 19367
+    },
+    {
+      "host_slots": 3400,
+      "role": "test",
+      "routes": 7880,
+      "file": 6715,
+      "gpu_hit": 43712,
+      "host_hit": 12613,
+      "uswc_read": 4485,
+      "uswc_write": 19328
+    },
+    {
+      "host_slots": 3400,
+      "role": "design",
+      "routes": 7960,
+      "file": 6785,
+      "gpu_hit": 44717,
+      "host_hit": 12178,
+      "uswc_read": 4417,
+      "uswc_write": 18963
+    },
+    {
+      "host_slots": 3625,
+      "role": "implement",
+      "routes": 7840,
+      "file": 6740,
+      "gpu_hit": 43025,
+      "host_hit": 12955,
+      "uswc_read": 4357,
+      "uswc_write": 19695
+    },
+    {
+      "host_slots": 3625,
+      "role": "review",
+      "routes": 7840,
+      "file": 6825,
+      "gpu_hit": 43378,
+      "host_hit": 12517,
+      "uswc_read": 4729,
+      "uswc_write": 19342
+    },
+    {
+      "host_slots": 3625,
+      "role": "test",
+      "routes": 7880,
+      "file": 6649,
+      "gpu_hit": 43686,
+      "host_hit": 12705,
+      "uswc_read": 4497,
+      "uswc_write": 19354
+    },
+    {
+      "host_slots": 3625,
+      "role": "design",
+      "routes": 7960,
+      "file": 6707,
+      "gpu_hit": 44729,
+      "host_hit": 12244,
+      "uswc_read": 4420,
+      "uswc_write": 18951
+    }
+  ],
+  "source_sha256": {
+    "cache.c": "575f30851240d7fa1f71abe4ff57dcef67e5b4e4f4f9aacd9b10020e01e24142",
+    "cache.h": "e4188bc5ffa12f2d5f6d92291c6cc54d3de073b8f6ce1b2802a7172c872584d6",
+    "tags.c": "39c93ba372215a3a67c0e73e9f3b829209532b71956b207233be1b815cfe3fc7",
+    "tags.py": "458d59b4b07b459bca7d8cbf396896787d6242f318eeecbb463592ab16c4a44f"
+  },
+  "console_qualified": false,
+  "scope": "Native route metadata and four-byte tags only. No disk, GPU or weight payloads."
+}

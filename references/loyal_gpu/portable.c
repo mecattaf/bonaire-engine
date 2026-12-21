@@ -99,3 +99,18 @@ API int portable_step(struct lab *lab,unsigned pos,unsigned token,uint32_t *rout
     counters[1]=loyal_host_page_bytes(lab->host);
     return 0;
 }
+
+API int portable_age32(struct lab *lab) {
+    return loyal_host_age32(lab->host);
+}
+API int portable_counts(struct lab *lab, uint64_t *out) {
+    const struct loyal_transfers *t=loyal_host_transfers(lab->host);
+    if (!t) return -1;
+    out[0]=t->routes;
+    out[1]=t->file;
+    out[2]=t->gpu_hit;
+    out[3]=t->host_hit;
+    out[4]=t->gpu_writes;
+    out[5]=t->gpu_reads;
+    return 0;
+}

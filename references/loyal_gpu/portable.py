@@ -38,6 +38,8 @@ def build():
                         *['-I'+str(p) for p in includes],*[str(ROOT/(p+'.c')) for p in objs],
                         '-lm','-o',str(path)],check=True)
         lib = c.CDLL(str(path))
+    lib.portable_age32.argtypes = [P]
+    lib.portable_counts.argtypes = [P,P]
     lib.portable_bytes.argtypes = [U,U]
     lib.portable_bytes.restype = L
     lib.portable_open.argtypes = [c.c_char_p,c.c_char_p,P,P,U,P,L,P,P,SEND,DRAIN]
@@ -86,6 +88,17 @@ class Native:
         except Exception:
             self.close()
             raise
+
+    def age32(self):
+        if self.lib.portable_age32(self.handle):
+            raise RuntimeError('invalid cache mode transition')
+
+    def transfers(self):
+        counters = np.empty(6, dtype='<u8')
+        if self.lib.portable_counts(self.handle, counters.ctypes.data):
+            raise RuntimeError('streaming counters unavailable')
+        fields = ['routes', 'file', 'gpu_hit', 'host_hit', 'gpu_writes', 'gpu_reads']
+        return dict(zip(fields, map(int, counters), strict=True))
 
     def close(self):
         self.dev.sync()

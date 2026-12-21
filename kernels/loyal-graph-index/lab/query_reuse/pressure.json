@@ -1,0 +1,92 @@
+{
+  "flags": [
+    "-x",
+    "cl",
+    "-cl-std=CL1.2",
+    "-cl-no-stdinc",
+    "-target",
+    "amdgcn-amd-amdhsa",
+    "-mcpu=bonaire",
+    "-nogpulib",
+    "-O3",
+    "-ffast-math",
+    "-Xclang",
+    "-target-feature",
+    "-Xclang",
+    "-flat-for-global",
+    "-Xclang",
+    "-target-feature",
+    "-Xclang",
+    "-enable-ds128"
+  ],
+  "compiler_sha256": "d7ac76f0c6bf05109d918cadd3b8e813ba19463290e3f88c622c6a09dfbbb4c9",
+  "evidence": {
+    "source_sha256": "ec2d20041070461c51eefe0dccbfe13431cc148f23491166d83166c54cda9ef0",
+    "text_sha256": "d49cbe7a12091befb793bad464181bd0d863beec3f341d1947f1e254ac166a2b",
+    "forbidden": 0,
+    "kernels": {
+      "group4_1": {
+        "vgpr": 10,
+        "sgpr": 22,
+        "scratch": 0,
+        "text": 1176
+      },
+      "group4_4": {
+        "vgpr": 25,
+        "sgpr": 26,
+        "scratch": 0,
+        "text": 3140
+      },
+      "group4_8": {
+        "vgpr": 44,
+        "sgpr": 34,
+        "scratch": 0,
+        "text": 5524
+      },
+      "reuse_1x4": {
+        "vgpr": 10,
+        "sgpr": 26,
+        "scratch": 0,
+        "text": 1288
+      },
+      "reuse_1x8": {
+        "vgpr": 10,
+        "sgpr": 26,
+        "scratch": 0,
+        "text": 2392
+      },
+      "reuse_2x4": {
+        "vgpr": 15,
+        "sgpr": 24,
+        "scratch": 0,
+        "text": 1888
+      },
+      "reuse_4x2": {
+        "vgpr": 25,
+        "sgpr": 22,
+        "scratch": 0,
+        "text": 1680
+      },
+      "reuse_4x4": {
+        "vgpr": 25,
+        "sgpr": 24,
+        "scratch": 0,
+        "text": 3088
+      },
+      "reuse_8x2": {
+        "vgpr": 44,
+        "sgpr": 31,
+        "scratch": 0,
+        "text": 2932
+      },
+      "reuse_8x4": {
+        "vgpr": 44,
+        "sgpr": 32,
+        "scratch": 0,
+        "text": 5492
+      }
+    }
+  },
+  "check_sha256": "1ea04b00d2a25d110f225269124ee50c595d4f7714ba45aa17e2f015905b161c",
+  "console_qualified": false
+}

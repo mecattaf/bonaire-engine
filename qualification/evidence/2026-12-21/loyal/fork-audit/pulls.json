@@ -1,0 +1,120 @@
+{
+  "pulls": [
+    {
+      "number": 55,
+      "head": "b1cbf887743a915a50261be9bd60843a4531339e",
+      "live_fork_branch": true
+    },
+    {
+      "number": 50,
+      "head": "e525f24602681dc2d14924a54a99892bf35cc196",
+      "live_fork_branch": true
+    },
+    {
+      "number": 42,
+      "head": "1dcae7e86460da6daed5de592ab4940de802b77d",
+      "live_fork_branch": true
+    },
+    {
+      "number": 40,
+      "head": "f2302a890451b66905b4ab626635f1c2de3ade4b",
+      "live_fork_branch": true
+    },
+    {
+      "number": 33,
+      "head": "b05ba7c9f988fe338b0d6a93bed1c7281db4f9fd",
+      "live_fork_branch": false
+    },
+    {
+      "number": 32,
+      "head": "a9370f458c807e5427cfdbce1d63f2d5bcb41830",
+      "live_fork_branch": true
+    },
+    {
+      "number": 31,
+      "head": "16ea44246521a726da6b2c1a9067cdc985ae5131",
+      "live_fork_branch": true
+    },
+    {
+      "number": 25,
+      "head": "282242cff7c8b8de3e4721707c18537cf3b5e72d",
+      "live_fork_branch": true
+    },
+    {
+      "number": 24,
+      "head": "3da1c3998a29fb5d85f096fd8fef918061444709",
+      "live_fork_branch": false
+    },
+    {
+      "number": 21,
+      "head": "bf23600b2e764c0a5f00a3dc551b4cfaec53eb16",
+      "live_fork_branch": true
+    },
+    {
+      "number": 14,
+      "head": "95acc8f7629a1439cb5ec142337a76780bb48b4b",
+      "live_fork_branch": false
+    },
+    {
+      "number": 12,
+      "head": "95acc8f7629a1439cb5ec142337a76780bb48b4b",
+      "live_fork_branch": false
+    },
+    {
+      "number": 6,
+      "head": "b6e529777f6a51fa1f8b4b6583bae42bec006890",
+      "live_fork_branch": false
+    },
+    {
+      "number": 1,
+      "head": "80fce14f03f17eb81ca78094c0aa2dc46b38aeee",
+      "live_fork_branch": true
+    }
+  ],
+  "maple_comparison": {
+    "fanom": "0dbdb782c57c2e686d8e2320cbd1dc78231a48ee",
+    "pull24": "3da1c3998a29fb5d85f096fd8fef918061444709",
+    "blobs": [
+      {
+        "path": "chat/engine_maple.inc",
+        "fanom": "3f793c0277ad07a8624b8b70cad20d9c1858fb48",
+        "pull24": "be6ee3b1a4082a2cc849357acc47285e331ff7f6"
+      },
+      {
+        "path": "pc/maple/build_kernels.py",
+        "fanom": "1c35a32915bd0580a74f9953a4ff6e584496fd5d",
+        "pull24": "1c35a32915bd0580a74f9953a4ff6e584496fd5d"
+      },
+      {
+        "path": "pc/maple/check_converted.py",
+        "fanom": "3720c4144be4ecca35a8b9ade6ca0c7905cb7a0b",
+        "pull24": "3720c4144be4ecca35a8b9ade6ca0c7905cb7a0b"
+      },
+      {
+        "path": "pc/maple/convert_maple.py",
+        "fanom": "0335246077a9dd6a0811914820620a95cbf5fe9a",
+        "pull24": "0335246077a9dd6a0811914820620a95cbf5fe9a"
+      },
+      {
+        "path": "pc/maple/gguf_maple.py",
+        "fanom": "a053b28651ba2c8ac580e287f2a8c4502189d8e6",
+        "pull24": "a053b28651ba2c8ac580e287f2a8c4502189d8e6"
+      },
+      {
+        "path": "pc/maple/maple_ref.py",
+        "fanom": "e5601ec33fa9a3d3ea17048db76cd3bb19d8a908",
+        "pull24": "e5601ec33fa9a3d3ea17048db76cd3bb19d8a908"
+      },
+      {
+        "path": "pc/maple/prepare_maple.py",
+        "fanom": null,
+        "pull24": "7249e383a356c6c184248dd89032b7faec89ed5d"
+      },
+      {
+        "path": "shaders/maple.cl",
+        "fanom": "6bc9d86b3449258719580fb0130348f64bbcf3c5",
+        "pull24": "6bc9d86b3449258719580fb0130348f64bbcf3c5"
+      }
+    ]
+  }
+}

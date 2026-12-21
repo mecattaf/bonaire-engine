@@ -1,5 +1,6 @@
 #include "cache.h"
 #include "readers.h"
+#include <assert.h>
 
 #include <stdlib.h>
 #include <string.h>
@@ -8,6 +9,7 @@ struct entry {
     struct entry *prev, *next;
     unsigned char *data;
     struct pool *owner;
+    uint64_t used;
 };
 
 struct pool {
@@ -18,7 +20,10 @@ struct pool {
 
 struct loyal_cache {
     struct entry entries[40 * 256];
-    struct pool gpu, host;
+    struct pool gpu, host, hot;
+    struct loyal_transfers traffic;
+    unsigned char *transient[8], *vacant[1958];
+    size_t empty, protected, limit;
     size_t gpu_capacity;
     struct loyal_mapping *parts;
     size_t part_count;
@@ -230,19 +235,120 @@ static int valid_route(const uint32_t *experts) {
     return 1;
 }
 
+static void planes(uint32_t base, uint32_t id, uint32_t gate[4], uint32_t down[4]) {
+    uint32_t local = id % 64;
+    gate[0] = base;
+    gate[1] = (local * 2) % 5;
+    gate[2] = base + 435968;
+    gate[3] = (base + 419584) / 2;
+    down[0] = base + 567040;
+    down[1] = local % 5;
+    down[2] = base + 785152;
+    down[3] = (base + 776960) / 2;
+}
+
 static void offsets(const struct loyal_cache *c, uint32_t layer, const uint32_t *experts,
                     uint32_t gate_up[8][4], uint32_t down[8][4]) {
     for (unsigned i = 0; i < 8; ++i) {
         uint32_t base = gpu_offset(c, c->entries[layer * 256 + experts[i]].data);
-        uint32_t local = experts[i] % 64;
-        gate_up[i][0] = base;
-        gate_up[i][1] = (local * 2) % 5;
-        gate_up[i][2] = base + 435968;
-        gate_up[i][3] = (base + 419584) / 2;
-        down[i][0] = base + 567040;
-        down[i][1] = local % 5;
-        down[i][2] = base + 785152;
-        down[i][3] = (base + 776960) / 2;
+        planes(base, experts[i], gate_up[i], down[i]);
+    }
+}
+
+int loyal_cache_age32(struct loyal_cache *c) {
+    if (!c || !c->many || c->gpu_capacity < 16 || c->host.available < 8 ||
+        c->gpu.available != c->gpu_capacity)
+        return -1;
+    for (unsigned i = 0; i < 8; ++i)
+        c->transient[i] = take_gpu(c);
+    size_t target = (c->gpu.available + c->host.available) * 3 / 4;
+    c->limit = target > c->gpu.available ? target - c->gpu.available : 0;
+    return 0;
+}
+
+const struct loyal_transfers *loyal_cache_transfers(const struct loyal_cache *c) {
+    return c && c->transient[0] ? &c->traffic : NULL;
+}
+
+static void protect(struct loyal_cache *c, struct entry *e, unsigned char *ptr) {
+    append(&c->hot, e, ptr);
+    if (++c->protected > c->limit) {
+        struct entry *old = c->hot.oldest;
+        detach(old);
+        append(&c->host, old, old->data);
+        --c->protected;
+    }
+}
+
+/* All eight misses were verified before entering this function. GPU hits
+ * are touched before any victim selection. Short-lived expert copies live
+ * only until the next retired fence, including across host evictions. */
+static void stream(struct loyal_cache *c, uint32_t layer, const uint32_t ids[8],
+                   const unsigned char *verified, uint32_t gate[8][4], uint32_t down[8][4]) {
+    struct loyal_transfers *t = &c->traffic;
+    ++t->routes;
+    for (unsigned i = 0; i < 8; ++i) {
+        struct entry *e = &c->entries[layer * 256 + ids[i]];
+        if (e->owner != &c->gpu) continue;
+        ++t->gpu_hit;
+        e->used = t->routes;
+        detach(e);
+        append(&c->gpu, e, e->data);
+        planes(gpu_offset(c, e->data), ids[i], gate[i], down[i]);
+    }
+    for (unsigned i = 0; i < 8; ++i) {
+        struct entry *e = &c->entries[layer * 256 + ids[i]];
+        if (!e->owner || e->owner == &c->gpu) continue;
+        ++t->host_hit;
+        if (e->owner == &c->hot) --c->protected;
+        detach(e);
+        struct entry *victim = c->gpu.oldest;
+        unsigned char *ptr = c->transient[i];
+        if (c->gpu.available || t->routes - victim->used >= 32 * 40) {
+            unsigned char *host = e->data;
+            if (c->gpu.available) {
+                ptr = take_gpu(c);
+                memcpy(ptr, host, LOYAL_SLOT_BYTES);
+                assert(c->empty < 1958);
+                c->vacant[c->empty++] = host;
+            } else {
+                ptr = victim->data;
+                detach(victim);
+                memcpy(c->stage, host, LOYAL_SLOT_BYTES);
+                memcpy(host, ptr, LOYAL_SLOT_BYTES);
+                ++t->gpu_reads;
+                protect(c, victim, host);
+                memcpy(ptr, c->stage, LOYAL_SLOT_BYTES);
+            }
+            e->used = t->routes;
+            append(&c->gpu, e, ptr);
+        } else {
+            memcpy(ptr, e->data, LOYAL_SLOT_BYTES);
+            protect(c, e, e->data);
+        }
+        ++t->gpu_writes;
+        planes(gpu_offset(c, ptr), ids[i], gate[i], down[i]);
+    }
+    for (unsigned i = 0; i < 8; ++i) {
+        struct entry *e = &c->entries[layer * 256 + ids[i]];
+        /* A host hit served via scratch might since have been evicted
+         * from the host pool. Its returned address is still valid. */
+        if (gate[i][0] != UINT32_MAX) continue;
+        unsigned char *host;
+        if (c->empty) host = c->vacant[--c->empty];
+        else if (c->host.available) host = take_unused(&c->host);
+        else {
+            struct entry *old = c->host.oldest;
+            host = old->data;
+            detach(old);
+        }
+        memcpy(host, verified, LOYAL_SLOT_BYTES);
+        append(&c->host, e, host);
+        memcpy(c->transient[i], verified, LOYAL_SLOT_BYTES);
+        verified += LOYAL_SLOT_BYTES;
+        ++t->file;
+        ++t->gpu_writes;
+        planes(gpu_offset(c, c->transient[i]), ids[i], gate[i], down[i]);
     }
 }
 
@@ -271,6 +377,10 @@ int loyal_cache_route(struct loyal_cache *c, uint32_t layer, const uint32_t expe
         if (count && (c->many ? c->many(c->ctx, missing, count, verified)
                               : loyal_read_many(c->readers, missing, count, verified)))
             return -1;
+        if (c->transient[0]) {
+            stream(c, layer, experts, verified, gate_up, down);
+            return 0;
+        }
         for (unsigned pass = 0; pass < 2; ++pass) {
             struct pool *tier = pass ? &c->host : &c->gpu;
             for (unsigned i = 0; i < 8; ++i) {
@@ -298,7 +408,7 @@ int loyal_cache_prefill(struct loyal_cache *c, uint32_t layer, size_t count,
     if (!out || !count || count > 256)
         return -1;
     memset(out, 0xff, count * sizeof(*out));
-    if (!c || !ids || layer >= 40)
+    if (!c || c->transient[0] || !ids || layer >= 40)
         return -1;
     /* A layer has at most 256 distinct experts across a prompt. Touch hits
      * before misses so no needed slot is evicted while assembling the batch.

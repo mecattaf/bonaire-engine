@@ -44,6 +44,15 @@ struct loyal_cache *loyal_cache_create_spans(const struct loyal_mapping *parts, 
                                              void *host, size_t host_bytes, loyal_read_fn read_slot,
                                              loyal_many_fn many, void *ctx);
 
+/* Optional streaming trial. Select once before any use of a spans cache.
+ * Reserve eight transient GPU slots. Requires at least 16 GPU slots and
+ * eight host slots. No layer-batched prefill in this mode. */
+struct loyal_transfers {
+    uint64_t routes, file, gpu_hit, host_hit, gpu_writes, gpu_reads;
+};
+int loyal_cache_age32(struct loyal_cache *c);
+const struct loyal_transfers *loyal_cache_transfers(const struct loyal_cache *c);
+
 /* Caller must retire all prior GPU readers before routing or destruction,
  * and ensure visibility before dispatch. Offsets expire on the next call.
  * On zero return both arrays contain [trit byte, phase, ratio byte, scale

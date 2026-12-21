@@ -1,0 +1,88 @@
+{
+  "revision": "0fd0bfd5114e9bb85a1423a2908c6eac22ccdc66",
+  "verified": 149,
+  "console_qualified": false,
+  "scope": "Strix HIP source equivalents, 1958 GPU slots and 3400 host slots. Cold application slots. Uncontrolled filesystem cache. No console timings.",
+  "runs": {
+    "coding": {
+      "lru": {
+        "seconds": 6.43265972007066,
+        "positions": 54,
+        "logits_sha256": "5aac94d3b1fc993d60e02c93fbb16d81a44e9f5ef544c5d45c4271f806305586",
+        "routes_sha256": "3d802b0f04a822c45abb7a4a493350d94a90323a084959495cee83b472b620a7",
+        "expert_bytes": 2483158272,
+        "engram_bytes": 1867776,
+        "last_top5": [
+          292,
+          318,
+          65,
+          220,
+          2153
+        ]
+      },
+      "age32": {
+        "seconds": 6.407283187028952,
+        "positions": 54,
+        "logits_sha256": "5aac94d3b1fc993d60e02c93fbb16d81a44e9f5ef544c5d45c4271f806305586",
+        "routes_sha256": "3d802b0f04a822c45abb7a4a493350d94a90323a084959495cee83b472b620a7",
+        "expert_bytes": 2483158272,
+        "engram_bytes": 1867776,
+        "last_top5": [
+          292,
+          318,
+          65,
+          220,
+          2153
+        ],
+        "transfers": {
+          "routes": 2160,
+          "file": 2919,
+          "gpu_hit": 12278,
+          "host_hit": 2083,
+          "gpu_writes": 5002,
+          "gpu_reads": 102
+        }
+      }
+    },
+    "review": {
+      "age32": {
+        "seconds": 15.856870703981258,
+        "positions": 164,
+        "logits_sha256": "84b16ca0b859935c8b9cc9b3d19fdf21a1ea2b6f8c72a56a94bf4ef1f1f960a7",
+        "routes_sha256": "30cd6a70e6f0346ea0c5aad8aacd54a63dd2963e092f70efcdf95714e53a9af8",
+        "expert_bytes": 5184092672,
+        "engram_bytes": 10354688,
+        "last_top5": [
+          248068,
+          550,
+          248069,
+          3733,
+          33613
+        ],
+        "transfers": {
+          "routes": 6560,
+          "file": 6094,
+          "gpu_hit": 36277,
+          "host_hit": 10109,
+          "gpu_writes": 16203,
+          "gpu_reads": 3442
+        }
+      },
+      "lru": {
+        "seconds": 16.15152156993281,
+        "positions": 164,
+        "logits_sha256": "84b16ca0b859935c8b9cc9b3d19fdf21a1ea2b6f8c72a56a94bf4ef1f1f960a7",
+        "routes_sha256": "30cd6a70e6f0346ea0c5aad8aacd54a63dd2963e092f70efcdf95714e53a9af8",
+        "expert_bytes": 5195151616,
+        "engram_bytes": 10354688,
+        "last_top5": [
+          248068,
+          550,
+          248069,
+          3733,
+          33613
+        ]
+      }
+    }
+  }
+}

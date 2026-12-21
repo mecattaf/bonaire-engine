@@ -212,6 +212,43 @@ int main(void) {
     }
     CHECK(s.runs==3 && s.reads==20);
     loyal_cache_destroy(c);
+    CHECK(loyal_cache_age32(NULL));
+    gpu = realloc(gpu, 2 * bytes);
+    CHECK(gpu);
+    struct loyal_mapping larger[]={{gpu,5},{gpu+5*LOYAL_SLOT_BYTES,11}};
+    s=(struct source){.fail_id=ids[2]};
+    c=loyal_cache_create_spans(larger,2,host,bytes,read_slot,read_many,&s);
+    CHECK(c && !loyal_cache_transfers(c) && !loyal_cache_age32(c));
+    CHECK(loyal_cache_age32(c) && loyal_cache_prefill(c,0,1,ids,batch));
+    const struct loyal_transfers *t=loyal_cache_transfers(c);
+    CHECK(t && loyal_cache_route(c,0,ids,gate,down) && t->routes==0);
+    s.fail_id=UINT32_MAX;
+    for (int step=0; step<1286; ++step) {
+        unsigned layer = step<2 || (step>=4 && step<1281) ? 0 : 1;
+        CHECK(!loyal_cache_route(c,layer,ids,gate,down));
+        for (int i=0;i<8;i++) {
+            uint32_t actual;
+            CHECK(gate[i][0] < 2*bytes && gate[i][0]%LOYAL_SLOT_BYTES==0);
+            memcpy(&actual,gpu+gate[i][0],4);
+            CHECK(actual==layer*256+ids[i]);
+        }
+    }
+    CHECK(t->gpu_reads==0 && t->file==16 && t->routes==1286);
+    /* Touch seven permanent slots. Leave the eighth idle for 32 tokens.
+     * Each rotating set returns eight valid addresses across the exchange. */
+    for (int step=0;step<1281;step++) {
+        uint32_t mixed[8]={0,3,63,64,65,127,128,240};
+        CHECK(!loyal_cache_route(c,0,mixed,gate,down));
+        for (int i=0;i<8;i++) {
+            uint32_t actual;
+            CHECK(gate[i][0] < 2*bytes);
+            memcpy(&actual,gpu+gate[i][0],4);
+            CHECK(actual==mixed[i]);
+        }
+    }
+    CHECK(t->gpu_reads==1 && t->gpu_writes==t->file+t->host_hit);
+    CHECK(t->gpu_writes+t->gpu_hit==8*t->routes);
+    loyal_cache_destroy(c);
     free(host);
     free(gpu);
     return 0;

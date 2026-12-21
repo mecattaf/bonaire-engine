@@ -25,4 +25,8 @@ int loyal_host_after_wait(struct loyal_host *h,enum loyal_phase phase,int layer,
 void loyal_host_poison(struct loyal_host *h);
 uint64_t loyal_host_expert_bytes(const struct loyal_host *h);
 uint64_t loyal_host_page_bytes(const struct loyal_host *h);
+/* Optional. Select before the first position of a new streaming session. */
+int loyal_host_age32(struct loyal_host *h);
+const struct loyal_transfers *loyal_host_transfers(const struct loyal_host *h);
+uint64_t loyal_host_input_reads(const struct loyal_host *h);
 #endif

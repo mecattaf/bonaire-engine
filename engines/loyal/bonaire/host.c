@@ -2,6 +2,7 @@
 #define _POSIX_C_SOURCE 200809L
 #include "host.h"
 #include "hash.h"
+#include "input_rows.h"
 #include "layout.h"
 #include <fcntl.h>
 #include <math.h>
@@ -18,7 +19,8 @@ struct loyal_host {
     struct loyal_index index[10];
     float q[10][128],k[10][128];
     struct loyal_input init;
-    uint8_t hashes[248320][32];
+    uint8_t hashes[248320*32];
+    struct loyal_input_rows rows;
     int inputs,layer,poison,active,selected;
     unsigned position;
     int (*stop)(void *);
@@ -134,13 +136,8 @@ static int reject(struct loyal_host *h) { loyal_host_poison(h); return -1; }
 int loyal_host_begin(struct loyal_host *h,unsigned pos,uint32_t token,struct loyal_input *in) {
     if (!h || h->poison || h->active || h->position!=pos || pos>=LOYAL_INDEX_CONTEXT ||
         token>=248320 || !in || h->stop(h->ctx)) return reject(h);
-    uint8_t row[2080],digest[32];
-    if (pread(h->inputs,row,sizeof(row),(off_t)token*2080)!=sizeof(row)) return reject(h);
-    bnr_sha256 sha;
-    bnr_sha256_init(&sha);
-    bnr_sha256_update(&sha,row,sizeof(row));
-    bnr_sha256_final(&sha,digest);
-    if (memcmp(h->hashes[token],digest,32)) return reject(h);
+    uint8_t row[2080];
+    if (loyal_input_row(&h->rows,h->inputs,h->hashes,token,row)) return reject(h);
     uint8_t packet[LOYAL_PACKET_BYTES];
     if (loyal_records(h->pages,&h->history,&token,1,packet) || h->stop(h->ctx)) return reject(h);
     if (!pos) memcpy(in,&h->init,sizeof(*in));
@@ -197,3 +194,13 @@ uint64_t loyal_host_expert_bytes(const struct loyal_host *h) {
 uint64_t loyal_host_page_bytes(const struct loyal_host *h) {
     return h?loyal_storage_stats(h->pages)->logical_bytes:0;
 }
+
+int loyal_host_age32(struct loyal_host *h) {
+    if (!h || h->poison || h->active || h->position || h->stop(h->ctx)) return -1;
+    return loyal_cache_age32(h->cache);
+}
+const struct loyal_transfers *loyal_host_transfers(const struct loyal_host *h) {
+    return h ? loyal_cache_transfers(h->cache) : NULL;
+}
+
+uint64_t loyal_host_input_reads(const struct loyal_host *h) { return h ? h->rows.reads : 0; }

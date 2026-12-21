@@ -1,0 +1,55 @@
+{
+  "roles": {
+    "implement": {
+      "positions": 196,
+      "unique": 112,
+      "reads": {
+        "64": 135,
+        "128": 124,
+        "256": 119,
+        "384": 115,
+        "8192": 112
+      },
+      "native_reads_384": 115
+    },
+    "review": {
+      "positions": 196,
+      "unique": 103,
+      "reads": {
+        "64": 129,
+        "128": 114,
+        "256": 109,
+        "384": 103,
+        "8192": 103
+      },
+      "native_reads_384": 103
+    },
+    "test": {
+      "positions": 197,
+      "unique": 113,
+      "reads": {
+        "64": 142,
+        "128": 129,
+        "256": 122,
+        "384": 114,
+        "8192": 113
+      },
+      "native_reads_384": 114
+    },
+    "design": {
+      "positions": 199,
+      "unique": 115,
+      "reads": {
+        "64": 139,
+        "128": 129,
+        "256": 124,
+        "384": 118,
+        "8192": 115
+      },
+      "native_reads_384": 118
+    }
+  },
+  "bytes_per_entry": 2084,
+  "console_qualified": false,
+  "scope": "One cold direct-mapped cache per role. One verified read on a miss."
+}

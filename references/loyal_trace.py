@@ -10,7 +10,8 @@ from pathlib import Path
 
 import numpy as np
 
-from engines.loyal.plan import report
+from engines.loyal.plan import report, CONTEXT
+from references.loyal_index import attention_values
 from engines.loyal.prepare import verify
 from references.loyal import _bf16
 
@@ -161,11 +162,10 @@ def delta(x, get, cache):
 
 
 def attention(x, get, cache):
-    # Every causal key is selected below the 2048-token indexer budget.
     n = len(x)
     start = len(cache['k']) if 'k' in cache else 0
-    if start + n > 2048:
-        raise ValueError('sparse indexer required')
+    if start + n > CONTEXT:
+        raise ValueError('context exceeded')
     angles = np.arange(start, start + n, dtype=np.float32)[:, None, None] * 1e7 ** (-np.arange(32, dtype=np.float32) / 32)
     c, s = np.cos(angles), np.sin(angles)
     def rope(t):
@@ -178,19 +178,20 @@ def attention(x, get, cache):
     for name, vec in (('k', k), ('v', v)):
         part = vec.astype(np.float16)
         cache[name] = np.concatenate((cache[name], part)) if start else part
-    k, v = (np.repeat(cache[name].astype(np.float32), 8, axis=1) for name in ('k', 'v'))
-    scores = np.einsum('ihd,jhd->hij', q, k) / 16
-    scores[:, np.triu(np.ones((n, start+n), dtype=bool), start+1)] = -np.inf
-    y = np.einsum('hij,jhd->ihd', softmax(scores), v) * sigmoid(gate)
+    y = attention_values(x, get, cache, start, q) * sigmoid(gate)
     return y.reshape(n, -1) @ get('o_proj.weight').T
 
 
-def trace(dense, routed, tokens, cache=None, router_tail=None):
-    """Append one unpadded chunk. A caller-owned cache belongs to one sequence."""
+def trace(dense, routed, tokens, cache=None, router_tail=None, capture=None):
+    """Append one unpadded chunk. A caller-owned cache belongs to one sequence.
+
+    Optional capture receives the last token's residual after each layer and
+    finally its full logits. No snapshots are retained in the normal path.
+    """
     if cache is None:
         cache = {}
-    if not 1 <= len(tokens) <= 2048 - cache.get('length', 0) or any(type(t) != int or not 0 <= t < 248320 for t in tokens):
-        raise ValueError('expected 1..2048 unpadded vocabulary IDs')
+    if not 1 <= len(tokens) <= CONTEXT - cache.get('length', 0) or any(type(t) != int or not 0 <= t < 248320 for t in tokens):
+        raise ValueError('expected 1..16384 unpadded vocabulary IDs')
     x = np.repeat(dense.get(BASE + 'embed_tokens.weight', tokens)[:, None], 4, axis=1)
     routes = []
     for layer in range(40):
@@ -218,11 +219,15 @@ def trace(dense, routed, tokens, cache=None, router_tail=None):
         x += inject * y[:, None]
         if not np.isfinite(x).all():
             raise ValueError(f'nonfinite activations at layer {layer}')
+        if capture is not None:
+            capture.append(x[-1].copy())
     last = mix(dense, BASE + 'hyper_connection_mixer.', x[-1:], final=True)[0]
     scores = np.concatenate([dense.get('lm_head.weight', slice(i, i + 4096)) @ last
                              for i in range(0, 248320, 4096)])
     if not np.isfinite(scores).all():
         raise ValueError('nonfinite logits')
+    if capture is not None:
+        capture.append(scores.copy())
     cache['length'] = cache.get('length', 0) + len(tokens)
     return np.stack(routes, axis=1).tolist(), np.argsort(-scores)[:5].tolist()
 

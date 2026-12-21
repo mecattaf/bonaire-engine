@@ -1,0 +1,141 @@
+{
+  "scope": "Strix CPU, in-process only, same chunk boundaries",
+  "revision": "0fd0bfd5114e9bb85a1423a2908c6eac22ccdc66",
+  "checked_files": 149,
+  "profile": {
+    "template": "roles-v1",
+    "execution": "loyal-trace-v2-2.5.1"
+  },
+  "trials": {
+    "implement": {
+      "skipped": 126,
+      "executed": 22,
+      "skipped_expert_selections": 40320,
+      "unique_prefix_slots": 5291,
+      "exact_suffix_routes": true,
+      "exact_last_position_residuals": 40,
+      "exact_logits": 248320,
+      "exact_final_state": true,
+      "top5": [
+        550,
+        2,
+        71093,
+        8160,
+        760
+      ],
+      "logits_sha256": "c24ae08280c59d02ddd7aa7ffd9b0c33b385e766b9b7f1ef905bd4fb6b151408"
+    },
+    "follow_up": {
+      "skipped": 148,
+      "executed": 1,
+      "skipped_expert_selections": 47360,
+      "unique_prefix_slots": 5743,
+      "exact_suffix_routes": true,
+      "exact_last_position_residuals": 40,
+      "exact_logits": 248320,
+      "exact_final_state": true,
+      "top5": [
+        561,
+        220,
+        5339,
+        3437,
+        10382
+      ],
+      "logits_sha256": "0fb1073f71e365b6e3fa9eadff65535c3289faf5acf345853588abf6b7f968a6"
+    },
+    "review": {
+      "skipped": 126,
+      "executed": 22,
+      "skipped_expert_selections": 40320,
+      "unique_prefix_slots": 5291,
+      "exact_suffix_routes": true,
+      "exact_last_position_residuals": 40,
+      "exact_logits": 248320,
+      "exact_final_state": true,
+      "top5": [
+        550,
+        2,
+        21765,
+        760,
+        3733
+      ],
+      "logits_sha256": "19a53a5902cea0c150899d4c98bd53ab4c32275f70d386e77f54666456a048a3"
+    },
+    "test": {
+      "skipped": 126,
+      "executed": 23,
+      "skipped_expert_selections": 40320,
+      "unique_prefix_slots": 5291,
+      "exact_suffix_routes": true,
+      "exact_last_position_residuals": 40,
+      "exact_logits": 248320,
+      "exact_final_state": true,
+      "top5": [
+        2,
+        550,
+        760,
+        2523,
+        36948
+      ],
+      "logits_sha256": "741bcb161f8ec502b7b0cdf2c6fd3dc778d55275e3942a51e56d656ca1d493d8"
+    },
+    "design": {
+      "skipped": 126,
+      "executed": 25,
+      "skipped_expert_selections": 40320,
+      "unique_prefix_slots": 5291,
+      "exact_suffix_routes": true,
+      "exact_last_position_residuals": 40,
+      "exact_logits": 248320,
+      "exact_final_state": true,
+      "top5": [
+        2,
+        550,
+        760,
+        40,
+        21765
+      ],
+      "logits_sha256": "07357a8207fe4878798550367b6bcaffe2ece5057ad3cbe485968030abd44080"
+    }
+  },
+  "prefix_tokens": 126,
+  "prefix_arrays": 68908032,
+  "tip_tokens": 148,
+  "tip_arrays": 69379072,
+  "tensor_bytes": {
+    "126": {
+      "recurrent": 62914560,
+      "conv": 2949120,
+      "ple": 294912,
+      "kv": 2580480,
+      "index": 158720,
+      "pending": 10240
+    },
+    "148": {
+      "recurrent": 62914560,
+      "conv": 2949120,
+      "ple": 294912,
+      "kv": 3031040,
+      "index": 189440,
+      "pending": 0
+    },
+    "2051": {
+      "recurrent": 62914560,
+      "conv": 2949120,
+      "ple": 294912,
+      "kv": 42004480,
+      "index": 2621440,
+      "pending": 15360
+    },
+    "16384": {
+      "recurrent": 62914560,
+      "conv": 2949120,
+      "ple": 294912,
+      "kv": 335544320,
+      "index": 20971520,
+      "pending": 0
+    }
+  },
+  "console_qualified": false,
+  "inference_supported": false
+}

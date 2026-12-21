@@ -32,8 +32,8 @@ class ReplicasTest(unittest.TestCase):
             actual = np.concatenate([causal(chunk, filt, dilation, cache) for chunk in chunks])
             np.testing.assert_array_equal(actual, causal(x, filt, dilation))
             self.assertEqual(len(cache['tail']), dilation*3)
-        with self.assertRaisesRegex(ValueError, '2048'):
-            trace(None, None, [3], {'length': 2048})
+        with self.assertRaisesRegex(ValueError, '16384'):
+            trace(None, None, [3], {'length': 16384})
 
     def test_replay_evidence(self):
         result = study(HERE)

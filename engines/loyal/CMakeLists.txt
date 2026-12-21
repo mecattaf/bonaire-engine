@@ -25,3 +25,11 @@ if(BUILD_TESTING)
   target_link_libraries(loyal_stage_test PRIVATE loyal_stage)
   add_test(NAME loyal_stage_contract COMMAND loyal_stage_test)
 endif()
+
+add_library(loyal_index STATIC index.c)
+target_include_directories(loyal_index PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(loyal_index PUBLIC m)
+
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+  add_subdirectory(cold)
+endif()

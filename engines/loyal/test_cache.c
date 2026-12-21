@@ -28,6 +28,14 @@ static int read_slot(void *ctx, uint32_t id, void *dst) {
     return 0;
 }
 
+static int read_many(void *ctx,const uint32_t *ids,size_t n,void *dst) {
+    struct source *s=ctx;
+    ++s->runs;
+    for (size_t j=0;j<n;j++)
+        if (read_slot(s,ids[j],(unsigned char *)dst+j*LOYAL_SLOT_BYTES)) return -1;
+    return 0;
+}
+
 static int read_run(void *ctx, uint32_t first, uint32_t count, void *dst) {
     struct source *s = ctx;
     CHECK(count > 1 && count <= LOYAL_MAX_RUN && first % 256 + count <= 256);
@@ -179,6 +187,30 @@ int main(void) {
     CHECK(s.reads == 26);
     check_route(c, gpu, 0, batch_mixed);
     CHECK(s.reads == 26);
+    loyal_cache_destroy(c);
+    /* Discontiguous CPU maps, including descending addresses, must return
+     * contiguous GPU offsets. A failed batched read cannot admit a prefix. */
+    struct loyal_mapping parts[]={{gpu+5*LOYAL_SLOT_BYTES,3},{gpu,5}};
+    s=(struct source){.fail_id=ids[3]};
+    CHECK(!loyal_cache_create_spans(parts,1,host,bytes,read_slot,read_many,&s));
+    CHECK(!loyal_cache_create_spans(parts,2,gpu,bytes,read_slot,read_many,&s));
+    parts[1].slots=6;
+    CHECK(!loyal_cache_create_spans(parts,2,host,bytes,read_slot,read_many,&s));
+    parts[1].slots=5;
+    c=loyal_cache_create_spans(parts,2,host,bytes,read_slot,read_many,&s);
+    CHECK(c && loyal_cache_route(c,0,ids,gate,down) && gate[0][0]==UINT32_MAX);
+    s.fail_id=UINT32_MAX;
+    for (int l=0;l<=2;l++) {
+        CHECK(!loyal_cache_route(c,l%2,ids,gate,down));
+        for (int i=0;i<8;i++) {
+            uint32_t actual;
+            size_t off=gate[i][0]/LOYAL_SLOT_BYTES;
+            CHECK(off<8 && gate[i][0]%LOYAL_SLOT_BYTES==0);
+            memcpy(&actual,gpu+((off+5)%8)*LOYAL_SLOT_BYTES,4);
+            CHECK(actual==(l%2)*256+ids[i]);
+        }
+    }
+    CHECK(s.runs==3 && s.reads==20);
     loyal_cache_destroy(c);
     free(host);
     free(gpu);

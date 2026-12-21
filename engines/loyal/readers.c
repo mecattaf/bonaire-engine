@@ -14,7 +14,7 @@ struct loyal_readers {
     unsigned started;
     int stop, failed;
     uint32_t ids[8];
-    size_t next, count, pending;
+    size_t next, count, pending, stride;
     unsigned char *dst;
 };
 
@@ -24,7 +24,7 @@ static void serve(struct loyal_readers *p) {
     while (p->next < p->count) {
         size_t i = p->next++;
         uint32_t id = p->ids[i];
-        unsigned char *dst = p->dst + i * LOYAL_SLOT_BYTES;
+        unsigned char *dst = p->dst + i * p->stride;
         pthread_mutex_unlock(&p->lock);
         int rc = p->read_slot(p->ctx, id, dst);
         pthread_mutex_lock(&p->lock);
@@ -95,11 +95,16 @@ fail:
 }
 
 int loyal_read_many(void *ctx, const uint32_t *ids, size_t count, void *dst) {
+    return loyal_read_many_strided(ctx, ids, count, dst, LOYAL_SLOT_BYTES, 40 * 256);
+}
+
+int loyal_read_many_strided(void *ctx, const uint32_t *ids, size_t count, void *dst,
+                            size_t stride, uint32_t limit) {
     struct loyal_readers *p = ctx;
-    if (!p || !ids || !dst || count == 0 || count > 8)
+    if (!p || !ids || !dst || count == 0 || count > 8 || !stride || stride > SIZE_MAX / count)
         return -1;
     for (size_t i = 0; i < count; ++i) {
-        if (ids[i] >= 40 * 256)
+        if (ids[i] >= limit)
             return -1;
         for (size_t j = 0; j < i; ++j)
             if (ids[i] == ids[j])
@@ -109,6 +114,7 @@ int loyal_read_many(void *ctx, const uint32_t *ids, size_t count, void *dst) {
     pthread_mutex_lock(&p->lock);
     memcpy(p->ids, ids, count * sizeof(*ids));
     p->dst = dst;
+    p->stride = stride;
     p->failed = 0;
     p->next = 0;
     p->pending = p->count = count;

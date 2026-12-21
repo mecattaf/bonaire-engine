@@ -29,6 +29,21 @@ struct loyal_cache *loyal_cache_create_batched(void *gpu, size_t gpu_bytes, void
                                                loyal_read_fn read_slot, loyal_read_run_fn read_run, void *ctx,
                                                unsigned threads);
 
+/* CPU mappings of consecutive portions of ONE contiguous GPU VA span.
+ * Concatenate in GPU offset order. Each part starts on a slot boundary.
+ * Only the last BO may have page padding at the end. Mappings and optional
+ * host storage must be pairwise disjoint and outlive the cache.
+ * The many callback owns its I/O concurrency and authenticates a whole
+ * batch of 1..8 distinct slot IDs before returning zero. */
+struct loyal_mapping {
+    void *base;
+    size_t slots;
+};
+typedef int (*loyal_many_fn)(void *ctx, const uint32_t *ids, size_t count, void *dst);
+struct loyal_cache *loyal_cache_create_spans(const struct loyal_mapping *parts, size_t count,
+                                             void *host, size_t host_bytes, loyal_read_fn read_slot,
+                                             loyal_many_fn many, void *ctx);
+
 /* Caller must retire all prior GPU readers before routing or destruction,
  * and ensure visibility before dispatch. Offsets expire on the next call.
  * On zero return both arrays contain [trit byte, phase, ratio byte, scale

@@ -1,0 +1,97 @@
+{
+  "scope": "Simulated physical-order prefill per chunk, ordered decode, exclusive LRU",
+  "order": [
+    "implement",
+    "review",
+    "test",
+    "design"
+  ],
+  "prefix_tokens": 126,
+  "tensor_bytes": 68908032,
+  "displaced_slots": 82,
+  "by_max_prompt_chunk": {
+    "126": {
+      "independent": {
+        "slots": 5583,
+        "listed_order": {
+          "prefix_misses": 21164,
+          "suffix_misses": 2044,
+          "decode_misses": 4356,
+          "total_misses": 27564,
+          "expert_bytes": 23448364032
+        },
+        "permutations": 24,
+        "min_bytes": 23448364032,
+        "max_bytes": 23448364032
+      },
+      "warm": {
+        "slots": 5583,
+        "listed_order": {
+          "prefix_misses": 13365,
+          "suffix_misses": 2005,
+          "decode_misses": 4356,
+          "total_misses": 19726,
+          "expert_bytes": 16780671488
+        },
+        "permutations": 24,
+        "min_bytes": 16773865984,
+        "max_bytes": 17099679488
+      },
+      "snapshot": {
+        "slots": 5501,
+        "listed_order": {
+          "prefix_misses": 5291,
+          "suffix_misses": 1218,
+          "decode_misses": 2949,
+          "total_misses": 9458,
+          "expert_bytes": 8045807104
+        },
+        "permutations": 24,
+        "min_bytes": 7737858048,
+        "max_bytes": 8234659840
+      }
+    },
+    "64": {
+      "independent": {
+        "slots": 5583,
+        "listed_order": {
+          "prefix_misses": 21164,
+          "suffix_misses": 2044,
+          "decode_misses": 3834,
+          "total_misses": 27042,
+          "expert_bytes": 23004304896
+        },
+        "permutations": 24,
+        "min_bytes": 23004304896,
+        "max_bytes": 23004304896
+      },
+      "warm": {
+        "slots": 5583,
+        "listed_order": {
+          "prefix_misses": 12665,
+          "suffix_misses": 2005,
+          "decode_misses": 3834,
+          "total_misses": 18504,
+          "expert_bytes": 15741130752
+        },
+        "permutations": 24,
+        "min_bytes": 15734325248,
+        "max_bytes": 16009948160
+      },
+      "snapshot": {
+        "slots": 5501,
+        "listed_order": {
+          "prefix_misses": 5291,
+          "suffix_misses": 1237,
+          "decode_misses": 2813,
+          "total_misses": 9341,
+          "expert_bytes": 7946276608
+        },
+        "permutations": 24,
+        "min_bytes": 7583883520,
+        "max_bytes": 8048359168
+      }
+    }
+  },
+  "console_qualified": false
+}

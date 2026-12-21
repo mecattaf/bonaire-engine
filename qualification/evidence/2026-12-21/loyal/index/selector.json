@@ -1,0 +1,476 @@
+{
+  "model_revision": "0fd0bfd5114e9bb85a1423a2908c6eac22ccdc66",
+  "files_verified": 149,
+  "transformers_revision": "0012fdd57534259b2415c32ae0b7430bdf6bc4ea",
+  "transformers_sha256": "9ff17dd92320b081b148e2352faa71d75ced1ae7f091bd5929bbba84869bc947",
+  "unpack_sha256": "8564f9b29fb43fe1af8b5312b9f56a060c55246cbaa29b05319fdaf3ffb4fe50",
+  "selector_sha256": "fb461c8d90cee8c0050f3fb5e841e11dbc5accbc8794b7b29ad1ee10fdf71e95",
+  "header_sha256": "2ba479b758c231b62ed1816ac638ac951e597bd7ab461d0d34518a67163db74c",
+  "reference_sha256": "70382ae8ab977c0763cf7c36983e1a213d5a1def3f5ba1836ad7019b2498dac4",
+  "weights_checked": 30,
+  "torch": "2.14.1",
+  "numpy": "2.5.3",
+  "arch": "btver2",
+  "compiler": "clang version 21.1.8",
+  "shared_seed": 751,
+  "counts": [
+    1,
+    3,
+    4,
+    5,
+    2047,
+    2048,
+    2049,
+    2050,
+    2051,
+    2052,
+    2053,
+    2054,
+    2055,
+    2056,
+    2063,
+    3071,
+    4095,
+    4096,
+    4097,
+    8191,
+    8192,
+    8193,
+    12287,
+    12288,
+    16379,
+    16380,
+    16381,
+    16382,
+    16383,
+    16384
+  ],
+  "checked_queries": 300,
+  "layer_state_bytes": 2098692,
+  "layers": [
+    {
+      "layer": 3,
+      "native_positions": 16384,
+      "max_abs_native_key": 1.430511474609375e-06,
+      "max_abs_numpy_key": 1.430511474609375e-06,
+      "max_abs_score": 2.384185791015625e-06,
+      "native_vs_stable": [],
+      "numpy_vs_stable": [],
+      "direct_vs_stable": [],
+      "unstable_topk": [
+        [
+          2052,
+          4
+        ],
+        [
+          2053,
+          4
+        ],
+        [
+          2054,
+          4
+        ],
+        [
+          2055,
+          4
+        ],
+        [
+          2056,
+          8
+        ],
+        [
+          2063,
+          8
+        ]
+      ],
+      "fp16_vs_stable": [
+        [
+          16380,
+          4
+        ]
+      ]
+    },
+    {
+      "layer": 7,
+      "native_positions": 16384,
+      "max_abs_native_key": 1.1920928955078125e-06,
+      "max_abs_numpy_key": 1.1920928955078125e-06,
+      "max_abs_score": 2.384185791015625e-06,
+      "native_vs_stable": [],
+      "numpy_vs_stable": [],
+      "direct_vs_stable": [],
+      "unstable_topk": [
+        [
+          2052,
+          4
+        ],
+        [
+          2053,
+          4
+        ],
+        [
+          2054,
+          4
+        ],
+        [
+          2055,
+          4
+        ],
+        [
+          2056,
+          8
+        ],
+        [
+          2063,
+          4
+        ]
+      ],
+      "fp16_vs_stable": []
+    },
+    {
+      "layer": 11,
+      "native_positions": 16384,
+      "max_abs_native_key": 1.430511474609375e-06,
+      "max_abs_numpy_key": 1.430511474609375e-06,
+      "max_abs_score": 2.86102294921875e-06,
+      "native_vs_stable": [],
+      "numpy_vs_stable": [],
+      "direct_vs_stable": [],
+      "unstable_topk": [
+        [
+          2052,
+          4
+        ],
+        [
+          2053,
+          4
+        ],
+        [
+          2054,
+          4
+        ],
+        [
+          2055,
+          4
+        ],
+        [
+          2056,
+          8
+        ],
+        [
+          2063,
+          12
+        ]
+      ],
+      "fp16_vs_stable": [
+        [
+          16379,
+          4
+        ],
+        [
+          16383,
+          4
+        ]
+      ]
+    },
+    {
+      "layer": 15,
+      "native_positions": 16384,
+      "max_abs_native_key": 1.430511474609375e-06,
+      "max_abs_numpy_key": 1.430511474609375e-06,
+      "max_abs_score": 3.337860107421875e-06,
+      "native_vs_stable": [],
+      "numpy_vs_stable": [],
+      "direct_vs_stable": [],
+      "unstable_topk": [
+        [
+          2052,
+          4
+        ],
+        [
+          2053,
+          4
+        ],
+        [
+          2054,
+          4
+        ],
+        [
+          2055,
+          4
+        ],
+        [
+          2056,
+          8
+        ],
+        [
+          2063,
+          8
+        ]
+      ],
+      "fp16_vs_stable": [
+        [
+          16384,
+          4
+        ]
+      ]
+    },
+    {
+      "layer": 19,
+      "native_positions": 16384,
+      "max_abs_native_key": 1.430511474609375e-06,
+      "max_abs_numpy_key": 1.430511474609375e-06,
+      "max_abs_score": 2.384185791015625e-06,
+      "native_vs_stable": [],
+      "numpy_vs_stable": [],
+      "direct_vs_stable": [],
+      "unstable_topk": [
+        [
+          2052,
+          4
+        ],
+        [
+          2053,
+          4
+        ],
+        [
+          2054,
+          4
+        ],
+        [
+          2055,
+          4
+        ],
+        [
+          2056,
+          8
+        ],
+        [
+          2063,
+          8
+        ]
+      ],
+      "fp16_vs_stable": [
+        [
+          16381,
+          4
+        ]
+      ]
+    },
+    {
+      "layer": 23,
+      "native_positions": 16384,
+      "max_abs_native_key": 1.430511474609375e-06,
+      "max_abs_numpy_key": 1.430511474609375e-06,
+      "max_abs_score": 3.814697265625e-06,
+      "native_vs_stable": [],
+      "numpy_vs_stable": [],
+      "direct_vs_stable": [],
+      "unstable_topk": [
+        [
+          2052,
+          4
+        ],
+        [
+          2053,
+          4
+        ],
+        [
+          2054,
+          4
+        ],
+        [
+          2056,
+          8
+        ],
+        [
+          2063,
+          4
+        ]
+      ],
+      "fp16_vs_stable": [
+        [
+          16383,
+          4
+        ]
+      ]
+    },
+    {
+      "layer": 27,
+      "native_positions": 16384,
+      "max_abs_native_key": 1.430511474609375e-06,
+      "max_abs_numpy_key": 1.430511474609375e-06,
+      "max_abs_score": 2.86102294921875e-06,
+      "native_vs_stable": [],
+      "numpy_vs_stable": [],
+      "direct_vs_stable": [],
+      "unstable_topk": [
+        [
+          2052,
+          4
+        ],
+        [
+          2053,
+          4
+        ],
+        [
+          2054,
+          4
+        ],
+        [
+          2055,
+          4
+        ],
+        [
+          2056,
+          4
+        ],
+        [
+          2063,
+          12
+        ]
+      ],
+      "fp16_vs_stable": [
+        [
+          4096,
+          4
+        ],
+        [
+          12287,
+          4
+        ],
+        [
+          16382,
+          4
+        ]
+      ]
+    },
+    {
+      "layer": 31,
+      "native_positions": 16384,
+      "max_abs_native_key": 1.430511474609375e-06,
+      "max_abs_numpy_key": 1.430511474609375e-06,
+      "max_abs_score": 3.0994415283203125e-06,
+      "native_vs_stable": [],
+      "numpy_vs_stable": [],
+      "direct_vs_stable": [],
+      "unstable_topk": [
+        [
+          2052,
+          4
+        ],
+        [
+          2053,
+          4
+        ],
+        [
+          2054,
+          4
+        ],
+        [
+          2056,
+          8
+        ],
+        [
+          2063,
+          12
+        ]
+      ],
+      "fp16_vs_stable": [
+        [
+          4097,
+          4
+        ],
+        [
+          8192,
+          4
+        ],
+        [
+          8193,
+          4
+        ],
+        [
+          16381,
+          4
+        ],
+        [
+          16382,
+          4
+        ]
+      ]
+    },
+    {
+      "layer": 35,
+      "native_positions": 16384,
+      "max_abs_native_key": 1.430511474609375e-06,
+      "max_abs_numpy_key": 1.430511474609375e-06,
+      "max_abs_score": 2.86102294921875e-06,
+      "native_vs_stable": [],
+      "numpy_vs_stable": [],
+      "direct_vs_stable": [],
+      "unstable_topk": [
+        [
+          2052,
+          4
+        ],
+        [
+          2053,
+          4
+        ],
+        [
+          2055,
+          4
+        ],
+        [
+          2056,
+          8
+        ],
+        [
+          2063,
+          12
+        ]
+      ],
+      "fp16_vs_stable": []
+    },
+    {
+      "layer": 39,
+      "native_positions": 16384,
+      "max_abs_native_key": 1.430511474609375e-06,
+      "max_abs_numpy_key": 1.430511474609375e-06,
+      "max_abs_score": 2.86102294921875e-06,
+      "native_vs_stable": [],
+      "numpy_vs_stable": [],
+      "direct_vs_stable": [],
+      "unstable_topk": [
+        [
+          2052,
+          4
+        ],
+        [
+          2053,
+          4
+        ],
+        [
+          2054,
+          4
+        ],
+        [
+          2055,
+          4
+        ],
+        [
+          2056,
+          4
+        ],
+        [
+          2063,
+          4
+        ]
+      ],
+      "fp16_vs_stable": []
+    }
+  ],
+  "scope": "Strix CPU, seeded FP32 hidden states and actual unpacked indexer weights. Differences list [visible tokens, substituted IDs] relative to stable FP32 donor selection. Direct uses prepared donor inputs. Unstable topk differences are zero-score ties. FP16 simulates rounding auxiliary keys. Main attention and token generation excluded.",
+  "console_qualified": false,
+  "inference_supported": false
+}

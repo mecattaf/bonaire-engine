@@ -15,4 +15,9 @@ void loyal_readers_destroy(struct loyal_readers *pool);
  * Only consume the batch on a zero return. No cache metadata is touched. */
 int loyal_read_many(void *ctx, const uint32_t *ids, size_t count, void *dst);
 
+/* For other fixed-size records. The callback writes exactly stride bytes.
+ * Caller owns count * stride bytes. IDs must be less than limit. */
+int loyal_read_many_strided(void *ctx, const uint32_t *ids, size_t count, void *dst,
+                            size_t stride, uint32_t limit);
+
 #endif

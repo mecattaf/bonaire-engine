@@ -20,13 +20,19 @@ struct loyal_cache {
     struct entry entries[40 * 256];
     struct pool gpu, host;
     size_t gpu_capacity;
-    unsigned char *base;
+    struct loyal_mapping *parts;
+    size_t part_count;
+    loyal_many_fn many;
     loyal_read_fn read_slot;
     void *ctx;
     loyal_read_run_fn read_run;
     struct loyal_readers *readers;
     unsigned char stage[];
 };
+
+static struct loyal_cache *create(const struct loyal_mapping *parts, size_t count,
+                                  void *host, size_t host_bytes, loyal_read_fn read_slot,
+                                  loyal_many_fn many, void *ctx, size_t scratch);
 
 struct loyal_cache *loyal_cache_create(void *gpu, size_t gpu_bytes, void *host, size_t host_bytes,
                                        loyal_read_fn read_slot, void *ctx) {
@@ -36,36 +42,105 @@ struct loyal_cache *loyal_cache_create(void *gpu, size_t gpu_bytes, void *host, 
 struct loyal_cache *loyal_cache_create_batched(void *gpu, size_t gpu_bytes, void *host, size_t host_bytes,
                                                loyal_read_fn read_slot, loyal_read_run_fn read_run, void *ctx,
                                                unsigned threads) {
-    uintptr_t g = (uintptr_t)gpu, h = (uintptr_t)host;
-    if (!gpu || !read_slot || gpu_bytes / LOYAL_SLOT_BYTES < 8 ||
-        gpu_bytes / LOYAL_SLOT_BYTES > 1958 || (host_bytes && !host) ||
-        gpu_bytes > UINTPTR_MAX - g || host_bytes > UINTPTR_MAX - h ||
-        (host_bytes && g < h + host_bytes && h < g + gpu_bytes))
+    if (!gpu || gpu_bytes>UINTPTR_MAX-(uintptr_t)gpu ||
+        (host_bytes && (uintptr_t)gpu < (uintptr_t)host+host_bytes &&
+         (uintptr_t)host < (uintptr_t)gpu+gpu_bytes))
         return NULL;
+    struct loyal_mapping part = {gpu, gpu_bytes/LOYAL_SLOT_BYTES};
     size_t scratch = (threads ? 9 : read_run ? LOYAL_MAX_RUN : 1) * LOYAL_SLOT_BYTES;
-    struct loyal_cache *c = calloc(1, sizeof(*c) + scratch);
-    if (c) {
-        if (threads) {
-            c->readers = loyal_readers_create(threads, read_slot, ctx);
-            if (!c->readers) {
-                free(c);
-                return NULL;
-            }
+    struct loyal_cache *c = create(&part, 1, host, host_bytes, read_slot, NULL, ctx, scratch);
+    if (!c)
+        return NULL;
+    if (threads) {
+        c->readers = loyal_readers_create(threads, read_slot, ctx);
+        if (!c->readers) {
+            loyal_cache_destroy(c);
+            return NULL;
         }
-        c->gpu.unused = c->base = gpu;
-        c->gpu_capacity = c->gpu.available = gpu_bytes / LOYAL_SLOT_BYTES;
-        c->host.unused = host;
-        c->host.available = host_bytes / LOYAL_SLOT_BYTES;
-        c->read_slot = read_slot;
-        c->read_run = read_run;
-        c->ctx = ctx;
     }
+    c->read_run = read_run;
     return c;
+}
+
+struct loyal_cache *loyal_cache_create_spans(const struct loyal_mapping *parts, size_t count,
+                                             void *host, size_t host_bytes, loyal_read_fn read_slot,
+                                             loyal_many_fn many, void *ctx) {
+    return create(parts, count, host, host_bytes, read_slot, many, ctx,
+                  (many ? 9 : 1) * LOYAL_SLOT_BYTES);
+}
+
+static struct loyal_cache *create(const struct loyal_mapping *parts, size_t count,
+                                  void *host, size_t host_bytes, loyal_read_fn read_slot,
+                                  loyal_many_fn many, void *ctx, size_t scratch) {
+    uintptr_t h = (uintptr_t)host;
+    if (!parts || !count || count > 1958 || !read_slot ||
+        (host_bytes && !host) || host_bytes > UINTPTR_MAX-h)
+        return NULL;
+    size_t total = 0;
+    for (size_t i = 0; i < count; ++i) {
+        uintptr_t g = (uintptr_t)parts[i].base;
+        if (!g || !parts[i].slots || parts[i].slots > 1958-total)
+            return NULL;
+        size_t bytes = parts[i].slots * LOYAL_SLOT_BYTES;
+        if (bytes > UINTPTR_MAX-g || (host_bytes && g < h+host_bytes && h < g+bytes))
+            return NULL;
+        for (size_t j = 0; j < i; ++j) {
+            uintptr_t a = (uintptr_t)parts[j].base;
+            if (g < a+parts[j].slots*LOYAL_SLOT_BYTES && a < g+bytes)
+                return NULL;
+        }
+        total += parts[i].slots;
+    }
+    if (total < 8)
+        return NULL;
+    struct loyal_cache *c = calloc(1, sizeof(*c) + scratch);
+    if (!c)
+        return NULL;
+    c->parts = malloc(count * sizeof(*parts));
+    if (!c->parts) {
+        free(c);
+        return NULL;
+    }
+    memcpy(c->parts, parts, count*sizeof(*parts));
+    c->part_count = count;
+    c->gpu_capacity = c->gpu.available = total;
+    c->host.unused = host;
+    c->host.available = host_bytes/LOYAL_SLOT_BYTES;
+    c->read_slot = read_slot;
+    c->many = many;
+    c->ctx = ctx;
+    return c;
+}
+
+static unsigned char *take_gpu(struct loyal_cache *c) {
+    size_t at = c->gpu_capacity - c->gpu.available;
+    for (size_t i = 0; i < c->part_count; ++i) {
+        if (at < c->parts[i].slots) {
+            --c->gpu.available;
+            return (unsigned char *)c->parts[i].base + at*LOYAL_SLOT_BYTES;
+        }
+        at -= c->parts[i].slots;
+    }
+    return NULL; /* unreachable for a validated nonempty pool */
+}
+
+static uint32_t gpu_offset(const struct loyal_cache *c, const unsigned char *ptr) {
+    uint32_t at = 0;
+    for (size_t i = 0; i < c->part_count; ++i) {
+        uintptr_t a = (uintptr_t)c->parts[i].base;
+        size_t bytes = c->parts[i].slots * LOYAL_SLOT_BYTES;
+        if ((uintptr_t)ptr >= a && (uintptr_t)ptr < a+bytes)
+            return at+(uint32_t)((uintptr_t)ptr-a);
+        at += (uint32_t)bytes;
+    }
+    return UINT32_MAX;
 }
 
 void loyal_cache_destroy(struct loyal_cache *cache) {
     if (cache && cache->readers)
         loyal_readers_destroy(cache->readers);
+    if (cache)
+        free(cache->parts);
     free(cache);
 }
 
@@ -123,7 +198,7 @@ static int promote(struct loyal_cache *c, uint32_t id, const unsigned char *veri
 
     unsigned char *dst;
     if (c->gpu.available) {
-        dst = take_unused(&c->gpu);
+        dst = take_gpu(c);
     } else {
         struct entry *victim = c->gpu.oldest;
         dst = victim->data;
@@ -158,7 +233,7 @@ static int valid_route(const uint32_t *experts) {
 static void offsets(const struct loyal_cache *c, uint32_t layer, const uint32_t *experts,
                     uint32_t gate_up[8][4], uint32_t down[8][4]) {
     for (unsigned i = 0; i < 8; ++i) {
-        uint32_t base = (uint32_t)(c->entries[layer * 256 + experts[i]].data - c->base);
+        uint32_t base = gpu_offset(c, c->entries[layer * 256 + experts[i]].data);
         uint32_t local = experts[i] % 64;
         gate_up[i][0] = base;
         gate_up[i][1] = (local * 2) % 5;
@@ -181,7 +256,7 @@ int loyal_cache_route(struct loyal_cache *c, uint32_t layer, const uint32_t expe
         return -1;
     if (!valid_route(experts))
         return -1;
-    if (c->readers) {
+    if (c->readers || c->many) {
         uint32_t missing[8];
         unsigned count = 0;
         for (unsigned i = 0; i < 8; ++i) {
@@ -193,7 +268,8 @@ int loyal_cache_route(struct loyal_cache *c, uint32_t layer, const uint32_t expe
          * Touch GPU hits before host hits, then install verified misses.
          * At most eight protected slots are needed. */
         unsigned char *verified = c->stage + LOYAL_SLOT_BYTES;
-        if (count && loyal_read_many(c->readers, missing, count, verified))
+        if (count && (c->many ? c->many(c->ctx, missing, count, verified)
+                              : loyal_read_many(c->readers, missing, count, verified)))
             return -1;
         for (unsigned pass = 0; pass < 2; ++pass) {
             struct pool *tier = pass ? &c->host : &c->gpu;

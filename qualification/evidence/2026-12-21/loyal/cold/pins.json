@@ -1,0 +1,21 @@
+{
+  "revision": "0fd0bfd5114e9bb85a1423a2908c6eac22ccdc66",
+  "chunk_bytes": 1048576,
+  "files": {
+    "shared.safetensors": {
+      "bytes": 1806824480,
+      "sha256": "69d4546ba406286dbcca258f68e636bf66c9f2c49dcf92916546cf36e50eb2b1",
+      "root": "f1801ff45ea8eeb7a1ba9ab01f931cc53e0eb64aec2b8c6c1afe14e7ea30d470"
+    },
+    "small.safetensors": {
+      "bytes": 58710536,
+      "sha256": "32a811fded0e6cd4a4cd35b77e38e6804b5ba7acce40f4f1f039e4331a2aa98f",
+      "root": "f6d23548f5385df62a70a28f41be52e58c5b6057560585f8c3f90e7620b510bc"
+    },
+    "head.bin": {
+      "bytes": 516505600,
+      "sha256": "a6db948ba7cb1d5dccaba63ca3efbef44b07e0ecb86dad3c565a6e5acc0ebd92",
+      "root": "7cc2ae360f62e8e8a0a92310892afc8df5856c232c3f4cea9af440ad15051038"
+    }
+  }
+}

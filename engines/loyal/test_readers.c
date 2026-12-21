@@ -43,7 +43,32 @@ static int read_slot(void *ctx, uint32_t id, void *dst) {
     return failed ? -1 : 0;
 }
 
+static int read_digest(void *ctx, uint32_t id, void *dst) {
+    (void)ctx;
+    for (unsigned j=0; j<32; ++j)
+        ((unsigned char *)dst)[j] = (unsigned char)(id+j);
+    return 0;
+}
+
+static void test_stride(void) {
+    unsigned char dst[3*32+2];
+    memset(dst,0xab,sizeof(dst));
+    uint32_t ids[] = {1081215,0,800000};
+    struct loyal_readers *pool = loyal_readers_create(4,read_digest,NULL);
+    CHECK(pool);
+    CHECK(loyal_read_many_strided(pool,ids,3,dst+1,0,1081216));
+    CHECK(loyal_read_many_strided(pool,ids,3,dst+1,SIZE_MAX,1081216));
+    CHECK(loyal_read_many_strided(pool,ids,3,dst+1,32,1081215));
+    CHECK(!loyal_read_many_strided(pool,ids,3,dst+1,32,1081216));
+    CHECK(dst[0]==0xab && dst[sizeof(dst)-1]==0xab);
+    for (unsigned i=0;i<3;i++)
+        for (unsigned j=0;j<32;j++)
+            CHECK(dst[1+32*i+j]==(unsigned char)(ids[i]+j));
+    loyal_readers_destroy(pool);
+}
+
 int main(void) {
+    test_stride();
     struct source s = {.lock = PTHREAD_MUTEX_INITIALIZER, .ready = PTHREAD_COND_INITIALIZER};
     uint32_t ids[8] = {10239, 9984, 10175, 10176, 10001, 9986, 9988, 9999};
     unsigned char *dst = malloc(8 * LOYAL_SLOT_BYTES);

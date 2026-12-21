@@ -1,0 +1,1174 @@
+{
+  "scope": "LoyalAI v2 original lexical rows only. Offline Strix, no PS4 or quality inference.",
+  "revision": "0fd0bfd5114e9bb85a1423a2908c6eac22ccdc66",
+  "tokenizer_package": "0.22.2",
+  "tokenizer_sha256": "acfb8b5f1aefe5b6705cb33f4bd82e0525efcd6c26658f26a15397696983262e",
+  "normalizer": null,
+  "eos_id": 248044,
+  "generation_ends": [
+    248046,
+    248044
+  ],
+  "metadata": {
+    "multipliers": [
+      23703573157769,
+      20109073645365,
+      8052911324071
+    ],
+    "head_sizes": [
+      10000019,
+      10000079,
+      10000103,
+      10000121,
+      10000139,
+      10000141,
+      10000169,
+      10000189,
+      10000223,
+      10000229,
+      10000247,
+      10000253,
+      10000261,
+      10000271,
+      10000303,
+      10000339
+    ],
+    "offsets": [
+      0,
+      10000019,
+      20000098,
+      30000201,
+      40000322,
+      50000461,
+      60000602,
+      70000771,
+      80000960,
+      90001183,
+      100001412,
+      110001659,
+      120001912,
+      130002173,
+      140002444,
+      150002747
+    ],
+    "addressed": 160003086,
+    "padding": 498
+  },
+  "examples": {
+    "earlier topic": {
+      "texts": [
+        "fishing near the bank",
+        "cash near the bank"
+      ],
+      "token_ids": [
+        [
+          69,
+          10655,
+          3043,
+          279,
+          5883
+        ],
+        [
+          39908,
+          3043,
+          279,
+          5883
+        ]
+      ],
+      "final_rows": [
+        [
+          8713748,
+          17500366,
+          25900645,
+          35782986,
+          46592849,
+          50073452,
+          60003650,
+          77042322,
+          81283672,
+          99065454,
+          102929531,
+          111057674,
+          122029982,
+          135961987,
+          142160663,
+          157080169
+        ],
+        [
+          8713748,
+          17500366,
+          25900645,
+          35782986,
+          46592849,
+          50073452,
+          60003650,
+          77042322,
+          81283672,
+          99065454,
+          102929531,
+          111057674,
+          122029982,
+          135961987,
+          142160663,
+          157080169
+        ]
+      ],
+      "pair_matches": 8,
+      "triple_matches": 8,
+      "cosine_before_gate": 1.0
+    },
+    "third token": {
+      "texts": [
+        "near the bank",
+        "to the bank"
+      ],
+      "token_ids": [
+        [
+          49918,
+          279,
+          5883
+        ],
+        [
+          951,
+          279,
+          5883
+        ]
+      ],
+      "final_rows": [
+        [
+          8713748,
+          17500366,
+          25900645,
+          35782986,
+          46592849,
+          50073452,
+          60003650,
+          77042322,
+          83933888,
+          90390831,
+          101133787,
+          118505893,
+          122023995,
+          131993563,
+          142164980,
+          152634099
+        ],
+        [
+          8713748,
+          17500366,
+          25900645,
+          35782986,
+          46592849,
+          50073452,
+          60003650,
+          77042322,
+          87639097,
+          97748420,
+          108668941,
+          119173616,
+          126666758,
+          131280135,
+          143887697,
+          153931253
+        ]
+      ],
+      "pair_matches": 8,
+      "triple_matches": 0,
+      "cosine_before_gate": 0.484302
+    },
+    "prior token": {
+      "texts": [
+        "near the bank",
+        "near a bank"
+      ],
+      "token_ids": [
+        [
+          49918,
+          279,
+          5883
+        ],
+        [
+          49918,
+          264,
+          5883
+        ]
+      ],
+      "final_rows": [
+        [
+          8713748,
+          17500366,
+          25900645,
+          35782986,
+          46592849,
+          50073452,
+          60003650,
+          77042322,
+          83933888,
+          90390831,
+          101133787,
+          118505893,
+          122023995,
+          131993563,
+          142164980,
+          152634099
+        ],
+        [
+          9897869,
+          16440166,
+          29949532,
+          36166149,
+          43312448,
+          59719643,
+          60622278,
+          76930273,
+          86277930,
+          95829399,
+          105856838,
+          116323979,
+          120636002,
+          139098647,
+          142450509,
+          151504190
+        ]
+      ],
+      "pair_matches": 0,
+      "triple_matches": 0,
+      "cosine_before_gate": 0.062493
+    },
+    "synonym": {
+      "texts": [
+        "blue house",
+        "blue home"
+      ],
+      "token_ids": [
+        [
+          11855,
+          3626
+        ],
+        [
+          11855,
+          2046
+        ]
+      ],
+      "final_rows": [
+        [
+          5247289,
+          19631118,
+          25014426,
+          30413067,
+          46978553,
+          57780197,
+          60513490,
+          71337260,
+          83653853,
+          96001233,
+          101067343,
+          118764671,
+          127774548,
+          139880519,
+          141583994,
+          152722957
+        ],
+        [
+          9573012,
+          12381497,
+          29149602,
+          31342280,
+          45349407,
+          58129018,
+          69393091,
+          71555144,
+          82865711,
+          97440246,
+          108743941,
+          118372251,
+          129842020,
+          134837635,
+          144407846,
+          151881228
+        ]
+      ],
+      "pair_matches": 0,
+      "triple_matches": 0,
+      "cosine_before_gate": -0.001184
+    },
+    "case": {
+      "texts": [
+        " money",
+        " Money"
+      ],
+      "token_ids": [
+        [
+          3117
+        ],
+        [
+          17107
+        ]
+      ],
+      "final_rows": [
+        [
+          4547847,
+          16318981,
+          26164116,
+          33223827,
+          42148395,
+          51773759,
+          67833123,
+          70796190,
+          88613773,
+          95497225,
+          105881567,
+          112587805,
+          125905062,
+          132440526,
+          147859067,
+          159945069
+        ],
+        [
+          5078428,
+          11043465,
+          25262760,
+          33614307,
+          42126039,
+          54933686,
+          63334547,
+          74016386,
+          81044115,
+          96987310,
+          103180628,
+          118033583,
+          125190969,
+          130956130,
+          145649000,
+          150407816
+        ]
+      ],
+      "pair_matches": 0,
+      "triple_matches": 0,
+      "cosine_before_gate": 0.056304
+    },
+    "leading space": {
+      "texts": [
+        "bank",
+        " bank"
+      ],
+      "token_ids": [
+        [
+          16534
+        ],
+        [
+          5883
+        ]
+      ],
+      "final_rows": [
+        [
+          6567050,
+          15060492,
+          29841413,
+          33445468,
+          47065271,
+          51542545,
+          63132472,
+          70163673,
+          80799114,
+          99096942,
+          102607136,
+          119983534,
+          127237741,
+          130729363,
+          146934869,
+          159830404
+        ],
+        [
+          2101607,
+          16168527,
+          21800609,
+          38526423,
+          47396207,
+          59254973,
+          66943329,
+          72912318,
+          82995020,
+          98272777,
+          103811285,
+          118893138,
+          120036678,
+          133843883,
+          140443800,
+          152450069
+        ]
+      ],
+      "pair_matches": 0,
+      "triple_matches": 0,
+      "cosine_before_gate": -0.043415
+    },
+    "code whitespace": {
+      "texts": [
+        "return x",
+        "return  x"
+      ],
+      "token_ids": [
+        [
+          671,
+          830
+        ],
+        [
+          671,
+          220,
+          830
+        ]
+      ],
+      "final_rows": [
+        [
+          4960349,
+          18391019,
+          24365039,
+          39071323,
+          43970914,
+          54527392,
+          62566850,
+          78596049,
+          89774948,
+          93137491,
+          101885231,
+          111021340,
+          122114673,
+          137089744,
+          149951363,
+          157243568
+        ],
+        [
+          1434248,
+          11661835,
+          24174709,
+          38717600,
+          43395946,
+          59479904,
+          64827970,
+          75991835,
+          84607385,
+          90733405,
+          109220167,
+          115418655,
+          120378064,
+          134122811,
+          144443224,
+          152919427
+        ]
+      ],
+      "pair_matches": 0,
+      "triple_matches": 0,
+      "cosine_before_gate": 0.006915
+    },
+    "unicode": {
+      "texts": [
+        "caf\u00e9",
+        "cafe\u0301"
+      ],
+      "token_ids": [
+        [
+          895,
+          56868
+        ],
+        [
+          895,
+          1795,
+          52033
+        ]
+      ],
+      "final_rows": [
+        [
+          5836829,
+          15816714,
+          26745390,
+          35043052,
+          41998773,
+          55528479,
+          66165204,
+          72303729,
+          83708805,
+          92692306,
+          102506385,
+          113399254,
+          121998772,
+          138941650,
+          146067582,
+          155313033
+        ],
+        [
+          3802888,
+          12800173,
+          21990465,
+          38479956,
+          43194971,
+          53115636,
+          62665932,
+          71673603,
+          88210284,
+          92033052,
+          108954042,
+          116411934,
+          127769446,
+          134238015,
+          143900389,
+          153167619
+        ]
+      ],
+      "pair_matches": 0,
+      "triple_matches": 0,
+      "cosine_before_gate": 0.003965
+    },
+    "eos": {
+      "texts": [
+        "cash<|endoftext|>bank",
+        "bank"
+      ],
+      "token_ids": [
+        [
+          39908,
+          248044,
+          16534
+        ],
+        [
+          16534
+        ]
+      ],
+      "final_rows": [
+        [
+          6567050,
+          15060492,
+          29841413,
+          33445468,
+          47065271,
+          51542545,
+          63132472,
+          70163673,
+          80799114,
+          99096942,
+          102607136,
+          119983534,
+          127237741,
+          130729363,
+          146934869,
+          159830404
+        ],
+        [
+          6567050,
+          15060492,
+          29841413,
+          33445468,
+          47065271,
+          51542545,
+          63132472,
+          70163673,
+          80799114,
+          99096942,
+          102607136,
+          119983534,
+          127237741,
+          130729363,
+          146934869,
+          159830404
+        ]
+      ],
+      "pair_matches": 8,
+      "triple_matches": 8,
+      "cosine_before_gate": 1.0
+    },
+    "turn end": {
+      "texts": [
+        "cash<|im_end|>bank",
+        "bank"
+      ],
+      "token_ids": [
+        [
+          39908,
+          248046,
+          16534
+        ],
+        [
+          16534
+        ]
+      ],
+      "final_rows": [
+        [
+          2415375,
+          10198062,
+          24692497,
+          33080929,
+          41484286,
+          57604305,
+          62189369,
+          75644821,
+          83519105,
+          99562735,
+          108933421,
+          119137361,
+          121582470,
+          130989221,
+          145171578,
+          157737828
+        ],
+        [
+          6567050,
+          15060492,
+          29841413,
+          33445468,
+          47065271,
+          51542545,
+          63132472,
+          70163673,
+          80799114,
+          99096942,
+          102607136,
+          119983534,
+          127237741,
+          130729363,
+          146934869,
+          159830404
+        ]
+      ],
+      "pair_matches": 0,
+      "triple_matches": 0,
+      "cosine_before_gate": 0.02219
+    }
+  },
+  "vocabulary_sweep": {
+    "prior": [
+      49918,
+      279
+    ],
+    "registered_ids": 248077,
+    "heads": [
+      {
+        "used": 244662,
+        "aliases": 3415,
+        "max_ids_per_row": 3,
+        "colliding_pairs": 3441
+      },
+      {
+        "used": 244989,
+        "aliases": 3088,
+        "max_ids_per_row": 4,
+        "colliding_pairs": 3125
+      },
+      {
+        "used": 245162,
+        "aliases": 2915,
+        "max_ids_per_row": 3,
+        "colliding_pairs": 2940
+      },
+      {
+        "used": 245043,
+        "aliases": 3034,
+        "max_ids_per_row": 3,
+        "colliding_pairs": 3053
+      },
+      {
+        "used": 244709,
+        "aliases": 3368,
+        "max_ids_per_row": 4,
+        "colliding_pairs": 3408
+      },
+      {
+        "used": 245222,
+        "aliases": 2855,
+        "max_ids_per_row": 3,
+        "colliding_pairs": 2877
+      },
+      {
+        "used": 245203,
+        "aliases": 2874,
+        "max_ids_per_row": 3,
+        "colliding_pairs": 2900
+      },
+      {
+        "used": 244748,
+        "aliases": 3329,
+        "max_ids_per_row": 3,
+        "colliding_pairs": 3367
+      },
+      {
+        "used": 245403,
+        "aliases": 2674,
+        "max_ids_per_row": 3,
+        "colliding_pairs": 2691
+      },
+      {
+        "used": 244784,
+        "aliases": 3293,
+        "max_ids_per_row": 3,
+        "colliding_pairs": 3327
+      },
+      {
+        "used": 244869,
+        "aliases": 3208,
+        "max_ids_per_row": 3,
+        "colliding_pairs": 3231
+      },
+      {
+        "used": 245150,
+        "aliases": 2927,
+        "max_ids_per_row": 3,
+        "colliding_pairs": 2945
+      },
+      {
+        "used": 244920,
+        "aliases": 3157,
+        "max_ids_per_row": 3,
+        "colliding_pairs": 3183
+      },
+      {
+        "used": 245113,
+        "aliases": 2964,
+        "max_ids_per_row": 3,
+        "colliding_pairs": 2991
+      },
+      {
+        "used": 244768,
+        "aliases": 3309,
+        "max_ids_per_row": 3,
+        "colliding_pairs": 3350
+      },
+      {
+        "used": 245273,
+        "aliases": 2804,
+        "max_ids_per_row": 3,
+        "colliding_pairs": 2818
+      }
+    ]
+  },
+  "corpus": {
+    "source": {
+      "files": [
+        "engines/loyal/bank.c",
+        "engines/loyal/storage/records.c",
+        "engines/loyal/storage/nfs.c",
+        "engines/loyal/storage/native_aio.h"
+      ],
+      "sha256": "b0e72bf4db820740d9abac835709648a17fd1e672b46bbab56edfdb3ad7c77bf",
+      "tokens": 7092,
+      "prompt": 7092,
+      "unique_pairs": 2838,
+      "unique_triples": 4163,
+      "distinct_rows": 55999,
+      "distinct_rows_by_head": [
+        2838,
+        2838,
+        2838,
+        2838,
+        2837,
+        2837,
+        2838,
+        2836,
+        4161,
+        4163,
+        4162,
+        4163,
+        4161,
+        4163,
+        4163,
+        4163
+      ],
+      "full_signature_aliases": 0,
+      "aliases_by_head": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        2,
+        2,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "unique_pages": 54510,
+      "prompt_page_requests": 68867,
+      "prompt_unique_pages": 54510,
+      "decode_page_requests": 0,
+      "full_page_bytes": 282079232
+    },
+    "technical_docs": {
+      "files": [
+        "docs/PUPS-AIO.md",
+        "docs/PUPS-STORAGE.md",
+        "docs/PUPS-SKY2.md",
+        "docs/PUPS-INDEX.md"
+      ],
+      "sha256": "d1d2d418805eb27b1e73ea97788d7145037da8c219a7a6298f42ac176d3cfe60",
+      "tokens": 10292,
+      "prompt": 10292,
+      "unique_pairs": 4963,
+      "unique_triples": 6847,
+      "distinct_rows": 94448,
+      "distinct_rows_by_head": [
+        4962,
+        4960,
+        4962,
+        4963,
+        4960,
+        4958,
+        4961,
+        4963,
+        6845,
+        6842,
+        6845,
+        6846,
+        6846,
+        6844,
+        6846,
+        6845
+      ],
+      "full_signature_aliases": 0,
+      "aliases_by_head": [
+        1,
+        3,
+        1,
+        0,
+        3,
+        5,
+        2,
+        0,
+        2,
+        5,
+        2,
+        1,
+        1,
+        3,
+        1,
+        2
+      ],
+      "unique_pages": 90405,
+      "prompt_page_requests": 117108,
+      "prompt_unique_pages": 90405,
+      "decode_page_requests": 0,
+      "full_page_bytes": 479674368
+    }
+  },
+  "matched_lengths": {
+    "code": {
+      "tokens": 2327,
+      "prompt": 2327,
+      "unique_pairs": 1142,
+      "unique_triples": 1587,
+      "distinct_rows": 21831,
+      "distinct_rows_by_head": [
+        1142,
+        1142,
+        1142,
+        1142,
+        1142,
+        1142,
+        1142,
+        1142,
+        1587,
+        1587,
+        1586,
+        1587,
+        1587,
+        1587,
+        1587,
+        1587
+      ],
+      "full_signature_aliases": 0,
+      "aliases_by_head": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unique_pages": 21603,
+      "prompt_page_requests": 23580,
+      "prompt_unique_pages": 21603,
+      "decode_page_requests": 0,
+      "full_page_bytes": 96583680
+    },
+    "english_license": {
+      "tokens": 2327,
+      "prompt": 2327,
+      "unique_pairs": 1478,
+      "unique_triples": 1924,
+      "distinct_rows": 27214,
+      "distinct_rows_by_head": [
+        1478,
+        1478,
+        1478,
+        1478,
+        1478,
+        1478,
+        1478,
+        1478,
+        1924,
+        1924,
+        1923,
+        1923,
+        1924,
+        1924,
+        1924,
+        1924
+      ],
+      "full_signature_aliases": 0,
+      "aliases_by_head": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unique_pages": 26871,
+      "prompt_page_requests": 29287,
+      "prompt_unique_pages": 26871,
+      "decode_page_requests": 0,
+      "full_page_bytes": 119959552
+    }
+  },
+  "roles": {
+    "implement": {
+      "tokens": 196,
+      "prompt": 148,
+      "unique_pairs": 169,
+      "unique_triples": 180,
+      "distinct_rows": 2792,
+      "distinct_rows_by_head": [
+        169,
+        169,
+        169,
+        169,
+        169,
+        169,
+        169,
+        169,
+        180,
+        180,
+        180,
+        180,
+        180,
+        180,
+        180,
+        180
+      ],
+      "full_signature_aliases": 0,
+      "aliases_by_head": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unique_pages": 2788,
+      "prompt_page_requests": 2191,
+      "prompt_unique_pages": 2189,
+      "decode_page_requests": 602,
+      "full_page_bytes": 11440128
+    },
+    "review": {
+      "tokens": 196,
+      "prompt": 148,
+      "unique_pairs": 169,
+      "unique_triples": 180,
+      "distinct_rows": 2792,
+      "distinct_rows_by_head": [
+        169,
+        169,
+        169,
+        169,
+        169,
+        169,
+        169,
+        169,
+        180,
+        180,
+        180,
+        180,
+        180,
+        180,
+        180,
+        180
+      ],
+      "full_signature_aliases": 0,
+      "aliases_by_head": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unique_pages": 2786,
+      "prompt_page_requests": 2191,
+      "prompt_unique_pages": 2190,
+      "decode_page_requests": 601,
+      "full_page_bytes": 11436032
+    },
+    "test": {
+      "tokens": 197,
+      "prompt": 149,
+      "unique_pairs": 171,
+      "unique_triples": 183,
+      "distinct_rows": 2832,
+      "distinct_rows_by_head": [
+        171,
+        171,
+        171,
+        171,
+        171,
+        171,
+        171,
+        171,
+        183,
+        183,
+        183,
+        183,
+        183,
+        183,
+        183,
+        183
+      ],
+      "full_signature_aliases": 0,
+      "aliases_by_head": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unique_pages": 2827,
+      "prompt_page_requests": 2207,
+      "prompt_unique_pages": 2205,
+      "decode_page_requests": 626,
+      "full_page_bytes": 11603968
+    },
+    "design": {
+      "tokens": 199,
+      "prompt": 151,
+      "unique_pairs": 179,
+      "unique_triples": 192,
+      "distinct_rows": 2968,
+      "distinct_rows_by_head": [
+        179,
+        179,
+        179,
+        179,
+        179,
+        179,
+        179,
+        179,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192
+      ],
+      "full_signature_aliases": 0,
+      "aliases_by_head": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unique_pages": 2962,
+      "prompt_page_requests": 2239,
+      "prompt_unique_pages": 2237,
+      "decode_page_requests": 729,
+      "full_page_bytes": 12156928
+    }
+  },
+  "table": {
+    "trits": [
+      5589966120,
+      9337168943,
+      5553323689
+    ],
+    "trit_fractions": [
+      0.27294145056463237,
+      0.45590623999514596,
+      0.2711523094402217
+    ],
+    "marginal_bits_per_trit": 1.5384723,
+    "code_bytes": 4096091776,
+    "distinct_code_bytes": 243,
+    "scales_bytes": 320007168,
+    "scales_distinct_bits": 2554,
+    "scales_zero": 0,
+    "scales_negative": 0,
+    "scale_min": 0.0129241943359375,
+    "scale_max": 0.85205078125
+  }
+}

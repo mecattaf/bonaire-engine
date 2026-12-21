@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "format": "PKRN",
+  "target": "gfx704",
+  "bundle_sha256": "207d3e689cb4832dbd911207037edf385b88f205288f616b61f185a8a6e6d2d8",
+  "text_sha256": "a5c92a292c4cd930a40b570bd4e9400b7b3a712bc5c424e4422fbeaff462bb47",
+  "text_bytes": 1328,
+  "kernel_count": 1,
+  "compiler": {
+    "version": "clang version 21.1.8",
+    "executable": "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
+    "executable_sha256": "d7ac76f0c6bf05109d918cadd3b8e813ba19463290e3f88c622c6a09dfbbb4c9",
+    "target": "bonaire",
+    "commands": [
+      [
+        "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
+        "-x",
+        "cl",
+        "-cl-std=CL1.2",
+        "-cl-no-stdinc",
+        "-target",
+        "amdgcn-amd-amdhsa",
+        "-mcpu=bonaire",
+        "-nogpulib",
+        "-O3",
+        "-ffast-math",
+        "-Xclang",
+        "-target-feature",
+        "-Xclang",
+        "-flat-for-global",
+        "-Xclang",
+        "-target-feature",
+        "-Xclang",
+        "-enable-ds128",
+        "-save-temps=obj",
+        "-c",
+        "/tmp/pups-engine.aEPJ4JdG/kernels/loyal-router/router.cl",
+        "-o",
+        "/tmp/pups-engine.aEPJ4JdG/router/kernels.o"
+      ]
+    ],
+    "assembly_object_same_pipeline": true
+  },
+  "status": "builds",
+  "evidence_location": "lab",
+  "kernels": [
+    {
+      "name": "loyal_router",
+      "entry_offset": 0,
+      "rsrc1": 11272323,
+      "rsrc2": 98444,
+      "user_sgprs": 6,
+      "kernarg_sgpr": 4,
+      "lds_allocation_bytes": 1536,
+      "scratch_bytes": 0,
+      "kernarg_size": 32,
+      "declared_lds_bytes": 1120,
+      "entry_text_bytes": 620,
+      "descriptor_sha256": "774cd6417a01ad81ff704a32ce4abe9052d21e037eac6bd0685a78ca1e007932",
+      "kernarg_schema": [
+        {
+          "offset": 0,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "uint*",
+          "address_space": "global"
+        },
+        {
+          "offset": 8,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "uint*",
+          "address_space": "global"
+        },
+        {
+          "offset": 16,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 24,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "uint*",
+          "address_space": "global"
+        }
+      ],
+      "local_dims": [
+        256,
+        1,
+        1
+      ],
+      "wavefront_size": 64,
+      "sgpr_count": 19,
+      "vgpr_count": 13,
+      "interface": "moe.router/loyal-v2/f32.top8",
+      "status": "builds"
+    }
+  ],
+  "audit": {
+    "forbidden_instruction_count": 0,
+    "assembly_sha256": "170e9498faaa3d8423cb5a0fe7dfd051549e432d88bd1107a72f200e19d0415a"
+  },
+  "source_sha256": "c15a077b1daf9273f53ca2dccdac769eccfb531485f1e1ad2cbebd265920552d",
+  "source_tree": {
+    "router.cl": "c15a077b1daf9273f53ca2dccdac769eccfb531485f1e1ad2cbebd265920552d"
+  }
+}

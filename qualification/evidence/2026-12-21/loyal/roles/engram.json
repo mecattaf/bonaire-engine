@@ -1,0 +1,19 @@
+{
+  "revision": "0fd0bfd5114e9bb85a1423a2908c6eac22ccdc66",
+  "verified_shards": 128,
+  "verified_rows": 160003584,
+  "random_access_checks": 8704,
+  "source_bytes": 4416098944,
+  "cache_bytes": 4428660736,
+  "extra_bytes": 12561792,
+  "sha256": "26536e3cbf20a709597c901d88dfd09eda4fa84524706e6523269c459b874388",
+  "source_roundtrip": true,
+  "rows_per_page": 148,
+  "pages_per_shard": 8447,
+  "page_bytes": 4096,
+  "rows_per_token": 16,
+  "max_logical_read_bytes_per_token": 65536,
+  "scope": "Lookup only. Logical reads exclude filesystem and network amplification.",
+  "console_qualified": false,
+  "inference_supported": false
+}

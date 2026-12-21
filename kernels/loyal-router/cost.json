@@ -1,0 +1,20 @@
+{
+  "kind": "static-whole-function-counts",
+  "note": "Not weighted by loop trip counts.",
+  "kernels": {
+    "loyal_router": {
+      "SMEM": 1,
+      "SALU": 71,
+      "VALU": 43,
+      "VMEM": 4,
+      "LDS": 9
+    },
+    "__clang_ocl_kern_imp_loyal_router": {
+      "SALU": 83,
+      "VALU": 43,
+      "VMEM": 4,
+      "SMEM": 5,
+      "LDS": 9
+    }
+  }
+}

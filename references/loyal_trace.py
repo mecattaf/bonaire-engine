@@ -35,13 +35,18 @@ def norm(x, weight):
     return x * (1 + weight) / np.sqrt((x * x).mean(-1, keepdims=True) + 1e-6)
 
 
-def causal(x, filt, dilation=1):
+def causal(x, filt, dilation=1, cache=None):
+    n = len(x)
+    if cache is not None:
+        if 'tail' in cache:
+            x = np.concatenate((cache['tail'], x))
+        cache['tail'] = x[-(filt.shape[-1]-1)*dilation:].copy()
     y = np.zeros_like(x)
     for i, w in enumerate(filt[:, 0, ::-1].T):
         shift = i * dilation
         if shift < len(x):
             y[shift:] += x[:len(x)-shift] * w
-    return silu(y)
+    return silu(y[-n:])
 
 
 def ngram_ids(tokens, mult, sizes, offsets):
@@ -102,12 +107,14 @@ class Dense:
         return _bf16(out).reshape(len(ids), -1)
 
 
-def ple(dense, prefix, x, tokens):
+def ple(dense, prefix, x, tokens, cache):
+    history = cache.get('tokens', []) + tokens
+    cache['tokens'] = history[-2:]
     def get(key):
         return dense.get(prefix + 'ple.' + key)
-    ids = ngram_ids(tokens, *(get('ple_embedding.' + k) for k in
+    ids = ngram_ids(history, *(get('ple_embedding.' + k) for k in
                               ('layer_multipliers', 'ngram_heads_vocab_sizes', 'ngram_heads_offsets')))
-    emb = dense.lookup(ids)
+    emb = dense.lookup(ids[-len(tokens):])
     key = norm((emb @ get('key_proj.weight').T).reshape(x.shape), get('norm_key.weight').reshape(4, -1))
     value = emb @ get('value_proj.weight').T
     query = norm(x, get('norm_query.weight').reshape(4, -1))
@@ -115,7 +122,7 @@ def ple(dense, prefix, x, tokens):
     gate = np.sign(gate) * np.sqrt(np.maximum(np.abs(gate), 1e-6))
     v = sigmoid(gate) * value[:, None]
     z = norm(v, get('norm_conv.weight').reshape(4, -1))
-    return v + causal(z.reshape(len(x), -1), get('conv1d.weight'), 3).reshape(x.shape)
+    return v + causal(z.reshape(len(x), -1), get('conv1d.weight'), 3, cache).reshape(x.shape)
 
 
 def mix(dense, prefix, x, final=False):
@@ -130,8 +137,8 @@ def mix(dense, prefix, x, final=False):
     return blend, inject[:, :, None]
 
 
-def delta(x, get):
-    qkv = causal(x @ get('in_proj_qkv.weight').T, get('conv1d.weight'))
+def delta(x, get, cache):
+    qkv = causal(x @ get('in_proj_qkv.weight').T, get('conv1d.weight'), cache=cache)
     q, k, v = np.split(qkv.reshape(len(x), -1, 128), [16, 32], axis=1)
     def unit(t):
         return np.repeat(t / np.sqrt((t*t).sum(-1, keepdims=True) + 1e-6), 2, axis=1)
@@ -139,7 +146,9 @@ def delta(x, get):
     a = x @ get('in_proj_a.weight').T + get('dt_bias')
     decay = np.exp(-np.exp(get('A_log')) * np.logaddexp(0, a))
     beta = sigmoid(x @ get('in_proj_b.weight').T)
-    state = np.zeros((32, 128, 128), dtype=np.float32)
+    if 'state' not in cache:
+        cache['state'] = np.zeros((32, 128, 128), dtype=np.float32)
+    state = cache['state']
     y = np.empty_like(v)
     for i in range(len(x)):
         state *= decay[i, :, None, None]
@@ -151,12 +160,13 @@ def delta(x, get):
     return (y.reshape(z.shape) * z) @ get('out_proj.weight').T
 
 
-def attention(x, get):
+def attention(x, get, cache):
     # Every causal key is selected below the 2048-token indexer budget.
     n = len(x)
-    if n > 2048:
+    start = len(cache['k']) if 'k' in cache else 0
+    if start + n > 2048:
         raise ValueError('sparse indexer required')
-    angles = np.arange(n, dtype=np.float32)[:, None, None] * 1e7 ** (-np.arange(32, dtype=np.float32) / 32)
+    angles = np.arange(start, start + n, dtype=np.float32)[:, None, None] * 1e7 ** (-np.arange(32, dtype=np.float32) / 32)
     c, s = np.cos(angles), np.sin(angles)
     def rope(t):
         a, b = t[..., :32], t[..., 32:64]
@@ -165,32 +175,40 @@ def attention(x, get):
     q = rope(norm(q, get('q_norm.weight')))
     k = rope(norm((x @ get('k_proj.weight').T).reshape(n, 2, 256), get('k_norm.weight')))
     v = (x @ get('v_proj.weight').T).reshape(n, 2, 256)
-    k, v = (np.repeat(t.astype(np.float16).astype(np.float32), 8, axis=1) for t in (k, v))
+    for name, vec in (('k', k), ('v', v)):
+        part = vec.astype(np.float16)
+        cache[name] = np.concatenate((cache[name], part)) if start else part
+    k, v = (np.repeat(cache[name].astype(np.float32), 8, axis=1) for name in ('k', 'v'))
     scores = np.einsum('ihd,jhd->hij', q, k) / 16
-    scores[:, np.triu(np.ones((n, n), dtype=bool), 1)] = -np.inf
+    scores[:, np.triu(np.ones((n, start+n), dtype=bool), start+1)] = -np.inf
     y = np.einsum('hij,jhd->ihd', softmax(scores), v) * sigmoid(gate)
     return y.reshape(n, -1) @ get('o_proj.weight').T
 
 
-def trace(dense, routed, tokens):
-    if not 1 <= len(tokens) <= 2048 or any(type(t) != int or not 0 <= t < 248320 for t in tokens):
+def trace(dense, routed, tokens, cache=None, router_tail=None):
+    """Append one unpadded chunk. A caller-owned cache belongs to one sequence."""
+    if cache is None:
+        cache = {}
+    if not 1 <= len(tokens) <= 2048 - cache.get('length', 0) or any(type(t) != int or not 0 <= t < 248320 for t in tokens):
         raise ValueError('expected 1..2048 unpadded vocabulary IDs')
     x = np.repeat(dense.get(BASE + 'embed_tokens.weight', tokens)[:, None], 4, axis=1)
     routes = []
     for layer in range(40):
         prefix = BASE + f'layers.{layer}.'
         if layer == 1:
-            x += ple(dense, prefix, x, tokens)
+            x += ple(dense, prefix, x, tokens, cache.setdefault('ple', {}))
         h, inject = mix(dense, prefix + 'attn_hyper_connection.', x)
         if layer % 4 == 3:
-            y = attention(h, lambda k: dense.get(prefix + 'self_attn.' + k))
+            y = attention(h, lambda k: dense.get(prefix + 'self_attn.' + k), cache.setdefault(layer, {}))
         else:
-            y = delta(h, lambda k: dense.get(prefix + 'linear_attn.' + k))
+            y = delta(h, lambda k: dense.get(prefix + 'linear_attn.' + k), cache.setdefault(layer, {}))
         x += inject * y[:, None]
         h, inject = mix(dense, prefix + 'mlp_hyper_connection.', x)
         def mlp(k):
             return dense.get(prefix + 'mlp.' + k + '.weight')
         logits = h @ mlp('gate').T
+        if router_tail is not None:
+            router_tail.append(logits[-1].copy())
         ids = np.argsort(-logits, axis=-1, stable=True)[:, :8]
         weights = softmax(np.take_along_axis(logits, ids, axis=1))
         routes.append(ids)
@@ -205,6 +223,7 @@ def trace(dense, routed, tokens):
                              for i in range(0, 248320, 4096)])
     if not np.isfinite(scores).all():
         raise ValueError('nonfinite logits')
+    cache['length'] = cache.get('length', 0) + len(tokens)
     return np.stack(routes, axis=1).tolist(), np.argsort(-scores)[:5].tolist()
 
 
@@ -215,10 +234,15 @@ def main():
     p.add_argument('cache', type=Path)
     p.add_argument('tokens', type=Path, help='JSON array of integer token IDs')
     p.add_argument('output', type=Path)
+    p.add_argument('--router-tail', type=Path, help='save final-position router logits as FP32 NPY')
     args = p.parse_args()
     tokens = json.loads(args.tokens.read_bytes())
     verify(args.source)
-    routes, top = trace(Dense(args.source), Routed(args.cache), tokens)
+    tail = [] if args.router_tail else None
+    routes, top = trace(Dense(args.source), Routed(args.cache), tokens, router_tail=tail)
+    if args.router_tail:
+        with args.router_tail.open('xb') as f:
+            np.save(f, np.stack(tail))
     stats = report(routes, args.source)
     stats.update(prompt_ids=tokens, final_top5=top, scope_trace='Strix short-prompt CPU oracle, FP32 activations')
     with args.output.open('x') as f:

@@ -21,6 +21,8 @@ FLAGS = ['-x', 'cl', '-cl-std=CL1.2', '-cl-no-stdinc', '-target',
 
 
 def interface_for(name):
+    if name == "loyal_router":
+        return "moe.router/loyal-v2/f32.top8"
     if name == "loyal_q3k_head":
         return "linear.output/q3_k/f32.loyal-6gb"
     if name == "loyal_tq1_mv":

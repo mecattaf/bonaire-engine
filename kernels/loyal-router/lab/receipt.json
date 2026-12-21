@@ -1,0 +1,14 @@
+{
+  "device": "AMD Radeon 8060S Graphics",
+  "lab_manifest_sha256": "29cc18b9bc1873868f07aadae5e623ef6abbf995227b31ecc17569ec9031d6a3",
+  "check_sha256": "a43f6c4403c98e4ae707c29d43c42d94362eab8c75a5a8a314eeb92b4bfb43e2",
+  "console_qualified": false,
+  "synthetic_valid": 132,
+  "rejected": 15,
+  "synthetic_max_abs": 3.291614147915567e-08,
+  "real_layers": 40,
+  "real_max_abs": 4.1026366082164145e-08,
+  "logits_sha256": "8e01a688f4ee5bd3ecbcd1e0bf220bbe1d126ccc735f5f9a600aad5f94fccc83",
+  "exact_ordered_ids": true,
+  "reference": "stable FP64 sort and softmax"
+}

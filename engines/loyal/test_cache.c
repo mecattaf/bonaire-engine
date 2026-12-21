@@ -13,7 +13,7 @@
     } while (0)
 
 struct source {
-    uint32_t reads, fail_id;
+    uint32_t reads, fail_id, runs;
 };
 
 static int read_slot(void *ctx, uint32_t id, void *dst) {
@@ -25,6 +25,16 @@ static int read_slot(void *ctx, uint32_t id, void *dst) {
     }
     memset(dst, (int)(id & 255), LOYAL_SLOT_BYTES);
     memcpy(dst, &id, sizeof(id));
+    return 0;
+}
+
+static int read_run(void *ctx, uint32_t first, uint32_t count, void *dst) {
+    struct source *s = ctx;
+    CHECK(count > 1 && count <= LOYAL_MAX_RUN && first % 256 + count <= 256);
+    ++s->runs;
+    for (uint32_t j = 0; j < count; ++j)
+        if (read_slot(s, first + j, (unsigned char *)dst + j * LOYAL_SLOT_BYTES))
+            return -1;
     return 0;
 }
 
@@ -49,7 +59,7 @@ static void check_route(struct loyal_cache *c, const unsigned char *gpu, uint32_
 int main(void) {
     const size_t bytes = 8 * LOYAL_SLOT_BYTES;
     unsigned char *gpu = malloc(bytes), *host = malloc(bytes);
-    struct source s = {0, UINT32_MAX};
+    struct source s = {0, UINT32_MAX, 0};
     CHECK(gpu && host);
     CHECK(!loyal_cache_create(gpu, bytes - 1, NULL, 0, read_slot, &s));
     CHECK(!loyal_cache_create(gpu, 1959 * LOYAL_SLOT_BYTES, NULL, 0, read_slot, &s));
@@ -128,6 +138,47 @@ int main(void) {
     CHECK(batch[1].gate_up[7][0] == UINT32_MAX);
     CHECK(!loyal_cache_prefill(c, 3, 2, pair, batch));
     CHECK(s.reads == 11);
+    loyal_cache_destroy(c);
+    c = loyal_cache_create_batched(gpu, bytes, host, bytes, read_slot, read_run, &s, 0);
+    CHECK(c);
+    /* Physical runs [61..64], [65], [71], [254..255]. A failed run
+     * admits no slots even if its first members were read successfully. */
+    const uint32_t unordered[8] = {65, 64, 71, 61, 255, 254, 63, 62};
+    s.reads = 0;
+    s.fail_id = 39 * 256 + 63;
+    CHECK(loyal_cache_prefill(c, 39, 1, unordered, batch));
+    CHECK(s.reads == 3 && s.runs == 1 && batch[0].gate_up[7][0] == UINT32_MAX);
+    s.fail_id = UINT32_MAX;
+    CHECK(!loyal_cache_prefill(c, 39, 1, unordered, batch));
+    CHECK(s.reads == 11 && s.runs == 3);
+    for (unsigned j = 0; j < 8; ++j) {
+        uint32_t id;
+        memcpy(&id, gpu + batch[0].gate_up[j][0], sizeof(id));
+        CHECK(id == 39 * 256 + unordered[j]);
+    }
+    check_route(c, gpu, 0, ids);
+    CHECK(!loyal_cache_prefill(c, 39, 1, unordered, batch));
+    check_route(c, gpu, 39, unordered);
+    CHECK(s.reads == 19 && s.runs == 3);
+    loyal_cache_destroy(c);
+    /* One participant exercises the same batch admission with a serial
+     * fault injector. No successful prefix from a failed batch may leak. */
+    c = loyal_cache_create_batched(gpu, bytes, host, bytes, read_slot, NULL, &s, 1);
+    CHECK(c);
+    s.reads = 0;
+    s.fail_id = ids[3];
+    CHECK(loyal_cache_route(c, 0, ids, gate, down));
+    CHECK(s.reads == 8 && gate[0][0] == UINT32_MAX && down[7][3] == UINT32_MAX);
+    s.fail_id = UINT32_MAX;
+    check_route(c, gpu, 0, ids);
+    CHECK(s.reads == 16);
+    const uint32_t other[8] = {5, 6, 8, 9, 10, 11, 12, 13};
+    check_route(c, gpu, 0, other);
+    const uint32_t batch_mixed[8] = {240, 13, 64, 250, 12, 0, 5, 3};
+    check_route(c, gpu, 0, batch_mixed);
+    CHECK(s.reads == 26);
+    check_route(c, gpu, 0, batch_mixed);
+    CHECK(s.reads == 26);
     loyal_cache_destroy(c);
     free(host);
     free(gpu);

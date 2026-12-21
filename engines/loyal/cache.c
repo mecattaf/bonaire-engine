@@ -1,4 +1,5 @@
 #include "cache.h"
+#include "readers.h"
 
 #include <stdlib.h>
 #include <string.h>
@@ -22,30 +23,49 @@ struct loyal_cache {
     unsigned char *base;
     loyal_read_fn read_slot;
     void *ctx;
-    unsigned char stage[LOYAL_SLOT_BYTES];
+    loyal_read_run_fn read_run;
+    struct loyal_readers *readers;
+    unsigned char stage[];
 };
 
 struct loyal_cache *loyal_cache_create(void *gpu, size_t gpu_bytes, void *host, size_t host_bytes,
                                        loyal_read_fn read_slot, void *ctx) {
+    return loyal_cache_create_batched(gpu, gpu_bytes, host, host_bytes, read_slot, NULL, ctx, 0);
+}
+
+struct loyal_cache *loyal_cache_create_batched(void *gpu, size_t gpu_bytes, void *host, size_t host_bytes,
+                                               loyal_read_fn read_slot, loyal_read_run_fn read_run, void *ctx,
+                                               unsigned threads) {
     uintptr_t g = (uintptr_t)gpu, h = (uintptr_t)host;
     if (!gpu || !read_slot || gpu_bytes / LOYAL_SLOT_BYTES < 8 ||
         gpu_bytes / LOYAL_SLOT_BYTES > 1958 || (host_bytes && !host) ||
         gpu_bytes > UINTPTR_MAX - g || host_bytes > UINTPTR_MAX - h ||
         (host_bytes && g < h + host_bytes && h < g + gpu_bytes))
         return NULL;
-    struct loyal_cache *c = calloc(1, sizeof(*c));
+    size_t scratch = (threads ? 9 : read_run ? LOYAL_MAX_RUN : 1) * LOYAL_SLOT_BYTES;
+    struct loyal_cache *c = calloc(1, sizeof(*c) + scratch);
     if (c) {
+        if (threads) {
+            c->readers = loyal_readers_create(threads, read_slot, ctx);
+            if (!c->readers) {
+                free(c);
+                return NULL;
+            }
+        }
         c->gpu.unused = c->base = gpu;
         c->gpu_capacity = c->gpu.available = gpu_bytes / LOYAL_SLOT_BYTES;
         c->host.unused = host;
         c->host.available = host_bytes / LOYAL_SLOT_BYTES;
         c->read_slot = read_slot;
+        c->read_run = read_run;
         c->ctx = ctx;
     }
     return c;
 }
 
 void loyal_cache_destroy(struct loyal_cache *cache) {
+    if (cache && cache->readers)
+        loyal_readers_destroy(cache->readers);
     free(cache);
 }
 
@@ -80,8 +100,10 @@ static unsigned char *take_unused(struct pool *p) {
     return data;
 }
 
-static int promote(struct loyal_cache *c, uint32_t id) {
+static int promote(struct loyal_cache *c, uint32_t id, const unsigned char *verified) {
     struct entry *e = &c->entries[id];
+    if (verified && e->owner)
+        return -1;
     if (e->owner == &c->gpu) {
         detach(e);
         append(&c->gpu, e, e->data);
@@ -95,7 +117,7 @@ static int promote(struct loyal_cache *c, uint32_t id) {
         host_dst = e->data;
         memcpy(c->stage, host_dst, LOYAL_SLOT_BYTES);
         detach(e);
-    } else if (c->read_slot(c->ctx, id, c->stage)) {
+    } else if (!verified && c->read_slot(c->ctx, id, c->stage)) {
         return -1;
     }
 
@@ -117,7 +139,7 @@ static int promote(struct loyal_cache *c, uint32_t id) {
             append(&c->host, victim, host_dst);
         }
     }
-    memcpy(dst, c->stage, LOYAL_SLOT_BYTES);
+    memcpy(dst, verified ? verified : c->stage, LOYAL_SLOT_BYTES);
     append(&c->gpu, e, dst);
     return 0;
 }
@@ -159,10 +181,37 @@ int loyal_cache_route(struct loyal_cache *c, uint32_t layer, const uint32_t expe
         return -1;
     if (!valid_route(experts))
         return -1;
+    if (c->readers) {
+        uint32_t missing[8];
+        unsigned count = 0;
+        for (unsigned i = 0; i < 8; ++i) {
+            uint32_t key = layer * 256 + experts[i];
+            if (!c->entries[key].owner)
+                missing[count++] = key;
+        }
+        /* No pool mutations on failed reads. Keep stage[0] free for swaps.
+         * Touch GPU hits before host hits, then install verified misses.
+         * At most eight protected slots are needed. */
+        unsigned char *verified = c->stage + LOYAL_SLOT_BYTES;
+        if (count && loyal_read_many(c->readers, missing, count, verified))
+            return -1;
+        for (unsigned pass = 0; pass < 2; ++pass) {
+            struct pool *tier = pass ? &c->host : &c->gpu;
+            for (unsigned i = 0; i < 8; ++i) {
+                uint32_t key = layer * 256 + experts[i];
+                if (c->entries[key].owner == tier && promote(c, key, NULL))
+                    return -1;
+            }
+        }
+        for (unsigned i = 0; i < count; ++i)
+            if (promote(c, missing[i], verified + i * LOYAL_SLOT_BYTES))
+                return -1;
+        /* The normal path below restores LRU order with eight GPU hits. */
+    }
     /* The eight most recent distinct IDs always fit. Publish offsets only
      * after the entire route succeeds, even when an early miss populated LRU. */
     for (unsigned i = 0; i < 8; ++i)
-        if (promote(c, layer * 256 + experts[i]))
+        if (promote(c, layer * 256 + experts[i], NULL))
             return -1;
     offsets(c, layer, experts, gate_up, down);
     return 0;
@@ -195,10 +244,26 @@ int loyal_cache_prefill(struct loyal_cache *c, uint32_t layer, size_t count,
     }
     if (unique > c->gpu_capacity)
         return -1;
-    for (unsigned rank = 1; rank <= 3; ++rank)
+    for (unsigned rank = 1; rank <= 2; ++rank)
         for (unsigned e = 0; e < 256; ++e)
-            if (tier[e] == rank && promote(c, layer * 256 + e))
+            if (tier[e] == rank && promote(c, layer * 256 + e, NULL))
                 return -1;
+    /* All remaining IDs are absent from both pools. No admission for a
+     * run until its entire read succeeds, including all slot digests. */
+    for (unsigned e = 0; e < 256; ++e) {
+        if (tier[e] != 3)
+            continue;
+        unsigned n = 1;
+        while (c->read_run && n < LOYAL_MAX_RUN && e + n < 256 && tier[e+n] == 3)
+            ++n;
+        uint32_t first = layer * 256 + e;
+        if (n > 1 && c->read_run(c->ctx, first, n, c->stage))
+            return -1;
+        for (unsigned j = 0; j < n; ++j)
+            if (promote(c, first + j, n > 1 ? c->stage + j * LOYAL_SLOT_BYTES : NULL))
+                return -1;
+        e += n - 1;
+    }
     for (size_t t = 0; t < count; ++t)
         offsets(c, layer, ids + t * 8, out[t].gate_up, out[t].down);
     return 0;

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "kind": "loyal-router",
+  "source_bundle_sha256": "207d3e689cb4832dbd911207037edf385b88f205288f616b61f185a8a6e6d2d8",
+  "bundle_sha256": "9a9679b6ffd58c1613a1367852ee2d6b0b4e46eb09284b18121141edc7972b63",
+  "text_sha256": "f8e198f0533d2f21fcf8f863afa6a48236bc9e9f00219a000ba2356c1af7f351",
+  "transformation": "gfx7-buffer-descriptor-atc-clear-for-linux-vm",
+  "changed_bit": 24,
+  "literal_text_offsets": [
+    16,
+    532,
+    592,
+    652,
+    1232,
+    1296
+  ],
+  "arithmetic_instructions_changed": false,
+  "kernel_records_changed": false,
+  "contains_gpu_execution": false,
+  "console_qualified": false
+}

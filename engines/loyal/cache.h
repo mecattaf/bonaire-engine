@@ -5,6 +5,7 @@
 #include <stdint.h>
 
 #define LOYAL_SLOT_BYTES 850688u
+#define LOYAL_MAX_RUN 4u
 
 struct loyal_cache;
 /* Return zero only after reading and verifying a complete prepared slot.
@@ -17,6 +18,16 @@ typedef int (*loyal_read_fn)(void *ctx, uint32_t slot_id, void *dst);
 struct loyal_cache *loyal_cache_create(void *gpu, size_t gpu_bytes, void *host, size_t host_bytes,
                                        loyal_read_fn read_slot, void *ctx);
 void loyal_cache_destroy(struct loyal_cache *cache);
+
+/* Optional prefill reader. Verify all 1..LOYAL_MAX_RUN consecutive slots
+ * before returning success. Its private staging replaces the single slot.
+ * Use 0 threads for serial decode, or 1, 2 or 4 for batched decode (caller
+ * included). Batched decode reserves nine scratch slots and requires a
+ * thread-safe read_slot callback. One caller owns the cache at all times. */
+typedef int (*loyal_read_run_fn)(void *ctx, uint32_t first, uint32_t count, void *dst);
+struct loyal_cache *loyal_cache_create_batched(void *gpu, size_t gpu_bytes, void *host, size_t host_bytes,
+                                               loyal_read_fn read_slot, loyal_read_run_fn read_run, void *ctx,
+                                               unsigned threads);
 
 /* Caller must retire all prior GPU readers before routing or destruction,
  * and ensure visibility before dispatch. Offsets expire on the next call.

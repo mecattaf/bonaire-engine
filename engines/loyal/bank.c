@@ -6,6 +6,7 @@
 
 #include <fcntl.h>
 #include <stdlib.h>
+#include <stdatomic.h>
 #include <string.h>
 #include <sys/stat.h>
 #include <unistd.h>
@@ -18,7 +19,7 @@ static const char table_sha256[] =
 
 struct loyal_bank {
     int fd;
-    uint64_t reads;
+    _Atomic uint64_t reads, verified_slots;
     unsigned char digests[SLOT_COUNT][32];
 };
 
@@ -56,6 +57,8 @@ struct loyal_bank *loyal_bank_open(const char *directory) {
         if (!strcmp(hex, table_sha256)) {
             bank->fd = open_exact(dir, "experts.bin", (off_t)SLOT_COUNT * LOYAL_SLOT_BYTES);
             if (bank->fd >= 0) {
+                atomic_init(&bank->reads, 0);
+                atomic_init(&bank->verified_slots, 0);
                 close(table);
                 close(dir);
                 return bank;
@@ -85,13 +88,27 @@ int loyal_bank_verify(const struct loyal_bank *bank, uint32_t id, const void *da
 }
 
 int loyal_bank_read(void *ctx, uint32_t id, void *dst) {
+    return loyal_bank_read_run(ctx, id, 1, dst);
+}
+
+int loyal_bank_read_run(void *ctx, uint32_t first, uint32_t count, void *dst) {
     struct loyal_bank *bank = ctx;
-    if (!bank || !dst || id >= SLOT_COUNT)
+    if (!bank || !dst || !count || count > LOYAL_MAX_RUN || first >= SLOT_COUNT ||
+        count > SLOT_COUNT - first)
         return -1;
+    size_t bytes = count * LOYAL_SLOT_BYTES;
     ++bank->reads;
-    if (pread(bank->fd, dst, LOYAL_SLOT_BYTES, (off_t)id * LOYAL_SLOT_BYTES) != LOYAL_SLOT_BYTES)
+    if (pread(bank->fd, dst, bytes, (off_t)first * LOYAL_SLOT_BYTES) != (ssize_t)bytes)
         return -1;
-    return loyal_bank_verify(bank, id, dst);
+    for (uint32_t j = 0; j < count; ++j)
+        if (loyal_bank_verify(bank, first + j, (unsigned char *)dst + j * LOYAL_SLOT_BYTES))
+            return -1;
+    bank->verified_slots += count;
+    return 0;
+}
+
+uint64_t loyal_bank_verified_slots(const struct loyal_bank *bank) {
+    return bank ? bank->verified_slots : 0;
 }
 
 uint64_t loyal_bank_reads(const struct loyal_bank *bank) {

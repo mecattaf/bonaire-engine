@@ -1,0 +1,3 @@
+{"threads":1,"positions":4,"verified_destinations":1280,"gpu_slots":256,"host_slots":512,"reads":816,"route_ns":1918816321,"device_executed":false}
+{"threads":2,"positions":4,"verified_destinations":1280,"gpu_slots":256,"host_slots":512,"reads":816,"route_ns":1074741577,"device_executed":false}
+{"threads":4,"positions":4,"verified_destinations":1280,"gpu_slots":256,"host_slots":512,"reads":816,"route_ns":759048991,"device_executed":false}

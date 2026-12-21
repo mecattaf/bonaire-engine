@@ -24,9 +24,14 @@ int main(int argc, char **argv) {
     unsigned char *arena = malloc(size);
     struct loyal_bank *bank = loyal_bank_open(argv[1]);
     CHECK(arena && bank);
-    struct loyal_cache *cache = loyal_cache_create(arena, size, NULL, 0, loyal_bank_read, bank);
+    struct loyal_cache *cache = loyal_cache_create_batched(arena, size, NULL, 0, loyal_bank_read,
+                                                        loyal_bank_read_run, bank, 0);
     CHECK(cache);
-    unsigned total = 0, peak = 0;
+    CHECK(loyal_bank_read_run(bank, 10239, 2, arena));
+    CHECK(loyal_bank_read_run(bank, 0, 0, arena));
+    CHECK(loyal_bank_read_run(bank, 0, LOYAL_MAX_RUN + 1, arena));
+    CHECK(!loyal_bank_reads(bank));
+    unsigned total = 0, peak = 0, jobs = 0;
     for (unsigned l = 0; l < 40; ++l) {
         unsigned unique = 0;
         unsigned seen[256] = {0};
@@ -41,14 +46,23 @@ int main(int argc, char **argv) {
         if (unique > peak)
             peak = unique;
         CHECK(!loyal_cache_prefill(cache, l, tokens, ids, batch));
-        CHECK(loyal_bank_reads(bank) == total);
+        unsigned streak = 0;
+        for (unsigned e = 0; e < 256; ++e) {
+            streak = seen[e] ? streak + 1 : 0;
+            if (streak % LOYAL_MAX_RUN == 1)
+                ++jobs;
+        }
+        CHECK(loyal_bank_reads(bank) == jobs);
+        CHECK(loyal_bank_verified_slots(bank) == total);
         /* Cold layers load in physical order. Verify every token's restored
          * dispatch order against an independently indexed slot table. */
         size_t offsets[256];
         unsigned next = 0;
         for (unsigned e = 0; e < 256; ++e)
-            if (seen[e])
+            if (seen[e]) {
                 offsets[e] = ((total - unique + next++) % 256) * LOYAL_SLOT_BYTES;
+                CHECK(!loyal_bank_verify(bank, l * 256 + e, arena + offsets[e]));
+            }
         for (size_t t = 0; t < tokens; ++t)
             for (unsigned i = 0; i < 8; ++i) {
                 unsigned expert = input[t][l][i];
@@ -57,9 +71,10 @@ int main(int argc, char **argv) {
             }
     }
     printf("{\"tokens\":%zu,\"requests\":%zu,\"verified_slot_reads\":%" PRIu64
+           ",\"pread_calls\":%" PRIu64 ",\"max_run_slots\":%u"
            ",\"peak_layer_slots\":%u,\"bytes\":%" PRIu64
-           ",\"device_executed\":false}\n", tokens, bytes, loyal_bank_reads(bank),
-           peak, loyal_bank_reads(bank) * LOYAL_SLOT_BYTES);
+           ",\"device_executed\":false}\n", tokens, bytes, loyal_bank_verified_slots(bank),
+           loyal_bank_reads(bank), LOYAL_MAX_RUN, peak, loyal_bank_verified_slots(bank) * LOYAL_SLOT_BYTES);
     loyal_cache_destroy(cache);
     loyal_bank_close(bank);
     free(arena);

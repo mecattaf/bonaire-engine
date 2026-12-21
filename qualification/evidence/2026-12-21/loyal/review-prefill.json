@@ -1,1 +1,1 @@
-{"tokens":164,"requests":52480,"verified_slot_reads":6014,"peak_layer_slots":202,"bytes":5116037632,"device_executed":false}
+{"tokens":164,"requests":52480,"verified_slot_reads":6014,"pread_calls":2783,"max_run_slots":4,"peak_layer_slots":202,"bytes":5116037632,"device_executed":false}

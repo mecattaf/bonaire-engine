@@ -1,0 +1,41 @@
+{
+  "coding": {
+    "distinct_rows": 456,
+    "source_pages": 910,
+    "packed_pages": 456,
+    "lookup_bit_equal": true,
+    "routes_equal": true,
+    "final_top5_equal": true
+  },
+  "review": {
+    "distinct_rows": 2528,
+    "source_pages": 5017,
+    "packed_pages": 2526,
+    "lookup_bit_equal": true,
+    "routes_equal": true,
+    "final_top5_equal": true
+  },
+  "implement": {
+    "distinct_rows": 2792,
+    "source_pages": 5537,
+    "packed_pages": 2788,
+    "lookup_bit_equal": true,
+    "positions": 196,
+    "layers": 7840,
+    "different_top8_sets": 31,
+    "batch_top5": [
+      1032,
+      1022,
+      1389,
+      2566,
+      71093
+    ],
+    "incremental_top5": [
+      1032,
+      1022,
+      1389,
+      2566,
+      71093
+    ]
+  }
+}

@@ -55,6 +55,8 @@ Reproduce the memory pass on Strix with `runtime-test -- python3 -m engines.loya
 
 ## Pack of Pups measurements
 
+See the [independent worker study](PUPS-REPLICAS.md) for generated continuations, the Engram layout, coalesced reads and pinned implementation references.
+
 [Preparation](../engines/loyal/prepare.py) verified the pinned checksum manifest and all 149 entries. It copies raw expert trits, FP16 scales and two-bit ratio bytes into a separate, discardable read cache. Each slot contains both projections, with 256-byte alignment and duplicates of partial boundary bytes. Trit packing restarts at each 64-expert shard. Reconstructing all six streams per layer and shard gave an [exact round trip](../qualification/evidence/2026-12-21/loyal/prepare.json) across 10,240 slots. The original source remains intact. No additional quantization, pruning, skipped layers, modified router or compressed KV.
 
 The [planner](../engines/loyal/plan.py) estimates up to 1,958 GPU slots and 3,625 exclusive host slots when embeddings are file-backed and the LM head is resident. These are optimistic ceilings. A completely cold token selects 320 slots, or 272,220,160 bytes. An ideal 1 Gbit/s link needs 2.18 seconds to deliver those experts. Matching the control's 24.78 tokens/s would need over 98.1% byte hits even before compute and other traffic.

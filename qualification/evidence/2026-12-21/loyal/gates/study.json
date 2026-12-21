@@ -1,0 +1,419 @@
+{
+  "scope": "Strix Loyal v2 layer zero and layer one Engram only. FP32 CPU. No PS4, logits or attention KV comparison.",
+  "revision": "0fd0bfd5114e9bb85a1423a2908c6eac22ccdc66",
+  "numpy": "2.5.1",
+  "tokenizers": "0.22.2",
+  "verified_layer_zero_slots": 92,
+  "examples": {
+    "short": {
+      "texts": [
+        "We watched fish near the bank",
+        "We withdrew cash near the bank"
+      ],
+      "tokens": [
+        [
+          1596,
+          14936,
+          7397,
+          3043,
+          279,
+          5883
+        ],
+        [
+          1596,
+          59584,
+          8091,
+          3043,
+          279,
+          5883
+        ]
+      ],
+      "final_rows": [
+        8713748,
+        17500366,
+        25900645,
+        35782986,
+        46592849,
+        50073452,
+        60003650,
+        77042322,
+        81283672,
+        99065454,
+        102929531,
+        111057674,
+        122029982,
+        135961987,
+        142160663,
+        157080169
+      ],
+      "matching_heads_by_position": [
+        16,
+        0,
+        0,
+        0,
+        8,
+        16
+      ],
+      "matching_packet_bytes": 1280,
+      "same_position_projectable_tokens": 2,
+      "gates": [
+        [
+          0.0004932686570100486,
+          0.13420544564723969,
+          0.011296217329800129,
+          0.03421458601951599
+        ],
+        [
+          0.0004694521485362202,
+          0.12447194010019302,
+          0.012023110873997211,
+          0.031186064705252647
+        ]
+      ],
+      "differences": {
+        "emb": {
+          "changed": 0,
+          "rms": 0.0,
+          "relative_l2": 0.0,
+          "max_abs": 0.0
+        },
+        "key": {
+          "changed": 0,
+          "rms": 0.0,
+          "relative_l2": 0.0,
+          "max_abs": 0.0
+        },
+        "value": {
+          "changed": 0,
+          "rms": 0.0,
+          "relative_l2": 0.0,
+          "max_abs": 0.0
+        },
+        "query": {
+          "changed": 8192,
+          "rms": 0.16662291568560603,
+          "relative_l2": 0.16966378452388614,
+          "max_abs": 1.3156093657016754
+        },
+        "gate": {
+          "changed": 4,
+          "rms": 0.005109843760723188,
+          "relative_l2": 0.07354465587489425,
+          "max_abs": 0.009733505547046661
+        },
+        "direct": {
+          "changed": 8192,
+          "rms": 0.0010317629906239458,
+          "relative_l2": 0.07354465368580616,
+          "max_abs": 0.015809908509254456
+        },
+        "conv": {
+          "changed": 8192,
+          "rms": 0.0007495791933777497,
+          "relative_l2": 0.09694692347091535,
+          "max_abs": 0.028604328632354736
+        },
+        "added": {
+          "changed": 8192,
+          "rms": 0.00129265333883478,
+          "relative_l2": 0.08645588996564493,
+          "max_abs": 0.029649391770362854
+        },
+        "post": {
+          "changed": 8192,
+          "rms": 0.017985846245498153,
+          "relative_l2": 0.2845077642714128,
+          "max_abs": 0.18689905107021332
+        },
+        "layer_zero_state": {
+          "changed": 524288,
+          "rms": 0.0037304379170174542,
+          "relative_l2": 0.3357902765563845,
+          "max_abs": 0.2796049602329731
+        }
+      },
+      "correct_ring": {
+        "changed": 0,
+        "rms": 0.0,
+        "relative_l2": 0.0,
+        "max_abs": 0.0
+      },
+      "empty_ring": {
+        "changed": 8192,
+        "rms": 0.0014637026697127795,
+        "relative_l2": 0.09789609723917111,
+        "max_abs": 0.06764768064022064
+      },
+      "other_ring": {
+        "changed": 8192,
+        "rms": 0.0007381876781283361,
+        "relative_l2": 0.04937183911332904,
+        "max_abs": 0.02875053882598877
+      }
+    },
+    "long": {
+      "texts": [
+        "The river rose. We walked slowly for a while and then stopped near the bank",
+        "My card failed. We walked slowly for a while and then stopped near the bank"
+      ],
+      "tokens": [
+        [
+          760,
+          14367,
+          15537,
+          13,
+          1165,
+          14428,
+          13569,
+          364,
+          264,
+          1345,
+          321,
+          1179,
+          10184,
+          3043,
+          279,
+          5883
+        ],
+        [
+          4888,
+          3575,
+          4490,
+          13,
+          1165,
+          14428,
+          13569,
+          364,
+          264,
+          1345,
+          321,
+          1179,
+          10184,
+          3043,
+          279,
+          5883
+        ]
+      ],
+      "final_rows": [
+        8713748,
+        17500366,
+        25900645,
+        35782986,
+        46592849,
+        50073452,
+        60003650,
+        77042322,
+        81283672,
+        99065454,
+        102929531,
+        111057674,
+        122029982,
+        135961987,
+        142160663,
+        157080169
+      ],
+      "matching_heads_by_position": [
+        0,
+        0,
+        0,
+        0,
+        8,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "matching_packet_bytes": 5888,
+      "same_position_projectable_tokens": 11,
+      "gates": [
+        [
+          0.0004767207719851285,
+          0.0943458154797554,
+          0.012892407365143299,
+          0.031372640281915665
+        ],
+        [
+          0.00043358487891964614,
+          0.06516244262456894,
+          0.013179689645767212,
+          0.029358744621276855
+        ]
+      ],
+      "differences": {
+        "emb": {
+          "changed": 0,
+          "rms": 0.0,
+          "relative_l2": 0.0,
+          "max_abs": 0.0
+        },
+        "key": {
+          "changed": 0,
+          "rms": 0.0,
+          "relative_l2": 0.0,
+          "max_abs": 0.0
+        },
+        "value": {
+          "changed": 0,
+          "rms": 0.0,
+          "relative_l2": 0.0,
+          "max_abs": 0.0
+        },
+        "query": {
+          "changed": 8192,
+          "rms": 0.16208782437925054,
+          "relative_l2": 0.16523003958711602,
+          "max_abs": 2.951044976711273
+        },
+        "gate": {
+          "changed": 4,
+          "rms": 0.014627110264426847,
+          "relative_l2": 0.29178720682800996,
+          "max_abs": 0.029183372855186462
+        },
+        "direct": {
+          "changed": 8192,
+          "rms": 0.002953458495512067,
+          "relative_l2": 0.2917872068452008,
+          "max_abs": 0.04740191251039505
+        },
+        "conv": {
+          "changed": 8192,
+          "rms": 8.885502933546619e-05,
+          "relative_l2": 0.010476575802186668,
+          "max_abs": 0.0062328726053237915
+        },
+        "added": {
+          "changed": 8192,
+          "rms": 0.0029538859973433523,
+          "relative_l2": 0.24720146529643686,
+          "max_abs": 0.047365814447402954
+        },
+        "post": {
+          "changed": 8192,
+          "rms": 0.01740037166448386,
+          "relative_l2": 0.27307058657191885,
+          "max_abs": 0.32579411566257477
+        },
+        "layer_zero_state": {
+          "changed": 406817,
+          "rms": 0.0038182335623971075,
+          "relative_l2": 0.30662238780949436,
+          "max_abs": 0.3284551799297333
+        }
+      },
+      "correct_ring": {
+        "changed": 0,
+        "rms": 0.0,
+        "relative_l2": 0.0,
+        "max_abs": 0.0
+      },
+      "empty_ring": {
+        "changed": 8192,
+        "rms": 0.003898804392611016,
+        "relative_l2": 0.32627872559213045,
+        "max_abs": 0.17465216666460037
+      },
+      "other_ring": {
+        "changed": 8184,
+        "rms": 3.0938581217592115e-05,
+        "relative_l2": 0.0025891529388947505,
+        "max_abs": 0.0023701339960098267
+      }
+    }
+  },
+  "prefix": {
+    "short": {
+      "tokens": 126,
+      "parts": {
+        "identity": 92,
+        "token_ids": 504,
+        "kv": 2580480,
+        "index": 168960,
+        "recurrent": 62914560,
+        "recurrent_conv": 2949120,
+        "ple_conv": 294912
+      },
+      "bytes": 68908628
+    },
+    "long": {
+      "tokens": 16349,
+      "parts": {
+        "identity": 94,
+        "token_ids": 65396,
+        "kv": 334827520,
+        "index": 20930560,
+        "recurrent": 62914560,
+        "recurrent_conv": 2949120,
+        "ple_conv": 294912
+      },
+      "bytes": 421982162
+    },
+    "derived_predecessors": [
+      198,
+      92
+    ],
+    "roles": {
+      "implement": {
+        "changed_rows_without_predecessors": [
+          16,
+          8,
+          0
+        ],
+        "unique_prefix_rows_in_suffix": 0,
+        "unique_prefix_rows_in_rest": 120,
+        "fresh_bytes": 11440128,
+        "resumed_bytes": 4390912,
+        "avoided_bytes": 7049216
+      },
+      "review": {
+        "changed_rows_without_predecessors": [
+          16,
+          8,
+          0
+        ],
+        "unique_prefix_rows_in_suffix": 0,
+        "unique_prefix_rows_in_rest": 160,
+        "fresh_bytes": 11436032,
+        "resumed_bytes": 4554752,
+        "avoided_bytes": 6881280
+      },
+      "test": {
+        "changed_rows_without_predecessors": [
+          16,
+          8,
+          0
+        ],
+        "unique_prefix_rows_in_suffix": 0,
+        "unique_prefix_rows_in_rest": 136,
+        "fresh_bytes": 11603968,
+        "resumed_bytes": 4620288,
+        "avoided_bytes": 6983680
+      },
+      "design": {
+        "changed_rows_without_predecessors": [
+          16,
+          8,
+          0
+        ],
+        "unique_prefix_rows_in_suffix": 0,
+        "unique_prefix_rows_in_rest": 24,
+        "fresh_bytes": 12156928,
+        "resumed_bytes": 4718592,
+        "avoided_bytes": 7438336
+      }
+    },
+    "distinct_rows": 1840,
+    "cold_prefix_page_bytes": 7532544,
+    "unique_prefix_rows_reused_any": 344,
+    "unique_prefix_rows_reused_all": 0,
+    "four_restores_avoided_bytes": 28352512,
+    "four_restores_extra_bytes_from_empty_row_cache": 1777664
+  }
+}

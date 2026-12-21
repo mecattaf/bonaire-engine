@@ -15,6 +15,9 @@ struct loyal_io_stats {
     uint64_t batches, reads, logical_bytes, submitted_bytes;
     uint64_t fetch_ns, verify_copy_ns;
     uint32_t reported_memory_alignment, reported_offset_alignment;
+    /* Fused handles report one combined wall clock per completed group.
+     * The separate fetch and verify/copy counters stay zero in this mode. */
+    uint64_t fused_ns;
 };
 
 /* Experts use the authenticated bank. Pages require pages.sha256 from pages.py.
@@ -34,6 +37,12 @@ struct loyal_storage *loyal_storage_open_checked(const char *directory, int page
  * kernel-visible memory. Stop this process on checked teardown failure. */
 int loyal_storage_close_checked(struct loyal_storage *s);
 void loyal_storage_close(struct loyal_storage *s);
+
+/* Opt in after open, before reading. Only buffered POSIX handles support
+ * this mode. Each worker reads into private scratch, authenticates the
+ * record and copies the payload in one pass. Check the return value.
+ * The owner checks admission before and after each group of <= depth. */
+int loyal_storage_enable_fused(struct loyal_storage *s);
 
 /* 1..8 distinct IDs, supplied in request order. Caller provides n records of
  * LOYAL_SLOT_BYTES or LOYAL_PAGE_BYTES, disjoint from ids. Consume only on

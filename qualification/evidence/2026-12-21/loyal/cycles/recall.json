@@ -1,0 +1,71 @@
+{
+  "scope": "Strix lab CPU. One repeated-filler prompt, split before question. Fresh includes snapshot creation. Separate process reads the snapshot. No cache flush. Position 16384 scores the next token after the six digits.",
+  "executable_sha256": "5ec674ef5ce7054c2f7dc6ba270c04bf9cad92eba9a57c690199767aa0d289ed",
+  "prompt_sha256": "f248d4e7dee8ca4a237b8a7398e95a0487e05dac1f6644aaa84dc8511bb9c664",
+  "prefix_tokens": 16349,
+  "steps": 7,
+  "slots": 2701,
+  "console_qualified": false,
+  "positions": 16384,
+  "expected": "728491",
+  "answer": "728491",
+  "exact": true,
+  "fresh": {
+    "top_ids": [
+      22,
+      17,
+      23,
+      19,
+      24,
+      16,
+      248046
+    ],
+    "load_ms": 2690.765,
+    "prompt_ms": 545489.73,
+    "feedback_ms": 1286.062,
+    "prompt_expert_bytes": 62709316608,
+    "feedback_expert_bytes": 303695616,
+    "engram_bytes": 5316608,
+    "peak_kib": 5059528,
+    "continuation_ranks_sha256": "96774fdbedd5bcda156443f24cedf0dc0e770457e9cf2fa098412ae2496b4f4e",
+    "all_logits_sha256": "abccc01bbd628d9cbca2c9caef579caf35a50ad2c026db22472151cca40a65a4",
+    "snapshot": {
+      "snapshot": "save",
+      "tokens": 16349,
+      "bytes": 421982162,
+      "sha256": "dea61466ac6623f6af71aa03408adda638e5d79fd0053d3597397f28809ddd47",
+      "io_ms": 1575.034,
+      "expert_bytes_before": 61273355264,
+      "console_qualified": false
+    }
+  },
+  "resumed": {
+    "top_ids": [
+      22,
+      17,
+      23,
+      19,
+      24,
+      16,
+      248046
+    ],
+    "load_ms": 2847.322,
+    "prompt_ms": 4575.301,
+    "feedback_ms": 1319.256,
+    "prompt_expert_bytes": 2432116992,
+    "feedback_expert_bytes": 286681856,
+    "engram_bytes": 2260992,
+    "peak_kib": 5051656,
+    "continuation_ranks_sha256": "96774fdbedd5bcda156443f24cedf0dc0e770457e9cf2fa098412ae2496b4f4e",
+    "all_logits_sha256": "abccc01bbd628d9cbca2c9caef579caf35a50ad2c026db22472151cca40a65a4",
+    "snapshot": {
+      "snapshot": "restore",
+      "tokens": 16349,
+      "bytes": 421982162,
+      "sha256": "dea61466ac6623f6af71aa03408adda638e5d79fd0053d3597397f28809ddd47",
+      "io_ms": 1391.528,
+      "expert_bytes_before": 0,
+      "console_qualified": false
+    }
+  }
+}

@@ -33,7 +33,7 @@ static int stop_submitted(void *arg) {
     return g->armed && ++g->calls == 3;
 }
 
-static int real(const char *path, int pages, int backend) {
+static int real(const char *path, int pages, int backend, int fused) {
     const uint32_t limit = pages ? LOYAL_PAGE_COUNT : 10240;
     const unsigned size = pages ? LOYAL_PAGE_BYTES : LOYAL_SLOT_BYTES;
     const uint32_t ids[] = {limit - 1, 0, 7, 2, 1, 15, 17, 256};
@@ -52,10 +52,16 @@ static int real(const char *path, int pages, int backend) {
     for (int mode = LOYAL_IO_NORMAL; mode <= LOYAL_IO_DIRECT; ++mode) {
         if (backend >= LOYAL_IO_AIO && mode != LOYAL_IO_DIRECT)
             continue;
+        if (fused && mode == LOYAL_IO_DIRECT)
+            continue;
         for (unsigned depth = 1; depth <= 4; depth *= 2) {
             struct loyal_storage *s =
                 loyal_storage_open_checked(path, pages, backend, mode, depth, stop, &stopped);
             CHECK(s && loyal_storage_data_fd(s) >= 0);
+            if (fused)
+                CHECK(!loyal_storage_enable_fused(s));
+            else if (backend != LOYAL_IO_POSIX || mode == LOYAL_IO_DIRECT)
+                CHECK(loyal_storage_enable_fused(s) && errno == ENOTSUP);
             CHECK(loyal_storage_read_many(s, ids, 0, dst));
             CHECK(loyal_storage_read_many(s, ids, 9, dst));
             CHECK(loyal_storage_read_many(s, (uint32_t[]){0, 0}, 2, dst));
@@ -71,6 +77,12 @@ static int real(const char *path, int pages, int backend) {
             CHECK(!memcmp(dst, expected, size));
             const struct loyal_io_stats *stats = loyal_storage_stats(s);
             CHECK(stats && stats->reads == 12 && stats->logical_bytes == 12 * size);
+            if (fused)
+                CHECK(stats->fused_ns && !stats->fetch_ns && !stats->verify_copy_ns);
+            else
+                CHECK(!stats->fused_ns && stats->fetch_ns && stats->verify_copy_ns);
+            if (backend == LOYAL_IO_POSIX && mode != LOYAL_IO_DIRECT)
+                CHECK(loyal_storage_enable_fused(s) && errno == EBUSY);
             CHECK(stats->submitted_bytes >= stats->logical_bytes);
             if (mode == LOYAL_IO_DIRECT)
                 CHECK(!(stats->submitted_bytes % 4096));
@@ -133,6 +145,7 @@ int main(int argc, char **argv) {
     CHECK(!loyal_storage_open_checked(".", 0, LOYAL_IO_POSIX, LOYAL_IO_NORMAL, 1, stop, &stopped));
     CHECK(errno == ECANCELED);
     CHECK(loyal_storage_read(NULL, 0, NULL));
+    CHECK(loyal_storage_enable_fused(NULL) && errno == EINVAL);
     CHECK(!loyal_storage_stats(NULL));
     CHECK(loyal_storage_data_fd(NULL) < 0);
     loyal_storage_close(NULL);
@@ -146,8 +159,13 @@ int main(int argc, char **argv) {
                   : !strcmp(argv[3], "aio")       ? LOYAL_IO_AIO
                   : !strcmp(argv[3], "posix")     ? LOYAL_IO_POSIX
                                                   : LOYAL_IO_URING;
-    CHECK(!real(argv[1], 0, backend));
-    CHECK(!real(argv[2], 1, backend));
+    CHECK(!real(argv[1], 0, backend, 0));
+    CHECK(!real(argv[2], 1, backend, 0));
+    if (backend == LOYAL_IO_POSIX) {
+        CHECK(!real(argv[1], 0, backend, 1));
+        CHECK(!real(argv[2], 1, backend, 1));
+        puts("12 additional fused POSIX configurations passed");
+    }
     puts(backend >= LOYAL_IO_AIO ? "6 real AIO direct configurations passed"
                                  : "18 real storage configurations passed");
     return 0;

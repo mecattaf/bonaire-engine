@@ -3,10 +3,23 @@
 #include "runtime.h"
 #include "linux_cpu.h"
 #include <cassert>
+#include "sample.h"
 
 static std::atomic<uint64_t> now{10000000000};
 extern "C" uint64_t __wrap_bnr_monotonic_ns(void) { return now; }
 int main() {
+    float logits[20]={};
+    int ids[20];
+    std::iota(ids,ids+20,0);
+    // Flat mass retains the first 19 of 20 ordered candidates.
+    assert(Nucleus::choose(logits,ids,0)==0);
+    assert(Nucleus::choose(logits,ids,.999999)==18);
+    logits[0]=100;
+    assert(Nucleus::choose(logits,ids,.999999)==0);
+    logits[1]=100;
+    assert(Nucleus::choose(logits,ids,.5)==1);
+    Nucleus left(12),right(12);
+    for (int i=0;i<1000;i++) assert(left.next(logits,ids)==right.next(logits,ids));
     CpuSample a,b;
     cpu_set_t allowed{};
     for (int i=0;i<8;i++) {

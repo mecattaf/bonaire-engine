@@ -28,7 +28,8 @@ _Static_assert(((uint64_t)EXPERT_COUNT * LOYAL_SLOT_BYTES) % ALIGNMENT == 0,
 
 struct loyal_storage {
     struct loyal_native_aio aio;
-    int overlap;
+    enum loyal_io_backend backend;
+    int fused;
     struct loyal_bank *bank;
     unsigned char (*pages)[32];
     struct loyal_row_cache *rows;
@@ -135,15 +136,17 @@ static struct span range(const struct loyal_storage *s, uint32_t id) {
     return (struct span){start - skip, skip, bytes};
 }
 
-/* The existing readers pool serializes owner phase changes and drains every
- * callback before the next phase. I/O and verification have separate clocks. */
+/* The pool drains every callback before the owner can change output or
+ * reuse scratch. Each request index owns a disjoint pair of buffers. */
 static int work(void *ctx, uint32_t id, void *dst) {
     struct loyal_storage *s = ctx;
     struct span span = range(s, id);
     if (!s->output)
         return pread(s->fd, dst, span.bytes, (off_t)span.offset) == (ssize_t)span.bytes ? 0 : -1;
     size_t i = ((unsigned char *)dst - s->output) / s->record;
-    const unsigned char *src = s->scratch + i * s->stride + span.skip;
+    unsigned char *src = s->scratch + i * s->stride + span.skip;
+    if (s->fused && pread(s->fd, src, s->record, (off_t)span.offset) != (ssize_t)s->record)
+        return -1;
     if (s->bank) {
         if (loyal_bank_verify(s->bank, id, src))
             return -1;
@@ -310,7 +313,7 @@ struct loyal_storage *loyal_storage_open_checked(const char *directory, int page
             goto fail;
         }
     }
-    s->overlap = backend == LOYAL_IO_AIO_OVERLAP;
+    s->backend = backend;
     if (aio && loyal_aio_setup(&s->aio, depth))
         goto fail;
     s->workers = loyal_readers_create(depth, work, s);
@@ -347,6 +350,27 @@ struct loyal_storage *loyal_storage_open(const char *directory, enum loyal_io_ba
 struct loyal_storage *loyal_storage_open_pages(const char *directory, enum loyal_io_backend backend,
                                                enum loyal_io_mode mode, unsigned depth) {
     return loyal_storage_open_checked(directory, 1, backend, mode, depth, NULL, NULL);
+}
+
+int loyal_storage_enable_fused(struct loyal_storage *s) {
+    if (!s || s->failed) {
+        errno = EINVAL;
+        return -1;
+    }
+    if (s->backend != LOYAL_IO_POSIX || s->direct) {
+        errno = ENOTSUP;
+        return -1;
+    }
+    if (s->stats.reads) {
+        errno = EBUSY;
+        return -1;
+    }
+    if (check(s)) {
+        s->failed = 1;
+        return -1;
+    }
+    s->fused = 1;
+    return 0;
 }
 
 struct verification {
@@ -404,7 +428,15 @@ static int fetch(struct loyal_storage *s, const uint32_t *ids, unsigned n, struc
             reads[i] = (struct loyal_aio_read){s->scratch + i * s->stride, r.offset, r.bytes};
         }
         return loyal_aio_fetch(&s->aio, s->fd, reads, n, s->stop, s->ctx,
-                               s->overlap ? verify_completed : NULL, v);
+                               s->backend == LOYAL_IO_AIO_OVERLAP ? verify_completed : NULL, v);
+    }
+    if (s->fused) {
+        s->output = v->dst;
+        int rc = loyal_read_many_strided(s->workers, ids, n, v->dst, s->record, s->limit);
+        s->output = NULL;
+        if (rc)
+            errno = EIO;
+        return rc;
     }
     return loyal_read_many_strided(s->workers, ids, n, s->scratch, s->stride, s->limit);
 }
@@ -432,12 +464,17 @@ int loyal_storage_read_many(void *ctx, const uint32_t *ids, size_t n, void *dst)
         if (read_end < start || v.ns > read_end - start)
             goto fail;
         uint64_t fetch_ns = read_end - start - v.ns;
-        if (!s->overlap && verify_completed(&v, (1u << count) - 1))
+        if (!s->fused && s->backend != LOYAL_IO_AIO_OVERLAP &&
+            verify_completed(&v, (1u << count) - 1))
             goto fail;
         if (check(s))
             goto fail;
-        s->stats.fetch_ns += fetch_ns;
-        s->stats.verify_copy_ns += v.ns;
+        if (s->fused)
+            s->stats.fused_ns += fetch_ns;
+        else {
+            s->stats.fetch_ns += fetch_ns;
+            s->stats.verify_copy_ns += v.ns;
+        }
         s->stats.reads += count;
         s->stats.logical_bytes += count * s->record;
         s->stats.batches++;

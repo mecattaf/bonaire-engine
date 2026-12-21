@@ -5,6 +5,8 @@
 #include "linux_cpu.h"
 
 #ifdef PUPS_LAB
+#include "snapshot.h"
+#include "sample.h"
 extern "C" void pups_test_hot(void);
 #endif
 static void finite(const Row &x) {
@@ -19,6 +21,9 @@ struct Model {
     Experts experts;
     std::vector<Attention> attention;
     std::vector<Delta> delta;
+#ifdef PUPS_LAB
+    std::unique_ptr<Nucleus> sampler;
+#endif
     int position=0;
     bool prompt=true;
     uint64_t delta_ns=0, attention_ns=0, mlp_ns=0, head_ns=0;
@@ -79,25 +84,63 @@ struct Model {
         });
     }
 
-    Row append(const std::vector<int> &tokens,bool final) {
-        int n=tokens.size();
-        require(n>0 && n<=B && position+n<=LOYAL_INDEX_CONTEXT,"token budget");
-        pool.gate.check();
-        Row rows;
-        FetchLane::Scope scope{records};
-        records.submit([&]{rows=ple.fetch(tokens);});
-        Row x(n*H);
-        for (int t=0;t<n;t++) {
+    struct Ahead {
+        std::vector<int> ids;
+        Row embeddings,lexical;
+    };
+    uint64_t input_wait_ns=0;
+    int staged=0;
+
+    void embed(const std::vector<int> &tokens,Row &x) {
+        x.resize(tokens.size()*H);
+        for (size_t t=0;t<tokens.size();t++) {
             pool.gate.check();
             w.embed(tokens[t],x.data()+t*H);
         }
+    }
+
+    Row append(const std::vector<int> &tokens,bool final,Ahead *ahead=nullptr,
+               std::vector<int> following={}) {
+        int n=tokens.size();
+        require(n>0 && n<=B && position+n<=LOYAL_INDEX_CONTEXT,"token budget");
+        pool.gate.check();
+        Row rows,x;
+        FetchLane::Scope scope{records};
+        // The enclosing segment owns ahead until this lane drains. A
+        // checkpoint or the first sampled token always ends a segment.
+        uint64_t wait=bnr_monotonic_ns();
+        bool staged_now=ahead && !ahead->ids.empty();
+        if (staged_now) {
+            require(ahead->ids==tokens,"prefetch identity");
+            rows.swap(ahead->lexical);
+            x.swap(ahead->embeddings);
+            ahead->ids.clear();
+            ++staged;
+        } else {
+            records.submit([&]{rows=ple.fetch(tokens);});
+            embed(tokens,x);
+        }
+        input_wait_ns+=bnr_monotonic_ns()-wait;
         for (int l=0;l<40;l++) {
             pool.gate.check();
             string p="layers."+std::to_string(l)+".";
             if (l==1) {
-                records.finish();
+                wait=bnr_monotonic_ns();
+                if (!staged_now) records.finish();
+                input_wait_ns+=bnr_monotonic_ns()-wait;
                 pool.gate.check();
                 ple.add(w,x,rows,n);
+                if (!following.empty()) {
+                    require(ahead && !final && following.size()<=B &&
+                            position+n+following.size()<=LOYAL_INDEX_CONTEXT,"prefetch budget");
+                    ahead->ids.swap(following);
+                    // Token IDs are known for prefill. The next router
+                    // choices and the first generated ID are still unknown.
+                    records.submit([this,ahead]{
+                        ahead->lexical=ple.fetch(ahead->ids);
+                        embed(ahead->ids,ahead->embeddings);
+                    });
+                }
             }
             auto before=bnr_monotonic_ns();
             Mix a(w,p+"attn_hyper_connection.",x.data(),n);
@@ -114,6 +157,12 @@ struct Model {
             finite(x);
             mlp_ns+=bnr_monotonic_ns()-before;
         }
+        if (ahead && !ahead->ids.empty()) {
+            wait=bnr_monotonic_ns();
+            records.finish();
+            input_wait_ns+=bnr_monotonic_ns()-wait;
+            pool.gate.check();
+        }
         position+=n;
         if (!final) return {};
         auto before=bnr_monotonic_ns();
@@ -127,7 +176,11 @@ struct Model {
     int report(const Row &scores,uint64_t started) {
         std::vector<int> ids(V);
         std::iota(ids.begin(),ids.end(),0);
-        std::partial_sort(ids.begin(),ids.begin()+5,ids.end(),[&](int a,int b) {
+        int top=5;
+#ifdef PUPS_LAB
+        if (sampler) top=20;
+#endif
+        std::partial_sort(ids.begin(),ids.begin()+top,ids.end(),[&](int a,int b) {
             return scores[a]>scores[b] || (scores[a]==scores[b] && a<b);
         });
         struct rusage usage{};
@@ -146,6 +199,14 @@ struct Model {
                (unsigned long long)experts.hits,(unsigned long long)experts.unique,
                experts.exposed/1.e6,delta_ns/1.e6,attention_ns/1.e6,mlp_ns/1.e6,head_ns/1.e6,
                (unsigned long long)w.rows->reads,usage.ru_majflt,usage.ru_minflt,usage.ru_nvcsw,usage.ru_nivcsw);
+#ifdef PUPS_LAB
+        if (sampler) {
+            int chosen=sampler->next(scores.data(),ids.data());
+            printf("{\"sampled_id\":%d}\n",chosen);
+            fflush(stdout);
+            return chosen;
+        }
+#endif
         fflush(stdout);
         return ids[0];
     }
@@ -202,6 +263,15 @@ int main(int argc,char **argv) {
         if (auto v=getenv("PUPS_DEPTH")) depth=bounded(v,1,4);
         if (auto v=getenv("PUPS_POLICY")) mode_id=bounded(v,0,2);
         if (getenv("PUPS_DIRECT")) mode=LOYAL_IO_DIRECT;
+        // Save the state *before* feeding back the final stop token.
+        // On the next call the rendered template must prove prefix identity.
+        const char *turn=getenv("PUPS_SAVE_TURN");
+        std::vector<int> history;
+        if (turn) {
+            require(!getenv("PUPS_PREFIX") && !getenv("PUPS_RESTORE") &&
+                    !getenv("PUPS_SAVE") && !getenv("PUPS_TRUSTED_DIGEST"),"nested turn");
+            history=tokens;
+        }
         const char *scope="Strix lab, synthetic telemetry";
 #else
         const char *scope="attended, unqualified";
@@ -210,6 +280,14 @@ int main(int argc,char **argv) {
         CpuSample before;
         before.read();
         Model m(g,argv[1],argv[2],slots,mode_id,depth,mode,backend);
+#ifdef PUPS_LAB
+        if (getenv("PUPS_FUSED")) {
+            require(!loyal_storage_enable_fused(m.experts.storage.ptr.get()) &&
+                    !loyal_storage_enable_fused(m.ple.pages.ptr.get()),"fused buffered storage");
+        }
+        if (auto v=getenv("PUPS_SEED"))
+            m.sampler=std::make_unique<Nucleus>(bounded(v,0,INT_MAX));
+#endif
         Pressure pressure;
         pressure.sample(before,m.pool,place);
         g.check();
@@ -229,12 +307,72 @@ int main(int argc,char **argv) {
             start=bnr_monotonic_ns();
             Row scores;
             int len=tokens.size();
-            for (int i=0;i<len;i+=chunk) {
-                int end=std::min(i+chunk,len);
-                scores=m.append({tokens.begin()+i,tokens.begin()+end},end==len);
+            int from=0;
+#ifdef PUPS_LAB
+            if (step==0 && getenv("PUPS_PREFIX")) {
+                int n=bounded(getenv("PUPS_PREFIX"),1,len-1);
+                const char *save=getenv("PUPS_SAVE"), *restore=getenv("PUPS_RESTORE");
+                auto digest=getenv("PUPS_TRUSTED_DIGEST");
+                require(!(save && restore) && (!!digest==!!restore),"snapshot arguments");
+                if (!restore) {
+                    for (int i=0;i<n;i+=chunk) {
+                        int end=std::min(i+chunk,n);
+                        m.append({tokens.begin()+i,tokens.begin()+end},false);
+                    }
+                }
+                if (save || restore)
+                    prefix::snapshot(m,tokens,n,chunk,save?save:restore,save!=nullptr,digest);
+                from=n;
             }
+#endif
+            Model::Ahead ahead;
+            bool stage=false;
+#ifdef PUPS_LAB
+            stage=getenv("PUPS_AHEAD")!=nullptr;
+#endif
+            for (int i=from;i<len;i+=chunk) {
+                int end=std::min(i+chunk,len);
+                int tail=stage?std::min(end+chunk,len):end;
+                scores=m.append({tokens.begin()+i,tokens.begin()+end},end==len,stage?&ahead:nullptr,
+                                {tokens.begin()+end,tokens.begin()+tail});
+            }
+#ifdef PUPS_LAB
+            if (getenv("PUPS_INPUT_STATS")) {
+                auto ns=[](Storage &storage) {
+                    return (unsigned long long)loyal_storage_stats(storage.ptr.get())->fused_ns;
+                };
+                printf("{\"ahead_chunks\":%d,\"input_wait_ns\":%llu,\"bank_fused_ns\":%llu,"
+                       "\"pages_fused_ns\":%llu}\n",m.staged,(unsigned long long)m.input_wait_ns,
+                       ns(m.experts.storage),ns(m.ple.pages));
+            }
+            if (getenv("PUPS_LETTERS")) {
+                // A..D in the pinned Loyal tokenizer, verified in the harness.
+                printf("{\"letter_logits\":[%.9g,%.9g,%.9g,%.9g]}\n",
+                       scores[32],scores[33],scores[34],scores[35]);
+            }
+            if (getenv("PUPS_SCORES")) {
+                bnr_sha256 hash;
+                unsigned char digest[32];
+                char hex[65];
+                bnr_sha256_init(&hash);
+                bnr_sha256_update(&hash,scores.data(),scores.size()*sizeof(float));
+                bnr_sha256_final(&hash,digest);
+                bnr_sha256_hex(digest,hex);
+                printf("{\"scores_sha256\":\"%s\"}\n",hex);
+            }
+#endif
             int next=m.report(scores,start);
-            if (next==Engram::eos || next==248046) break;
+            bool stop=next==Engram::eos || next==248046;
+#ifdef PUPS_LAB
+            if (turn) {
+                history.push_back(next);
+                if (stop) {
+                    require(m.position+1==int(history.size()),"turn position");
+                    prefix::snapshot(m,history,m.position,chunk,turn,true,nullptr);
+                }
+            }
+#endif
+            if (stop) break;
             tokens.assign(1,next);
         }
         m.experts.storage.close();

@@ -1,0 +1,162 @@
+{
+  "scope": "Strix lab v2. Each process cold at application level. System cache uncontrolled. Split at 126 on both arms. First fresh pass includes durable creation. All prompt times include snapshot I/O but exclude model startup.",
+  "executable_sha256": "5ec674ef5ce7054c2f7dc6ba270c04bf9cad92eba9a57c690199767aa0d289ed",
+  "prefix_tokens": 126,
+  "steps": 49,
+  "slots": 2701,
+  "console_qualified": false,
+  "roles": {
+    "implement": {
+      "fresh": {
+        "load_ms": 2605.03,
+        "prompt_ms": 8584.621,
+        "feedback_ms": 8477.442,
+        "prompt_expert_bytes": 5993096960,
+        "feedback_expert_bytes": 2132674816,
+        "engram_bytes": 11440128,
+        "peak_kib": 5056728,
+        "continuation_ranks_sha256": "4c2d1c13ab9a5819663bd0f897c1074f6443d657d5ce54f458f787ad6a60db24",
+        "all_logits_sha256": "4fbc8c8bc2c19e62574ee6a1e2c5ce51cd05e3d56be99cc0ff4b9f091e13bbf0",
+        "snapshot": {
+          "snapshot": "save",
+          "tokens": 126,
+          "bytes": 68908628,
+          "sha256": "932793eed366a34344a33182d1b26b020708a24bb1ccd1fd5700b8ddc872b3f1",
+          "io_ms": 256.018,
+          "expert_bytes_before": 4910171136,
+          "console_qualified": false
+        }
+      },
+      "resumed": {
+        "load_ms": 2605.048,
+        "prompt_ms": 2558.549,
+        "feedback_ms": 8680.783,
+        "prompt_expert_bytes": 2044203264,
+        "feedback_expert_bytes": 2099497984,
+        "engram_bytes": 4390912,
+        "peak_kib": 5052016,
+        "continuation_ranks_sha256": "4c2d1c13ab9a5819663bd0f897c1074f6443d657d5ce54f458f787ad6a60db24",
+        "all_logits_sha256": "4fbc8c8bc2c19e62574ee6a1e2c5ce51cd05e3d56be99cc0ff4b9f091e13bbf0",
+        "snapshot": {
+          "snapshot": "restore",
+          "tokens": 126,
+          "bytes": 68908628,
+          "sha256": "932793eed366a34344a33182d1b26b020708a24bb1ccd1fd5700b8ddc872b3f1",
+          "io_ms": 215.699,
+          "expert_bytes_before": 0,
+          "console_qualified": false
+        }
+      }
+    },
+    "review": {
+      "fresh": {
+        "load_ms": 2675.179,
+        "prompt_ms": 9346.414,
+        "feedback_ms": 9468.726,
+        "prompt_expert_bytes": 6079867136,
+        "feedback_expert_bytes": 1982953728,
+        "engram_bytes": 11436032,
+        "peak_kib": 5057600,
+        "continuation_ranks_sha256": "d8ccec6b8bd6ddf6386c4a556bcce91f30148bdb13cc9495b7f2250cc5442e86",
+        "all_logits_sha256": "47882bef829dac701ba6a616f1c389364a4665b2a4e5c79bff170d498817d003",
+        "snapshot": null
+      },
+      "resumed": {
+        "load_ms": 2824.542,
+        "prompt_ms": 2790.551,
+        "feedback_ms": 9618.615,
+        "prompt_expert_bytes": 1992311296,
+        "feedback_expert_bytes": 1963387904,
+        "engram_bytes": 4554752,
+        "peak_kib": 5053452,
+        "continuation_ranks_sha256": "d8ccec6b8bd6ddf6386c4a556bcce91f30148bdb13cc9495b7f2250cc5442e86",
+        "all_logits_sha256": "47882bef829dac701ba6a616f1c389364a4665b2a4e5c79bff170d498817d003",
+        "snapshot": {
+          "snapshot": "restore",
+          "tokens": 126,
+          "bytes": 68908628,
+          "sha256": "932793eed366a34344a33182d1b26b020708a24bb1ccd1fd5700b8ddc872b3f1",
+          "io_ms": 199.202,
+          "expert_bytes_before": 0,
+          "console_qualified": false
+        }
+      }
+    },
+    "test": {
+      "fresh": {
+        "load_ms": 3016.54,
+        "prompt_ms": 9864.202,
+        "feedback_ms": 9504.748,
+        "prompt_expert_bytes": 6039884800,
+        "feedback_expert_bytes": 1996564736,
+        "engram_bytes": 11603968,
+        "peak_kib": 5058200,
+        "continuation_ranks_sha256": "5edcdd936b691fe4f04ce0cc201f1df658925823e3932eca5cb09c30f6eaa6fe",
+        "all_logits_sha256": "dd061320900c2b0432da7cb0ac96dc873538655ee9c0b35f9d48cdf317bd1b92",
+        "snapshot": null
+      },
+      "resumed": {
+        "load_ms": 2917.075,
+        "prompt_ms": 2989.954,
+        "feedback_ms": 9505.82,
+        "prompt_expert_bytes": 2108004864,
+        "feedback_expert_bytes": 1939568640,
+        "engram_bytes": 4620288,
+        "peak_kib": 5052652,
+        "continuation_ranks_sha256": "5edcdd936b691fe4f04ce0cc201f1df658925823e3932eca5cb09c30f6eaa6fe",
+        "all_logits_sha256": "dd061320900c2b0432da7cb0ac96dc873538655ee9c0b35f9d48cdf317bd1b92",
+        "snapshot": {
+          "snapshot": "restore",
+          "tokens": 126,
+          "bytes": 68908628,
+          "sha256": "932793eed366a34344a33182d1b26b020708a24bb1ccd1fd5700b8ddc872b3f1",
+          "io_ms": 231.744,
+          "expert_bytes_before": 0,
+          "console_qualified": false
+        }
+      }
+    },
+    "design": {
+      "fresh": {
+        "load_ms": 2705.842,
+        "prompt_ms": 9905.552,
+        "feedback_ms": 9332.958,
+        "prompt_expert_bytes": 6110491904,
+        "feedback_expert_bytes": 1782191360,
+        "engram_bytes": 12156928,
+        "peak_kib": 5057864,
+        "continuation_ranks_sha256": "04cc9da8b88c5e8774d59a5be6b40875e0865e0dc5b7c156cf94fe5ea7b32092",
+        "all_logits_sha256": "2c349c7f3e5ef163d5f2af413b24a38c385660c17b1fefa77d332794a249790d",
+        "snapshot": null
+      },
+      "resumed": {
+        "load_ms": 3199.378,
+        "prompt_ms": 2999.792,
+        "feedback_ms": 9185.693,
+        "prompt_expert_bytes": 2176910592,
+        "feedback_expert_bytes": 1705629440,
+        "engram_bytes": 4718592,
+        "peak_kib": 5053084,
+        "continuation_ranks_sha256": "04cc9da8b88c5e8774d59a5be6b40875e0865e0dc5b7c156cf94fe5ea7b32092",
+        "all_logits_sha256": "2c349c7f3e5ef163d5f2af413b24a38c385660c17b1fefa77d332794a249790d",
+        "snapshot": {
+          "snapshot": "restore",
+          "tokens": 126,
+          "bytes": 68908628,
+          "sha256": "932793eed366a34344a33182d1b26b020708a24bb1ccd1fd5700b8ddc872b3f1",
+          "io_ms": 261.469,
+          "expert_bytes_before": 0,
+          "console_qualified": false
+        }
+      }
+    }
+  },
+  "rejections": {
+    "wrong_tokens": "stopped: snapshot identity",
+    "wrong_chunk": "stopped: snapshot identity",
+    "wrong_receipt": "stopped: snapshot digest",
+    "corrupt": "stopped: snapshot digest",
+    "oversized": "stopped: snapshot length",
+    "truncated": "stopped: snapshot short transfer"
+  }
+}

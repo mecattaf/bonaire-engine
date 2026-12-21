@@ -5,7 +5,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
-enum loyal_io_backend { LOYAL_IO_POSIX, LOYAL_IO_URING };
+enum loyal_io_backend { LOYAL_IO_POSIX, LOYAL_IO_URING, LOYAL_IO_AIO, LOYAL_IO_AIO_OVERLAP };
 enum loyal_io_mode { LOYAL_IO_NORMAL, LOYAL_IO_RANDOM, LOYAL_IO_DIRECT };
 #define LOYAL_PAGE_BYTES 4096u
 #define LOYAL_PAGE_COUNT (128u * 8447u)
@@ -30,6 +30,9 @@ struct loyal_storage *loyal_storage_open_checked(const char *directory, int page
                                                  enum loyal_io_backend backend,
                                                  enum loyal_io_mode mode, unsigned depth,
                                                  int (*stop)(void *), void *ctx);
+/* AIO is Linux native direct I/O only. A teardown error prevents release of
+ * kernel-visible memory. Stop this process on checked teardown failure. */
+int loyal_storage_close_checked(struct loyal_storage *s);
 void loyal_storage_close(struct loyal_storage *s);
 
 /* 1..8 distinct IDs, supplied in request order. Caller provides n records of

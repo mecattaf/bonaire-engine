@@ -112,15 +112,21 @@ int main(int argc, char **argv) {
     if ((argc != 8 && argc != 9) ||
         (argc == 9 && strcmp(argv[8], "nfs-root") && strcmp(argv[8], "nfs-model")) ||
         (strcmp(argv[2], "bank") && strcmp(argv[2], "pages")) ||
-        (strcmp(argv[5], "posix") && strcmp(argv[5], "uring")) ||
+        (strcmp(argv[5], "posix") && strcmp(argv[5], "uring") && strcmp(argv[5], "aio") &&
+         strcmp(argv[5], "aio-overlap")) ||
+        (!strncmp(argv[5], "aio", 3) && strcmp(argv[6], "direct")) ||
         (strcmp(argv[6], "normal") && strcmp(argv[6], "random") && strcmp(argv[6], "direct")) ||
         (strcmp(argv[7], "1") && strcmp(argv[7], "2") && strcmp(argv[7], "4"))) {
         fprintf(stderr, "usage: loyal-storage-trial DIRECTORY bank|pages TRACE EXISTING_LEASE "
-                        "posix|uring normal|random|direct 1|2|4 [nfs-root|nfs-model]\n");
+                        "posix|uring|aio|aio-overlap normal|random|direct 1|2|4 "
+                        "[nfs-root|nfs-model] (aio requires direct)\n");
         return 2;
     }
     int pages = !strcmp(argv[2], "pages");
-    enum loyal_io_backend backend = !strcmp(argv[5], "uring") ? LOYAL_IO_URING : LOYAL_IO_POSIX;
+    enum loyal_io_backend backend = !strcmp(argv[5], "aio-overlap") ? LOYAL_IO_AIO_OVERLAP
+                                    : !strcmp(argv[5], "aio")       ? LOYAL_IO_AIO
+                                    : !strcmp(argv[5], "uring")     ? LOYAL_IO_URING
+                                                                    : LOYAL_IO_POSIX;
     enum loyal_io_mode mode = !strcmp(argv[6], "direct")   ? LOYAL_IO_DIRECT
                               : !strcmp(argv[6], "random") ? LOYAL_IO_RANDOM
                                                            : LOYAL_IO_NORMAL;
@@ -183,7 +189,14 @@ int main(int argc, char **argv) {
         status = 9;
     }
     free(dst);
-    loyal_storage_close(s);
+    uint64_t closing = bnr_monotonic_ns();
+    if (loyal_storage_close_checked(s)) {
+        perror("storage teardown");
+        return 10;
+    }
+    uint64_t closed = bnr_monotonic_ns();
+    if (!closing || closed < closing)
+        return 7;
     if (inspect(&gate, 1))
         return 40;
     if (status || end < replay)
@@ -198,6 +211,7 @@ int main(int argc, char **argv) {
     } else {
         printf("{");
     }
+    printf("\"close_ns\":%" PRIu64 ",", closed - closing);
     printf("\"kind\":\"%s\",\"backend\":\"%s\",\"mode\":\"%s\","
            "\"depth\":%u,\"trace_sha256\":\"%s\",\"requests\":%zu,"
            "\"batches\":%" PRIu64 ",\"verified_records\":%" PRIu64 ",\"logical_bytes\":%" PRIu64

@@ -82,6 +82,48 @@ class StorageTest(unittest.TestCase):
             self.assertEqual(chunks['4096'] * 4096, result['direct_bytes'])
             self.assertLess(chunks['65536'], chunks['4096'])
 
+    def test_crossover_integrity_and_scope(self):
+        tasks = json.loads((EVIDENCE / 'workload.json').read_text())['roles']['implement']
+        direct = json.loads((EVIDENCE / 'donor-study.json').read_text())['roles']['implement']
+        for name, third in (('direct', 'uring'), ('overlap', 'aio-overlap')):
+            with self.subTest(study=name):
+                lines = (EVIDENCE / f'{name}-crossover.jsonl').read_text().splitlines()
+                runs = [json.loads(line) for line in lines]
+                expected = []
+                for kind in ('pages', 'bank'):
+                    for depth, rotation in ((1, 0), (2, 1), (4, 0), (4, 1), (4, 2)):
+                        if name == 'overlap' and depth != 4:
+                            continue
+                        order = ('posix', 'aio', third)
+                        for backend in order[rotation:] + order[:rotation]:
+                            expected.append((kind, depth, f'rotation-{rotation}', backend))
+                sequence = [(r['kind'], r['depth'], r['phase'], r['backend']) for r in runs]
+                self.assertEqual(sequence, expected)
+                for r in runs:
+                    task = tasks[r['kind']]
+                    self.assertTrue(r['synthetic_lease'])
+                    self.assertFalse(r['console_qualified'] or r['inference_supported'])
+                    self.assertEqual((r['role'], r['mode']), ('implement', 'direct'))
+                    self.assertEqual(r['trace_sha256'], task['trace_sha256'])
+                    self.assertEqual(r['verified_records'], task['records'])
+                    self.assertEqual(r['logical_bytes'], task['logical_bytes'])
+                    self.assertEqual(r['submitted_bytes'], direct['direct_bytes']
+                                     if r['kind'] == 'bank' else task['logical_bytes'])
+                    self.assertGreaterEqual(r['elapsed_ns'], r['fetch_ns'] + r['verify_copy_ns'])
+                    self.assertGreater(r['close_ns'], 0)
+                    self.assertEqual(r['nfs_mount']['read_ops'], r['verified_records'])
+                    self.assertEqual(r['nfs_mount']['server_read_bytes'], r['submitted_bytes'])
+
+    def test_aio_gates(self):
+        checks = json.loads((EVIDENCE / 'checks.json').read_text())
+        self.assertFalse(checks['console_qualified'])
+        rejected = checks['rejection_exit_codes']
+        self.assertEqual(rejected['aio_missing_lease'], 40)
+        self.assertEqual(rejected['aio_invalid_buffered'], 2)
+        for kind in ('bank', 'pages'):
+            for engine in ('aio', 'aio-overlap'):
+                self.assertEqual(rejected[f'{kind}_{engine}_digest_mismatch'], 6)
+
     def test_bench_scope_and_packet_checks(self):
         inputs = json.loads((EVIDENCE / 'workload.json').read_text())['roles']
         donors = json.loads((EVIDENCE / 'donor-study.json').read_text())['roles']

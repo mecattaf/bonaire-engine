@@ -1,16 +1,22 @@
 {
-  "candidate_sha256": "2c403af163a965d9071e9502c6daea7f694e8102b8fc92e8f1f3c22d8c80cc64",
+  "candidate_sha256": "932d23fe9d4e2fe5795b6e19154809133e9a29ed4337cf4e3d8d7121d028787d",
   "kernel": "7.4.0-rc6",
   "rejection_exit_codes": {
     "missing_lease": 40,
+    "aio_invalid_buffered": 2,
+    "aio_missing_lease": 40,
     "temperature_at_cutoff": 40,
     "non_nfs_profile": 9,
     "invalid_trace": 3,
     "bank_digest_mismatch": 6,
+    "bank_aio_digest_mismatch": 6,
+    "bank_aio-overlap_digest_mismatch": 6,
     "bank_bad_table_root": 4,
     "pages_digest_mismatch": 6,
+    "pages_aio_digest_mismatch": 6,
+    "pages_aio-overlap_digest_mismatch": 6,
     "pages_bad_table_root": 4
   },
   "console_qualified": false,
-  "scope": "Real candidate missing lease. All other tests use Strix synthetic telemetry and a test-only binary with wrappers."
+  "scope": "Real candidate invalid mode and missing lease. Other tests use Strix synthetic telemetry and a test-only binary with wrappers."
 }

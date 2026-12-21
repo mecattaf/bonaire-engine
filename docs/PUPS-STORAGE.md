@@ -43,7 +43,7 @@ The first direct expert fetch at depth 1 took 26.05 seconds and the next at dept
 
 ## Code and safety boundaries
 
-[storage.c](../engines/loyal/storage/storage.c) owns one read handle per caller. Up to eight distinct IDs enter each call. The owner processes groups of one, two or four with the [existing readers](../engines/loyal/readers.c). Buffered reads use ordinary `pread` or `POSIX_FADV_RANDOM`. Direct mode rounds both ends outward to 4 KiB, checks reported alignment when available, verifies the original bytes and copies only the payload. Unknown alignment is reported as zero. A rejected or short read fails the batch. The optional liburing build checks queue initialization and READ opcode support, matches completion index and length, and refuses unavailable backends. The static candidate includes only POSIX.
+[storage.c](../engines/loyal/storage/storage.c) owns one read handle per caller. Up to eight distinct IDs enter each call. The owner processes groups of one, two or four with the [existing readers](../engines/loyal/readers.c). Buffered reads use ordinary `pread` or `POSIX_FADV_RANDOM`. Direct mode rounds both ends outward to 4 KiB, checks reported alignment when available, verifies the original bytes and copies only the payload. Unknown alignment is reported as zero. A rejected or short read fails the batch. The optional liburing build checks queue initialization and READ opcode support, matches completion index and length, and refuses unavailable backends. The static candidate includes POSIX and [Linux native AIO](PUPS-AIO.md). Use native AIO only with direct reads. The model defaults remain unchanged.
 
 Every expert uses the original pinned slot table. Each Engram page is verified against a [34,598,912-byte side table](../qualification/evidence/2026-12-21/loyal/storage/page-table.json) whose full SHA-256 is compiled into the reader. Include this memory, the 327,680-byte slot table, the optional 296,960-byte row cache, caller output and worker scratch in real allocations. Four direct expert workers use at most 3,424,256 bytes of read scratch. A failed transfer or verification poisons the handle. Always discard failed output.
 
@@ -51,6 +51,7 @@ Every expert uses the original pinned slot table. Each Engram page is verified a
 
 ```text
 loyal-storage-trial DIRECTORY bank|pages TRACE EXISTING_LEASE posix normal|random|direct 1|2|4 nfs-root|nfs-model
+loyal-storage-trial DIRECTORY bank|pages TRACE EXISTING_LEASE aio|aio-overlap direct 1|2|4 nfs-root|nfs-model
 ```
 
 Supply the matching bank or page directory and corresponding ID-only trace. Check the returned trace digest against the receipt. The final profile is optional for non-NFS lab checks. For an NFS comparison always supply it. [The sampler](../engines/loyal/storage/nfs.c) binds the open file's mount ID to `mountinfo` and `mountstats`, checks NFSv3 hard TCP and matches negotiated sizes. `nfs-root` requires the actual root mount. `nfs-model` requires a distinct mount ID, device and source on the same literal host, read-only VFS, `noatime` and exactly 1 MiB. Missing, inconsistent or reset counters fail with exit 9. These client checks cannot establish the NAS export's actual filesystem ID or immutability.
@@ -69,16 +70,18 @@ python3 -m engines.loyal.storage.workload "$DONOR" "$roles" "$OUT/traces" > "$OU
 python3 -m engines.loyal.storage.donors "$roles" > "$OUT/donor-study.json"
 python3 -m unittest discover -s tests -p test_loyal_storage.py
 cmake -S . -B "$OUT/build" -DCMAKE_BUILD_TYPE=Release -DBONAIRE_LOYAL_URING=ON
-cmake --build "$OUT/build" --target loyal-storage-trial loyal_storage_test loyal_nfs_test loyal_records_test
-ctest --test-dir "$OUT/build" -R 'loyal_storage|loyal_nfs|loyal_records' --output-on-failure
+cmake --build "$OUT/build" --target loyal-storage-trial loyal_storage_test loyal_nfs_test loyal_records_test loyal_aio_test
+ctest --test-dir "$OUT/build" -R 'loyal_storage|loyal_nfs|loyal_records|loyal_aio' --output-on-failure
 "$OUT/build/engines/loyal/storage/loyal_storage_test" "$BANK" "$PAGES" posix
 "$OUT/build/engines/loyal/storage/loyal_storage_test" "$BANK" "$PAGES" uring
+"$OUT/build/engines/loyal/storage/loyal_storage_test" "$BANK" "$PAGES" aio
+"$OUT/build/engines/loyal/storage/loyal_storage_test" "$BANK" "$PAGES" aio-overlap
 src=$PWD
 mkdir "$OUT/static"
 (cd "$OUT/static" && CC="$MUSL_CC" OBJDUMP=objdump bash "$src/$s/build.sh")
 ```
 
-Repeat CMake with `BONAIRE_LOYAL_URING=OFF` for the default configuration, omitting the uring data test. The [static audit](../qualification/evidence/2026-12-21/loyal/storage/storage-audit.json) and [refusal tests](../qualification/evidence/2026-12-21/loyal/storage/checks.json) cover the candidate. A restricted QEMU user-mode run exercised lease refusal and the synthetic packet and NFS tests. AddressSanitizer and UndefinedBehaviorSanitizer passed both real data backends on Strix.
+Repeat CMake with `BONAIRE_LOYAL_URING=OFF` for the default configuration, omitting the uring data test. The [static audit](../qualification/evidence/2026-12-21/loyal/storage/storage-audit.json) and [refusal tests](../qualification/evidence/2026-12-21/loyal/storage/checks.json) cover the candidate. A restricted QEMU user-mode run exercised lease refusal and the synthetic packet and NFS tests. AddressSanitizer and UndefinedBehaviorSanitizer passed the POSIX, native AIO and io_uring data tests on Strix.
 
 Only the isolated lab uses a synthetic governor. Keep its temporary executable on Strix. `NAS_DATA` must name the prepared model directory containing `bank` and `pages` on the existing Strix NFS mount. The matrix reads roughly 25 GB of logical data. Coordinate that load with other jobs.
 

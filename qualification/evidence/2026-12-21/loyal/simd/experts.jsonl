@@ -1,0 +1,14 @@
+{"real":true,"op":"H512","width":512,"samples":256,"trials":15,"exact_outputs":131072,"baseline_us":0.7432,"simd_us":0.1256,"ratio":5.916}
+{"real":true,"op":"H512","width":2048,"samples":256,"trials":15,"exact_outputs":524288,"baseline_us":2.8386,"simd_us":0.5194,"ratio":5.465}
+{"real":true,"op":"expert","width":2048,"rows":1024,"batch":1,"samples":16,"trials":7,"exact_outputs":16384,"baseline_us":722.911,"simd_us":278.978,"ratio":2.591}
+{"real":true,"op":"expert","width":512,"rows":2048,"batch":1,"samples":16,"trials":7,"exact_outputs":32768,"baseline_us":363.838,"simd_us":142.782,"ratio":2.548}
+{"real":true,"op":"expert","width":2048,"rows":1024,"batch":2,"samples":16,"trials":7,"exact_outputs":32768,"baseline_us":816.675,"simd_us":420.780,"ratio":1.941}
+{"real":true,"op":"expert","width":512,"rows":2048,"batch":2,"samples":16,"trials":7,"exact_outputs":65536,"baseline_us":400.233,"simd_us":212.710,"ratio":1.882}
+{"real":true,"op":"expert","width":2048,"rows":1024,"batch":4,"samples":16,"trials":7,"exact_outputs":65536,"baseline_us":986.382,"simd_us":503.176,"ratio":1.960}
+{"real":true,"op":"expert","width":512,"rows":2048,"batch":4,"samples":16,"trials":7,"exact_outputs":131072,"baseline_us":475.201,"simd_us":245.393,"ratio":1.936}
+{"real":true,"op":"expert","width":2048,"rows":1024,"batch":8,"samples":16,"trials":7,"exact_outputs":131072,"baseline_us":1265.518,"simd_us":723.739,"ratio":1.749}
+{"real":true,"op":"expert","width":512,"rows":2048,"batch":8,"samples":16,"trials":7,"exact_outputs":262144,"baseline_us":632.684,"simd_us":344.087,"ratio":1.839}
+{"real":true,"op":"expert","width":2048,"rows":1024,"batch":16,"samples":16,"trials":7,"exact_outputs":262144,"baseline_us":1885.340,"simd_us":1336.346,"ratio":1.411}
+{"real":true,"op":"expert","width":512,"rows":2048,"batch":16,"samples":16,"trials":7,"exact_outputs":524288,"baseline_us":940.577,"simd_us":572.530,"ratio":1.643}
+{"real":true,"op":"expert","width":2048,"rows":1024,"batch":64,"samples":16,"trials":7,"exact_outputs":1048576,"baseline_us":5450.357,"simd_us":4495.548,"ratio":1.212}
+{"real":true,"op":"expert","width":512,"rows":2048,"batch":64,"samples":16,"trials":7,"exact_outputs":2097152,"baseline_us":2912.359,"simd_us":2406.318,"ratio":1.210}

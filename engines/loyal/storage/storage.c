@@ -4,6 +4,7 @@
 #include "storage.h"
 #include "bank.h"
 #include "hash.h"
+#include "native_aio.h"
 #include "readers.h"
 #include "row_cache.h"
 
@@ -26,6 +27,8 @@ _Static_assert(((uint64_t)EXPERT_COUNT * LOYAL_SLOT_BYTES) % ALIGNMENT == 0,
                "last aligned expert read must end within the file");
 
 struct loyal_storage {
+    struct loyal_native_aio aio;
+    int overlap;
     struct loyal_bank *bank;
     unsigned char (*pages)[32];
     struct loyal_row_cache *rows;
@@ -214,10 +217,13 @@ static int init_ring(struct loyal_storage *s) {
 }
 #endif
 
-void loyal_storage_close(struct loyal_storage *s) {
+int loyal_storage_close_checked(struct loyal_storage *s) {
     if (!s)
-        return;
+        return 0;
     loyal_readers_destroy(s->workers);
+    s->workers = NULL;
+    if (loyal_aio_destroy(&s->aio))
+        return -1;
 #ifdef LOYAL_HAVE_LIBURING
     if (s->ring_ready)
         io_uring_queue_exit(&s->ring);
@@ -229,14 +235,21 @@ void loyal_storage_close(struct loyal_storage *s) {
     free(s->rows);
     free(s->scratch);
     free(s);
+    return 0;
+}
+
+void loyal_storage_close(struct loyal_storage *s) {
+    (void)loyal_storage_close_checked(s);
 }
 
 struct loyal_storage *loyal_storage_open_checked(const char *directory, int pages,
                                                  enum loyal_io_backend backend,
                                                  enum loyal_io_mode mode, unsigned depth,
                                                  int (*stop)(void *), void *ctx) {
+    int aio = backend == LOYAL_IO_AIO || backend == LOYAL_IO_AIO_OVERLAP;
     if (!directory || (pages != 0 && pages != 1) ||
-        (backend != LOYAL_IO_POSIX && backend != LOYAL_IO_URING) ||
+        (backend != LOYAL_IO_POSIX && backend != LOYAL_IO_URING && !aio) ||
+        (aio && mode != LOYAL_IO_DIRECT) ||
         (mode != LOYAL_IO_NORMAL && mode != LOYAL_IO_RANDOM && mode != LOYAL_IO_DIRECT) ||
         (depth != 1 && depth != 2 && depth != 4)) {
         errno = EINVAL;
@@ -297,6 +310,9 @@ struct loyal_storage *loyal_storage_open_checked(const char *directory, int page
             goto fail;
         }
     }
+    s->overlap = backend == LOYAL_IO_AIO_OVERLAP;
+    if (aio && loyal_aio_setup(&s->aio, depth))
+        goto fail;
     s->workers = loyal_readers_create(depth, work, s);
     if (!s->workers) {
         errno = EAGAIN;
@@ -333,11 +349,63 @@ struct loyal_storage *loyal_storage_open_pages(const char *directory, enum loyal
     return loyal_storage_open_checked(directory, 1, backend, mode, depth, NULL, NULL);
 }
 
-static int fetch(struct loyal_storage *s, const uint32_t *ids, unsigned n) {
+struct verification {
+    struct loyal_storage *s;
+    const uint32_t *ids;
+    unsigned char *dst;
+    uint64_t ns;
+};
+
+/* The owner takes a group of completions at a time. Consecutive slots in the
+ * completion mask can be verified by the pool together. Holes are untouched.
+ * The caller sees the batch only after all completions and all hashes pass. */
+static int verify_completed(void *ctx, unsigned mask) {
+    struct verification *v = ctx;
+    struct loyal_storage *s = v->s;
+    if (check(s))
+        return -1;
+    uint64_t start = now_ns();
+    s->output = v->dst;
+    int rc = 0;
+    for (unsigned i = 0; i < LOYAL_AIO_MAX;) {
+        if (!(mask & (1u << i))) {
+            ++i;
+            continue;
+        }
+        unsigned first = i++;
+        while (i < LOYAL_AIO_MAX && (mask & (1u << i)))
+            ++i;
+        rc = loyal_read_many_strided(s->workers, v->ids + first, i - first,
+                                     v->dst + first * s->record, s->record, s->limit);
+        if (rc)
+            break;
+    }
+    s->output = NULL;
+    uint64_t end = now_ns();
+    if (rc || !start || end < start) {
+        errno = EIO;
+        return -1;
+    }
+    v->ns += end - start;
+    return 0;
+}
+
+static int fetch(struct loyal_storage *s, const uint32_t *ids, unsigned n, struct verification *v) {
 #ifdef LOYAL_HAVE_LIBURING
     if (s->ring_ready)
         return ring_fetch(s, ids, n);
 #endif
+    if (s->aio.context) {
+        struct loyal_aio_read reads[LOYAL_AIO_MAX];
+        if (!n || n > LOYAL_AIO_MAX)
+            return -1;
+        for (unsigned i = 0; i < n; ++i) {
+            struct span r = range(s, ids[i]);
+            reads[i] = (struct loyal_aio_read){s->scratch + i * s->stride, r.offset, r.bytes};
+        }
+        return loyal_aio_fetch(&s->aio, s->fd, reads, n, s->stop, s->ctx,
+                               s->overlap ? verify_completed : NULL, v);
+    }
     return loyal_read_many_strided(s->workers, ids, n, s->scratch, s->stride, s->limit);
 }
 
@@ -357,21 +425,19 @@ int loyal_storage_read_many(void *ctx, const uint32_t *ids, size_t n, void *dst)
         if (check(s))
             goto fail;
         uint64_t start = now_ns();
-        if (!start || fetch(s, ids + i, count))
+        struct verification v = {s, ids + i, (unsigned char *)dst + i * s->record, 0};
+        if (!start || fetch(s, ids + i, count, &v))
             goto fail;
         uint64_t read_end = now_ns();
-        if (read_end < start || check(s))
+        if (read_end < start || v.ns > read_end - start)
             goto fail;
-        s->output = (unsigned char *)dst + i * s->record;
-        uint64_t verify_start = now_ns();
-        int rc =
-            loyal_read_many_strided(s->workers, ids + i, count, s->output, s->record, s->limit);
-        s->output = NULL;
-        uint64_t end = now_ns();
-        if (rc || verify_start < read_end || end < verify_start || check(s))
+        uint64_t fetch_ns = read_end - start - v.ns;
+        if (!s->overlap && verify_completed(&v, (1u << count) - 1))
             goto fail;
-        s->stats.fetch_ns += read_end - start;
-        s->stats.verify_copy_ns += end - verify_start;
+        if (check(s))
+            goto fail;
+        s->stats.fetch_ns += fetch_ns;
+        s->stats.verify_copy_ns += v.ns;
         s->stats.reads += count;
         s->stats.logical_bytes += count * s->record;
         s->stats.batches++;

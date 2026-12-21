@@ -5,7 +5,7 @@
   "binaries": [
     {
       "binary": "loyal-storage-trial",
-      "decoded_instructions": 22186,
+      "decoded_instructions": 22912,
       "forbidden": [],
       "passed": true
     }

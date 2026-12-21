@@ -22,6 +22,17 @@ static int stop(void *arg) {
     return *(int *)arg;
 }
 
+/* With a fresh owner the callbacks at the start of a read are admission,
+ * pre-submit, then post-submit. Abort while the kernel owns the group. */
+struct interruption {
+    int armed;
+    unsigned calls;
+};
+static int stop_submitted(void *arg) {
+    struct interruption *g = arg;
+    return g->armed && ++g->calls == 3;
+}
+
 static int real(const char *path, int pages, int backend) {
     const uint32_t limit = pages ? LOYAL_PAGE_COUNT : 10240;
     const unsigned size = pages ? LOYAL_PAGE_BYTES : LOYAL_SLOT_BYTES;
@@ -39,6 +50,8 @@ static int real(const char *path, int pages, int backend) {
     close(dir);
     int stopped = 0;
     for (int mode = LOYAL_IO_NORMAL; mode <= LOYAL_IO_DIRECT; ++mode) {
+        if (backend >= LOYAL_IO_AIO && mode != LOYAL_IO_DIRECT)
+            continue;
         for (unsigned depth = 1; depth <= 4; depth *= 2) {
             struct loyal_storage *s =
                 loyal_storage_open_checked(path, pages, backend, mode, depth, stop, &stopped);
@@ -85,8 +98,23 @@ static int real(const char *path, int pages, int backend) {
             stopped = 0;
             CHECK(loyal_storage_read(s, ids[0], dst));
             CHECK(stats->reads == (pages ? 28u : 12u));
-            loyal_storage_close(s);
+            CHECK(!loyal_storage_close_checked(s));
         }
+    }
+    if (backend >= LOYAL_IO_AIO) {
+        struct interruption g = {0};
+        struct loyal_storage *s = loyal_storage_open_checked(path, pages, backend, LOYAL_IO_DIRECT,
+                                                             4, stop_submitted, &g);
+        CHECK(s);
+        g.armed = 1;
+        memset(dst, 0xa5, 4 * size);
+        CHECK(loyal_storage_read_many(s, ids, 4, dst));
+        CHECK(g.calls == 3 && errno == ECANCELED && !loyal_storage_stats(s)->reads);
+        for (size_t j = 0; j < 4 * size; ++j)
+            CHECK(!dst[j]);
+        g.armed = 0;
+        CHECK(loyal_storage_read(s, ids[0], dst));
+        CHECK(!loyal_storage_close_checked(s));
     }
     free(dst);
     free(expected);
@@ -95,6 +123,8 @@ static int real(const char *path, int pages, int backend) {
 
 int main(int argc, char **argv) {
     int stopped = 1;
+    CHECK(!loyal_storage_open(".", LOYAL_IO_AIO, LOYAL_IO_NORMAL, 1));
+    CHECK(errno == EINVAL);
     CHECK(!loyal_storage_open(NULL, LOYAL_IO_POSIX, LOYAL_IO_DIRECT, 1));
     CHECK(!loyal_storage_open(".", LOYAL_IO_POSIX, LOYAL_IO_RANDOM, 3));
     CHECK(!loyal_storage_open(".", LOYAL_IO_POSIX, 55, 1));
@@ -110,10 +140,15 @@ int main(int argc, char **argv) {
         puts("storage admission checks passed");
         return 0;
     }
-    CHECK(argc == 4 && (!strcmp(argv[3], "posix") || !strcmp(argv[3], "uring")));
-    int backend = !strcmp(argv[3], "posix") ? LOYAL_IO_POSIX : LOYAL_IO_URING;
+    CHECK(argc == 4 && (!strcmp(argv[3], "posix") || !strcmp(argv[3], "uring") ||
+                        !strcmp(argv[3], "aio") || !strcmp(argv[3], "aio-overlap")));
+    int backend = !strcmp(argv[3], "aio-overlap") ? LOYAL_IO_AIO_OVERLAP
+                  : !strcmp(argv[3], "aio")       ? LOYAL_IO_AIO
+                  : !strcmp(argv[3], "posix")     ? LOYAL_IO_POSIX
+                                                  : LOYAL_IO_URING;
     CHECK(!real(argv[1], 0, backend));
     CHECK(!real(argv[2], 1, backend));
-    puts("18 real storage configurations passed");
+    puts(backend >= LOYAL_IO_AIO ? "6 real AIO direct configurations passed"
+                                 : "18 real storage configurations passed");
     return 0;
 }

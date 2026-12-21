@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "status": "audited",
+  "kernel_count": 2,
+  "text_bytes": 4288,
+  "text_sha256": "1fe44ada8de627f95cf6988e8ad6762f64014e1b7fdfeffe8cf63080aac456f9",
+  "scratch_kernels": [],
+  "assembly_audit": {
+    "forbidden_instruction_count": 0,
+    "assembly_sha256": "e50819a16874ac3009d1490ef05de62d5b0ad7610b6ad808c8f903307a71a702"
+  },
+  "kernels": [
+    {
+      "name": "loyal_h1024",
+      "entry_offset": 1792,
+      "text_bytes": 1196,
+      "scratch_bytes": 0,
+      "declared_lds_bytes": 8192,
+      "kernarg_size": 24,
+      "rsrc1": 11272519,
+      "rsrc2": 524428,
+      "descriptor_properties": 9
+    },
+    {
+      "name": "loyal_tq1_mv",
+      "entry_offset": 0,
+      "text_bytes": 844,
+      "scratch_bytes": 0,
+      "declared_lds_bytes": 0,
+      "kernarg_size": 28,
+      "rsrc1": 11272326,
+      "rsrc2": 140,
+      "descriptor_properties": 9
+    }
+  ]
+}

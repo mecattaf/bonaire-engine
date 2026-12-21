@@ -1,6 +1,6 @@
 # Loyal on one original PS4
 
-**Pack of Pups cannot reside in the console's RAM.** An unchanged model could run from storage with an expert cache if the machine can service the misses. The measured prompt traffic makes a network-backed deployment unattractive. The separate dense Loyal 27B is the better candidate for a first memory-placement test. Neither model is ready for PS4 inference.
+**Start with the dense Loyal 6GB 27B on one original PS4.** It fits the physical memory estimate with local staging. The model generated text on Strix using the publisher's CPU reference. PS4 inference remains unverified. Pack of Pups exceeds a single machine's RAM and the measured prompt traffic makes a network-backed expert cache unattractive.
 
 ## What fits
 
@@ -16,7 +16,40 @@ The [December Linux trial](operations/live-linux-9b.md) on a CUH-1003A reported 
 
 The [dense header probe](../qualification/evidence/2026-12-21/loyal/dense.json) reads the first 16 MiB of each GGUF. The equal-size pair has identical headers and different published file digests. The 851 tensors include a Q2_K embedding and Q3_K head. The 65-block metadata declares one next-token prediction layer, but there are only 64 trunk layers in the tensor table. No MTP execution is assumed. The 400 listed projections use H1024 with signs **after** the transform. Reusing the Bonsai descriptor would silently reverse that order, so it now rejects this layout.
 
-[Dense capacity arithmetic](../engines/loyal/dense.py) keeps the output head resident, reads input embeddings by row, reserves 64 MiB GTT headroom and uses two whole-projection staging buffers. Estimated physical margins after OS and runtime reserves are 572 MB and 210 MB respectively. Staging is a host RAM to GPU-buffer copy on the same machine. Transfer cost, address-space layout, allocation feasibility and actual runtime support remain unverified. No dense checkpoint was downloaded in full.
+[Dense capacity arithmetic](../engines/loyal/dense.py) keeps the output head resident, reads input embeddings by row, reserves 64 MiB GTT headroom and uses two whole-projection staging buffers. Estimated physical margins after OS and runtime reserves are 572 MB and 210 MB respectively. Staging is a host RAM to GPU-buffer copy on the same machine. Transfer cost, address-space layout, allocation feasibility and actual runtime support remain unverified. The original was subsequently verified in full.
+
+## Original Loyal 6GB on one machine
+
+The priority is the [original Apache-2.0 LoyalAI 27B checkpoint](https://huggingface.co/LoyalAI/loyal-6gb/tree/5a1e0aadca6e25468146e0ef18e1f191102de693). The entire 6,163,839,520-byte GGUF passed SHA-256 verification. The Qwen3.8-derived graph has 64 trunk layers. Keep every layer, the original scale bits and all 248,320 vocabulary entries. The separate CHiPS files have header evidence only. A shared header says nothing about coding quality.
+
+### What executed
+
+* The [publisher's patched llama.cpp CPU path](../references/loyal_dense/README.md) generated text twice per prompt on Strix. Both repeats matched down to the top five logits. It produced `return x * x` correctly and answered `10` for `sum(i*i for i in range(5))`, whose correct result is 30. These short no-thinking greedy cases give reproducible reference outputs. They cannot rank the models. The 16K context was allocated, with 1 GiB of FP16 KV and 149.625 MiB of FP32 recurrent state including convolution.
+* A [static Jaguar CPU build](../references/loyal_dense/jaguar/) of that two-prompt probe passed the instruction audit. Running it on Strix reproduced the emitted token IDs with differences in logits. This is a lab reference only. It has no console admission or thermal controls.
+* [Two gfx704 kernels](../kernels/loyal-dense/README.md) take native TQ1_0 blocks and FP32 inputs. Both canonical and Linux VM binaries passed CLRX round trips. Strix ran a gfx1151 build on a real matrix of each shape with synthetic inputs. Across 57,344 rows the maximum normalized MSE was 1.88e-14 against an FP64 dot-product reference. Rotations agreed bit for bit with the FP32 reference. The 400 projections have 256 candidate shared rotations per token. Confirm identical inputs, grouped value order and sign vectors before reusing a result. Upstream CPU activation rounding differs.
+* The [native C vocabulary test](../references/loyal_dense_io/README.md) compared 2,542,796,800 decoded entries against independent upstream C functions. Every FP32 bit agreed. A synthetic final hidden vector gave the same ordered top ten. The vocabulary matrices skip the transform.
+
+### Memory and transfer cost
+
+The first choice for speed would be to keep all decode weights GPU-addressable. With the 896 MiB VRAM prefix, a file-backed input embedding, the complete 16K buffers, workspace and reserves, this needs **6,165,069,824 bytes of usable GTT** including 64 MiB free. The console reported 3,623,415,808. The [pinned kernel inspection](../qualification/evidence/2026-12-05/native-gtt-policy/source-inspection.json) identifies an initialization-time TTM page limit. A hypothetical 6 GiB usable map clears the arithmetic threshold, leaving 609 MB of modeled physical margin. Whether the hardware and driver can provide that map remains open. No boot or kernel setting changed.
+
+The [host replay](../engines/loyal/dense_replay.py) uses the **recorded map**. It places 586 weights in the simulated GPU range and 264 in a separate host bank. The Q2_K input is read by row at inference. The memory estimate allows 68 MiB for workspace and runtime, two 18,800,640-byte staging slots, 432 MiB for the OS, 64 MiB for host staging and 32 MiB for metadata. It leaves 572 MB of physical margin. The Python replay verifies weight bytes and models other allocations. Its own process footprint and llama.cpp's CPU scratch allocation are separate from the proposed Bonaire runtime.
+
+Each of the 32 K or V buffers can temporarily hold four whole projections at its unused end. Populate those copies once at load for an extra 990,904,320 local bytes. As the context grows, retire each copy before the first conflicting write. The last safe position counts are 1,264, 4,504, 9,904 and 13,144. The host bank remains authoritative. The [five-pass test](../qualification/evidence/2026-12-21/loyal/dense-replay.json) overwrote every newly claimed KV byte and checked the 850 non-embedding weights against their source digests each time.
+
+| Positions in use | Projections served from unused KV | Local staging per sweep | Reduction from full staging |
+|---:|---:|---:|---:|
+| 1,024 | 128 | 1.589 GB | 38.4% |
+| 4,096 | 96 | 1.802 GB | 30.2% |
+| 8,192 | 64 | 2.155 GB | 16.5% |
+| 12,288 | 32 | 2.368 GB | 8.2% |
+| 16,384 | 0 | 2.580 GB | 0% |
+
+A sweep consumes each weight once, as in one decode step. These counts exclude GPU reads, prompt computation and synchronization. Replaying a smaller context after eviction must never reactivate a copy until it is explicitly refilled. Device integration must check the actual K/V strides, alignment, padding and write high-water mark including pending tokens, wait for the last reader's fence, and establish visibility on slot reuse. Disable reuse if these conditions are unavailable.
+
+Remaining work includes integrating the 64-layer attention, recurrence and FFN dispatches with memory admission and fences, checking full-graph logits, and verifying 16K recall with thermal supervision. The prior 4K run stopped at 85 °C on the smaller control. No console was contacted here.
+
+Reproduce the memory pass on Strix with `runtime-test -- python3 -m engines.loyal.dense_replay "$GGUF"`. The GGUF must be the pinned original. All generated weight copies are anonymous and discarded on exit.
 
 ## Pack of Pups measurements
 

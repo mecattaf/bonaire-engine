@@ -1,0 +1,43 @@
+{
+  "model": "LoyalAI/loyal-6gb",
+  "revision": "5a1e0aadca6e25468146e0ef18e1f191102de693",
+  "model_sha256": "fd6c4ab8bad7bd626b70c14fe139818b2501c54ced96130672afc01aed8ec079",
+  "header_sha256": "80b8f38d0ecda0b0f2c61c8d89c2ead5e20789ed6211e0ee2956c9ebe569a8de",
+  "llama_cpp_revision": "50283ac0e2d0eb3ff3b7b12cbf24cb46ffad9abb",
+  "ggml_base_sha256": "772d6e1269d5ff3acc4e4884a134083a4c9f04886ea373618d31f0a55929594d",
+  "candidate_sha256": "1be980d242f0b87615b2639b260d2a26091d9d629ca7b2579961ac9a58676d0f",
+  "source_sha256": "d4e6282f398f65f025117136a0100fe1026c05bd94d7313498fe41c1f3673d33",
+  "platform": "host-cpu",
+  "inference_supported": false,
+  "console_qualified": false,
+  "scope": "GGUF vocabulary weights and one synthetic hidden vector after final norm",
+  "tables": {
+    "token_embd.weight": {
+      "codec": "Q2_K",
+      "rows": 248320,
+      "values": 1271398400,
+      "bit_mismatches": 0
+    },
+    "output.weight": {
+      "codec": "Q3_K",
+      "rows": 248320,
+      "values": 1271398400,
+      "bit_mismatches": 0
+    }
+  },
+  "nmse": 1.7174269722338834e-13,
+  "nmse_limit": 1e-07,
+  "matching_top10": [
+    198283,
+    27815,
+    107357,
+    12775,
+    103690,
+    42015,
+    108058,
+    57177,
+    43596,
+    63923
+  ],
+  "status": "pass"
+}

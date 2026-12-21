@@ -1,5 +1,13 @@
 # Implementation frontier
 
+## 21 December 2026 — single-console Loyal 6GB first
+
+[Dense 27B results](docs/LOYAL.md#original-loyal-6gb-on-one-machine) include
+repeatable CPU generation, native vocabulary decoding, two gfx704 kernels
+and a host memory replay of the exact 6.16 GB GGUF. The Strix lab used
+real weights across every TQ1_0 shape. The full Bonaire graph and console
+measurements are open. Control admission and thermal limits are unchanged.
+
 ## 21 December 2026 — Loyal Pack of Pups
 
 [Cache, routed kernels and short-prompt traces](docs/LOYAL.md) cover the

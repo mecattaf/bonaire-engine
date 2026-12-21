@@ -84,3 +84,11 @@ equations of Hugging Face Transformers qwen4_moe at
 0012fdd57534259b2415c32ae0b7430bdf6bc4ea (Apache-2.0, Copyright 2026
 The Qwen Team and The HuggingFace Inc. team). No Loyal weights or third-party
 Pack of Pups runtime code are distributed with this work. See docs/LOYAL.md for scope.
+
+LoyalAI/loyal-6gb at 5a1e0aadca6e25468146e0ef18e1f191102de693
+(Apache-2.0) provides the original GGUF and explicit-post runtime patch.
+The lab uses ggml-org/llama.cpp 1f1e6cb26a478c772d8d1c1d456f62ecd1a3be6c
+(MIT) and independently checks the vocabulary with upstream 50283ac0
+(MIT). See references/loyal_dense, references/loyal_dense_io and
+kernels/loyal-dense for build, codec and test provenance. No model payloads
+or third-party llama.cpp binaries are included in this source tree.

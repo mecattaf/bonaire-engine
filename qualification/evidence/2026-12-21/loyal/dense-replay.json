@@ -1,0 +1,69 @@
+{
+  "model": "LoyalAI/loyal-6gb",
+  "revision": "5a1e0aadca6e25468146e0ef18e1f191102de693",
+  "sha256": "fd6c4ab8bad7bd626b70c14fe139818b2501c54ced96130672afc01aed8ec079",
+  "verified_bytes": 6163839520,
+  "capacity": {
+    "vram_bytes": 939524096,
+    "gtt_bytes": 3555450880,
+    "host_bank_bytes": 2580111360,
+    "physical_margin_bytes": 571768832,
+    "tile_bytes": 18800640,
+    "kv_bytes": 1073741824,
+    "fp32_state_bytes": 156893184,
+    "staged_projections": 264,
+    "resident_weights": 586,
+    "minimum_usable_gtt_for_no_staging_including_reserve": 6165069824,
+    "physical_margin_if_no_staging": 609370112
+  },
+  "sweeps": [
+    {
+      "live_positions": 1024,
+      "tail_hits": 128,
+      "copies": 136,
+      "staged_bytes_per_sweep": 1589207040,
+      "verified_weights": 850
+    },
+    {
+      "live_positions": 4096,
+      "tail_hits": 96,
+      "copies": 168,
+      "staged_bytes_per_sweep": 1801543680,
+      "verified_weights": 850
+    },
+    {
+      "live_positions": 8192,
+      "tail_hits": 64,
+      "copies": 200,
+      "staged_bytes_per_sweep": 2155438080,
+      "verified_weights": 850
+    },
+    {
+      "live_positions": 12288,
+      "tail_hits": 32,
+      "copies": 232,
+      "staged_bytes_per_sweep": 2367774720,
+      "verified_weights": 850
+    },
+    {
+      "live_positions": 16384,
+      "tail_hits": 0,
+      "copies": 264,
+      "staged_bytes_per_sweep": 2580111360,
+      "verified_weights": 850
+    }
+  ],
+  "transform_groups": 256,
+  "projections": 400,
+  "tail_last_safe_positions": [
+    1264,
+    4504,
+    9904,
+    13144
+  ],
+  "extra_bytes_copied_at_load": 990904320,
+  "input_embedding_file_backed": true,
+  "console_qualified": false,
+  "inference_supported": false,
+  "execution": "host byte replay only"
+}

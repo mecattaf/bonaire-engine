@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "format": "PKRN",
+  "target": "gfx704",
+  "bundle_sha256": "235396d90004079ed475547a093b40fae3c4688f11f40a711fe63f7ae92a9815",
+  "text_sha256": "1fe44ada8de627f95cf6988e8ad6762f64014e1b7fdfeffe8cf63080aac456f9",
+  "text_bytes": 4288,
+  "kernel_count": 2,
+  "compiler": {
+    "version": "clang version 21.1.8",
+    "executable": "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
+    "executable_sha256": "d7ac76f0c6bf05109d918cadd3b8e813ba19463290e3f88c622c6a09dfbbb4c9",
+    "target": "bonaire",
+    "commands": [
+      [
+        "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
+        "-x",
+        "cl",
+        "-cl-std=CL1.2",
+        "-cl-no-stdinc",
+        "-target",
+        "amdgcn-amd-amdhsa",
+        "-mcpu=bonaire",
+        "-nogpulib",
+        "-O3",
+        "-ffast-math",
+        "-Xclang",
+        "-target-feature",
+        "-Xclang",
+        "-flat-for-global",
+        "-Xclang",
+        "-target-feature",
+        "-Xclang",
+        "-enable-ds128",
+        "-save-temps=obj",
+        "-c",
+        "/tmp/bonaire-27b-tq1.qrDpVSbI/kernels/loyal-dense/dense.cl",
+        "-o",
+        "/tmp/bonaire-27b-tq1.qrDpVSbI/native/kernels.o"
+      ]
+    ],
+    "assembly_object_same_pipeline": true
+  },
+  "status": "builds",
+  "evidence_location": "lab",
+  "kernels": [
+    {
+      "name": "loyal_h1024",
+      "entry_offset": 1792,
+      "rsrc1": 11272519,
+      "rsrc2": 524428,
+      "user_sgprs": 6,
+      "kernarg_sgpr": 4,
+      "lds_allocation_bytes": 8192,
+      "scratch_bytes": 0,
+      "kernarg_size": 24,
+      "declared_lds_bytes": 8192,
+      "entry_text_bytes": 1196,
+      "descriptor_sha256": "ee5854c7110c08a4f8fd5c07b4a7eababaf43bffdc37de7462758a87ddcf5e89",
+      "kernarg_schema": [
+        {
+          "offset": 0,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 8,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 16,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        }
+      ],
+      "local_dims": [
+        256,
+        1,
+        1
+      ],
+      "wavefront_size": 64,
+      "sgpr_count": 14,
+      "vgpr_count": 26,
+      "interface": "transform.fwht/loyal-6gb/f32.signed-after-1024",
+      "status": "builds"
+    },
+    {
+      "name": "loyal_tq1_mv",
+      "entry_offset": 0,
+      "rsrc1": 11272326,
+      "rsrc2": 140,
+      "user_sgprs": 6,
+      "kernarg_sgpr": 4,
+      "lds_allocation_bytes": 0,
+      "scratch_bytes": 0,
+      "kernarg_size": 28,
+      "declared_lds_bytes": 0,
+      "entry_text_bytes": 844,
+      "descriptor_sha256": "97f033c596b57b1ff6f542ea81a30deb2d69ad3f43befff5d0d3322ffe72a498",
+      "kernarg_schema": [
+        {
+          "offset": 0,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "u8*",
+          "address_space": "global"
+        },
+        {
+          "offset": 8,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 16,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 24,
+          "size": 4,
+          "value_kind": "by_value",
+          "type_name": "uint",
+          "address_space": null
+        }
+      ],
+      "local_dims": [
+        64,
+        1,
+        1
+      ],
+      "wavefront_size": 64,
+      "sgpr_count": 22,
+      "vgpr_count": 27,
+      "interface": "linear.decode/tq1_0/f32.loyal-6gb",
+      "status": "builds"
+    }
+  ],
+  "audit": {
+    "forbidden_instruction_count": 0,
+    "assembly_sha256": "e50819a16874ac3009d1490ef05de62d5b0ad7610b6ad808c8f903307a71a702"
+  },
+  "source_sha256": "582a80ead6767dc58dd6fcfd8c287b0997f817c2bb5791e4022a9d4f2134ad02",
+  "source_tree": {
+    "dense.cl": "582a80ead6767dc58dd6fcfd8c287b0997f817c2bb5791e4022a9d4f2134ad02"
+  }
+}

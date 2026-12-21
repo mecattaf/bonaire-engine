@@ -21,6 +21,10 @@ FLAGS = ['-x', 'cl', '-cl-std=CL1.2', '-cl-no-stdinc', '-target',
 
 
 def interface_for(name):
+    if name == "loyal_tq1_mv":
+        return "linear.decode/tq1_0/f32.loyal-6gb"
+    if name == "loyal_h1024":
+        return "transform.fwht/loyal-6gb/f32.signed-after-1024"
     if name == "loyal_silu_fwht":
         return "activation.silu-mul-fwht/loyal-v2/f32.signed-after-512"
     if name == "loyal_silu_up":

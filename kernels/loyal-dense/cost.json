@@ -1,0 +1,33 @@
+{
+  "kind": "static-whole-function-counts",
+  "note": "Not weighted by loop trip counts.",
+  "kernels": {
+    "loyal_tq1_mv": {
+      "VALU": 110,
+      "SALU": 38,
+      "SMEM": 3,
+      "VMEM": 13,
+      "LDS": 5
+    },
+    "__clang_ocl_kern_imp_loyal_tq1_mv": {
+      "SALU": 36,
+      "VALU": 107,
+      "VMEM": 13,
+      "LDS": 5
+    },
+    "loyal_h1024": {
+      "SMEM": 2,
+      "SALU": 49,
+      "VALU": 114,
+      "VMEM": 12,
+      "LDS": 32
+    },
+    "__clang_ocl_kern_imp_loyal_h1024": {
+      "SALU": 49,
+      "VALU": 132,
+      "VMEM": 12,
+      "SMEM": 1,
+      "LDS": 35
+    }
+  }
+}

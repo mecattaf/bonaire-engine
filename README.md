@@ -10,6 +10,10 @@ Orbis. The [extension catalogue](docs/EXTENSIONS.md) follows Gufo's pinned
 source, component and contribution contracts while retaining Bonaire's own
 constrained runtime. Gufo and FastFlowLM are references, not required hosts.
 
+[Loyal 6GB on one original PS4](docs/LOYAL.md#original-loyal-6gb-on-one-machine)
+is the priority. Strix ran the original 27B CPU reference and verified
+the dense kernel samples and weight placement.
+
 [Loyal Pack of Pups](docs/LOYAL.md) has a verified expert cache, six offline
 gfx704 kernels and two CPU routing traces. PS4 execution remains open.
 

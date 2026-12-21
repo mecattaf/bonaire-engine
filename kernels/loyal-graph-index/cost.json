@@ -1,0 +1,43 @@
+{
+  "kind": "static-whole-function-counts",
+  "note": "Not weighted by loop trip counts.",
+  "kernels": {
+    "loyal_index_score": {
+      "SMEM": 2,
+      "SALU": 37,
+      "VALU": 41,
+      "VMEM": 4,
+      "LDS": 5
+    },
+    "__clang_ocl_kern_imp_loyal_index_score": {
+      "SALU": 19,
+      "VALU": 60,
+      "VMEM": 4,
+      "LDS": 5
+    },
+    "loyal_attn_part": {
+      "SMEM": 2,
+      "VALU": 68,
+      "SALU": 59,
+      "VMEM": 5,
+      "LDS": 10
+    },
+    "__clang_ocl_kern_imp_loyal_attn_part": {
+      "SALU": 44,
+      "VALU": 97,
+      "VMEM": 5,
+      "LDS": 10
+    },
+    "loyal_attn_merge": {
+      "SMEM": 6,
+      "SALU": 50,
+      "VALU": 51,
+      "VMEM": 9
+    },
+    "__clang_ocl_kern_imp_loyal_attn_merge": {
+      "SALU": 53,
+      "VALU": 70,
+      "VMEM": 12
+    }
+  }
+}

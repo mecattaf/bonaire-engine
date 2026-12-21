@@ -16,6 +16,9 @@ from audit_bundle import inspect_disassembly
 from pkrn import Bundle
 
 SOURCES = {
+    '75dd4fa46d4ad6e85475f3aa0b98a39ef5fe7cbd7192c2d28026a81afcbd3992': ('loyal-graph-index', 11),
+    'be4ed494c19ea9d8a97dc08ed7d903baf71bf50cb4664498e068edac23729ccc': ('loyal-graph-state', 55),
+    'd584b8b19fb1fc66faaf70ce52091c7a0fddb58d12c603b6db38fc7215d02e3c': ('loyal-graph', 14),
     '207d3e689cb4832dbd911207037edf385b88f205288f616b61f185a8a6e6d2d8': ('loyal-router', 6),
     '1224184df3c61ef22419b5cc720902a6327a2d7616e3e3c8d78bd020b7072db6': ('loyal-head', 6),
     '235396d90004079ed475547a093b40fae3c4688f11f40a711fe63f7ae92a9815': ('loyal-dense', 6),

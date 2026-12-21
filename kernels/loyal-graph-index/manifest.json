@@ -1,0 +1,232 @@
+{
+  "schema_version": 1,
+  "format": "PKRN",
+  "target": "gfx704",
+  "bundle_sha256": "75dd4fa46d4ad6e85475f3aa0b98a39ef5fe7cbd7192c2d28026a81afcbd3992",
+  "text_sha256": "85e8b8377f7a2744ef1175194dba4aa5f411e9421279d87f6f8953cbc8e33aac",
+  "text_bytes": 3784,
+  "kernel_count": 3,
+  "compiler": {
+    "version": "clang version 21.1.8",
+    "executable": "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
+    "executable_sha256": "d7ac76f0c6bf05109d918cadd3b8e813ba19463290e3f88c622c6a09dfbbb4c9",
+    "target": "bonaire",
+    "commands": [
+      [
+        "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
+        "-x",
+        "cl",
+        "-cl-std=CL1.2",
+        "-cl-no-stdinc",
+        "-target",
+        "amdgcn-amd-amdhsa",
+        "-mcpu=bonaire",
+        "-nogpulib",
+        "-O3",
+        "-ffast-math",
+        "-Xclang",
+        "-target-feature",
+        "-Xclang",
+        "-flat-for-global",
+        "-Xclang",
+        "-target-feature",
+        "-Xclang",
+        "-enable-ds128",
+        "-save-temps=obj",
+        "-c",
+        "/tmp/pups-engine.aEPJ4JdG/kernels/loyal-graph-index/index.cl",
+        "-o",
+        "/tmp/pups-engine.aEPJ4JdG/graph/loyal-graph-index/native/kernels.o"
+      ]
+    ],
+    "assembly_object_same_pipeline": true
+  },
+  "status": "builds",
+  "evidence_location": "lab",
+  "kernels": [
+    {
+      "name": "loyal_attn_merge",
+      "entry_offset": 2560,
+      "rsrc1": 11272323,
+      "rsrc2": 140,
+      "user_sgprs": 6,
+      "kernarg_sgpr": 4,
+      "lds_allocation_bytes": 0,
+      "scratch_bytes": 0,
+      "kernarg_size": 28,
+      "declared_lds_bytes": 0,
+      "entry_text_bytes": 560,
+      "descriptor_sha256": "38990685078ebe031e54020ea145a796b6759e8030ba366c58bc765f2aa982ed",
+      "kernarg_schema": [
+        {
+          "offset": 0,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "f4*",
+          "address_space": "global"
+        },
+        {
+          "offset": 8,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 16,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 24,
+          "size": 4,
+          "value_kind": "by_value",
+          "type_name": "uint",
+          "address_space": null
+        }
+      ],
+      "local_dims": [
+        64,
+        1,
+        1
+      ],
+      "wavefront_size": 64,
+      "sgpr_count": 22,
+      "vgpr_count": 13,
+      "interface": "graph.decode/loyal-v2/attn_merge",
+      "status": "builds"
+    },
+    {
+      "name": "loyal_attn_part",
+      "entry_offset": 1024,
+      "rsrc1": 11272387,
+      "rsrc2": 140,
+      "user_sgprs": 6,
+      "kernarg_sgpr": 4,
+      "lds_allocation_bytes": 0,
+      "scratch_bytes": 0,
+      "kernarg_size": 36,
+      "declared_lds_bytes": 0,
+      "entry_text_bytes": 688,
+      "descriptor_sha256": "f53c1eff56343419def8109dc305733bba13c08dca98d5f2e3534eb7e686ddba",
+      "kernarg_schema": [
+        {
+          "offset": 0,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 8,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "h4*",
+          "address_space": "global"
+        },
+        {
+          "offset": 16,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "u16*",
+          "address_space": "global"
+        },
+        {
+          "offset": 24,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "f4*",
+          "address_space": "global"
+        },
+        {
+          "offset": 32,
+          "size": 4,
+          "value_kind": "by_value",
+          "type_name": "uint",
+          "address_space": null
+        }
+      ],
+      "local_dims": [
+        64,
+        1,
+        1
+      ],
+      "wavefront_size": 64,
+      "sgpr_count": 26,
+      "vgpr_count": 14,
+      "interface": "graph.decode/loyal-v2/attn_part",
+      "status": "builds"
+    },
+    {
+      "name": "loyal_index_score",
+      "entry_offset": 0,
+      "rsrc1": 11272322,
+      "rsrc2": 140,
+      "user_sgprs": 6,
+      "kernarg_sgpr": 4,
+      "lds_allocation_bytes": 0,
+      "scratch_bytes": 0,
+      "kernarg_size": 36,
+      "declared_lds_bytes": 0,
+      "entry_text_bytes": 428,
+      "descriptor_sha256": "9dc8ef8bb262c46f5d44b03c2a46a0c0e6374844b6c878baab2dff95964de6ab",
+      "kernarg_schema": [
+        {
+          "offset": 0,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "f4*",
+          "address_space": "global"
+        },
+        {
+          "offset": 8,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "h4*",
+          "address_space": "global"
+        },
+        {
+          "offset": 16,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "u16*",
+          "address_space": "global"
+        },
+        {
+          "offset": 24,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 32,
+          "size": 4,
+          "value_kind": "by_value",
+          "type_name": "uint",
+          "address_space": null
+        }
+      ],
+      "local_dims": [
+        64,
+        1,
+        1
+      ],
+      "wavefront_size": 64,
+      "sgpr_count": 19,
+      "vgpr_count": 9,
+      "interface": "graph.decode/loyal-v2/index_score",
+      "status": "builds"
+    }
+  ],
+  "audit": {
+    "forbidden_instruction_count": 0,
+    "assembly_sha256": "79cdff8bb02f88971c18b530a846084ddc891031199e4a68381a142fa30e60bd"
+  },
+  "source_sha256": "6b212b3d1298fae0f579144a7d5f1ed1b80063972fe9de0da62928da1e134bd0",
+  "source_tree": {
+    "index.cl": "6b212b3d1298fae0f579144a7d5f1ed1b80063972fe9de0da62928da1e134bd0"
+  }
+}

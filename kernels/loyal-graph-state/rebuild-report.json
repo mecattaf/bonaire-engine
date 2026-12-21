@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "status": "audited",
+  "kernel_count": 16,
+  "text_bytes": 18672,
+  "text_sha256": "a0dbf93157669a28b17b31c64dcd68985a00747a094143e1c2aca8f6ca24b1a3",
+  "scratch_kernels": [],
+  "assembly_audit": {
+    "forbidden_instruction_count": 0,
+    "assembly_sha256": "6aecbd1c84462f6ce98c9585e38bdf83510fb9ee2c587a7531aeca9a076655a9"
+  },
+  "kernels": [
+    {
+      "name": "loyal_attention_mix",
+      "entry_offset": 13568,
+      "text_bytes": 376,
+      "scratch_bytes": 0,
+      "declared_lds_bytes": 0,
+      "kernarg_size": 36,
+      "rsrc1": 11272321,
+      "rsrc2": 140,
+      "descriptor_properties": 9
+    },
+    {
+      "name": "loyal_attention_score",
+      "entry_offset": 12544,
+      "text_bytes": 396,
+      "scratch_bytes": 0,
+      "declared_lds_bytes": 0,
+      "kernarg_size": 28,
+      "rsrc1": 11272258,
+      "rsrc2": 140,
+      "descriptor_properties": 9
+    },
+    {
+      "name": "loyal_conv",
+      "entry_offset": 5376,
+      "text_bytes": 372,
+      "scratch_bytes": 0,
+      "declared_lds_bytes": 0,
+      "kernarg_size": 28,
+      "rsrc1": 11272258,
+      "rsrc2": 140,
+      "descriptor_properties": 9
+    },
+    {
+      "name": "loyal_delta_out",
+      "entry_offset": 8704,
+      "text_bytes": 364,
+      "scratch_bytes": 0,
+      "declared_lds_bytes": 0,
+      "kernarg_size": 24,
+      "rsrc1": 11272259,
+      "rsrc2": 140,
+      "descriptor_properties": 9
+    },
+    {
+      "name": "loyal_delta_params",
+      "entry_offset": 6400,
+      "text_bytes": 608,
+      "scratch_bytes": 0,
+      "declared_lds_bytes": 0,
+      "kernarg_size": 48,
+      "rsrc1": 11272322,
+      "rsrc2": 140,
+      "descriptor_properties": 9
+    },
+    {
+      "name": "loyal_delta_step",
+      "entry_offset": 7680,
+      "text_bytes": 436,
+      "scratch_bytes": 0,
+      "declared_lds_bytes": 0,
+      "kernarg_size": 32,
+      "rsrc1": 11272322,
+      "rsrc2": 140,
+      "descriptor_properties": 9
+    },
+    {
+      "name": "loyal_hc_blend",
+      "entry_offset": 2304,
+      "text_bytes": 428,
+      "scratch_bytes": 0,
+      "declared_lds_bytes": 0,
+      "kernarg_size": 24,
+      "rsrc1": 11272321,
+      "rsrc2": 140,
+      "descriptor_properties": 9
+    },
+    {
+      "name": "loyal_hc_norm",
+      "entry_offset": 0,
+      "text_bytes": 888,
+      "scratch_bytes": 0,
+      "declared_lds_bytes": 0,
+      "kernarg_size": 24,
+      "rsrc1": 11272386,
+      "rsrc2": 140,
+      "descriptor_properties": 9
+    },
+    {
+      "name": "loyal_hc_silu",
+      "entry_offset": 2048,
+      "text_bytes": 84,
+      "scratch_bytes": 0,
+      "declared_lds_bytes": 0,
+      "kernarg_size": 8,
+      "rsrc1": 11272192,
+      "rsrc2": 140,
+      "descriptor_properties": 9
+    },
+    {
+      "name": "loyal_mlp_add",
+      "entry_offset": 4352,
+      "text_bytes": 400,
+      "scratch_bytes": 0,
+      "declared_lds_bytes": 0,
+      "kernarg_size": 40,
+      "rsrc1": 11272323,
+      "rsrc2": 140,
+      "descriptor_properties": 9
+    },
+    {
+      "name": "loyal_ple_add",
+      "entry_offset": 18432,
+      "text_bytes": 108,
+      "scratch_bytes": 0,
+      "declared_lds_bytes": 0,
+      "kernarg_size": 24,
+      "rsrc1": 11272257,
+      "rsrc2": 140,
+      "descriptor_properties": 9
+    },
+    {
+      "name": "loyal_ple_gate",
+      "entry_offset": 16384,
+      "text_bytes": 932,
+      "scratch_bytes": 0,
+      "declared_lds_bytes": 0,
+      "kernarg_size": 32,
+      "rsrc1": 11272386,
+      "rsrc2": 140,
+      "descriptor_properties": 9
+    },
+    {
+      "name": "loyal_ple_row",
+      "entry_offset": 14592,
+      "text_bytes": 884,
+      "scratch_bytes": 0,
+      "declared_lds_bytes": 0,
+      "kernarg_size": 16,
+      "rsrc1": 11272321,
+      "rsrc2": 140,
+      "descriptor_properties": 9
+    },
+    {
+      "name": "loyal_prepare_qkv",
+      "entry_offset": 9472,
+      "text_bytes": 1472,
+      "scratch_bytes": 0,
+      "declared_lds_bytes": 0,
+      "kernarg_size": 76,
+      "rsrc1": 11272514,
+      "rsrc2": 140,
+      "descriptor_properties": 9
+    },
+    {
+      "name": "loyal_residual",
+      "entry_offset": 3328,
+      "text_bytes": 152,
+      "scratch_bytes": 0,
+      "declared_lds_bytes": 0,
+      "kernarg_size": 24,
+      "rsrc1": 11272257,
+      "rsrc2": 140,
+      "descriptor_properties": 9
+    },
+    {
+      "name": "loyal_shared_mul",
+      "entry_offset": 3840,
+      "text_bytes": 120,
+      "scratch_bytes": 0,
+      "declared_lds_bytes": 0,
+      "kernarg_size": 24,
+      "rsrc1": 11272257,
+      "rsrc2": 140,
+      "descriptor_properties": 9
+    }
+  ]
+}

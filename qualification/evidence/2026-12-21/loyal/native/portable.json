@@ -1,0 +1,54 @@
+{
+  "revision": "0fd0bfd5114e9bb85a1423a2908c6eac22ccdc66",
+  "verified": 149,
+  "device": "AMD Radeon 8060S Graphics",
+  "steps": 58,
+  "generated": [
+    292,
+    271,
+    727,
+    1822
+  ],
+  "ordered_expert_ids": 18556,
+  "expert_sets": 2320,
+  "top1": 58,
+  "ordered_top5": 58,
+  "max_relative_l2": 5.603380122920498e-05,
+  "logits_compared": 14402560,
+  "calls": 82128,
+  "waits": 2378,
+  "expert_bytes": 2530796800,
+  "engram_bytes": 2031616,
+  "modules": {
+    "loyal-graph": {
+      "source": "e8d92f0440014fb8d20d39f59347358f0f9c823f31f1ae46d0d629ff46ffe2f6",
+      "module": "8ee118048a2774b93d9d9aac7f249fde96495af81a8d9db3437135caaa89ce67"
+    },
+    "loyal-graph-state": {
+      "source": "a8b46ab89c160f7cde0f60b6e7ee25ac84e1267bacf89127a8b72888b9f1b2cf",
+      "module": "dcc36d4cb1613160ddc3a9183008b7764cbbfcfa4ce5b3c5601340c516323cb3"
+    },
+    "loyal-router": {
+      "source": "c15a077b1daf9273f53ca2dccdac769eccfb531485f1e1ad2cbebd265920552d",
+      "module": "b96b41bd1af8cf0665caf0b6a130de2dea7d9e0e0bb577e8a806dfe1dbcc3cb8"
+    },
+    "loyal": {
+      "source": "06fe5870e4ef4be9f8c414bb928c3beea8213f18b14ddde0bda77f95444cc96f",
+      "module": "754496bb652529a599cbc1e6df8528961605650b0979018c9bca83d20edfe83e"
+    },
+    "loyal-fused": {
+      "source": "b9c9d238cfb8bcc5f63352cb566efeef2383238ef2b86526fc205a7b09608f3b",
+      "module": "962c701c503d5f3dbd594021ade0023d1fd4a7ce45d636874eb274b68d022f7d"
+    },
+    "loyal-activation": {
+      "source": "bf732b912b3ff75e106cdb18d013579f67e93b4b541a492b10cfee0f88d9ba16",
+      "module": "045b40f31dedf912ea26a2371b0a9ada3f87fb2ace26a47e6e34c96dd97bbf5a"
+    },
+    "loyal-graph-index": {
+      "source": "6b212b3d1298fae0f579144a7d5f1ed1b80063972fe9de0da62928da1e134bd0",
+      "module": "1429a7c0fa5f569f8e02af9fa2dfdc989075fc9b22ae999c78093e8a09d87ead"
+    }
+  },
+  "console_qualified": false,
+  "scope": "BNE portable schedule vs independent HIP graph, same gfx1151 kernels. No PM4 or gfx704 execution."
+}

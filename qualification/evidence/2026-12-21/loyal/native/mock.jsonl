@@ -1,0 +1,12 @@
+{"position":0,"head":1,"calls":1416,"routes":40,"index_fences":0,"mock_submissions":41,"gtt_bytes":3512209408,"vram_bytes":939524096,"gpu_execution":false,"console_qualified":false}
+{"position":1,"head":0,"calls":1410,"routes":40,"index_fences":0,"mock_submissions":41,"gtt_bytes":3512209408,"vram_bytes":939524096,"gpu_execution":false,"console_qualified":false}
+{"position":3,"head":1,"calls":1416,"routes":40,"index_fences":0,"mock_submissions":41,"gtt_bytes":3512209408,"vram_bytes":939524096,"gpu_execution":false,"console_qualified":false}
+{"position":2047,"head":1,"calls":1416,"routes":40,"index_fences":0,"mock_submissions":41,"gtt_bytes":3512209408,"vram_bytes":939524096,"gpu_execution":false,"console_qualified":false}
+{"position":2048,"head":1,"calls":1416,"routes":40,"index_fences":0,"mock_submissions":41,"gtt_bytes":3512209408,"vram_bytes":939524096,"gpu_execution":false,"console_qualified":false}
+{"position":2049,"head":1,"calls":1416,"routes":40,"index_fences":0,"mock_submissions":41,"gtt_bytes":3512209408,"vram_bytes":939524096,"gpu_execution":false,"console_qualified":false}
+{"position":2050,"head":1,"calls":1416,"routes":40,"index_fences":0,"mock_submissions":41,"gtt_bytes":3512209408,"vram_bytes":939524096,"gpu_execution":false,"console_qualified":false}
+{"position":2051,"head":1,"calls":1416,"routes":40,"index_fences":10,"mock_submissions":51,"gtt_bytes":3512209408,"vram_bytes":939524096,"gpu_execution":false,"console_qualified":false}
+{"position":2052,"head":1,"calls":1416,"routes":40,"index_fences":10,"mock_submissions":51,"gtt_bytes":3512209408,"vram_bytes":939524096,"gpu_execution":false,"console_qualified":false}
+{"position":2053,"head":1,"calls":1416,"routes":40,"index_fences":10,"mock_submissions":51,"gtt_bytes":3512209408,"vram_bytes":939524096,"gpu_execution":false,"console_qualified":false}
+{"position":2054,"head":1,"calls":1416,"routes":40,"index_fences":10,"mock_submissions":51,"gtt_bytes":3512209408,"vram_bytes":939524096,"gpu_execution":false,"console_qualified":false}
+{"position":16383,"head":1,"calls":1416,"routes":40,"index_fences":10,"mock_submissions":51,"gtt_bytes":3512209408,"vram_bytes":939524096,"gpu_execution":false,"console_qualified":false}

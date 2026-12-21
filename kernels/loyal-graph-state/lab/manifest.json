@@ -1,0 +1,731 @@
+{
+  "schema_version": 1,
+  "target": "gfx1151",
+  "wavefront_size": 64,
+  "purpose": "same-source correctness only",
+  "source_sha256": "a8b46ab89c160f7cde0f60b6e7ee25ac84e1267bacf89127a8b72888b9f1b2cf",
+  "feature_defines": [],
+  "module_sha256": "dcc36d4cb1613160ddc3a9183008b7764cbbfcfa4ce5b3c5601340c516323cb3",
+  "compiler": {
+    "version": "clang version 21.1.8",
+    "executable": "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
+    "sha256": "d7ac76f0c6bf05109d918cadd3b8e813ba19463290e3f88c622c6a09dfbbb4c9"
+  },
+  "linker": {
+    "executable": "/nix/store/9pgmi9qi71x3wjj3j2lhdv2dcwrkvizd-lld-22.0.0-rocm/bin/ld.lld",
+    "sha256": "17c5354475e8ef689ea348a9148208bb8e1fd0c62ae8955bff1d7b20b29d0611",
+    "version": "LLD 22.0.0 (https://github.com/ROCm/llvm-project rocm-7.2.3) (compatible with GNU linkers)"
+  },
+  "commands": [
+    [
+      "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
+      "-x",
+      "cl",
+      "-cl-std=CL1.2",
+      "-cl-no-stdinc",
+      "-target",
+      "amdgcn-amd-amdhsa",
+      "-mcpu=gfx1151",
+      "-nogpulib",
+      "-O3",
+      "-ffast-math",
+      "-mwavefrontsize64",
+      "-S",
+      "/tmp/pups-engine.aEPJ4JdG/kernels/loyal-graph-state/state.cl",
+      "-o",
+      "/tmp/pups-engine.aEPJ4JdG/graph/loyal-graph-state/kernels.s"
+    ],
+    [
+      "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
+      "-x",
+      "cl",
+      "-cl-std=CL1.2",
+      "-cl-no-stdinc",
+      "-target",
+      "amdgcn-amd-amdhsa",
+      "-mcpu=gfx1151",
+      "-nogpulib",
+      "-O3",
+      "-ffast-math",
+      "-mwavefrontsize64",
+      "-c",
+      "/tmp/pups-engine.aEPJ4JdG/kernels/loyal-graph-state/state.cl",
+      "-o",
+      "/tmp/pups-engine.aEPJ4JdG/graph/loyal-graph-state/kernels.o"
+    ],
+    [
+      "/nix/store/9pgmi9qi71x3wjj3j2lhdv2dcwrkvizd-lld-22.0.0-rocm/bin/ld.lld",
+      "-shared",
+      "/tmp/pups-engine.aEPJ4JdG/graph/loyal-graph-state/kernels.o",
+      "-o",
+      "/tmp/pups-engine.aEPJ4JdG/graph/loyal-graph-state/kernels.hsaco"
+    ]
+  ],
+  "kernels": {
+    "loyal_hc_norm": {
+      "kernarg_schema": [
+        {
+          "offset": 0,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 8,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "u16*",
+          "address_space": "global"
+        },
+        {
+          "offset": 16,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        }
+      ],
+      "local_dims": [
+        64,
+        1,
+        1
+      ],
+      "wavefront_size": 64,
+      "sgpr_count": 22,
+      "vgpr_count": 10,
+      "kernarg_size": 24,
+      "scratch_bytes": 0
+    },
+    "loyal_hc_silu": {
+      "kernarg_schema": [
+        {
+          "offset": 0,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        }
+      ],
+      "local_dims": [
+        256,
+        1,
+        1
+      ],
+      "wavefront_size": 64,
+      "sgpr_count": 4,
+      "vgpr_count": 4,
+      "kernarg_size": 8,
+      "scratch_bytes": 0
+    },
+    "loyal_hc_blend": {
+      "kernarg_schema": [
+        {
+          "offset": 0,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 8,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 16,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        }
+      ],
+      "local_dims": [
+        256,
+        1,
+        1
+      ],
+      "wavefront_size": 64,
+      "sgpr_count": 16,
+      "vgpr_count": 10,
+      "kernarg_size": 24,
+      "scratch_bytes": 0
+    },
+    "loyal_residual": {
+      "kernarg_schema": [
+        {
+          "offset": 0,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 8,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 16,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        }
+      ],
+      "local_dims": [
+        256,
+        1,
+        1
+      ],
+      "wavefront_size": 64,
+      "sgpr_count": 12,
+      "vgpr_count": 6,
+      "kernarg_size": 24,
+      "scratch_bytes": 0
+    },
+    "loyal_shared_mul": {
+      "kernarg_schema": [
+        {
+          "offset": 0,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 8,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 16,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        }
+      ],
+      "local_dims": [
+        256,
+        1,
+        1
+      ],
+      "wavefront_size": 64,
+      "sgpr_count": 10,
+      "vgpr_count": 6,
+      "kernarg_size": 24,
+      "scratch_bytes": 0
+    },
+    "loyal_mlp_add": {
+      "kernarg_schema": [
+        {
+          "offset": 0,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 8,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 16,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 24,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 32,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        }
+      ],
+      "local_dims": [
+        256,
+        1,
+        1
+      ],
+      "wavefront_size": 64,
+      "sgpr_count": 14,
+      "vgpr_count": 15,
+      "kernarg_size": 40,
+      "scratch_bytes": 0
+    },
+    "loyal_conv": {
+      "kernarg_schema": [
+        {
+          "offset": 0,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 8,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "u16*",
+          "address_space": "global"
+        },
+        {
+          "offset": 16,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 24,
+          "size": 4,
+          "value_kind": "by_value",
+          "type_name": "uint",
+          "address_space": null
+        }
+      ],
+      "local_dims": [
+        256,
+        1,
+        1
+      ],
+      "wavefront_size": 64,
+      "sgpr_count": 12,
+      "vgpr_count": 12,
+      "kernarg_size": 28,
+      "scratch_bytes": 0
+    },
+    "loyal_delta_params": {
+      "kernarg_schema": [
+        {
+          "offset": 0,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "f2*",
+          "address_space": "global"
+        },
+        {
+          "offset": 8,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 16,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 24,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "u16*",
+          "address_space": "global"
+        },
+        {
+          "offset": 32,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "u16*",
+          "address_space": "global"
+        },
+        {
+          "offset": 40,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "f2*",
+          "address_space": "global"
+        }
+      ],
+      "local_dims": [
+        64,
+        1,
+        1
+      ],
+      "wavefront_size": 64,
+      "sgpr_count": 18,
+      "vgpr_count": 13,
+      "kernarg_size": 48,
+      "scratch_bytes": 0
+    },
+    "loyal_delta_step": {
+      "kernarg_schema": [
+        {
+          "offset": 0,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 8,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "f2*",
+          "address_space": "global"
+        },
+        {
+          "offset": 16,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "f2*",
+          "address_space": "global"
+        },
+        {
+          "offset": 24,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        }
+      ],
+      "local_dims": [
+        64,
+        1,
+        1
+      ],
+      "wavefront_size": 64,
+      "sgpr_count": 14,
+      "vgpr_count": 12,
+      "kernarg_size": 32,
+      "scratch_bytes": 0
+    },
+    "loyal_delta_out": {
+      "kernarg_schema": [
+        {
+          "offset": 0,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 8,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 16,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "u16*",
+          "address_space": "global"
+        }
+      ],
+      "local_dims": [
+        64,
+        1,
+        1
+      ],
+      "wavefront_size": 64,
+      "sgpr_count": 10,
+      "vgpr_count": 14,
+      "kernarg_size": 24,
+      "scratch_bytes": 0
+    },
+    "loyal_prepare_qkv": {
+      "kernarg_schema": [
+        {
+          "offset": 0,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 8,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 16,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 24,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "u16*",
+          "address_space": "global"
+        },
+        {
+          "offset": 32,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "u16*",
+          "address_space": "global"
+        },
+        {
+          "offset": 40,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 48,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 56,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "_Float16*",
+          "address_space": "global"
+        },
+        {
+          "offset": 64,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "_Float16*",
+          "address_space": "global"
+        },
+        {
+          "offset": 72,
+          "size": 4,
+          "value_kind": "by_value",
+          "type_name": "uint",
+          "address_space": null
+        }
+      ],
+      "local_dims": [
+        64,
+        1,
+        1
+      ],
+      "wavefront_size": 64,
+      "sgpr_count": 30,
+      "vgpr_count": 13,
+      "kernarg_size": 76,
+      "scratch_bytes": 0
+    },
+    "loyal_attention_score": {
+      "kernarg_schema": [
+        {
+          "offset": 0,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "f4*",
+          "address_space": "global"
+        },
+        {
+          "offset": 8,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "h4*",
+          "address_space": "global"
+        },
+        {
+          "offset": 16,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 24,
+          "size": 4,
+          "value_kind": "by_value",
+          "type_name": "uint",
+          "address_space": null
+        }
+      ],
+      "local_dims": [
+        64,
+        1,
+        1
+      ],
+      "wavefront_size": 64,
+      "sgpr_count": 12,
+      "vgpr_count": 9,
+      "kernarg_size": 28,
+      "scratch_bytes": 0
+    },
+    "loyal_attention_mix": {
+      "kernarg_schema": [
+        {
+          "offset": 0,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 8,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "_Float16*",
+          "address_space": "global"
+        },
+        {
+          "offset": 16,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 24,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 32,
+          "size": 4,
+          "value_kind": "by_value",
+          "type_name": "uint",
+          "address_space": null
+        }
+      ],
+      "local_dims": [
+        256,
+        1,
+        1
+      ],
+      "wavefront_size": 64,
+      "sgpr_count": 17,
+      "vgpr_count": 9,
+      "kernarg_size": 36,
+      "scratch_bytes": 0
+    },
+    "loyal_ple_row": {
+      "kernarg_schema": [
+        {
+          "offset": 0,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "u8*",
+          "address_space": "global"
+        },
+        {
+          "offset": 8,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        }
+      ],
+      "local_dims": [
+        64,
+        1,
+        1
+      ],
+      "wavefront_size": 64,
+      "sgpr_count": 18,
+      "vgpr_count": 6,
+      "kernarg_size": 16,
+      "scratch_bytes": 0
+    },
+    "loyal_ple_gate": {
+      "kernarg_schema": [
+        {
+          "offset": 0,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 8,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 16,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 24,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        }
+      ],
+      "local_dims": [
+        64,
+        1,
+        1
+      ],
+      "wavefront_size": 64,
+      "sgpr_count": 24,
+      "vgpr_count": 9,
+      "kernarg_size": 32,
+      "scratch_bytes": 0
+    },
+    "loyal_ple_add": {
+      "kernarg_schema": [
+        {
+          "offset": 0,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 8,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 16,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        }
+      ],
+      "local_dims": [
+        256,
+        1,
+        1
+      ],
+      "wavefront_size": 64,
+      "sgpr_count": 10,
+      "vgpr_count": 6,
+      "kernarg_size": 24,
+      "scratch_bytes": 0
+    }
+  }
+}

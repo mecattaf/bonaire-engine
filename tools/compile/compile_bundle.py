@@ -21,6 +21,20 @@ FLAGS = ['-x', 'cl', '-cl-std=CL1.2', '-cl-no-stdinc', '-target',
 
 
 def interface_for(name):
+    if name in {
+        'loyal_index_score', 'loyal_attn_part', 'loyal_attn_merge',
+        'loyal_hc_norm', 'loyal_hc_silu', 'loyal_hc_blend', 'loyal_residual',
+        'loyal_shared_mul', 'loyal_mlp_add', 'loyal_conv', 'loyal_delta_params',
+        'loyal_delta_step', 'loyal_delta_out', 'loyal_prepare_qkv', 'loyal_attention_score',
+        'loyal_attention_mix', 'loyal_ple_row', 'loyal_ple_gate', 'loyal_ple_add',
+    }:
+        return 'graph.decode/loyal-v2/' + name.removeprefix('loyal_')
+    if name == "loyal_u8_mv":
+        return "linear.decode/loyal-v2/f32.u8-f16-bf16"
+    if name == "loyal_bf16_mv":
+        return "linear.decode/loyal-v2/f32.bf16"
+    if name == "loyal_embed":
+        return "embedding.gather/loyal-v2/f32.u8-f16-bf16"
     if name == "loyal_router":
         return "moe.router/loyal-v2/f32.top8"
     if name == "loyal_q3k_head":

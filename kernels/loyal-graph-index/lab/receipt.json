@@ -1,0 +1,106 @@
+{
+  "device": "AMD Radeon 8060S Graphics",
+  "cases": [
+    {
+      "count": 1,
+      "selected": 1,
+      "nmse": 2.4609084504535385e-15,
+      "max_abs": 2.388022708466053e-07
+    },
+    {
+      "count": 4,
+      "selected": 4,
+      "nmse": 8.139097231281384e-15,
+      "max_abs": 2.4586609004284554e-07
+    },
+    {
+      "count": 63,
+      "selected": 63,
+      "nmse": 3.40150487489468e-14,
+      "max_abs": 2.0286834934157838e-07
+    },
+    {
+      "count": 64,
+      "selected": 64,
+      "nmse": 3.085399264324705e-14,
+      "max_abs": 1.0189295540641297e-07
+    },
+    {
+      "count": 65,
+      "selected": 65,
+      "nmse": 3.126342517757229e-14,
+      "max_abs": 1.4952185956040864e-07
+    },
+    {
+      "count": 512,
+      "selected": 512,
+      "nmse": 3.791732820142258e-14,
+      "max_abs": 4.2326967236716584e-08
+    },
+    {
+      "count": 2048,
+      "selected": 2048,
+      "nmse": 5.228683761481397e-14,
+      "max_abs": 2.715011084009067e-08
+    },
+    {
+      "count": 2049,
+      "selected": 2049,
+      "nmse": 5.0847819015841956e-14,
+      "max_abs": 2.461282383459107e-08
+    },
+    {
+      "count": 2050,
+      "selected": 2050,
+      "nmse": 5.539056393688399e-14,
+      "max_abs": 2.9890058775294825e-08
+    },
+    {
+      "count": 2051,
+      "selected": 2051,
+      "nmse": 5.2262700734137576e-14,
+      "max_abs": 2.9739178078469486e-08
+    },
+    {
+      "count": 2052,
+      "selected": 2048,
+      "nmse": 5.2148170840229974e-14,
+      "max_abs": 2.8124723758238268e-08
+    },
+    {
+      "count": 2055,
+      "selected": 2051,
+      "nmse": 5.336720616991149e-14,
+      "max_abs": 3.164430573132648e-08
+    },
+    {
+      "count": 8195,
+      "selected": 2051,
+      "nmse": 5.02488182944425e-14,
+      "max_abs": 2.7438857103101455e-08
+    },
+    {
+      "count": 16383,
+      "selected": 2051,
+      "nmse": 5.85174621117963e-14,
+      "max_abs": 2.684602008057313e-08
+    },
+    {
+      "count": 16384,
+      "selected": 2048,
+      "nmse": 5.720435855973414e-14,
+      "max_abs": 2.899662176342188e-08
+    }
+  ],
+  "modules": {
+    "loyal-graph-index": {
+      "source": "6b212b3d1298fae0f579144a7d5f1ed1b80063972fe9de0da62928da1e134bd0",
+      "module": "1429a7c0fa5f569f8e02af9fa2dfdc989075fc9b22ae999c78093e8a09d87ead"
+    }
+  },
+  "exact_positions": true,
+  "reference": "Jaguar C vs NumPy IDs. Strix sparse GPU gather vs FP64 on synthetic FP16 KV.",
+  "console_qualified": false,
+  "recall_16k_verified": false,
+  "check_sha256": "6dbea63f9678103d6dd6a98fffa38f1fd0b164be5da5ee01a5b402321f685e9d"
+}

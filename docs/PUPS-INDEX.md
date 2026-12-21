@@ -1,6 +1,6 @@
 # Pack of Pups sparse attention at 16K
 
-The [native selector](../engines/loyal/index.c) and [NumPy trace](../references/loyal_index.py) implement the text-only Qwen4 indexer on one unpadded sequence. In a Strix CPU comparison, both selected the same token sets as the deterministic PyTorch reference on all **300 sampled queries**. The inputs combined the ten real indexer weight sets with seeded FP32 hidden states. Full-model long-context recall and physical PS4 execution remain open.
+The [native selector](../engines/loyal/index.c) and [NumPy trace](../references/loyal_index.py) implement the text-only Qwen4 indexer on one unpadded sequence. In a Strix CPU comparison, both selected the same token sets as the deterministic PyTorch reference on all **300 sampled queries**. The inputs combined the ten real indexer weight sets with seeded FP32 hidden states. The [Strix HIP full-model test](../kernels/loyal-graph-state/lab/recall16378.json) recovered one six-digit key after repeated filler at 16K. Broader recall and physical PS4 execution remain open.
 
 ## What changes at the attention boundary
 

@@ -1,0 +1,164 @@
+{
+  "revision": "0fd0bfd5114e9bb85a1423a2908c6eac22ccdc66",
+  "device": "AMD Radeon 8060S Graphics",
+  "prompt_tokens": 2112,
+  "total_positions": 2118,
+  "prefix_length": 30,
+  "query_start": 2083,
+  "greedy_ids": [
+    22,
+    17,
+    23,
+    19,
+    24,
+    16
+  ],
+  "response": "728491",
+  "expected": "728491",
+  "exact_digits": true,
+  "greedy": true,
+  "prompt_sha256": "f8a68e156960f0da97f66715cf3a081c57aaf68399b89c2152b943c9b8ad9a6a",
+  "pages_sha256": "26536e3cbf20a709597c901d88dfd09eda4fa84524706e6523269c459b874388",
+  "prefill_seconds": 90.71568287489936,
+  "generation_seconds": 0.5303036720724776,
+  "segments": [
+    {
+      "position": 1,
+      "elapsed": 0.44707060197833925,
+      "slot_reads": 320
+    },
+    {
+      "position": 16,
+      "elapsed": 2.500690907938406,
+      "slot_reads": 1875
+    },
+    {
+      "position": 64,
+      "elapsed": 5.11078589304816,
+      "slot_reads": 2047
+    },
+    {
+      "position": 128,
+      "elapsed": 4.248879023012705,
+      "slot_reads": 820
+    },
+    {
+      "position": 256,
+      "elapsed": 6.371863706037402,
+      "slot_reads": 601
+    },
+    {
+      "position": 512,
+      "elapsed": 10.734808619949035,
+      "slot_reads": 496
+    },
+    {
+      "position": 768,
+      "elapsed": 10.49879963893909,
+      "slot_reads": 239
+    },
+    {
+      "position": 1024,
+      "elapsed": 9.877480444032699,
+      "slot_reads": 140
+    },
+    {
+      "position": 1280,
+      "elapsed": 9.754206674057059,
+      "slot_reads": 100
+    },
+    {
+      "position": 1536,
+      "elapsed": 9.2981210029684,
+      "slot_reads": 55
+    },
+    {
+      "position": 1792,
+      "elapsed": 9.17541126604192,
+      "slot_reads": 40
+    },
+    {
+      "position": 2048,
+      "elapsed": 9.106281019980088,
+      "slot_reads": 27
+    },
+    {
+      "position": 2051,
+      "elapsed": 0.09955788194201887,
+      "slot_reads": 0
+    },
+    {
+      "position": 2052,
+      "elapsed": 0.03750247706193477,
+      "slot_reads": 0
+    },
+    {
+      "position": 2112,
+      "elapsed": 3.4542237179121003,
+      "slot_reads": 662
+    }
+  ],
+  "verified_slots": 7595,
+  "sparse_steps": 670,
+  "modules": {
+    "loyal-graph": {
+      "source": "e8d92f0440014fb8d20d39f59347358f0f9c823f31f1ae46d0d629ff46ffe2f6",
+      "module": "8ee118048a2774b93d9d9aac7f249fde96495af81a8d9db3437135caaa89ce67"
+    },
+    "loyal-graph-state": {
+      "source": "a8b46ab89c160f7cde0f60b6e7ee25ac84e1267bacf89127a8b72888b9f1b2cf",
+      "module": "dcc36d4cb1613160ddc3a9183008b7764cbbfcfa4ce5b3c5601340c516323cb3"
+    },
+    "loyal-router": {
+      "source": "c15a077b1daf9273f53ca2dccdac769eccfb531485f1e1ad2cbebd265920552d",
+      "module": "b96b41bd1af8cf0665caf0b6a130de2dea7d9e0e0bb577e8a806dfe1dbcc3cb8"
+    },
+    "loyal": {
+      "source": "06fe5870e4ef4be9f8c414bb928c3beea8213f18b14ddde0bda77f95444cc96f",
+      "module": "754496bb652529a599cbc1e6df8528961605650b0979018c9bca83d20edfe83e"
+    },
+    "loyal-fused": {
+      "source": "b9c9d238cfb8bcc5f63352cb566efeef2383238ef2b86526fc205a7b09608f3b",
+      "module": "962c701c503d5f3dbd594021ade0023d1fd4a7ce45d636874eb274b68d022f7d"
+    },
+    "loyal-activation": {
+      "source": "bf732b912b3ff75e106cdb18d013579f67e93b4b541a492b10cfee0f88d9ba16",
+      "module": "045b40f31dedf912ea26a2371b0a9ada3f87fb2ace26a47e6e34c96dd97bbf5a"
+    },
+    "loyal-graph-index": {
+      "source": "6b212b3d1298fae0f579144a7d5f1ed1b80063972fe9de0da62928da1e134bd0",
+      "module": "1429a7c0fa5f569f8e02af9fa2dfdc989075fc9b22ae999c78093e8a09d87ead"
+    }
+  },
+  "launches": {
+    "loyal_embed": 2118,
+    "loyal_hc_norm": 175801,
+    "loyal_u8_mv": 893817,
+    "loyal_hc_silu": 169447,
+    "loyal_hc_blend": 169447,
+    "loyal_bf16_mv": 465960,
+    "loyal_conv": 65658,
+    "loyal_delta_params": 63540,
+    "loyal_delta_step": 63540,
+    "loyal_delta_out": 63540,
+    "loyal_residual": 84720,
+    "loyal_router": 84720,
+    "loyal_shared_mul": 84720,
+    "loyal_fwht": 84720,
+    "loyal_gate_up": 84720,
+    "loyal_silu_fwht": 84720,
+    "loyal_down": 84720,
+    "loyal_mix": 84720,
+    "loyal_mlp_add": 84720,
+    "loyal_ple_row": 2118,
+    "loyal_ple_gate": 2118,
+    "loyal_ple_add": 2118,
+    "loyal_prepare_qkv": 21180,
+    "loyal_index_score": 21180,
+    "loyal_attn_part": 21180,
+    "loyal_attn_merge": 21180
+  },
+  "script_sha256": "94ec351a94e45bf645bcb56ad07a1b3aa9461cf1065fdf075d1f494078ca5012",
+  "console_qualified": false,
+  "scope": "Strix HIP single repeated-filler prompt only"
+}

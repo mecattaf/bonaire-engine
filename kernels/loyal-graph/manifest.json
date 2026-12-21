@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "format": "PKRN",
+  "target": "gfx704",
+  "bundle_sha256": "d584b8b19fb1fc66faaf70ce52091c7a0fddb58d12c603b6db38fc7215d02e3c",
+  "text_sha256": "10d85c161f97bacfa8cb8dcf5a7445b81348a5b77d72616f637f338bd12a9726",
+  "text_bytes": 4912,
+  "kernel_count": 3,
+  "compiler": {
+    "version": "clang version 21.1.8",
+    "executable": "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
+    "executable_sha256": "d7ac76f0c6bf05109d918cadd3b8e813ba19463290e3f88c622c6a09dfbbb4c9",
+    "target": "bonaire",
+    "commands": [
+      [
+        "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
+        "-x",
+        "cl",
+        "-cl-std=CL1.2",
+        "-cl-no-stdinc",
+        "-target",
+        "amdgcn-amd-amdhsa",
+        "-mcpu=bonaire",
+        "-nogpulib",
+        "-O3",
+        "-ffast-math",
+        "-Xclang",
+        "-target-feature",
+        "-Xclang",
+        "-flat-for-global",
+        "-Xclang",
+        "-target-feature",
+        "-Xclang",
+        "-enable-ds128",
+        "-save-temps=obj",
+        "-c",
+        "/tmp/pups-engine.aEPJ4JdG/kernels/loyal-graph/projection.cl",
+        "-o",
+        "/tmp/pups-engine.aEPJ4JdG/graph/loyal-graph/native/kernels.o"
+      ]
+    ],
+    "assembly_object_same_pipeline": true
+  },
+  "status": "builds",
+  "evidence_location": "lab",
+  "kernels": [
+    {
+      "name": "loyal_bf16_mv",
+      "entry_offset": 2560,
+      "rsrc1": 11272325,
+      "rsrc2": 140,
+      "user_sgprs": 6,
+      "kernarg_sgpr": 4,
+      "lds_allocation_bytes": 0,
+      "scratch_bytes": 0,
+      "kernarg_size": 28,
+      "declared_lds_bytes": 0,
+      "entry_text_bytes": 636,
+      "descriptor_sha256": "81fdf451b1c4c7aa2f47d32cea5fd083b10372fd45cfd1b5caf197f6d5849eee",
+      "kernarg_schema": [
+        {
+          "offset": 0,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "h4*",
+          "address_space": "global"
+        },
+        {
+          "offset": 8,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "f4*",
+          "address_space": "global"
+        },
+        {
+          "offset": 16,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 24,
+          "size": 4,
+          "value_kind": "by_value",
+          "type_name": "uint",
+          "address_space": null
+        }
+      ],
+      "local_dims": [
+        64,
+        1,
+        1
+      ],
+      "wavefront_size": 64,
+      "sgpr_count": 23,
+      "vgpr_count": 23,
+      "interface": "linear.decode/loyal-v2/f32.bf16",
+      "status": "builds"
+    },
+    {
+      "name": "loyal_embed",
+      "entry_offset": 4096,
+      "rsrc1": 11272259,
+      "rsrc2": 140,
+      "user_sgprs": 6,
+      "kernarg_sgpr": 4,
+      "lds_allocation_bytes": 0,
+      "scratch_bytes": 0,
+      "kernarg_size": 24,
+      "declared_lds_bytes": 0,
+      "entry_text_bytes": 384,
+      "descriptor_sha256": "fe1c3742dd4d0f419e87764fa6aebe680ae619cb9c86703faa8729835e48c938",
+      "kernarg_schema": [
+        {
+          "offset": 0,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "uint*",
+          "address_space": "global"
+        },
+        {
+          "offset": 8,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "_Float16*",
+          "address_space": "global"
+        },
+        {
+          "offset": 16,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "f4*",
+          "address_space": "global"
+        }
+      ],
+      "local_dims": [
+        256,
+        1,
+        1
+      ],
+      "wavefront_size": 64,
+      "sgpr_count": 14,
+      "vgpr_count": 16,
+      "interface": "embedding.gather/loyal-v2/f32.u8-f16-bf16",
+      "status": "builds"
+    },
+    {
+      "name": "loyal_u8_mv",
+      "entry_offset": 0,
+      "rsrc1": 11272389,
+      "rsrc2": 140,
+      "user_sgprs": 6,
+      "kernarg_sgpr": 4,
+      "lds_allocation_bytes": 0,
+      "scratch_bytes": 0,
+      "kernarg_size": 36,
+      "declared_lds_bytes": 0,
+      "entry_text_bytes": 1220,
+      "descriptor_sha256": "3f8ab8b084896ad6da31e390cfe25e397ed735022a6387c8a83be24d5766c8b3",
+      "kernarg_schema": [
+        {
+          "offset": 0,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "uint*",
+          "address_space": "global"
+        },
+        {
+          "offset": 8,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "_Float16*",
+          "address_space": "global"
+        },
+        {
+          "offset": 16,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "f4*",
+          "address_space": "global"
+        },
+        {
+          "offset": 24,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 32,
+          "size": 4,
+          "value_kind": "by_value",
+          "type_name": "uint",
+          "address_space": null
+        }
+      ],
+      "local_dims": [
+        64,
+        1,
+        1
+      ],
+      "wavefront_size": 64,
+      "sgpr_count": 27,
+      "vgpr_count": 23,
+      "interface": "linear.decode/loyal-v2/f32.u8-f16-bf16",
+      "status": "builds"
+    }
+  ],
+  "audit": {
+    "forbidden_instruction_count": 0,
+    "assembly_sha256": "0a637e2cebb352506656a9632a2ce5c42353e022851dcb1cb2a8d9d191c31dc8"
+  },
+  "source_sha256": "e8d92f0440014fb8d20d39f59347358f0f9c823f31f1ae46d0d629ff46ffe2f6",
+  "source_tree": {
+    "projection.cl": "e8d92f0440014fb8d20d39f59347358f0f9c823f31f1ae46d0d629ff46ffe2f6"
+  }
+}

@@ -1,0 +1,217 @@
+{
+  "cases": [
+    {
+      "name": "lm_head.weight",
+      "rows": 248320,
+      "width": 2048,
+      "encoding": "U8",
+      "nmse": 9.981599382386793e-15,
+      "max_abs": 4.376776079340061e-07
+    },
+    {
+      "name": "model.language_model.layers.0.attn_hyper_connection.input_mix_weight_down.weight",
+      "rows": 256,
+      "width": 8192,
+      "encoding": "U8",
+      "nmse": 1.9193960368840636e-14,
+      "max_abs": 2.7063039027552804e-06
+    },
+    {
+      "name": "model.language_model.layers.0.attn_hyper_connection.input_mix_weight_up.weight",
+      "rows": 8192,
+      "width": 256,
+      "encoding": "U8",
+      "nmse": 8.4513883558105e-15,
+      "max_abs": 1.051177832778194e-06
+    },
+    {
+      "name": "model.language_model.layers.0.linear_attn.in_proj_qkv.weight",
+      "rows": 8192,
+      "width": 2048,
+      "encoding": "U8",
+      "nmse": 9.320052911144363e-15,
+      "max_abs": 6.480985188517252e-07
+    },
+    {
+      "name": "model.language_model.layers.0.linear_attn.in_proj_z.weight",
+      "rows": 4096,
+      "width": 2048,
+      "encoding": "U8",
+      "nmse": 9.033645534295163e-15,
+      "max_abs": 5.996399607965941e-07
+    },
+    {
+      "name": "model.language_model.layers.0.linear_attn.out_proj.weight",
+      "rows": 2048,
+      "width": 4096,
+      "encoding": "U8",
+      "nmse": 1.251205596946728e-14,
+      "max_abs": 1.2510527920284176e-06
+    },
+    {
+      "name": "model.language_model.layers.0.mlp.shared_expert.down_proj.weight",
+      "rows": 2048,
+      "width": 512,
+      "encoding": "U8",
+      "nmse": 7.716868287326632e-15,
+      "max_abs": 3.1546413481464697e-07
+    },
+    {
+      "name": "model.language_model.layers.0.mlp.shared_expert.gate_proj.weight",
+      "rows": 512,
+      "width": 2048,
+      "encoding": "U8",
+      "nmse": 8.000156592386619e-15,
+      "max_abs": 2.70784050293571e-07
+    },
+    {
+      "name": "model.language_model.layers.0.mlp.shared_expert.up_proj.weight",
+      "rows": 512,
+      "width": 2048,
+      "encoding": "U8",
+      "nmse": 8.230857783394601e-15,
+      "max_abs": 2.9265945489242995e-07
+    },
+    {
+      "name": "model.language_model.layers.0.mlp_hyper_connection.input_mix_weight_down.weight",
+      "rows": 256,
+      "width": 8192,
+      "encoding": "U8",
+      "nmse": 1.2129180831326812e-14,
+      "max_abs": 3.0826847083886832e-06
+    },
+    {
+      "name": "model.language_model.layers.0.mlp_hyper_connection.input_mix_weight_up.weight",
+      "rows": 8192,
+      "width": 256,
+      "encoding": "U8",
+      "nmse": 7.493490349370231e-15,
+      "max_abs": 1.3196416972505176e-06
+    },
+    {
+      "name": "model.language_model.layers.1.ple.key_proj.weight",
+      "rows": 8192,
+      "width": 2048,
+      "encoding": "U8",
+      "nmse": 9.639484285251749e-15,
+      "max_abs": 1.601459928224358e-06
+    },
+    {
+      "name": "model.language_model.layers.1.ple.value_proj.weight",
+      "rows": 2048,
+      "width": 2048,
+      "encoding": "U8",
+      "nmse": 9.92503273607807e-15,
+      "max_abs": 7.886452149108436e-07
+    },
+    {
+      "name": "model.language_model.layers.3.self_attn.indexer.index_qk_proj.weight",
+      "rows": 640,
+      "width": 2048,
+      "encoding": "U8",
+      "nmse": 8.151069549880082e-15,
+      "max_abs": 5.609409394757847e-07
+    },
+    {
+      "name": "model.language_model.layers.3.self_attn.k_proj.weight",
+      "rows": 512,
+      "width": 2048,
+      "encoding": "U8",
+      "nmse": 9.623915861222398e-15,
+      "max_abs": 5.123001152185225e-07
+    },
+    {
+      "name": "model.language_model.layers.3.self_attn.o_proj.weight",
+      "rows": 2048,
+      "width": 4096,
+      "encoding": "U8",
+      "nmse": 1.0862878458884006e-14,
+      "max_abs": 6.853693896857749e-07
+    },
+    {
+      "name": "model.language_model.layers.3.self_attn.q_proj.weight",
+      "rows": 8192,
+      "width": 2048,
+      "encoding": "U8",
+      "nmse": 1.0131208383784149e-14,
+      "max_abs": 7.412291722630471e-07
+    },
+    {
+      "name": "model.language_model.layers.3.self_attn.v_proj.weight",
+      "rows": 512,
+      "width": 2048,
+      "encoding": "U8",
+      "nmse": 8.436571710747438e-15,
+      "max_abs": 3.815433302634119e-07
+    },
+    {
+      "name": "model.language_model.layers.0.attn_hyper_connection.block_inject_weight.weight",
+      "rows": 4,
+      "width": 8192,
+      "encoding": "BF16",
+      "nmse": 3.9276201963830544e-14,
+      "max_abs": 9.1076146935265e-07
+    },
+    {
+      "name": "model.language_model.layers.0.linear_attn.in_proj_a.weight",
+      "rows": 32,
+      "width": 2048,
+      "encoding": "BF16",
+      "nmse": 6.4587513496046245e-15,
+      "max_abs": 2.5208300580281673e-07
+    },
+    {
+      "name": "model.language_model.layers.0.linear_attn.in_proj_b.weight",
+      "rows": 32,
+      "width": 2048,
+      "encoding": "BF16",
+      "nmse": 9.913618021702632e-15,
+      "max_abs": 2.0775883946555496e-07
+    },
+    {
+      "name": "model.language_model.layers.0.mlp.gate.weight",
+      "rows": 256,
+      "width": 2048,
+      "encoding": "BF16",
+      "nmse": 8.424638714052662e-15,
+      "max_abs": 6.040415989616577e-07
+    },
+    {
+      "name": "model.language_model.layers.0.mlp.shared_expert_gate.weight",
+      "rows": 1,
+      "width": 2048,
+      "encoding": "BF16",
+      "nmse": 1.3551529699854766e-13,
+      "max_abs": 3.3563269441483357e-08
+    },
+    {
+      "name": "model.language_model.layers.0.mlp_hyper_connection.block_inject_weight.weight",
+      "rows": 4,
+      "width": 8192,
+      "encoding": "BF16",
+      "nmse": 1.141074312588688e-13,
+      "max_abs": 5.67505305637539e-07
+    }
+  ],
+  "exact_input_rows": [
+    0,
+    727,
+    248319
+  ],
+  "device": "AMD Radeon 8060S Graphics",
+  "launches": {
+    "loyal_embed": 3,
+    "loyal_u8_mv": 18,
+    "loyal_bf16_mv": 6
+  },
+  "modules": {
+    "loyal-graph": {
+      "source": "e8d92f0440014fb8d20d39f59347358f0f9c823f31f1ae46d0d629ff46ffe2f6",
+      "module": "8ee118048a2774b93d9d9aac7f249fde96495af81a8d9db3437135caaa89ce67"
+    }
+  },
+  "console_qualified": false,
+  "check_sha256": "5c10034280558be0f4cc3f3df531916accec1341615577e93cf7f69657343d23",
+  "driver_sha256": "de987ccbb335872729809c6c6e82aaf7baf6c935d7c7a1f07524f1fe39137648",
+  "reference": "FP64 matvec after BF16 donor expansion"
+}

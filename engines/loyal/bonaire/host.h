@@ -1,0 +1,28 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+#ifndef BONAIRE_LOYAL_HOST_H
+#define BONAIRE_LOYAL_HOST_H
+#include "graph.h"
+#include "records.h"
+#include "storage.h"
+
+struct loyal_host;
+/* One unpadded sequence. small points to the authenticated small file.
+ * The prepared directory holds bank/, emb/ and pages/. Cache memory
+ * belongs to the caller. The stop hook must support cross-thread calls. */
+struct loyal_host *loyal_host_open(const char *prepared, const uint8_t *small,
+                                   size_t small_bytes,const struct loyal_mapping *parts,
+                                   size_t count,void *host,size_t host_bytes,
+                                   enum loyal_io_mode mode,int (*stop)(void *),void *ctx);
+void loyal_host_close(struct loyal_host *h);
+
+/* CPU access requires a retired fence. The first call fills signs, table,
+ * and ascending positions. An error poisons this session. */
+int loyal_host_begin(struct loyal_host *h,unsigned position,uint32_t token,
+                     struct loyal_input *in);
+int loyal_host_after_wait(struct loyal_host *h,enum loyal_phase phase,int layer,
+                          unsigned position,const struct loyal_output *out,
+                          struct loyal_input *in);
+void loyal_host_poison(struct loyal_host *h);
+uint64_t loyal_host_expert_bytes(const struct loyal_host *h);
+uint64_t loyal_host_page_bytes(const struct loyal_host *h);
+#endif

@@ -1,0 +1,145 @@
+{
+  "flags": [
+    "-x",
+    "cl",
+    "-cl-std=CL1.2",
+    "-cl-no-stdinc",
+    "-target",
+    "amdgcn-amd-amdhsa",
+    "-mcpu=bonaire",
+    "-nogpulib",
+    "-O3",
+    "-ffast-math",
+    "-Xclang",
+    "-target-feature",
+    "-Xclang",
+    "-flat-for-global",
+    "-Xclang",
+    "-target-feature",
+    "-Xclang",
+    "-enable-ds128"
+  ],
+  "compiler_sha256": "d7ac76f0c6bf05109d918cadd3b8e813ba19463290e3f88c622c6a09dfbbb4c9",
+  "modules": {
+    "loyal-graph-index/index.cl": {
+      "source_sha256": "6b212b3d1298fae0f579144a7d5f1ed1b80063972fe9de0da62928da1e134bd0",
+      "text_sha256": "85e8b8377f7a2744ef1175194dba4aa5f411e9421279d87f6f8953cbc8e33aac",
+      "forbidden": 0,
+      "kernels": {
+        "loyal_attn_merge": {
+          "vgpr": 13,
+          "sgpr": 22,
+          "scratch": 0,
+          "text": 560
+        },
+        "loyal_attn_part": {
+          "vgpr": 14,
+          "sgpr": 26,
+          "scratch": 0,
+          "text": 688
+        },
+        "loyal_index_score": {
+          "vgpr": 9,
+          "sgpr": 19,
+          "scratch": 0,
+          "text": 428
+        }
+      }
+    },
+    "loyal-graph-index/lab/grouped.cl": {
+      "source_sha256": "f8407c7722c3d4fbbfa7490471f2cc43e9bea8132d362c771613095c5f155108",
+      "text_sha256": "5a85ef39c6afc3c2fbe763a210043dec93b7ccd6932e3e825bb3cd3d30cd37e1",
+      "forbidden": 0,
+      "kernels": {
+        "grouped_score_2": {
+          "vgpr": 13,
+          "sgpr": 20,
+          "scratch": 0,
+          "text": 608
+        },
+        "grouped_score_4": {
+          "vgpr": 20,
+          "sgpr": 20,
+          "scratch": 0,
+          "text": 960
+        },
+        "grouped_score_8": {
+          "vgpr": 21,
+          "sgpr": 28,
+          "scratch": 0,
+          "text": 1648
+        }
+      }
+    },
+    "loyal-graph/projection.cl": {
+      "source_sha256": "e8d92f0440014fb8d20d39f59347358f0f9c823f31f1ae46d0d629ff46ffe2f6",
+      "text_sha256": "10d85c161f97bacfa8cb8dcf5a7445b81348a5b77d72616f637f338bd12a9726",
+      "forbidden": 0,
+      "kernels": {
+        "loyal_bf16_mv": {
+          "vgpr": 23,
+          "sgpr": 23,
+          "scratch": 0,
+          "text": 636
+        },
+        "loyal_embed": {
+          "vgpr": 16,
+          "sgpr": 14,
+          "scratch": 0,
+          "text": 384
+        },
+        "loyal_u8_mv": {
+          "vgpr": 23,
+          "sgpr": 27,
+          "scratch": 0,
+          "text": 1220
+        }
+      }
+    },
+    "loyal-graph/lab/prompt.cl": {
+      "source_sha256": "60e8703b7ae81568fd69be57a4eb8e4f66c8000da9971e72cdaf813be5121d3e",
+      "text_sha256": "4afad40fbd00b787ec1372af114d6ef0e5e4248c27958dc92cfdd3fd4ce96102",
+      "forbidden": 0,
+      "kernels": {
+        "loyal_bf16_mv": {
+          "vgpr": 23,
+          "sgpr": 23,
+          "scratch": 0,
+          "text": 636
+        },
+        "loyal_embed": {
+          "vgpr": 16,
+          "sgpr": 14,
+          "scratch": 0,
+          "text": 384
+        },
+        "loyal_u8_mv": {
+          "vgpr": 23,
+          "sgpr": 27,
+          "scratch": 0,
+          "text": 1220
+        },
+        "prompt_2": {
+          "vgpr": 24,
+          "sgpr": 34,
+          "scratch": 0,
+          "text": 1576
+        },
+        "prompt_4": {
+          "vgpr": 47,
+          "sgpr": 33,
+          "scratch": 0,
+          "text": 2172
+        },
+        "prompt_8": {
+          "vgpr": 64,
+          "sgpr": 38,
+          "scratch": 0,
+          "text": 3564
+        }
+      }
+    }
+  },
+  "check_sha256": "fbd4d5acc122bd0069f82d1999a855263be1024177659aa4348fe62dfb21c17d",
+  "console_qualified": false
+}

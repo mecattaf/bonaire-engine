@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "status": "audited",
+  "kernel_count": 3,
+  "text_bytes": 4912,
+  "text_sha256": "10d85c161f97bacfa8cb8dcf5a7445b81348a5b77d72616f637f338bd12a9726",
+  "scratch_kernels": [],
+  "assembly_audit": {
+    "forbidden_instruction_count": 0,
+    "assembly_sha256": "0a637e2cebb352506656a9632a2ce5c42353e022851dcb1cb2a8d9d191c31dc8"
+  },
+  "kernels": [
+    {
+      "name": "loyal_bf16_mv",
+      "entry_offset": 2560,
+      "text_bytes": 636,
+      "scratch_bytes": 0,
+      "declared_lds_bytes": 0,
+      "kernarg_size": 28,
+      "rsrc1": 11272325,
+      "rsrc2": 140,
+      "descriptor_properties": 9
+    },
+    {
+      "name": "loyal_embed",
+      "entry_offset": 4096,
+      "text_bytes": 384,
+      "scratch_bytes": 0,
+      "declared_lds_bytes": 0,
+      "kernarg_size": 24,
+      "rsrc1": 11272259,
+      "rsrc2": 140,
+      "descriptor_properties": 9
+    },
+    {
+      "name": "loyal_u8_mv",
+      "entry_offset": 0,
+      "text_bytes": 1220,
+      "scratch_bytes": 0,
+      "declared_lds_bytes": 0,
+      "kernarg_size": 36,
+      "rsrc1": 11272389,
+      "rsrc2": 140,
+      "descriptor_properties": 9
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "kind": "loyal-graph",
+  "source_bundle_sha256": "d584b8b19fb1fc66faaf70ce52091c7a0fddb58d12c603b6db38fc7215d02e3c",
+  "bundle_sha256": "34df305ff754155b9a251df9e70d5be670623d9994be88b83104707e6a180c51",
+  "text_sha256": "cc1e515003ee610467509d8f0b15736b237dbe8877fc43aacfd71a49a60bc3d3",
+  "transformation": "gfx7-buffer-descriptor-atc-clear-for-linux-vm",
+  "changed_bit": 24,
+  "literal_text_offsets": [
+    116,
+    436,
+    1192,
+    1360,
+    1680,
+    2432,
+    2680,
+    2804,
+    3172,
+    3328,
+    3456,
+    3816,
+    4132,
+    4544
+  ],
+  "arithmetic_instructions_changed": false,
+  "kernel_records_changed": false,
+  "contains_gpu_execution": false,
+  "console_qualified": false
+}

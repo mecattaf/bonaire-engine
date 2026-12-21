@@ -1,0 +1,43 @@
+{
+  "kind": "static-whole-function-counts",
+  "note": "Not weighted by loop trip counts.",
+  "kernels": {
+    "loyal_u8_mv": {
+      "SMEM": 2,
+      "VALU": 168,
+      "SALU": 54,
+      "VMEM": 10,
+      "LDS": 5
+    },
+    "__clang_ocl_kern_imp_loyal_u8_mv": {
+      "SALU": 50,
+      "VALU": 180,
+      "VMEM": 10,
+      "LDS": 5
+    },
+    "loyal_bf16_mv": {
+      "SMEM": 3,
+      "VALU": 71,
+      "SALU": 43,
+      "VMEM": 7,
+      "LDS": 5
+    },
+    "__clang_ocl_kern_imp_loyal_bf16_mv": {
+      "SALU": 43,
+      "VALU": 78,
+      "VMEM": 7,
+      "LDS": 5
+    },
+    "loyal_embed": {
+      "SMEM": 2,
+      "SALU": 12,
+      "VALU": 48,
+      "VMEM": 6
+    },
+    "__clang_ocl_kern_imp_loyal_embed": {
+      "SALU": 14,
+      "VALU": 61,
+      "VMEM": 6
+    }
+  }
+}

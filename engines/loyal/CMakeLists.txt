@@ -31,5 +31,6 @@ target_include_directories(loyal_index PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(loyal_index PUBLIC m)
 
 if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+  add_subdirectory(storage)
   add_subdirectory(cold)
 endif()

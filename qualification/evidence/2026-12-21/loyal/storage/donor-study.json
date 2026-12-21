@@ -1,0 +1,135 @@
+{
+  "roles": {
+    "implement": {
+      "prefill_slots": 5743,
+      "prefill_calls_cap4": 2795,
+      "decode_misses": 1340,
+      "decode_calls_cap4": 1329,
+      "direct_bytes": 1145053184,
+      "ideal_direct_chunks": {
+        "4096": 279554,
+        "65536": 18254,
+        "1048576": 1340
+      },
+      "hints": [
+        {
+          "min_observations": 1,
+          "hints": 413,
+          "useful_at_most": 11,
+          "additional_bytes_at_least": 341976576
+        },
+        {
+          "min_observations": 2,
+          "hints": 413,
+          "useful_at_most": 11,
+          "additional_bytes_at_least": 341976576
+        },
+        {
+          "min_observations": 4,
+          "hints": 413,
+          "useful_at_most": 11,
+          "additional_bytes_at_least": 341976576
+        }
+      ]
+    },
+    "review": {
+      "prefill_slots": 5877,
+      "prefill_calls_cap4": 2813,
+      "decode_misses": 1187,
+      "decode_calls_cap4": 1181,
+      "direct_bytes": 1014288384,
+      "ideal_direct_chunks": {
+        "4096": 247629,
+        "65536": 16164,
+        "1048576": 1187
+      },
+      "hints": [
+        {
+          "min_observations": 1,
+          "hints": 419,
+          "useful_at_most": 8,
+          "additional_bytes_at_least": 349632768
+        },
+        {
+          "min_observations": 2,
+          "hints": 419,
+          "useful_at_most": 8,
+          "additional_bytes_at_least": 349632768
+        },
+        {
+          "min_observations": 4,
+          "hints": 419,
+          "useful_at_most": 8,
+          "additional_bytes_at_least": 349632768
+        }
+      ]
+    },
+    "test": {
+      "prefill_slots": 5771,
+      "prefill_calls_cap4": 2785,
+      "decode_misses": 1120,
+      "decode_calls_cap4": 1116,
+      "direct_bytes": 957079552,
+      "ideal_direct_chunks": {
+        "4096": 233662,
+        "65536": 15262,
+        "1048576": 1120
+      },
+      "hints": [
+        {
+          "min_observations": 1,
+          "hints": 355,
+          "useful_at_most": 9,
+          "additional_bytes_at_least": 294338048
+        },
+        {
+          "min_observations": 2,
+          "hints": 355,
+          "useful_at_most": 9,
+          "additional_bytes_at_least": 294338048
+        },
+        {
+          "min_observations": 4,
+          "hints": 355,
+          "useful_at_most": 9,
+          "additional_bytes_at_least": 294338048
+        }
+      ]
+    },
+    "design": {
+      "prefill_slots": 5817,
+      "prefill_calls_cap4": 2801,
+      "decode_misses": 1131,
+      "decode_calls_cap4": 1125,
+      "direct_bytes": 966459392,
+      "ideal_direct_chunks": {
+        "4096": 235952,
+        "65536": 15407,
+        "1048576": 1131
+      },
+      "hints": [
+        {
+          "min_observations": 1,
+          "hints": 395,
+          "useful_at_most": 5,
+          "additional_bytes_at_least": 331768320
+        },
+        {
+          "min_observations": 2,
+          "hints": 395,
+          "useful_at_most": 5,
+          "additional_bytes_at_least": 331768320
+        },
+        {
+          "min_observations": 4,
+          "hints": 394,
+          "useful_at_most": 5,
+          "additional_bytes_at_least": 330917632
+        }
+      ]
+    }
+  },
+  "expert_slots": 5583,
+  "console_qualified": false,
+  "scope": "Offline arithmetic on independent roles, one full prompt sweep then LRU. Chunks assume exact aligned spans and no retries or caching. Every optional prediction is charged, each immediate match is timely and each unused hint is discarded after the target layer."
+}

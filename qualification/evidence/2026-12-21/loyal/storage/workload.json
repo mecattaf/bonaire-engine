@@ -1,0 +1,151 @@
+{
+  "expert_slots": 5583,
+  "generated_positions": 48,
+  "roles": {
+    "implement": {
+      "pages": {
+        "records": 768,
+        "batches": 96,
+        "logical_bytes": 3145728,
+        "unique_records": 720,
+        "batch_sizes": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0,
+          "6": 0,
+          "7": 0,
+          "8": 96
+        },
+        "trace_sha256": "ac81024004d1eefe4bb7055a93044c6f2c013e2a7a7dd2e826b4080f5cdd8363"
+      },
+      "bank": {
+        "records": 1340,
+        "batches": 765,
+        "logical_bytes": 1139921920,
+        "unique_records": 1340,
+        "batch_sizes": {
+          "1": 451,
+          "2": 168,
+          "3": 84,
+          "4": 31,
+          "5": 17,
+          "6": 7,
+          "7": 6,
+          "8": 1
+        },
+        "trace_sha256": "63fa0415d59e4f97358e41918c4e6aa54094ccc68f14e1a251e75f8f90ccef11"
+      }
+    },
+    "review": {
+      "pages": {
+        "records": 768,
+        "batches": 96,
+        "logical_bytes": 3145728,
+        "unique_records": 760,
+        "batch_sizes": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0,
+          "6": 0,
+          "7": 0,
+          "8": 96
+        },
+        "trace_sha256": "4f0e8cc67743fc755345ba62221ccb937634beba31b17448359ea3acac74ba22"
+      },
+      "bank": {
+        "records": 1187,
+        "batches": 692,
+        "logical_bytes": 1009766656,
+        "unique_records": 1187,
+        "batch_sizes": {
+          "1": 421,
+          "2": 154,
+          "3": 63,
+          "4": 29,
+          "5": 7,
+          "6": 12,
+          "7": 2,
+          "8": 4
+        },
+        "trace_sha256": "80932cca790fd5c38bea66217dd2e0fd83760ea7a8d9f000b4fa1606db32cccc"
+      }
+    },
+    "test": {
+      "pages": {
+        "records": 768,
+        "batches": 96,
+        "logical_bytes": 3145728,
+        "unique_records": 759,
+        "batch_sizes": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0,
+          "6": 0,
+          "7": 0,
+          "8": 96
+        },
+        "trace_sha256": "b98f2c5205268cf1dbe19c21f132a1eb2e60cc37aafa81bf73208cf5eeb69e15"
+      },
+      "bank": {
+        "records": 1120,
+        "batches": 695,
+        "logical_bytes": 952770560,
+        "unique_records": 1120,
+        "batch_sizes": {
+          "1": 453,
+          "2": 141,
+          "3": 56,
+          "4": 24,
+          "5": 12,
+          "6": 4,
+          "7": 3,
+          "8": 2
+        },
+        "trace_sha256": "6b7a49ea3fef03392658d6fb58203a8e8e3200e5934481cf2cdccb4da3afe5ef"
+      }
+    },
+    "design": {
+      "pages": {
+        "records": 768,
+        "batches": 96,
+        "logical_bytes": 3145728,
+        "unique_records": 760,
+        "batch_sizes": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0,
+          "6": 0,
+          "7": 0,
+          "8": 96
+        },
+        "trace_sha256": "64cf6fcb93a5bcf3ed53ecb2e6860bb53067c2cd943d627ea38dff547ffbfa87"
+      },
+      "bank": {
+        "records": 1131,
+        "batches": 681,
+        "logical_bytes": 962128128,
+        "unique_records": 1131,
+        "batch_sizes": {
+          "1": 424,
+          "2": 152,
+          "3": 58,
+          "4": 23,
+          "5": 14,
+          "6": 6,
+          "7": 1,
+          "8": 3
+        },
+        "trace_sha256": "9788a4bd43be7ce557d862c3c99c3eb3afd62d733406a91523135fe36bb8e36e"
+      }
+    }
+  },
+  "scope": "Storage input only. Decode misses after layer-batched prefill. The expert budget is an optimistic model, not an allocation. Page requests reuse only within each token."
+}

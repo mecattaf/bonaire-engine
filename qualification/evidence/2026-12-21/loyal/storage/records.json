@@ -1,0 +1,256 @@
+{
+  "runs": {
+    "implement": {
+      "tokens": 196,
+      "rows": 3136,
+      "packet_bytes": 100352,
+      "packet_sha256": "0936cfe13b5b3e31e2ce557449df6ca3ddd5d138335bef9745e13b740e19d4c9",
+      "id_mismatches": 0,
+      "packet_mismatches": 0,
+      "checks": [
+        {
+          "chunk": 1,
+          "cached": false,
+          "page_reads": 3136,
+          "submitted_bytes": 12845056,
+          "decode_reads": 768,
+          "fetch_ns": 5482453,
+          "verify_copy_ns": 24221405,
+          "call_ns": 30585203
+        },
+        {
+          "chunk": 8,
+          "cached": false,
+          "page_reads": 3088,
+          "submitted_bytes": 12648448,
+          "decode_reads": null,
+          "fetch_ns": 3719144,
+          "verify_copy_ns": 14588154,
+          "call_ns": 18639056
+        },
+        {
+          "chunk": 64,
+          "cached": false,
+          "page_reads": 3023,
+          "submitted_bytes": 12382208,
+          "decode_reads": null,
+          "fetch_ns": 3595207,
+          "verify_copy_ns": 15352086,
+          "call_ns": 19238185
+        },
+        {
+          "chunk": 1,
+          "cached": true,
+          "page_reads": 2794,
+          "submitted_bytes": 11444224,
+          "decode_reads": 602,
+          "fetch_ns": 3294256,
+          "verify_copy_ns": 13727779,
+          "call_ns": 17733118
+        }
+      ]
+    },
+    "review": {
+      "tokens": 196,
+      "rows": 3136,
+      "packet_bytes": 100352,
+      "packet_sha256": "27c4df76a8c4c00d8d23ae4847a995ab7d2fe3a0aee172e4b8c2a32838d1fdb2",
+      "id_mismatches": 0,
+      "packet_mismatches": 0,
+      "checks": [
+        {
+          "chunk": 1,
+          "cached": false,
+          "page_reads": 3136,
+          "submitted_bytes": 12845056,
+          "decode_reads": 768,
+          "fetch_ns": 5722471,
+          "verify_copy_ns": 27096222,
+          "call_ns": 33881694
+        },
+        {
+          "chunk": 8,
+          "cached": false,
+          "page_reads": 3112,
+          "submitted_bytes": 12746752,
+          "decode_reads": null,
+          "fetch_ns": 4173625,
+          "verify_copy_ns": 21234620,
+          "call_ns": 25843372
+        },
+        {
+          "chunk": 64,
+          "cached": false,
+          "page_reads": 3039,
+          "submitted_bytes": 12447744,
+          "decode_reads": null,
+          "fetch_ns": 7766138,
+          "verify_copy_ns": 25985480,
+          "call_ns": 34449260
+        },
+        {
+          "chunk": 1,
+          "cached": true,
+          "page_reads": 2794,
+          "submitted_bytes": 11444224,
+          "decode_reads": 602,
+          "fetch_ns": 6630633,
+          "verify_copy_ns": 24005204,
+          "call_ns": 31785612
+        }
+      ]
+    },
+    "test": {
+      "tokens": 197,
+      "rows": 3152,
+      "packet_bytes": 100864,
+      "packet_sha256": "47c9170568bbd2a23769a68c6a8618dab610f1cb2c5a2eb7cb4fe0e88db42c7f",
+      "id_mismatches": 0,
+      "packet_mismatches": 0,
+      "checks": [
+        {
+          "chunk": 1,
+          "cached": false,
+          "page_reads": 3152,
+          "submitted_bytes": 12910592,
+          "decode_reads": 768,
+          "fetch_ns": 3673759,
+          "verify_copy_ns": 15450495,
+          "call_ns": 19637074
+        },
+        {
+          "chunk": 8,
+          "cached": false,
+          "page_reads": 3127,
+          "submitted_bytes": 12808192,
+          "decode_reads": null,
+          "fetch_ns": 3418137,
+          "verify_copy_ns": 14716637,
+          "call_ns": 18483874
+        },
+        {
+          "chunk": 64,
+          "cached": false,
+          "page_reads": 3062,
+          "submitted_bytes": 12541952,
+          "decode_reads": null,
+          "fetch_ns": 3576456,
+          "verify_copy_ns": 14354336,
+          "call_ns": 18617648
+        },
+        {
+          "chunk": 1,
+          "cached": true,
+          "page_reads": 2833,
+          "submitted_bytes": 11603968,
+          "decode_reads": 625,
+          "fetch_ns": 3096779,
+          "verify_copy_ns": 13425154,
+          "call_ns": 17174057
+        }
+      ]
+    },
+    "design": {
+      "tokens": 199,
+      "rows": 3184,
+      "packet_bytes": 101888,
+      "packet_sha256": "9d0a813f2337c2916d0460cdf92717dc11291dc2b034ad3e911100a5825934cc",
+      "id_mismatches": 0,
+      "packet_mismatches": 0,
+      "checks": [
+        {
+          "chunk": 1,
+          "cached": false,
+          "page_reads": 3184,
+          "submitted_bytes": 13041664,
+          "decode_reads": 768,
+          "fetch_ns": 6722051,
+          "verify_copy_ns": 23738308,
+          "call_ns": 31498494
+        },
+        {
+          "chunk": 8,
+          "cached": false,
+          "page_reads": 3160,
+          "submitted_bytes": 12943360,
+          "decode_reads": null,
+          "fetch_ns": 5739905,
+          "verify_copy_ns": 17066913,
+          "call_ns": 23217119
+        },
+        {
+          "chunk": 64,
+          "cached": false,
+          "page_reads": 3087,
+          "submitted_bytes": 12644352,
+          "decode_reads": null,
+          "fetch_ns": 6197635,
+          "verify_copy_ns": 21084001,
+          "call_ns": 27919727
+        },
+        {
+          "chunk": 1,
+          "cached": true,
+          "page_reads": 2969,
+          "submitted_bytes": 12161024,
+          "decode_reads": 729,
+          "fetch_ns": 7603005,
+          "verify_copy_ns": 26504686,
+          "call_ns": 35763767
+        }
+      ]
+    },
+    "boundaries": {
+      "tokens": 74,
+      "rows": 1184,
+      "packet_bytes": 37888,
+      "packet_sha256": "ac62e18aa286bf8fb4865c42f07ee2c16a7ec2f56876c58d5b3773b37184ebbf",
+      "id_mismatches": 0,
+      "packet_mismatches": 0,
+      "checks": [
+        {
+          "chunk": 1,
+          "cached": false,
+          "page_reads": 1184,
+          "submitted_bytes": 4849664,
+          "decode_reads": null,
+          "fetch_ns": 2766316,
+          "verify_copy_ns": 10653858,
+          "call_ns": 13998976
+        },
+        {
+          "chunk": 8,
+          "cached": false,
+          "page_reads": 312,
+          "submitted_bytes": 1277952,
+          "decode_reads": null,
+          "fetch_ns": 681607,
+          "verify_copy_ns": 2613869,
+          "call_ns": 3456889
+        },
+        {
+          "chunk": 64,
+          "cached": false,
+          "page_reads": 200,
+          "submitted_bytes": 819200,
+          "decode_reads": null,
+          "fetch_ns": 430280,
+          "verify_copy_ns": 1637842,
+          "call_ns": 2197164
+        },
+        {
+          "chunk": 1,
+          "cached": true,
+          "page_reads": 184,
+          "submitted_bytes": 753664,
+          "decode_reads": null,
+          "fetch_ns": 419907,
+          "verify_copy_ns": 1520982,
+          "call_ns": 2299192
+        }
+      ]
+    }
+  },
+  "console_qualified": false,
+  "description": "Strix local buffered POSIX reads with four participants. Python reference reads first. Full recorded sequences including generated tokens are known in advance. Multi-token groups apply to prefill or replay only."
+}

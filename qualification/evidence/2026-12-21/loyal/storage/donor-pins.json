@@ -1,0 +1,57 @@
+{
+  "checked_utc": "2026-12-21T21:09:00Z",
+  "scope": "Public repository snapshots. Compared each selected file at the pin and default branch head. The last file commit is from the default branch path history.",
+  "sources": [
+    {
+      "repo": "balrogbob/balrog4arc",
+      "pin": "f308c34e669ad6b7f98ce19618f29bab31bcc737",
+      "head_checked": "f308c34e669ad6b7f98ce19618f29bab31bcc737",
+      "file": "src/ngram.hpp",
+      "blob": "3d5f8fe287ef5dc6173f0da1098fdb47712dd01e",
+      "last_file_commit": "f308c34e669ad6b7f98ce19618f29bab31bcc737",
+      "github_license": "Apache-2.0",
+      "same_source_at_head": true
+    },
+    {
+      "repo": "vllm-project/vllm",
+      "pin": "563128bbcd65b283dbf71c8ae3aaa7f307ee4746",
+      "head_checked": "3c5e93efe6ff50f6b51f1920681cfca77b2d22b0",
+      "file": "vllm/models/qwen4_exp/nvidia/ngram_embedding.py",
+      "blob": "3f8ede834ffdb594946f64afa21c3147d347b141",
+      "last_file_commit": "b11d81e1eb9dfbba23b3a0a8a5e4473b5e4e6677",
+      "github_license": "Apache-2.0",
+      "same_source_at_head": true
+    },
+    {
+      "repo": "alexschiltmans/llama.cpp-per-layer-experts",
+      "pin": "a66501a998a307b432eb69080f7efee427a1da04",
+      "head_checked": "a66501a998a307b432eb69080f7efee427a1da04",
+      "file": "src/llama-moe-cache-io.h",
+      "blob": "15e563eb1a5fb2bb6072fac4b2e48e7281a9a634",
+      "last_file_commit": "a70ed5c5f4161c721dec2ea57d02d937d1d849f2",
+      "github_license": "MIT",
+      "same_source_at_head": true
+    },
+    {
+      "repo": "1bit-MONSTER/engine",
+      "pin": "8486b8518cbc43aaacf1830a1f8d50bd4e371341",
+      "head_checked": "aeb72daf278d3c7dc75cef87b216c63b66fbb58f",
+      "file": "moe/expert_cache.cpp",
+      "blob": "ee2b3568f6db371fb0aa5c3b88a2aa4111429846",
+      "last_file_commit": "1648c734f0827b48b4368b661021f426dd867fba",
+      "github_license": "NOASSERTION",
+      "file_spdx": "Apache-2.0",
+      "same_source_at_head": true
+    },
+    {
+      "repo": "TencentYoutuResearch/Palm-Infra",
+      "pin": "f49b5f819908395b617be3cbe00a764a976c7f0b",
+      "head_checked": "f49b5f819908395b617be3cbe00a764a976c7f0b",
+      "file": "storage/moe_expert_cache/io.cpp",
+      "blob": "88199d865887146fe508b7a603fd823f57d89ea9",
+      "last_file_commit": "ebf9d568abd4f8911f54a5f6923d57a1aa8dae19",
+      "github_license": "Apache-2.0",
+      "same_source_at_head": true
+    }
+  ]
+}

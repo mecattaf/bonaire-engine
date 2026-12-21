@@ -1,0 +1,270 @@
+{
+  "cases": [
+    {
+      "name": "move",
+      "old": "source target",
+      "new": "target source",
+      "args": "left right",
+      "expected": "move(right, left)"
+    },
+    {
+      "name": "label",
+      "old": "key value",
+      "new": "value key",
+      "args": "row.value row.key",
+      "expected": "label(row.key, row.value)"
+    },
+    {
+      "name": "connect",
+      "old": "host port",
+      "new": "host port",
+      "args": "cfg.server cfg.number",
+      "expected": "connect(cfg.server, cfg.number)"
+    },
+    {
+      "name": "copy",
+      "old": "src dst",
+      "new": "dst src",
+      "args": "dst src_path",
+      "expected": "copy(src_path, dst)"
+    },
+    {
+      "name": "post",
+      "old": "topic data retry",
+      "new": "retry topic data",
+      "args": "tag buf n",
+      "expected": "post(n, tag, buf)"
+    },
+    {
+      "name": "write",
+      "old": "file offset size",
+      "new": "file size offset",
+      "args": "fd req.pos req.len",
+      "expected": "write(fd, req.len, req.pos)"
+    },
+    {
+      "name": "draw",
+      "old": "x y radius",
+      "new": "radius y x",
+      "args": "p.y p.x r",
+      "expected": "draw(r, p.x, p.y)"
+    },
+    {
+      "name": "put",
+      "old": "bucket key payload",
+      "new": "key payload bucket",
+      "args": "dest item.id item.body",
+      "expected": "put(item.id, item.body, dest)"
+    },
+    {
+      "name": "fetch",
+      "old": "pool slot count step",
+      "new": "count pool step slot",
+      "args": "ctx.pool idx span stride",
+      "expected": "fetch(span, ctx.pool, stride, idx)"
+    },
+    {
+      "name": "crop",
+      "old": "left top width height",
+      "new": "height width top left",
+      "args": "r.x r.y r.w r.h",
+      "expected": "crop(r.h, r.w, r.y, r.x)"
+    },
+    {
+      "name": "bind",
+      "old": "addr family mode flags",
+      "new": "addr family mode flags",
+      "args": "ip af style opts.flags",
+      "expected": "bind(ip, af, style, opts.flags)"
+    },
+    {
+      "name": "route",
+      "old": "team job rank lane",
+      "new": "job lane team rank",
+      "args": "job team lane rank",
+      "expected": "route(team, rank, job, lane)"
+    }
+  ],
+  "runs": [
+    {
+      "name": "move",
+      "arm": "brief",
+      "prompt": "Update the Python call for the new parameter order. Preserve the value passed to each parameter. All arguments are stable, side-effect-free reads. Keep positional syntax. Return only the updated call on one line, without Markdown.\nTask\nOLD move(source, target)\nNEW move(target, source)\nCALL move(left, right)",
+      "tokens": 90,
+      "sha256": "8d3dc35032daca4baffce4f3e36dc2f22f621aa936482efb27e6c061aa7fa30b"
+    },
+    {
+      "name": "move",
+      "arm": "procedure",
+      "prompt": "Update the Python call for the new parameter order. Preserve the value passed to each parameter. All arguments are stable, side-effect-free reads. Keep positional syntax. Return only the updated call on one line, without Markdown.\nProcedure\n1. Pair each OLD parameter with the actual argument at that position. Local names may be misleading.\n2. Read the NEW parameters left to right. Copy each paired argument exactly, including any field access.\n3. Check every binding against OLD. Leave a correct call unchanged.\nExample\nOLD paint(shade, canvas, opacity)\nNEW paint(canvas, opacity, shade)\nCALL paint(palette.red, board, fade)\nOUTPUT paint(board, fade, palette.red)\nTask\nOLD move(source, target)\nNEW move(target, source)\nCALL move(left, right)",
+      "tokens": 192,
+      "sha256": "a0c3d28cf6bccdfa5662cd463d4340e1879a57f5c7ba0cb74f4f8d5f506b5111"
+    },
+    {
+      "name": "label",
+      "arm": "procedure",
+      "prompt": "Update the Python call for the new parameter order. Preserve the value passed to each parameter. All arguments are stable, side-effect-free reads. Keep positional syntax. Return only the updated call on one line, without Markdown.\nProcedure\n1. Pair each OLD parameter with the actual argument at that position. Local names may be misleading.\n2. Read the NEW parameters left to right. Copy each paired argument exactly, including any field access.\n3. Check every binding against OLD. Leave a correct call unchanged.\nExample\nOLD paint(shade, canvas, opacity)\nNEW paint(canvas, opacity, shade)\nCALL paint(palette.red, board, fade)\nOUTPUT paint(board, fade, palette.red)\nTask\nOLD label(key, value)\nNEW label(value, key)\nCALL label(row.value, row.key)",
+      "tokens": 194,
+      "sha256": "6c04b3947e78374102c55cb5b07d78ec059adf6bd159b00e5b7735205a528d52"
+    },
+    {
+      "name": "label",
+      "arm": "brief",
+      "prompt": "Update the Python call for the new parameter order. Preserve the value passed to each parameter. All arguments are stable, side-effect-free reads. Keep positional syntax. Return only the updated call on one line, without Markdown.\nTask\nOLD label(key, value)\nNEW label(value, key)\nCALL label(row.value, row.key)",
+      "tokens": 92,
+      "sha256": "b8403cf642661c02c6101ea2d8ff890e420f00f726c15c4e23d33554f2045a41"
+    },
+    {
+      "name": "connect",
+      "arm": "brief",
+      "prompt": "Update the Python call for the new parameter order. Preserve the value passed to each parameter. All arguments are stable, side-effect-free reads. Keep positional syntax. Return only the updated call on one line, without Markdown.\nTask\nOLD connect(host, port)\nNEW connect(host, port)\nCALL connect(cfg.server, cfg.number)",
+      "tokens": 92,
+      "sha256": "6e0ca09898ce552cb3129c7f1691480b28d6f7856c64f9f2a1140a177ab06bb6"
+    },
+    {
+      "name": "connect",
+      "arm": "procedure",
+      "prompt": "Update the Python call for the new parameter order. Preserve the value passed to each parameter. All arguments are stable, side-effect-free reads. Keep positional syntax. Return only the updated call on one line, without Markdown.\nProcedure\n1. Pair each OLD parameter with the actual argument at that position. Local names may be misleading.\n2. Read the NEW parameters left to right. Copy each paired argument exactly, including any field access.\n3. Check every binding against OLD. Leave a correct call unchanged.\nExample\nOLD paint(shade, canvas, opacity)\nNEW paint(canvas, opacity, shade)\nCALL paint(palette.red, board, fade)\nOUTPUT paint(board, fade, palette.red)\nTask\nOLD connect(host, port)\nNEW connect(host, port)\nCALL connect(cfg.server, cfg.number)",
+      "tokens": 194,
+      "sha256": "f2059642a24a9ca281981e51a7f40b9bf48ce4d7737f5bed191750fdcf26ac63"
+    },
+    {
+      "name": "copy",
+      "arm": "procedure",
+      "prompt": "Update the Python call for the new parameter order. Preserve the value passed to each parameter. All arguments are stable, side-effect-free reads. Keep positional syntax. Return only the updated call on one line, without Markdown.\nProcedure\n1. Pair each OLD parameter with the actual argument at that position. Local names may be misleading.\n2. Read the NEW parameters left to right. Copy each paired argument exactly, including any field access.\n3. Check every binding against OLD. Leave a correct call unchanged.\nExample\nOLD paint(shade, canvas, opacity)\nNEW paint(canvas, opacity, shade)\nCALL paint(palette.red, board, fade)\nOUTPUT paint(board, fade, palette.red)\nTask\nOLD copy(src, dst)\nNEW copy(dst, src)\nCALL copy(dst, src_path)",
+      "tokens": 193,
+      "sha256": "c2dc3aa22f9b70ce8b102a9bcb26c786b99de2302098d988b82da79c75e18380"
+    },
+    {
+      "name": "copy",
+      "arm": "brief",
+      "prompt": "Update the Python call for the new parameter order. Preserve the value passed to each parameter. All arguments are stable, side-effect-free reads. Keep positional syntax. Return only the updated call on one line, without Markdown.\nTask\nOLD copy(src, dst)\nNEW copy(dst, src)\nCALL copy(dst, src_path)",
+      "tokens": 91,
+      "sha256": "1605d572f85e3789cbef6a773bc704eb7a13686a7b7aeb599e115eef7c0a41e2"
+    },
+    {
+      "name": "post",
+      "arm": "brief",
+      "prompt": "Update the Python call for the new parameter order. Preserve the value passed to each parameter. All arguments are stable, side-effect-free reads. Keep positional syntax. Return only the updated call on one line, without Markdown.\nTask\nOLD post(topic, data, retry)\nNEW post(retry, topic, data)\nCALL post(tag, buf, n)",
+      "tokens": 97,
+      "sha256": "4719dd72374e167d7cf8d724cd08c3b2772bc74c9f8b9eb1aecf38bbe19f517f"
+    },
+    {
+      "name": "post",
+      "arm": "procedure",
+      "prompt": "Update the Python call for the new parameter order. Preserve the value passed to each parameter. All arguments are stable, side-effect-free reads. Keep positional syntax. Return only the updated call on one line, without Markdown.\nProcedure\n1. Pair each OLD parameter with the actual argument at that position. Local names may be misleading.\n2. Read the NEW parameters left to right. Copy each paired argument exactly, including any field access.\n3. Check every binding against OLD. Leave a correct call unchanged.\nExample\nOLD paint(shade, canvas, opacity)\nNEW paint(canvas, opacity, shade)\nCALL paint(palette.red, board, fade)\nOUTPUT paint(board, fade, palette.red)\nTask\nOLD post(topic, data, retry)\nNEW post(retry, topic, data)\nCALL post(tag, buf, n)",
+      "tokens": 199,
+      "sha256": "0f0697aef6e1e9b877c5d2c9d2efc79c35d11302dafa4d5dffea8784a7b53c02"
+    },
+    {
+      "name": "write",
+      "arm": "procedure",
+      "prompt": "Update the Python call for the new parameter order. Preserve the value passed to each parameter. All arguments are stable, side-effect-free reads. Keep positional syntax. Return only the updated call on one line, without Markdown.\nProcedure\n1. Pair each OLD parameter with the actual argument at that position. Local names may be misleading.\n2. Read the NEW parameters left to right. Copy each paired argument exactly, including any field access.\n3. Check every binding against OLD. Leave a correct call unchanged.\nExample\nOLD paint(shade, canvas, opacity)\nNEW paint(canvas, opacity, shade)\nCALL paint(palette.red, board, fade)\nOUTPUT paint(board, fade, palette.red)\nTask\nOLD write(file, offset, size)\nNEW write(file, size, offset)\nCALL write(fd, req.pos, req.len)",
+      "tokens": 200,
+      "sha256": "68c3747f97e6dfbf3d030fb9600069064f58dce40d4dc0425c26349e85be6fd7"
+    },
+    {
+      "name": "write",
+      "arm": "brief",
+      "prompt": "Update the Python call for the new parameter order. Preserve the value passed to each parameter. All arguments are stable, side-effect-free reads. Keep positional syntax. Return only the updated call on one line, without Markdown.\nTask\nOLD write(file, offset, size)\nNEW write(file, size, offset)\nCALL write(fd, req.pos, req.len)",
+      "tokens": 98,
+      "sha256": "59ee3771b49508f02625782ffdb644ba7f0cda7ad60e5609026f9af5992eac7f"
+    },
+    {
+      "name": "draw",
+      "arm": "brief",
+      "prompt": "Update the Python call for the new parameter order. Preserve the value passed to each parameter. All arguments are stable, side-effect-free reads. Keep positional syntax. Return only the updated call on one line, without Markdown.\nTask\nOLD draw(x, y, radius)\nNEW draw(radius, y, x)\nCALL draw(p.y, p.x, r)",
+      "tokens": 98,
+      "sha256": "97bec352fe7d3527f355110934abfbb66ba6cbc855d03b8fb72f986f2a09e6c0"
+    },
+    {
+      "name": "draw",
+      "arm": "procedure",
+      "prompt": "Update the Python call for the new parameter order. Preserve the value passed to each parameter. All arguments are stable, side-effect-free reads. Keep positional syntax. Return only the updated call on one line, without Markdown.\nProcedure\n1. Pair each OLD parameter with the actual argument at that position. Local names may be misleading.\n2. Read the NEW parameters left to right. Copy each paired argument exactly, including any field access.\n3. Check every binding against OLD. Leave a correct call unchanged.\nExample\nOLD paint(shade, canvas, opacity)\nNEW paint(canvas, opacity, shade)\nCALL paint(palette.red, board, fade)\nOUTPUT paint(board, fade, palette.red)\nTask\nOLD draw(x, y, radius)\nNEW draw(radius, y, x)\nCALL draw(p.y, p.x, r)",
+      "tokens": 200,
+      "sha256": "15c4e09ede6039ea040dcdbb9c22bf23403e73d087356df3b9c25503df3a65b5"
+    },
+    {
+      "name": "put",
+      "arm": "procedure",
+      "prompt": "Update the Python call for the new parameter order. Preserve the value passed to each parameter. All arguments are stable, side-effect-free reads. Keep positional syntax. Return only the updated call on one line, without Markdown.\nProcedure\n1. Pair each OLD parameter with the actual argument at that position. Local names may be misleading.\n2. Read the NEW parameters left to right. Copy each paired argument exactly, including any field access.\n3. Check every binding against OLD. Leave a correct call unchanged.\nExample\nOLD paint(shade, canvas, opacity)\nNEW paint(canvas, opacity, shade)\nCALL paint(palette.red, board, fade)\nOUTPUT paint(board, fade, palette.red)\nTask\nOLD put(bucket, key, payload)\nNEW put(key, payload, bucket)\nCALL put(dest, item.id, item.body)",
+      "tokens": 200,
+      "sha256": "57883f7496dc111b0a4c2282cac8daed6f0caaa386ed44f1d0af7e079a70bf34"
+    },
+    {
+      "name": "put",
+      "arm": "brief",
+      "prompt": "Update the Python call for the new parameter order. Preserve the value passed to each parameter. All arguments are stable, side-effect-free reads. Keep positional syntax. Return only the updated call on one line, without Markdown.\nTask\nOLD put(bucket, key, payload)\nNEW put(key, payload, bucket)\nCALL put(dest, item.id, item.body)",
+      "tokens": 98,
+      "sha256": "5589f8325c4ecc125865e4035479505d5b7714e643e80e5df086a8bc00cf925f"
+    },
+    {
+      "name": "fetch",
+      "arm": "brief",
+      "prompt": "Update the Python call for the new parameter order. Preserve the value passed to each parameter. All arguments are stable, side-effect-free reads. Keep positional syntax. Return only the updated call on one line, without Markdown.\nTask\nOLD fetch(pool, slot, count, step)\nNEW fetch(count, pool, step, slot)\nCALL fetch(ctx.pool, idx, span, stride)",
+      "tokens": 103,
+      "sha256": "1fbbfd1e6e32935c611e5815f5e55ff7390dd3cebd9cf70565c5d7b934b7d99d"
+    },
+    {
+      "name": "fetch",
+      "arm": "procedure",
+      "prompt": "Update the Python call for the new parameter order. Preserve the value passed to each parameter. All arguments are stable, side-effect-free reads. Keep positional syntax. Return only the updated call on one line, without Markdown.\nProcedure\n1. Pair each OLD parameter with the actual argument at that position. Local names may be misleading.\n2. Read the NEW parameters left to right. Copy each paired argument exactly, including any field access.\n3. Check every binding against OLD. Leave a correct call unchanged.\nExample\nOLD paint(shade, canvas, opacity)\nNEW paint(canvas, opacity, shade)\nCALL paint(palette.red, board, fade)\nOUTPUT paint(board, fade, palette.red)\nTask\nOLD fetch(pool, slot, count, step)\nNEW fetch(count, pool, step, slot)\nCALL fetch(ctx.pool, idx, span, stride)",
+      "tokens": 205,
+      "sha256": "492fb17d77e3e975c3f2063e52861b7632d439cee317e48f5bf179548fb5adf3"
+    },
+    {
+      "name": "crop",
+      "arm": "procedure",
+      "prompt": "Update the Python call for the new parameter order. Preserve the value passed to each parameter. All arguments are stable, side-effect-free reads. Keep positional syntax. Return only the updated call on one line, without Markdown.\nProcedure\n1. Pair each OLD parameter with the actual argument at that position. Local names may be misleading.\n2. Read the NEW parameters left to right. Copy each paired argument exactly, including any field access.\n3. Check every binding against OLD. Leave a correct call unchanged.\nExample\nOLD paint(shade, canvas, opacity)\nNEW paint(canvas, opacity, shade)\nCALL paint(palette.red, board, fade)\nOUTPUT paint(board, fade, palette.red)\nTask\nOLD crop(left, top, width, height)\nNEW crop(height, width, top, left)\nCALL crop(r.x, r.y, r.w, r.h)",
+      "tokens": 208,
+      "sha256": "83c11bf8fd7bd431f71c46a3f32c05f8565d5d4b74b7c05cadcc089ee912806d"
+    },
+    {
+      "name": "crop",
+      "arm": "brief",
+      "prompt": "Update the Python call for the new parameter order. Preserve the value passed to each parameter. All arguments are stable, side-effect-free reads. Keep positional syntax. Return only the updated call on one line, without Markdown.\nTask\nOLD crop(left, top, width, height)\nNEW crop(height, width, top, left)\nCALL crop(r.x, r.y, r.w, r.h)",
+      "tokens": 106,
+      "sha256": "e867db85b7ea60353bb7e4ebae5cfec765b90f52da464aafdd8c477645de5ff9"
+    },
+    {
+      "name": "bind",
+      "arm": "brief",
+      "prompt": "Update the Python call for the new parameter order. Preserve the value passed to each parameter. All arguments are stable, side-effect-free reads. Keep positional syntax. Return only the updated call on one line, without Markdown.\nTask\nOLD bind(addr, family, mode, flags)\nNEW bind(addr, family, mode, flags)\nCALL bind(ip, af, style, opts.flags)",
+      "tokens": 103,
+      "sha256": "9976362784e7d1cf136f2acd8e3a782f6c61f75cc94cab894a84f3c229a7f6ce"
+    },
+    {
+      "name": "bind",
+      "arm": "procedure",
+      "prompt": "Update the Python call for the new parameter order. Preserve the value passed to each parameter. All arguments are stable, side-effect-free reads. Keep positional syntax. Return only the updated call on one line, without Markdown.\nProcedure\n1. Pair each OLD parameter with the actual argument at that position. Local names may be misleading.\n2. Read the NEW parameters left to right. Copy each paired argument exactly, including any field access.\n3. Check every binding against OLD. Leave a correct call unchanged.\nExample\nOLD paint(shade, canvas, opacity)\nNEW paint(canvas, opacity, shade)\nCALL paint(palette.red, board, fade)\nOUTPUT paint(board, fade, palette.red)\nTask\nOLD bind(addr, family, mode, flags)\nNEW bind(addr, family, mode, flags)\nCALL bind(ip, af, style, opts.flags)",
+      "tokens": 205,
+      "sha256": "7d61cf33e709be5629777638d8901cb4eeeffb5bf7d80b02178d017309381356"
+    },
+    {
+      "name": "route",
+      "arm": "procedure",
+      "prompt": "Update the Python call for the new parameter order. Preserve the value passed to each parameter. All arguments are stable, side-effect-free reads. Keep positional syntax. Return only the updated call on one line, without Markdown.\nProcedure\n1. Pair each OLD parameter with the actual argument at that position. Local names may be misleading.\n2. Read the NEW parameters left to right. Copy each paired argument exactly, including any field access.\n3. Check every binding against OLD. Leave a correct call unchanged.\nExample\nOLD paint(shade, canvas, opacity)\nNEW paint(canvas, opacity, shade)\nCALL paint(palette.red, board, fade)\nOUTPUT paint(board, fade, palette.red)\nTask\nOLD route(team, job, rank, lane)\nNEW route(job, lane, team, rank)\nCALL route(job, team, lane, rank)",
+      "tokens": 204,
+      "sha256": "b4e0691808bf029971355dde5a5512d8aca7c9c7eb7978669546363379082125"
+    },
+    {
+      "name": "route",
+      "arm": "brief",
+      "prompt": "Update the Python call for the new parameter order. Preserve the value passed to each parameter. All arguments are stable, side-effect-free reads. Keep positional syntax. Return only the updated call on one line, without Markdown.\nTask\nOLD route(team, job, rank, lane)\nNEW route(job, lane, team, rank)\nCALL route(job, team, lane, rank)",
+      "tokens": 102,
+      "sha256": "7bf9533fa6881202b800dc5baf1ea5dc1fa7c19e2fd812e2a731b8af09290185"
+    }
+  ],
+  "binary": "95cb0faa68bde7f7fa69838b88e3c3e467d76502ea7977d329421b4ec5b0b596",
+  "tokenizer": "acfb8b5f1aefe5b6705cb33f4bd82e0525efcd6c26658f26a15397696983262e",
+  "template": "645a7ac3ff1a4fa088ef2ba66a333b68e102277a6ebdea12b71bba2d090acf90",
+  "bank": "17ac28790631bdfc0e4b3aa380583d235a30229b55bb4dbf807283fb1c4f9c7b",
+  "pages": "c2b16b127aa847b16e13383798a105e3b4fee8b993081c8bb943a621cae04d2b",
+  "tokenizers": "0.22.2",
+  "jinja2": "3.1.6",
+  "revision": "0fd0bfd5114e9bb85a1423a2908c6eac22ccdc66",
+  "harness": "a5cb1b929a0bd252cb5a8bb3e45f8be6c04e88d2e79876ece01746cf7a39d0fb",
+  "console_qualified": false,
+  "steps": 64,
+  "scope": "Strix lab greedy full call, no tools or thinking, one fresh process per arm."
+}

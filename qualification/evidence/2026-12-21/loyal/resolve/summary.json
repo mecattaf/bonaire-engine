@@ -1,0 +1,490 @@
+{
+  "scope": "Static local targets in two pinned indexes. No runtime or model calls.",
+  "console_qualified": false,
+  "kythe": {
+    "revision": "26056edfc953b5d4ea0ed8e94db072caa7f7d4c7",
+    "cards_sha256": "3fb1907326c7e22e21e3def5bd4756c92a1ec051a8d27347772ab05da2ed3dd1",
+    "coverage": {
+      "sites": 418,
+      "lines_with_multiple_sites": 14,
+      "distinct_two_hop_target_counts": {
+        "0": 136,
+        "1": 136,
+        "2": 17,
+        "3": 1,
+        "4": 55,
+        "5": 12,
+        "6": 5,
+        "7": 15,
+        "8": 7,
+        "9": 2,
+        "10": 2,
+        "11": 1,
+        "14": 2,
+        "15": 6,
+        "17": 1,
+        "19": 20
+      }
+    },
+    "local": {
+      "correct": 8,
+      "abstained": 0,
+      "results": [
+        {
+          "question": "Which call in indexer.ts, 505:9 or 687:12, reaches the changed declaration indexer.ts:590 in exactly 1 hop? Reply with the line number only.",
+          "result": "505",
+          "expected": "505"
+        },
+        {
+          "question": "Which call in indexer.ts, 505:9 or 687:12, reaches the changed declaration plugin_api.ts:193 in exactly 1 hop? Reply with the line number only.",
+          "result": "687",
+          "expected": "687"
+        },
+        {
+          "question": "Which call in indexer.ts, 244:15 or 2518:14, reaches the changed declaration indexer.ts:218 in exactly 1 hop? Reply with the line number only.",
+          "result": "244",
+          "expected": "244"
+        },
+        {
+          "question": "Which call in indexer.ts, 244:15 or 2518:14, reaches the changed declaration plugin_api.ts:157 in exactly 1 hop? Reply with the line number only.",
+          "result": "2518",
+          "expected": "2518"
+        },
+        {
+          "question": "Which call in indexer.ts, 2746:7 or 2785:7, reaches the changed declaration indexer.ts:2715 in exactly 1 hop? Reply with the line number only.",
+          "result": "2746",
+          "expected": "2746"
+        },
+        {
+          "question": "Which call in indexer.ts, 2746:7 or 2785:7, reaches the changed declaration plugin_api.ts:217 in exactly 1 hop? Reply with the line number only.",
+          "result": "2785",
+          "expected": "2785"
+        },
+        {
+          "question": "Which call in indexer.ts, 383:31 or 710:35, reaches the changed declaration indexer.ts:218 in exactly 2 hops? Reply with the line number only.",
+          "result": "383",
+          "expected": "383"
+        },
+        {
+          "question": "Which call in indexer.ts, 383:31 or 710:35, reaches the changed declaration utf8.ts:32 in exactly 2 hops? Reply with the line number only.",
+          "result": "710",
+          "expected": "710"
+        }
+      ]
+    },
+    "selected": {
+      "correct": 8,
+      "abstained": 0,
+      "results": [
+        {
+          "question": "Which call in indexer.ts, 505:9 or 687:12, reaches the changed declaration indexer.ts:590 in exactly 1 hop? Reply with the line number only.",
+          "result": "505",
+          "expected": "505"
+        },
+        {
+          "question": "Which call in indexer.ts, 505:9 or 687:12, reaches the changed declaration plugin_api.ts:193 in exactly 1 hop? Reply with the line number only.",
+          "result": "687",
+          "expected": "687"
+        },
+        {
+          "question": "Which call in indexer.ts, 244:15 or 2518:14, reaches the changed declaration indexer.ts:218 in exactly 1 hop? Reply with the line number only.",
+          "result": "244",
+          "expected": "244"
+        },
+        {
+          "question": "Which call in indexer.ts, 244:15 or 2518:14, reaches the changed declaration plugin_api.ts:157 in exactly 1 hop? Reply with the line number only.",
+          "result": "2518",
+          "expected": "2518"
+        },
+        {
+          "question": "Which call in indexer.ts, 2746:7 or 2785:7, reaches the changed declaration indexer.ts:2715 in exactly 1 hop? Reply with the line number only.",
+          "result": "2746",
+          "expected": "2746"
+        },
+        {
+          "question": "Which call in indexer.ts, 2746:7 or 2785:7, reaches the changed declaration plugin_api.ts:217 in exactly 1 hop? Reply with the line number only.",
+          "result": "2785",
+          "expected": "2785"
+        },
+        {
+          "question": "Which call in indexer.ts, 383:31 or 710:35, reaches the changed declaration indexer.ts:218 in exactly 2 hops? Reply with the line number only.",
+          "result": "383",
+          "expected": "383"
+        },
+        {
+          "question": "Which call in indexer.ts, 383:31 or 710:35, reaches the changed declaration utf8.ts:32 in exactly 2 hops? Reply with the line number only.",
+          "result": "710",
+          "expected": "710"
+        }
+      ]
+    },
+    "selected_coverage": {
+      "sites": 19,
+      "lines_with_multiple_sites": 0,
+      "distinct_two_hop_target_counts": {
+        "0": 14,
+        "1": 2,
+        "2": 3
+      }
+    },
+    "guarded": {
+      "correct": 6,
+      "abstained": 2,
+      "results": [
+        {
+          "question": "Which call in indexer.ts, 505:9 or 687:12, reaches the changed declaration indexer.ts:590 in exactly 1 hop? Reply with the line number only.",
+          "result": "505",
+          "expected": "505"
+        },
+        {
+          "question": "Which call in indexer.ts, 505:9 or 687:12, reaches the changed declaration plugin_api.ts:193 in exactly 1 hop? Reply with the line number only.",
+          "result": "687",
+          "expected": "687"
+        },
+        {
+          "question": "Which call in indexer.ts, 244:15 or 2518:14, reaches the changed declaration indexer.ts:218 in exactly 1 hop? Reply with the line number only.",
+          "result": "244",
+          "expected": "244"
+        },
+        {
+          "question": "Which call in indexer.ts, 244:15 or 2518:14, reaches the changed declaration plugin_api.ts:157 in exactly 1 hop? Reply with the line number only.",
+          "result": "2518",
+          "expected": "2518"
+        },
+        {
+          "question": "Which call in indexer.ts, 2746:7 or 2785:7, reaches the changed declaration indexer.ts:2715 in exactly 1 hop? Reply with the line number only.",
+          "result": "2746",
+          "expected": "2746"
+        },
+        {
+          "question": "Which call in indexer.ts, 2746:7 or 2785:7, reaches the changed declaration plugin_api.ts:217 in exactly 1 hop? Reply with the line number only.",
+          "result": "2785",
+          "expected": "2785"
+        },
+        {
+          "question": "Which call in indexer.ts, 383:31 or 710:35, reaches the changed declaration indexer.ts:218 in exactly 2 hops? Reply with the line number only.",
+          "result": "ambiguous",
+          "expected": "383"
+        },
+        {
+          "question": "Which call in indexer.ts, 383:31 or 710:35, reaches the changed declaration utf8.ts:32 in exactly 2 hops? Reply with the line number only.",
+          "result": "ambiguous",
+          "expected": "710"
+        }
+      ]
+    },
+    "filtering": {
+      "raw_calls": 747,
+      "raw_start_positions": 735,
+      "raw_ambiguous_starts": 11,
+      "direct_target_names_raw": 226,
+      "direct_target_names_retained": 104,
+      "retained_calls": 418,
+      "changed_direct_targets_at_exact_span": 0,
+      "hidden_ambiguity": [
+        {
+          "site": {
+            "path": "kythe/typescript/indexer.ts",
+            "start": 27080,
+            "end": 27109,
+            "line": 710,
+            "column": 35
+          },
+          "alternatives": [
+            {
+              "end": 27109,
+              "target": {
+                "corpus": "corpus",
+                "root": "",
+                "path": "kythe/typescript/utf8",
+                "language": "typescript",
+                "signature": "OffsetTable#type.lookupUtf8"
+              }
+            },
+            {
+              "end": 27120,
+              "target": {
+                "corpus": "corpus",
+                "root": "",
+                "path": "node_modules/typescript/lib/lib.es5",
+                "language": "typescript",
+                "signature": "Number.toString"
+              }
+            }
+          ]
+        },
+        {
+          "site": {
+            "path": "kythe/typescript/indexer.ts",
+            "start": 27174,
+            "end": 27201,
+            "line": 712,
+            "column": 33
+          },
+          "alternatives": [
+            {
+              "end": 27201,
+              "target": {
+                "corpus": "corpus",
+                "root": "",
+                "path": "kythe/typescript/utf8",
+                "language": "typescript",
+                "signature": "OffsetTable#type.lookupUtf8"
+              }
+            },
+            {
+              "end": 27212,
+              "target": {
+                "corpus": "corpus",
+                "root": "",
+                "path": "node_modules/typescript/lib/lib.es5",
+                "language": "typescript",
+                "signature": "Number.toString"
+              }
+            }
+          ]
+        },
+        {
+          "site": {
+            "path": "kythe/typescript/indexer.ts",
+            "start": 79939,
+            "end": 79987,
+            "line": 2075,
+            "column": 28
+          },
+          "alternatives": [
+            {
+              "end": 79987,
+              "target": {
+                "corpus": "corpus",
+                "root": "",
+                "path": "kythe/typescript/indexer",
+                "language": "typescript",
+                "signature": "toArray"
+              }
+            },
+            {
+              "end": 80026,
+              "target": {
+                "corpus": "corpus",
+                "root": "",
+                "path": "node_modules/typescript/lib/lib.es2015.core",
+                "language": "typescript",
+                "signature": "Array.find"
+              }
+            }
+          ]
+        }
+      ],
+      "two_hop_sets_reduced_on_retained_sites": 235,
+      "two_hop_sets_emptied_on_retained_sites": 54,
+      "distinct_two_hop_target_names_removed": 116,
+      "two_hop_loss_from_further_selection": [
+        {
+          "site": {
+            "path": "kythe/typescript/indexer.ts",
+            "start": 106368,
+            "end": 106383,
+            "line": 2746,
+            "column": 7
+          },
+          "lost": [
+            {
+              "corpus": "corpus",
+              "root": "",
+              "path": "kythe/typescript/indexer",
+              "language": "typescript",
+              "signature": "Visitor#type.emitEdge"
+            },
+            {
+              "corpus": "corpus",
+              "root": "",
+              "path": "kythe/typescript/indexer",
+              "language": "typescript",
+              "signature": "Visitor#type.emitFact"
+            },
+            {
+              "corpus": "corpus",
+              "root": "",
+              "path": "kythe/typescript/indexer",
+              "language": "typescript",
+              "signature": "Visitor#type.emitModuleAnchor"
+            },
+            {
+              "corpus": "corpus",
+              "root": "",
+              "path": "kythe/typescript/indexer",
+              "language": "typescript",
+              "signature": "Visitor#type.getSyntheticFileInitVName"
+            },
+            {
+              "corpus": "corpus",
+              "root": "",
+              "path": "kythe/typescript/indexer",
+              "language": "typescript",
+              "signature": "Visitor#type.newAnchor"
+            }
+          ]
+        }
+      ]
+    },
+    "entries_sha256": "b87d3173919ff73e4999b1ca747365f1536b5642ea4c2e137f31ec9a730b0d27",
+    "confirmed_end": {
+      "correct": 8,
+      "abstained": 0,
+      "results": [
+        {
+          "question": "Which call in indexer.ts, 505:9 or 687:12, reaches the changed declaration indexer.ts:590 in exactly 1 hop? Reply with the line number only.",
+          "result": "505",
+          "expected": "505"
+        },
+        {
+          "question": "Which call in indexer.ts, 505:9 or 687:12, reaches the changed declaration plugin_api.ts:193 in exactly 1 hop? Reply with the line number only.",
+          "result": "687",
+          "expected": "687"
+        },
+        {
+          "question": "Which call in indexer.ts, 244:15 or 2518:14, reaches the changed declaration indexer.ts:218 in exactly 1 hop? Reply with the line number only.",
+          "result": "244",
+          "expected": "244"
+        },
+        {
+          "question": "Which call in indexer.ts, 244:15 or 2518:14, reaches the changed declaration plugin_api.ts:157 in exactly 1 hop? Reply with the line number only.",
+          "result": "2518",
+          "expected": "2518"
+        },
+        {
+          "question": "Which call in indexer.ts, 2746:7 or 2785:7, reaches the changed declaration indexer.ts:2715 in exactly 1 hop? Reply with the line number only.",
+          "result": "2746",
+          "expected": "2746"
+        },
+        {
+          "question": "Which call in indexer.ts, 2746:7 or 2785:7, reaches the changed declaration plugin_api.ts:217 in exactly 1 hop? Reply with the line number only.",
+          "result": "2785",
+          "expected": "2785"
+        },
+        {
+          "question": "Which call in indexer.ts, 383:31 or 710:35, reaches the changed declaration indexer.ts:218 in exactly 2 hops? Reply with the line number only.",
+          "result": "383",
+          "expected": "383"
+        },
+        {
+          "question": "Which call in indexer.ts, 383:31 or 710:35, reaches the changed declaration utf8.ts:32 in exactly 2 hops? Reply with the line number only.",
+          "result": "710",
+          "expected": "710"
+        }
+      ]
+    },
+    "negative_controls": [
+      {
+        "question": "Which call in indexer.ts, 710:35 or 712:33, reaches the changed declaration utf8.ts:32 in exactly 2 hops? Reply with the line number only.",
+        "local": "both_reach"
+      },
+      {
+        "question": "Which call in indexer.ts, 505:9 or 687:12, reaches the changed declaration utf8.ts:32 in exactly 1 hop? Reply with the line number only.",
+        "local": "neither_reaches"
+      },
+      {
+        "question": "Which call in indexer.ts, 505:9 or 687:12, reaches the changed declaration utf8.ts:120000 in exactly 1 hop? Reply with the line number only.",
+        "local": "absent_target"
+      }
+    ],
+    "controls": [
+      {
+        "line": 710,
+        "column": 35,
+        "end": null,
+        "status": "ambiguous",
+        "card_id": null
+      },
+      {
+        "line": 710,
+        "column": 35,
+        "end": 27109,
+        "status": "resolved",
+        "card_id": "559e74c914f9de66a5a0ea52d7baef3ef6df1ce1fc5c8fb7e7e4cd9eb5748a26"
+      },
+      {
+        "line": 710,
+        "column": 35,
+        "end": 27120,
+        "status": "unresolved",
+        "card_id": null
+      },
+      {
+        "line": 710,
+        "column": 35,
+        "end": 27121,
+        "status": "absent",
+        "card_id": null
+      },
+      {
+        "line": 2746,
+        "column": 7,
+        "end": null,
+        "status": "resolved",
+        "card_id": "761174a531bff9d9ad0a9c974beb41f5bfc53b65e600e7cc1ac199d4b907f9d0"
+      }
+    ]
+  },
+  "clang": {
+    "revision": "85248336684ca28e0c2c5ca3793bfc66df551d67",
+    "cards_sha256": "09eb095b0bc7660db9955675262c1d64ee10a46e06d95bf88a2abab8222bbb2e",
+    "coverage": {
+      "sites": 50,
+      "lines_with_multiple_sites": 13,
+      "distinct_two_hop_target_counts": {
+        "0": 25,
+        "1": 22,
+        "2": 1,
+        "3": 2
+      }
+    },
+    "local": {
+      "correct": 8,
+      "abstained": 0,
+      "results": [
+        {
+          "question": "Which call in trial.cpp, 132:21 or 148:19, reaches the changed declaration graph.h:62 in exactly 1 hop? Reply with the line number only.",
+          "result": "132",
+          "expected": "132"
+        },
+        {
+          "question": "Which call in trial.cpp, 132:21 or 148:19, reaches the changed declaration graph.h:99 in exactly 1 hop? Reply with the line number only.",
+          "result": "148",
+          "expected": "148"
+        },
+        {
+          "question": "Which call in trial.cpp, 148:40 or 151:38, reaches the changed declaration graph.h:164 in exactly 1 hop? Reply with the line number only.",
+          "result": "148",
+          "expected": "148"
+        },
+        {
+          "question": "Which call in trial.cpp, 148:40 or 151:38, reaches the changed declaration graph.h:107 in exactly 1 hop? Reply with the line number only.",
+          "result": "151",
+          "expected": "151"
+        },
+        {
+          "question": "Which call in trial.cpp, 37:22 or 170:22, reaches the changed declaration weights.h:147 in exactly 1 hop? Reply with the line number only.",
+          "result": "37",
+          "expected": "37"
+        },
+        {
+          "question": "Which call in trial.cpp, 37:22 or 170:22, reaches the changed declaration weights.h:151 in exactly 1 hop? Reply with the line number only.",
+          "result": "170",
+          "expected": "170"
+        },
+        {
+          "question": "Which call in trial.cpp, 121:13 or 129:42, reaches the changed declaration weights.h:130 in exactly 2 hops? Reply with the line number only.",
+          "result": "121",
+          "expected": "121"
+        },
+        {
+          "question": "Which call in trial.cpp, 121:13 or 129:42, reaches the changed declaration linux_pool.h:103 in exactly 2 hops? Reply with the line number only.",
+          "result": "129",
+          "expected": "129"
+        }
+      ]
+    }
+  }
+}

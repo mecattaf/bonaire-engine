@@ -17,6 +17,10 @@ DarkGarlic and Vampyre. PS4 execution is unverified. The
 [dense Loyal 6GB 27B](docs/LOYAL.md#original-loyal-6gb-on-one-machine)
 is a separate single-console candidate.
 
+[Choosing how much help to give Pups](docs/PUPS-RESEARCH.md) collects
+the unaided, retrieval, dependency lookup and prefix-reuse experiments.
+[Check attended admission first](docs/PUPS-ADMISSION.md) before console work.
+
 The first package is the unchanged Garlic Qwen3.5-9B control. Published-precision Ternary-Bonsai-2-9B, Ornith-1.5-9B and Bonsai 2.5 27B follow in gate order. Every model runs whole on one console.
 
 The first [physical Linux 9B engineering trial](docs/operations/live-linux-9b.md)

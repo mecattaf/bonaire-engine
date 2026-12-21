@@ -1,0 +1,68 @@
+{
+  "pairs": {
+    "both": [
+      "move",
+      "label",
+      "connect",
+      "copy",
+      "post",
+      "draw",
+      "put",
+      "bind"
+    ],
+    "brief_only": [],
+    "procedure_only": [
+      "write",
+      "fetch",
+      "crop"
+    ],
+    "neither": [
+      "route"
+    ]
+  },
+  "totals": {
+    "brief": {
+      "passed": 8,
+      "unchanged_passed": 2,
+      "emitted_ids": 113,
+      "prompt": 1170,
+      "expert_bytes": 58875265792,
+      "engram_bytes": 76804096,
+      "load_ms": 44345.011,
+      "prompt_ms": 110797.17599999999,
+      "decode_ms": 24995.436
+    },
+    "procedure": {
+      "passed": 11,
+      "unchanged_passed": 2,
+      "emitted_ids": 113,
+      "prompt": 2394,
+      "expert_bytes": 86010511616,
+      "engram_bytes": 151842816,
+      "load_ms": 45073.164000000004,
+      "prompt_ms": 188905.894,
+      "decode_ms": 23967.359
+    }
+  },
+  "plan_sha256": "4e853fd7f907a8ab1b15ee324b017f96f00558116329e309878cd6be7741bf36",
+  "rows_sha256": "4fc1364c9230429722a3d81afc982c36f0c6e0d781527feb9a50236c4713a33b",
+  "deterministic": {
+    "outputs": [
+      "move(right, left)",
+      "label(row.key, row.value)",
+      "connect(cfg.server, cfg.number)",
+      "copy(src_path, dst)",
+      "post(n, tag, buf)",
+      "write(fd, req.len, req.pos)",
+      "draw(r, p.x, p.y)",
+      "put(item.id, item.body, dest)",
+      "fetch(span, ctx.pool, stride, idx)",
+      "crop(r.h, r.w, r.y, r.x)",
+      "bind(ip, af, style, opts.flags)",
+      "route(team, rank, job, lane)"
+    ],
+    "elapsed_ns": 135014,
+    "passed": 12
+  },
+  "console_qualified": false
+}

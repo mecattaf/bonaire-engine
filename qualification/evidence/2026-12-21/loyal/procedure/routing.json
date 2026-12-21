@@ -1,0 +1,1520 @@
+{
+  "scope": "Post-hoc routing simulation from four separate cold runs per case. No timing, warm state, actual PS4 or general code verification.",
+  "single": {
+    "bare": {
+      "grades": {
+        "pass": 1,
+        "format": 10,
+        "order": 1
+      },
+      "max_prompt": 72,
+      "calls": 12,
+      "prompt": 762,
+      "generated": 135,
+      "expert_bytes": 48517288704,
+      "accepted": 1,
+      "correct": 1,
+      "wrong": 0,
+      "unresolved": 11,
+      "ledger": [
+        {
+          "name": "move",
+          "attempted": [
+            "bare"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "label",
+          "attempted": [
+            "bare"
+          ],
+          "accepted": false
+        },
+        {
+          "name": "connect",
+          "attempted": [
+            "bare"
+          ],
+          "accepted": false
+        },
+        {
+          "name": "copy",
+          "attempted": [
+            "bare"
+          ],
+          "accepted": false
+        },
+        {
+          "name": "post",
+          "attempted": [
+            "bare"
+          ],
+          "accepted": false
+        },
+        {
+          "name": "write",
+          "attempted": [
+            "bare"
+          ],
+          "accepted": false
+        },
+        {
+          "name": "draw",
+          "attempted": [
+            "bare"
+          ],
+          "accepted": false
+        },
+        {
+          "name": "put",
+          "attempted": [
+            "bare"
+          ],
+          "accepted": false
+        },
+        {
+          "name": "fetch",
+          "attempted": [
+            "bare"
+          ],
+          "accepted": false
+        },
+        {
+          "name": "crop",
+          "attempted": [
+            "bare"
+          ],
+          "accepted": false
+        },
+        {
+          "name": "bind",
+          "attempted": [
+            "bare"
+          ],
+          "accepted": false
+        },
+        {
+          "name": "route",
+          "attempted": [
+            "bare"
+          ],
+          "accepted": false
+        }
+      ]
+    },
+    "compact": {
+      "grades": {
+        "pass": 4,
+        "arguments": 5,
+        "order": 3
+      },
+      "max_prompt": 77,
+      "calls": 12,
+      "prompt": 822,
+      "generated": 112,
+      "expert_bytes": 48429667840,
+      "accepted": 4,
+      "correct": 4,
+      "wrong": 0,
+      "unresolved": 8,
+      "ledger": [
+        {
+          "name": "move",
+          "attempted": [
+            "compact"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "label",
+          "attempted": [
+            "compact"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "connect",
+          "attempted": [
+            "compact"
+          ],
+          "accepted": false
+        },
+        {
+          "name": "copy",
+          "attempted": [
+            "compact"
+          ],
+          "accepted": false
+        },
+        {
+          "name": "post",
+          "attempted": [
+            "compact"
+          ],
+          "accepted": false
+        },
+        {
+          "name": "write",
+          "attempted": [
+            "compact"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "draw",
+          "attempted": [
+            "compact"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "put",
+          "attempted": [
+            "compact"
+          ],
+          "accepted": false
+        },
+        {
+          "name": "fetch",
+          "attempted": [
+            "compact"
+          ],
+          "accepted": false
+        },
+        {
+          "name": "crop",
+          "attempted": [
+            "compact"
+          ],
+          "accepted": false
+        },
+        {
+          "name": "bind",
+          "attempted": [
+            "compact"
+          ],
+          "accepted": false
+        },
+        {
+          "name": "route",
+          "attempted": [
+            "compact"
+          ],
+          "accepted": false
+        }
+      ]
+    },
+    "brief": {
+      "grades": {
+        "pass": 8,
+        "arguments": 2,
+        "order": 2
+      },
+      "max_prompt": 106,
+      "calls": 12,
+      "prompt": 1170,
+      "generated": 113,
+      "expert_bytes": 58875265792,
+      "accepted": 8,
+      "correct": 8,
+      "wrong": 0,
+      "unresolved": 4,
+      "ledger": [
+        {
+          "name": "move",
+          "attempted": [
+            "brief"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "label",
+          "attempted": [
+            "brief"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "connect",
+          "attempted": [
+            "brief"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "copy",
+          "attempted": [
+            "brief"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "post",
+          "attempted": [
+            "brief"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "write",
+          "attempted": [
+            "brief"
+          ],
+          "accepted": false
+        },
+        {
+          "name": "draw",
+          "attempted": [
+            "brief"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "put",
+          "attempted": [
+            "brief"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "fetch",
+          "attempted": [
+            "brief"
+          ],
+          "accepted": false
+        },
+        {
+          "name": "crop",
+          "attempted": [
+            "brief"
+          ],
+          "accepted": false
+        },
+        {
+          "name": "bind",
+          "attempted": [
+            "brief"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "route",
+          "attempted": [
+            "brief"
+          ],
+          "accepted": false
+        }
+      ]
+    },
+    "procedure": {
+      "grades": {
+        "pass": 11,
+        "order": 1
+      },
+      "max_prompt": 208,
+      "calls": 12,
+      "prompt": 2394,
+      "generated": 113,
+      "expert_bytes": 86010511616,
+      "accepted": 11,
+      "correct": 11,
+      "wrong": 0,
+      "unresolved": 1,
+      "ledger": [
+        {
+          "name": "move",
+          "attempted": [
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "label",
+          "attempted": [
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "connect",
+          "attempted": [
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "copy",
+          "attempted": [
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "post",
+          "attempted": [
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "write",
+          "attempted": [
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "draw",
+          "attempted": [
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "put",
+          "attempted": [
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "fetch",
+          "attempted": [
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "crop",
+          "attempted": [
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "bind",
+          "attempted": [
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "route",
+          "attempted": [
+            "procedure"
+          ],
+          "accepted": false
+        }
+      ]
+    }
+  },
+  "routes": {
+    "bare_syntax": {
+      "calls": 22,
+      "prompt": 2764,
+      "generated": 232,
+      "expert_bytes": 120432750848,
+      "accepted": 12,
+      "correct": 10,
+      "wrong": 2,
+      "unresolved": 0,
+      "ledger": [
+        {
+          "name": "move",
+          "attempted": [
+            "bare"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "label",
+          "attempted": [
+            "bare",
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "connect",
+          "attempted": [
+            "bare",
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "copy",
+          "attempted": [
+            "bare",
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "post",
+          "attempted": [
+            "bare",
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "write",
+          "attempted": [
+            "bare"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "draw",
+          "attempted": [
+            "bare",
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "put",
+          "attempted": [
+            "bare",
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "fetch",
+          "attempted": [
+            "bare",
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "crop",
+          "attempted": [
+            "bare",
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "bind",
+          "attempted": [
+            "bare",
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "route",
+          "attempted": [
+            "bare",
+            "procedure"
+          ],
+          "accepted": true
+        }
+      ]
+    },
+    "bare_arguments": {
+      "calls": 22,
+      "prompt": 2764,
+      "generated": 232,
+      "expert_bytes": 120432750848,
+      "accepted": 12,
+      "correct": 10,
+      "wrong": 2,
+      "unresolved": 0,
+      "ledger": [
+        {
+          "name": "move",
+          "attempted": [
+            "bare"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "label",
+          "attempted": [
+            "bare",
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "connect",
+          "attempted": [
+            "bare",
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "copy",
+          "attempted": [
+            "bare",
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "post",
+          "attempted": [
+            "bare",
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "write",
+          "attempted": [
+            "bare"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "draw",
+          "attempted": [
+            "bare",
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "put",
+          "attempted": [
+            "bare",
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "fetch",
+          "attempted": [
+            "bare",
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "crop",
+          "attempted": [
+            "bare",
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "bind",
+          "attempted": [
+            "bare",
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "route",
+          "attempted": [
+            "bare",
+            "procedure"
+          ],
+          "accepted": true
+        }
+      ]
+    },
+    "bare_exact": {
+      "calls": 23,
+      "prompt": 2964,
+      "generated": 242,
+      "expert_bytes": 127669553664,
+      "accepted": 11,
+      "correct": 11,
+      "wrong": 0,
+      "unresolved": 1,
+      "ledger": [
+        {
+          "name": "move",
+          "attempted": [
+            "bare"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "label",
+          "attempted": [
+            "bare",
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "connect",
+          "attempted": [
+            "bare",
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "copy",
+          "attempted": [
+            "bare",
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "post",
+          "attempted": [
+            "bare",
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "write",
+          "attempted": [
+            "bare",
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "draw",
+          "attempted": [
+            "bare",
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "put",
+          "attempted": [
+            "bare",
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "fetch",
+          "attempted": [
+            "bare",
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "crop",
+          "attempted": [
+            "bare",
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "bind",
+          "attempted": [
+            "bare",
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "route",
+          "attempted": [
+            "bare",
+            "procedure"
+          ],
+          "accepted": false
+        }
+      ]
+    },
+    "compact_syntax": {
+      "calls": 12,
+      "prompt": 822,
+      "generated": 112,
+      "expert_bytes": 48429667840,
+      "accepted": 12,
+      "correct": 4,
+      "wrong": 8,
+      "unresolved": 0,
+      "ledger": [
+        {
+          "name": "move",
+          "attempted": [
+            "compact"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "label",
+          "attempted": [
+            "compact"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "connect",
+          "attempted": [
+            "compact"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "copy",
+          "attempted": [
+            "compact"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "post",
+          "attempted": [
+            "compact"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "write",
+          "attempted": [
+            "compact"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "draw",
+          "attempted": [
+            "compact"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "put",
+          "attempted": [
+            "compact"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "fetch",
+          "attempted": [
+            "compact"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "crop",
+          "attempted": [
+            "compact"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "bind",
+          "attempted": [
+            "compact"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "route",
+          "attempted": [
+            "compact"
+          ],
+          "accepted": true
+        }
+      ]
+    },
+    "compact_arguments": {
+      "calls": 17,
+      "prompt": 1822,
+      "generated": 162,
+      "expert_bytes": 84470766336,
+      "accepted": 12,
+      "correct": 9,
+      "wrong": 3,
+      "unresolved": 0,
+      "ledger": [
+        {
+          "name": "move",
+          "attempted": [
+            "compact"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "label",
+          "attempted": [
+            "compact"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "connect",
+          "attempted": [
+            "compact",
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "copy",
+          "attempted": [
+            "compact",
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "post",
+          "attempted": [
+            "compact"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "write",
+          "attempted": [
+            "compact"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "draw",
+          "attempted": [
+            "compact"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "put",
+          "attempted": [
+            "compact",
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "fetch",
+          "attempted": [
+            "compact"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "crop",
+          "attempted": [
+            "compact",
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "bind",
+          "attempted": [
+            "compact",
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "route",
+          "attempted": [
+            "compact"
+          ],
+          "accepted": true
+        }
+      ]
+    },
+    "compact_exact": {
+      "calls": 20,
+      "prompt": 2430,
+      "generated": 191,
+      "expert_bytes": 106162459648,
+      "accepted": 11,
+      "correct": 11,
+      "wrong": 0,
+      "unresolved": 1,
+      "ledger": [
+        {
+          "name": "move",
+          "attempted": [
+            "compact"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "label",
+          "attempted": [
+            "compact"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "connect",
+          "attempted": [
+            "compact",
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "copy",
+          "attempted": [
+            "compact",
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "post",
+          "attempted": [
+            "compact",
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "write",
+          "attempted": [
+            "compact"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "draw",
+          "attempted": [
+            "compact"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "put",
+          "attempted": [
+            "compact",
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "fetch",
+          "attempted": [
+            "compact",
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "crop",
+          "attempted": [
+            "compact",
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "bind",
+          "attempted": [
+            "compact",
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "route",
+          "attempted": [
+            "compact",
+            "procedure"
+          ],
+          "accepted": false
+        }
+      ]
+    },
+    "brief_syntax": {
+      "calls": 12,
+      "prompt": 1170,
+      "generated": 113,
+      "expert_bytes": 58875265792,
+      "accepted": 12,
+      "correct": 8,
+      "wrong": 4,
+      "unresolved": 0,
+      "ledger": [
+        {
+          "name": "move",
+          "attempted": [
+            "brief"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "label",
+          "attempted": [
+            "brief"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "connect",
+          "attempted": [
+            "brief"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "copy",
+          "attempted": [
+            "brief"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "post",
+          "attempted": [
+            "brief"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "write",
+          "attempted": [
+            "brief"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "draw",
+          "attempted": [
+            "brief"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "put",
+          "attempted": [
+            "brief"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "fetch",
+          "attempted": [
+            "brief"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "crop",
+          "attempted": [
+            "brief"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "bind",
+          "attempted": [
+            "brief"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "route",
+          "attempted": [
+            "brief"
+          ],
+          "accepted": true
+        }
+      ]
+    },
+    "brief_arguments": {
+      "calls": 14,
+      "prompt": 1578,
+      "generated": 137,
+      "expert_bytes": 73651716352,
+      "accepted": 12,
+      "correct": 10,
+      "wrong": 2,
+      "unresolved": 0,
+      "ledger": [
+        {
+          "name": "move",
+          "attempted": [
+            "brief"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "label",
+          "attempted": [
+            "brief"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "connect",
+          "attempted": [
+            "brief"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "copy",
+          "attempted": [
+            "brief"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "post",
+          "attempted": [
+            "brief"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "write",
+          "attempted": [
+            "brief",
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "draw",
+          "attempted": [
+            "brief"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "put",
+          "attempted": [
+            "brief"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "fetch",
+          "attempted": [
+            "brief"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "crop",
+          "attempted": [
+            "brief",
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "bind",
+          "attempted": [
+            "brief"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "route",
+          "attempted": [
+            "brief"
+          ],
+          "accepted": true
+        }
+      ]
+    },
+    "brief_exact": {
+      "calls": 16,
+      "prompt": 1987,
+      "generated": 158,
+      "expert_bytes": 88172960512,
+      "accepted": 11,
+      "correct": 11,
+      "wrong": 0,
+      "unresolved": 1,
+      "ledger": [
+        {
+          "name": "move",
+          "attempted": [
+            "brief"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "label",
+          "attempted": [
+            "brief"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "connect",
+          "attempted": [
+            "brief"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "copy",
+          "attempted": [
+            "brief"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "post",
+          "attempted": [
+            "brief"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "write",
+          "attempted": [
+            "brief",
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "draw",
+          "attempted": [
+            "brief"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "put",
+          "attempted": [
+            "brief"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "fetch",
+          "attempted": [
+            "brief",
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "crop",
+          "attempted": [
+            "brief",
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "bind",
+          "attempted": [
+            "brief"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "route",
+          "attempted": [
+            "brief",
+            "procedure"
+          ],
+          "accepted": false
+        }
+      ]
+    },
+    "arity_3": {
+      "calls": 12,
+      "prompt": 1986,
+      "generated": 113,
+      "expert_bytes": 77059572480,
+      "accepted": 11,
+      "correct": 11,
+      "wrong": 0,
+      "unresolved": 1,
+      "ledger": [
+        {
+          "name": "move",
+          "attempted": [
+            "brief"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "label",
+          "attempted": [
+            "brief"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "connect",
+          "attempted": [
+            "brief"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "copy",
+          "attempted": [
+            "brief"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "post",
+          "attempted": [
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "write",
+          "attempted": [
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "draw",
+          "attempted": [
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "put",
+          "attempted": [
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "fetch",
+          "attempted": [
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "crop",
+          "attempted": [
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "bind",
+          "attempted": [
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "route",
+          "attempted": [
+            "procedure"
+          ],
+          "accepted": false
+        }
+      ]
+    },
+    "arity_4": {
+      "calls": 12,
+      "prompt": 1578,
+      "generated": 113,
+      "expert_bytes": 67971672576,
+      "accepted": 10,
+      "correct": 10,
+      "wrong": 0,
+      "unresolved": 2,
+      "ledger": [
+        {
+          "name": "move",
+          "attempted": [
+            "brief"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "label",
+          "attempted": [
+            "brief"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "connect",
+          "attempted": [
+            "brief"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "copy",
+          "attempted": [
+            "brief"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "post",
+          "attempted": [
+            "brief"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "write",
+          "attempted": [
+            "brief"
+          ],
+          "accepted": false
+        },
+        {
+          "name": "draw",
+          "attempted": [
+            "brief"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "put",
+          "attempted": [
+            "brief"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "fetch",
+          "attempted": [
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "crop",
+          "attempted": [
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "bind",
+          "attempted": [
+            "procedure"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "route",
+          "attempted": [
+            "procedure"
+          ],
+          "accepted": false
+        }
+      ]
+    }
+  }
+}

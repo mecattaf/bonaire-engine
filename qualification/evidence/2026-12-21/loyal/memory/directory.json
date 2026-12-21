@@ -1,0 +1,379 @@
+{
+  "binary": "95cb0faa68bde7f7fa69838b88e3c3e467d76502ea7977d329421b4ec5b0b596",
+  "console_qualified": false,
+  "scope": "Strix lab. Twelve unrelated requests to the same fixed directory. Greedy. Creator includes save time. Cold processes. No shared writable state.",
+  "shared": 221,
+  "split": 192,
+  "first_changed_position": 52,
+  "rejection": "stopped: snapshot identity",
+  "results": [
+    {
+      "i": 0,
+      "answer": "London",
+      "passed": true,
+      "run": {
+        "scores_sha256": "2000a7157fb273a29652025e7f73b244797fdd8e9c5ecc0d5ddd2aeb7becdff9",
+        "snapshot": {
+          "snapshot": "save",
+          "tokens": 192,
+          "bytes": 70337372,
+          "sha256": "0b14aa8c8343408ff83813b1264cf55f3c88d81189a4410c294ecae7da069606",
+          "io_ms": 241.118,
+          "expert_bytes_before": 5698758912,
+          "console_qualified": false
+        },
+        "prompt": 239,
+        "prompt_sha256": "7e9132e4fddc60a5a647638ec4a3217c0f6165d07e8d24c4d9eaf37c60245709",
+        "seed": null,
+        "ids": [
+          38261,
+          248046
+        ],
+        "completed": true,
+        "expert_bytes": 6780834048,
+        "engram_bytes": 10457088,
+        "load_ms": 2540.905,
+        "prompt_ms": 11131.928,
+        "decode_ms": 158.912
+      }
+    },
+    {
+      "i": 1,
+      "answer": "Perth",
+      "passed": true,
+      "run": {
+        "scores_sha256": "55b36d1ee799bcabbffae958cf1e04ffffb0df572354f687a176ca8bd62bdef3",
+        "snapshot": {
+          "snapshot": "restore",
+          "tokens": 192,
+          "bytes": 70337372,
+          "sha256": "0b14aa8c8343408ff83813b1264cf55f3c88d81189a4410c294ecae7da069606",
+          "io_ms": 202.598,
+          "expert_bytes_before": 0,
+          "console_qualified": false
+        },
+        "prompt": 237,
+        "prompt_sha256": "fceb031c3a6a4c8e187956ad6282465ec0c3da81da83004a5d8a32c1658b8570",
+        "seed": null,
+        "ids": [
+          3758,
+          337,
+          248046
+        ],
+        "completed": true,
+        "expert_bytes": 2911054336,
+        "engram_bytes": 2686976,
+        "load_ms": 2677.91,
+        "prompt_ms": 3768.693,
+        "decode_ms": 376.356
+      }
+    },
+    {
+      "i": 2,
+      "answer": "Rome",
+      "passed": true,
+      "run": {
+        "scores_sha256": "06516cd4b9142da5f924bc02b3452f00a405efa9e0548c9f6713e50279784c08",
+        "snapshot": {
+          "snapshot": "restore",
+          "tokens": 192,
+          "bytes": 70337372,
+          "sha256": "0b14aa8c8343408ff83813b1264cf55f3c88d81189a4410c294ecae7da069606",
+          "io_ms": 199.963,
+          "expert_bytes_before": 0,
+          "console_qualified": false
+        },
+        "prompt": 237,
+        "prompt_sha256": "6e39190ed34ee38c632cfdfda63faeced73bf2f8bc6224d3d887b0d44f620ec9",
+        "seed": null,
+        "ids": [
+          49,
+          617,
+          248046
+        ],
+        "completed": true,
+        "expert_bytes": 2936574976,
+        "engram_bytes": 2682880,
+        "load_ms": 2764.884,
+        "prompt_ms": 4148.057,
+        "decode_ms": 404.638
+      }
+    },
+    {
+      "i": 3,
+      "answer": "Oslo",
+      "passed": true,
+      "run": {
+        "scores_sha256": "ec3fbd6e653583c020409335f021fbfa03da42191a85b602e11db8cc7b199e7b",
+        "snapshot": {
+          "snapshot": "restore",
+          "tokens": 192,
+          "bytes": 70337372,
+          "sha256": "0b14aa8c8343408ff83813b1264cf55f3c88d81189a4410c294ecae7da069606",
+          "io_ms": 194.668,
+          "expert_bytes_before": 0,
+          "console_qualified": false
+        },
+        "prompt": 240,
+        "prompt_sha256": "fa82a2a447d7ead5352e5072c44aa23a56efaeb0c57b7ba3064928daba28ee36",
+        "seed": null,
+        "ids": [
+          27925,
+          379,
+          248046
+        ],
+        "completed": true,
+        "expert_bytes": 3091400192,
+        "engram_bytes": 2883584,
+        "load_ms": 2920.478,
+        "prompt_ms": 3791.128,
+        "decode_ms": 335.936
+      }
+    },
+    {
+      "i": 4,
+      "answer": "Paris",
+      "passed": true,
+      "run": {
+        "scores_sha256": "c02e3b8e8d68abd93546b713d99021f98ee50fdb42b5faf4ffe86dd365cb7184",
+        "snapshot": {
+          "snapshot": "restore",
+          "tokens": 192,
+          "bytes": 70337372,
+          "sha256": "0b14aa8c8343408ff83813b1264cf55f3c88d81189a4410c294ecae7da069606",
+          "io_ms": 220.724,
+          "expert_bytes_before": 0,
+          "console_qualified": false
+        },
+        "prompt": 240,
+        "prompt_sha256": "4fbfab4cddf65d3e9bbf4a9a8a004796d718bc5cdfbec5ad3faf73e00e92ba4c",
+        "seed": null,
+        "ids": [
+          57590,
+          248046
+        ],
+        "completed": true,
+        "expert_bytes": 3040358912,
+        "engram_bytes": 2813952,
+        "load_ms": 2671.015,
+        "prompt_ms": 3801.459,
+        "decode_ms": 167.099
+      }
+    },
+    {
+      "i": 5,
+      "answer": "Toronto",
+      "passed": true,
+      "run": {
+        "scores_sha256": "938532fa0036efd9153dee5e27de7a2cc1cc69a28ce627f35944ce81865fbbe5",
+        "snapshot": {
+          "snapshot": "restore",
+          "tokens": 192,
+          "bytes": 70337372,
+          "sha256": "0b14aa8c8343408ff83813b1264cf55f3c88d81189a4410c294ecae7da069606",
+          "io_ms": 209.629,
+          "expert_bytes_before": 0,
+          "console_qualified": false
+        },
+        "prompt": 237,
+        "prompt_sha256": "b6ff9d71594d4be7820c86f4b711147fdf8c42eda75ac2f504676bc5b858eba3",
+        "seed": null,
+        "ids": [
+          68916,
+          248046
+        ],
+        "completed": true,
+        "expert_bytes": 2875325440,
+        "engram_bytes": 2621440,
+        "load_ms": 2606.439,
+        "prompt_ms": 3778.898,
+        "decode_ms": 157.779
+      }
+    },
+    {
+      "i": 6,
+      "answer": "Tokyo",
+      "passed": true,
+      "run": {
+        "scores_sha256": "8d2f637201f5dc2625b1e7292ea70adbaf132c24b95b368a0a27ab4c4454434d",
+        "snapshot": {
+          "snapshot": "restore",
+          "tokens": 192,
+          "bytes": 70337372,
+          "sha256": "0b14aa8c8343408ff83813b1264cf55f3c88d81189a4410c294ecae7da069606",
+          "io_ms": 204.09,
+          "expert_bytes_before": 0,
+          "console_qualified": false
+        },
+        "prompt": 237,
+        "prompt_sha256": "1b779ac44df9034a2b7028862c9ffe7c5896e9c8582fee46502ac25876636bb2",
+        "seed": null,
+        "ids": [
+          51076,
+          15560,
+          248046
+        ],
+        "completed": true,
+        "expert_bytes": 2944231168,
+        "engram_bytes": 2682880,
+        "load_ms": 2555.72,
+        "prompt_ms": 3723.895,
+        "decode_ms": 356.379
+      }
+    },
+    {
+      "i": 7,
+      "answer": "Cairo",
+      "passed": true,
+      "run": {
+        "scores_sha256": "dd72092564ee377fac42c05ccf53c81ef7bb2501eebd4929eb9039eb9fac1d6e",
+        "snapshot": {
+          "snapshot": "restore",
+          "tokens": 192,
+          "bytes": 70337372,
+          "sha256": "0b14aa8c8343408ff83813b1264cf55f3c88d81189a4410c294ecae7da069606",
+          "io_ms": 203.827,
+          "expert_bytes_before": 0,
+          "console_qualified": false
+        },
+        "prompt": 240,
+        "prompt_sha256": "1cd2a6118de624b7fa0971e8f4a03a1dba551dd08690ee20d0bd9bb1920805ba",
+        "seed": null,
+        "ids": [
+          34,
+          24736,
+          248046
+        ],
+        "completed": true,
+        "expert_bytes": 3090549504,
+        "engram_bytes": 2883584,
+        "load_ms": 2613.802,
+        "prompt_ms": 3924.099,
+        "decode_ms": 368.292
+      }
+    },
+    {
+      "i": 8,
+      "answer": "Lima",
+      "passed": true,
+      "run": {
+        "scores_sha256": "9b18138409931fa5b462b337e6a914c928ab262315af0e461437fb264f5dc522",
+        "snapshot": {
+          "snapshot": "restore",
+          "tokens": 192,
+          "bytes": 70337372,
+          "sha256": "0b14aa8c8343408ff83813b1264cf55f3c88d81189a4410c294ecae7da069606",
+          "io_ms": 205.291,
+          "expert_bytes_before": 0,
+          "console_qualified": false
+        },
+        "prompt": 239,
+        "prompt_sha256": "770abbbcc682d79d38c2ec8ae0fe086f75fb317b472f9761c036ab180f879a30",
+        "seed": null,
+        "ids": [
+          43,
+          7287,
+          248046
+        ],
+        "completed": true,
+        "expert_bytes": 3034404096,
+        "engram_bytes": 2813952,
+        "load_ms": 2854.619,
+        "prompt_ms": 3965.19,
+        "decode_ms": 372.712
+      }
+    },
+    {
+      "i": 9,
+      "answer": "Berlin",
+      "passed": true,
+      "run": {
+        "scores_sha256": "57077d1e61b4b4d8d7226177f8fa40d3226b0c4aa6115e4bf892d7e112d80ed6",
+        "snapshot": {
+          "snapshot": "restore",
+          "tokens": 192,
+          "bytes": 70337372,
+          "sha256": "0b14aa8c8343408ff83813b1264cf55f3c88d81189a4410c294ecae7da069606",
+          "io_ms": 197.691,
+          "expert_bytes_before": 0,
+          "console_qualified": false
+        },
+        "prompt": 237,
+        "prompt_sha256": "29e347f01ab81322167f87d139b5477ae712a3780ff3d3cf829bdf9ae54f1d62",
+        "seed": null,
+        "ids": [
+          91149,
+          248046
+        ],
+        "completed": true,
+        "expert_bytes": 2858311680,
+        "engram_bytes": 2621440,
+        "load_ms": 2550.991,
+        "prompt_ms": 3529.809,
+        "decode_ms": 154.389
+      }
+    },
+    {
+      "i": 10,
+      "answer": "Lisbon",
+      "passed": true,
+      "run": {
+        "scores_sha256": "660c7b11ca72ef18e8e4d4c5155fac42b87493b09b3bb51d35724314d1dbddab",
+        "snapshot": {
+          "snapshot": "restore",
+          "tokens": 192,
+          "bytes": 70337372,
+          "sha256": "0b14aa8c8343408ff83813b1264cf55f3c88d81189a4410c294ecae7da069606",
+          "io_ms": 197.664,
+          "expert_bytes_before": 0,
+          "console_qualified": false
+        },
+        "prompt": 237,
+        "prompt_sha256": "f67d375b5bfec1a7c9a17865e6fbdb9f04024fe49bd61a7f89c19ff4c59b7cfb",
+        "seed": null,
+        "ids": [
+          43,
+          284,
+          5782,
+          248046
+        ],
+        "completed": true,
+        "expert_bytes": 2943380480,
+        "engram_bytes": 2650112,
+        "load_ms": 2587.088,
+        "prompt_ms": 3510.816,
+        "decode_ms": 489.244
+      }
+    },
+    {
+      "i": 11,
+      "answer": "Boston",
+      "passed": true,
+      "run": {
+        "scores_sha256": "31f00dde9234bfbc14d60ec22babfa5d94f86a8b5506a0965de9e6291496959e",
+        "snapshot": {
+          "snapshot": "restore",
+          "tokens": 192,
+          "bytes": 70337372,
+          "sha256": "0b14aa8c8343408ff83813b1264cf55f3c88d81189a4410c294ecae7da069606",
+          "io_ms": 213.337,
+          "expert_bytes_before": 0,
+          "console_qualified": false
+        },
+        "prompt": 240,
+        "prompt_sha256": "655c71f52469256324de1cebd1f872cf35c8a09af9e07ab0217c7ddb76021f1f",
+        "seed": null,
+        "ids": [
+          62160,
+          248046
+        ],
+        "completed": true,
+        "expert_bytes": 3050567168,
+        "engram_bytes": 2719744,
+        "load_ms": 2616.875,
+        "prompt_ms": 3736.339,
+        "decode_ms": 153.905
+      }
+    }
+  ]
+}

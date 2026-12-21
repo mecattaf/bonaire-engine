@@ -1,0 +1,1052 @@
+{
+  "format": "kythe-local-v1",
+  "revision": "26056edfc953b5d4ea0ed8e94db072caa7f7d4c7",
+  "corpus": "corpus",
+  "entries_sha256": "b87d3173919ff73e4999b1ca747365f1536b5642ea4c2e137f31ec9a730b0d27",
+  "sha256": {
+    "kythe/typescript/indexer.ts": "88a5f79f344d7e10f84093aef1735ad5647dee8c0e416d69caad523315f0c1fb",
+    "kythe/typescript/kythe.ts": "90f0b133545c22184c9fcd6c514cea31ccbbf3625aa658d782156509deaf8459",
+    "kythe/typescript/plugin_api.ts": "2289de0d315a6ffb3741140ce30c46aa8274f03e42f165be0edc81fd757de089",
+    "kythe/typescript/utf8.ts": "f0a2b75e1834739ae4408fde923cb2e430cba208f6d02236f1e6fc8a4ae6ff2a"
+  },
+  "scope": "Static local joins from Kythe entries. UTF-8 bytes, exclusive end, one-based line and byte column.",
+  "console_qualified": false,
+  "definitions": 1011,
+  "calls": 747,
+  "joined": 418,
+  "edges": [
+    {
+      "caller": {
+        "column": 3,
+        "end": 7175,
+        "line": 208,
+        "path": "kythe/typescript/indexer.ts",
+        "start": 7161,
+        "symbol": "StandardIndexerContext#type.getOffsetTable",
+        "signature": "StandardIndexerContext#type.getOffsetTable",
+        "vname": {
+          "corpus": "corpus",
+          "root": "",
+          "path": "kythe/typescript/indexer",
+          "language": "typescript",
+          "signature": "StandardIndexerContext#type.getOffsetTable"
+        },
+        "definition_start": 7161,
+        "definition_end": 7461
+      },
+      "callee": {
+        "column": 3,
+        "end": 3382,
+        "line": 100,
+        "path": "kythe/typescript/utf8.ts",
+        "start": 3371,
+        "symbol": "OffsetTable",
+        "signature": "OffsetTable",
+        "vname": {
+          "corpus": "corpus",
+          "root": "",
+          "path": "kythe/typescript/utf8",
+          "language": "typescript",
+          "signature": "OffsetTable"
+        },
+        "definition_start": 3371,
+        "definition_end": 3453
+      },
+      "callsite": {
+        "path": "kythe/typescript/indexer.ts",
+        "start": 7365,
+        "end": 7390,
+        "line": 212,
+        "column": 15
+      },
+      "anchor": {
+        "corpus": "corpus",
+        "root": "",
+        "path": "kythe/typescript/indexer.ts",
+        "language": "typescript",
+        "signature": "@7365:7390"
+      },
+      "edge": "/kythe/edge/ref/call",
+      "id": "fc0a9387d90d4df06c873a05f23e0ef93e34c41aae7a46734c851cd8dffab4bf"
+    },
+    {
+      "caller": {
+        "column": 3,
+        "end": 8827,
+        "line": 243,
+        "path": "kythe/typescript/indexer.ts",
+        "start": 8792,
+        "symbol": "StandardIndexerContext#type.getSymbolAtLocationFollowingAliases",
+        "signature": "StandardIndexerContext#type.getSymbolAtLocationFollowingAliases",
+        "vname": {
+          "corpus": "corpus",
+          "root": "",
+          "path": "kythe/typescript/indexer",
+          "language": "typescript",
+          "signature": "StandardIndexerContext#type.getSymbolAtLocationFollowingAliases"
+        },
+        "definition_start": 8792,
+        "definition_end": 9438
+      },
+      "callee": {
+        "column": 3,
+        "end": 7484,
+        "line": 218,
+        "path": "kythe/typescript/indexer.ts",
+        "start": 7465,
+        "symbol": "StandardIndexerContext#type.getSymbolAtLocation",
+        "signature": "StandardIndexerContext#type.getSymbolAtLocation",
+        "vname": {
+          "corpus": "corpus",
+          "root": "",
+          "path": "kythe/typescript/indexer",
+          "language": "typescript",
+          "signature": "StandardIndexerContext#type.getSymbolAtLocation"
+        },
+        "definition_start": 7465,
+        "definition_end": 8788
+      },
+      "callsite": {
+        "path": "kythe/typescript/indexer.ts",
+        "start": 8880,
+        "end": 8910,
+        "line": 244,
+        "column": 15
+      },
+      "anchor": {
+        "corpus": "corpus",
+        "root": "",
+        "path": "kythe/typescript/indexer.ts",
+        "language": "typescript",
+        "signature": "@8880:8910"
+      },
+      "edge": "/kythe/edge/ref/call",
+      "id": "870d208d4b841ec8c47e986cc577c50c2f8d687f3a376c107a769b934218c64f"
+    },
+    {
+      "caller": {
+        "column": 3,
+        "end": 10057,
+        "line": 281,
+        "path": "kythe/typescript/indexer.ts",
+        "start": 10042,
+        "symbol": "StandardIndexerContext#type.scopedSignature",
+        "signature": "StandardIndexerContext#type.scopedSignature",
+        "vname": {
+          "corpus": "corpus",
+          "root": "",
+          "path": "kythe/typescript/indexer",
+          "language": "typescript",
+          "signature": "StandardIndexerContext#type.scopedSignature"
+        },
+        "definition_start": 10042,
+        "definition_end": 20405
+      },
+      "callee": {
+        "column": 3,
+        "end": 8827,
+        "line": 243,
+        "path": "kythe/typescript/indexer.ts",
+        "start": 8792,
+        "symbol": "StandardIndexerContext#type.getSymbolAtLocationFollowingAliases",
+        "signature": "StandardIndexerContext#type.getSymbolAtLocationFollowingAliases",
+        "vname": {
+          "corpus": "corpus",
+          "root": "",
+          "path": "kythe/typescript/indexer",
+          "language": "typescript",
+          "signature": "StandardIndexerContext#type.getSymbolAtLocationFollowingAliases"
+        },
+        "definition_start": 8792,
+        "definition_end": 9438
+      },
+      "callsite": {
+        "path": "kythe/typescript/indexer.ts",
+        "start": 14760,
+        "end": 14811,
+        "line": 383,
+        "column": 31
+      },
+      "anchor": {
+        "corpus": "corpus",
+        "root": "",
+        "path": "kythe/typescript/indexer.ts",
+        "language": "typescript",
+        "signature": "@14760:14811"
+      },
+      "edge": "/kythe/edge/ref/call",
+      "id": "c1a920de72e97503584786018648233a09a99e666c80e64032ec91f9163755f5"
+    },
+    {
+      "caller": {
+        "column": 3,
+        "end": 10057,
+        "line": 281,
+        "path": "kythe/typescript/indexer.ts",
+        "start": 10042,
+        "symbol": "StandardIndexerContext#type.scopedSignature",
+        "signature": "StandardIndexerContext#type.scopedSignature",
+        "vname": {
+          "corpus": "corpus",
+          "root": "",
+          "path": "kythe/typescript/indexer",
+          "language": "typescript",
+          "signature": "StandardIndexerContext#type.scopedSignature"
+        },
+        "definition_start": 10042,
+        "definition_end": 20405
+      },
+      "callee": {
+        "column": 3,
+        "end": 23363,
+        "line": 590,
+        "path": "kythe/typescript/indexer.ts",
+        "start": 23352,
+        "symbol": "StandardIndexerContext#type.pathToVName",
+        "signature": "StandardIndexerContext#type.pathToVName",
+        "vname": {
+          "corpus": "corpus",
+          "root": "",
+          "path": "kythe/typescript/indexer",
+          "language": "typescript",
+          "signature": "StandardIndexerContext#type.pathToVName"
+        },
+        "definition_start": 23352,
+        "definition_end": 23781
+      },
+      "callsite": {
+        "path": "kythe/typescript/indexer.ts",
+        "start": 20337,
+        "end": 20366,
+        "line": 505,
+        "column": 9
+      },
+      "anchor": {
+        "corpus": "corpus",
+        "root": "",
+        "path": "kythe/typescript/indexer.ts",
+        "language": "typescript",
+        "signature": "@20337:20366"
+      },
+      "edge": "/kythe/edge/ref/call",
+      "id": "4afcb52c90751465319ee81763ffca676a4710ff5d0afe5bf962251cfc5af609"
+    },
+    {
+      "caller": {
+        "column": 3,
+        "end": 26188,
+        "line": 686,
+        "path": "kythe/typescript/indexer.ts",
+        "start": 26176,
+        "symbol": "Visitor#type.newFileVName",
+        "signature": "Visitor#type.newFileVName",
+        "vname": {
+          "corpus": "corpus",
+          "root": "",
+          "path": "kythe/typescript/indexer",
+          "language": "typescript",
+          "signature": "Visitor#type.newFileVName"
+        },
+        "definition_start": 26176,
+        "definition_end": 26255
+      },
+      "callee": {
+        "column": 3,
+        "end": 6084,
+        "line": 193,
+        "path": "kythe/typescript/plugin_api.ts",
+        "start": 6073,
+        "symbol": "IndexerHost.pathToVName",
+        "signature": "IndexerHost.pathToVName",
+        "vname": {
+          "corpus": "corpus",
+          "root": "",
+          "path": "kythe/typescript/plugin_api",
+          "language": "typescript",
+          "signature": "IndexerHost.pathToVName"
+        },
+        "definition_start": 6073,
+        "definition_end": 6106
+      },
+      "callsite": {
+        "path": "kythe/typescript/indexer.ts",
+        "start": 26223,
+        "end": 26250,
+        "line": 687,
+        "column": 12
+      },
+      "anchor": {
+        "corpus": "corpus",
+        "root": "",
+        "path": "kythe/typescript/indexer.ts",
+        "language": "typescript",
+        "signature": "@26223:26250"
+      },
+      "edge": "/kythe/edge/ref/call",
+      "id": "5a742765f6be62a72b0442a9d632b6b002e54e49dc8726ec3b126ae0ae9d5b50"
+    },
+    {
+      "caller": {
+        "column": 3,
+        "end": 26584,
+        "line": 699,
+        "path": "kythe/typescript/indexer.ts",
+        "start": 26575,
+        "symbol": "Visitor#type.newAnchor",
+        "signature": "Visitor#type.newAnchor",
+        "vname": {
+          "corpus": "corpus",
+          "root": "",
+          "path": "kythe/typescript/indexer",
+          "language": "typescript",
+          "signature": "Visitor#type.newAnchor"
+        },
+        "definition_start": 26575,
+        "definition_end": 27274
+      },
+      "callee": {
+        "column": 3,
+        "end": 4530,
+        "line": 150,
+        "path": "kythe/typescript/plugin_api.ts",
+        "start": 4516,
+        "symbol": "IndexerHost.getOffsetTable",
+        "signature": "IndexerHost.getOffsetTable",
+        "vname": {
+          "corpus": "corpus",
+          "root": "",
+          "path": "kythe/typescript/plugin_api",
+          "language": "typescript",
+          "signature": "IndexerHost.getOffsetTable"
+        },
+        "definition_start": 4516,
+        "definition_end": 4573
+      },
+      "callsite": {
+        "path": "kythe/typescript/indexer.ts",
+        "start": 26970,
+        "end": 27025,
+        "line": 708,
+        "column": 25
+      },
+      "anchor": {
+        "corpus": "corpus",
+        "root": "",
+        "path": "kythe/typescript/indexer.ts",
+        "language": "typescript",
+        "signature": "@26970:27025"
+      },
+      "edge": "/kythe/edge/ref/call",
+      "id": "954a3a0fe556df2f7ad17eb018c8b0564c6aa38823145b15c5967f736cb6b6fb"
+    },
+    {
+      "caller": {
+        "column": 3,
+        "end": 26584,
+        "line": 699,
+        "path": "kythe/typescript/indexer.ts",
+        "start": 26575,
+        "symbol": "Visitor#type.newAnchor",
+        "signature": "Visitor#type.newAnchor",
+        "vname": {
+          "corpus": "corpus",
+          "root": "",
+          "path": "kythe/typescript/indexer",
+          "language": "typescript",
+          "signature": "Visitor#type.newAnchor"
+        },
+        "definition_start": 26575,
+        "definition_end": 27274
+      },
+      "callee": {
+        "column": 3,
+        "end": 3919,
+        "line": 120,
+        "path": "kythe/typescript/utf8.ts",
+        "start": 3909,
+        "symbol": "OffsetTable#type.lookupUtf8",
+        "signature": "OffsetTable#type.lookupUtf8",
+        "vname": {
+          "corpus": "corpus",
+          "root": "",
+          "path": "kythe/typescript/utf8",
+          "language": "typescript",
+          "signature": "OffsetTable#type.lookupUtf8"
+        },
+        "definition_start": 3909,
+        "definition_end": 4501
+      },
+      "callsite": {
+        "path": "kythe/typescript/indexer.ts",
+        "start": 27080,
+        "end": 27109,
+        "line": 710,
+        "column": 35
+      },
+      "anchor": {
+        "corpus": "corpus",
+        "root": "",
+        "path": "kythe/typescript/indexer.ts",
+        "language": "typescript",
+        "signature": "@27080:27109"
+      },
+      "edge": "/kythe/edge/ref/call",
+      "id": "559e74c914f9de66a5a0ea52d7baef3ef6df1ce1fc5c8fb7e7e4cd9eb5748a26"
+    },
+    {
+      "caller": {
+        "column": 3,
+        "end": 26584,
+        "line": 699,
+        "path": "kythe/typescript/indexer.ts",
+        "start": 26575,
+        "symbol": "Visitor#type.newAnchor",
+        "signature": "Visitor#type.newAnchor",
+        "vname": {
+          "corpus": "corpus",
+          "root": "",
+          "path": "kythe/typescript/indexer",
+          "language": "typescript",
+          "signature": "Visitor#type.newAnchor"
+        },
+        "definition_start": 26575,
+        "definition_end": 27274
+      },
+      "callee": {
+        "column": 3,
+        "end": 3919,
+        "line": 120,
+        "path": "kythe/typescript/utf8.ts",
+        "start": 3909,
+        "symbol": "OffsetTable#type.lookupUtf8",
+        "signature": "OffsetTable#type.lookupUtf8",
+        "vname": {
+          "corpus": "corpus",
+          "root": "",
+          "path": "kythe/typescript/utf8",
+          "language": "typescript",
+          "signature": "OffsetTable#type.lookupUtf8"
+        },
+        "definition_start": 3909,
+        "definition_end": 4501
+      },
+      "callsite": {
+        "path": "kythe/typescript/indexer.ts",
+        "start": 27174,
+        "end": 27201,
+        "line": 712,
+        "column": 33
+      },
+      "anchor": {
+        "corpus": "corpus",
+        "root": "",
+        "path": "kythe/typescript/indexer.ts",
+        "language": "typescript",
+        "signature": "@27174:27201"
+      },
+      "edge": "/kythe/edge/ref/call",
+      "id": "b49bf03502eafbddf0849fe11558ca14b798a32fb4f3cbc2c5226ecea25a85f0"
+    },
+    {
+      "caller": {
+        "column": 3,
+        "end": 97193,
+        "line": 2515,
+        "path": "kythe/typescript/indexer.ts",
+        "start": 97170,
+        "symbol": "Visitor#type.expressionMatchesSymbol",
+        "signature": "Visitor#type.expressionMatchesSymbol",
+        "vname": {
+          "corpus": "corpus",
+          "root": "",
+          "path": "kythe/typescript/indexer",
+          "language": "typescript",
+          "signature": "Visitor#type.expressionMatchesSymbol"
+        },
+        "definition_start": 97170,
+        "definition_end": 97566
+      },
+      "callee": {
+        "column": 3,
+        "end": 4897,
+        "line": 157,
+        "path": "kythe/typescript/plugin_api.ts",
+        "start": 4878,
+        "symbol": "IndexerHost.getSymbolAtLocation",
+        "signature": "IndexerHost.getSymbolAtLocation",
+        "vname": {
+          "corpus": "corpus",
+          "root": "",
+          "path": "kythe/typescript/plugin_api",
+          "language": "typescript",
+          "signature": "IndexerHost.getSymbolAtLocation"
+        },
+        "definition_start": 4878,
+        "definition_end": 4934
+      },
+      "callsite": {
+        "path": "kythe/typescript/indexer.ts",
+        "start": 97309,
+        "end": 97350,
+        "line": 2518,
+        "column": 14
+      },
+      "anchor": {
+        "corpus": "corpus",
+        "root": "",
+        "path": "kythe/typescript/indexer.ts",
+        "language": "typescript",
+        "signature": "@97309:97350"
+      },
+      "edge": "/kythe/edge/ref/call",
+      "id": "f28a44a289d8e49b45cf78c2ec17b7248dca58b5526614823d66a00fdffc6ef3"
+    },
+    {
+      "caller": {
+        "column": 3,
+        "end": 97193,
+        "line": 2515,
+        "path": "kythe/typescript/indexer.ts",
+        "start": 97170,
+        "symbol": "Visitor#type.expressionMatchesSymbol",
+        "signature": "Visitor#type.expressionMatchesSymbol",
+        "vname": {
+          "corpus": "corpus",
+          "root": "",
+          "path": "kythe/typescript/indexer",
+          "language": "typescript",
+          "signature": "Visitor#type.expressionMatchesSymbol"
+        },
+        "definition_start": 97170,
+        "definition_end": 97566
+      },
+      "callee": {
+        "column": 3,
+        "end": 4897,
+        "line": 157,
+        "path": "kythe/typescript/plugin_api.ts",
+        "start": 4878,
+        "symbol": "IndexerHost.getSymbolAtLocation",
+        "signature": "IndexerHost.getSymbolAtLocation",
+        "vname": {
+          "corpus": "corpus",
+          "root": "",
+          "path": "kythe/typescript/plugin_api",
+          "language": "typescript",
+          "signature": "IndexerHost.getSymbolAtLocation"
+        },
+        "definition_start": 4878,
+        "definition_end": 4934
+      },
+      "callsite": {
+        "path": "kythe/typescript/indexer.ts",
+        "start": 97436,
+        "end": 97526,
+        "line": 2520,
+        "column": 14
+      },
+      "anchor": {
+        "corpus": "corpus",
+        "root": "",
+        "path": "kythe/typescript/indexer.ts",
+        "language": "typescript",
+        "signature": "@97436:97526"
+      },
+      "edge": "/kythe/edge/ref/call",
+      "id": "e89fc9fb1958ecd4288664f020e6123401b23891b35ba21a9bc358cfc4dc7c3a"
+    },
+    {
+      "caller": {
+        "column": 3,
+        "end": 106055,
+        "line": 2739,
+        "path": "kythe/typescript/indexer.ts",
+        "start": 106050,
+        "symbol": "TypescriptIndexer#type.index",
+        "signature": "TypescriptIndexer#type.index",
+        "vname": {
+          "corpus": "corpus",
+          "root": "",
+          "path": "kythe/typescript/indexer",
+          "language": "typescript",
+          "signature": "TypescriptIndexer#type.index"
+        },
+        "definition_start": 106050,
+        "definition_end": 106394
+      },
+      "callee": {
+        "column": 3,
+        "end": 105273,
+        "line": 2715,
+        "path": "kythe/typescript/indexer.ts",
+        "start": 105268,
+        "symbol": "Visitor#type.index",
+        "signature": "Visitor#type.index",
+        "vname": {
+          "corpus": "corpus",
+          "root": "",
+          "path": "kythe/typescript/indexer",
+          "language": "typescript",
+          "signature": "Visitor#type.index"
+        },
+        "definition_start": 105268,
+        "definition_end": 105832
+      },
+      "callsite": {
+        "path": "kythe/typescript/indexer.ts",
+        "start": 106368,
+        "end": 106383,
+        "line": 2746,
+        "column": 7
+      },
+      "anchor": {
+        "corpus": "corpus",
+        "root": "",
+        "path": "kythe/typescript/indexer.ts",
+        "language": "typescript",
+        "signature": "@106368:106383"
+      },
+      "edge": "/kythe/edge/ref/call",
+      "id": "761174a531bff9d9ad0a9c974beb41f5bfc53b65e600e7cc1ac199d4b907f9d0"
+    },
+    {
+      "caller": {
+        "column": 17,
+        "end": 106858,
+        "line": 2762,
+        "path": "kythe/typescript/indexer.ts",
+        "start": 106853,
+        "symbol": "index",
+        "signature": "index",
+        "vname": {
+          "corpus": "corpus",
+          "root": "",
+          "path": "kythe/typescript/indexer",
+          "language": "typescript",
+          "signature": "index"
+        },
+        "definition_start": 106837,
+        "definition_end": 108159
+      },
+      "callee": {
+        "column": 3,
+        "end": 6748,
+        "line": 217,
+        "path": "kythe/typescript/plugin_api.ts",
+        "start": 6743,
+        "symbol": "Plugin.index",
+        "signature": "Plugin.index",
+        "vname": {
+          "corpus": "corpus",
+          "root": "",
+          "path": "kythe/typescript/plugin_api",
+          "language": "typescript",
+          "signature": "Plugin.index"
+        },
+        "definition_start": 6743,
+        "definition_end": 6777
+      },
+      "callsite": {
+        "path": "kythe/typescript/indexer.ts",
+        "start": 107930,
+        "end": 107959,
+        "line": 2785,
+        "column": 7
+      },
+      "anchor": {
+        "corpus": "corpus",
+        "root": "",
+        "path": "kythe/typescript/indexer.ts",
+        "language": "typescript",
+        "signature": "@107930:107959"
+      },
+      "edge": "/kythe/edge/ref/call",
+      "id": "fc8208905ef425c371c6033ae188fcd91951871da518d9e3673843bcc4f24a31"
+    },
+    {
+      "caller": {
+        "column": 3,
+        "end": 3382,
+        "line": 100,
+        "path": "kythe/typescript/utf8.ts",
+        "start": 3371,
+        "symbol": "OffsetTable",
+        "signature": "OffsetTable",
+        "vname": {
+          "corpus": "corpus",
+          "root": "",
+          "path": "kythe/typescript/utf8",
+          "language": "typescript",
+          "signature": "OffsetTable"
+        },
+        "definition_start": 3371,
+        "definition_end": 3453
+      },
+      "callee": {
+        "column": 11,
+        "end": 3470,
+        "line": 104,
+        "path": "kythe/typescript/utf8.ts",
+        "start": 3465,
+        "symbol": "OffsetTable#type.build",
+        "signature": "OffsetTable#type.build",
+        "vname": {
+          "corpus": "corpus",
+          "root": "",
+          "path": "kythe/typescript/utf8",
+          "language": "typescript",
+          "signature": "OffsetTable#type.build"
+        },
+        "definition_start": 3457,
+        "definition_end": 3850
+      },
+      "callsite": {
+        "path": "kythe/typescript/utf8.ts",
+        "start": 3433,
+        "end": 3448,
+        "line": 101,
+        "column": 5
+      },
+      "anchor": {
+        "corpus": "corpus",
+        "root": "",
+        "path": "kythe/typescript/utf8.ts",
+        "language": "typescript",
+        "signature": "@3433:3448"
+      },
+      "edge": "/kythe/edge/ref/call",
+      "id": "71913cf50fe1aff6b85097aa8d02d2e8f9eed1ce2d536e965a173dff30a80fa1"
+    },
+    {
+      "caller": {
+        "column": 11,
+        "end": 3470,
+        "line": 104,
+        "path": "kythe/typescript/utf8.ts",
+        "start": 3465,
+        "symbol": "OffsetTable#type.build",
+        "signature": "OffsetTable#type.build",
+        "vname": {
+          "corpus": "corpus",
+          "root": "",
+          "path": "kythe/typescript/utf8",
+          "language": "typescript",
+          "signature": "OffsetTable#type.build"
+        },
+        "definition_start": 3457,
+        "definition_end": 3850
+      },
+      "callee": {
+        "column": 3,
+        "end": 992,
+        "line": 29,
+        "path": "kythe/typescript/utf8.ts",
+        "start": 981,
+        "symbol": "Scanner",
+        "signature": "Scanner",
+        "vname": {
+          "corpus": "corpus",
+          "root": "",
+          "path": "kythe/typescript/utf8",
+          "language": "typescript",
+          "signature": "Scanner"
+        },
+        "definition_start": 981,
+        "definition_end": 1032
+      },
+      "callsite": {
+        "path": "kythe/typescript/utf8.ts",
+        "start": 3531,
+        "end": 3549,
+        "line": 106,
+        "column": 21
+      },
+      "anchor": {
+        "corpus": "corpus",
+        "root": "",
+        "path": "kythe/typescript/utf8.ts",
+        "language": "typescript",
+        "signature": "@3531:3549"
+      },
+      "edge": "/kythe/edge/ref/call",
+      "id": "fba41efbb4933d4c880f094b2d42cfff6f15acf929f7a978df9761a15fecf6d4"
+    },
+    {
+      "caller": {
+        "column": 11,
+        "end": 3470,
+        "line": 104,
+        "path": "kythe/typescript/utf8.ts",
+        "start": 3465,
+        "symbol": "OffsetTable#type.build",
+        "signature": "OffsetTable#type.build",
+        "vname": {
+          "corpus": "corpus",
+          "root": "",
+          "path": "kythe/typescript/utf8",
+          "language": "typescript",
+          "signature": "OffsetTable#type.build"
+        },
+        "definition_start": 3457,
+        "definition_end": 3850
+      },
+      "callee": {
+        "column": 3,
+        "end": 1117,
+        "line": 32,
+        "path": "kythe/typescript/utf8.ts",
+        "start": 1113,
+        "symbol": "Scanner#type.scan",
+        "signature": "Scanner#type.scan",
+        "vname": {
+          "corpus": "corpus",
+          "root": "",
+          "path": "kythe/typescript/utf8",
+          "language": "typescript",
+          "signature": "Scanner#type.scan"
+        },
+        "definition_start": 1113,
+        "definition_end": 1824
+      },
+      "callsite": {
+        "path": "kythe/typescript/utf8.ts",
+        "start": 3688,
+        "end": 3702,
+        "line": 111,
+        "column": 14
+      },
+      "anchor": {
+        "corpus": "corpus",
+        "root": "",
+        "path": "kythe/typescript/utf8.ts",
+        "language": "typescript",
+        "signature": "@3688:3702"
+      },
+      "edge": "/kythe/edge/ref/call",
+      "id": "c835829ad47c506470e64ac094207e61e2d89299b9795ba4a6dd0267f8b37808"
+    },
+    {
+      "caller": {
+        "column": 3,
+        "end": 3919,
+        "line": 120,
+        "path": "kythe/typescript/utf8.ts",
+        "start": 3909,
+        "symbol": "OffsetTable#type.lookupUtf8",
+        "signature": "OffsetTable#type.lookupUtf8",
+        "vname": {
+          "corpus": "corpus",
+          "root": "",
+          "path": "kythe/typescript/utf8",
+          "language": "typescript",
+          "signature": "OffsetTable#type.lookupUtf8"
+        },
+        "definition_start": 3909,
+        "definition_end": 4501
+      },
+      "callee": {
+        "column": 3,
+        "end": 992,
+        "line": 29,
+        "path": "kythe/typescript/utf8.ts",
+        "start": 981,
+        "symbol": "Scanner",
+        "signature": "Scanner",
+        "vname": {
+          "corpus": "corpus",
+          "root": "",
+          "path": "kythe/typescript/utf8",
+          "language": "typescript",
+          "signature": "Scanner"
+        },
+        "definition_start": 981,
+        "definition_end": 1032
+      },
+      "callsite": {
+        "path": "kythe/typescript/utf8.ts",
+        "start": 4144,
+        "end": 4171,
+        "line": 125,
+        "column": 21
+      },
+      "anchor": {
+        "corpus": "corpus",
+        "root": "",
+        "path": "kythe/typescript/utf8.ts",
+        "language": "typescript",
+        "signature": "@4144:4171"
+      },
+      "edge": "/kythe/edge/ref/call",
+      "id": "c0c61aa5e91cbbeca933918e207d161e73cf9f6ac8bb620caffeb3f91df70b1a"
+    },
+    {
+      "caller": {
+        "column": 3,
+        "end": 3919,
+        "line": 120,
+        "path": "kythe/typescript/utf8.ts",
+        "start": 3909,
+        "symbol": "OffsetTable#type.lookupUtf8",
+        "signature": "OffsetTable#type.lookupUtf8",
+        "vname": {
+          "corpus": "corpus",
+          "root": "",
+          "path": "kythe/typescript/utf8",
+          "language": "typescript",
+          "signature": "OffsetTable#type.lookupUtf8"
+        },
+        "definition_start": 3909,
+        "definition_end": 4501
+      },
+      "callee": {
+        "column": 3,
+        "end": 1117,
+        "line": 32,
+        "path": "kythe/typescript/utf8.ts",
+        "start": 1113,
+        "symbol": "Scanner#type.scan",
+        "signature": "Scanner#type.scan",
+        "vname": {
+          "corpus": "corpus",
+          "root": "",
+          "path": "kythe/typescript/utf8",
+          "language": "typescript",
+          "signature": "Scanner#type.scan"
+        },
+        "definition_start": 1113,
+        "definition_end": 1824
+      },
+      "callsite": {
+        "path": "kythe/typescript/utf8.ts",
+        "start": 4253,
+        "end": 4267,
+        "line": 128,
+        "column": 14
+      },
+      "anchor": {
+        "corpus": "corpus",
+        "root": "",
+        "path": "kythe/typescript/utf8.ts",
+        "language": "typescript",
+        "signature": "@4253:4267"
+      },
+      "edge": "/kythe/edge/ref/call",
+      "id": "e558ec2c51ba3d72241d71969b4fec50f9398d44c9a577d38579d5c486895d53"
+    },
+    {
+      "caller": {
+        "column": 3,
+        "end": 4571,
+        "line": 139,
+        "path": "kythe/typescript/utf8.ts",
+        "start": 4560,
+        "symbol": "OffsetTable#type.lookupUtf16",
+        "signature": "OffsetTable#type.lookupUtf16",
+        "vname": {
+          "corpus": "corpus",
+          "root": "",
+          "path": "kythe/typescript/utf8",
+          "language": "typescript",
+          "signature": "OffsetTable#type.lookupUtf16"
+        },
+        "definition_start": 4560,
+        "definition_end": 5404
+      },
+      "callee": {
+        "column": 3,
+        "end": 992,
+        "line": 29,
+        "path": "kythe/typescript/utf8.ts",
+        "start": 981,
+        "symbol": "Scanner",
+        "signature": "Scanner",
+        "vname": {
+          "corpus": "corpus",
+          "root": "",
+          "path": "kythe/typescript/utf8",
+          "language": "typescript",
+          "signature": "Scanner"
+        },
+        "definition_start": 981,
+        "definition_end": 1032
+      },
+      "callsite": {
+        "path": "kythe/typescript/utf8.ts",
+        "start": 5039,
+        "end": 5066,
+        "line": 151,
+        "column": 21
+      },
+      "anchor": {
+        "corpus": "corpus",
+        "root": "",
+        "path": "kythe/typescript/utf8.ts",
+        "language": "typescript",
+        "signature": "@5039:5066"
+      },
+      "edge": "/kythe/edge/ref/call",
+      "id": "f98543ab50d802d0c32b6d918257f96a7cee1a6093a9a3ccda63f22e4d9dc231"
+    },
+    {
+      "caller": {
+        "column": 3,
+        "end": 4571,
+        "line": 139,
+        "path": "kythe/typescript/utf8.ts",
+        "start": 4560,
+        "symbol": "OffsetTable#type.lookupUtf16",
+        "signature": "OffsetTable#type.lookupUtf16",
+        "vname": {
+          "corpus": "corpus",
+          "root": "",
+          "path": "kythe/typescript/utf8",
+          "language": "typescript",
+          "signature": "OffsetTable#type.lookupUtf16"
+        },
+        "definition_start": 4560,
+        "definition_end": 5404
+      },
+      "callee": {
+        "column": 3,
+        "end": 1117,
+        "line": 32,
+        "path": "kythe/typescript/utf8.ts",
+        "start": 1113,
+        "symbol": "Scanner#type.scan",
+        "signature": "Scanner#type.scan",
+        "vname": {
+          "corpus": "corpus",
+          "root": "",
+          "path": "kythe/typescript/utf8",
+          "language": "typescript",
+          "signature": "Scanner#type.scan"
+        },
+        "definition_start": 1113,
+        "definition_end": 1824
+      },
+      "callsite": {
+        "path": "kythe/typescript/utf8.ts",
+        "start": 5156,
+        "end": 5170,
+        "line": 154,
+        "column": 14
+      },
+      "anchor": {
+        "corpus": "corpus",
+        "root": "",
+        "path": "kythe/typescript/utf8.ts",
+        "language": "typescript",
+        "signature": "@5156:5170"
+      },
+      "edge": "/kythe/edge/ref/call",
+      "id": "879d3c36fd77f9da5b3ddae559f2d57c22c52e693efe3548ef8ae8a4e50ab16c"
+    }
+  ],
+  "source": "https://github.com/kythe/kythe",
+  "license": "Apache-2.0",
+  "indexer_revision": "26056edfc953b5d4ea0ed8e94db072caa7f7d4c7",
+  "node": "24.22.3",
+  "typescript": "5.3.2",
+  "entry_rows": 32090,
+  "selection": "All local utf8.ts joins and selected indexer.ts callsites at lines 212, 244, 383, 505, 687, 708, 710, 712, 2518, 2520, 2746, 2785"
+}

@@ -37,14 +37,18 @@ def parse_call(text):
     return {match[1]:int(match[2]), match[3]:int(match[4])}
 
 
-def run_model(args, ids, seed, *, save=None, restore=None, hashes=False):
+def run_model(args, ids, seed, *, save=None, restore=None, hashes=False, split=None):
     if args.binary.name != "test-pups" or not 1 <= len(ids) <= 16384-63:
         raise ValueError("isolated lab and bounded input required")
     env = {k:v for k,v in os.environ.items() if not k.startswith("PUPS_")}
     env["PUPS_SLOTS"] = "2701"
     if save is not None and restore is not None:
         raise ValueError("one checkpoint operation per call")
-    if save is not None:
+    if split is not None:
+        if save is None or not 1<=split<len(ids):
+            raise ValueError("invalid prefix creation")
+        env.update(PUPS_SAVE=str(save), PUPS_PREFIX=str(split))
+    elif save is not None:
         env["PUPS_SAVE_TURN"] = str(save)
     if restore is not None:
         path, receipt = restore
@@ -80,7 +84,8 @@ def run_model(args, ids, seed, *, save=None, restore=None, hashes=False):
     if save is not None or restore is not None:
         op = "save" if save is not None else "restore"
         [checkpoint] = [r for r in rows if r.get("snapshot") == op]
-        if ((save is not None and checkpoint["tokens"] != len(ids)+len(points)-1) or
+        saved = split if split is not None else len(ids)+len(points)-1
+        if ((save is not None and checkpoint["tokens"] != saved) or
                 (restore is not None and (checkpoint["tokens"] != receipt["tokens"] or
                  checkpoint["sha256"] != receipt["sha256"] or checkpoint["expert_bytes_before"]))):
             raise ValueError("bad checkpoint")

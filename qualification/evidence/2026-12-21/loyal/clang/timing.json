@@ -1,0 +1,34 @@
+{
+  "scope": "Three sequential Strix syntax-only extractions from staged Pups sources and layout in runtime-test. Caches uncontrolled. No linked executable or PS4 run.",
+  "console_qualified": false,
+  "revision": "85248336684ca28e0c2c5ca3793bfc66df551d67",
+  "compiler": "clang version 23.1.5",
+  "method": "GNU time -f '%e %U %S %M' on Python exporter including compiler subprocess. Maximum RSS measures a process high water mark and is not the sum of child and parent.",
+  "warnings": "Nix wrapper supplied unused linker options during syntax-only invocation.",
+  "raw_ast_bytes_separate_invocation": 820579165,
+  "receipt_bytes": 55643,
+  "receipt_sha256": "09eb095b0bc7660db9955675262c1d64ee10a46e06d95bf88a2abab8222bbb2e",
+  "samples": [
+    {
+      "wall_s": 2.38,
+      "user_s": 3.11,
+      "system_s": 0.23,
+      "max_rss_kib": 167788,
+      "byte_equal_to_reference": true
+    },
+    {
+      "wall_s": 2.06,
+      "user_s": 2.71,
+      "system_s": 0.21,
+      "max_rss_kib": 168692,
+      "byte_equal_to_reference": true
+    },
+    {
+      "wall_s": 2.17,
+      "user_s": 2.82,
+      "system_s": 0.23,
+      "max_rss_kib": 169020,
+      "byte_equal_to_reference": true
+    }
+  ]
+}

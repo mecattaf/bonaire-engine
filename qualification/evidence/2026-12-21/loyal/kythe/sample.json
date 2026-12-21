@@ -1,0 +1,239 @@
+{
+  "format": "kythe-local-v1",
+  "revision": "26056edfc953b5d4ea0ed8e94db072caa7f7d4c7",
+  "corpus": "corpus",
+  "entries_sha256": "9bd7db590ef4b64a9abc2059c801fcc1af6f0ac954f1672d8c63464ebb14a06c",
+  "sha256": {
+    "kythe/typescript/testdata/refcall.ts": "f75ac5f9681b159173a34352e00988ba4b83afa79be7ec91e4c8ee8e0a5fc259"
+  },
+  "scope": "Static local joins from Kythe entries. UTF-8 bytes, exclusive end, one-based line and byte column.",
+  "console_qualified": false,
+  "definitions": 13,
+  "calls": 9,
+  "joined": 4,
+  "edges": [
+    {
+      "caller": {
+        "column": 3,
+        "end": 645,
+        "line": 23,
+        "path": "kythe/typescript/testdata/refcall.ts",
+        "start": 638,
+        "symbol": "Square#type.getArea",
+        "signature": "Square#type.getArea",
+        "vname": {
+          "corpus": "corpus",
+          "root": "",
+          "path": "kythe/typescript/testdata/refcall",
+          "language": "typescript",
+          "signature": "Square#type.getArea"
+        },
+        "definition_start": 638,
+        "definition_end": 774
+      },
+      "callee": {
+        "column": 3,
+        "end": 564,
+        "line": 18,
+        "path": "kythe/typescript/testdata/refcall.ts",
+        "start": 556,
+        "symbol": "Square#type.getWidth",
+        "signature": "Square#type.getWidth",
+        "vname": {
+          "corpus": "corpus",
+          "root": "",
+          "path": "kythe/typescript/testdata/refcall",
+          "language": "typescript",
+          "signature": "Square#type.getWidth"
+        },
+        "definition_start": 556,
+        "definition_end": 595
+      },
+      "callsite": {
+        "path": "kythe/typescript/testdata/refcall.ts",
+        "start": 749,
+        "end": 764,
+        "line": 26,
+        "column": 5
+      },
+      "anchor": {
+        "corpus": "corpus",
+        "root": "",
+        "path": "kythe/typescript/testdata/refcall.ts",
+        "language": "typescript",
+        "signature": "@749:764"
+      },
+      "edge": "/kythe/edge/ref/call",
+      "id": "9f4832ea188e53bc8b2ae61ed47cacac804be76932814a5738efacebee2b6f3d"
+    },
+    {
+      "caller": {
+        "column": 10,
+        "end": 1018,
+        "line": 38,
+        "path": "kythe/typescript/testdata/refcall.ts",
+        "start": 1009,
+        "symbol": "doNothing",
+        "signature": "doNothing",
+        "vname": {
+          "corpus": "corpus",
+          "root": "",
+          "path": "kythe/typescript/testdata/refcall",
+          "language": "typescript",
+          "signature": "doNothing"
+        },
+        "definition_start": 1000,
+        "definition_end": 1141
+      },
+      "callee": {
+        "column": 3,
+        "end": 645,
+        "line": 23,
+        "path": "kythe/typescript/testdata/refcall.ts",
+        "start": 638,
+        "symbol": "Square#type.getArea",
+        "signature": "Square#type.getArea",
+        "vname": {
+          "corpus": "corpus",
+          "root": "",
+          "path": "kythe/typescript/testdata/refcall",
+          "language": "typescript",
+          "signature": "Square#type.getArea"
+        },
+        "definition_start": 638,
+        "definition_end": 774
+      },
+      "callsite": {
+        "path": "kythe/typescript/testdata/refcall.ts",
+        "start": 1122,
+        "end": 1138,
+        "line": 41,
+        "column": 3
+      },
+      "anchor": {
+        "corpus": "corpus",
+        "root": "",
+        "path": "kythe/typescript/testdata/refcall.ts",
+        "language": "typescript",
+        "signature": "@1122:1138"
+      },
+      "edge": "/kythe/edge/ref/call",
+      "id": "66dc6764ecba37a145a9c19ba31dff1d727817fd3180dd6f23253baeecb35c4d"
+    },
+    {
+      "caller": {
+        "column": 2,
+        "end": 1456,
+        "line": 52,
+        "path": "kythe/typescript/testdata/refcall.ts",
+        "start": 1434,
+        "symbol": "arrow0",
+        "signature": "arrow0",
+        "vname": {
+          "corpus": "corpus",
+          "root": "",
+          "path": "kythe/typescript/testdata/refcall",
+          "language": "typescript",
+          "signature": "arrow0"
+        },
+        "definition_start": 1434,
+        "definition_end": 1456
+      },
+      "callee": {
+        "column": 3,
+        "end": 645,
+        "line": 23,
+        "path": "kythe/typescript/testdata/refcall.ts",
+        "start": 638,
+        "symbol": "Square#type.getArea",
+        "signature": "Square#type.getArea",
+        "vname": {
+          "corpus": "corpus",
+          "root": "",
+          "path": "kythe/typescript/testdata/refcall",
+          "language": "typescript",
+          "signature": "Square#type.getArea"
+        },
+        "definition_start": 638,
+        "definition_end": 774
+      },
+      "callsite": {
+        "path": "kythe/typescript/testdata/refcall.ts",
+        "start": 1440,
+        "end": 1456,
+        "line": 52,
+        "column": 8
+      },
+      "anchor": {
+        "corpus": "corpus",
+        "root": "",
+        "path": "kythe/typescript/testdata/refcall.ts",
+        "language": "typescript",
+        "signature": "@1440:1456"
+      },
+      "edge": "/kythe/edge/ref/call",
+      "id": "2b2023d3ad02dbfd95f9ede2e8a6f29291abd8d0a20f8aa4f3178b49d9e190e7"
+    },
+    {
+      "caller": {
+        "column": 2,
+        "end": 1704,
+        "line": 56,
+        "path": "kythe/typescript/testdata/refcall.ts",
+        "start": 1548,
+        "symbol": "func1",
+        "signature": "func1",
+        "vname": {
+          "corpus": "corpus",
+          "root": "",
+          "path": "kythe/typescript/testdata/refcall",
+          "language": "typescript",
+          "signature": "func1"
+        },
+        "definition_start": 1548,
+        "definition_end": 1704
+      },
+      "callee": {
+        "column": 3,
+        "end": 645,
+        "line": 23,
+        "path": "kythe/typescript/testdata/refcall.ts",
+        "start": 638,
+        "symbol": "Square#type.getArea",
+        "signature": "Square#type.getArea",
+        "vname": {
+          "corpus": "corpus",
+          "root": "",
+          "path": "kythe/typescript/testdata/refcall",
+          "language": "typescript",
+          "signature": "Square#type.getArea"
+        },
+        "definition_start": 638,
+        "definition_end": 774
+      },
+      "callsite": {
+        "path": "kythe/typescript/testdata/refcall.ts",
+        "start": 1685,
+        "end": 1701,
+        "line": 59,
+        "column": 3
+      },
+      "anchor": {
+        "corpus": "corpus",
+        "root": "",
+        "path": "kythe/typescript/testdata/refcall.ts",
+        "language": "typescript",
+        "signature": "@1685:1701"
+      },
+      "edge": "/kythe/edge/ref/call",
+      "id": "f83bbbf6ce61b05de50271bcb5bf2c69d50946fd57f17be75cef3d9b4ac4a2ae"
+    }
+  ],
+  "source": "https://github.com/kythe/kythe",
+  "license": "Apache-2.0",
+  "indexer_revision": "26056edfc953b5d4ea0ed8e94db072caa7f7d4c7",
+  "node": "24.22.3",
+  "typescript": "5.3.2",
+  "entry_rows": 164,
+  "selection": "All local joins"
+}

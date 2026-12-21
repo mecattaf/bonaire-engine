@@ -1,0 +1,74 @@
+{
+  "revision": "26056edfc953b5d4ea0ed8e94db072caa7f7d4c7",
+  "console_qualified": false,
+  "scope": "Strix, native Kythe TypeScript v0.0.76, four modules. No C++ indexer. Source order paired by basename plus anchor signature only after checking unique coverage.",
+  "stream": "b87d3173919ff73e4999b1ca747365f1536b5642ea4c2e137f31ec9a730b0d27",
+  "entry_bytes": 7549076,
+  "leaf_first": [
+    "kythe.ts",
+    "utf8.ts",
+    "plugin_api.ts",
+    "indexer.ts"
+  ],
+  "indexer_first": [
+    "indexer.ts",
+    "kythe.ts",
+    "plugin_api.ts",
+    "utf8.ts"
+  ],
+  "coverage": {
+    "target_with_definition": 420,
+    "target_without_definition": 327
+  },
+  "local_joins": 418,
+  "relocation": {
+    "symlink_dependencies_external_indexer": {
+      "same_stream": false,
+      "same_cards": true
+    },
+    "local_dependencies_external_indexer": {
+      "same_stream": false,
+      "same_cards": true
+    },
+    "local_dependencies_rebuilt_indexer": {
+      "same_stream": true,
+      "same_cards": true
+    }
+  },
+  "indexer_first_rejection": "expected canonical project-relative file",
+  "paired_calls": 747,
+  "changed_order_targets": [
+    {
+      "source_file": "indexer.ts",
+      "source_anchor": "@107930:107959",
+      "indexer_first": [
+        "kythe/typescript/indexer",
+        "TypescriptIndexer#type.index"
+      ],
+      "leaf_first": [
+        "kythe/typescript/plugin_api",
+        "Plugin.index"
+      ]
+    }
+  ],
+  "tsconfig": {
+    "compilerOptions": {
+      "target": "ES2020",
+      "module": "commonjs",
+      "strict": true,
+      "outDir": "dist",
+      "rootDir": "."
+    },
+    "include": [
+      "kythe/typescript/**/*.ts"
+    ]
+  },
+  "upstream_sha256": {
+    "pnpm-lock.yaml": "dc7d152122d6817368e9c8de3eae27d790d325c9cd910dbe4bedecba891e30fb",
+    "indexer.ts": "88a5f79f344d7e10f84093aef1735ad5647dee8c0e416d69caad523315f0c1fb",
+    "utf8.ts": "f0a2b75e1834739ae4408fde923cb2e430cba208f6d02236f1e6fc8a4ae6ff2a",
+    "plugin_api.ts": "2289de0d315a6ffb3741140ce30c46aa8274f03e42f165be0edc81fd757de089",
+    "kythe.ts": "90f0b133545c22184c9fcd6c514cea31ccbbf3625aa658d782156509deaf8459",
+    "refcall.ts": "f75ac5f9681b159173a34352e00988ba4b83afa79be7ec91e4c8ee8e0a5fc259"
+  }
+}

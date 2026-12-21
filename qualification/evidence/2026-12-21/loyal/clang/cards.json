@@ -1,0 +1,1798 @@
+{
+  "revision": "85248336684ca28e0c2c5ca3793bfc66df551d67",
+  "source_sha256": "917a245427725946fd2d5fd553840a401221237e9c57576bc0ccb2f6503d0bc6",
+  "layout_sha256": "3a8b28a7921084bb8b88357b3fc269cdb6679042b986747da18795372d1ef6b7",
+  "sha256": {
+    "engines/loyal/pups/graph.h": "1f8e71bddf2436db9c00fec46ff22fc14ce4ba3f82d0aab1cdc54a21011baad6",
+    "engines/loyal/pups/linux_pool.h": "71a476db40e4200baa166dc9e433cccb4912fb7de817dfd5c8c76e9fad5d49eb",
+    "engines/loyal/pups/trial.cpp": "50f23b49ebc4ce0bb13635721c5515e50e656b0955c4b7a714d8a266654cd1f0",
+    "engines/loyal/pups/weights.h": "4e7cfb96de7d0131f544c292bc0c03b3798df5b501021d6d9037e3830e4ac2f0"
+  },
+  "compiler": [
+    "clang version 23.1.5",
+    "Target: x86_64-unknown-linux-gnu"
+  ],
+  "flags": [
+    "-std=c++17",
+    "-march=btver2",
+    "-mtune=btver2",
+    "-mno-avx2",
+    "-mno-fma",
+    "-mno-bmi2",
+    "-fno-strict-aliasing",
+    "-ffp-contract=off",
+    "-fno-math-errno",
+    "-I.",
+    "-Icommon",
+    "-Iengines/loyal",
+    "-pthread",
+    "-fsyntax-only",
+    "-Xclang",
+    "-ast-dump=json",
+    "engines/loyal/pups/trial.cpp"
+  ],
+  "classes": [
+    "Attention",
+    "Conv",
+    "Delta",
+    "Engram",
+    "FetchLane",
+    "Mix",
+    "Model",
+    "Weights"
+  ],
+  "scope": "Selected production C++ methods only. Caller is the lexical enclosing method. Byte offsets zero-based with exclusive ends. Lines and columns one-based.",
+  "console_qualified": false,
+  "edges": [
+    {
+      "caller": {
+        "path": "engines/loyal/pups/graph.h",
+        "line": 62,
+        "column": 10,
+        "start": 2366,
+        "end": 2369,
+        "text": "void add(Weights &w,Row &x,const Row &emb,int n) {",
+        "symbol": "Engram::add",
+        "signature": "void (Weights &, Row &, const Row &, int)",
+        "definition_start": 2361,
+        "definition_end": 3280
+      },
+      "callee": {
+        "path": "engines/loyal/pups/weights.h",
+        "line": 147,
+        "column": 9,
+        "start": 5870,
+        "end": 5877,
+        "text": "Row project(const string &prefix,const Row &x,int n,int skip=0) {",
+        "symbol": "Weights::project",
+        "signature": "Row (const string &, const Row &, int, int)",
+        "definition_start": 5866,
+        "definition_end": 6034
+      },
+      "callsite": {
+        "path": "engines/loyal/pups/graph.h",
+        "line": 64,
+        "column": 19,
+        "start": 2470,
+        "end": 2477,
+        "text": "Row key=w.project(p+\"key_proj\",emb,n),value=w.project(p+\"value_proj\",emb,n);"
+      },
+      "in_lambda": false
+    },
+    {
+      "caller": {
+        "path": "engines/loyal/pups/graph.h",
+        "line": 62,
+        "column": 10,
+        "start": 2366,
+        "end": 2369,
+        "text": "void add(Weights &w,Row &x,const Row &emb,int n) {",
+        "symbol": "Engram::add",
+        "signature": "void (Weights &, Row &, const Row &, int)",
+        "definition_start": 2361,
+        "definition_end": 3280
+      },
+      "callee": {
+        "path": "engines/loyal/pups/weights.h",
+        "line": 147,
+        "column": 9,
+        "start": 5870,
+        "end": 5877,
+        "text": "Row project(const string &prefix,const Row &x,int n,int skip=0) {",
+        "symbol": "Weights::project",
+        "signature": "Row (const string &, const Row &, int, int)",
+        "definition_start": 5866,
+        "definition_end": 6034
+      },
+      "callsite": {
+        "path": "engines/loyal/pups/graph.h",
+        "line": 64,
+        "column": 55,
+        "start": 2506,
+        "end": 2513,
+        "text": "Row key=w.project(p+\"key_proj\",emb,n),value=w.project(p+\"value_proj\",emb,n);"
+      },
+      "in_lambda": false
+    },
+    {
+      "caller": {
+        "path": "engines/loyal/pups/graph.h",
+        "line": 62,
+        "column": 10,
+        "start": 2366,
+        "end": 2369,
+        "text": "void add(Weights &w,Row &x,const Row &emb,int n) {",
+        "symbol": "Engram::add",
+        "signature": "void (Weights &, Row &, const Row &, int)",
+        "definition_start": 2361,
+        "definition_end": 3280
+      },
+      "callee": {
+        "path": "engines/loyal/pups/weights.h",
+        "line": 137,
+        "column": 18,
+        "start": 5530,
+        "end": 5535,
+        "text": "const float *param(const string &name) const {",
+        "symbol": "Weights::param",
+        "signature": "const float *(const string &) const",
+        "definition_start": 5517,
+        "definition_end": 5669
+      },
+      "callsite": {
+        "path": "engines/loyal/pups/graph.h",
+        "line": 65,
+        "column": 20,
+        "start": 2556,
+        "end": 2561,
+        "text": "auto *wk=w.param(p+\"norm_key.weight\"), *wq=w.param(p+\"norm_query.weight\"),"
+      },
+      "in_lambda": false
+    },
+    {
+      "caller": {
+        "path": "engines/loyal/pups/graph.h",
+        "line": 62,
+        "column": 10,
+        "start": 2366,
+        "end": 2369,
+        "text": "void add(Weights &w,Row &x,const Row &emb,int n) {",
+        "symbol": "Engram::add",
+        "signature": "void (Weights &, Row &, const Row &, int)",
+        "definition_start": 2361,
+        "definition_end": 3280
+      },
+      "callee": {
+        "path": "engines/loyal/pups/weights.h",
+        "line": 137,
+        "column": 18,
+        "start": 5530,
+        "end": 5535,
+        "text": "const float *param(const string &name) const {",
+        "symbol": "Weights::param",
+        "signature": "const float *(const string &) const",
+        "definition_start": 5517,
+        "definition_end": 5669
+      },
+      "callsite": {
+        "path": "engines/loyal/pups/graph.h",
+        "line": 65,
+        "column": 54,
+        "start": 2590,
+        "end": 2595,
+        "text": "auto *wk=w.param(p+\"norm_key.weight\"), *wq=w.param(p+\"norm_query.weight\"),"
+      },
+      "in_lambda": false
+    },
+    {
+      "caller": {
+        "path": "engines/loyal/pups/graph.h",
+        "line": 62,
+        "column": 10,
+        "start": 2366,
+        "end": 2369,
+        "text": "void add(Weights &w,Row &x,const Row &emb,int n) {",
+        "symbol": "Engram::add",
+        "signature": "void (Weights &, Row &, const Row &, int)",
+        "definition_start": 2361,
+        "definition_end": 3280
+      },
+      "callee": {
+        "path": "engines/loyal/pups/weights.h",
+        "line": 137,
+        "column": 18,
+        "start": 5530,
+        "end": 5535,
+        "text": "const float *param(const string &name) const {",
+        "symbol": "Weights::param",
+        "signature": "const float *(const string &) const",
+        "definition_start": 5517,
+        "definition_end": 5669
+      },
+      "callsite": {
+        "path": "engines/loyal/pups/graph.h",
+        "line": 66,
+        "column": 20,
+        "start": 2639,
+        "end": 2644,
+        "text": "*wc=w.param(p+\"norm_conv.weight\");"
+      },
+      "in_lambda": false
+    },
+    {
+      "caller": {
+        "path": "engines/loyal/pups/graph.h",
+        "line": 62,
+        "column": 10,
+        "start": 2366,
+        "end": 2369,
+        "text": "void add(Weights &w,Row &x,const Row &emb,int n) {",
+        "symbol": "Engram::add",
+        "signature": "void (Weights &, Row &, const Row &, int)",
+        "definition_start": 2361,
+        "definition_end": 3280
+      },
+      "callee": {
+        "path": "engines/loyal/pups/graph.h",
+        "line": 12,
+        "column": 10,
+        "start": 395,
+        "end": 400,
+        "text": "void apply(Row &data,const float *filter) {",
+        "symbol": "Conv::apply",
+        "signature": "void (Row &, const float *)",
+        "definition_start": 390,
+        "definition_end": 1232
+      },
+      "callsite": {
+        "path": "engines/loyal/pups/graph.h",
+        "line": 79,
+        "column": 14,
+        "start": 3179,
+        "end": 3184,
+        "text": "conv.apply(z,w.param(p+\"conv1d.weight\"));"
+      },
+      "in_lambda": false
+    },
+    {
+      "caller": {
+        "path": "engines/loyal/pups/graph.h",
+        "line": 62,
+        "column": 10,
+        "start": 2366,
+        "end": 2369,
+        "text": "void add(Weights &w,Row &x,const Row &emb,int n) {",
+        "symbol": "Engram::add",
+        "signature": "void (Weights &, Row &, const Row &, int)",
+        "definition_start": 2361,
+        "definition_end": 3280
+      },
+      "callee": {
+        "path": "engines/loyal/pups/weights.h",
+        "line": 137,
+        "column": 18,
+        "start": 5530,
+        "end": 5535,
+        "text": "const float *param(const string &name) const {",
+        "symbol": "Weights::param",
+        "signature": "const float *(const string &) const",
+        "definition_start": 5517,
+        "definition_end": 5669
+      },
+      "callsite": {
+        "path": "engines/loyal/pups/graph.h",
+        "line": 79,
+        "column": 24,
+        "start": 3189,
+        "end": 3194,
+        "text": "conv.apply(z,w.param(p+\"conv1d.weight\"));"
+      },
+      "in_lambda": false
+    },
+    {
+      "caller": {
+        "path": "engines/loyal/pups/graph.h",
+        "line": 107,
+        "column": 9,
+        "start": 4135,
+        "end": 4138,
+        "text": "Row run(Weights &w,const string &p,const Row &h,int n) {",
+        "symbol": "Delta::run",
+        "signature": "Row (Weights &, const string &, const Row &, int)",
+        "definition_start": 4131,
+        "definition_end": 6269
+      },
+      "callee": {
+        "path": "engines/loyal/pups/weights.h",
+        "line": 147,
+        "column": 9,
+        "start": 5870,
+        "end": 5877,
+        "text": "Row project(const string &prefix,const Row &x,int n,int skip=0) {",
+        "symbol": "Weights::project",
+        "signature": "Row (const string &, const Row &, int, int)",
+        "definition_start": 5866,
+        "definition_end": 6034
+      },
+      "callsite": {
+        "path": "engines/loyal/pups/graph.h",
+        "line": 108,
+        "column": 19,
+        "start": 4206,
+        "end": 4213,
+        "text": "Row qkv=w.project(p+\"in_proj_qkv\",h,n);"
+      },
+      "in_lambda": false
+    },
+    {
+      "caller": {
+        "path": "engines/loyal/pups/graph.h",
+        "line": 107,
+        "column": 9,
+        "start": 4135,
+        "end": 4138,
+        "text": "Row run(Weights &w,const string &p,const Row &h,int n) {",
+        "symbol": "Delta::run",
+        "signature": "Row (Weights &, const string &, const Row &, int)",
+        "definition_start": 4131,
+        "definition_end": 6269
+      },
+      "callee": {
+        "path": "engines/loyal/pups/graph.h",
+        "line": 12,
+        "column": 10,
+        "start": 395,
+        "end": 400,
+        "text": "void apply(Row &data,const float *filter) {",
+        "symbol": "Conv::apply",
+        "signature": "void (Row &, const float *)",
+        "definition_start": 390,
+        "definition_end": 1232
+      },
+      "callsite": {
+        "path": "engines/loyal/pups/graph.h",
+        "line": 109,
+        "column": 14,
+        "start": 4249,
+        "end": 4254,
+        "text": "conv.apply(qkv,w.param(p+\"conv1d.weight\"));"
+      },
+      "in_lambda": false
+    },
+    {
+      "caller": {
+        "path": "engines/loyal/pups/graph.h",
+        "line": 107,
+        "column": 9,
+        "start": 4135,
+        "end": 4138,
+        "text": "Row run(Weights &w,const string &p,const Row &h,int n) {",
+        "symbol": "Delta::run",
+        "signature": "Row (Weights &, const string &, const Row &, int)",
+        "definition_start": 4131,
+        "definition_end": 6269
+      },
+      "callee": {
+        "path": "engines/loyal/pups/weights.h",
+        "line": 137,
+        "column": 18,
+        "start": 5530,
+        "end": 5535,
+        "text": "const float *param(const string &name) const {",
+        "symbol": "Weights::param",
+        "signature": "const float *(const string &) const",
+        "definition_start": 5517,
+        "definition_end": 5669
+      },
+      "callsite": {
+        "path": "engines/loyal/pups/graph.h",
+        "line": 109,
+        "column": 26,
+        "start": 4261,
+        "end": 4266,
+        "text": "conv.apply(qkv,w.param(p+\"conv1d.weight\"));"
+      },
+      "in_lambda": false
+    },
+    {
+      "caller": {
+        "path": "engines/loyal/pups/graph.h",
+        "line": 107,
+        "column": 9,
+        "start": 4135,
+        "end": 4138,
+        "text": "Row run(Weights &w,const string &p,const Row &h,int n) {",
+        "symbol": "Delta::run",
+        "signature": "Row (Weights &, const string &, const Row &, int)",
+        "definition_start": 4131,
+        "definition_end": 6269
+      },
+      "callee": {
+        "path": "engines/loyal/pups/weights.h",
+        "line": 147,
+        "column": 9,
+        "start": 5870,
+        "end": 5877,
+        "text": "Row project(const string &prefix,const Row &x,int n,int skip=0) {",
+        "symbol": "Weights::project",
+        "signature": "Row (const string &, const Row &, int, int)",
+        "definition_start": 5866,
+        "definition_end": 6034
+      },
+      "callsite": {
+        "path": "engines/loyal/pups/graph.h",
+        "line": 110,
+        "column": 17,
+        "start": 4304,
+        "end": 4311,
+        "text": "Row a=w.project(p+\"in_proj_a\",h,n),b=w.project(p+\"in_proj_b\",h,n),"
+      },
+      "in_lambda": false
+    },
+    {
+      "caller": {
+        "path": "engines/loyal/pups/graph.h",
+        "line": 107,
+        "column": 9,
+        "start": 4135,
+        "end": 4138,
+        "text": "Row run(Weights &w,const string &p,const Row &h,int n) {",
+        "symbol": "Delta::run",
+        "signature": "Row (Weights &, const string &, const Row &, int)",
+        "definition_start": 4131,
+        "definition_end": 6269
+      },
+      "callee": {
+        "path": "engines/loyal/pups/weights.h",
+        "line": 147,
+        "column": 9,
+        "start": 5870,
+        "end": 5877,
+        "text": "Row project(const string &prefix,const Row &x,int n,int skip=0) {",
+        "symbol": "Weights::project",
+        "signature": "Row (const string &, const Row &, int, int)",
+        "definition_start": 5866,
+        "definition_end": 6034
+      },
+      "callsite": {
+        "path": "engines/loyal/pups/graph.h",
+        "line": 110,
+        "column": 48,
+        "start": 4335,
+        "end": 4342,
+        "text": "Row a=w.project(p+\"in_proj_a\",h,n),b=w.project(p+\"in_proj_b\",h,n),"
+      },
+      "in_lambda": false
+    },
+    {
+      "caller": {
+        "path": "engines/loyal/pups/graph.h",
+        "line": 107,
+        "column": 9,
+        "start": 4135,
+        "end": 4138,
+        "text": "Row run(Weights &w,const string &p,const Row &h,int n) {",
+        "symbol": "Delta::run",
+        "signature": "Row (Weights &, const string &, const Row &, int)",
+        "definition_start": 4131,
+        "definition_end": 6269
+      },
+      "callee": {
+        "path": "engines/loyal/pups/weights.h",
+        "line": 147,
+        "column": 9,
+        "start": 5870,
+        "end": 5877,
+        "text": "Row project(const string &prefix,const Row &x,int n,int skip=0) {",
+        "symbol": "Weights::project",
+        "signature": "Row (const string &, const Row &, int, int)",
+        "definition_start": 5866,
+        "definition_end": 6034
+      },
+      "callsite": {
+        "path": "engines/loyal/pups/graph.h",
+        "line": 111,
+        "column": 17,
+        "start": 4379,
+        "end": 4386,
+        "text": "z=w.project(p+\"in_proj_z\",h,n);"
+      },
+      "in_lambda": false
+    },
+    {
+      "caller": {
+        "path": "engines/loyal/pups/graph.h",
+        "line": 107,
+        "column": 9,
+        "start": 4135,
+        "end": 4138,
+        "text": "Row run(Weights &w,const string &p,const Row &h,int n) {",
+        "symbol": "Delta::run",
+        "signature": "Row (Weights &, const string &, const Row &, int)",
+        "definition_start": 4131,
+        "definition_end": 6269
+      },
+      "callee": {
+        "path": "engines/loyal/pups/weights.h",
+        "line": 137,
+        "column": 18,
+        "start": 5530,
+        "end": 5535,
+        "text": "const float *param(const string &name) const {",
+        "symbol": "Weights::param",
+        "signature": "const float *(const string &) const",
+        "definition_start": 5517,
+        "definition_end": 5669
+      },
+      "callsite": {
+        "path": "engines/loyal/pups/graph.h",
+        "line": 112,
+        "column": 22,
+        "start": 4428,
+        "end": 4433,
+        "text": "auto *bias=w.param(p+\"dt_bias\"), *log=w.param(p+\"A_log\"), *wn=w.param(p+\"norm.weight\");"
+      },
+      "in_lambda": false
+    },
+    {
+      "caller": {
+        "path": "engines/loyal/pups/graph.h",
+        "line": 107,
+        "column": 9,
+        "start": 4135,
+        "end": 4138,
+        "text": "Row run(Weights &w,const string &p,const Row &h,int n) {",
+        "symbol": "Delta::run",
+        "signature": "Row (Weights &, const string &, const Row &, int)",
+        "definition_start": 4131,
+        "definition_end": 6269
+      },
+      "callee": {
+        "path": "engines/loyal/pups/weights.h",
+        "line": 137,
+        "column": 18,
+        "start": 5530,
+        "end": 5535,
+        "text": "const float *param(const string &name) const {",
+        "symbol": "Weights::param",
+        "signature": "const float *(const string &) const",
+        "definition_start": 5517,
+        "definition_end": 5669
+      },
+      "callsite": {
+        "path": "engines/loyal/pups/graph.h",
+        "line": 112,
+        "column": 49,
+        "start": 4455,
+        "end": 4460,
+        "text": "auto *bias=w.param(p+\"dt_bias\"), *log=w.param(p+\"A_log\"), *wn=w.param(p+\"norm.weight\");"
+      },
+      "in_lambda": false
+    },
+    {
+      "caller": {
+        "path": "engines/loyal/pups/graph.h",
+        "line": 107,
+        "column": 9,
+        "start": 4135,
+        "end": 4138,
+        "text": "Row run(Weights &w,const string &p,const Row &h,int n) {",
+        "symbol": "Delta::run",
+        "signature": "Row (Weights &, const string &, const Row &, int)",
+        "definition_start": 4131,
+        "definition_end": 6269
+      },
+      "callee": {
+        "path": "engines/loyal/pups/weights.h",
+        "line": 137,
+        "column": 18,
+        "start": 5530,
+        "end": 5535,
+        "text": "const float *param(const string &name) const {",
+        "symbol": "Weights::param",
+        "signature": "const float *(const string &) const",
+        "definition_start": 5517,
+        "definition_end": 5669
+      },
+      "callsite": {
+        "path": "engines/loyal/pups/graph.h",
+        "line": 112,
+        "column": 73,
+        "start": 4479,
+        "end": 4484,
+        "text": "auto *bias=w.param(p+\"dt_bias\"), *log=w.param(p+\"A_log\"), *wn=w.param(p+\"norm.weight\");"
+      },
+      "in_lambda": false
+    },
+    {
+      "caller": {
+        "path": "engines/loyal/pups/graph.h",
+        "line": 107,
+        "column": 9,
+        "start": 4135,
+        "end": 4138,
+        "text": "Row run(Weights &w,const string &p,const Row &h,int n) {",
+        "symbol": "Delta::run",
+        "signature": "Row (Weights &, const string &, const Row &, int)",
+        "definition_start": 4131,
+        "definition_end": 6269
+      },
+      "callee": {
+        "path": "engines/loyal/pups/weights.h",
+        "line": 147,
+        "column": 9,
+        "start": 5870,
+        "end": 5877,
+        "text": "Row project(const string &prefix,const Row &x,int n,int skip=0) {",
+        "symbol": "Weights::project",
+        "signature": "Row (const string &, const Row &, int, int)",
+        "definition_start": 5866,
+        "definition_end": 6034
+      },
+      "callsite": {
+        "path": "engines/loyal/pups/graph.h",
+        "line": 149,
+        "column": 18,
+        "start": 6237,
+        "end": 6244,
+        "text": "return w.project(p+\"out_proj\",z,n);"
+      },
+      "in_lambda": false
+    },
+    {
+      "caller": {
+        "path": "engines/loyal/pups/graph.h",
+        "line": 164,
+        "column": 9,
+        "start": 6621,
+        "end": 6624,
+        "text": "Row run(Weights &w,const string &p,const Row &h,int n,int start) {",
+        "symbol": "Attention::run",
+        "signature": "Row (Weights &, const string &, const Row &, int, int)",
+        "definition_start": 6617,
+        "definition_end": 9707
+      },
+      "callee": {
+        "path": "engines/loyal/pups/weights.h",
+        "line": 147,
+        "column": 9,
+        "start": 5870,
+        "end": 5877,
+        "text": "Row project(const string &prefix,const Row &x,int n,int skip=0) {",
+        "symbol": "Weights::project",
+        "signature": "Row (const string &, const Row &, int, int)",
+        "definition_start": 5866,
+        "definition_end": 6034
+      },
+      "callsite": {
+        "path": "engines/loyal/pups/graph.h",
+        "line": 165,
+        "column": 17,
+        "start": 6700,
+        "end": 6707,
+        "text": "Row q=w.project(p+\"q_proj\",h,n),k=w.project(p+\"k_proj\",h,n),"
+      },
+      "in_lambda": false
+    },
+    {
+      "caller": {
+        "path": "engines/loyal/pups/graph.h",
+        "line": 164,
+        "column": 9,
+        "start": 6621,
+        "end": 6624,
+        "text": "Row run(Weights &w,const string &p,const Row &h,int n,int start) {",
+        "symbol": "Attention::run",
+        "signature": "Row (Weights &, const string &, const Row &, int, int)",
+        "definition_start": 6617,
+        "definition_end": 9707
+      },
+      "callee": {
+        "path": "engines/loyal/pups/weights.h",
+        "line": 147,
+        "column": 9,
+        "start": 5870,
+        "end": 5877,
+        "text": "Row project(const string &prefix,const Row &x,int n,int skip=0) {",
+        "symbol": "Weights::project",
+        "signature": "Row (const string &, const Row &, int, int)",
+        "definition_start": 5866,
+        "definition_end": 6034
+      },
+      "callsite": {
+        "path": "engines/loyal/pups/graph.h",
+        "line": 165,
+        "column": 45,
+        "start": 6728,
+        "end": 6735,
+        "text": "Row q=w.project(p+\"q_proj\",h,n),k=w.project(p+\"k_proj\",h,n),"
+      },
+      "in_lambda": false
+    },
+    {
+      "caller": {
+        "path": "engines/loyal/pups/graph.h",
+        "line": 164,
+        "column": 9,
+        "start": 6621,
+        "end": 6624,
+        "text": "Row run(Weights &w,const string &p,const Row &h,int n,int start) {",
+        "symbol": "Attention::run",
+        "signature": "Row (Weights &, const string &, const Row &, int, int)",
+        "definition_start": 6617,
+        "definition_end": 9707
+      },
+      "callee": {
+        "path": "engines/loyal/pups/weights.h",
+        "line": 147,
+        "column": 9,
+        "start": 5870,
+        "end": 5877,
+        "text": "Row project(const string &prefix,const Row &x,int n,int skip=0) {",
+        "symbol": "Weights::project",
+        "signature": "Row (const string &, const Row &, int, int)",
+        "definition_start": 5866,
+        "definition_end": 6034
+      },
+      "callsite": {
+        "path": "engines/loyal/pups/graph.h",
+        "line": 166,
+        "column": 17,
+        "start": 6769,
+        "end": 6776,
+        "text": "v=w.project(p+\"v_proj\",h,n);"
+      },
+      "in_lambda": false
+    },
+    {
+      "caller": {
+        "path": "engines/loyal/pups/graph.h",
+        "line": 164,
+        "column": 9,
+        "start": 6621,
+        "end": 6624,
+        "text": "Row run(Weights &w,const string &p,const Row &h,int n,int start) {",
+        "symbol": "Attention::run",
+        "signature": "Row (Weights &, const string &, const Row &, int, int)",
+        "definition_start": 6617,
+        "definition_end": 9707
+      },
+      "callee": {
+        "path": "engines/loyal/pups/weights.h",
+        "line": 147,
+        "column": 9,
+        "start": 5870,
+        "end": 5877,
+        "text": "Row project(const string &prefix,const Row &x,int n,int skip=0) {",
+        "symbol": "Weights::project",
+        "signature": "Row (const string &, const Row &, int, int)",
+        "definition_start": 5866,
+        "definition_end": 6034
+      },
+      "callsite": {
+        "path": "engines/loyal/pups/graph.h",
+        "line": 167,
+        "column": 24,
+        "start": 6817,
+        "end": 6824,
+        "text": "Row index_qk=w.project(p+\"indexer.index_qk_proj\",h,n,"
+      },
+      "in_lambda": false
+    },
+    {
+      "caller": {
+        "path": "engines/loyal/pups/graph.h",
+        "line": 164,
+        "column": 9,
+        "start": 6621,
+        "end": 6624,
+        "text": "Row run(Weights &w,const string &p,const Row &h,int n,int start) {",
+        "symbol": "Attention::run",
+        "signature": "Row (Weights &, const string &, const Row &, int, int)",
+        "definition_start": 6617,
+        "definition_end": 9707
+      },
+      "callee": {
+        "path": "engines/loyal/pups/weights.h",
+        "line": 137,
+        "column": 18,
+        "start": 5530,
+        "end": 5535,
+        "text": "const float *param(const string &name) const {",
+        "symbol": "Weights::param",
+        "signature": "const float *(const string &) const",
+        "definition_start": 5517,
+        "definition_end": 5669
+      },
+      "callsite": {
+        "path": "engines/loyal/pups/graph.h",
+        "line": 169,
+        "column": 27,
+        "start": 6950,
+        "end": 6955,
+        "text": "const float *qn=w.param(p+\"q_norm.weight\"), *kn=w.param(p+\"k_norm.weight\"),"
+      },
+      "in_lambda": false
+    },
+    {
+      "caller": {
+        "path": "engines/loyal/pups/graph.h",
+        "line": 164,
+        "column": 9,
+        "start": 6621,
+        "end": 6624,
+        "text": "Row run(Weights &w,const string &p,const Row &h,int n,int start) {",
+        "symbol": "Attention::run",
+        "signature": "Row (Weights &, const string &, const Row &, int, int)",
+        "definition_start": 6617,
+        "definition_end": 9707
+      },
+      "callee": {
+        "path": "engines/loyal/pups/weights.h",
+        "line": 137,
+        "column": 18,
+        "start": 5530,
+        "end": 5535,
+        "text": "const float *param(const string &name) const {",
+        "symbol": "Weights::param",
+        "signature": "const float *(const string &) const",
+        "definition_start": 5517,
+        "definition_end": 5669
+      },
+      "callsite": {
+        "path": "engines/loyal/pups/graph.h",
+        "line": 169,
+        "column": 59,
+        "start": 6982,
+        "end": 6987,
+        "text": "const float *qn=w.param(p+\"q_norm.weight\"), *kn=w.param(p+\"k_norm.weight\"),"
+      },
+      "in_lambda": false
+    },
+    {
+      "caller": {
+        "path": "engines/loyal/pups/graph.h",
+        "line": 164,
+        "column": 9,
+        "start": 6621,
+        "end": 6624,
+        "text": "Row run(Weights &w,const string &p,const Row &h,int n,int start) {",
+        "symbol": "Attention::run",
+        "signature": "Row (Weights &, const string &, const Row &, int, int)",
+        "definition_start": 6617,
+        "definition_end": 9707
+      },
+      "callee": {
+        "path": "engines/loyal/pups/weights.h",
+        "line": 137,
+        "column": 18,
+        "start": 5530,
+        "end": 5535,
+        "text": "const float *param(const string &name) const {",
+        "symbol": "Weights::param",
+        "signature": "const float *(const string &) const",
+        "definition_start": 5517,
+        "definition_end": 5669
+      },
+      "callsite": {
+        "path": "engines/loyal/pups/graph.h",
+        "line": 170,
+        "column": 27,
+        "start": 7034,
+        "end": 7039,
+        "text": "*iq=w.param(p+\"indexer.q_layernorm.weight\"),*ik=w.param(p+\"indexer.k_layernorm.weight\");"
+      },
+      "in_lambda": false
+    },
+    {
+      "caller": {
+        "path": "engines/loyal/pups/graph.h",
+        "line": 164,
+        "column": 9,
+        "start": 6621,
+        "end": 6624,
+        "text": "Row run(Weights &w,const string &p,const Row &h,int n,int start) {",
+        "symbol": "Attention::run",
+        "signature": "Row (Weights &, const string &, const Row &, int, int)",
+        "definition_start": 6617,
+        "definition_end": 9707
+      },
+      "callee": {
+        "path": "engines/loyal/pups/weights.h",
+        "line": 137,
+        "column": 18,
+        "start": 5530,
+        "end": 5535,
+        "text": "const float *param(const string &name) const {",
+        "symbol": "Weights::param",
+        "signature": "const float *(const string &) const",
+        "definition_start": 5517,
+        "definition_end": 5669
+      },
+      "callsite": {
+        "path": "engines/loyal/pups/graph.h",
+        "line": 170,
+        "column": 71,
+        "start": 7078,
+        "end": 7083,
+        "text": "*iq=w.param(p+\"indexer.q_layernorm.weight\"),*ik=w.param(p+\"indexer.k_layernorm.weight\");"
+      },
+      "in_lambda": false
+    },
+    {
+      "caller": {
+        "path": "engines/loyal/pups/graph.h",
+        "line": 164,
+        "column": 9,
+        "start": 6621,
+        "end": 6624,
+        "text": "Row run(Weights &w,const string &p,const Row &h,int n,int start) {",
+        "symbol": "Attention::run",
+        "signature": "Row (Weights &, const string &, const Row &, int, int)",
+        "definition_start": 6617,
+        "definition_end": 9707
+      },
+      "callee": {
+        "path": "engines/loyal/pups/weights.h",
+        "line": 147,
+        "column": 9,
+        "start": 5870,
+        "end": 5877,
+        "text": "Row project(const string &prefix,const Row &x,int n,int skip=0) {",
+        "symbol": "Weights::project",
+        "signature": "Row (const string &, const Row &, int, int)",
+        "definition_start": 5866,
+        "definition_end": 6034
+      },
+      "callsite": {
+        "path": "engines/loyal/pups/graph.h",
+        "line": 229,
+        "column": 18,
+        "start": 9675,
+        "end": 9682,
+        "text": "return w.project(p+\"o_proj\",out,n);"
+      },
+      "in_lambda": false
+    },
+    {
+      "caller": {
+        "path": "engines/loyal/pups/linux_pool.h",
+        "line": 111,
+        "column": 10,
+        "start": 3771,
+        "end": 3777,
+        "text": "void finish() {",
+        "symbol": "FetchLane::finish",
+        "signature": "void ()",
+        "definition_start": 3766,
+        "definition_end": 3875
+      },
+      "callee": {
+        "path": "engines/loyal/pups/linux_pool.h",
+        "line": 103,
+        "column": 10,
+        "start": 3559,
+        "end": 3564,
+        "text": "void drain() {",
+        "symbol": "FetchLane::drain",
+        "signature": "void ()",
+        "definition_start": 3554,
+        "definition_end": 3761
+      },
+      "callsite": {
+        "path": "engines/loyal/pups/linux_pool.h",
+        "line": 112,
+        "column": 9,
+        "start": 3790,
+        "end": 3795,
+        "text": "drain();"
+      },
+      "in_lambda": false
+    },
+    {
+      "caller": {
+        "path": "engines/loyal/pups/trial.cpp",
+        "line": 36,
+        "column": 9,
+        "start": 1152,
+        "end": 1155,
+        "text": "Row mlp(const string &p,Row &h,int n,int layer) {",
+        "symbol": "Model::mlp",
+        "signature": "Row (const string &, Row &, int, int)",
+        "definition_start": 1148,
+        "definition_end": 3041
+      },
+      "callee": {
+        "path": "engines/loyal/pups/weights.h",
+        "line": 147,
+        "column": 9,
+        "start": 5870,
+        "end": 5877,
+        "text": "Row project(const string &prefix,const Row &x,int n,int skip=0) {",
+        "symbol": "Weights::project",
+        "signature": "Row (const string &, const Row &, int, int)",
+        "definition_start": 5866,
+        "definition_end": 6034
+      },
+      "callsite": {
+        "path": "engines/loyal/pups/trial.cpp",
+        "line": 37,
+        "column": 22,
+        "start": 1219,
+        "end": 1226,
+        "text": "Row logits=w.project(p+\"gate\",h,n);"
+      },
+      "in_lambda": false
+    },
+    {
+      "caller": {
+        "path": "engines/loyal/pups/trial.cpp",
+        "line": 36,
+        "column": 9,
+        "start": 1152,
+        "end": 1155,
+        "text": "Row mlp(const string &p,Row &h,int n,int layer) {",
+        "symbol": "Model::mlp",
+        "signature": "Row (const string &, Row &, int, int)",
+        "definition_start": 1148,
+        "definition_end": 3041
+      },
+      "callee": {
+        "path": "engines/loyal/pups/weights.h",
+        "line": 147,
+        "column": 9,
+        "start": 5870,
+        "end": 5877,
+        "text": "Row project(const string &prefix,const Row &x,int n,int skip=0) {",
+        "symbol": "Weights::project",
+        "signature": "Row (const string &, const Row &, int, int)",
+        "definition_start": 5866,
+        "definition_end": 6034
+      },
+      "callsite": {
+        "path": "engines/loyal/pups/trial.cpp",
+        "line": 74,
+        "column": 21,
+        "start": 2567,
+        "end": 2574,
+        "text": "Row x=w.project(p+\"shared_expert.gate_proj\",h,n);"
+      },
+      "in_lambda": true
+    },
+    {
+      "caller": {
+        "path": "engines/loyal/pups/trial.cpp",
+        "line": 36,
+        "column": 9,
+        "start": 1152,
+        "end": 1155,
+        "text": "Row mlp(const string &p,Row &h,int n,int layer) {",
+        "symbol": "Model::mlp",
+        "signature": "Row (const string &, Row &, int, int)",
+        "definition_start": 1148,
+        "definition_end": 3041
+      },
+      "callee": {
+        "path": "engines/loyal/pups/weights.h",
+        "line": 147,
+        "column": 9,
+        "start": 5870,
+        "end": 5877,
+        "text": "Row project(const string &prefix,const Row &x,int n,int skip=0) {",
+        "symbol": "Weights::project",
+        "signature": "Row (const string &, const Row &, int, int)",
+        "definition_start": 5866,
+        "definition_end": 6034
+      },
+      "callsite": {
+        "path": "engines/loyal/pups/trial.cpp",
+        "line": 75,
+        "column": 22,
+        "start": 2630,
+        "end": 2637,
+        "text": "Row up=w.project(p+\"shared_expert.up_proj\",h,n);"
+      },
+      "in_lambda": true
+    },
+    {
+      "caller": {
+        "path": "engines/loyal/pups/trial.cpp",
+        "line": 36,
+        "column": 9,
+        "start": 1152,
+        "end": 1155,
+        "text": "Row mlp(const string &p,Row &h,int n,int layer) {",
+        "symbol": "Model::mlp",
+        "signature": "Row (const string &, Row &, int, int)",
+        "definition_start": 1148,
+        "definition_end": 3041
+      },
+      "callee": {
+        "path": "engines/loyal/pups/weights.h",
+        "line": 147,
+        "column": 9,
+        "start": 5870,
+        "end": 5877,
+        "text": "Row project(const string &prefix,const Row &x,int n,int skip=0) {",
+        "symbol": "Weights::project",
+        "signature": "Row (const string &, const Row &, int, int)",
+        "definition_start": 5866,
+        "definition_end": 6034
+      },
+      "callsite": {
+        "path": "engines/loyal/pups/trial.cpp",
+        "line": 77,
+        "column": 23,
+        "start": 2753,
+        "end": 2760,
+        "text": "Row out=w.project(p+\"shared_expert.down_proj\",x,n);"
+      },
+      "in_lambda": true
+    },
+    {
+      "caller": {
+        "path": "engines/loyal/pups/trial.cpp",
+        "line": 36,
+        "column": 9,
+        "start": 1152,
+        "end": 1155,
+        "text": "Row mlp(const string &p,Row &h,int n,int layer) {",
+        "symbol": "Model::mlp",
+        "signature": "Row (const string &, Row &, int, int)",
+        "definition_start": 1148,
+        "definition_end": 3041
+      },
+      "callee": {
+        "path": "engines/loyal/pups/weights.h",
+        "line": 147,
+        "column": 9,
+        "start": 5870,
+        "end": 5877,
+        "text": "Row project(const string &prefix,const Row &x,int n,int skip=0) {",
+        "symbol": "Weights::project",
+        "signature": "Row (const string &, const Row &, int, int)",
+        "definition_start": 5866,
+        "definition_end": 6034
+      },
+      "callsite": {
+        "path": "engines/loyal/pups/trial.cpp",
+        "line": 78,
+        "column": 24,
+        "start": 2818,
+        "end": 2825,
+        "text": "Row gate=w.project(p+\"shared_expert_gate\",h,n);"
+      },
+      "in_lambda": true
+    },
+    {
+      "caller": {
+        "path": "engines/loyal/pups/trial.cpp",
+        "line": 94,
+        "column": 10,
+        "start": 3189,
+        "end": 3194,
+        "text": "void embed(const std::vector<int> &tokens,Row &x) {",
+        "symbol": "Model::embed",
+        "signature": "void (const std::vector<int> &, Row &)",
+        "definition_start": 3184,
+        "definition_end": 3409
+      },
+      "callee": {
+        "path": "engines/loyal/pups/weights.h",
+        "line": 130,
+        "column": 10,
+        "start": 5176,
+        "end": 5181,
+        "text": "void embed(unsigned id,float *out) const {",
+        "symbol": "Weights::embed",
+        "signature": "void (unsigned int, float *) const",
+        "definition_start": 5171,
+        "definition_end": 5512
+      },
+      "callsite": {
+        "path": "engines/loyal/pups/trial.cpp",
+        "line": 98,
+        "column": 15,
+        "start": 3363,
+        "end": 3368,
+        "text": "w.embed(tokens[t],x.data()+t*H);"
+      },
+      "in_lambda": false
+    },
+    {
+      "caller": {
+        "path": "engines/loyal/pups/trial.cpp",
+        "line": 102,
+        "column": 9,
+        "start": 3419,
+        "end": 3425,
+        "text": "Row append(const std::vector<int> &tokens,bool final,Ahead *ahead=nullptr,",
+        "symbol": "Model::append",
+        "signature": "Row (const std::vector<int> &, bool, Ahead *, std::vector<int>)",
+        "definition_start": 3415,
+        "definition_end": 6537
+      },
+      "callee": {
+        "path": "engines/loyal/pups/linux_pool.h",
+        "line": 116,
+        "column": 10,
+        "start": 3885,
+        "end": 3891,
+        "text": "void submit(std::function<void()> fn) {",
+        "symbol": "FetchLane::submit",
+        "signature": "void (std::function<void ()>)",
+        "definition_start": 3880,
+        "definition_end": 4069
+      },
+      "callsite": {
+        "path": "engines/loyal/pups/trial.cpp",
+        "line": 120,
+        "column": 21,
+        "start": 4229,
+        "end": 4235,
+        "text": "records.submit([&]{rows=ple.fetch(tokens);});"
+      },
+      "in_lambda": false
+    },
+    {
+      "caller": {
+        "path": "engines/loyal/pups/trial.cpp",
+        "line": 102,
+        "column": 9,
+        "start": 3419,
+        "end": 3425,
+        "text": "Row append(const std::vector<int> &tokens,bool final,Ahead *ahead=nullptr,",
+        "symbol": "Model::append",
+        "signature": "Row (const std::vector<int> &, bool, Ahead *, std::vector<int>)",
+        "definition_start": 3415,
+        "definition_end": 6537
+      },
+      "callee": {
+        "path": "engines/loyal/pups/graph.h",
+        "line": 44,
+        "column": 9,
+        "start": 1590,
+        "end": 1595,
+        "text": "Row fetch(const std::vector<int> &tokens) {",
+        "symbol": "Engram::fetch",
+        "signature": "Row (const std::vector<int> &)",
+        "definition_start": 1586,
+        "definition_end": 2356
+      },
+      "callsite": {
+        "path": "engines/loyal/pups/trial.cpp",
+        "line": 120,
+        "column": 41,
+        "start": 4249,
+        "end": 4254,
+        "text": "records.submit([&]{rows=ple.fetch(tokens);});"
+      },
+      "in_lambda": true
+    },
+    {
+      "caller": {
+        "path": "engines/loyal/pups/trial.cpp",
+        "line": 102,
+        "column": 9,
+        "start": 3419,
+        "end": 3425,
+        "text": "Row append(const std::vector<int> &tokens,bool final,Ahead *ahead=nullptr,",
+        "symbol": "Model::append",
+        "signature": "Row (const std::vector<int> &, bool, Ahead *, std::vector<int>)",
+        "definition_start": 3415,
+        "definition_end": 6537
+      },
+      "callee": {
+        "path": "engines/loyal/pups/trial.cpp",
+        "line": 94,
+        "column": 10,
+        "start": 3189,
+        "end": 3194,
+        "text": "void embed(const std::vector<int> &tokens,Row &x) {",
+        "symbol": "Model::embed",
+        "signature": "void (const std::vector<int> &, Row &)",
+        "definition_start": 3184,
+        "definition_end": 3409
+      },
+      "callsite": {
+        "path": "engines/loyal/pups/trial.cpp",
+        "line": 121,
+        "column": 13,
+        "start": 4279,
+        "end": 4284,
+        "text": "embed(tokens,x);"
+      },
+      "in_lambda": false
+    },
+    {
+      "caller": {
+        "path": "engines/loyal/pups/trial.cpp",
+        "line": 102,
+        "column": 9,
+        "start": 3419,
+        "end": 3425,
+        "text": "Row append(const std::vector<int> &tokens,bool final,Ahead *ahead=nullptr,",
+        "symbol": "Model::append",
+        "signature": "Row (const std::vector<int> &, bool, Ahead *, std::vector<int>)",
+        "definition_start": 3415,
+        "definition_end": 6537
+      },
+      "callee": {
+        "path": "engines/loyal/pups/linux_pool.h",
+        "line": 111,
+        "column": 10,
+        "start": 3771,
+        "end": 3777,
+        "text": "void finish() {",
+        "symbol": "FetchLane::finish",
+        "signature": "void ()",
+        "definition_start": 3766,
+        "definition_end": 3875
+      },
+      "callsite": {
+        "path": "engines/loyal/pups/trial.cpp",
+        "line": 129,
+        "column": 42,
+        "start": 4578,
+        "end": 4584,
+        "text": "if (!staged_now) records.finish();"
+      },
+      "in_lambda": false
+    },
+    {
+      "caller": {
+        "path": "engines/loyal/pups/trial.cpp",
+        "line": 102,
+        "column": 9,
+        "start": 3419,
+        "end": 3425,
+        "text": "Row append(const std::vector<int> &tokens,bool final,Ahead *ahead=nullptr,",
+        "symbol": "Model::append",
+        "signature": "Row (const std::vector<int> &, bool, Ahead *, std::vector<int>)",
+        "definition_start": 3415,
+        "definition_end": 6537
+      },
+      "callee": {
+        "path": "engines/loyal/pups/graph.h",
+        "line": 62,
+        "column": 10,
+        "start": 2366,
+        "end": 2369,
+        "text": "void add(Weights &w,Row &x,const Row &emb,int n) {",
+        "symbol": "Engram::add",
+        "signature": "void (Weights &, Row &, const Row &, int)",
+        "definition_start": 2361,
+        "definition_end": 3280
+      },
+      "callsite": {
+        "path": "engines/loyal/pups/trial.cpp",
+        "line": 132,
+        "column": 21,
+        "start": 4699,
+        "end": 4702,
+        "text": "ple.add(w,x,rows,n);"
+      },
+      "in_lambda": false
+    },
+    {
+      "caller": {
+        "path": "engines/loyal/pups/trial.cpp",
+        "line": 102,
+        "column": 9,
+        "start": 3419,
+        "end": 3425,
+        "text": "Row append(const std::vector<int> &tokens,bool final,Ahead *ahead=nullptr,",
+        "symbol": "Model::append",
+        "signature": "Row (const std::vector<int> &, bool, Ahead *, std::vector<int>)",
+        "definition_start": 3415,
+        "definition_end": 6537
+      },
+      "callee": {
+        "path": "engines/loyal/pups/linux_pool.h",
+        "line": 116,
+        "column": 10,
+        "start": 3885,
+        "end": 3891,
+        "text": "void submit(std::function<void()> fn) {",
+        "symbol": "FetchLane::submit",
+        "signature": "void (std::function<void ()>)",
+        "definition_start": 3880,
+        "definition_end": 4069
+      },
+      "callsite": {
+        "path": "engines/loyal/pups/trial.cpp",
+        "line": 139,
+        "column": 29,
+        "start": 5150,
+        "end": 5156,
+        "text": "records.submit([this,ahead]{"
+      },
+      "in_lambda": false
+    },
+    {
+      "caller": {
+        "path": "engines/loyal/pups/trial.cpp",
+        "line": 102,
+        "column": 9,
+        "start": 3419,
+        "end": 3425,
+        "text": "Row append(const std::vector<int> &tokens,bool final,Ahead *ahead=nullptr,",
+        "symbol": "Model::append",
+        "signature": "Row (const std::vector<int> &, bool, Ahead *, std::vector<int>)",
+        "definition_start": 3415,
+        "definition_end": 6537
+      },
+      "callee": {
+        "path": "engines/loyal/pups/graph.h",
+        "line": 44,
+        "column": 9,
+        "start": 1590,
+        "end": 1595,
+        "text": "Row fetch(const std::vector<int> &tokens) {",
+        "symbol": "Engram::fetch",
+        "signature": "Row (const std::vector<int> &)",
+        "definition_start": 1586,
+        "definition_end": 2356
+      },
+      "callsite": {
+        "path": "engines/loyal/pups/trial.cpp",
+        "line": 140,
+        "column": 44,
+        "start": 5214,
+        "end": 5219,
+        "text": "ahead->lexical=ple.fetch(ahead->ids);"
+      },
+      "in_lambda": true
+    },
+    {
+      "caller": {
+        "path": "engines/loyal/pups/trial.cpp",
+        "line": 102,
+        "column": 9,
+        "start": 3419,
+        "end": 3425,
+        "text": "Row append(const std::vector<int> &tokens,bool final,Ahead *ahead=nullptr,",
+        "symbol": "Model::append",
+        "signature": "Row (const std::vector<int> &, bool, Ahead *, std::vector<int>)",
+        "definition_start": 3415,
+        "definition_end": 6537
+      },
+      "callee": {
+        "path": "engines/loyal/pups/trial.cpp",
+        "line": 94,
+        "column": 10,
+        "start": 3189,
+        "end": 3194,
+        "text": "void embed(const std::vector<int> &tokens,Row &x) {",
+        "symbol": "Model::embed",
+        "signature": "void (const std::vector<int> &, Row &)",
+        "definition_start": 3184,
+        "definition_end": 3409
+      },
+      "callsite": {
+        "path": "engines/loyal/pups/trial.cpp",
+        "line": 141,
+        "column": 25,
+        "start": 5257,
+        "end": 5262,
+        "text": "embed(ahead->ids,ahead->embeddings);"
+      },
+      "in_lambda": true
+    },
+    {
+      "caller": {
+        "path": "engines/loyal/pups/trial.cpp",
+        "line": 102,
+        "column": 9,
+        "start": 3419,
+        "end": 3425,
+        "text": "Row append(const std::vector<int> &tokens,bool final,Ahead *ahead=nullptr,",
+        "symbol": "Model::append",
+        "signature": "Row (const std::vector<int> &, bool, Ahead *, std::vector<int>)",
+        "definition_start": 3415,
+        "definition_end": 6537
+      },
+      "callee": {
+        "path": "engines/loyal/pups/graph.h",
+        "line": 99,
+        "column": 10,
+        "start": 3949,
+        "end": 3952,
+        "text": "void add(Row &x,const Row &y) const {",
+        "symbol": "Mix::add",
+        "signature": "void (Row &, const Row &) const",
+        "definition_start": 3944,
+        "definition_end": 4061
+      },
+      "callsite": {
+        "path": "engines/loyal/pups/trial.cpp",
+        "line": 148,
+        "column": 19,
+        "start": 5498,
+        "end": 5501,
+        "text": "a.add(x,attention[l/4].run(w,p+\"self_attn.\",a.blend,n,position));"
+      },
+      "in_lambda": false
+    },
+    {
+      "caller": {
+        "path": "engines/loyal/pups/trial.cpp",
+        "line": 102,
+        "column": 9,
+        "start": 3419,
+        "end": 3425,
+        "text": "Row append(const std::vector<int> &tokens,bool final,Ahead *ahead=nullptr,",
+        "symbol": "Model::append",
+        "signature": "Row (const std::vector<int> &, bool, Ahead *, std::vector<int>)",
+        "definition_start": 3415,
+        "definition_end": 6537
+      },
+      "callee": {
+        "path": "engines/loyal/pups/graph.h",
+        "line": 164,
+        "column": 9,
+        "start": 6621,
+        "end": 6624,
+        "text": "Row run(Weights &w,const string &p,const Row &h,int n,int start) {",
+        "symbol": "Attention::run",
+        "signature": "Row (Weights &, const string &, const Row &, int, int)",
+        "definition_start": 6617,
+        "definition_end": 9707
+      },
+      "callsite": {
+        "path": "engines/loyal/pups/trial.cpp",
+        "line": 148,
+        "column": 40,
+        "start": 5519,
+        "end": 5522,
+        "text": "a.add(x,attention[l/4].run(w,p+\"self_attn.\",a.blend,n,position));"
+      },
+      "in_lambda": false
+    },
+    {
+      "caller": {
+        "path": "engines/loyal/pups/trial.cpp",
+        "line": 102,
+        "column": 9,
+        "start": 3419,
+        "end": 3425,
+        "text": "Row append(const std::vector<int> &tokens,bool final,Ahead *ahead=nullptr,",
+        "symbol": "Model::append",
+        "signature": "Row (const std::vector<int> &, bool, Ahead *, std::vector<int>)",
+        "definition_start": 3415,
+        "definition_end": 6537
+      },
+      "callee": {
+        "path": "engines/loyal/pups/graph.h",
+        "line": 99,
+        "column": 10,
+        "start": 3949,
+        "end": 3952,
+        "text": "void add(Row &x,const Row &y) const {",
+        "symbol": "Mix::add",
+        "signature": "void (Row &, const Row &) const",
+        "definition_start": 3944,
+        "definition_end": 4061
+      },
+      "callsite": {
+        "path": "engines/loyal/pups/trial.cpp",
+        "line": 151,
+        "column": 19,
+        "start": 5658,
+        "end": 5661,
+        "text": "a.add(x,delta[l-l/4].run(w,p+\"linear_attn.\",a.blend,n));"
+      },
+      "in_lambda": false
+    },
+    {
+      "caller": {
+        "path": "engines/loyal/pups/trial.cpp",
+        "line": 102,
+        "column": 9,
+        "start": 3419,
+        "end": 3425,
+        "text": "Row append(const std::vector<int> &tokens,bool final,Ahead *ahead=nullptr,",
+        "symbol": "Model::append",
+        "signature": "Row (const std::vector<int> &, bool, Ahead *, std::vector<int>)",
+        "definition_start": 3415,
+        "definition_end": 6537
+      },
+      "callee": {
+        "path": "engines/loyal/pups/graph.h",
+        "line": 107,
+        "column": 9,
+        "start": 4135,
+        "end": 4138,
+        "text": "Row run(Weights &w,const string &p,const Row &h,int n) {",
+        "symbol": "Delta::run",
+        "signature": "Row (Weights &, const string &, const Row &, int)",
+        "definition_start": 4131,
+        "definition_end": 6269
+      },
+      "callsite": {
+        "path": "engines/loyal/pups/trial.cpp",
+        "line": 151,
+        "column": 38,
+        "start": 5677,
+        "end": 5680,
+        "text": "a.add(x,delta[l-l/4].run(w,p+\"linear_attn.\",a.blend,n));"
+      },
+      "in_lambda": false
+    },
+    {
+      "caller": {
+        "path": "engines/loyal/pups/trial.cpp",
+        "line": 102,
+        "column": 9,
+        "start": 3419,
+        "end": 3425,
+        "text": "Row append(const std::vector<int> &tokens,bool final,Ahead *ahead=nullptr,",
+        "symbol": "Model::append",
+        "signature": "Row (const std::vector<int> &, bool, Ahead *, std::vector<int>)",
+        "definition_start": 3415,
+        "definition_end": 6537
+      },
+      "callee": {
+        "path": "engines/loyal/pups/graph.h",
+        "line": 99,
+        "column": 10,
+        "start": 3949,
+        "end": 3952,
+        "text": "void add(Row &x,const Row &y) const {",
+        "symbol": "Mix::add",
+        "signature": "void (Row &, const Row &) const",
+        "definition_start": 3944,
+        "definition_end": 4061
+      },
+      "callsite": {
+        "path": "engines/loyal/pups/trial.cpp",
+        "line": 156,
+        "column": 15,
+        "start": 5892,
+        "end": 5895,
+        "text": "m.add(x,mlp(p+\"mlp.\",m.blend,n,l));"
+      },
+      "in_lambda": false
+    },
+    {
+      "caller": {
+        "path": "engines/loyal/pups/trial.cpp",
+        "line": 102,
+        "column": 9,
+        "start": 3419,
+        "end": 3425,
+        "text": "Row append(const std::vector<int> &tokens,bool final,Ahead *ahead=nullptr,",
+        "symbol": "Model::append",
+        "signature": "Row (const std::vector<int> &, bool, Ahead *, std::vector<int>)",
+        "definition_start": 3415,
+        "definition_end": 6537
+      },
+      "callee": {
+        "path": "engines/loyal/pups/trial.cpp",
+        "line": 36,
+        "column": 9,
+        "start": 1152,
+        "end": 1155,
+        "text": "Row mlp(const string &p,Row &h,int n,int layer) {",
+        "symbol": "Model::mlp",
+        "signature": "Row (const string &, Row &, int, int)",
+        "definition_start": 1148,
+        "definition_end": 3041
+      },
+      "callsite": {
+        "path": "engines/loyal/pups/trial.cpp",
+        "line": 156,
+        "column": 21,
+        "start": 5898,
+        "end": 5901,
+        "text": "m.add(x,mlp(p+\"mlp.\",m.blend,n,l));"
+      },
+      "in_lambda": false
+    },
+    {
+      "caller": {
+        "path": "engines/loyal/pups/trial.cpp",
+        "line": 102,
+        "column": 9,
+        "start": 3419,
+        "end": 3425,
+        "text": "Row append(const std::vector<int> &tokens,bool final,Ahead *ahead=nullptr,",
+        "symbol": "Model::append",
+        "signature": "Row (const std::vector<int> &, bool, Ahead *, std::vector<int>)",
+        "definition_start": 3415,
+        "definition_end": 6537
+      },
+      "callee": {
+        "path": "engines/loyal/pups/linux_pool.h",
+        "line": 111,
+        "column": 10,
+        "start": 3771,
+        "end": 3777,
+        "text": "void finish() {",
+        "symbol": "FetchLane::finish",
+        "signature": "void ()",
+        "definition_start": 3766,
+        "definition_end": 3875
+      },
+      "callsite": {
+        "path": "engines/loyal/pups/trial.cpp",
+        "line": 162,
+        "column": 21,
+        "start": 6107,
+        "end": 6113,
+        "text": "records.finish();"
+      },
+      "in_lambda": false
+    },
+    {
+      "caller": {
+        "path": "engines/loyal/pups/trial.cpp",
+        "line": 102,
+        "column": 9,
+        "start": 3419,
+        "end": 3425,
+        "text": "Row append(const std::vector<int> &tokens,bool final,Ahead *ahead=nullptr,",
+        "symbol": "Model::append",
+        "signature": "Row (const std::vector<int> &, bool, Ahead *, std::vector<int>)",
+        "definition_start": 3415,
+        "definition_end": 6537
+      },
+      "callee": {
+        "path": "engines/loyal/pups/weights.h",
+        "line": 151,
+        "column": 9,
+        "start": 6043,
+        "end": 6050,
+        "text": "Row project(Matrix m,const float *x,size_t length,int n,int skip=0) {",
+        "symbol": "Weights::project",
+        "signature": "Row (Matrix, const float *, size_t, int, int)",
+        "definition_start": 6039,
+        "definition_end": 6573
+      },
+      "callsite": {
+        "path": "engines/loyal/pups/trial.cpp",
+        "line": 170,
+        "column": 22,
+        "start": 6391,
+        "end": 6398,
+        "text": "Row scores=w.project(w.tensors.at(\"head\"),m.blend.data(),D,1);"
+      },
+      "in_lambda": false
+    },
+    {
+      "caller": {
+        "path": "engines/loyal/pups/weights.h",
+        "line": 147,
+        "column": 9,
+        "start": 5870,
+        "end": 5877,
+        "text": "Row project(const string &prefix,const Row &x,int n,int skip=0) {",
+        "symbol": "Weights::project",
+        "signature": "Row (const string &, const Row &, int, int)",
+        "definition_start": 5866,
+        "definition_end": 6034
+      },
+      "callee": {
+        "path": "engines/loyal/pups/weights.h",
+        "line": 151,
+        "column": 9,
+        "start": 6043,
+        "end": 6050,
+        "text": "Row project(Matrix m,const float *x,size_t length,int n,int skip=0) {",
+        "symbol": "Weights::project",
+        "signature": "Row (Matrix, const float *, size_t, int, int)",
+        "definition_start": 6039,
+        "definition_end": 6573
+      },
+      "callsite": {
+        "path": "engines/loyal/pups/weights.h",
+        "line": 149,
+        "column": 16,
+        "start": 5992,
+        "end": 5999,
+        "text": "return project(m,x.data(),x.size(),n,skip);"
+      },
+      "in_lambda": false
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "layer": 0,
+  "experts": [
+    63,
+    2,
+    4,
+    1,
+    0,
+    3,
+    32,
+    54
+  ],
+  "gate_case": {
+    "kernel": "loyal_gate_up",
+    "fwht": {
+      "elements": 2048,
+      "nmse": 7.556555308893015e-15,
+      "max_abs": 3.3959414746931316e-07
+    },
+    "gemv": {
+      "elements": 8192,
+      "nmse": 2.1210894340284004e-14,
+      "max_abs": 6.791127482586035e-07
+    }
+  },
+  "slots_sha256": "d6bcd79b755f1a5604136023f5fd58bab6e594537937689837c9b39628a2eef4",
+  "standalone_vs_fp64": {
+    "elements": 4096,
+    "nmse": 5.106463241682452e-14,
+    "max_abs": 8.516762419752411e-07
+  },
+  "fused_vs_fp64": {
+    "elements": 4096,
+    "nmse": 5.02154263142726e-14,
+    "max_abs": 8.628058876247735e-07
+  },
+  "fused_vs_standalone": {
+    "elements": 4096,
+    "nmse": 7.141822669278625e-15,
+    "max_abs": 4.76837158203125e-07
+  },
+  "identical_bits": false,
+  "probe": "external input vector, eight real routed experts",
+  "console_qualified": false,
+  "timing_measured": false,
+  "device": "AMD Radeon 8060S Graphics",
+  "lab_manifests_sha256": [
+    "ad649a3f8fa322e02ee718534442fc68cd6087279b505d8d38c1401f93fdaee2",
+    "c99c261cc2b5bd5b328e45beb07628ac2ed7ba95d00acd558235697ee40b72b5",
+    "e77f9c2546b893724ed7a0fa12650ca643698b224f254b3c957833403b5f47ee"
+  ],
+  "check_sha256": "3d154f3be6c4e6e0248488187fad92d6b58ca036f92d47d1abb6803017dda536",
+  "control_sha256": "73f5c4a5d5751eeacd0aa6a4e319786c0e0017227c2d932db1c71089c4137a30"
+}

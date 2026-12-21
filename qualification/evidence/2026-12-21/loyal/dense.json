@@ -1,0 +1,120 @@
+[
+  {
+    "source": {
+      "repo": "LoyalAI/loyal-6gb",
+      "revision": "5a1e0aadca6e25468146e0ef18e1f191102de693",
+      "file": "loyal-6gb.gguf",
+      "published_sha256": "fd6c4ab8bad7bd626b70c14fe139818b2501c54ced96130672afc01aed8ec079",
+      "published_file_bytes": 6163839520,
+      "whole_file_digest_verified": false
+    },
+    "header_sha256": "80b8f38d0ecda0b0f2c61c8d89c2ead5e20789ed6211e0ee2956c9ebe569a8de",
+    "type_counts": {
+      "Q3_K": 1,
+      "F32": 353,
+      "Q2_K": 1,
+      "TQ1_0": 400,
+      "F16": 96
+    },
+    "sign_mode": "explicit-post",
+    "trunk_layers": 64,
+    "transformed_projections": 400,
+    "capacity": {
+      "context": 16384,
+      "kv_fp16": 1073741824,
+      "state_fp32": 156893184,
+      "tile_bytes": 18800640,
+      "tiles": 2,
+      "head_bytes": 546304000,
+      "input_file_bytes": 417177600,
+      "input_row_bytes": 1680,
+      "gtt_bytes": 3556306944,
+      "gtt_margin_bytes": 67108864,
+      "host_only_bank_bytes": 2579255296,
+      "staging_payload_per_decode": 2579253504,
+      "physical_margin_bytes": 571768832,
+      "fits_arithmetic_only": true,
+      "inference_supported": false,
+      "console_qualified": false
+    }
+  },
+  {
+    "source": {
+      "repo": "Kujirachan/Loyal-6GB-CHiPS-Abliterated-GGUF",
+      "revision": "e2f80708564863b636f2a32a1fa4366af178db2f",
+      "file": "loyal-6gb-CHiPS-Abliterated.gguf",
+      "published_sha256": "29d7703ed9cdf4e2a8bafc42e838972a6fe6179dbdcacd0dfdad39c1af8092cf",
+      "published_file_bytes": 6163839520,
+      "whole_file_digest_verified": false
+    },
+    "header_sha256": "80b8f38d0ecda0b0f2c61c8d89c2ead5e20789ed6211e0ee2956c9ebe569a8de",
+    "type_counts": {
+      "Q3_K": 1,
+      "F32": 353,
+      "Q2_K": 1,
+      "TQ1_0": 400,
+      "F16": 96
+    },
+    "sign_mode": "explicit-post",
+    "trunk_layers": 64,
+    "transformed_projections": 400,
+    "capacity": {
+      "context": 16384,
+      "kv_fp16": 1073741824,
+      "state_fp32": 156893184,
+      "tile_bytes": 18800640,
+      "tiles": 2,
+      "head_bytes": 546304000,
+      "input_file_bytes": 417177600,
+      "input_row_bytes": 1680,
+      "gtt_bytes": 3556306944,
+      "gtt_margin_bytes": 67108864,
+      "host_only_bank_bytes": 2579255296,
+      "staging_payload_per_decode": 2579253504,
+      "physical_margin_bytes": 571768832,
+      "fits_arithmetic_only": true,
+      "inference_supported": false,
+      "console_qualified": false
+    }
+  },
+  {
+    "source": {
+      "repo": "Kujirachan/Loyal-6GB-CHiPS-Abliterated-GGUF",
+      "revision": "e2f80708564863b636f2a32a1fa4366af178db2f",
+      "file": "loyal-6gb-CHiPS-Abliterated-Q8_0-edits.gguf",
+      "published_sha256": "469463b8e0bbce1fa9b5f126594153bc3bd665b64dd4eec9eb37c4953468744d",
+      "published_file_bytes": 6373677600,
+      "whole_file_digest_verified": false
+    },
+    "header_sha256": "dbdc278f5571e097bb07ff0946423f9072eb1ec908e15c26b53accbccf83862f",
+    "type_counts": {
+      "Q3_K": 1,
+      "F32": 353,
+      "Q2_K": 1,
+      "TQ1_0": 394,
+      "F16": 96,
+      "Q8_0": 6
+    },
+    "sign_mode": "explicit-post",
+    "trunk_layers": 64,
+    "transformed_projections": 400,
+    "capacity": {
+      "context": 16384,
+      "kv_fp16": 1073741824,
+      "state_fp32": 156893184,
+      "tile_bytes": 94699520,
+      "tiles": 2,
+      "head_bytes": 546304000,
+      "input_file_bytes": 417177600,
+      "input_row_bytes": 1680,
+      "gtt_bytes": 3556306944,
+      "gtt_margin_bytes": 67108864,
+      "host_only_bank_bytes": 2940891136,
+      "staging_payload_per_decode": 2940889344,
+      "physical_margin_bytes": 210132992,
+      "fits_arithmetic_only": true,
+      "inference_supported": false,
+      "console_qualified": false
+    }
+  }
+]

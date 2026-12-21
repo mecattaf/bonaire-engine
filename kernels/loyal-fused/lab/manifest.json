@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "target": "gfx1151",
+  "wavefront_size": 64,
+  "purpose": "same-source correctness only",
+  "source_sha256": "b9c9d238cfb8bcc5f63352cb566efeef2383238ef2b86526fc205a7b09608f3b",
+  "feature_defines": [],
+  "module_sha256": "962c701c503d5f3dbd594021ade0023d1fd4a7ce45d636874eb274b68d022f7d",
+  "compiler": {
+    "version": "clang version 21.1.8",
+    "executable": "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
+    "sha256": "d7ac76f0c6bf05109d918cadd3b8e813ba19463290e3f88c622c6a09dfbbb4c9"
+  },
+  "linker": {
+    "executable": "/nix/store/9pgmi9qi71x3wjj3j2lhdv2dcwrkvizd-lld-22.0.0-rocm/bin/ld.lld",
+    "sha256": "17c5354475e8ef689ea348a9148208bb8e1fd0c62ae8955bff1d7b20b29d0611",
+    "version": "LLD 22.0.0 (https://github.com/ROCm/llvm-project rocm-7.2.3) (compatible with GNU linkers)"
+  },
+  "commands": [
+    [
+      "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
+      "-x",
+      "cl",
+      "-cl-std=CL1.2",
+      "-cl-no-stdinc",
+      "-target",
+      "amdgcn-amd-amdhsa",
+      "-mcpu=gfx1151",
+      "-nogpulib",
+      "-O3",
+      "-ffast-math",
+      "-mwavefrontsize64",
+      "-S",
+      "/tmp/bonaire-pups-reference.Or3FKHO6/kernels/loyal-fused/fused.cl",
+      "-o",
+      "/tmp/bonaire-pups-reference.Or3FKHO6/fused-lab/kernels.s"
+    ],
+    [
+      "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
+      "-x",
+      "cl",
+      "-cl-std=CL1.2",
+      "-cl-no-stdinc",
+      "-target",
+      "amdgcn-amd-amdhsa",
+      "-mcpu=gfx1151",
+      "-nogpulib",
+      "-O3",
+      "-ffast-math",
+      "-mwavefrontsize64",
+      "-c",
+      "/tmp/bonaire-pups-reference.Or3FKHO6/kernels/loyal-fused/fused.cl",
+      "-o",
+      "/tmp/bonaire-pups-reference.Or3FKHO6/fused-lab/kernels.o"
+    ],
+    [
+      "/nix/store/9pgmi9qi71x3wjj3j2lhdv2dcwrkvizd-lld-22.0.0-rocm/bin/ld.lld",
+      "-shared",
+      "/tmp/bonaire-pups-reference.Or3FKHO6/fused-lab/kernels.o",
+      "-o",
+      "/tmp/bonaire-pups-reference.Or3FKHO6/fused-lab/kernels.hsaco"
+    ]
+  ],
+  "kernels": {
+    "loyal_silu_fwht": {
+      "kernarg_schema": [
+        {
+          "offset": 0,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "pair*",
+          "address_space": "global"
+        },
+        {
+          "offset": 8,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 16,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        }
+      ],
+      "local_dims": [
+        256,
+        1,
+        1
+      ],
+      "wavefront_size": 64,
+      "sgpr_count": 10,
+      "vgpr_count": 13,
+      "kernarg_size": 24,
+      "scratch_bytes": 0
+    }
+  }
+}

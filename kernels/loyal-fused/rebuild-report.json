@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "status": "audited",
+  "kernel_count": 1,
+  "text_bytes": 1356,
+  "text_sha256": "1b24b1477031d8c955a0c37c0306d69ba10ec58d2a2c8152c9315f467c7d694f",
+  "scratch_kernels": [],
+  "assembly_audit": {
+    "forbidden_instruction_count": 0,
+    "assembly_sha256": "d4999ff999dbaae52fcd0ab5ef82b0ce1c38ebddbc2822beacc005693699f584"
+  },
+  "kernels": [
+    {
+      "name": "loyal_silu_fwht",
+      "entry_offset": 0,
+      "text_bytes": 692,
+      "scratch_bytes": 0,
+      "declared_lds_bytes": 4096,
+      "kernarg_size": 24,
+      "rsrc1": 11272260,
+      "rsrc2": 262284,
+      "descriptor_properties": 9
+    }
+  ]
+}

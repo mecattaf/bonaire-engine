@@ -21,6 +21,18 @@ FLAGS = ['-x', 'cl', '-cl-std=CL1.2', '-cl-no-stdinc', '-target',
 
 
 def interface_for(name):
+    if name == "loyal_silu_fwht":
+        return "activation.silu-mul-fwht/loyal-v2/f32.signed-after-512"
+    if name == "loyal_silu_up":
+        return "activation.silu-mul/loyal-v2/f32.gate-up"
+    if name == "loyal_mix":
+        return "moe.reduce/loyal-v2/f32.top8"
+    if name == "loyal_gate_up":
+        return "linear.gate-up/loyal-v2/f32.direct"
+    if name == "loyal_down":
+        return "linear.down/loyal-v2/f32.direct"
+    if name == "loyal_fwht":
+        return "transform.fwht/loyal-v2/f32.signed-after-512"
     if name == 'ptq_embedding':
         return 'embedding.gather/ptq1_0/f32.source-row-v1'
     if name=='conv_silu_prism':

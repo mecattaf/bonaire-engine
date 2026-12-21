@@ -98,6 +98,7 @@
         python3 -m unittest discover -s ${self}/tests -p test_mtp_acceptance.py -v
         python3 -m unittest discover -s ${self}/tests -p test_mtp_recurrent.py -v
         python3 -m unittest discover -s ${self}/tests -p test_bonsai27b_plan.py -v
+        python3 -m unittest discover -s ${self}/tests -p "test_loyal_*.py" -v
         python3 ${self}/references/tokenizer_asset_tests.py -v
         python3 -m unittest discover -s ${self}/engines/qwen35/tests -p test_tuning.py -v
         python3 -m unittest discover -s ${self}/tests -p test_lab_dependencies.py -v

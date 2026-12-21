@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "format": "PKRN",
+  "target": "gfx704",
+  "bundle_sha256": "03b9509e218cd873acc6d5971c9928f4d3397dacb54e7b1c6e2ae52456fac0bd",
+  "text_sha256": "1b24b1477031d8c955a0c37c0306d69ba10ec58d2a2c8152c9315f467c7d694f",
+  "text_bytes": 1356,
+  "kernel_count": 1,
+  "compiler": {
+    "version": "clang version 21.1.8",
+    "executable": "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
+    "executable_sha256": "d7ac76f0c6bf05109d918cadd3b8e813ba19463290e3f88c622c6a09dfbbb4c9",
+    "target": "bonaire",
+    "commands": [
+      [
+        "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
+        "-x",
+        "cl",
+        "-cl-std=CL1.2",
+        "-cl-no-stdinc",
+        "-target",
+        "amdgcn-amd-amdhsa",
+        "-mcpu=bonaire",
+        "-nogpulib",
+        "-O3",
+        "-ffast-math",
+        "-Xclang",
+        "-target-feature",
+        "-Xclang",
+        "-flat-for-global",
+        "-Xclang",
+        "-target-feature",
+        "-Xclang",
+        "-enable-ds128",
+        "-save-temps=obj",
+        "-c",
+        "/tmp/bonaire-pups-reference.Or3FKHO6/kernels/loyal-fused/fused.cl",
+        "-o",
+        "/tmp/bonaire-pups-reference.Or3FKHO6/fused-native/kernels.o"
+      ]
+    ],
+    "assembly_object_same_pipeline": true
+  },
+  "status": "builds",
+  "evidence_location": "lab",
+  "kernels": [
+    {
+      "name": "loyal_silu_fwht",
+      "entry_offset": 0,
+      "rsrc1": 11272260,
+      "rsrc2": 262284,
+      "user_sgprs": 6,
+      "kernarg_sgpr": 4,
+      "lds_allocation_bytes": 4096,
+      "scratch_bytes": 0,
+      "kernarg_size": 24,
+      "declared_lds_bytes": 4096,
+      "entry_text_bytes": 692,
+      "descriptor_sha256": "3d8cbfdb4ecb9c48a27bb777681f0bbba979d8e00a9606bde8f4dc66ece94a48",
+      "kernarg_schema": [
+        {
+          "offset": 0,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "pair*",
+          "address_space": "global"
+        },
+        {
+          "offset": 8,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 16,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        }
+      ],
+      "local_dims": [
+        256,
+        1,
+        1
+      ],
+      "wavefront_size": 64,
+      "sgpr_count": 14,
+      "vgpr_count": 17,
+      "interface": "activation.silu-mul-fwht/loyal-v2/f32.signed-after-512",
+      "status": "builds"
+    }
+  ],
+  "audit": {
+    "forbidden_instruction_count": 0,
+    "assembly_sha256": "d4999ff999dbaae52fcd0ab5ef82b0ce1c38ebddbc2822beacc005693699f584"
+  },
+  "source_sha256": "b9c9d238cfb8bcc5f63352cb566efeef2383238ef2b86526fc205a7b09608f3b",
+  "source_tree": {
+    "fused.cl": "b9c9d238cfb8bcc5f63352cb566efeef2383238ef2b86526fc205a7b09608f3b"
+  }
+}

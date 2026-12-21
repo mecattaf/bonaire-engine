@@ -12,13 +12,14 @@ from linux_vm_bundle import transform
 class LinuxVMAdaptation(unittest.TestCase):
     def source(self, name):
         data = (ROOT / 'kernels' / name / 'kernels.bin').read_bytes()
-        assembly = subprocess.check_output([
-            'zstd', '-dc', str(ROOT / 'qualification/evidence/2026-12-04/direct-isa/results'
-                               / name / 'disassembly.s.zst')], text=True)
+        audit = {'loyal': 'expert-audit', 'loyal-activation': 'act-audit', 'loyal-fused': 'fused-audit'}
+        folder = (ROOT / 'qualification/evidence/2026-12-21/loyal' / audit[name] if name in audit
+                  else ROOT / 'qualification/evidence/2026-12-04/direct-isa/results' / name)
+        assembly = subprocess.check_output(['zstd', '-dc', str(folder / 'disassembly.s.zst')], text=True)
         return data, assembly
 
     def test_exact_published_variants(self):
-        for name, count in [('diagnostic', 8), ('garlic-control', 495)]:
+        for name, count in [('diagnostic', 8), ('garlic-control', 495), ('loyal', 8), ('loyal-activation', 4), ('loyal-fused', 2)]:
             with self.subTest(name=name):
                 original, assembly = self.source(name)
                 actual, receipt = transform(original, assembly)

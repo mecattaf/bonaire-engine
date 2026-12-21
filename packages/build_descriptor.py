@@ -12,6 +12,8 @@ from engines.qwen35.conventions import V_ORDER_ROLES,validate_conventions
 
 def descriptor(inventory,package):
     m=inventory['metadata']
+    if m.get('prism.hadamard.sign_mode') == 'explicit-post':
+        raise ValueError('explicit-post requires a separate projection contract')
     if m['general.architecture']!='qwen35':raise ValueError('unsupported model family')
     nmtp=m.get('qwen35.nextn_predict_layers',0)
     n=m['qwen35.block_count']-nmtp

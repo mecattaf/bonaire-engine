@@ -10,6 +10,9 @@ Orbis. The [extension catalogue](docs/EXTENSIONS.md) follows Gufo's pinned
 source, component and contribution contracts while retaining Bonaire's own
 constrained runtime. Gufo and FastFlowLM are references, not required hosts.
 
+[Loyal Pack of Pups](docs/LOYAL.md) has a verified expert cache, six offline
+gfx704 kernels and two CPU routing traces. PS4 execution remains open.
+
 The first package is the unchanged Garlic Qwen3.5-9B control. Published-precision Ternary-Bonsai-2-9B, Ornith-1.5-9B and Bonsai 2.5 27B follow in gate order. Every model runs whole on one console.
 
 The first [physical Linux 9B engineering trial](docs/operations/live-linux-9b.md)

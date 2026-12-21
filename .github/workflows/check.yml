@@ -26,7 +26,7 @@ jobs:
       - name: Install host test dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install --yes bubblewrap apparmor-profiles apparmor-utils cmake pkg-config libdrm-dev
+          sudo apt-get install --yes bubblewrap apparmor-profiles apparmor-utils cmake pkg-config libdrm-dev clang zstd
           python -m pip install numpy==2.5.1 jsonschema==4.26.0
       - name: Enable Ubuntu's packaged Bubblewrap user-namespace profile
         run: |
@@ -45,6 +45,8 @@ jobs:
           tools/runtime-test -- python -m unittest discover -s tests -p test_bonsai2b_io.py -v
           tools/runtime-test -- python -m unittest discover -s tests -p test_direct_isa_audit.py -v
           tools/runtime-test -- python -m unittest discover -s tests -p test_bonsai27b_plan.py -v
+          tools/runtime-test -- env OPENBLAS_NUM_THREADS=1 BONAIRE_LOYAL_CLANG=clang python -m unittest discover -s tests -p "test_loyal_*.py" -v
+          tools/runtime-test -- python -m unittest discover -s tests -p test_linux_vm_bundle.py -v
           tools/runtime-test -- python references/tokenizer_asset_tests.py -v
       - name: Check MTP acceptance source on CPU
         # The source-functional sampler oracle runs only on CPU, inside the

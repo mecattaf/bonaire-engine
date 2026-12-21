@@ -1,0 +1,20 @@
+{
+  "kind": "static-whole-function-counts",
+  "note": "Not weighted by loop trip counts.",
+  "kernels": {
+    "loyal_silu_fwht": {
+      "SMEM": 2,
+      "SALU": 38,
+      "VALU": 70,
+      "VMEM": 6,
+      "LDS": 16
+    },
+    "__clang_ocl_kern_imp_loyal_silu_fwht": {
+      "SALU": 40,
+      "VALU": 53,
+      "VMEM": 6,
+      "SMEM": 1,
+      "LDS": 23
+    }
+  }
+}

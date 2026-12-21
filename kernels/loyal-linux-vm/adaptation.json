@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "kind": "loyal-v2",
+  "source_bundle_sha256": "ec1b74dc02535fddd1a2b223f4a03d03333ef1a386e13d1b9430dc35e90ae415",
+  "bundle_sha256": "3b15c314d06704b337b2ca5983e1ac5fd83f0509e60f848aebecab9f80dd01d8",
+  "text_sha256": "ced54c9960443f615f19aaa35b3e1c83067e321f2a4e996ee41649f66e1a7191",
+  "transformation": "gfx7-buffer-descriptor-atc-clear-for-linux-vm",
+  "changed_bit": 24,
+  "literal_text_offsets": [
+    180,
+    1044,
+    1084,
+    2168,
+    2452,
+    3324,
+    4448,
+    5208
+  ],
+  "arithmetic_instructions_changed": false,
+  "kernel_records_changed": false,
+  "contains_gpu_execution": false,
+  "console_qualified": false
+}

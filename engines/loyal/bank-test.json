@@ -1,0 +1,15 @@
+{
+    "platform": "host",
+    "route": "synthetic shard boundaries",
+    "layers": 40,
+    "experts_per_layer": 8,
+    "gpu_slots": 16,
+    "exclusive_host_slots": 304,
+    "cold_preads": 320,
+    "warm_preads": 0,
+    "immediate_replay_preads": 0,
+    "post_route_slots_verified": 640,
+    "corrupt_copy_rejected": true,
+    "console_qualified": false,
+    "inference_supported": false
+}

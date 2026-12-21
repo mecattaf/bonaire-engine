@@ -1,0 +1,28 @@
+{
+  "kind": "static-whole-function-counts",
+  "note": "Not weighted by loop trip counts.",
+  "kernels": {
+    "loyal_silu_up": {
+      "SMEM": 1,
+      "SALU": 11,
+      "VALU": 13,
+      "VMEM": 3
+    },
+    "__clang_ocl_kern_imp_loyal_silu_up": {
+      "SALU": 10,
+      "VALU": 20,
+      "VMEM": 3
+    },
+    "loyal_mix": {
+      "SALU": 20,
+      "VALU": 31,
+      "SMEM": 3,
+      "VMEM": 9
+    },
+    "__clang_ocl_kern_imp_loyal_mix": {
+      "SALU": 17,
+      "VALU": 50,
+      "VMEM": 11
+    }
+  }
+}

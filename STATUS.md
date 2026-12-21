@@ -1,5 +1,13 @@
 # Implementation frontier
 
+## 21 December 2026 — Loyal Pack of Pups
+
+[Cache, routed kernels and short-prompt traces](docs/LOYAL.md) cover the
+pinned Qwen4 MoE checkpoint. Six kernels build for gfx704. A sibling
+build passed the routed branch check on Strix. The dense 27B GGUFs have
+separate header and memory plans. No Loyal PS4 execution or throughput
+measurement has occurred. The existing controls and admission gates stand.
+
 ## 5 December 2026: native MTP build and distinct 27B CPU slice
 
 Qwen3.5-9B MTP now has an explicit package/CLI implementation with pinned

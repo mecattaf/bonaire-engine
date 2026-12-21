@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "status": "audited",
+  "kernel_count": 2,
+  "text_bytes": 1240,
+  "text_sha256": "3ca4f983292b2782f1ca1223c876cd8609816d943d0d3569b1d0e24084dc902d",
+  "scratch_kernels": [],
+  "assembly_audit": {
+    "forbidden_instruction_count": 0,
+    "assembly_sha256": "137826a82ce5394edb233aee7533fb5b3c759a6922d87a9118c66f1ccfd738f9"
+  },
+  "kernels": [
+    {
+      "name": "loyal_mix",
+      "entry_offset": 512,
+      "text_bytes": 332,
+      "scratch_bytes": 0,
+      "declared_lds_bytes": 0,
+      "kernarg_size": 24,
+      "rsrc1": 11272324,
+      "rsrc2": 140,
+      "descriptor_properties": 9
+    },
+    {
+      "name": "loyal_silu_up",
+      "entry_offset": 0,
+      "text_bytes": 148,
+      "scratch_bytes": 0,
+      "declared_lds_bytes": 0,
+      "kernarg_size": 16,
+      "rsrc1": 11272193,
+      "rsrc2": 140,
+      "descriptor_properties": 9
+    }
+  ]
+}

@@ -75,3 +75,12 @@ references/prism/LICENSE.llama.cpp. The existing PTQ oracle is reused.
 device/ps4-kernel/aeolia-sky2-irq.patch preserves rmux's GPL-2.0-only patch
 be47dca76248c2a8704aeaffbb07972f10e56708 for source review. It is not applied
 to the live kernel or approved for hardware use; see its source-review.json.
+
+LoyalAI/Pack-of-Pups v2 at 0fd0bfd5114e9bb85a1423a2908c6eac22ccdc66
+(Apache-2.0) defines the codec in pack.json and unpack.py. The independent
+Bonaire implementation changes the operation order to evaluate packed
+projections in the rotated basis. The CPU short-prompt graph follows the
+equations of Hugging Face Transformers qwen4_moe at
+0012fdd57534259b2415c32ae0b7430bdf6bc4ea (Apache-2.0, Copyright 2026
+The Qwen Team and The HuggingFace Inc. team). No Loyal weights or third-party
+Pack of Pups runtime code are distributed with this work. See docs/LOYAL.md for scope.

@@ -1,0 +1,13 @@
+add_library(loyal_cache STATIC cache.c bank.c)
+target_link_libraries(loyal_cache PUBLIC bonaire_hash)
+target_include_directories(loyal_cache PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+if(BUILD_TESTING)
+  add_executable(loyal_cache_test test_cache.c)
+  target_link_libraries(loyal_cache_test PRIVATE loyal_cache)
+  add_test(NAME loyal_cache_contract COMMAND loyal_cache_test)
+  # Requires the external, verified expert bank. Never download weights in CTest.
+  add_executable(loyal_bank_test test_bank.c)
+  target_link_libraries(loyal_bank_test PRIVATE loyal_cache)
+  add_executable(loyal_prefill_test test_prefill.c)
+  target_link_libraries(loyal_prefill_test PRIVATE loyal_cache)
+endif()

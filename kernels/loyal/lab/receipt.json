@@ -1,0 +1,73 @@
+{
+  "cases": [
+    {
+      "kernel": "loyal_gate_up",
+      "fwht": {
+        "elements": 2048,
+        "nmse": 7.556555308893015e-15,
+        "max_abs": 3.3959414746931316e-07
+      },
+      "gemv": {
+        "elements": 8192,
+        "nmse": 2.1210894340284004e-14,
+        "max_abs": 6.791127482586035e-07
+      }
+    },
+    {
+      "kernel": "loyal_down",
+      "fwht": {
+        "elements": 4096,
+        "nmse": 5.106463241682452e-14,
+        "max_abs": 8.516762419752411e-07
+      },
+      "gemv": {
+        "elements": 16384,
+        "nmse": 5.711165935157986e-14,
+        "max_abs": 7.130910963937254e-07
+      }
+    }
+  ],
+  "silu_up": {
+    "elements": 4096,
+    "nmse": 4.18297969452703e-14,
+    "max_abs": 2.100536495852623e-06
+  },
+  "routes": [
+    0.23046875,
+    0.203125,
+    0.17578125,
+    0.14453125,
+    0.11328125,
+    0.08203125,
+    0.0390625,
+    0.01171875
+  ],
+  "mix": {
+    "elements": 2048,
+    "nmse": 5.938915750947338e-14,
+    "max_abs": 2.1264389749031665e-07
+  },
+  "slots_sha256": "d6bcd79b755f1a5604136023f5fd58bab6e594537937689837c9b39628a2eef4",
+  "device": "AMD Radeon 8060S Graphics",
+  "lab_manifest_sha256": "ad649a3f8fa322e02ee718534442fc68cd6087279b505d8d38c1401f93fdaee2",
+  "activation_manifest_sha256": "c99c261cc2b5bd5b328e45beb07628ac2ed7ba95d00acd558235697ee40b72b5",
+  "check_sha256": "73f5c4a5d5751eeacd0aa6a4e319786c0e0017227c2d932db1c71089c4137a30",
+  "layer": 0,
+  "experts": [
+    63,
+    2,
+    4,
+    1,
+    0,
+    3,
+    32,
+    54
+  ],
+  "files": {
+    "pack.json": "048334d6b7a723d9db3a65e4144795882855d3b39f3005f2f40fb781df437520",
+    "experts-00001-of-00004.safetensors": "a867b67f02043bb5c379671c72bb026c101d522181e3687edc3df4f212dae0b1",
+    "expert-steps-00001-of-00004.safetensors": "769b81394c03a01e98af10a94660fc9bca7885e307e9e07905c0836d4ba33736"
+  },
+  "console_qualified": false,
+  "reference": "packed formula before BF16 export rounding, external activation and routes, no shared expert"
+}

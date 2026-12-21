@@ -1,0 +1,38 @@
+#ifndef BONAIRE_LOYAL_CACHE_H
+#define BONAIRE_LOYAL_CACHE_H
+
+#include <stddef.h>
+#include <stdint.h>
+
+#define LOYAL_SLOT_BYTES 850688u
+
+struct loyal_cache;
+/* Return zero only after reading and verifying a complete prepared slot.
+ * slot_id = layer * 256 + expert. Do not retain dst or reenter the cache. */
+typedef int (*loyal_read_fn)(void *ctx, uint32_t slot_id, void *dst);
+
+/* Caller retains disjoint, CPU-readable/writable pools. GPU offsets are relative
+ * to gpu. Supply at least eight and at most 1958 GPU slots. Host is optional.
+ * The cache allocates its index and one staging slot; it never submits work. */
+struct loyal_cache *loyal_cache_create(void *gpu, size_t gpu_bytes, void *host, size_t host_bytes,
+                                       loyal_read_fn read_slot, void *ctx);
+void loyal_cache_destroy(struct loyal_cache *cache);
+
+/* Caller must retire all prior GPU readers before routing or destruction,
+ * and ensure visibility before dispatch. Offsets expire on the next call.
+ * On zero return both arrays contain [trit byte, phase, ratio byte, scale
+ * element] per expert in request order. Failure invalidates both outputs.
+ * Provide separate arrays, disjoint from the pools and input IDs. */
+int loyal_cache_route(struct loyal_cache *cache, uint32_t layer, const uint32_t experts[8],
+                      uint32_t gate_up[8][4], uint32_t down[8][4]);
+
+/* Stage one layer across 1..256 prompt tokens. Supply count * 8 IDs in
+ * token order. All distinct IDs must fit the GPU pool simultaneously.
+ * The same fence, visibility and lifetime rules as loyal_cache_route apply. */
+struct loyal_offsets {
+    uint32_t gate_up[8][4], down[8][4];
+};
+int loyal_cache_prefill(struct loyal_cache *cache, uint32_t layer, size_t count,
+                        const uint32_t *ids, struct loyal_offsets *out);
+
+#endif

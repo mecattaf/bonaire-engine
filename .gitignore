@@ -11,3 +11,9 @@ qwen3.5-*-mtp.bin
 *.core
 /qualification/runs/
 /artifacts/
+# Discardable Loyal read caches and upstream lookup shards
+experts.bin
+slots.sha256
+signs-*.f32
+steps.f32
+*.tern

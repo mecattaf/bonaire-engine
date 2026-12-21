@@ -1,0 +1,90 @@
+{
+  "format": "BONAIRE-DIRECT-ISA-AUDIT-1",
+  "status": "pass",
+  "target": "gfx704-bonaire",
+  "bundle_sha256": "f55ff20687e594d38cf01926ca4a20962ff6f25be315090805b775f323181915",
+  "contains_gpu_execution": false,
+  "console_qualified": false,
+  "tools": {
+    "disassembler": {
+      "path": "/nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/bin/clrxdisasm",
+      "binary_sha256": "1aac52ea02cd7580e02fb63275cfe37f61cac3eb39c1fd1a9bcf7301b6054c3e",
+      "version": "clrxdisasm (CLRadeonExtender) 0.1.9"
+    },
+    "assembler": {
+      "path": "/nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/bin/clrxasm",
+      "binary_sha256": "93432203a0cd4b24bf0d52f9fc130273e4e72d4bcc5acc1f8c70b81f8e751f17",
+      "version": "clrxasm (CLRadeonExtender) 0.1.9"
+    }
+  },
+  "audit_sources": {
+    "/tmp/bonaire-loyal.NxlpZaw9/src/tools/compile/audit_bundle.py": "f12362e4d132a1d6b4ebf1a8dd5fe8b97f8d10e9d367acf368ea2680209f7859",
+    "/tmp/bonaire-loyal.NxlpZaw9/src/tools/compile/pkrn.py": "3b99222b779d2273578f097c48723ceec48d82874bf77ba55b265edb9f8b2593",
+    "/tmp/bonaire-loyal.NxlpZaw9/src/tools/compile/clrx.nix": "8766a9e0ae58eb51cecfe0c059973f9dfedc88253cda54760e47dabfaaf320b3"
+  },
+  "text_sha256": "25392ed8b7418c96c03d63e12a5f6a65e13e067166c9cc293115dfa2ffc15353",
+  "kernel_count": 1,
+  "text_bytes": 1356,
+  "tool_package": {
+    "tool_manifest_verified": true,
+    "declared_source_matches_pin": true,
+    "provenance_limit": "Manifest consistency only; independent Nix build/source attestation is separate",
+    "prefix": "/nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9",
+    "manifest_path": "/nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/share/clrx/source.json",
+    "manifest_sha256": "4bd5576edcbde7f2896a81a6d15799b5423d75827bd93de63de2f2bd5fe5bfb6",
+    "checksums_path": "/nix/store/zv1gmaw4x3jkmggdkcziih7cwphhyyil-clrx-0.1.9-fb8fbf9/share/clrx/SHA256SUMS",
+    "checksums_sha256": "046bebcc48b640a5b7f882b246617450d02637e275ad5cbe1bc50812c705c6e6",
+    "source": {
+      "compiler_version": "21.1.8",
+      "qualification": "CPU-only assembler/disassembler; no GPU driver or execution",
+      "repository": "https://github.com/CLRX/CLRX-mirror",
+      "revision": "fb8fbf972e19ea1fb1f7a9c8d84fdef1bf7cc3df",
+      "source_sri": "sha256-VDg31MEzEy/klU/leXLRslCYnPgR51nl6vdNXZkW3g8="
+    },
+    "binary_sha256": {
+      "bin/clrxasm": "93432203a0cd4b24bf0d52f9fc130273e4e72d4bcc5acc1f8c70b81f8e751f17",
+      "bin/clrxdisasm": "1aac52ea02cd7580e02fb63275cfe37f61cac3eb39c1fd1a9bcf7301b6054c3e"
+    }
+  },
+  "covered_bytes": 1356,
+  "instruction_count": 255,
+  "mnemonic_counts": {
+    "buffer_load_dword": 4,
+    "buffer_load_dwordx2": 4,
+    "buffer_store_dword": 4,
+    "ds_read2_b32": 5,
+    "ds_read2st64_b32": 3,
+    "ds_read_b32": 8,
+    "ds_write2_b32": 7,
+    "ds_write2st64_b32": 2,
+    "ds_write_b32": 14,
+    "s_barrier": 16,
+    "s_endpgm": 1,
+    "s_load_dwordx2": 2,
+    "s_load_dwordx4": 1,
+    "s_lshl_b32": 2,
+    "s_mov_b32": 8,
+    "s_mov_b64": 4,
+    "s_movk_i32": 1,
+    "s_setpc_b64": 1,
+    "s_trap": 1,
+    "s_waitcnt": 44,
+    "v_add_f32": 20,
+    "v_add_i32": 17,
+    "v_addc_u32": 5,
+    "v_and_b32": 8,
+    "v_exp_f32": 4,
+    "v_lshl_b64": 8,
+    "v_lshlrev_b32": 10,
+    "v_mad_f32": 4,
+    "v_mov_b32": 5,
+    "v_mul_f32": 18,
+    "v_or_b32": 4,
+    "v_rcp_f32": 4,
+    "v_sub_f32": 16
+  },
+  "forbidden_instructions": [],
+  "instruction_policy_pass": true,
+  "disassembly_sha256": "2f489d40a370b9f6f94fd8198175faea5613ed5c9d5992a9258390797a0153cd",
+  "roundtrip_byte_exact": true
+}

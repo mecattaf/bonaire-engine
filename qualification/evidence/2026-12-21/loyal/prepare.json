@@ -1,0 +1,16 @@
+{
+  "revision": "0fd0bfd5114e9bb85a1423a2908c6eac22ccdc66",
+  "verified_files": 149,
+  "slots": 10240,
+  "slot_bytes": 850688,
+  "bank_bytes": 8711045120,
+  "source_roundtrip": true,
+  "sha256": {
+    "slots.sha256": "6aeee35e3a24b8aace7ca263b78edc44ee3590c4a6daf5b690e261cf65c37540",
+    "steps.f32": "1d72f89d78fc7a0899c9bc90fbc276cd28bb0478f761641f866eea76db6e25a2",
+    "signs-512.f32": "da1e1126b36ce3d9b5cace27bf0e2e229cc2b2636020d848fb7176f75988a0ca",
+    "signs-2048.f32": "654accd4e5a95f8fedbf82e1acad39645d867e2ffdbbeb492ad79bd12d4ebc0d"
+  },
+  "console_qualified": false,
+  "inference_supported": false
+}

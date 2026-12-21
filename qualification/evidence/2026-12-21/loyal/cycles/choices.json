@@ -1,0 +1,484 @@
+{
+  "scope": "Strix lab, v2 greedy one-token microtasks, rotated choices, cold processes",
+  "console_qualified": false,
+  "binary_sha256": "43f2e275743214973eb294919350b79a6f10256cb8390d03384f1fa64afeeee7",
+  "lane_correct": [
+    5,
+    5,
+    3,
+    3
+  ],
+  "any_correct": 8,
+  "accepted": 3,
+  "accepted_correct": 3,
+  "results": [
+    {
+      "task": "bank",
+      "runs": [
+        {
+          "letter": "B",
+          "choice": 2,
+          "positions": 117,
+          "load_ms": 2404.504,
+          "prompt_ms": 5561.55,
+          "expert_bytes": 4267901696
+        },
+        {
+          "letter": "C",
+          "choice": 0,
+          "positions": 118,
+          "load_ms": 2315.838,
+          "prompt_ms": 5555.268,
+          "expert_bytes": 4329151232
+        },
+        {
+          "letter": "We",
+          "choice": null,
+          "positions": 118,
+          "load_ms": 2315.633,
+          "prompt_ms": 5601.468,
+          "expert_bytes": 4337658112
+        },
+        {
+          "letter": "B",
+          "choice": 1,
+          "positions": 119,
+          "load_ms": 2313.925,
+          "prompt_ms": 5704.65,
+          "expert_bytes": 4422726912
+        }
+      ],
+      "vote": null,
+      "any_correct": true
+    },
+    {
+      "task": "kv",
+      "runs": [
+        {
+          "letter": "A",
+          "choice": 0,
+          "positions": 112,
+          "load_ms": 2311.34,
+          "prompt_ms": 5697.413,
+          "expert_bytes": 4639652352
+        },
+        {
+          "letter": "**",
+          "choice": null,
+          "positions": 113,
+          "load_ms": 2304.668,
+          "prompt_ms": 5911.732,
+          "expert_bytes": 4719617024
+        },
+        {
+          "letter": "**",
+          "choice": null,
+          "positions": 113,
+          "load_ms": 2353.195,
+          "prompt_ms": 5795.249,
+          "expert_bytes": 4726422528
+        },
+        {
+          "letter": "A",
+          "choice": 3,
+          "positions": 114,
+          "load_ms": 2320.884,
+          "prompt_ms": 5909.819,
+          "expert_bytes": 4802984448
+        }
+      ],
+      "vote": null,
+      "any_correct": true
+    },
+    {
+      "task": "wire",
+      "runs": [
+        {
+          "letter": "A",
+          "choice": 3,
+          "positions": 97,
+          "load_ms": 2301.733,
+          "prompt_ms": 5299.736,
+          "expert_bytes": 4425278976
+        },
+        {
+          "letter": "**",
+          "choice": null,
+          "positions": 98,
+          "load_ms": 2355.223,
+          "prompt_ms": 5552.401,
+          "expert_bytes": 4571597312
+        },
+        {
+          "letter": "D",
+          "choice": 0,
+          "positions": 98,
+          "load_ms": 2499.136,
+          "prompt_ms": 6043.648,
+          "expert_bytes": 4553732864
+        },
+        {
+          "letter": "**",
+          "choice": null,
+          "positions": 99,
+          "load_ms": 2548.135,
+          "prompt_ms": 5452.638,
+          "expert_bytes": 4600520704
+        }
+      ],
+      "vote": null,
+      "any_correct": true
+    },
+    {
+      "task": "pages",
+      "runs": [
+        {
+          "letter": "B",
+          "choice": 3,
+          "positions": 101,
+          "load_ms": 2328.47,
+          "prompt_ms": 5489.388,
+          "expert_bytes": 4587760384
+        },
+        {
+          "letter": "We",
+          "choice": null,
+          "positions": 102,
+          "load_ms": 2299.343,
+          "prompt_ms": 5642.923,
+          "expert_bytes": 4698349824
+        },
+        {
+          "letter": "B",
+          "choice": 1,
+          "positions": 102,
+          "load_ms": 2281.978,
+          "prompt_ms": 5551.512,
+          "expert_bytes": 4651561984
+        },
+        {
+          "letter": "B",
+          "choice": 2,
+          "positions": 103,
+          "load_ms": 2294.032,
+          "prompt_ms": 5618.813,
+          "expert_bytes": 4780015872
+        }
+      ],
+      "vote": null,
+      "any_correct": false
+    },
+    {
+      "task": "tail",
+      "runs": [
+        {
+          "letter": "D",
+          "choice": 0,
+          "positions": 92,
+          "load_ms": 2292.624,
+          "prompt_ms": 5103.896,
+          "expert_bytes": 4387848704
+        },
+        {
+          "letter": "The",
+          "choice": null,
+          "positions": 93,
+          "load_ms": 2301.336,
+          "prompt_ms": 5301.053,
+          "expert_bytes": 4522257408
+        },
+        {
+          "letter": "The",
+          "choice": null,
+          "positions": 93,
+          "load_ms": 2303.054,
+          "prompt_ms": 5192.328,
+          "expert_bytes": 4493334016
+        },
+        {
+          "letter": "B",
+          "choice": 1,
+          "positions": 94,
+          "load_ms": 2297.962,
+          "prompt_ms": 5424.225,
+          "expert_bytes": 4579253504
+        }
+      ],
+      "vote": null,
+      "any_correct": true
+    },
+    {
+      "task": "alias",
+      "runs": [
+        {
+          "letter": "D",
+          "choice": 3,
+          "positions": 88,
+          "load_ms": 2339.794,
+          "prompt_ms": 5070.962,
+          "expert_bytes": 4384445952
+        },
+        {
+          "letter": "**",
+          "choice": null,
+          "positions": 89,
+          "load_ms": 2289.376,
+          "prompt_ms": 5149.35,
+          "expert_bytes": 4452500992
+        },
+        {
+          "letter": "Let",
+          "choice": null,
+          "positions": 89,
+          "load_ms": 2285.225,
+          "prompt_ms": 5140.549,
+          "expert_bytes": 4421876224
+        },
+        {
+          "letter": "A",
+          "choice": 3,
+          "positions": 90,
+          "load_ms": 2308.332,
+          "prompt_ms": 5182.862,
+          "expert_bytes": 4511198464
+        }
+      ],
+      "vote": null,
+      "any_correct": false
+    },
+    {
+      "task": "width",
+      "runs": [
+        {
+          "letter": "B",
+          "choice": 0,
+          "positions": 136,
+          "load_ms": 2286.147,
+          "prompt_ms": 7080.259,
+          "expert_bytes": 5602631168
+        },
+        {
+          "letter": "A",
+          "choice": 0,
+          "positions": 137,
+          "load_ms": 2299.939,
+          "prompt_ms": 7194.929,
+          "expert_bytes": 5717474048
+        },
+        {
+          "letter": "**",
+          "choice": null,
+          "positions": 137,
+          "load_ms": 2297.361,
+          "prompt_ms": 7201.622,
+          "expert_bytes": 5667283456
+        },
+        {
+          "letter": "C",
+          "choice": 0,
+          "positions": 138,
+          "load_ms": 2365.348,
+          "prompt_ms": 7683.818,
+          "expert_bytes": 5770216704
+        }
+      ],
+      "vote": 0,
+      "any_correct": true
+    },
+    {
+      "task": "bounds",
+      "runs": [
+        {
+          "letter": "A",
+          "choice": 2,
+          "positions": 110,
+          "load_ms": 2714.265,
+          "prompt_ms": 6561.529,
+          "expert_bytes": 4855727104
+        },
+        {
+          "letter": "A",
+          "choice": 3,
+          "positions": 111,
+          "load_ms": 2736.277,
+          "prompt_ms": 6495.12,
+          "expert_bytes": 4949302784
+        },
+        {
+          "letter": "B",
+          "choice": 1,
+          "positions": 111,
+          "load_ms": 2628.334,
+          "prompt_ms": 6718.428,
+          "expert_bytes": 4916976640
+        },
+        {
+          "letter": "A",
+          "choice": 1,
+          "positions": 112,
+          "load_ms": 2619.653,
+          "prompt_ms": 7399.442,
+          "expert_bytes": 5015656448
+        }
+      ],
+      "vote": null,
+      "any_correct": false
+    },
+    {
+      "task": "retry",
+      "runs": [
+        {
+          "letter": "D",
+          "choice": 0,
+          "positions": 85,
+          "load_ms": 3098.941,
+          "prompt_ms": 6122.891,
+          "expert_bytes": 4323196416
+        },
+        {
+          "letter": "C",
+          "choice": 0,
+          "positions": 86,
+          "load_ms": 3008.63,
+          "prompt_ms": 6180.507,
+          "expert_bytes": 4383595264
+        },
+        {
+          "letter": "B",
+          "choice": 0,
+          "positions": 86,
+          "load_ms": 3173.673,
+          "prompt_ms": 6318.026,
+          "expert_bytes": 4377640448
+        },
+        {
+          "letter": "A",
+          "choice": 0,
+          "positions": 87,
+          "load_ms": 2942.986,
+          "prompt_ms": 6619.233,
+          "expert_bytes": 4403161088
+        }
+      ],
+      "vote": 0,
+      "any_correct": true
+    },
+    {
+      "task": "deadline",
+      "runs": [
+        {
+          "letter": "A",
+          "choice": 0,
+          "positions": 94,
+          "load_ms": 3022.577,
+          "prompt_ms": 6988.252,
+          "expert_bytes": 4923782144
+        },
+        {
+          "letter": "D",
+          "choice": 0,
+          "positions": 95,
+          "load_ms": 2984.908,
+          "prompt_ms": 7072.79,
+          "expert_bytes": 5000344064
+        },
+        {
+          "letter": "C",
+          "choice": 0,
+          "positions": 95,
+          "load_ms": 2996.63,
+          "prompt_ms": 7018.116,
+          "expert_bytes": 4968868608
+        },
+        {
+          "letter": "B",
+          "choice": 0,
+          "positions": 96,
+          "load_ms": 3063.398,
+          "prompt_ms": 7225.335,
+          "expert_bytes": 4946750720
+        }
+      ],
+      "vote": 0,
+      "any_correct": true
+    },
+    {
+      "task": "dependency",
+      "runs": [
+        {
+          "letter": "**",
+          "choice": null,
+          "positions": 107,
+          "load_ms": 3112.78,
+          "prompt_ms": 7465.014,
+          "expert_bytes": 4764703488
+        },
+        {
+          "letter": "**",
+          "choice": null,
+          "positions": 108,
+          "load_ms": 2771.993,
+          "prompt_ms": 7377.782,
+          "expert_bytes": 4838713344
+        },
+        {
+          "letter": "**",
+          "choice": null,
+          "positions": 108,
+          "load_ms": 2973.982,
+          "prompt_ms": 7484.718,
+          "expert_bytes": 4811491328
+        },
+        {
+          "letter": "B",
+          "choice": 3,
+          "positions": 109,
+          "load_ms": 2973.798,
+          "prompt_ms": 7606.415,
+          "expert_bytes": 4913573888
+        }
+      ],
+      "vote": null,
+      "any_correct": false
+    },
+    {
+      "task": "cache",
+      "runs": [
+        {
+          "letter": "D",
+          "choice": 1,
+          "positions": 82,
+          "load_ms": 2699.813,
+          "prompt_ms": 5515.242,
+          "expert_bytes": 4183683584
+        },
+        {
+          "letter": "B",
+          "choice": 0,
+          "positions": 83,
+          "load_ms": 2787.348,
+          "prompt_ms": 5832.113,
+          "expert_bytes": 4300227840
+        },
+        {
+          "letter": "B",
+          "choice": 1,
+          "positions": 83,
+          "load_ms": 2845.032,
+          "prompt_ms": 5659.476,
+          "expert_bytes": 4222815232
+        },
+        {
+          "letter": "B",
+          "choice": 2,
+          "positions": 84,
+          "load_ms": 2655.813,
+          "prompt_ms": 5851.529,
+          "expert_bytes": 4346164992
+        }
+      ],
+      "vote": null,
+      "any_correct": true
+    }
+  ]
+}

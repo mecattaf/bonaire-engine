@@ -1,0 +1,85 @@
+{
+  "scope": "Strix lab v2. 12 development cases, 4 role suffixes and all four cyclic rotations per case. Conditional decisions use raw A-D logits only. No parallel machines, no training or held-out accuracy estimate.",
+  "console_qualified": false,
+  "binary_sha256": "a2064bf811aab199364397bf2eedfd524b63c24c016d2414c04a457cad18f25d",
+  "positions": 19728,
+  "logical_expert_bytes": 899833096448,
+  "report": {
+    "greedy": {
+      "invalid": 52,
+      "correct": 70,
+      "direct_original": 5,
+      "wording": {
+        "groups": 48,
+        "accepted": 28,
+        "correct": 16,
+        "any_correct": 24,
+        "unanimous_wrong": 6
+      },
+      "order": {
+        "groups": 48,
+        "accepted": 13,
+        "correct": 10,
+        "any_correct": 32,
+        "unanimous_wrong": 2
+      },
+      "diagonal": {
+        "groups": 12,
+        "accepted": 3,
+        "correct": 3,
+        "any_correct": 8,
+        "unanimous_wrong": 0
+      },
+      "roles": [
+        19,
+        17,
+        13,
+        21
+      ],
+      "ordered_choices": [
+        32,
+        65,
+        14,
+        29
+      ]
+    },
+    "forced": {
+      "invalid": 0,
+      "correct": 87,
+      "direct_original": 6,
+      "wording": {
+        "groups": 48,
+        "accepted": 39,
+        "correct": 19,
+        "any_correct": 27,
+        "unanimous_wrong": 15
+      },
+      "order": {
+        "groups": 48,
+        "accepted": 16,
+        "correct": 12,
+        "any_correct": 43,
+        "unanimous_wrong": 3
+      },
+      "diagonal": {
+        "groups": 12,
+        "accepted": 4,
+        "correct": 3,
+        "any_correct": 10,
+        "unanimous_wrong": 0
+      },
+      "roles": [
+        20,
+        23,
+        21,
+        23
+      ],
+      "ordered_choices": [
+        35,
+        94,
+        16,
+        47
+      ]
+    }
+  }
+}

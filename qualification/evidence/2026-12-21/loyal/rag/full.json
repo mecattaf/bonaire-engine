@@ -1,0 +1,1356 @@
+{
+  "revision": "85248336684ca28e0c2c5ca3793bfc66df551d67",
+  "cards": 1011,
+  "sqlite": "3.53.3",
+  "input_sha256": "efa6ba1dbd1cae0d120e0c9999431594529e14fd79d3f9d6facad8e1a5719756",
+  "vectors_sha256": "cc9c4a23e1528541a1e03cd2a6d3af1daf70d70c0562a10e2b271e0a7bfd65be",
+  "calls": 259,
+  "seconds": 132.4627,
+  "tokens": 102014,
+  "results": [
+    {
+      "id": "filter",
+      "target": "engines/loyal/pups/graph.h#L12-L29",
+      "methods": {
+        "lexical": {
+          "rank": 2,
+          "top": [
+            "docs/PUPS-GATES.md#L43-L43@0",
+            "engines/loyal/pups/graph.h#L1-L12@0",
+            "engines/loyal/pups/graph.h#L105-L116@0",
+            "docs/PUPS-TEAM.md#L1-L1@0",
+            "engines/loyal/pups/graph.h#L73-L84@0"
+          ]
+        },
+        "256": {
+          "rank": 1,
+          "top": [
+            "engines/loyal/pups/graph.h#L9-L20@0",
+            "docs/PUPS-DIALECT.md#L41-L43@900",
+            "docs/PUPS-LEXICAL.md#L51-L51@0",
+            "engines/loyal/pups/graph.h#L25-L36@0",
+            "engines/loyal/pups/graph.h#L1-L12@0"
+          ]
+        },
+        "1024": {
+          "rank": 1,
+          "top": [
+            "engines/loyal/pups/graph.h#L9-L20@0",
+            "docs/PUPS-DIALECT.md#L41-L43@900",
+            "engines/loyal/pups/graph.h#L25-L36@0",
+            "engines/loyal/pups/graph.h#L17-L28@0",
+            "engines/loyal/pups/graph.h#L1-L12@0"
+          ]
+        },
+        "4096": {
+          "rank": 1,
+          "top": [
+            "engines/loyal/pups/graph.h#L9-L20@0",
+            "engines/loyal/pups/graph.h#L25-L36@0",
+            "engines/loyal/pups/graph.h#L17-L28@0",
+            "docs/PUPS-DIALECT.md#L41-L43@900",
+            "engines/loyal/pups/graph.h#L1-L12@0"
+          ]
+        },
+        "hybrid": {
+          "rank": 1,
+          "top": [
+            "engines/loyal/pups/graph.h#L9-L20@0",
+            "engines/loyal/pups/graph.h#L1-L12@0",
+            "engines/loyal/pups/graph.h#L105-L116@0",
+            "engines/loyal/pups/graph.h#L25-L36@0",
+            "engines/loyal/pups/graph.h#L73-L84@0"
+          ]
+        }
+      }
+    },
+    {
+      "id": "lookup",
+      "target": "engines/loyal/pups/graph.h#L44-L60",
+      "methods": {
+        "lexical": {
+          "rank": 0,
+          "top": [
+            "docs/PUPS-PROPAGATION.md#L3-L3@0",
+            "docs/PUPS-WIDTH.md#L37-L37@0",
+            "docs/PUPS-LEXICAL.md#L7-L7@0",
+            "docs/PUPS-PAIR.md#L56-L56@0",
+            "docs/PUPS-LEXICAL.md#L45-L49@0"
+          ]
+        },
+        "256": {
+          "rank": 0,
+          "top": [
+            "docs/PUPS-CODEBOOK.md#L13-L18@0",
+            "docs/PUPS-WIDTH.md#L31-L31@0",
+            "docs/PUPS-PACKSIZE.md#L19-L19@0",
+            "docs/PUPS-GATES.md#L24-L24@0",
+            "docs/PUPS-REVISION.md#L7-L7@0"
+          ]
+        },
+        "1024": {
+          "rank": 0,
+          "top": [
+            "docs/PUPS-CODEBOOK.md#L13-L18@0",
+            "docs/PUPS-PACKSIZE.md#L19-L19@0",
+            "docs/PUPS-WIDTH.md#L31-L31@0",
+            "docs/PUPS-DIALECT.md#L41-L43@0",
+            "docs/PUPS-DIALECT.md#L39-L39@0"
+          ]
+        },
+        "4096": {
+          "rank": 0,
+          "top": [
+            "docs/PUPS-CODEBOOK.md#L13-L18@0",
+            "docs/PUPS-WIDTH.md#L31-L31@0",
+            "docs/PUPS-PACKSIZE.md#L19-L19@0",
+            "docs/PUPS-DIALECT.md#L39-L39@0",
+            "docs/PUPS-DIALECT.md#L41-L43@0"
+          ]
+        },
+        "hybrid": {
+          "rank": 0,
+          "top": [
+            "docs/PUPS-WIDTH.md#L37-L37@0",
+            "docs/PUPS-WIDTH.md#L31-L31@0",
+            "docs/PUPS-LEXICAL.md#L7-L7@0",
+            "docs/PUPS-QUANTIZATION.md#L105-L110@0",
+            "docs/PUPS-CODEBOOK.md#L13-L18@0"
+          ]
+        }
+      }
+    },
+    {
+      "id": "gate",
+      "target": "engines/loyal/pups/graph.h#L62-L80",
+      "methods": {
+        "lexical": {
+          "rank": 0,
+          "top": [
+            "docs/PUPS-GATES.md#L1-L1@0",
+            "docs/PUPS-PROPAGATION.md#L38-L43@0",
+            "docs/PUPS-PAIR.md#L50-L50@0",
+            "docs/PUPS-DIALECT.md#L3-L3@0",
+            "docs/PUPS-QUANTIZATION.md#L10-L10@0"
+          ]
+        },
+        "256": {
+          "rank": 5,
+          "top": [
+            "engines/loyal/pups/weights.h#L1-L12@0",
+            "engines/loyal/pups/graph.h#L137-L148@0",
+            "engines/loyal/pups/weights.h#L9-L20@0",
+            "engines/loyal/pups/graph.h#L145-L156@0",
+            "engines/loyal/pups/graph.h#L73-L84@0"
+          ]
+        },
+        "1024": {
+          "rank": 4,
+          "top": [
+            "engines/loyal/pups/weights.h#L1-L12@0",
+            "engines/loyal/pups/graph.h#L137-L148@0",
+            "engines/loyal/pups/graph.h#L145-L156@0",
+            "engines/loyal/pups/graph.h#L73-L84@0",
+            "engines/loyal/pups/weights.h#L9-L20@0"
+          ]
+        },
+        "4096": {
+          "rank": 4,
+          "top": [
+            "engines/loyal/pups/graph.h#L137-L148@0",
+            "engines/loyal/pups/weights.h#L1-L12@0",
+            "engines/loyal/pups/graph.h#L145-L156@0",
+            "engines/loyal/pups/graph.h#L73-L84@0",
+            "engines/loyal/pups/weights.h#L9-L20@0"
+          ]
+        },
+        "hybrid": {
+          "rank": 11,
+          "top": [
+            "engines/loyal/pups/weights.h#L1-L12@0",
+            "engines/loyal/pups/graph.h#L89-L100@0",
+            "docs/PUPS-PAIR.md#L50-L50@0",
+            "engines/loyal/pups/graph.h#L217-L228@0",
+            "docs/PUPS-PROPAGATION.md#L1-L1@0"
+          ]
+        }
+      }
+    },
+    {
+      "id": "lease",
+      "target": "engines/loyal/pups/runtime.h#L52-L61",
+      "methods": {
+        "lexical": {
+          "rank": 0,
+          "top": [
+            "docs/PUPS-TEAM.md#L99-L104@0",
+            "docs/PUPS-LOCAL-DISK.md#L56-L61@0",
+            "docs/PUPS-TEAM.md#L125-L125@0",
+            "docs/PUPS-TEAM.md#L77-L77@0",
+            "docs/PUPS-CONTROL.md#L123-L125@0"
+          ]
+        },
+        "256": {
+          "rank": 1,
+          "top": [
+            "engines/loyal/pups/runtime.h#L49-L60@0",
+            "engines/loyal/pups/runtime.h#L73-L84@0",
+            "engines/loyal/pups/runtime.h#L89-L100@0",
+            "docs/PUPS-STORAGE.md#L50-L50@0",
+            "engines/loyal/pups/runtime.h#L57-L68@0"
+          ]
+        },
+        "1024": {
+          "rank": 1,
+          "top": [
+            "engines/loyal/pups/runtime.h#L49-L60@0",
+            "engines/loyal/pups/runtime.h#L73-L84@0",
+            "docs/PUPS-TOKENIZER.md#L33-L36@900",
+            "engines/loyal/pups/runtime.h#L89-L100@0",
+            "engines/loyal/pups/runtime.h#L57-L68@0"
+          ]
+        },
+        "4096": {
+          "rank": 1,
+          "top": [
+            "engines/loyal/pups/runtime.h#L49-L60@0",
+            "engines/loyal/pups/runtime.h#L73-L84@0",
+            "docs/PUPS-TOKENIZER.md#L33-L36@900",
+            "engines/loyal/pups/runtime.h#L57-L68@0",
+            "engines/loyal/pups/runtime.h#L89-L100@0"
+          ]
+        },
+        "hybrid": {
+          "rank": 2,
+          "top": [
+            "docs/PUPS-TEAM.md#L99-L104@0",
+            "engines/loyal/pups/runtime.h#L49-L60@0",
+            "docs/PUPS-LOCAL-DISK.md#L56-L61@0",
+            "engines/loyal/pups/runtime.h#L73-L84@0",
+            "docs/PUPS-TEAM.md#L125-L125@0"
+          ]
+        }
+      }
+    },
+    {
+      "id": "memory",
+      "target": "engines/loyal/pups/runtime.h#L85-L91",
+      "methods": {
+        "lexical": {
+          "rank": 5,
+          "top": [
+            "engines/loyal/pups/runtime.h#L57-L68@0",
+            "engines/loyal/pups/trial.cpp#L105-L116@0",
+            "engines/loyal/pups/trial.cpp#L241-L252@0",
+            "engines/loyal/pups/runtime.h#L49-L60@0",
+            "engines/loyal/pups/runtime.h#L81-L92@0"
+          ]
+        },
+        "256": {
+          "rank": 3,
+          "top": [
+            "docs/PUPS-WIDTH.md#L35-L35@0",
+            "engines/loyal/pups/trial.cpp#L241-L252@0",
+            "engines/loyal/pups/runtime.h#L81-L92@0",
+            "docs/PUPS-QUANTIZATION.md#L164-L164@0",
+            "engines/loyal/pups/runtime.h#L89-L100@0"
+          ]
+        },
+        "1024": {
+          "rank": 2,
+          "top": [
+            "docs/PUPS-WIDTH.md#L35-L35@0",
+            "engines/loyal/pups/runtime.h#L81-L92@0",
+            "engines/loyal/pups/trial.cpp#L241-L252@0",
+            "docs/PUPS-QUANTIZATION.md#L164-L164@0",
+            "engines/loyal/pups/experts.h#L1-L12@0"
+          ]
+        },
+        "4096": {
+          "rank": 2,
+          "top": [
+            "docs/PUPS-WIDTH.md#L35-L35@0",
+            "engines/loyal/pups/runtime.h#L81-L92@0",
+            "engines/loyal/pups/trial.cpp#L241-L252@0",
+            "docs/PUPS-QUANTIZATION.md#L164-L164@0",
+            "docs/PUPS-LOCAL-DISK.md#L62-L62@0"
+          ]
+        },
+        "hybrid": {
+          "rank": 2,
+          "top": [
+            "engines/loyal/pups/trial.cpp#L241-L252@0",
+            "engines/loyal/pups/runtime.h#L81-L92@0",
+            "engines/loyal/pups/trial.cpp#L105-L116@0",
+            "docs/PUPS-QUANTIZATION.md#L158-L163@0",
+            "engines/loyal/pups/runtime.h#L89-L100@0"
+          ]
+        }
+      }
+    },
+    {
+      "id": "read",
+      "target": "engines/loyal/pups/runtime.h#L179-L193",
+      "methods": {
+        "lexical": {
+          "rank": 0,
+          "top": [
+            "docs/PUPS-TEAM.md#L99-L104@0",
+            "docs/PUPS-LOCAL-DISK.md#L34-L35@0",
+            "docs/PUPS-LOCALITY.md#L42-L44@0",
+            "docs/PUPS-QUANTIZATION.md#L50-L51@0",
+            "docs/PUPS-STORAGE.md#L31-L31@0"
+          ]
+        },
+        "256": {
+          "rank": 20,
+          "top": [
+            "docs/PUPS-SNAPSHOT.md#L45-L45@0",
+            "docs/PUPS-TEAM.md#L99-L104@0",
+            "docs/PUPS-STORAGE.md#L46-L46@0",
+            "engines/loyal/pups/linux_pool.h#L81-L92@0",
+            "engines/loyal/pups/linux_pool.h#L73-L84@0"
+          ]
+        },
+        "1024": {
+          "rank": 0,
+          "top": [
+            "docs/PUPS-STORAGE.md#L46-L46@0",
+            "docs/PUPS-AIO.md#L45-L45@0",
+            "docs/PUPS-SNAPSHOT.md#L45-L45@0",
+            "docs/PUPS-LOCALITY.md#L20-L20@0",
+            "docs/PUPS-TEAM.md#L99-L104@0"
+          ]
+        },
+        "4096": {
+          "rank": 0,
+          "top": [
+            "docs/PUPS-LOCALITY.md#L20-L20@0",
+            "docs/PUPS-AIO.md#L45-L45@0",
+            "docs/PUPS-STORAGE.md#L46-L46@0",
+            "docs/PUPS-TEAM.md#L99-L104@0",
+            "docs/PUPS-FORK-AUDIT.md#L41-L41@0"
+          ]
+        },
+        "hybrid": {
+          "rank": 0,
+          "top": [
+            "docs/PUPS-TEAM.md#L99-L104@0",
+            "docs/PUPS-LOCALITY.md#L42-L44@0",
+            "docs/PUPS-STORAGE.md#L31-L31@0",
+            "docs/PUPS-PACKSIZE.md#L25-L25@0",
+            "docs/PUPS-DONORS-IO.md#L26-L26@0"
+          ]
+        }
+      }
+    },
+    {
+      "id": "prefix",
+      "target": "engines/loyal/pups/snapshot.h#L63-L81",
+      "methods": {
+        "lexical": {
+          "rank": 14,
+          "top": [
+            "docs/PUPS-GATES.md#L28-L28@0",
+            "engines/loyal/pups/trial.cpp#L313-L324@0",
+            "engines/loyal/pups/trial.cpp#L265-L276@0",
+            "docs/PUPS-DONORS-STATE.md#L47-L47@0",
+            "engines/loyal/pups/trial.cpp#L305-L316@0"
+          ]
+        },
+        "256": {
+          "rank": 5,
+          "top": [
+            "docs/PUPS-DONORS-STATE.md#L20-L20@0",
+            "docs/PUPS-SNAPSHOT.md#L7-L7@0",
+            "docs/PUPS-GATES.md#L28-L28@0",
+            "docs/PUPS-SNAPSHOT.md#L11-L11@0",
+            "engines/loyal/pups/snapshot.h#L65-L76@0"
+          ]
+        },
+        "1024": {
+          "rank": 9,
+          "top": [
+            "docs/PUPS-GATES.md#L28-L28@0",
+            "docs/PUPS-DONORS-STATE.md#L20-L20@0",
+            "docs/PUPS-SNAPSHOT.md#L11-L11@0",
+            "engines/loyal/pups/trial.cpp#L313-L324@0",
+            "docs/PUPS-SNAPSHOT.md#L7-L7@0"
+          ]
+        },
+        "4096": {
+          "rank": 9,
+          "top": [
+            "docs/PUPS-GATES.md#L28-L28@0",
+            "docs/PUPS-DONORS-STATE.md#L20-L20@0",
+            "docs/PUPS-SNAPSHOT.md#L11-L11@0",
+            "engines/loyal/pups/trial.cpp#L313-L324@0",
+            "docs/PUPS-SNAPSHOT.md#L1-L1@0"
+          ]
+        },
+        "hybrid": {
+          "rank": 10,
+          "top": [
+            "docs/PUPS-GATES.md#L28-L28@0",
+            "engines/loyal/pups/trial.cpp#L313-L324@0",
+            "docs/PUPS-DONORS-STATE.md#L20-L20@0",
+            "docs/PUPS-SNAPSHOT.md#L1-L1@0",
+            "docs/PUPS-SNAPSHOT.md#L41-L41@0"
+          ]
+        }
+      }
+    },
+    {
+      "id": "tail",
+      "target": "engines/loyal/pups/snapshot.h#L82-L89",
+      "methods": {
+        "lexical": {
+          "rank": 1,
+          "top": [
+            "engines/loyal/pups/snapshot.h#L81-L92@0",
+            "docs/PUPS-DONORS-STATE.md#L34-L34@0",
+            "docs/PUPS-CODEBOOK.md#L75-L75@0",
+            "engines/loyal/pups/trial.cpp#L313-L324@0",
+            "docs/PUPS-SNAPSHOT.md#L7-L7@0"
+          ]
+        },
+        "256": {
+          "rank": 9,
+          "top": [
+            "docs/PUPS-SNAPSHOT.md#L7-L7@0",
+            "engines/loyal/pups/snapshot.h#L57-L68@0",
+            "docs/PUPS-INDEX.md#L18-L18@0",
+            "docs/PUPS-TEAM.md#L24-L24@0",
+            "engines/loyal/pups/snapshot.h#L97-L108@0"
+          ]
+        },
+        "1024": {
+          "rank": 8,
+          "top": [
+            "docs/PUPS-SNAPSHOT.md#L7-L7@0",
+            "docs/PUPS-TEAM.md#L24-L24@0",
+            "engines/loyal/pups/snapshot.h#L57-L68@0",
+            "docs/PUPS-SNAPSHOT.md#L15-L15@0",
+            "engines/loyal/pups/snapshot.h#L97-L108@0"
+          ]
+        },
+        "4096": {
+          "rank": 7,
+          "top": [
+            "docs/PUPS-SNAPSHOT.md#L7-L7@0",
+            "docs/PUPS-INDEX.md#L18-L18@0",
+            "engines/loyal/pups/snapshot.h#L57-L68@0",
+            "docs/PUPS-TEAM.md#L24-L24@0",
+            "docs/PUPS-SNAPSHOT.md#L15-L15@0"
+          ]
+        },
+        "hybrid": {
+          "rank": 2,
+          "top": [
+            "docs/PUPS-SNAPSHOT.md#L7-L7@0",
+            "engines/loyal/pups/snapshot.h#L81-L92@0",
+            "engines/loyal/pups/trial.cpp#L313-L324@0",
+            "docs/PUPS-DONORS-STATE.md#L34-L34@0",
+            "docs/PUPS-QUANTIZATION.md#L44-L49@0"
+          ]
+        }
+      }
+    },
+    {
+      "id": "admit",
+      "target": "engines/loyal/pups/experts.h#L42-L54",
+      "methods": {
+        "lexical": {
+          "rank": 0,
+          "top": [
+            "docs/PUPS-QUANTIZATION.md#L158-L163@0",
+            "docs/PUPS-LOCAL-DISK.md#L68-L73@0",
+            "docs/PUPS-DONORS-STATE.md#L61-L61@0",
+            "docs/PUPS-LOCALITY.md#L32-L36@0",
+            "docs/PUPS-REPLICAS.md#L22-L27@0"
+          ]
+        },
+        "256": {
+          "rank": 3,
+          "top": [
+            "engines/loyal/pups/experts.h#L9-L20@0",
+            "engines/loyal/pups/experts.h#L1-L12@0",
+            "engines/loyal/pups/experts.h#L33-L44@0",
+            "docs/PUPS-NATIVE.md#L25-L25@0",
+            "docs/PUPS-REPLICAS.md#L20-L20@0"
+          ]
+        },
+        "1024": {
+          "rank": 6,
+          "top": [
+            "engines/loyal/pups/experts.h#L9-L20@0",
+            "engines/loyal/pups/experts.h#L1-L12@0",
+            "docs/PUPS-REPLICAS.md#L20-L20@0",
+            "engines/loyal/pups/experts.h#L105-L116@0",
+            "engines/loyal/pups/experts.h#L89-L100@0"
+          ]
+        },
+        "4096": {
+          "rank": 7,
+          "top": [
+            "engines/loyal/pups/experts.h#L9-L20@0",
+            "engines/loyal/pups/experts.h#L1-L12@0",
+            "docs/PUPS-REPLICAS.md#L20-L20@0",
+            "docs/PUPS-REPLICAS.md#L59-L64@0",
+            "engines/loyal/pups/experts.h#L105-L116@0"
+          ]
+        },
+        "hybrid": {
+          "rank": 16,
+          "top": [
+            "docs/PUPS-QUANTIZATION.md#L158-L163@0",
+            "docs/PUPS-NATIVE.md#L25-L25@0",
+            "docs/PUPS-SNAPSHOT.md#L3-L3@0",
+            "engines/loyal/pups/experts.h#L9-L20@0",
+            "docs/PUPS-LOCAL-DISK.md#L68-L73@0"
+          ]
+        }
+      }
+    },
+    {
+      "id": "scales",
+      "target": "engines/loyal/pups/weights.h#L60-L71",
+      "methods": {
+        "lexical": {
+          "rank": 0,
+          "top": [
+            "docs/PUPS-LEXICAL.md#L3-L3@0",
+            "docs/PUPS-DONORS-STATE.md#L61-L61@0",
+            "docs/PUPS-TOKENIZER.md#L33-L36@900",
+            "docs/PUPS-PROPAGATION.md#L3-L3@0",
+            "docs/PUPS-PAIR.md#L56-L56@0"
+          ]
+        },
+        "256": {
+          "rank": 20,
+          "top": [
+            "docs/PUPS-DONORS-GPU.md#L34-L34@0",
+            "docs/PUPS-QUANTIZATION.md#L90-L94@0",
+            "docs/PUPS-QUANTIZATION.md#L111-L115@0",
+            "docs/PUPS-QUANTIZATION.md#L78-L83@0",
+            "docs/PUPS-QUANTIZATION.md#L127-L132@0"
+          ]
+        },
+        "1024": {
+          "rank": 12,
+          "top": [
+            "docs/PUPS-QUANTIZATION.md#L90-L94@0",
+            "docs/PUPS-QUANTIZATION.md#L78-L83@0",
+            "docs/PUPS-DONORS-GPU.md#L34-L34@0",
+            "docs/PUPS-QUANTIZATION.md#L111-L115@0",
+            "docs/PUPS-CODEBOOK.md#L26-L26@0"
+          ]
+        },
+        "4096": {
+          "rank": 14,
+          "top": [
+            "docs/PUPS-CODEBOOK.md#L26-L26@0",
+            "docs/PUPS-DONORS-GPU.md#L34-L34@0",
+            "docs/PUPS-QUANTIZATION.md#L90-L94@0",
+            "docs/PUPS-QUANTIZATION.md#L96-L101@0",
+            "docs/PUPS-QUANTIZATION.md#L78-L83@0"
+          ]
+        },
+        "hybrid": {
+          "rank": 0,
+          "top": [
+            "docs/PUPS-DONORS-GPU.md#L34-L34@0",
+            "docs/PUPS-DIALECT.md#L33-L33@0",
+            "docs/PUPS-CODEBOOK.md#L26-L26@0",
+            "docs/PUPS-LEXICAL.md#L3-L3@0",
+            "docs/PUPS-DONORS-STATE.md#L61-L61@0"
+          ]
+        }
+      }
+    },
+    {
+      "id": "input",
+      "target": "engines/loyal/pups/weights.h#L130-L136",
+      "methods": {
+        "lexical": {
+          "rank": 2,
+          "top": [
+            "engines/loyal/pups/trial.cpp#L89-L100@0",
+            "engines/loyal/pups/weights.h#L129-L140@0",
+            "engines/loyal/pups/linux_cpu.h#L41-L52@0",
+            "docs/PUPS-DIALECT.md#L5-L5@0",
+            "docs/PUPS-DONORS-STATE.md#L61-L61@0"
+          ]
+        },
+        "256": {
+          "rank": 1,
+          "top": [
+            "engines/loyal/pups/weights.h#L129-L140@0",
+            "engines/loyal/pups/weights.h#L137-L148@0",
+            "engines/loyal/pups/weights.h#L105-L116@0",
+            "engines/loyal/pups/trial.cpp#L89-L100@0",
+            "engines/loyal/pups/graph.h#L57-L68@0"
+          ]
+        },
+        "1024": {
+          "rank": 2,
+          "top": [
+            "engines/loyal/pups/trial.cpp#L89-L100@0",
+            "engines/loyal/pups/weights.h#L129-L140@0",
+            "engines/loyal/pups/weights.h#L137-L148@0",
+            "engines/loyal/pups/weights.h#L145-L156@0",
+            "engines/loyal/pups/graph.h#L57-L68@0"
+          ]
+        },
+        "4096": {
+          "rank": 2,
+          "top": [
+            "engines/loyal/pups/trial.cpp#L89-L100@0",
+            "engines/loyal/pups/weights.h#L129-L140@0",
+            "engines/loyal/pups/weights.h#L137-L148@0",
+            "engines/loyal/pups/weights.h#L145-L156@0",
+            "engines/loyal/pups/weights.h#L105-L116@0"
+          ]
+        },
+        "hybrid": {
+          "rank": 2,
+          "top": [
+            "engines/loyal/pups/trial.cpp#L89-L100@0",
+            "engines/loyal/pups/weights.h#L129-L140@0",
+            "engines/loyal/pups/weights.h#L121-L132@0",
+            "engines/loyal/pups/linux_cpu.h#L41-L52@0",
+            "engines/loyal/pups/weights.h#L137-L148@0"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ahead",
+      "target": "engines/loyal/pups/trial.cpp#L127-L143",
+      "methods": {
+        "lexical": {
+          "rank": 13,
+          "top": [
+            "docs/PUPS-QUANTIZATION.md#L55-L57@0",
+            "docs/PUPS-DIALECT.md#L3-L3@0",
+            "docs/PUPS-DIALECT.md#L51-L51@0",
+            "docs/PUPS-QUANTIZATION.md#L1-L1@0",
+            "docs/PUPS-STORAGE.md#L63-L63@0"
+          ]
+        },
+        "256": {
+          "rank": 10,
+          "top": [
+            "docs/PUPS-DIALECT.md#L51-L51@0",
+            "docs/PUPS-LOCALITY.md#L42-L44@0",
+            "engines/loyal/pups/experts.h#L41-L52@0",
+            "docs/PUPS-DIALECT.md#L3-L3@0",
+            "engines/loyal/pups/trial.cpp#L329-L340@0"
+          ]
+        },
+        "1024": {
+          "rank": 3,
+          "top": [
+            "docs/PUPS-DIALECT.md#L51-L51@0",
+            "docs/PUPS-LOCALITY.md#L42-L44@0",
+            "engines/loyal/pups/trial.cpp#L129-L140@0",
+            "docs/PUPS-DIALECT.md#L3-L3@0",
+            "docs/PUPS-TEAM.md#L24-L24@0"
+          ]
+        },
+        "4096": {
+          "rank": 3,
+          "top": [
+            "docs/PUPS-DIALECT.md#L51-L51@0",
+            "docs/PUPS-LOCALITY.md#L42-L44@0",
+            "engines/loyal/pups/trial.cpp#L129-L140@0",
+            "docs/PUPS-TEAM.md#L24-L24@0",
+            "engines/loyal/pups/trial.cpp#L329-L340@0"
+          ]
+        },
+        "hybrid": {
+          "rank": 3,
+          "top": [
+            "docs/PUPS-DIALECT.md#L51-L51@0",
+            "docs/PUPS-DIALECT.md#L3-L3@0",
+            "engines/loyal/pups/trial.cpp#L129-L140@0",
+            "engines/loyal/pups/experts.h#L41-L52@0",
+            "docs/PUPS-TEAM.md#L24-L24@0"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ADMISSION",
+      "target": "docs/PUPS-ADMISSION.md#L3-L3",
+      "methods": {
+        "lexical": {
+          "rank": 0,
+          "top": [
+            "docs/PUPS-ON-DEMAND.md#L11-L11@0",
+            "docs/PUPS-DONORS-IO.md#L32-L32@0",
+            "docs/PUPS-FORK-AUDIT.md#L7-L7@0",
+            "docs/PUPS-TEAM.md#L112-L115@1800",
+            "docs/PUPS-QUANTIZATION.md#L164-L164@0"
+          ]
+        },
+        "256": {
+          "rank": 15,
+          "top": [
+            "docs/PUPS-ADMISSION.md#L7-L12@0",
+            "docs/PUPS-ON-DEMAND.md#L15-L19@0",
+            "docs/PUPS-ON-DEMAND.md#L5-L5@0",
+            "docs/PUPS-PROBE.md#L7-L7@0",
+            "docs/PUPS-NATIVE.md#L3-L3@0"
+          ]
+        },
+        "1024": {
+          "rank": 2,
+          "top": [
+            "docs/PUPS-ADMISSION.md#L7-L12@0",
+            "docs/PUPS-ADMISSION.md#L3-L3@0",
+            "docs/PUPS-ON-DEMAND.md#L5-L5@0",
+            "docs/PUPS-ON-DEMAND.md#L15-L19@0",
+            "docs/PUPS-ON-DEMAND.md#L25-L30@900"
+          ]
+        },
+        "4096": {
+          "rank": 5,
+          "top": [
+            "docs/PUPS-ADMISSION.md#L7-L12@0",
+            "docs/PUPS-PROBE.md#L17-L22@0",
+            "docs/PUPS-ON-DEMAND.md#L5-L5@0",
+            "docs/PUPS-ON-DEMAND.md#L15-L19@0",
+            "docs/PUPS-ADMISSION.md#L3-L3@0"
+          ]
+        },
+        "hybrid": {
+          "rank": 13,
+          "top": [
+            "docs/PUPS-ON-DEMAND.md#L5-L5@0",
+            "docs/PUPS-EXECUTOR.md#L22-L22@0",
+            "docs/PUPS-ADMISSION.md#L20-L22@0",
+            "docs/PUPS-CONTROL.md#L3-L6@0",
+            "docs/PUPS-EXECUTOR.md#L3-L3@0"
+          ]
+        }
+      }
+    },
+    {
+      "id": "AIO",
+      "target": "docs/PUPS-AIO.md#L3-L3",
+      "methods": {
+        "lexical": {
+          "rank": 1,
+          "top": [
+            "docs/PUPS-AIO.md#L3-L3@0",
+            "docs/PUPS-TEAM.md#L13-L13@0",
+            "docs/PUPS-PAIR.md#L35-L35@0",
+            "docs/PUPS-SKY2.md#L18-L18@0",
+            "docs/PUPS-AIO.md#L26-L26@0"
+          ]
+        },
+        "256": {
+          "rank": 1,
+          "top": [
+            "docs/PUPS-AIO.md#L3-L3@0",
+            "docs/PUPS-NATIVE.md#L29-L32@0",
+            "docs/PUPS-DONORS-STATE.md#L22-L22@0",
+            "docs/PUPS-LEXICAL.md#L55-L55@0",
+            "docs/PUPS-AIO.md#L7-L7@0"
+          ]
+        },
+        "1024": {
+          "rank": 1,
+          "top": [
+            "docs/PUPS-AIO.md#L3-L3@0",
+            "docs/PUPS-DONORS-STATE.md#L51-L51@0",
+            "docs/PUPS-FORK-AUDIT.md#L47-L47@0",
+            "docs/PUPS-NATIVE.md#L29-L32@0",
+            "docs/PUPS-DONORS-IO.md#L3-L3@0"
+          ]
+        },
+        "4096": {
+          "rank": 1,
+          "top": [
+            "docs/PUPS-AIO.md#L3-L3@0",
+            "docs/PUPS-AIO.md#L7-L7@0",
+            "docs/PUPS-FORK-AUDIT.md#L47-L47@0",
+            "docs/PUPS-AIO.md#L39-L39@0",
+            "docs/PUPS-NATIVE.md#L29-L32@0"
+          ]
+        },
+        "hybrid": {
+          "rank": 1,
+          "top": [
+            "docs/PUPS-AIO.md#L3-L3@0",
+            "docs/PUPS-AIO.md#L7-L7@0",
+            "docs/PUPS-NATIVE.md#L29-L32@0",
+            "docs/PUPS-REPLICAS.md#L37-L37@0",
+            "docs/PUPS-FORK-AUDIT.md#L47-L47@0"
+          ]
+        }
+      }
+    },
+    {
+      "id": "CODEBOOK",
+      "target": "docs/PUPS-CODEBOOK.md#L3-L3",
+      "methods": {
+        "lexical": {
+          "rank": 2,
+          "top": [
+            "docs/PUPS-QUANTIZATION.md#L90-L94@0",
+            "docs/PUPS-CODEBOOK.md#L3-L3@0",
+            "docs/PUPS-CODEBOOK.md#L63-L63@0",
+            "docs/PUPS-REVISION.md#L34-L34@0",
+            "docs/PUPS-FEEDBACK.md#L35-L40@0"
+          ]
+        },
+        "256": {
+          "rank": 2,
+          "top": [
+            "docs/PUPS-PAIR.md#L11-L14@0",
+            "docs/PUPS-CODEBOOK.md#L3-L3@0",
+            "docs/PUPS-PAIR.md#L64-L64@0",
+            "docs/PUPS-CODEBOOK.md#L63-L63@0",
+            "docs/PUPS-PAIR.md#L33-L33@0"
+          ]
+        },
+        "1024": {
+          "rank": 1,
+          "top": [
+            "docs/PUPS-CODEBOOK.md#L3-L3@0",
+            "docs/PUPS-PAIR.md#L11-L14@0",
+            "docs/PUPS-DONORS-CPU.md#L14-L16@900",
+            "docs/PUPS-PAIR.md#L64-L64@0",
+            "docs/PUPS-REVISION.md#L34-L34@0"
+          ]
+        },
+        "4096": {
+          "rank": 2,
+          "top": [
+            "docs/PUPS-PAIR.md#L11-L14@0",
+            "docs/PUPS-CODEBOOK.md#L3-L3@0",
+            "docs/PUPS-PAIR.md#L64-L64@0",
+            "docs/PUPS-DONORS-CPU.md#L14-L16@900",
+            "docs/PUPS-REVISION.md#L34-L34@0"
+          ]
+        },
+        "hybrid": {
+          "rank": 1,
+          "top": [
+            "docs/PUPS-CODEBOOK.md#L3-L3@0",
+            "docs/PUPS-CODEBOOK.md#L63-L63@0",
+            "docs/PUPS-REVISION.md#L34-L34@0",
+            "docs/PUPS-QUANTIZATION.md#L90-L94@0",
+            "docs/PUPS-PAIR.md#L64-L64@0"
+          ]
+        }
+      }
+    },
+    {
+      "id": "GATES",
+      "target": "docs/PUPS-GATES.md#L3-L3",
+      "methods": {
+        "lexical": {
+          "rank": 1,
+          "top": [
+            "docs/PUPS-GATES.md#L3-L3@0",
+            "docs/PUPS-SNAPSHOT.md#L7-L7@0",
+            "docs/PUPS-DIALECT.md#L35-L35@0",
+            "engines/loyal/pups/trial.cpp#L329-L340@0",
+            "docs/PUPS-PAIR.md#L16-L16@0"
+          ]
+        },
+        "256": {
+          "rank": 10,
+          "top": [
+            "docs/PUPS-PROPAGATION.md#L3-L3@0",
+            "docs/PUPS-DIALECT.md#L35-L35@0",
+            "docs/PUPS-DIALECT.md#L5-L5@0",
+            "docs/PUPS-DIALECT.md#L55-L55@0",
+            "docs/PUPS-LEXICAL.md#L13-L13@0"
+          ]
+        },
+        "1024": {
+          "rank": 3,
+          "top": [
+            "docs/PUPS-PROPAGATION.md#L3-L3@0",
+            "docs/PUPS-DIALECT.md#L35-L35@0",
+            "docs/PUPS-GATES.md#L3-L3@0",
+            "docs/PUPS-DIALECT.md#L5-L5@0",
+            "docs/PUPS-TOKENIZER.md#L27-L27@0"
+          ]
+        },
+        "4096": {
+          "rank": 1,
+          "top": [
+            "docs/PUPS-GATES.md#L3-L3@0",
+            "docs/PUPS-DIALECT.md#L35-L35@0",
+            "docs/PUPS-PROPAGATION.md#L3-L3@0",
+            "docs/PUPS-DIALECT.md#L5-L5@0",
+            "docs/PUPS-GATES.md#L12-L12@0"
+          ]
+        },
+        "hybrid": {
+          "rank": 1,
+          "top": [
+            "docs/PUPS-GATES.md#L3-L3@0",
+            "docs/PUPS-DIALECT.md#L35-L35@0",
+            "docs/PUPS-LEXICAL.md#L9-L11@0",
+            "docs/PUPS-DIALECT.md#L5-L5@0",
+            "docs/PUPS-DIALECT.md#L21-L21@0"
+          ]
+        }
+      }
+    },
+    {
+      "id": "INDEX",
+      "target": "docs/PUPS-INDEX.md#L3-L3",
+      "methods": {
+        "lexical": {
+          "rank": 1,
+          "top": [
+            "docs/PUPS-INDEX.md#L3-L3@0",
+            "docs/PUPS-INDEX.md#L24-L28@0",
+            "docs/PUPS-INDEX.md#L24-L28@900",
+            "docs/PUPS-PROPAGATION.md#L3-L3@0",
+            "docs/PUPS-REPLICAS.md#L31-L31@0"
+          ]
+        },
+        "256": {
+          "rank": 1,
+          "top": [
+            "docs/PUPS-INDEX.md#L3-L3@0",
+            "docs/PUPS-INDEX.md#L32-L32@0",
+            "docs/PUPS-INDEX.md#L24-L28@900",
+            "docs/PUPS-DONORS-STATE.md#L34-L34@0",
+            "docs/PUPS-INDEX.md#L18-L18@0"
+          ]
+        },
+        "1024": {
+          "rank": 1,
+          "top": [
+            "docs/PUPS-INDEX.md#L3-L3@0",
+            "docs/PUPS-INDEX.md#L24-L28@900",
+            "docs/PUPS-INDEX.md#L32-L32@0",
+            "docs/PUPS-REPLICAS.md#L31-L31@0",
+            "docs/PUPS-DIALECT.md#L49-L49@0"
+          ]
+        },
+        "4096": {
+          "rank": 1,
+          "top": [
+            "docs/PUPS-INDEX.md#L3-L3@0",
+            "docs/PUPS-INDEX.md#L32-L32@0",
+            "docs/PUPS-INDEX.md#L24-L28@900",
+            "docs/PUPS-DONORS-GPU.md#L17-L17@0",
+            "docs/PUPS-INDEX.md#L18-L18@0"
+          ]
+        },
+        "hybrid": {
+          "rank": 1,
+          "top": [
+            "docs/PUPS-INDEX.md#L3-L3@0",
+            "docs/PUPS-INDEX.md#L24-L28@900",
+            "docs/PUPS-REPLICAS.md#L31-L31@0",
+            "docs/PUPS-DONORS-STATE.md#L34-L34@0",
+            "docs/PUPS-INDEX.md#L24-L28@0"
+          ]
+        }
+      }
+    },
+    {
+      "id": "PAIR",
+      "target": "docs/PUPS-PAIR.md#L3-L3",
+      "methods": {
+        "lexical": {
+          "rank": 19,
+          "top": [
+            "docs/PUPS-QUANTIZATION.md#L3-L8@0",
+            "docs/PUPS-AIO.md#L13-L13@0",
+            "docs/PUPS-TEAM.md#L26-L26@0",
+            "docs/PUPS-AIO.md#L28-L28@0",
+            "docs/PUPS-DONORS-STATE.md#L61-L61@0"
+          ]
+        },
+        "256": {
+          "rank": 7,
+          "top": [
+            "docs/PUPS-CODEBOOK.md#L75-L75@0",
+            "docs/PUPS-PAIR.md#L11-L14@0",
+            "docs/PUPS-PAIR.md#L31-L31@0",
+            "docs/PUPS-PAIR.md#L64-L64@0",
+            "docs/PUPS-PACKSIZE.md#L19-L19@0"
+          ]
+        },
+        "1024": {
+          "rank": 2,
+          "top": [
+            "docs/PUPS-PACKSIZE.md#L19-L19@0",
+            "docs/PUPS-PAIR.md#L3-L3@0",
+            "docs/PUPS-PAIR.md#L31-L31@0",
+            "docs/PUPS-PAIR.md#L64-L64@0",
+            "docs/PUPS-PAIR.md#L20-L20@0"
+          ]
+        },
+        "4096": {
+          "rank": 1,
+          "top": [
+            "docs/PUPS-PAIR.md#L3-L3@0",
+            "docs/PUPS-PAIR.md#L31-L31@0",
+            "docs/PUPS-PAIR.md#L22-L27@0",
+            "docs/PUPS-PACKSIZE.md#L19-L19@0",
+            "docs/PUPS-PAIR.md#L11-L14@0"
+          ]
+        },
+        "hybrid": {
+          "rank": 3,
+          "top": [
+            "docs/PUPS-AIO.md#L13-L13@0",
+            "docs/PUPS-AIO.md#L28-L28@0",
+            "docs/PUPS-PAIR.md#L3-L3@0",
+            "docs/PUPS-PACKSIZE.md#L19-L19@0",
+            "docs/PUPS-QUANTIZATION.md#L3-L8@0"
+          ]
+        }
+      }
+    },
+    {
+      "id": "REPLICAS",
+      "target": "docs/PUPS-REPLICAS.md#L3-L3",
+      "methods": {
+        "lexical": {
+          "rank": 2,
+          "top": [
+            "docs/PUPS-TEAM.md#L9-L9@0",
+            "docs/PUPS-REPLICAS.md#L3-L3@0",
+            "docs/PUPS-DIALECT.md#L41-L43@900",
+            "docs/PUPS-REPLICAS.md#L70-L70@0",
+            "docs/PUPS-DONORS-GPU.md#L7-L7@0"
+          ]
+        },
+        "256": {
+          "rank": 2,
+          "top": [
+            "docs/PUPS-DIALECT.md#L41-L43@900",
+            "docs/PUPS-REPLICAS.md#L3-L3@0",
+            "docs/PUPS-TEAM.md#L9-L9@0",
+            "docs/PUPS-FORK-AUDIT.md#L15-L20@0",
+            "docs/PUPS-DONORS-GPU.md#L21-L21@0"
+          ]
+        },
+        "1024": {
+          "rank": 1,
+          "top": [
+            "docs/PUPS-REPLICAS.md#L3-L3@0",
+            "docs/PUPS-DIALECT.md#L41-L43@900",
+            "docs/PUPS-TEAM.md#L9-L9@0",
+            "docs/PUPS-REPLICAS.md#L16-L16@0",
+            "docs/PUPS-DONORS-GPU.md#L7-L7@0"
+          ]
+        },
+        "4096": {
+          "rank": 1,
+          "top": [
+            "docs/PUPS-REPLICAS.md#L3-L3@0",
+            "docs/PUPS-DIALECT.md#L41-L43@900",
+            "docs/PUPS-TEAM.md#L9-L9@0",
+            "docs/PUPS-REPLICAS.md#L16-L16@0",
+            "docs/PUPS-GATES.md#L30-L32@900"
+          ]
+        },
+        "hybrid": {
+          "rank": 1,
+          "top": [
+            "docs/PUPS-REPLICAS.md#L3-L3@0",
+            "docs/PUPS-TEAM.md#L9-L9@0",
+            "docs/PUPS-DIALECT.md#L41-L43@900",
+            "docs/PUPS-DONORS-GPU.md#L7-L7@0",
+            "docs/PUPS-EXECUTOR.md#L3-L3@0"
+          ]
+        }
+      }
+    },
+    {
+      "id": "SATA",
+      "target": "docs/PUPS-SATA.md#L3-L3",
+      "methods": {
+        "lexical": {
+          "rank": 1,
+          "top": [
+            "docs/PUPS-SATA.md#L3-L3@0",
+            "docs/PUPS-LOCAL-DISK.md#L18-L23@0",
+            "docs/PUPS-SATA.md#L9-L14@0",
+            "docs/PUPS-LOCAL-DISK.md#L47-L52@0",
+            "docs/PUPS-ADMISSION.md#L7-L12@0"
+          ]
+        },
+        "256": {
+          "rank": 1,
+          "top": [
+            "docs/PUPS-SATA.md#L3-L3@0",
+            "docs/PUPS-LOCAL-DISK.md#L18-L23@0",
+            "docs/PUPS-SATA.md#L18-L18@0",
+            "docs/PUPS-SATA.md#L9-L14@0",
+            "docs/PUPS-SATA.md#L1-L1@0"
+          ]
+        },
+        "1024": {
+          "rank": 1,
+          "top": [
+            "docs/PUPS-SATA.md#L3-L3@0",
+            "docs/PUPS-LOCAL-DISK.md#L18-L23@0",
+            "docs/PUPS-SATA.md#L9-L14@0",
+            "docs/PUPS-SATA.md#L1-L1@0",
+            "docs/PUPS-SATA.md#L18-L18@0"
+          ]
+        },
+        "4096": {
+          "rank": 1,
+          "top": [
+            "docs/PUPS-SATA.md#L3-L3@0",
+            "docs/PUPS-LOCAL-DISK.md#L18-L23@0",
+            "docs/PUPS-SATA.md#L9-L14@0",
+            "docs/PUPS-SATA.md#L1-L1@0",
+            "docs/PUPS-SATA.md#L22-L22@0"
+          ]
+        },
+        "hybrid": {
+          "rank": 1,
+          "top": [
+            "docs/PUPS-SATA.md#L3-L3@0",
+            "docs/PUPS-LOCAL-DISK.md#L18-L23@0",
+            "docs/PUPS-SATA.md#L9-L14@0",
+            "docs/PUPS-SATA.md#L22-L22@0",
+            "docs/PUPS-SATA.md#L1-L1@0"
+          ]
+        }
+      }
+    },
+    {
+      "id": "SKY2",
+      "target": "docs/PUPS-SKY2.md#L3-L3",
+      "methods": {
+        "lexical": {
+          "rank": 6,
+          "top": [
+            "engines/loyal/pups/linux_cpu.h#L1-L12@0",
+            "docs/PUPS-DONORS-CPU.md#L3-L3@0",
+            "engines/loyal/pups/linux_cpu.h#L9-L20@0",
+            "docs/PUPS-PAIR.md#L20-L20@0",
+            "docs/PUPS-SKY2.md#L7-L7@0"
+          ]
+        },
+        "256": {
+          "rank": 1,
+          "top": [
+            "docs/PUPS-SKY2.md#L3-L3@0",
+            "docs/PUPS-SKY2.md#L13-L14@0",
+            "docs/PUPS-SKY2.md#L9-L9@0",
+            "engines/loyal/pups/linux_cpu.h#L1-L12@0",
+            "docs/PUPS-PROBE.md#L3-L3@0"
+          ]
+        },
+        "1024": {
+          "rank": 1,
+          "top": [
+            "docs/PUPS-SKY2.md#L3-L3@0",
+            "engines/loyal/pups/linux_cpu.h#L1-L12@0",
+            "docs/PUPS-PROBE.md#L3-L3@0",
+            "docs/PUPS-SKY2.md#L13-L14@0",
+            "docs/PUPS-SKY2.md#L9-L9@0"
+          ]
+        },
+        "4096": {
+          "rank": 1,
+          "top": [
+            "docs/PUPS-SKY2.md#L3-L3@0",
+            "engines/loyal/pups/linux_cpu.h#L1-L12@0",
+            "docs/PUPS-SKY2.md#L13-L14@0",
+            "docs/PUPS-PROBE.md#L47-L47@0",
+            "docs/PUPS-SKY2.md#L9-L9@0"
+          ]
+        },
+        "hybrid": {
+          "rank": 2,
+          "top": [
+            "engines/loyal/pups/linux_cpu.h#L1-L12@0",
+            "docs/PUPS-SKY2.md#L3-L3@0",
+            "docs/PUPS-SKY2.md#L7-L7@0",
+            "engines/loyal/pups/linux_cpu.h#L41-L52@0",
+            "docs/PUPS-TEAM.md#L1-L1@0"
+          ]
+        }
+      }
+    },
+    {
+      "id": "STORAGE",
+      "target": "docs/PUPS-STORAGE.md#L3-L3",
+      "methods": {
+        "lexical": {
+          "rank": 0,
+          "top": [
+            "docs/PUPS-PROBE.md#L42-L45@0",
+            "docs/PUPS-PROBE.md#L57-L57@0",
+            "docs/PUPS-DONORS-CPU.md#L3-L3@0",
+            "docs/PUPS-AIO.md#L45-L45@0",
+            "docs/PUPS-DONORS-STATE.md#L61-L61@0"
+          ]
+        },
+        "256": {
+          "rank": 14,
+          "top": [
+            "docs/PUPS-PROBE.md#L57-L57@0",
+            "docs/PUPS-PROBE.md#L42-L45@0",
+            "docs/PUPS-STORAGE.md#L57-L57@0",
+            "docs/PUPS-ADMISSION.md#L20-L22@900",
+            "docs/PUPS-ON-DEMAND.md#L5-L5@0"
+          ]
+        },
+        "1024": {
+          "rank": 1,
+          "top": [
+            "docs/PUPS-STORAGE.md#L3-L3@0",
+            "docs/PUPS-AIO.md#L45-L45@0",
+            "docs/PUPS-STORAGE.md#L31-L31@0",
+            "engines/loyal/pups/experts.h#L1-L12@0",
+            "docs/PUPS-PROBE.md#L42-L45@0"
+          ]
+        },
+        "4096": {
+          "rank": 2,
+          "top": [
+            "docs/PUPS-AIO.md#L45-L45@0",
+            "docs/PUPS-STORAGE.md#L3-L3@0",
+            "docs/PUPS-STORAGE.md#L31-L31@0",
+            "docs/PUPS-TEAM.md#L9-L9@0",
+            "engines/loyal/pups/experts.h#L1-L12@0"
+          ]
+        },
+        "hybrid": {
+          "rank": 9,
+          "top": [
+            "docs/PUPS-AIO.md#L45-L45@0",
+            "docs/PUPS-PROBE.md#L42-L45@0",
+            "docs/PUPS-STORAGE.md#L7-L11@0",
+            "docs/PUPS-TEAM.md#L9-L9@0",
+            "docs/PUPS-PROBE.md#L57-L57@0"
+          ]
+        }
+      }
+    },
+    {
+      "id": "THERMAL",
+      "target": "docs/PUPS-THERMAL.md#L3-L3",
+      "methods": {
+        "lexical": {
+          "rank": 1,
+          "top": [
+            "docs/PUPS-THERMAL.md#L3-L3@0",
+            "docs/PUPS-REPLICAS.md#L70-L70@0",
+            "docs/PUPS-STORAGE.md#L88-L93@0",
+            "docs/PUPS-QUANTIZATION.md#L84-L89@0",
+            "docs/PUPS-REPLICAS.md#L68-L68@0"
+          ]
+        },
+        "256": {
+          "rank": 2,
+          "top": [
+            "docs/PUPS-THERMAL.md#L5-L5@0",
+            "docs/PUPS-THERMAL.md#L3-L3@0",
+            "docs/PUPS-THERMAL.md#L25-L26@0",
+            "docs/PUPS-NATIVE.md#L63-L63@0",
+            "docs/PUPS-ADMISSION.md#L16-L16@0"
+          ]
+        },
+        "1024": {
+          "rank": 2,
+          "top": [
+            "docs/PUPS-THERMAL.md#L5-L5@0",
+            "docs/PUPS-THERMAL.md#L3-L3@0",
+            "docs/PUPS-THERMAL.md#L25-L26@0",
+            "docs/PUPS-NATIVE.md#L63-L63@0",
+            "docs/PUPS-THERMAL.md#L21-L21@0"
+          ]
+        },
+        "4096": {
+          "rank": 2,
+          "top": [
+            "docs/PUPS-THERMAL.md#L5-L5@0",
+            "docs/PUPS-THERMAL.md#L3-L3@0",
+            "docs/PUPS-THERMAL.md#L25-L26@0",
+            "docs/PUPS-THERMAL.md#L21-L21@0",
+            "docs/PUPS-NATIVE.md#L63-L63@0"
+          ]
+        },
+        "hybrid": {
+          "rank": 1,
+          "top": [
+            "docs/PUPS-THERMAL.md#L3-L3@0",
+            "docs/PUPS-THERMAL.md#L25-L26@0",
+            "docs/PUPS-NATIVE.md#L63-L63@0",
+            "docs/PUPS-ADMISSION.md#L16-L16@0",
+            "docs/PUPS-THERMAL.md#L5-L5@0"
+          ]
+        }
+      }
+    },
+    {
+      "id": "WIDTH",
+      "target": "docs/PUPS-WIDTH.md#L3-L3",
+      "methods": {
+        "lexical": {
+          "rank": 7,
+          "top": [
+            "docs/PUPS-LEXICAL.md#L3-L3@0",
+            "docs/PUPS-DONORS-CPU.md#L24-L28@0",
+            "docs/PUPS-WIDTH.md#L56-L56@0",
+            "docs/PUPS-WIDTH.md#L12-L12@0",
+            "docs/PUPS-DONORS-STATE.md#L34-L34@0"
+          ]
+        },
+        "256": {
+          "rank": 3,
+          "top": [
+            "docs/PUPS-GATES.md#L45-L45@0",
+            "docs/PUPS-PAIR.md#L22-L27@0",
+            "docs/PUPS-WIDTH.md#L3-L3@0",
+            "docs/PUPS-WIDTH.md#L31-L31@0",
+            "docs/PUPS-GATES.md#L24-L24@0"
+          ]
+        },
+        "1024": {
+          "rank": 1,
+          "top": [
+            "docs/PUPS-WIDTH.md#L3-L3@0",
+            "docs/PUPS-WIDTH.md#L12-L12@0",
+            "docs/PUPS-WIDTH.md#L31-L31@0",
+            "docs/PUPS-GATES.md#L24-L24@0",
+            "docs/PUPS-PAIR.md#L22-L27@0"
+          ]
+        },
+        "4096": {
+          "rank": 1,
+          "top": [
+            "docs/PUPS-WIDTH.md#L3-L3@0",
+            "docs/PUPS-WIDTH.md#L12-L12@0",
+            "docs/PUPS-WIDTH.md#L31-L31@0",
+            "docs/PUPS-WIDTH.md#L33-L33@0",
+            "docs/PUPS-GATES.md#L24-L24@0"
+          ]
+        },
+        "hybrid": {
+          "rank": 2,
+          "top": [
+            "docs/PUPS-WIDTH.md#L12-L12@0",
+            "docs/PUPS-WIDTH.md#L3-L3@0",
+            "docs/PUPS-WIDTH.md#L33-L33@0",
+            "docs/PUPS-WIDTH.md#L31-L31@0",
+            "docs/PUPS-GATES.md#L45-L45@0"
+          ]
+        }
+      }
+    }
+  ]
+}

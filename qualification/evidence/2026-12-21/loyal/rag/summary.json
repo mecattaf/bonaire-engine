@@ -1,0 +1,294 @@
+{
+  "answers": {
+    "absent": {
+      "greedy": 6,
+      "valid": 24,
+      "forced": 6,
+      "expert": 93044000000,
+      "extra": 0,
+      "both": [
+        "prefix"
+      ],
+      "range": [
+        0,
+        0
+      ],
+      "paired": {
+        "absent": {
+          "gained": 0,
+          "lost": 0,
+          "closer": 0,
+          "median_margin_delta": 0.0,
+          "max_length_delta": 0
+        },
+        "irrelevant": {
+          "gained": 3,
+          "lost": 1,
+          "closer": 16,
+          "median_margin_delta": 0.4498,
+          "max_length_delta": 34
+        }
+      }
+    },
+    "foil": {
+      "greedy": 7,
+      "valid": 22,
+      "forced": 7,
+      "expert": 102184642560,
+      "extra": 168,
+      "both": [
+        "gate",
+        "prefix"
+      ],
+      "range": [
+        6,
+        8
+      ],
+      "paired": {
+        "absent": {
+          "gained": 3,
+          "lost": 2,
+          "closer": 14,
+          "median_margin_delta": 0.0846,
+          "max_length_delta": 8
+        },
+        "irrelevant": {
+          "gained": 3,
+          "lost": 0,
+          "closer": 14,
+          "median_margin_delta": 0.2236,
+          "max_length_delta": 27
+        }
+      }
+    },
+    "cue": {
+      "greedy": 6,
+      "valid": 20,
+      "forced": 6,
+      "expert": 101838412544,
+      "extra": 170,
+      "both": [
+        "gate",
+        "prefix"
+      ],
+      "range": [
+        6,
+        9
+      ],
+      "paired": {
+        "absent": {
+          "gained": 2,
+          "lost": 2,
+          "closer": 14,
+          "median_margin_delta": 0.2367,
+          "max_length_delta": 9
+        },
+        "foil": {
+          "gained": 0,
+          "lost": 1,
+          "closer": 14,
+          "median_margin_delta": 0.0944,
+          "max_length_delta": 1
+        }
+      }
+    },
+    "irrelevant": {
+      "greedy": 4,
+      "valid": 22,
+      "forced": 5,
+      "expert": 122242164224,
+      "extra": 698,
+      "both": [
+        "prefix"
+      ],
+      "range": [
+        23,
+        34
+      ],
+      "paired": {
+        "absent": {
+          "gained": 1,
+          "lost": 3,
+          "closer": 8,
+          "median_margin_delta": -0.4498,
+          "max_length_delta": 34
+        },
+        "irrelevant": {
+          "gained": 0,
+          "lost": 0,
+          "closer": 0,
+          "median_margin_delta": 0.0,
+          "max_length_delta": 0
+        }
+      }
+    },
+    "lexical": {
+      "greedy": 7,
+      "valid": 19,
+      "forced": 10,
+      "expert": 120107788032,
+      "extra": 680,
+      "both": [
+        "gate",
+        "memory",
+        "prefix"
+      ],
+      "range": [
+        23,
+        34
+      ],
+      "paired": {
+        "absent": {
+          "gained": 3,
+          "lost": 2,
+          "closer": 16,
+          "median_margin_delta": 0.8079,
+          "max_length_delta": 34
+        },
+        "irrelevant": {
+          "gained": 3,
+          "lost": 0,
+          "closer": 21,
+          "median_margin_delta": 1.0184,
+          "max_length_delta": 11
+        }
+      }
+    },
+    "4096": {
+      "greedy": 15,
+      "valid": 17,
+      "forced": 21,
+      "expert": 120106937344,
+      "extra": 714,
+      "both": [
+        "gate",
+        "lease",
+        "memory",
+        "read",
+        "prefix",
+        "admit",
+        "ahead"
+      ],
+      "range": [
+        23,
+        43
+      ],
+      "paired": {
+        "absent": {
+          "gained": 10,
+          "lost": 1,
+          "closer": 21,
+          "median_margin_delta": 3.9205,
+          "max_length_delta": 43
+        },
+        "irrelevant": {
+          "gained": 11,
+          "lost": 0,
+          "closer": 24,
+          "median_margin_delta": 4.1186,
+          "max_length_delta": 9
+        }
+      }
+    },
+    "hybrid": {
+      "greedy": 12,
+      "valid": 19,
+      "forced": 16,
+      "expert": 118875141120,
+      "extra": 662,
+      "both": [
+        "gate",
+        "lease",
+        "memory",
+        "read",
+        "prefix"
+      ],
+      "range": [
+        23,
+        34
+      ],
+      "paired": {
+        "absent": {
+          "gained": 7,
+          "lost": 1,
+          "closer": 16,
+          "median_margin_delta": 2.2931,
+          "max_length_delta": 34
+        },
+        "irrelevant": {
+          "gained": 8,
+          "lost": 0,
+          "closer": 21,
+          "median_margin_delta": 2.975,
+          "max_length_delta": 10
+        }
+      }
+    }
+  },
+  "bank": {
+    "code": {
+      "lexical": [
+        1,
+        3,
+        4,
+        6
+      ],
+      "256": [
+        3,
+        5,
+        7,
+        11
+      ],
+      "1024": [
+        2,
+        5,
+        6,
+        10
+      ],
+      "4096": [
+        2,
+        5,
+        6,
+        10
+      ],
+      "hybrid": [
+        1,
+        6,
+        6,
+        9
+      ]
+    },
+    "guides": {
+      "lexical": [
+        5,
+        7,
+        7,
+        10
+      ],
+      "256": [
+        4,
+        8,
+        8,
+        12
+      ],
+      "1024": [
+        8,
+        12,
+        12,
+        12
+      ],
+      "4096": [
+        8,
+        11,
+        12,
+        12
+      ],
+      "hybrid": [
+        7,
+        10,
+        10,
+        12
+      ]
+    }
+  }
+}

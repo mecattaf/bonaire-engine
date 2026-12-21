@@ -1,0 +1,55 @@
+{
+  "device": "Strix CPU, Jaguar target, 6 threads",
+  "scope": "square whole process, warm file cache, includes model load and prefill, other workloads possible",
+  "runs": [
+    {
+      "model": "chips",
+      "executable": "repro-btver2",
+      "elapsed_s": 18.31468,
+      "output_sha256": "543135c2229de001ce598e409121a6a811ed6057317044ae67ab071228ff9a43"
+    },
+    {
+      "model": "chips",
+      "executable": "fast",
+      "elapsed_s": 7.7731,
+      "output_sha256": "543135c2229de001ce598e409121a6a811ed6057317044ae67ab071228ff9a43"
+    },
+    {
+      "model": "chips",
+      "executable": "fast",
+      "elapsed_s": 7.80847,
+      "output_sha256": "543135c2229de001ce598e409121a6a811ed6057317044ae67ab071228ff9a43"
+    },
+    {
+      "model": "chips",
+      "executable": "repro-btver2",
+      "elapsed_s": 18.19394,
+      "output_sha256": "543135c2229de001ce598e409121a6a811ed6057317044ae67ab071228ff9a43"
+    },
+    {
+      "model": "loyal",
+      "executable": "repro-btver2",
+      "elapsed_s": 18.07167,
+      "output_sha256": "75b26a0ffb172744102d072b41891659df1c73b63cefe1bcb52ec23fdd34ab0a"
+    },
+    {
+      "model": "loyal",
+      "executable": "fast",
+      "elapsed_s": 7.70531,
+      "output_sha256": "75b26a0ffb172744102d072b41891659df1c73b63cefe1bcb52ec23fdd34ab0a"
+    },
+    {
+      "model": "loyal",
+      "executable": "fast",
+      "elapsed_s": 7.80746,
+      "output_sha256": "75b26a0ffb172744102d072b41891659df1c73b63cefe1bcb52ec23fdd34ab0a"
+    },
+    {
+      "model": "loyal",
+      "executable": "repro-btver2",
+      "elapsed_s": 18.11564,
+      "output_sha256": "75b26a0ffb172744102d072b41891659df1c73b63cefe1bcb52ec23fdd34ab0a"
+    }
+  ],
+  "console_qualified": false
+}

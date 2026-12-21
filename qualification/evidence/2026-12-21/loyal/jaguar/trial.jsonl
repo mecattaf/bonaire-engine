@@ -1,0 +1,5 @@
+{"cpu_only":true,"console_qualified":false,"sha256":"29d7703ed9cdf4e2a8bafc42e838972a6fe6179dbdcacd0dfdad39c1af8092cf","case":"square","step":0,"input_tokens":33,"token":671,"logit":20.5857353,"eog":false,"elapsed_ms":5875.893}
+{"cpu_only":true,"console_qualified":false,"sha256":"29d7703ed9cdf4e2a8bafc42e838972a6fe6179dbdcacd0dfdad39c1af8092cf","case":"square","step":1,"input_tokens":1,"token":830,"logit":23.0331306,"eog":false,"elapsed_ms":222.622}
+{"cpu_only":true,"console_qualified":false,"sha256":"29d7703ed9cdf4e2a8bafc42e838972a6fe6179dbdcacd0dfdad39c1af8092cf","case":"square","step":2,"input_tokens":1,"token":348,"logit":21.311573,"eog":false,"elapsed_ms":218.417}
+{"cpu_only":true,"console_qualified":false,"sha256":"29d7703ed9cdf4e2a8bafc42e838972a6fe6179dbdcacd0dfdad39c1af8092cf","case":"square","step":3,"input_tokens":1,"token":830,"logit":26.7342491,"eog":false,"elapsed_ms":222.480}
+{"cpu_only":true,"console_qualified":false,"sha256":"29d7703ed9cdf4e2a8bafc42e838972a6fe6179dbdcacd0dfdad39c1af8092cf","case":"square","step":4,"input_tokens":1,"token":248046,"logit":23.3916054,"eog":true,"elapsed_ms":217.269}

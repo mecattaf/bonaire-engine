@@ -16,6 +16,7 @@ from engines.loyal.plan import CONTEXT, GTT, MEMTOTAL, MIB, VRAM_PREFIX, pages
 from packages.gguf_inventory import Header
 
 SOURCE_SHA = 'fd6c4ab8bad7bd626b70c14fe139818b2501c54ced96130672afc01aed8ec079'
+CHIPS_SHA = '29d7703ed9cdf4e2a8bafc42e838972a6fe6179dbdcacd0dfdad39c1af8092cf'
 SOURCE_SIZE = 6163839520
 ROW = 4 * 256 * 2  # one position in one layer of K or V
 PLANE = CONTEXT * ROW
@@ -95,7 +96,7 @@ def layout(tensors):
     return capacity, resident, bank, tails, kv, slots
 
 
-def replay(f):
+def replay(f, native=None):
     if os.fstat(f.fileno()).st_size != SOURCE_SIZE:
         raise ValueError('wrong file size')
     inv = Header(f.read(16 * MIB)).inventory(SOURCE_SIZE)
@@ -132,11 +133,17 @@ def replay(f):
             dst = None if name == EMBED else (gpu if name in hot else host)
             check[name] = load_until(t['absolute_offset'] + t['bytes'], dst, start)
         load_until(SOURCE_SIZE)
-        if sha.hexdigest() != SOURCE_SHA:
+        source = {SOURCE_SHA: SOURCES[0], CHIPS_SHA: SOURCES[1]}.get(sha.hexdigest())
+        if not source:
             raise ValueError('wrong GGUF payload')
         for name, (at, _) in tails.items():
             n = table[name]['bytes']
             gpu[at:at+n] = memoryview(host)[bank[name]:bank[name]+n]
+        projected = [n for g in groups() for n in g]
+        schedule = projected + [n for n in hot if table[n]['codec'] != 'TQ1_0']
+        if native:
+            from engines.loyal.native_stage import Native
+            stage = Native(native, projected, table, cap, hot, bank, tails, kv)
         results = []
         previous = 0
         for positions in (1024, 4096, 8192, 12288, CONTEXT):
@@ -147,23 +154,30 @@ def replay(f):
                 gpu[start+previous*ROW:start+positions*ROW] = b'\xa5' * ((positions-previous)*ROW)
             previous = positions
             copied = count = hits = 0
-            for name in [n for g in groups() for n in g] + [n for n in hot if table[n]['codec'] != 'TQ1_0']:
+            if native:
+                stage.begin(positions, 32 if positions < CONTEXT else 1)
+            for index, name in enumerate(schedule):
                 n = table[name]['bytes']
                 if name in hot:
-                    at = hot[name]
+                    at, kind = hot[name], 0
                 elif name in tails and positions <= tails[name][1]:
-                    at = tails[name][0]
+                    at, kind = tails[name][0], 1
                     hits += 1
                 else:
+                    kind = 2
                     at = slots + (count % 2)*cap['tile_bytes']
                     gpu[at:at+n] = memoryview(host)[bank[name]:bank[name]+n]
                     count += 1
                     copied += n
                 if hashlib.sha256(memoryview(gpu)[at:at+n]).digest() != check[name]:
                     raise ValueError(f'weight mismatch at {positions} positions in {name}')
+                if native and index < len(projected):
+                    stage.check(index, at, n, kind, bank.get(name))
             results.append(dict(live_positions=positions, tail_hits=hits, copies=count,
                                 staged_bytes_per_sweep=copied, verified_weights=len(check)-1))
-    return dict(model=SOURCES[0][0], revision=SOURCES[0][1], sha256=sha.hexdigest(),
+        if native:
+            stage.close()
+    return dict(model=source[0], revision=source[1], sha256=sha.hexdigest(),
                 verified_bytes=SOURCE_SIZE, capacity=cap, sweeps=results,
                 transform_groups=len(list(groups())), projections=400,
                 tail_last_safe_positions=sorted({last for _, last in tails.values()}),
@@ -175,5 +189,11 @@ def replay(f):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('model', type=Path)
-    with parser.parse_args().model.open('rb') as model:
-        print(json.dumps(replay(model), indent=2))
+    parser.add_argument('--native', type=Path)
+    args = parser.parse_args()
+    with args.model.open('rb') as model:
+        result = replay(model, args.native)
+    if args.native:
+        result['native_checked_ops'] = 400 * len(result['sweeps'])
+        result['microbatch_rows'] = [32, 32, 32, 32, 1]
+    print(json.dumps(result, indent=2))

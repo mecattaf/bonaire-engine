@@ -21,6 +21,8 @@ FLAGS = ['-x', 'cl', '-cl-std=CL1.2', '-cl-no-stdinc', '-target',
 
 
 def interface_for(name):
+    if name == "loyal_q3k_head":
+        return "linear.output/q3_k/f32.loyal-6gb"
     if name == "loyal_tq1_mv":
         return "linear.decode/tq1_0/f32.loyal-6gb"
     if name == "loyal_h1024":

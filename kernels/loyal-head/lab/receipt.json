@@ -1,0 +1,62 @@
+{
+  "device": "AMD Radeon 8060S Graphics",
+  "kernel_sha256": "fc0cd9cf1822b87570e4d2218c4075bb554d95626d76adf7932f6cc89a22552f",
+  "check_sha256": "d834ddcd91cfbca5e34d7f5d240e607ec3e7cf6fc719309f74b030df73916a83",
+  "lab_manifest_sha256": "d41a126e9add77cc201662de8eedbd6e5eb71a9558c63da2274da246568a1de4",
+  "dense_io_sha256": "3dd82009839ccf4898a270608daccca7e1678fa39cba191f403781cc0162f5f9",
+  "ggml_revision": "50283ac0e2d0eb3ff3b7b12cbf24cb46ffad9abb",
+  "ggml_sha256": "772d6e1269d5ff3acc4e4884a134083a4c9f04886ea373618d31f0a55929594d",
+  "seed": 42,
+  "cases": [
+    {
+      "model_sha256": "fd6c4ab8bad7bd626b70c14fe139818b2501c54ced96130672afc01aed8ec079",
+      "head_sha256": "6edaa799dc43959647e4896c1264719aa583eea8043910077a24d0bd6631b714",
+      "normalized_input_sha256": "b45a52e7ee4cf8798a1e3d0206284f2db34eba7208baaf5cea87c002f7b37a57",
+      "logits_sha256": "43f7f0782d4cfdfa4c3d428690e0c848b0fa994b782e9fd67ff47fbda2074261",
+      "matching_top10": [
+        198283,
+        27815,
+        107357,
+        12775,
+        103690,
+        42015,
+        108058,
+        57177,
+        43596,
+        63923
+      ],
+      "rows": 248320,
+      "width": 5120,
+      "bytes": 546304000,
+      "nmse": 1.0527555306465173e-14,
+      "max_abs": 1.14836128783935e-06
+    },
+    {
+      "model_sha256": "29d7703ed9cdf4e2a8bafc42e838972a6fe6179dbdcacd0dfdad39c1af8092cf",
+      "head_sha256": "6edaa799dc43959647e4896c1264719aa583eea8043910077a24d0bd6631b714",
+      "normalized_input_sha256": "b45a52e7ee4cf8798a1e3d0206284f2db34eba7208baaf5cea87c002f7b37a57",
+      "logits_sha256": "43f7f0782d4cfdfa4c3d428690e0c848b0fa994b782e9fd67ff47fbda2074261",
+      "matching_top10": [
+        198283,
+        27815,
+        107357,
+        12775,
+        103690,
+        42015,
+        108058,
+        57177,
+        43596,
+        63923
+      ],
+      "rows": 248320,
+      "width": 5120,
+      "bytes": 546304000,
+      "nmse": 1.0527555306465173e-14,
+      "max_abs": 1.14836128783935e-06
+    }
+  ],
+  "reference": "GGML dequantize_row_q3_K, FP64 dots on synthetic final hidden input",
+  "console_qualified": false,
+  "inference_supported": false,
+  "timing_measured": false
+}

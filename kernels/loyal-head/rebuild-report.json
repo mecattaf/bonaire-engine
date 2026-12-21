@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "status": "audited",
+  "kernel_count": 1,
+  "text_bytes": 4968,
+  "text_sha256": "f45102872a76791d241c787cddcb5343c45d76460f0268ea0751bf6e539f0be3",
+  "scratch_kernels": [],
+  "assembly_audit": {
+    "forbidden_instruction_count": 0,
+    "assembly_sha256": "8cf92b0cfe26688ffb7323f81f73ea0c78122a6d9ee46728ca4f77a164090dc5"
+  },
+  "kernels": [
+    {
+      "name": "loyal_q3k_head",
+      "entry_offset": 0,
+      "text_bytes": 2488,
+      "scratch_bytes": 0,
+      "declared_lds_bytes": 0,
+      "kernarg_size": 24,
+      "rsrc1": 11272457,
+      "rsrc2": 140,
+      "descriptor_properties": 9
+    }
+  ]
+}

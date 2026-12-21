@@ -1,5 +1,7 @@
 # Loyal on one original PS4
 
+The [guarded Jaguar CPU trial](../engines/loyal/jaguar/README.md) covers the original and same-size CHiPS checkpoints. The [native scheduler](../engines/loyal/STAGE.md) checked 2,000 operations during [real CHiPS replay](../qualification/evidence/2026-12-21/loyal/chips-stage.json). The [Q3_K GPU output head](../kernels/loyal-head/README.md) matched the ordered top ten for both on Strix. Full GPU integration remains open.
+
 **Start with the dense Loyal 6GB 27B on one original PS4.** It fits the physical memory estimate with local staging. The model generated text on Strix using the publisher's CPU reference. PS4 inference remains unverified. Pack of Pups exceeds a single machine's RAM and the measured prompt traffic makes a network-backed expert cache unattractive.
 
 ## What fits
@@ -16,11 +18,11 @@ The [December Linux trial](operations/live-linux-9b.md) on a CUH-1003A reported 
 
 The [dense header probe](../qualification/evidence/2026-12-21/loyal/dense.json) reads the first 16 MiB of each GGUF. The equal-size pair has identical headers and different published file digests. The 851 tensors include a Q2_K embedding and Q3_K head. The 65-block metadata declares one next-token prediction layer, but there are only 64 trunk layers in the tensor table. No MTP execution is assumed. The 400 listed projections use H1024 with signs **after** the transform. Reusing the Bonsai descriptor would silently reverse that order, so it now rejects this layout.
 
-[Dense capacity arithmetic](../engines/loyal/dense.py) keeps the output head resident, reads input embeddings by row, reserves 64 MiB GTT headroom and uses two whole-projection staging buffers. Estimated physical margins after OS and runtime reserves are 572 MB and 210 MB respectively. Staging is a host RAM to GPU-buffer copy on the same machine. Transfer cost, address-space layout, allocation feasibility and actual runtime support remain unverified. The original was subsequently verified in full.
+[Dense capacity arithmetic](../engines/loyal/dense.py) keeps the output head resident, reads input embeddings by row, reserves 64 MiB GTT headroom and uses two whole-projection staging buffers. Estimated physical margins after OS and runtime reserves are 572 MB and 210 MB respectively. Staging is a host RAM to GPU-buffer copy on the same machine. Transfer cost, address-space layout, allocation feasibility and actual runtime support remain unverified. Both same-size files were subsequently verified in full.
 
 ## Original Loyal 6GB on one machine
 
-The priority is the [original Apache-2.0 LoyalAI 27B checkpoint](https://huggingface.co/LoyalAI/loyal-6gb/tree/5a1e0aadca6e25468146e0ef18e1f191102de693). The entire 6,163,839,520-byte GGUF passed SHA-256 verification. The Qwen3.8-derived graph has 64 trunk layers. Keep every layer, the original scale bits and all 248,320 vocabulary entries. The separate CHiPS files have header evidence only. A shared header says nothing about coding quality.
+The priority is the [original Apache-2.0 LoyalAI 27B checkpoint](https://huggingface.co/LoyalAI/loyal-6gb/tree/5a1e0aadca6e25468146e0ef18e1f191102de693). The entire 6,163,839,520-byte GGUF passed SHA-256 verification. The Qwen3.8-derived graph has 64 trunk layers. Keep every layer, the original scale bits and all 248,320 vocabulary entries. The same-size CHiPS GGUF also passed full verification. The Q8 edit has header evidence only. A shared header says nothing about coding quality.
 
 ### What executed
 

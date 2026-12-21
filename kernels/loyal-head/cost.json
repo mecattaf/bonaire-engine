@@ -1,0 +1,19 @@
+{
+  "kind": "static-whole-function-counts",
+  "note": "Not weighted by loop trip counts.",
+  "kernels": {
+    "loyal_q3k_head": {
+      "SMEM": 2,
+      "SALU": 75,
+      "VALU": 366,
+      "VMEM": 55,
+      "LDS": 5
+    },
+    "__clang_ocl_kern_imp_loyal_q3k_head": {
+      "SALU": 81,
+      "VALU": 369,
+      "VMEM": 55,
+      "LDS": 5
+    }
+  }
+}

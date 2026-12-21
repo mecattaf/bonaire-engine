@@ -1,0 +1,19 @@
+# Guarded Jaguar CPU trial
+
+Use one unmodified LoyalAI/loyal-6gb or same-size CHiPS GGUF. The executable verifies the whole file, uses the pinned patched llama.cpp CPU implementation and accepts only two fixed short prompts. It has no GPU dispatch or change to the driver, boot, fan or clocks. It is an engineering probe. There is no console result yet.
+
+## Optimizations and evidence
+
+The pinned GGML x86 dot function selects AVX2 or the generic path for TQ1_0. Jaguar lacks AVX2. [tq1.c](tq1.c) replaces that single call at static link time. SSSE3 processes sixteen unsigned code bytes at a time, derives digits using two comparisons, accumulates signed activation products, and subtracts the existing activation sums. The half scale and scalar FP32 block reduction order are preserved. No additional quantization. The build compares 4,096 cases against the initialized upstream generic implementation including zero activations, extremes and all three real widths.
+
+[Warm-cache timings](../../../qualification/evidence/2026-12-21/loyal/jaguar/bench.json) on the Strix CPU use six threads and the same Jaguar ISA flags. Each process runs the [original fixture](../../../references/loyal_dense/smoke.cpp) with the square prompt through end of turn. Run the baseline, optimized, optimized and baseline in that order. The only change to its link command is adding tq1.o and `-Wl,--wrap=ggml_vec_dot_tq1_0_q8_K`. Mean times fell from 18.25 to 7.79 seconds on CHiPS and 18.09 to 7.76 on the original. These timings include loading and prefill and exclude the guarded trial's checksum and telemetry. Both prompts matched each model's original Jaguar output JSON byte for byte. Both models gave the correct square and the same wrong answer of 10 for the sum of squares.
+
+## Build and verification
+
+Follow the [pinned Jaguar build](../../../references/loyal_dense/jaguar/README.md) through the static llama target. In a separate fresh directory under runtime-test on compute, set CC and CXX to the musl compiler pair and OBJDUMP to GNU objdump. Run `bash "$src/engines/loyal/jaguar/build.sh" "$patched_source" "$jaguar_build"`. Only loyal-cpu-trial is a console candidate. The separate test-trial links synthetic inputs for lab integration. Never deploy that binary. The [CHiPS lab trace](../../../qualification/evidence/2026-12-21/loyal/jaguar/trial.jsonl) used test-trial and the square prompt. The 64-token batch limit reduced the allocated CPU compute buffer from 140.26 to 70.13 MiB. The [instruction scan](../../../qualification/evidence/2026-12-21/loyal/jaguar/trial-audit.json) covers the real guarded executable.
+
+## Attended trial
+
+Keep the original PS4 idle until physical cooling, fan operation, both sensors, memory and the existing governor are checked. Preserve any previous thermal refusal. Use a read-only, stable model file. Fast local storage is preferable because FP16 KV plus FP32 recurrence and decode weights exceed Linux RAM at 16K. Memory mapping relies on file-backed pages. Network paging can dominate latency. Ensure a working recovery controller and watch telemetry throughout.
+
+Invocation after admission is `loyal-cpu-trial MODEL.gguf EXISTING_LEASE square`. Only the exact pinned files are accepted. It uses a fresh boot-bound level-zero governor lease, 80 °C fan target, both sensors below 82 °C, 2 GiB initially available and 432 MiB minimum during work. The probe checks during verification, model loading, CPU graph callbacks and token boundaries. File reads and individual operators can block between checks. Stop on lost telemetry, unexpected behavior or heat. Exit 40 means refusal. Investigate before further testing. Never restart a governor to clear a latch. A correct square trace ends with IDs 671, 830, 348, 830, 248046. The optional sum prompt is an accuracy regression case. A 16K allocation does not establish 16K recall.

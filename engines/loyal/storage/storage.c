@@ -22,6 +22,10 @@
 /* Pinned against 0fd0bfd5 via engram.py, pages.py and the preparation receipt. */
 static const char page_root[] = "fc6ae2eaaad720a062466106d746c60c4ddd0bc55825cd328f8a932cc9919cf0";
 #define ALIGNMENT 4096u
+#define QUARTER (LOYAL_SLOT_BYTES / 4u)
+_Static_assert(QUARTER * 4 == LOYAL_SLOT_BYTES, "incomplete expert");
+static const char quarter_root[] =
+    "4d486cfb3737e17a1f93b478fb6f1a1c1b2129604eb7d78d05e517d7321f2733";
 #define EXPERT_COUNT (40u * 256u)
 _Static_assert(((uint64_t)EXPERT_COUNT * LOYAL_SLOT_BYTES) % ALIGNMENT == 0,
                "last aligned expert read must end within the file");
@@ -29,7 +33,9 @@ _Static_assert(((uint64_t)EXPERT_COUNT * LOYAL_SLOT_BYTES) % ALIGNMENT == 0,
 struct loyal_storage {
     struct loyal_native_aio aio;
     enum loyal_io_backend backend;
-    int fused;
+    int fused, split;
+    unsigned char (*quarters)[32];
+    struct { uint64_t read, verify; } service[8];
     struct loyal_bank *bank;
     unsigned char (*pages)[32];
     struct loyal_row_cache *rows;
@@ -140,16 +146,48 @@ static struct span range(const struct loyal_storage *s, uint32_t id) {
  * reuse scratch. Each request index owns a disjoint pair of buffers. */
 static int work(void *ctx, uint32_t id, void *dst) {
     struct loyal_storage *s = ctx;
+    if (s->split) {
+        size_t lane = ((unsigned char *)dst - s->output) / QUARTER;
+        if (!s->quarters || id >= EXPERT_COUNT * 4 || lane >= 8)
+            return -1;
+        /* dst belongs to the unpublished CPU staging area. A bad piece
+         * invalidates the entire group before any cache entry can change. */
+        uint64_t begin = now_ns();
+        if (pread(s->fd, dst, QUARTER, (off_t)id * QUARTER) != QUARTER)
+            return -1;
+        uint64_t read_end = now_ns();
+        bnr_sha256 hash;
+        unsigned char digest[32];
+        bnr_sha256_init(&hash);
+        bnr_sha256_update(&hash, dst, QUARTER);
+        bnr_sha256_final(&hash, digest);
+        uint64_t end = now_ns();
+        if (memcmp(s->quarters[id], digest, sizeof(digest)) ||
+            !begin || read_end < begin || end < read_end)
+            return -1;
+        s->service[lane].read = read_end - begin;
+        s->service[lane].verify = end - read_end;
+        return 0;
+    }
     struct span span = range(s, id);
     if (!s->output)
         return pread(s->fd, dst, span.bytes, (off_t)span.offset) == (ssize_t)span.bytes ? 0 : -1;
     size_t i = ((unsigned char *)dst - s->output) / s->record;
     unsigned char *src = s->scratch + i * s->stride + span.skip;
+    uint64_t begin = s->fused && s->bank ? now_ns() : 0;
     if (s->fused && pread(s->fd, src, s->record, (off_t)span.offset) != (ssize_t)s->record)
         return -1;
     if (s->bank) {
+        uint64_t read_end = s->fused ? now_ns() : 0;
         if (loyal_bank_verify(s->bank, id, src))
             return -1;
+        if (s->fused) {
+            uint64_t end = now_ns();
+            if (!begin || read_end < begin || end < read_end)
+                return -1;
+            s->service[i].read = read_end - begin;
+            s->service[i].verify = end - read_end;
+        }
     } else {
         bnr_sha256 hash;
         unsigned char digest[32];
@@ -234,6 +272,7 @@ int loyal_storage_close_checked(struct loyal_storage *s) {
     if (s->fd >= 0)
         close(s->fd);
     loyal_bank_close(s->bank);
+    free(s->quarters);
     free(s->pages);
     free(s->rows);
     free(s->scratch);
@@ -373,6 +412,35 @@ int loyal_storage_enable_fused(struct loyal_storage *s) {
     return 0;
 }
 
+int loyal_storage_enable_quarters(struct loyal_storage *s, const char *path) {
+    if (!s || s->failed || !s->bank || !s->fused || s->depth != 4 ||
+        s->stats.reads || s->quarters || !path || check(s))
+        return -1;
+    const size_t bytes = EXPERT_COUNT * 4 * sizeof(*s->quarters);
+    int fd = open_exact(AT_FDCWD, path, bytes, 0);
+    if (fd < 0)
+        return -1;
+    unsigned char (*table)[32] = malloc(bytes);
+    int ok = table && pread(fd, table, bytes, 0) == (ssize_t)bytes;
+    if (close(fd) || !ok) {
+        free(table);
+        return -1;
+    }
+    bnr_sha256 hash;
+    unsigned char digest[32];
+    char hex[65];
+    bnr_sha256_init(&hash);
+    bnr_sha256_update(&hash, table, bytes);
+    bnr_sha256_final(&hash, digest);
+    bnr_sha256_hex(digest, hex);
+    if (strcmp(hex, quarter_root) || check(s)) {
+        free(table);
+        return -1;
+    }
+    s->quarters = table;
+    return 0;
+}
+
 struct verification {
     struct loyal_storage *s;
     const uint32_t *ids;
@@ -432,7 +500,18 @@ static int fetch(struct loyal_storage *s, const uint32_t *ids, unsigned n, struc
     }
     if (s->fused) {
         s->output = v->dst;
-        int rc = loyal_read_many_strided(s->workers, ids, n, v->dst, s->record, s->limit);
+        uint32_t pieces[8];
+        unsigned jobs = n;
+        if (s->quarters && n <= 2) {
+            s->split = 1;
+            jobs = 4 * n;
+            for (unsigned j = 0; j < jobs; ++j)
+                pieces[j] = ids[j / 4] * 4 + j % 4;
+        }
+        int rc = loyal_read_many_strided(s->workers, s->split ? pieces : ids, jobs, v->dst,
+                                          s->split ? QUARTER : s->record,
+                                          s->split ? 4 * s->limit : s->limit);
+        s->split = 0;
         s->output = NULL;
         if (rc)
             errno = EIO;
@@ -478,6 +557,19 @@ int loyal_storage_read_many(void *ctx, const uint32_t *ids, size_t n, void *dst)
         s->stats.reads += count;
         s->stats.logical_bytes += count * s->record;
         s->stats.batches++;
+        if (s->fused && s->bank) {
+            s->stats.singles += count == 1;
+            s->stats.doubles += count == 2;
+            unsigned jobs = count;
+            if (s->quarters && count <= 2) {
+                jobs = count * 4;
+                s->stats.quarter_jobs += jobs;
+            }
+            for (unsigned j = 0; j < jobs; ++j) {
+                s->stats.read_worker_ns += s->service[j].read;
+                s->stats.verify_worker_ns += s->service[j].verify;
+            }
+        }
         for (size_t j = 0; j < count; ++j)
             s->stats.submitted_bytes += range(s, ids[i + j]).bytes;
     }

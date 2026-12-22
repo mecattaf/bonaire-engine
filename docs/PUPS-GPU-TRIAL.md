@@ -89,3 +89,38 @@ python3 -IB qualification/pups_check/gpu.py "$REVIEW_RUN" --prompt 164 --outputs
 ```
 
 Compare ordered top fives, numerical deviation, first-position routes, telemetry coverage, prompt, feedback, waits and cache traffic. The 164-token reference has only been checked offline. It provides no evidence of a console speedup or usable 16K context.
+
+## V9 • use idle Jaguar lanes on small expert requests
+
+**Lab evidence only.** [The original-console baseline](../qualification/evidence/2026-12-22/loyal/ps4-gpu.json) still stands. The revised runtime adds a session-local dispatch cache and an optional reader mode. Both preserve the graph, chosen experts, weight bytes, FP16 KV, FP32 state and the 16K allocation. The release includes a table of hashes and no weights.
+
+### Where work serialized
+
+During seven v7 feedback positions, 104 of 2,240 expert requests missed the application cache. The GPU had to wait for the routed weights at the affected layers. The four-lane [reader pool](../engines/loyal/readers.c) assigns one job per missing record. It only wakes helpers if it receives more than one job. The [native replay](../qualification/evidence/2026-12-22/loyal/batches.json) sorted the lab traces into position then layer order and reproduced the console's aggregate cache counters. Batch sizes below are reconstructed from those routes. V7 did not record individual missing expert IDs on hardware.
+
+| Coding phase | One expert | Two | Three | Four |
+|---|---:|---:|---:|---:|
+| Prompt | 655 | 366 | 188 | 242 |
+| Next seven positions | 71 | 15 | 1 | 0 |
+
+That leaves 70% of possible reader slots empty in the feedback batches. This is a count of available jobs, independent of CPU utilization. A 95.36% hit rate still required 88,471,552 logical bytes. If every miss crossed a 1 Gbit/s link with no overlap, the payload alone would take 101.1 ms per token at ideal line rate. Filesystem cache hits can reduce wire traffic. The same seven positions took only 327,680 logical bytes of Engram reads. Count the two sources separately.
+
+The opt-in path assigns four 212,672-byte pieces of a single record to four lanes, or eight pieces for a pair. Three or four records use the original whole-record path. The [generator](../engines/loyal/storage/quarter_pins.py) first authenticates the existing slot manifest and all 10,240 full records against that manifest. The program pins the resulting 1,310,720-byte table by SHA-256. At runtime each quarter is verified against its exact slot and offset, in place in unpublished staging. The owner drains every callback before publishing a batch. Failure clears the destination and poisons the handle. No extra reader pool or weight file is needed.
+
+### Lab comparison
+
+[Demand IDs](../qualification/evidence/2026-12-22/loyal/feedback.ids) and [raw timings](../qualification/evidence/2026-12-22/loyal/feedback.jsonl) cover the real v2 bank on Strix with four POSIX workers and local buffered reads. One pair warmed the files, followed by ABBA BAAB. Across four measured passes per option the median cumulative time in the 87 batches fell from 202.36 to 69.01 ms (2.93×). Every pass matched all 88,471,552 output bytes. The new path also avoids one intermediate copy on split batches. Aggregate read service time increased as more small reads were issued. This experiment measured neither PS4 NFS behavior nor end-to-end generation. A different backing store can change which path wins.
+
+The [dispatch cache](../engines/loyal/bonaire/profile.c) uses 317,184 host bytes. Preflight and execution each visit 1,416 calls on a headed token. Previously both packed, resolved and digested each calibration identity. Both still check all bindings and packed bytes. With an exact match the new code reuses the already verified calibration entry and its bound. Any change falls back to the original lookup. On a mock graph after the first position, 2,761–2,791 of 2,832 lookups hit across the 12 tested later positions. This leaves 40 layer routing decisions, final retirement and the full output distribution intact.
+
+### Reproduce and compare
+
+Build with testing enabled on compute. With the verified v2 bank and the external replay executable, the following commands reproduce the table and exercise the real payload. Use a fresh output path. The [batch generator](../qualification/pups_check/bank_trace.py) also regenerates feedback.ids from the pinned native coding.routes.
+
+```sh
+python3 -IB engines/loyal/storage/quarter_pins.py "$PREPARED/bank" "$TABLE"
+~/.local/bin/runtime-test -- "$REPLAY" "$PREPARED/bank" "$TABLE" \
+  qualification/evidence/2026-12-22/loyal/feedback.ids
+```
+
+For separate attended trials after fresh admission, use the same v9 binary with `trial ... coding.u32 8 2048 64` and then with the table path as the final argument. Keep taskset, telemetry, network measurement and output review identical. Compare cold runs with the same cache policy. Do not select a winner from a zero-miss repeat. Preserve the controls and stop conditions above. The status checker requires the correct number of quarter jobs and verifies per-step time bounds. The two worker time counters sum concurrent operations, so they can exceed elapsed time. Keep end-to-end throughput inclusive of holds.

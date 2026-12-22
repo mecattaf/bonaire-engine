@@ -18,6 +18,8 @@ struct loyal_io_stats {
     /* Fused handles report one combined wall clock per completed group.
      * The separate fetch and verify/copy counters stay zero in this mode. */
     uint64_t fused_ns;
+    /* Worker times sum across parallel jobs, never subtract them from wall. */
+    uint64_t singles, doubles, quarter_jobs, read_worker_ns, verify_worker_ns;
 };
 
 /* Experts use the authenticated bank. Pages require pages.sha256 from pages.py.
@@ -43,6 +45,8 @@ void loyal_storage_close(struct loyal_storage *s);
  * record and copies the payload in one pass. Check the return value.
  * The owner checks admission before and after each group of <= depth. */
 int loyal_storage_enable_fused(struct loyal_storage *s);
+/* Optional v2 quarter hashes. Requires a depth-four fused bank before first use. */
+int loyal_storage_enable_quarters(struct loyal_storage *s, const char *path);
 
 /* 1..8 distinct IDs, supplied in request order. Caller provides n records of
  * LOYAL_SLOT_BYTES or LOYAL_PAGE_BYTES, disjoint from ids. Consume only on

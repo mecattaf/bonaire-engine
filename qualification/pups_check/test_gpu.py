@@ -134,6 +134,31 @@ class GPUReceipt(unittest.TestCase):
                 self.review()
             self.rows[index][key] = old
 
+    def test_quarter_work(self):
+        self.fixture(54, 8)
+        self.rows[6].update(quarters=True, retention=64)
+        for i, row in enumerate(self.rows[-61:]):
+            row.update(hits_gpu=319*i, hits_host=0, gpu_reads=0, gpu_writes=320+i,
+                       expert_bytes=(320+i)*850688, bank_ns=9000+i*500, hold_ns=0,
+                       bank_batches=80+i, singles=i, doubles=0, quarter_jobs=i*4,
+                       read_worker_ns=100*i, verify_worker_ns=220*i, memo_hits=2450*i)
+        review = self.review()
+        self.assertEqual(review['feedback_counters']['quarter_jobs'], 28)
+        self.assertEqual(review['feedback_counters']['memo_hits'], 7*2450)
+        for key in ('quarter_jobs', 'singles', 'doubles', 'bank_batches', 'memo_hits',
+                    'read_worker_ns', 'verify_worker_ns'):
+            old = self.rows[-1][key]
+            self.rows[-1][key] += 100000000
+            with self.assertRaises(ValueError):
+                self.review()
+            self.rows[-1][key] = old
+        self.rows[6]['quarters'] = False
+        with self.assertRaises(ValueError):
+            self.review()
+        for row in self.rows[-61:]:
+            row['quarter_jobs'] = 0
+        self.assertFalse(self.review()['quarters'])
+
     def test_route_changes(self):
         self.routes[2].reverse()
         result = self.review()

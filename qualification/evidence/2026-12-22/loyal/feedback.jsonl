@@ -1,0 +1,10 @@
+{"round":0,"split":false,"bank_ns":217851177,"read_worker_ns":10890591,"verify_worker_ns":230583305,"bytes":88471552}
+{"round":1,"split":true,"bank_ns":66863168,"read_worker_ns":18200215,"verify_worker_ns":228842627,"bytes":88471552}
+{"round":2,"split":false,"bank_ns":209010203,"read_worker_ns":10913478,"verify_worker_ns":233604255,"bytes":88471552}
+{"round":3,"split":true,"bank_ns":71879657,"read_worker_ns":17344319,"verify_worker_ns":237700960,"bytes":88471552}
+{"round":4,"split":true,"bank_ns":67369209,"read_worker_ns":17480957,"verify_worker_ns":229868630,"bytes":88471552}
+{"round":5,"split":false,"bank_ns":197224882,"read_worker_ns":10574706,"verify_worker_ns":221075362,"bytes":88471552}
+{"round":6,"split":true,"bank_ns":67205143,"read_worker_ns":17716324,"verify_worker_ns":228192314,"bytes":88471552}
+{"round":7,"split":false,"bank_ns":200744458,"read_worker_ns":10633766,"verify_worker_ns":226554846,"bytes":88471552}
+{"round":8,"split":false,"bank_ns":203974391,"read_worker_ns":11134369,"verify_worker_ns":227195745,"bytes":88471552}
+{"round":9,"split":true,"bank_ns":70652636,"read_worker_ns":17601644,"verify_worker_ns":241082197,"bytes":88471552}

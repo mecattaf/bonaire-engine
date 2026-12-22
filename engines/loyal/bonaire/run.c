@@ -26,7 +26,7 @@
 #define GTT UINT64_C(3623415808)
 enum { VOCAB = 248320, MAX_OUTPUT = 64 };
 struct owner {
-    const char *path;
+    const char *path, *quarters;
     char boot[64], digest[65], checksum[65];
     atomic_uint_fast64_t issued;
     atomic_bool stopped, done, paused;
@@ -309,6 +309,11 @@ static int generate(struct owner *o, const uint32_t *tokens, unsigned n, bnr_err
         printf(",\"hold_ns\":%" PRIu64, held_ns(o) - held);
         const struct loyal_io_stats *st = loyal_host_bank_stats(o->host);
         printf(",\"bank_ns\":%" PRIu64, st->fetch_ns + st->verify_copy_ns + st->fused_ns);
+        printf(",\"bank_batches\":%" PRIu64 ",\"singles\":%" PRIu64 ",\"doubles\":%" PRIu64
+               ",\"quarter_jobs\":%" PRIu64 ",\"read_worker_ns\":%" PRIu64
+               ",\"verify_worker_ns\":%" PRIu64 ",\"memo_hits\":%" PRIu64,
+               st->batches, st->singles, st->doubles, st->quarter_jobs, st->read_worker_ns,
+               st->verify_worker_ns, loyal_profile_hits(o->profile));
         const struct loyal_transfers *tr = loyal_host_transfers(o->host);
         if (tr)
             printf(",\"hits_gpu\":%" PRIu64 ",\"hits_host\":%" PRIu64 ",\"gpu_reads\":%" PRIu64
@@ -395,7 +400,8 @@ static int execute(struct owner *o, const bnr_gate *gate, const char *dir, const
      * probationary pool would lose new slots before a second touch. */
     unsigned age = host >= 320 ? o->retention : 0;
     printf("{\"stage\":\"cache\",\"active_host_slots\":%u,\"retention\":%u,"
-           "\"available_bytes\":%" PRIu64 "}\n", host, age, t.mem_available);
+           "\"quarters\":%s,\"available_bytes\":%" PRIu64 "}\n",
+           host, age, o->quarters ? "true" : "false", t.mem_available);
     size_t size = (size_t)host * LOYAL_SLOT_BYTES;
     if (size)
         o->pool = malloc(size);
@@ -404,6 +410,8 @@ static int execute(struct owner *o, const bnr_gate *gate, const char *dir, const
     free(small);
     if (!o->host)
         return fail(e, stop(o) ? 40 : 10, "host cache or authenticated sparse input rejected");
+    if (o->quarters && loyal_host_quarters(o->host, o->quarters))
+        return fail(e, stop(o) ? 40 : 10, "quarter table rejected");
     if (age && loyal_host_retention(o->host, age))
         return fail(e, 10, "expert staging rejected");
     loyal_host_trace_first(o->host);
@@ -454,11 +462,11 @@ static int close_owner(struct owner *o, bnr_error *e) {
 int main(int argc, char **argv) {
     setvbuf(stdout, NULL, _IOLBF, 0);
     bool dry = argc == 2 && !strcmp(argv[1], "plan");
-    bool valid = argc == 7 || argc == 9;
+    bool valid = argc == 7 || argc == 9 || argc == 10;
     bool repeat = valid && !strcmp(argv[1], "repeat");
     if (!dry && !repeat && (!valid || strcmp(argv[1], "trial"))) {
         fputs(
-            "usage: pups-gpu plan | (trial|repeat) PREPARED KERNELS LEASE INPUT.u32 OUTPUT_COUNT [HOST_SLOTS RETENTION]\n",
+            "usage: pups-gpu plan | (trial|repeat) PREPARED KERNELS LEASE INPUT.u32 OUTPUT_COUNT [HOST_SLOTS RETENTION [QUARTER_TABLE]]\n",
             stderr);
         return 20;
     }
@@ -486,13 +494,14 @@ int main(int argc, char **argv) {
     struct owner o = {.repeat = repeat, .positions = dry ? 1 : n + want - 1,
                       .hold_lock = PTHREAD_MUTEX_INITIALIZER, .retention = 64};
     unsigned slots = o.positions == 1 ? 320 : 1958, host = o.positions == 1 ? 0 : 2048;
-    if (argc == 9) {
+    if (argc >= 9) {
         if (o.positions == 1 ||
             (strcmp(argv[7], "2048") && strcmp(argv[7], "2304") && strcmp(argv[7], "2560")) ||
             (strcmp(argv[8], "64") && strcmp(argv[8], "96") && strcmp(argv[8], "128")))
             return 20;
         host = (unsigned)atoi(argv[7]);
         o.retention = (unsigned)atoi(argv[8]);
+        if (argc == 10) o.quarters = argv[9];
     }
     bnr_gate g;
     bnr_error e = {0};

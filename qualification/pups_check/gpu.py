@@ -128,7 +128,12 @@ def setup(rows, positions):
     require(0 < rows[5]['elapsed_ns'] < rows[-1]['elapsed_ns'], 'invalid setup interval')
     if rows[6].get('stage') == 'cache' or positions > 1:
         cache = rows[6]
-        fields(cache, dict(stage='cache'), 'active_host_slots available_bytes' +
+        fixed = dict(stage='cache')
+        if 'quarters' in cache:
+            require(timed and type(cache['quarters']) is bool and
+                    (not cache['quarters'] or positions > 1), 'invalid quarter mode')
+            fixed['quarters'] = cache['quarters']
+        fields(cache, fixed, 'active_host_slots available_bytes' +
                (' retention' if timed else ''))
         if timed:
             require(cache['retention'] in ((64, 96, 128) if cache['active_host_slots'] >= 320 else (0,)),
@@ -182,6 +187,8 @@ def profile(rows, summary, positions):
         require(counts_at_pos == probes(pos), 'missing or unexpected kernels at ' + str(pos))
 
 
+SERVICE = ('bank_batches', 'singles', 'doubles', 'quarter_jobs',
+           'read_worker_ns', 'verify_worker_ns', 'memo_hits')
 TRAFFIC = ('hits_gpu', 'hits_host', 'gpu_reads', 'gpu_writes')
 
 
@@ -194,13 +201,15 @@ def measurements(row):
     return names
 
 
-def predictions(rows, inputs, expected, before=None, retention=None):
+def predictions(rows, inputs, expected, before=None, retention=None, quarters=None):
     # Storage and transfer counters live for the entire session. EOP readings,
     # wall time and submission counts are per position, including on replay.
     baseline = before or {}
     expert = baseline.get('expert_bytes', 0)
     pages = baseline.get('page_bytes', 0)
     extra = measurements(rows[0] if before is None else before)
+    if quarters is not None:
+        extra.extend(SERVICE)
     previous = baseline
     eop = 'gpu_ticks' in rows[0] or len(rows) > 1 or before is not None
     counters = ['expert_bytes', 'page_bytes', 'step_ns', *extra]
@@ -238,6 +247,17 @@ def predictions(rows, inputs, expected, before=None, retention=None):
                     and delta['gpu_reads'] <= delta['hits_host'], 'invalid expert transfers')
         if 'bank_ns' in delta:
             require(delta['bank_ns'] <= row['step_ns'], 'invalid bank time')
+        if quarters is not None:
+            one, two = delta['singles'], delta['doubles']
+            rest = delta['bank_batches'] - one - two
+            slots = (ex-expert)//850688 - one - 2*two
+            require(0 <= rest and 3*rest <= slots <= 4*rest and
+                    delta['bank_batches'] <= 80 and
+                    delta['quarter_jobs'] == (4*(one + 2*two) if quarters else 0),
+                    'invalid reader work')
+            require(delta['read_worker_ns'] + delta['verify_worker_ns'] <= 4*delta['bank_ns']
+                    and delta['memo_hits'] <= 2*(1416 if head else 1410),
+                    'impossible worker time or dispatch hits')
         previous = row
         expert, pages = ex, pg
         if not head:
@@ -295,7 +315,10 @@ def review(folder, prompt, outputs, repeat=False):
     cold = rows[start:start+positions]
     require(len(cold) == positions, 'incomplete first sequence')
     retention = rows[6].get('retention')
-    answer = predictions(cold, inputs, expected, retention=retention)
+    quarters = rows[6].get('quarters')
+    answer = predictions(cold, inputs, expected, retention=retention, quarters=quarters)
+    if quarters is not None:
+        answer.update(quarters=quarters)
     if retention is not None:
         answer.update(retention=retention, active_host_slots=rows[6]['active_host_slots'])
     replay = rows[start+positions:]
@@ -307,7 +330,7 @@ def review(folder, prompt, outputs, repeat=False):
         require(len(replay) == positions+1, 'wrong warm sequence length')
         fields(replay[0], dict(stage='warm'), 'reset_ns')
         require(replay[0]['reset_ns'] > 0, 'invalid reset duration')
-        warm = predictions(replay[1:], inputs, expected, cold[-1], retention)
+        warm = predictions(replay[1:], inputs, expected, cold[-1], retention, quarters)
         pairs = list(zip(cold[len(inputs)-1:], replay[len(inputs):]))
         same = all(a['top5'] == b['top5'] for a, b in pairs)
         matched = matched and same

@@ -41,6 +41,36 @@ static int check_shape(void *ctx, const bne_call *c, bnr_error *e) {
     return 0;
 }
 
+static int check_memo(void *ctx, const bne_call *c, bnr_error *e) {
+    struct walk *w = ctx;
+    struct loyal_profile *p = w->p;
+    unsigned char key[32];
+    struct sample *full, *cached;
+    CHECK(!lookup(p, c, &full, key, e) && full->bound == UINT64_MAX);
+    CHECK(!lookup(p, c, &cached, NULL, e) && cached == full);
+    ++w->calls;
+    if (c->layer == -1 && !c->position && w->insert) {
+        uint64_t before = p->hits;
+        /* Reusing the ordinal with a changed, valid input address must
+         * miss. A malformed call must still fail before reaching the cache. */
+        bne_call bad = *c;
+        bad.arguments[0].value.ref.offset += 16;
+        CHECK(!lookup(p, &bad, &cached, NULL, e) && !cached->bound);
+        bad = *c;
+        bad.position = p->positions;
+        CHECK(lookup(p, &bad, &cached, NULL, e) == BNR_UNSUPPORTED);
+        CHECK(p->hits == before);
+        p->memo[0].bundle[0] ^= 1;
+        CHECK(!lookup(p, c, &cached, NULL, e) && cached == full && p->hits == before);
+        p->memo[0].key[0] ^= 1;
+        CHECK(!lookup(p, c, &cached, NULL, e) && cached == full && p->hits == before);
+        uint64_t bound = 0;
+        CHECK(estimate(p, c, &bound, e) == BNR_UNSUPPORTED && !bound);
+        CHECK(p->hits == before + 1);
+    }
+    return 0;
+}
+
 int main(int argc, char **argv) {
     CHECK(argc == 2);
     bnr_caps caps = {.pci_id=0x9920, .gfx_major=7, .active_cu=17,
@@ -88,6 +118,29 @@ int main(int argc, char **argv) {
         CHECK(!loyal_graph_emit(&graph, points[i], false, &e));
         CHECK(w.calls == 1410);
     }
+    p.memo = calloc(MEMO_CALLS, sizeof(*p.memo));
+    CHECK(p.memo);
+    struct loyal_graph memo = {b, {check_memo, &w}, boundary, &p};
+    for (unsigned i = 0; i < sizeof(points)/sizeof(*points); ++i) {
+        uint64_t before = p.hits;
+        w.insert = true;
+        w.calls = 0;
+        CHECK(!loyal_graph_emit(&memo, points[i], true, &e));
+        CHECK(w.calls == MEMO_CALLS);
+        /* Most identities stay fixed even across large position jumps. */
+        if (i) CHECK(p.hits - before >= 1340);
+        else CHECK(p.hits - before == 1); /* Extra sentinel probe at position zero. */
+        uint64_t planned = p.hits;
+        w.insert = false;
+        CHECK(!loyal_graph_emit(&memo, points[i], true, &e));
+        CHECK(p.hits - planned == MEMO_CALLS);
+        CHECK(!loyal_graph_emit(&memo, points[i], false, &e));
+        CHECK(p.hits - planned == MEMO_CALLS + 1410);
+        printf("position %u, %" PRIu64 " repeated decode keys of %u, %zu bytes reserved\n",
+               points[i], planned - before - (i == 0) + MEMO_CALLS, 2 * MEMO_CALLS,
+               MEMO_CALLS * sizeof(*p.memo));
+    }
+    free(p.memo);
     CHECK(!reset(&a, false, &e));
     CHECK(!in->gate[7][0] && !in->down[7][0] && in->all[10] == 10);
     bnr_mock_stats stats;

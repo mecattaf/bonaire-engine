@@ -30,6 +30,7 @@ const struct loyal_io_stats *loyal_host_bank_stats(const struct loyal_host *h);
 uint64_t loyal_host_expert_bytes(const struct loyal_host *h);
 uint64_t loyal_host_page_bytes(const struct loyal_host *h);
 /* Optional. Select before the first position of a new streaming session. */
+int loyal_host_quarters(struct loyal_host *h, const char *path);
 int loyal_host_retention(struct loyal_host *ctx, unsigned age);
 int loyal_host_age32(struct loyal_host *h);
 int loyal_host_age64(struct loyal_host *h);

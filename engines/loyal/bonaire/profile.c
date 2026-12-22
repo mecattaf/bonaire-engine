@@ -20,6 +20,21 @@ struct sample {
     uint64_t bound;
 };
 
+/* One entry per call of the current single-token graph. The ordinal is
+ * only a hint. Every byte that enters the calibration digest must match,
+ * including the resolved addresses. Larger future graphs fall back to
+ * the same measured lookup. The owner serializes both graph walks. */
+enum { MEMO_CALLS = 1416, MEMO_ARGS = 80 };
+struct dispatch_memo {
+    size_t index, bytes;
+    uint64_t entry;
+    uint32_t groups[3], local[3];
+    char bundle[64];
+    unsigned char args[MEMO_ARGS], key[32];
+};
+_Static_assert(MEMO_CALLS * sizeof(struct dispatch_memo) <= 320 * 1024,
+               "dispatch cache exceeds host budget");
+
 struct loyal_profile {
     struct loyal_arena *arena;
     const loyal_bindings *bindings;
@@ -27,6 +42,9 @@ struct loyal_profile {
     unsigned positions;
     size_t mask, measured;
     struct sample *samples;
+    struct dispatch_memo *memo;
+    unsigned cursor;
+    uint64_t hits;
     bne_cost_profile cost;
     char digest[65];
     bnr_sha256 receipt;
@@ -62,6 +80,30 @@ static int lookup(struct loyal_profile *p, const bne_call *c, struct sample **re
     rc = bne_call_pack(c, bne_resolve_buffer, &p->arena->executor.table, args, sizeof(args),
                        &bytes, e);
     if (rc) return rc;
+    /* Calibration always requests the key and never consults this cache.
+     * The position and layer have already passed the binding checks. The
+     * call at layer -1 begins each preflight and execution walk. */
+    struct dispatch_memo *m = NULL;
+    if (!key && p->memo) {
+        if (c->layer == -1) p->cursor = 0;
+        if (p->cursor < MEMO_CALLS) m = &p->memo[p->cursor++];
+        if (bytes > MEMO_ARGS) m = NULL;
+        if (m && m->bytes && m->bytes == bytes && m->index <= p->mask &&
+            m->entry == c->kernel->device.gpu_entry &&
+            !memcmp(m->groups, c->groups, sizeof(m->groups)) &&
+            !memcmp(m->local, c->local, sizeof(m->local)) &&
+            !memcmp(m->args, args, bytes) &&
+            !memcmp(m->bundle, c->kernel->bundle_sha256, sizeof(m->bundle))) {
+            struct sample *s = &p->samples[m->index];
+            if (s->bound && !memcmp(m->key, s->key, sizeof(m->key))) {
+                ++p->hits;
+                *result = s;
+                return 0;
+            }
+        }
+    }
+    unsigned char computed[32];
+    if (!key) key = computed;
     bnr_sha256 digest;
     bnr_sha256_init(&digest);
     bnr_sha256_update(&digest, c->kernel->bundle_sha256, 64);
@@ -75,6 +117,16 @@ static int lookup(struct loyal_profile *p, const bne_call *c, struct sample **re
     for (size_t n = 0; n <= p->mask; ++n) {
         struct sample *s = &p->samples[(hash + n) & p->mask];
         if (!s->bound || !memcmp(s->key, key, sizeof(s->key))) {
+            if (m && s->bound) {
+                m->index = (size_t)(s - p->samples);
+                m->entry = c->kernel->device.gpu_entry;
+                memcpy(m->groups, c->groups, sizeof(m->groups));
+                memcpy(m->local, c->local, sizeof(m->local));
+                memcpy(m->bundle, c->kernel->bundle_sha256, sizeof(m->bundle));
+                memcpy(m->args, args, bytes);
+                memcpy(m->key, key, sizeof(m->key));
+                m->bytes = bytes;
+            }
             *result = s;
             return 0;
         }
@@ -83,9 +135,8 @@ static int lookup(struct loyal_profile *p, const bne_call *c, struct sample **re
 }
 
 static int estimate(void *ctx, const bne_call *c, uint64_t *ns, bnr_error *e) {
-    unsigned char key[32];
     struct sample *s;
-    int rc = lookup(ctx, c, &s, key, e);
+    int rc = lookup(ctx, c, &s, NULL, e);
     if (rc) return rc;
     if (!ns || !s->bound || s->bound > CAP_NS - QUEUE_NS)
         return fail(e, BNR_UNSUPPORTED, "unmeasured dispatch");
@@ -277,9 +328,14 @@ int loyal_profile_calibrate(struct loyal_profile **out, struct loyal_arena *a,
         loyal_profile_free(p);
         return rc;
     }
+    /* Optional host-only acceleration. Allocation failure retains full
+     * per-call digest validation without consuming any extra GPU space. */
+    p->memo = calloc(MEMO_CALLS, sizeof(*p->memo));
     *out = p;
     return 0;
 }
+
+uint64_t loyal_profile_hits(const struct loyal_profile *p) { return p ? p->hits : 0; }
 
 const bne_cost_profile *loyal_profile_cost(const struct loyal_profile *p) {
     return p ? &p->cost : NULL;
@@ -287,6 +343,7 @@ const bne_cost_profile *loyal_profile_cost(const struct loyal_profile *p) {
 
 void loyal_profile_free(struct loyal_profile *p) {
     if (!p) return;
+    free(p->memo);
     free(p->samples);
     free(p);
 }

@@ -12,6 +12,7 @@ struct loyal_profile;
 int loyal_profile_calibrate(struct loyal_profile **out, struct loyal_arena *arena,
                             const loyal_bindings *bindings, unsigned positions,
                             FILE *log, bnr_error *error);
+uint64_t loyal_profile_hits(const struct loyal_profile *p);
 const bne_cost_profile *loyal_profile_cost(const struct loyal_profile *p);
 void loyal_profile_free(struct loyal_profile *p);
 /* After a clean, committed, nonpending session only. The owner must

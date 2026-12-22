@@ -1,8 +1,16 @@
 # Loyal on one original PS4
 
-The [guarded Jaguar CPU trial](../engines/loyal/jaguar/README.md) covers the original and same-size CHiPS checkpoints. The [native scheduler](../engines/loyal/STAGE.md) checked 2,000 operations during [real CHiPS replay](../qualification/evidence/2026-12-21/loyal/chips-stage.json). The [Q3_K GPU output head](../kernels/loyal-head/README.md) matched the ordered top ten for both on Strix. Full GPU integration remains open.
+**Pack of Pups v2 ran on the original CUH-1003A.** On the same 54-token coding prompt, six Jaguar cores measured 0.69 tokens/s and the revised GPU runner measured 1.86 tokens/s over seven decode steps. The identical GPU repeat measured 1.24 tokens/s with governor holds. [Trial details](PUPS-GPU-TRIAL.md) separate setup, first prediction and decode. Sustained performance and 16K recall remain open.
 
-**[Pack of Pups on the existing Linux and NAS setup](PUPS-NATIVE.md)** is the current single-console experiment. It streams the experts and Engram. Loyal 6GB is a separate dense 27B control. Neither has a PS4 inference result.
+[CHiPS](https://huggingface.co/Kujirachan/Loyal-6GB-CHiPS-Abliterated-GGUF) edits the dense Loyal 6GB checkpoint. [Pack of Pups](https://huggingface.co/LoyalAI/Pack-of-Pups) uses routed experts. Garlic's 27B port targets [Ternary Bonsai 2.5](../engines/bonsai27b/README.md). Neither dense 27B model has a complete Linux GPU result here.
+
+## What transfers from Garlic 1.23
+
+Garlic [reports up to 17 tokens/s on base or Slim and about 20 on Pro](https://github.com/leonardo-alegria/garlic-llm/blob/6b7dee70698a2dd21d0e9509316a23bff6e1557c/README.md#L17-L31). Its [27B converter](https://github.com/leonardo-alegria/garlic-llm/blob/6b7dee70698a2dd21d0e9509316a23bff6e1557c/README.md#L169-L186) expects a matching PTQ1_0 Bonsai GGUF. The [matrix kernels](https://github.com/leonardo-alegria/garlic-llm/blob/6b7dee70698a2dd21d0e9509316a23bff6e1557c/chat/engine_t27.inc#L1-L8) apply signs before the Hadamard transform. Loyal 6GB and CHiPS use TQ1_0 projections with signs applied **after** it.
+
+The [checked-in 27B index](https://github.com/leonardo-alegria/garlic-llm/blob/6b7dee70698a2dd21d0e9509316a23bff6e1557c/chat/assets_27b/model.idx), decoded with the [PMT5 writer](https://github.com/leonardo-alegria/garlic-llm/blob/6b7dee70698a2dd21d0e9509316a23bff6e1557c/pc/convert_27b.py#L622-L651), specifies 3-bit keys and values, INT8 DeltaNet state and 2,048-position windows on eight attention layers. Of 656 core records, 253 use [format 20 with 4-bit scales](https://github.com/leonardo-alegria/garlic-llm/blob/6b7dee70698a2dd21d0e9509316a23bff6e1557c/chat/engine_t27.inc#L31-L34). The [extension](https://github.com/leonardo-alegria/garlic-llm/blob/6b7dee70698a2dd21d0e9509316a23bff6e1557c/chat/engine_view.inc#L1-L15) restores layer 14 to the 63-layer core and supplies the full configured head. The index establishes defaults only. Benchmark overrides are unknown.
+
+Reuse the scheduling and input-row approach. Verify each kernel against the source codec. The Linux target keeps all layers, published scale bits, FP16 KV and FP32 recurrent state. The [27B capacity plan](../engines/bonsai27b/README.md) exceeds the measured GPU map under these constraints.
 
 ## What fits
 
@@ -10,21 +18,22 @@ The [December Linux trial](operations/live-linux-9b.md) on a CUH-1003A reported 
 
 | Model | Storage in decimal GB | Memory implications |
 |---|---:|---|
-| Qwen3.5-9B Q4S control | 4.64 | Only console decode result here, 24.78 tokens/s over 255 steps with MTP off |
 | Bonsai 2.5 27B PTQ1_0 | 5.99 | [Separate baseline](../engines/bonsai27b/plan.py), full GPU residency fails |
 | [Loyal 6GB](https://huggingface.co/LoyalAI/loyal-6gb) and [same-size CHiPS](https://huggingface.co/Kujirachan/Loyal-6GB-CHiPS-Abliterated-GGUF) | 6.16 each | Dense Qwen3.8-derived 27B. A split between GPU-addressable and host-only RAM would stage 2.58 GB per decode step |
 | CHiPS Q8 edits | 6.37 | Six Q8_0 projections. The same policy stages 2.94 GB per step |
 | [Pack of Pups v2](https://huggingface.co/LoyalAI/Pack-of-Pups/tree/0fd0bfd5114e9bb85a1423a2908c6eac22ccdc66) | 16.05 | Qwen4-35B-A3B. About 11.6 GB of weights plus 4.42 GB of Engram. Active parameters change each token |
 
-The [dense header probe](../qualification/evidence/2026-12-21/loyal/dense.json) reads the first 16 MiB of each GGUF. The equal-size pair has identical headers and different published file digests. The 851 tensors include a Q2_K embedding and Q3_K head. The 65-block metadata declares one next-token prediction layer, but there are only 64 trunk layers in the tensor table. No MTP execution is assumed. The 400 listed projections use H1024 with signs **after** the transform. Reusing the Bonsai descriptor would silently reverse that order, so it now rejects this layout.
+The [dense header probe](../qualification/evidence/2026-12-21/loyal/dense.json) reads the first 16 MiB of each GGUF. The equal-size pair has identical headers and different published file digests. The 851 tensors include a Q2_K embedding and Q3_K head. The 65-block metadata declares one next-token prediction layer, but there are only 64 trunk layers in the tensor table. No MTP execution is assumed. The Bonsai descriptor rejects the 400 explicit-post H1024 projections to prevent a silent change to the transform order.
 
 [Dense capacity arithmetic](../engines/loyal/dense.py) keeps the output head resident, reads input embeddings by row, reserves 64 MiB GTT headroom and uses two whole-projection staging buffers. Estimated physical margins after OS and runtime reserves are 572 MB and 210 MB respectively. Staging is a host RAM to GPU-buffer copy on the same machine. Transfer cost, address-space layout, allocation feasibility and actual runtime support remain unverified. Both same-size files were subsequently verified in full.
 
 ## Original Loyal 6GB on one machine
 
-The priority is the [original Apache-2.0 LoyalAI 27B checkpoint](https://huggingface.co/LoyalAI/loyal-6gb/tree/5a1e0aadca6e25468146e0ef18e1f191102de693). The entire 6,163,839,520-byte GGUF passed SHA-256 verification. The Qwen3.8-derived graph has 64 trunk layers. Keep every layer, the original scale bits and all 248,320 vocabulary entries. The same-size CHiPS GGUF also passed full verification. The Q8 edit has header evidence only. A shared header says nothing about coding quality.
+CHiPS derives from the [original Apache-2.0 LoyalAI 27B checkpoint](https://huggingface.co/LoyalAI/loyal-6gb/tree/5a1e0aadca6e25468146e0ef18e1f191102de693). The entire 6,163,839,520-byte GGUF passed SHA-256 verification. The Qwen3.8-derived graph has 64 trunk layers. Keep every layer, the original scale bits and all 248,320 vocabulary entries. The [same-size CHiPS replay](../qualification/evidence/2026-12-21/loyal/chips-stage.json) verified the entire GGUF and tested the [native scheduler](../engines/loyal/STAGE.md). The Q8 edit has header evidence only. A shared header says nothing about coding quality.
 
 ### What executed
+
+The [guarded Jaguar CPU trial](../engines/loyal/jaguar/README.md) covers both same-size checkpoints. Their [Q3_K GPU output heads](../kernels/loyal-head/README.md) matched the ordered top ten on Strix.
 
 * The [publisher's patched llama.cpp CPU path](../references/loyal_dense/README.md) generated text twice per prompt on Strix. Both repeats matched down to the top five logits. It produced `return x * x` correctly and answered `10` for `sum(i*i for i in range(5))`, whose correct result is 30. These short no-thinking greedy cases give reproducible reference outputs. They cannot rank the models. The 16K context was allocated, with 1 GiB of FP16 KV and 149.625 MiB of FP32 recurrent state including convolution.
 * A [static Jaguar CPU build](../references/loyal_dense/jaguar/) of that two-prompt probe passed the instruction audit. Running it on Strix reproduced the emitted token IDs with differences in logits. This is a lab reference only. It has no console admission or thermal controls.
@@ -49,7 +58,7 @@ Each of the 32 K or V buffers can temporarily hold four whole projections at its
 
 A sweep consumes each weight once, as in one decode step. These counts exclude GPU reads, prompt computation and synchronization. Replaying a smaller context after eviction must never reactivate a copy until it is explicitly refilled. Device integration must check the actual K/V strides, alignment, padding and write high-water mark including pending tokens, wait for the last reader's fence, and establish visibility on slot reuse. Disable reuse if these conditions are unavailable.
 
-Remaining work includes integrating the 64-layer attention, recurrence and FFN dispatches with memory admission and fences, checking full-graph logits, and verifying 16K recall with thermal supervision. The prior 4K run stopped at 85 °C on the smaller control. No console was contacted here.
+Remaining work includes integrating the 64-layer attention, recurrence and FFN dispatches with memory admission and fences, checking full-graph logits, and verifying 16K recall with thermal supervision. The prior 4K run stopped at 85 °C on the smaller control. The dense replay ran on Strix.
 
 Reproduce the memory pass on Strix with `runtime-test -- python3 -m engines.loyal.dense_replay "$GGUF"`. The GGUF must be the pinned original. All generated weight copies are anonymous and discarded on exit.
 
@@ -59,7 +68,7 @@ See the [independent worker study](PUPS-REPLICAS.md) for generated continuations
 
 [Preparation](../engines/loyal/prepare.py) verified the pinned checksum manifest and all 149 entries. It copies raw expert trits, FP16 scales and two-bit ratio bytes into a separate, discardable read cache. Each slot contains both projections, with 256-byte alignment and duplicates of partial boundary bytes. Trit packing restarts at each 64-expert shard. Reconstructing all six streams per layer and shard gave an [exact round trip](../qualification/evidence/2026-12-21/loyal/prepare.json) across 10,240 slots. The original source remains intact. No additional quantization, pruning, skipped layers, modified router or compressed KV.
 
-The [planner](../engines/loyal/plan.py) estimates up to 1,958 GPU slots and 3,625 exclusive host slots when embeddings are file-backed and the LM head is resident. These are optimistic ceilings. A completely cold token selects 320 slots, or 272,220,160 bytes. An ideal 1 Gbit/s link needs 2.18 seconds to deliver those experts. Matching the control's 24.78 tokens/s would need over 98.1% byte hits even before compute and other traffic.
+The [planner](../engines/loyal/plan.py) estimates up to 1,958 GPU slots and 3,625 exclusive host slots when embeddings are file-backed and the LM head is resident. These are optimistic ceilings. A completely cold token selects 320 slots, or 272,220,160 bytes. An ideal 1 Gbit/s link needs 2.18 seconds to deliver those experts. The [measured GPU run](../qualification/evidence/2026-12-22/loyal/ps4-gpu.json) admitted 1,958 GPU slots including eight temporary slots and 2,048 host slots. Its seven initial decode steps fetched 104 expert records (88.47 MB) and 0.33 MB of Engram pages. These are logical reads. Actual wire traffic depends on the filesystem cache.
 
 The [short text reference](../references/loyal_trace.py) ran the actual checkpoint on the Strix CPU through all 40 layers and one final vocabulary scan. It follows [Transformers Qwen4 MoE](https://github.com/huggingface/transformers/blob/0012fdd57534259b2415c32ae0b7430bdf6bc4ea/src/transformers/models/qwen4_moe/modeling_qwen4_moe.py), using unpadded input below the 2,048-token indexing budget. It uses FP32 activations, FP16 KV, the published Engram rows and dense weights rounded through BF16. The traces describe this implementation. Independent end-to-end logit parity and benchmark quality remain open.
 
@@ -72,11 +81,11 @@ The C replay used the real bank on Strix with 256 slots and zero host cache. It 
 
 ## Kernels and remaining gates
 
-[Six gfx704 entry points](../kernels/loyal/README.md) include [optional activation fusion](../kernels/loyal-fused/README.md). CLRX disassembly and reassembly passed for all three canonical bundles and their Linux VM variants. Clang 21.1.8 warns about local memory in generated non-kernel helpers for the two FWHT paths. Their descriptors allocate 4 KiB LDS each. The warnings and runtime behavior need device checks.
+[Six gfx704 entry points](../kernels/loyal/README.md) include [optional activation fusion](../kernels/loyal-fused/README.md). CLRX disassembly and reassembly passed for all three canonical bundles and their Linux VM variants. Clang 21.1.8 warns about local memory in generated non-kernel helpers for the two FWHT paths. Their descriptors allocate 4 KiB LDS each. The short PS4 run exercised these paths. Longer device checks remain open.
 
 A gfx1151 sibling on Strix ran the six-stage routed branch with eight real layer-zero experts, external inputs and supplied route weights. [Final normalized MSE](../kernels/loyal/lab/receipt.json) was 5.94e-14 against the packed FP64 formula. [CPU emulation](../references/loyal_kernel/strix-cpu.json) across four shards and five trit phases found at most 4.15e-7 relative L2 error against the FP32 weight-side reference and 0.001756 against donor-style BF16 export. Moving H512 onto activations changes rounding. The [fused alternative](../kernels/loyal-fused/lab/receipt.json) also differs at FP32 rounding precision. Preserve the controls until full-model comparisons are available.
 
-The [executor](PUPS-EXECUTOR.md) now connects the text graph and long-context indexer. Verify all stages against an independent donor and establish device qualification. Before any slot reuse, retire GPU readers, verify the next payload and establish visibility. Check the actual map, storage misses, prompt and generated-token traces, temperature and governor admission on an attended console. The prior 4K trial stopped at 85 °C. No PS4 execution took place in this study. [Garlic and fork findings](GARLIC-UPDATE.md) cover further candidates.
+The [GPU trial](PUPS-GPU-TRIAL.md) matched all eight ordered top fives and all 320 first-position expert choices. The [executor](PUPS-EXECUTOR.md) still needs long-context device validation, independent donor comparisons and sustained thermal qualification. [Garlic and fork findings](GARLIC-UPDATE.md) cover further candidates.
 
 ## Reproduction on compute
 

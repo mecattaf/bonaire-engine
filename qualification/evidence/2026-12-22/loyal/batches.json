@@ -1,0 +1,266 @@
+{
+  "scope": "Native Strix route replay. Only coding aggregate cache counters checked on PS4.",
+  "gpu_persistent": 1950,
+  "host_slots": 2048,
+  "retention": 64,
+  "readers": 4,
+  "units": "One round costs one record per reader. Split batches of 1 or 2 evenly over 4 readers. Ignores all fixed costs, contention and bandwidth limits. No reduction in logical bytes, required checks or layer barriers.",
+  "coding": {
+    "sha256": "98633d8e785f67967e72b13ebfad8e3ad0a9011a413b14d070360c1ec978c011",
+    "prompt_positions": 54,
+    "feedback_positions": 7,
+    "first": {
+      "prompt": {
+        "layers": 2160,
+        "layers_with_misses": 1334,
+        "experts": 2919,
+        "expert_bytes": 2483158272,
+        "hits_host": 2082,
+        "hits_gpu": 12279,
+        "gpu_reads": 0,
+        "gpu_writes": 5001,
+        "batches": 1451,
+        "batch_histogram": {
+          "1": 655,
+          "2": 366,
+          "3": 188,
+          "4": 242
+        },
+        "occupied_lane_fraction": 0.502929,
+        "whole_record_rounds": 1451,
+        "ideal_split_rounds": 776.75
+      },
+      "feedback": {
+        "layers": 280,
+        "layers_with_misses": 87,
+        "experts": 104,
+        "expert_bytes": 88471552,
+        "hits_host": 121,
+        "hits_gpu": 2015,
+        "gpu_reads": 0,
+        "gpu_writes": 225,
+        "batches": 87,
+        "batch_histogram": {
+          "1": 71,
+          "2": 15,
+          "3": 1,
+          "4": 0
+        },
+        "occupied_lane_fraction": 0.298851,
+        "whole_record_rounds": 87,
+        "ideal_split_rounds": 26.25
+      },
+      "total": {
+        "layers": 2440,
+        "layers_with_misses": 1421,
+        "experts": 3023,
+        "expert_bytes": 2571629824,
+        "hits_host": 2203,
+        "hits_gpu": 14294,
+        "gpu_reads": 0,
+        "gpu_writes": 5226,
+        "batches": 1538,
+        "batch_histogram": {
+          "1": 726,
+          "2": 381,
+          "3": 189,
+          "4": 242
+        },
+        "occupied_lane_fraction": 0.491385,
+        "whole_record_rounds": 1538,
+        "ideal_split_rounds": 803.0
+      }
+    },
+    "repeat": {
+      "prompt": {
+        "layers": 2160,
+        "layers_with_misses": 0,
+        "experts": 0,
+        "expert_bytes": 0,
+        "hits_host": 1101,
+        "hits_gpu": 16179,
+        "gpu_reads": 0,
+        "gpu_writes": 1101,
+        "batches": 0,
+        "batch_histogram": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "occupied_lane_fraction": null,
+        "whole_record_rounds": 0,
+        "ideal_split_rounds": 0.0
+      },
+      "feedback": {
+        "layers": 280,
+        "layers_with_misses": 0,
+        "experts": 0,
+        "expert_bytes": 0,
+        "hits_host": 225,
+        "hits_gpu": 2015,
+        "gpu_reads": 0,
+        "gpu_writes": 225,
+        "batches": 0,
+        "batch_histogram": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "occupied_lane_fraction": null,
+        "whole_record_rounds": 0,
+        "ideal_split_rounds": 0.0
+      },
+      "total": {
+        "layers": 2440,
+        "layers_with_misses": 0,
+        "experts": 0,
+        "expert_bytes": 0,
+        "hits_host": 1326,
+        "hits_gpu": 18194,
+        "gpu_reads": 0,
+        "gpu_writes": 1326,
+        "batches": 0,
+        "batch_histogram": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "occupied_lane_fraction": null,
+        "whole_record_rounds": 0,
+        "ideal_split_rounds": 0.0
+      }
+    }
+  },
+  "review": {
+    "sha256": "54a220a2d1da059235e3603b78630f697133fdf9eead16f6da612ef8bae9d2b5",
+    "prompt_positions": 164,
+    "feedback_positions": 7,
+    "first": {
+      "prompt": {
+        "layers": 6560,
+        "layers_with_misses": 3782,
+        "experts": 7087,
+        "expert_bytes": 6028825856,
+        "hits_host": 11954,
+        "hits_gpu": 33439,
+        "gpu_reads": 1256,
+        "gpu_writes": 19041,
+        "batches": 3976,
+        "batch_histogram": {
+          "1": 2137,
+          "2": 992,
+          "3": 422,
+          "4": 425
+        },
+        "occupied_lane_fraction": 0.445611,
+        "whole_record_rounds": 3976,
+        "ideal_split_rounds": 1877.25
+      },
+      "feedback": {
+        "layers": 280,
+        "layers_with_misses": 197,
+        "experts": 363,
+        "expert_bytes": 308799744,
+        "hits_host": 1074,
+        "hits_gpu": 803,
+        "gpu_reads": 34,
+        "gpu_writes": 1437,
+        "batches": 206,
+        "batch_histogram": {
+          "1": 112,
+          "2": 51,
+          "3": 23,
+          "4": 20
+        },
+        "occupied_lane_fraction": 0.440534,
+        "whole_record_rounds": 206,
+        "ideal_split_rounds": 96.5
+      },
+      "total": {
+        "layers": 6840,
+        "layers_with_misses": 3979,
+        "experts": 7450,
+        "expert_bytes": 6337625600,
+        "hits_host": 13028,
+        "hits_gpu": 34242,
+        "gpu_reads": 1290,
+        "gpu_writes": 20478,
+        "batches": 4182,
+        "batch_histogram": {
+          "1": 2249,
+          "2": 1043,
+          "3": 445,
+          "4": 445
+        },
+        "occupied_lane_fraction": 0.445361,
+        "whole_record_rounds": 4182,
+        "ideal_split_rounds": 1973.75
+      }
+    },
+    "repeat": {
+      "prompt": {
+        "layers": 6560,
+        "layers_with_misses": 3088,
+        "experts": 4544,
+        "expert_bytes": 3865526272,
+        "hits_host": 12620,
+        "hits_gpu": 35316,
+        "gpu_reads": 1677,
+        "gpu_writes": 17164,
+        "batches": 3113,
+        "batch_histogram": {
+          "1": 2066,
+          "2": 746,
+          "3": 218,
+          "4": 83
+        },
+        "occupied_lane_fraction": 0.364921,
+        "whole_record_rounds": 3113,
+        "ideal_split_rounds": 1190.5
+      },
+      "feedback": {
+        "layers": 280,
+        "layers_with_misses": 199,
+        "experts": 362,
+        "expert_bytes": 307949056,
+        "hits_host": 1087,
+        "hits_gpu": 791,
+        "gpu_reads": 26,
+        "gpu_writes": 1449,
+        "batches": 206,
+        "batch_histogram": {
+          "1": 110,
+          "2": 51,
+          "3": 30,
+          "4": 15
+        },
+        "occupied_lane_fraction": 0.43932,
+        "whole_record_rounds": 206,
+        "ideal_split_rounds": 98.0
+      },
+      "total": {
+        "layers": 6840,
+        "layers_with_misses": 3287,
+        "experts": 4906,
+        "expert_bytes": 4173475328,
+        "hits_host": 13707,
+        "hits_gpu": 36107,
+        "gpu_reads": 1703,
+        "gpu_writes": 18613,
+        "batches": 3319,
+        "batch_histogram": {
+          "1": 2176,
+          "2": 797,
+          "3": 248,
+          "4": 98
+        },
+        "occupied_lane_fraction": 0.369539,
+        "whole_record_rounds": 3319,
+        "ideal_split_rounds": 1288.5
+      }
+    }
+  }
+}

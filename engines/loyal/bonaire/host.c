@@ -207,6 +207,10 @@ uint64_t loyal_host_page_bytes(const struct loyal_host *h) {
     return h?loyal_storage_stats(h->pages)->logical_bytes:0;
 }
 
+int loyal_host_quarters(struct loyal_host *h, const char *path) {
+    if (!h || h->poison || h->active || h->position || h->stop(h->ctx)) return -1;
+    return loyal_storage_enable_quarters(h->bank, path);
+}
 int loyal_host_retention(struct loyal_host *h, unsigned age) {
     if (!h || h->poison || h->active || h->position || h->stop(h->ctx)) return -1;
     return loyal_cache_retention(h->cache, age);

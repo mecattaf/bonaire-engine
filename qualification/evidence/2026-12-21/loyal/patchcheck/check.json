@@ -1,0 +1,280 @@
+{
+  "challenge": {
+    "correct_representations": 16,
+    "false_approvals": 0,
+    "projects": [
+      {
+        "bound_sites": 3,
+        "changed_sites": 3,
+        "inputs": {
+          "lines": "e06fbc8b4028c728da5554e4f4aed58767781abe2d935f7bb659b2cab1b992a6",
+          "unified": "deda75b140a28d9904719bdf3fa16e06b8698180b0d191955546e4017c8cb084"
+        },
+        "root": "parcel",
+        "source": "1e93b57518d5a9e0e9db5d4887c6ff02ec542c3c73c028249a951baf73b4db35",
+        "wrong_permutations": 7
+      },
+      {
+        "bound_sites": 2,
+        "changed_sites": 2,
+        "inputs": {
+          "lines": "17a77ace69c6e8333ad8e0fa8dd22ec30e0b937c939c56d1cd48edb26b076e3b",
+          "unified": "b6a95e99a7c8c68155516db48989a097ef00d755601fd9216addf05c866f4728"
+        },
+        "root": "palette",
+        "source": "5b41bebcece4398204bfb67fd076659b479957d0678d46f784e70c7480f7c01b",
+        "wrong_permutations": 11
+      },
+      {
+        "bound_sites": 2,
+        "changed_sites": 0,
+        "inputs": {
+          "lines": "ff576aa3e02a1630d418009ca862d701de94b7ac5205555956e517239d8298fe",
+          "unified": "0f0a846b6c6ce7bb699bc5395e41432927b8cb3421f3e13639878d014c5a9d48"
+        },
+        "root": "socket",
+        "source": "be669a6691dca0392763ca22b1ba5d7c3e779047494ef84fc04c4d3ac9c5d145",
+        "wrong_permutations": 47
+      },
+      {
+        "bound_sites": 2,
+        "changed_sites": 2,
+        "inputs": {
+          "lines": "5e969c1f546e5cbb6e48c74ce2213c09a298d7c1a315802e13247139b4582c38",
+          "unified": "3a73a7cb51e52622141eba087f195aecc0be5f0d7f861d7c3b73ca9e632c705d"
+        },
+        "root": "queues",
+        "source": "1d8ac6dddb0b0ed0384fb55b857cb24f0fa14d79efe7fa30443ac024a0ff577a",
+        "wrong_permutations": 143
+      },
+      {
+        "bound_sites": 2,
+        "changed_sites": 2,
+        "inputs": {
+          "lines": "920e564863846a26f117ffad440b7c7b5c4ad123c6d0f66669ab59956f106497",
+          "unified": "05909121776e145b6a88b16033939e9cb26b25bc6b5f9b0ad5f970beade57c25"
+        },
+        "root": "frames",
+        "source": "65fe8a731ecb2192d1835b42dbb46c3419278614005adb211564941e364a45c0",
+        "wrong_permutations": 143
+      },
+      {
+        "bound_sites": 1,
+        "changed_sites": 1,
+        "inputs": {
+          "lines": "450cc9af4a4f1d3c8dfba4b64b0be0592954f2948cb109e5a1545083371f15ca",
+          "unified": "298e198b4d56c1325eb95269fd6232f4d78ca1f920c981f7ff61f698b81ae146"
+        },
+        "root": "archive",
+        "source": "6e9c781ac044afe0288858265b8ca2579884a797648d0a5e37504350a378204b",
+        "wrong_permutations": 1
+      },
+      {
+        "bound_sites": 2,
+        "changed_sites": 2,
+        "inputs": {
+          "lines": "3393f57287219b9e76b2b849e86144374139321693fafe36ec0e7b0e7bad5f74",
+          "unified": "418e66f2d80a27f076476b017d13820e2aaf4bf2695d656da5d8b43f0a985340"
+        },
+        "root": "rows",
+        "source": "d34d28960641778b41e81135cabbc2202a5a5e45255c1aaa984d7048a14a9fbf",
+        "wrong_permutations": 71
+      },
+      {
+        "bound_sites": 1,
+        "changed_sites": 0,
+        "inputs": {
+          "lines": "68cba9170dbabd7e77c96445960306c8a1ed0da36e1dfd441de83234fe452439",
+          "unified": "b2ab1176d4aa147e0afe0aefb88d9d5f8c8005dd9c896385d5047ae42306c70b"
+        },
+        "root": "echo",
+        "source": "f99a8404dec39d4543a8ec3223519227de69a7aab1523f38cda2daabe555f54c",
+        "wrong_permutations": 0
+      }
+    ],
+    "rejections": {
+      "duplicate_root": 16,
+      "extra_edit": 16,
+      "extra_or_malformed": 96,
+      "missing_root": 16,
+      "multiset_preserving": 846,
+      "no_stop": 16,
+      "omission": 24,
+      "one_bit": 17536,
+      "revocation": 16,
+      "stale_source": 16,
+      "traversal": 12,
+      "truncation": 2192,
+      "wrong_form": 12,
+      "wrong_path": 12,
+      "wrong_root": 12
+    },
+    "unchanged_projects": 2,
+    "wrong_permutations": 423
+  },
+  "console_qualified": false,
+  "development": {
+    "correct_representations": 24,
+    "false_approvals": 0,
+    "projects": [
+      {
+        "bound_sites": 1,
+        "changed_sites": 1,
+        "inputs": {
+          "lines": "71481023cb8a31c78d0e278bf400df406e33525ed3a8a7391b76c74e536f2e6c",
+          "unified": "30a62bdbd43a4e29eabd3fe322e1668003c62addb0e869a5a8316c1876c3dc28"
+        },
+        "root": "move",
+        "source": "8590369d0b04abe0115ff89a193fe94e09cb2d0eab3fbbda806d4a603db829ed",
+        "wrong_permutations": 1
+      },
+      {
+        "bound_sites": 1,
+        "changed_sites": 1,
+        "inputs": {
+          "lines": "04a38d69f9397f61cafe96304db8100680ef040447b5bc8ef41155c94ea86b0e",
+          "unified": "1f567b3e3d070f6e18d9242d0ea390a271629b7174fdcf7b1d6e0e5a78434af2"
+        },
+        "root": "label",
+        "source": "c9a88a96a8fc435871f4ee88c6ba396388166ca7391346cf75a1cd2d46137278",
+        "wrong_permutations": 1
+      },
+      {
+        "bound_sites": 1,
+        "changed_sites": 0,
+        "inputs": {
+          "lines": "eca10a869d9e5e49d5f2f5b180553e6f6e7b4b360903710bea87b370ba5c421b",
+          "unified": "eca854a2b5f75be95badc93556f99d1bdc3aa017291df28f4f3c261fedaa7edf"
+        },
+        "root": "connect",
+        "source": "24f22e232d318255646c58805ca59dc3e9eb3686db83daa04a9417767a54aeef",
+        "wrong_permutations": 1
+      },
+      {
+        "bound_sites": 1,
+        "changed_sites": 1,
+        "inputs": {
+          "lines": "e0e45d978e7fcb883226f55f72151ffc1c9f9ad1f675c2e1c50ecaa74ac85902",
+          "unified": "0b4db9c44335f33805c90c8335bb28324910928410eb30526669950d9d1d78ce"
+        },
+        "root": "copy",
+        "source": "500207213d0efe83e54a17468f4783ee6c157ebb01f627a92b62a94d2bc65738",
+        "wrong_permutations": 1
+      },
+      {
+        "bound_sites": 1,
+        "changed_sites": 1,
+        "inputs": {
+          "lines": "fe97ff86da14dda799add3fb1a9a75833af92899b10628b00cda2404f5606001",
+          "unified": "81a9cc0c15f3138d8dfce8930d7da0f3104e9fb38a08e0e5c5bd8acdbf2c6984"
+        },
+        "root": "post",
+        "source": "ace64a652d37abf025518db7259d0c4c5988c4ad50d5add644ee4a730862c4be",
+        "wrong_permutations": 5
+      },
+      {
+        "bound_sites": 1,
+        "changed_sites": 1,
+        "inputs": {
+          "lines": "0fd87173152c01b560d65acd85fa5cbc506057ff2605c1eaa7d073d6e9bc7537",
+          "unified": "c295c7aa6a3b5a562423b1f8327978a7371ce0359fc074775c3ca7a0e26df0d6"
+        },
+        "root": "write",
+        "source": "45a59a98f6d974bdf349792a14aba8e468cdcdf75bde3216d6654fe349b2e6e6",
+        "wrong_permutations": 5
+      },
+      {
+        "bound_sites": 1,
+        "changed_sites": 1,
+        "inputs": {
+          "lines": "3389fac99dc79c4a6122c7925b6b2ba22c60907e20d076f090eb374f64137c14",
+          "unified": "2ce5fa67c85aac3256be7ea9f0b9522d509dd049aeb4a7b83f448fbba2eb5f28"
+        },
+        "root": "draw",
+        "source": "c27cf30cc6571cbc571f8d8e39423253f286810e546c3fbb208d199b59ea1e41",
+        "wrong_permutations": 5
+      },
+      {
+        "bound_sites": 1,
+        "changed_sites": 1,
+        "inputs": {
+          "lines": "14a56aaaf3ce30b20c3420ff1c772ed3028ca29e0890133df662fafb0f94790c",
+          "unified": "2c4d2cb464151804120491f8ce0169a59a89fb34525dc5f14f458d0e5d3852f0"
+        },
+        "root": "put",
+        "source": "4717c581caec5760c6dea0215b01f92685b47daafd061f87e6c2d6e30626d495",
+        "wrong_permutations": 5
+      },
+      {
+        "bound_sites": 1,
+        "changed_sites": 1,
+        "inputs": {
+          "lines": "0052e2087401f2e6aa18435c9cda7ce3b6d24cd4d3315a1ff4db34f6033711d6",
+          "unified": "b63c5847870c07d534003a94534db191c11655907a967aefd487099c818db426"
+        },
+        "root": "fetch",
+        "source": "4ceb45d02ec6aa4423737208758db3943914ad93933e63eb03d2e3c35af6a8f5",
+        "wrong_permutations": 23
+      },
+      {
+        "bound_sites": 1,
+        "changed_sites": 1,
+        "inputs": {
+          "lines": "012b0419bd61692f8e062353f8c67f34022a036cdfee998c9c35cd82434604bb",
+          "unified": "951701ff623bd90867217d7fdb9e38dd8bc5f8ba88f3af4a7ce74bd091f1302e"
+        },
+        "root": "crop",
+        "source": "c940de0f9f2e6ebe9432b424a8a02fa94173bb9f989abead3b0425444ef63f0e",
+        "wrong_permutations": 23
+      },
+      {
+        "bound_sites": 1,
+        "changed_sites": 0,
+        "inputs": {
+          "lines": "62a72fcb526f73a870274ed530a7008cc537ea2c70f278c6882572ae6c8e3c6c",
+          "unified": "78dda46cd8f3256123c415abd5ffecacdda30bfc8d6e6b5a76a1e8d81d1b9e38"
+        },
+        "root": "bind",
+        "source": "ef6ee73e669129b3b4ba00eac3d80065ef24c39d2f7ddf20521371e0cd9003d7",
+        "wrong_permutations": 23
+      },
+      {
+        "bound_sites": 1,
+        "changed_sites": 1,
+        "inputs": {
+          "lines": "bf779475b225da745b4a26f4b3cd7eabf5d813b8004dba4ee0662fc33c456f4b",
+          "unified": "6ddfe30be7d23e94051c7589aa8d539ce68a4e9acb2c1b012a47bcca0a63ae57"
+        },
+        "root": "route",
+        "source": "b91e5be617dd737dd7bf5e43b004f72d564b8f73ea40fd4daa5f5c7b2d477b00",
+        "wrong_permutations": 23
+      }
+    ],
+    "rejections": {
+      "duplicate_root": 24,
+      "extra_edit": 24,
+      "extra_or_malformed": 144,
+      "missing_root": 24,
+      "multiset_preserving": 232,
+      "no_stop": 24,
+      "omission": 20,
+      "one_bit": 13784,
+      "revocation": 24,
+      "stale_source": 24,
+      "traversal": 20,
+      "truncation": 1723,
+      "wrong_form": 20,
+      "wrong_path": 20,
+      "wrong_root": 20
+    },
+    "unchanged_projects": 2,
+    "wrong_permutations": 116
+  },
+  "scope": "Finite synthetic fixtures. No generated patches or execution.",
+  "sources": {
+    "checker.py": "54216aa6e6261d70cd5c6156dfafcb2e1d0fcdda4db1feecc75cf7baf4f16133",
+    "fixtures.py": "f667c889354453ec57043bf698483ae0214c19662af89f60aa95d28f42ac6078",
+    "procedure.py": "a5cb1b929a0bd252cb5a8bb3e45f8be6c04e88d2e79876ece01746cf7a39d0fb",
+    "study.py": "0f38f89773d9d900acbade26619ab37e82838e3afecac1ab2d0dbd42cc25ff89"
+  }
+}

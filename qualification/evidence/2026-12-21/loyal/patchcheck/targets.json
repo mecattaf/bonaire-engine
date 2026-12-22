@@ -1,0 +1,297 @@
+{
+  "challenge": {
+    "archive": {
+      "lines": {
+        "canonical": 14,
+        "fits": true,
+        "input_ids": 190,
+        "minimum": 14
+      },
+      "unified": {
+        "canonical": 59,
+        "fits": true,
+        "input_ids": 198,
+        "minimum": 59
+      }
+    },
+    "echo": {
+      "lines": {
+        "canonical": 4,
+        "fits": true,
+        "input_ids": 184,
+        "minimum": 4
+      },
+      "unified": {
+        "canonical": 4,
+        "fits": true,
+        "input_ids": 192,
+        "minimum": 4
+      }
+    },
+    "frames": {
+      "lines": {
+        "canonical": 35,
+        "fits": true,
+        "input_ids": 226,
+        "minimum": 35
+      },
+      "unified": {
+        "canonical": 115,
+        "fits": false,
+        "input_ids": 234,
+        "minimum": 115
+      }
+    },
+    "palette": {
+      "lines": {
+        "canonical": 31,
+        "fits": true,
+        "input_ids": 221,
+        "minimum": 31
+      },
+      "unified": {
+        "canonical": 79,
+        "fits": false,
+        "input_ids": 229,
+        "minimum": 79
+      }
+    },
+    "parcel": {
+      "lines": {
+        "canonical": 41,
+        "fits": true,
+        "input_ids": 225,
+        "minimum": 41
+      },
+      "unified": {
+        "canonical": 127,
+        "fits": false,
+        "input_ids": 233,
+        "minimum": 127
+      }
+    },
+    "queues": {
+      "lines": {
+        "canonical": 32,
+        "fits": true,
+        "input_ids": 209,
+        "minimum": 32
+      },
+      "unified": {
+        "canonical": 81,
+        "fits": false,
+        "input_ids": 217,
+        "minimum": 81
+      }
+    },
+    "rows": {
+      "lines": {
+        "canonical": 32,
+        "fits": true,
+        "input_ids": 210,
+        "minimum": 32
+      },
+      "unified": {
+        "canonical": 84,
+        "fits": false,
+        "input_ids": 218,
+        "minimum": 84
+      }
+    },
+    "socket": {
+      "lines": {
+        "canonical": 4,
+        "fits": true,
+        "input_ids": 210,
+        "minimum": 4
+      },
+      "unified": {
+        "canonical": 4,
+        "fits": true,
+        "input_ids": 218,
+        "minimum": 4
+      }
+    }
+  },
+  "console_qualified": false,
+  "decoder": {
+    "add_prefix_space": false,
+    "trim_offsets": false,
+    "type": "ByteLevel",
+    "use_regex": false
+  },
+  "development": {
+    "bind": {
+      "lines": {
+        "canonical": 4,
+        "fits": true,
+        "input_ids": 177,
+        "minimum": 4
+      },
+      "unified": {
+        "canonical": 4,
+        "fits": true,
+        "input_ids": 185,
+        "minimum": 4
+      }
+    },
+    "connect": {
+      "lines": {
+        "canonical": 4,
+        "fits": true,
+        "input_ids": 166,
+        "minimum": 4
+      },
+      "unified": {
+        "canonical": 4,
+        "fits": true,
+        "input_ids": 174,
+        "minimum": 4
+      }
+    },
+    "copy": {
+      "lines": {
+        "canonical": 13,
+        "fits": true,
+        "input_ids": 165,
+        "minimum": 13
+      },
+      "unified": {
+        "canonical": 46,
+        "fits": true,
+        "input_ids": 173,
+        "minimum": 46
+      }
+    },
+    "crop": {
+      "lines": {
+        "canonical": 20,
+        "fits": true,
+        "input_ids": 180,
+        "minimum": 20
+      },
+      "unified": {
+        "canonical": 61,
+        "fits": true,
+        "input_ids": 188,
+        "minimum": 61
+      }
+    },
+    "draw": {
+      "lines": {
+        "canonical": 16,
+        "fits": true,
+        "input_ids": 172,
+        "minimum": 16
+      },
+      "unified": {
+        "canonical": 53,
+        "fits": true,
+        "input_ids": 180,
+        "minimum": 53
+      }
+    },
+    "fetch": {
+      "lines": {
+        "canonical": 17,
+        "fits": true,
+        "input_ids": 177,
+        "minimum": 17
+      },
+      "unified": {
+        "canonical": 54,
+        "fits": true,
+        "input_ids": 185,
+        "minimum": 54
+      }
+    },
+    "label": {
+      "lines": {
+        "canonical": 14,
+        "fits": true,
+        "input_ids": 166,
+        "minimum": 14
+      },
+      "unified": {
+        "canonical": 48,
+        "fits": true,
+        "input_ids": 174,
+        "minimum": 48
+      }
+    },
+    "move": {
+      "lines": {
+        "canonical": 12,
+        "fits": true,
+        "input_ids": 164,
+        "minimum": 12
+      },
+      "unified": {
+        "canonical": 44,
+        "fits": true,
+        "input_ids": 172,
+        "minimum": 44
+      }
+    },
+    "post": {
+      "lines": {
+        "canonical": 14,
+        "fits": true,
+        "input_ids": 171,
+        "minimum": 14
+      },
+      "unified": {
+        "canonical": 46,
+        "fits": true,
+        "input_ids": 179,
+        "minimum": 46
+      }
+    },
+    "put": {
+      "lines": {
+        "canonical": 16,
+        "fits": true,
+        "input_ids": 172,
+        "minimum": 16
+      },
+      "unified": {
+        "canonical": 53,
+        "fits": true,
+        "input_ids": 180,
+        "minimum": 53
+      }
+    },
+    "route": {
+      "lines": {
+        "canonical": 16,
+        "fits": true,
+        "input_ids": 176,
+        "minimum": 16
+      },
+      "unified": {
+        "canonical": 52,
+        "fits": true,
+        "input_ids": 184,
+        "minimum": 52
+      }
+    },
+    "write": {
+      "lines": {
+        "canonical": 16,
+        "fits": true,
+        "input_ids": 172,
+        "minimum": 16
+      },
+      "unified": {
+        "canonical": 50,
+        "fits": true,
+        "input_ids": 180,
+        "minimum": 50
+      }
+    }
+  },
+  "distinct_pieces": 127817,
+  "scope": "Exact ASCII targets, one stop included. No model predictions.",
+  "template": "645a7ac3ff1a4fa088ef2ba66a333b68e102277a6ebdea12b71bba2d090acf90",
+  "tokenizer": "acfb8b5f1aefe5b6705cb33f4bd82e0525efcd6c26658f26a15397696983262e"
+}

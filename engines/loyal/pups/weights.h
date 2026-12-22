@@ -78,9 +78,27 @@ struct Matrix {
     const int64_t *ids;
 };
 
-inline Bytes cold(Gate &g,const string &path,loyal_cold_id id,size_t bytes) {
+#ifdef PUPS_FIRST_TOUCH_LAB
+#if !defined(PUPS_LAYER_LAB) || !defined(PUPS_LAB) || defined(PUPS_LAYER_CANDIDATE)
+#error cold first-touch experiment requires a private layer link
+#endif
+// Only the verified cold reader may fill these bytes. A failed or partial
+// load throws before the buffer is returned or any matrix points into it.
+class ColdBytes {
+    std::unique_ptr<uint8_t[]> ptr;
+    size_t count;
+public:
+    explicit ColdBytes(size_t n):ptr(new uint8_t[n]),count(n) {}
+    size_t size() const { return count; }
+    uint8_t *data() const { return ptr.get(); }
+};
+#else
+using ColdBytes = Bytes;
+#endif
+
+inline ColdBytes cold(Gate &g,const string &path,loyal_cold_id id,size_t bytes) {
     g.check();
-    Bytes buf(bytes);
+    ColdBytes buf(bytes);
     require(!loyal_cold_load(path.c_str(),id,buf.data(),buf.size(),4,Gate::cancelled,&g),
             "cold input verification failed");
     g.check();
@@ -88,7 +106,8 @@ inline Bytes cold(Gate &g,const string &path,loyal_cold_id id,size_t bytes) {
 }
 
 struct Weights {
-    Bytes shared, small, head, hashes;
+    ColdBytes shared, small, head;
+    Bytes hashes;
     File inputs;
     std::unique_ptr<loyal_input_rows> rows=std::make_unique<loyal_input_rows>();
     std::map<string,Matrix> tensors;

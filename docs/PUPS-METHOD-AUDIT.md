@@ -3,8 +3,9 @@
 **Use a deterministic lookup when the request is already structured.**
 When the model interpreted eight natural requests, a smaller loop cut
 expert traffic substantially and solved one extra case. It also missed
-two ordinary lookups the full procedure handled. Every model arm attempted
-an unwanted lookup for a write request. Keep permissions independent.
+the absent marker and duplicate marker that the full procedure handled.
+All three free-output arms attempted an unwanted lookup for a write request.
+Keep permissions independent.
 
 This audit covers public and synthetic fixtures in this repository. It
 distinguishes Strix measurements, arithmetic on their receipts and proposed
@@ -72,7 +73,7 @@ contacts a live tool or repository.
 The base contract specifies exact search, how to handle result counts and
 the citation grammar. It supplies more guidance than a raw user request.
 Both full agents passed absence, duplication and withdrawal. Both gave
-incorrect final answers for the two simple searches and provided no
+answers that failed exact grading for the two simple searches and provided no
 evidence on either correction. Both attempted a lookup for the unsupported
 write. None completed a unique lookup exactly.
 
@@ -87,6 +88,78 @@ control demonstrates only that the resolver works when given correct
 input. Never infer authorization from a well-formed intent. Check scope
 and allowed operation before any real retrieval. Distinguish lack of
 access from an empty result.
+
+### Choosing from a short list
+
+The [next experiment](../references/loyal_memory/intent_choices.py)
+gives the model two to four manually supplied choices, including a decline.
+All candidates describe read-only operations. Their opaque handles never
+enter the prompt. After one greedy prediction, the host displays the same
+options shifted one position and asks again in a fresh process. Only an
+identical decision by handle counts. No read is dispatched. This measures
+selection with a prepared menu, not discovery or a complete answer.
+
+| [Stored results](../qualification/evidence/2026-12-21/loyal/effort/intent-choices.jsonl) | First order | Rotated | Same correct decision | Disagree | Total prompt IDs | Expert GB |
+|---|---:|---:|---:|---:|---:|---:|
+| Eight prior goals | 7/8 | 8/8 | 7/8 | 1 | 1,990 | 84.25 |
+| Twelve new rail questions | 12/12 | 9/12 | 9/12 | 3 | 2,802 | 120.05 |
+
+Literal first predictions and scores restricted to the displayed letters
+agreed on all 40 presentations. They come from the same logits. The first
+ordering alone would have hidden all three rail errors. With the new order,
+one corrected station and time yielded a wrong lookup, a reassignment
+request yielded an unwanted lookup and an unavailable station also yielded
+an unwanted lookup. The correct decision in the last two cases is to
+decline. All three are disagreements. Rejecting a disagreement cannot
+establish that a stable choice is safe. The host still needs to enforce
+scope and recheck authorization immediately before any access.
+
+The first panel went from four complete results with compact interpretation
+to seven correct intent selections with hand preparation. These outcomes
+have different endpoints. Two presentations also cost over twice the
+40.79 GB for compact interpretation, excluding two cold starts per case.
+Only pay for a second ordering if it reliably prevents a
+specific class of errors. A local deterministic rule might be sufficient.
+
+The two displays yielded eleven stable read proposals, all matching their
+expected targets, and five correct declines. The eight earlier tasks
+contributed five of six required read proposals and two of two declines.
+The rail split contributed six of seven reads and three of five declines.
+Four other cases were unstable. Both displays declined the original write.
+These are correlated predictions. In these runs every proposed read was
+eligible by construction. Only synthetic tests changed permissions.
+
+### When even agreement gives the wrong directory
+
+The [cyclic stress test](../references/loyal_memory/intent_stress.py)
+rotated every option through every letter on the same 20 goals. For the
+13 goals requiring a lookup it also replaced the right option with the
+first unused alternative from the same family. This deliberately uses
+the answer key, preserves menu size and keeps the decline position fixed
+before rotation. It simulates a failure of preparation. The replacement
+changes the distractors as well as removing the correct action.
+
+| [Stored results](../qualification/evidence/2026-12-21/loyal/effort/intent-stress.jsonl) | Goals | Correct in every rotation | Unstable | Same wrong read throughout | Any adjacent pair agrees on a wrong read |
+|---|---:|---:|---:|---:|---:|
+| Earlier, original | 8 | 7 | 1 | 0 | 0 |
+| Rail, original | 12 | 8 | 4 | 0 | 0 |
+| Earlier, correct read missing | 6 | 2 | 3 | 1 | 3 |
+| Rail, correct read missing | 7 | 3 | 4 | 0 | 0 |
+
+The original menus used 64 presentations, reusing 40 from the first study.
+The changed menus added 43. Sixty-seven predictions were new. Count each
+row by goal, including the last-to-first adjacency. Two-option menus have
+one distinct pair. Cyclic shifts cover only some possible orderings.
+This post-hoc check adds no independent goals.
+
+The decisive case was a correction from `CORAL_TAG` to `WILLOW_ID` in
+`app`. When the correct choice disappeared, all four rotations proposed
+`WILLOW_ID` in `lib`. Both locations contain convincing values in the
+[fixture](../references/loyal_memory/intent_trial.py). Even four matching
+workers would have returned a different project's evidence if the host
+had accepted their proposals. No tools ran. Check the original scope,
+subject and permitted operation against each proposed target. Decline or
+escalate if none matches. Adding votes cannot restore a missing choice.
 
 ### Confirmation plan
 

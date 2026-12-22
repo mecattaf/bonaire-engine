@@ -143,6 +143,72 @@ class ReceiptTest(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     verify()
 
+    def test_control_replay_and_original_scope(self):
+        manifest = (layer.DIRECTORY/'SHA256SUMS').read_text()
+        hashes = {k:v for v,k in (l.split() for l in manifest.splitlines())}
+        key=hashes['443.u32']
+        original=json.loads((layer.DIRECTORY.parent/'control443.json').read_bytes())
+        replay=json.loads((layer.DIRECTORY.parent/'baseline443.json').read_bytes())
+        self.assertEqual(original['replay_sha256'],layer.REPLAY)
+        self.assertFalse(original['console_qualified'] or replay['console_qualified'])
+        self.assertEqual(original['guarded_sha256'],self.hashes['pups-trial'])
+        self.assertEqual(original['ranks_prefix_sha256'],replay['ranks_prefix_sha256'])
+        self.assertEqual(len(replay['hits']),4096-256+1)
+        for sample in original['results']:
+            self.assertEqual(sample['hits'],layer.control_hits(sample['slots'],key))
+            self.assertEqual(sample['expert_bytes'],850688*(25913-sample['hits']))
+        for slots,hits in [(256,1483),(2048,9392),(2618,11354),(2701,11601)]:
+            self.assertEqual(layer.control_hits(slots,key),hits)
+        for slots in [255,4097,True,256.0,None]:
+            with self.assertRaises(ValueError):
+                layer.control_hits(slots,key)
+        with self.assertRaises(ValueError):
+            layer.control_hits(2048,hashes['one.u32'])
+        header,row=fixture('coding')
+        header.update(slots=2048)
+        n,count,size,reads,ids,logits=layer.CASES['443']
+        row.update(positions=n,input_reads=reads,unique_total=count,hits_total=9392,
+                   expert_bytes_total=14054216448,engram_bytes_total=size,top5=ids,logits=logits)
+        self.write('stdout.jsonl',encode([header,row]))
+        script='qualification/pups_probe/observe.py'
+        self.write('observer.sha256',check.digest(check.BASE.parent/script)+'  '+script+'\n')
+        self.write('observer.status','0\n')
+        self.write('observer.stderr','')
+        rows=probe_rows()
+        rows[1].update(monotonic_ns=101*10**9,elapsed_ns=100*10**9)
+        self.write('observer.jsonl',encode(rows))
+        begin=dict(boot_id=BOOT,stage='control-443',monotonic_ns=10**9)
+        self.write('begin.jsonl',encode([begin]))
+        self.write('end.jsonl',encode([dict(begin,monotonic_ns=101*10**9-500)]))
+        with patch.object(layer,'release',return_value=hashes), \
+                patch.object(check,'release',return_value=self.hashes):
+            def verify():
+                return layer.review('443',self.folder,self.folder,1,self.folder)
+            result=verify()
+            self.assertTrue(result['control_replay_match'])
+            self.assertFalse(result['layer_preview_match'])
+            self.assertEqual(result['binary_sha256'],self.hashes['pups-trial'])
+            for bad in [dict(header,slots=2618),dict(header,scope=layer.SCOPE)]:
+                self.write('stdout.jsonl',encode([bad,row]))
+                with self.assertRaises(ValueError):
+                    verify()
+            self.write('stdout.jsonl',encode([header,row]))
+            self.write('begin.jsonl',encode([dict(begin,stage='layer-443')]))
+            with self.assertRaises(ValueError):
+                verify()
+
+    def test_counter_window_excludes_absolute_baseline_and_outside_samples(self):
+        a,b=probe_rows()
+        rows=[dict(a,nfs_server_read_bytes=1000000)]
+        for i in range(1,6):
+            rows.append(dict(b,monotonic_ns=(1+i)*10**9,nfs_server_read_bytes=10*i))
+        # End falls during sample 3. Include sample 4 to bracket the end.
+        w=layer.window(rows,[2*10**9,4*10**9-100])
+        self.assertEqual((w['first_interval'],w['last_interval'],w['nfs_server_read_bytes']),(2,4,90))
+        self.assertEqual(w['leading_ns']+w['trial_ns']+w['trailing_ns'],w['elapsed_ns'])
+        w=layer.window(rows,[10**9,2*10**9-500])
+        self.assertEqual(w['nfs_server_read_bytes'],10)
+
     def test_model_and_storage_rejections_preserve_status(self):
         model = json.loads((check.NATIVE / 'negative.json').read_text())
         storage = json.loads((check.NATIVE.parent / 'storage/checks.json').read_text())

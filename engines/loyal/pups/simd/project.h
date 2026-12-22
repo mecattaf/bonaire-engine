@@ -3,7 +3,27 @@
 #include <cstdint>
 #include <immintrin.h>
 
+#ifdef PUPS_RECYCLE_LAB
+#include <cstring>
+#endif
+
 namespace pups_simd {
+
+#ifdef PUPS_RECYCLE_LAB
+// The recycled records can live in retired float arrays. Read their
+// scale bits as bytes, which do not need uint16_t object lifetimes.
+struct Scales {
+    const uint8_t *base;
+    Scales operator+(unsigned i) const { return {base+i*sizeof(uint16_t)}; }
+    uint16_t operator[](unsigned i) const {
+        uint16_t value;
+        std::memcpy(&value,base+i*sizeof(value),sizeof(value));
+        return value;
+    }
+};
+#else
+using Scales = const uint16_t *;
+#endif
 
 inline float reduce(__m128 v) {
     v=_mm_add_ps(v,_mm_movehl_ps(v,v));
@@ -51,7 +71,7 @@ struct TritReader {
     }
 
     template<bool gemv>
-    inline float decode(const uint8_t *trits,const uint8_t *ratio,const uint16_t *scale,
+    inline float decode(const uint8_t *trits,const uint8_t *ratio,Scales scale,
                         unsigned first,unsigned n,const float *x,float *row) const {
         __m128 s0=_mm_setzero_ps(),s1=s0,s2=s0,s3=s0;
         for (unsigned j=0;j<n;j+=256) {
@@ -124,7 +144,11 @@ inline void project(const uint8_t *base,int key,int first,int end,const float *c
     constexpr bool down=width==512;
     constexpr int rows=down?2048:1024;
     const auto *trits=base+(down?567040:0);
+#ifdef PUPS_RECYCLE_LAB
+    Scales scales{base+(down?776960:419584)};
+#else
     const auto *scales=(const uint16_t *)(base+(down?776960:419584));
+#endif
     const auto *ratio=base+(down?785152:435968);
     unsigned phase=(key%64)*(rows*width)%5;
     TritReader reader{parts,steps};

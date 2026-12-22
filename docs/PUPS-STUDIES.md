@@ -7,9 +7,9 @@ Use the [first attended session](PUPS-ADMISSION.md), [operator rehearsal](PUPS-H
 ## Read the results in this order
 
 1. **[Engine and Linux audit](PUPS-ENGINE-AUDIT.md).** Check the machine history and the current barriers to a real GPU, network or thermal result. The earlier physical 9B run is a control for a different graph.
-2. **[CPU data movement](PUPS-LAYER-PREFILL.md).** At matched 2,048 slots the long fixture requested 329.31 GB, then 10.57 GB. The counter measures application expert records. Actual disk, wire and elapsed costs need independent observation.
+2. **[CPU data movement](PUPS-LAYER-PREFILL.md).** At matched 2,048 slots the long log fixture requested 329.31 GB, then 10.57 GB. The longest C++ example requested 508.18 GB, then 8.64 GB. These measure application expert records. Actual disk, wire and elapsed costs need independent observation. The [startup experiment](PUPS-COLD-BUFFERS.md) separately tackles wasted work when memory pressure interrupts a load.
 3. **[Adaptation decisions](PUPS-DECISIONS.md).** The completed comparisons supersede the earlier proposals. Retain the single-pass frozen model. The adapter and loop experiments have mixed results. The trained readout produced an unwanted action.
-4. **[How to divide the job](PUPS-METHOD-AUDIT.md).** Prefer the shortest verifiable route. A host given a correct structured request can resolve the fixture directly. Asking a model for the intent still produced wrong decisions.
+4. **[How to divide the job](PUPS-METHOD-AUDIT.md).** Prefer the shortest verifiable route. A host given a correct structured request can resolve the fixture directly. A prepared menu helps selection but one missing option produced four matching wrong decisions.
 5. **[Seven saved reports](PUPS-RESEARCH.md).** How the proposed learned memories, storage comparisons and external reference banks relate to the actual model and hardware.
 
 ## Operating the console

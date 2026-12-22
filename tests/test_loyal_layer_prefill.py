@@ -6,11 +6,108 @@ from pathlib import Path
 import numpy as np
 from engines.loyal.pups import layer_lab as lab
 from engines.loyal.pups import layer_candidate as fixed, layer_memory as memory
+from engines.loyal.pups import group_lab, recycle_lab, layer_code, first_touch
 
 ROOT = Path(__file__).resolve().parents[1]/'qualification/evidence/2026-12-21/loyal/layer'
 
 
 class LayerEvidence(unittest.TestCase):
+    def reference(self, row):
+        path = ROOT/f"check-{row['prompt']}.json"
+        self.assertEqual(row['check_sha256'],hashlib.sha256(path.read_bytes()).hexdigest())
+        ref, = (r for r in json.loads(path.read_bytes())['results'] if r['name']=='layer')
+        for field in ('scores_sha256','raw_ranks_sha256','feedback'):
+            self.assertEqual(row[field],ref[field])
+        return ref
+
+    def test_group_passes_at_equal_capacity(self):
+        counts = json.loads((ROOT/'projection-counts.json').read_bytes())['traces']
+        for n,widths in [(443,[1,8]),(4096,[1,2,4,8]),(16320,[1,8])]:
+            doc=json.loads((ROOT/f'checked-{n}.json').read_bytes())
+            self.assertFalse(doc['console_qualified'])
+            self.assertEqual((doc['prompt'],doc['binary']),(n,group_lab.BINARY))
+            ref=self.reference(doc)
+            replay,=(r for r in counts if r['prompt']==n)
+            self.assertEqual(len(set(r['expert_bytes'] for r in doc['results'])),1)
+            for width,row in zip(widths,doc['results'],strict=True):
+                plan=replay['groups'][str(width)]
+                self.assertEqual(row['group'],width)
+                self.assertEqual(row['slots'],1920 if n==16320 else 2048)
+                self.assertEqual(row['group_bytes'],(12*width+8)*lab.MIB)
+                self.assertLessEqual(row['slots']*lab.SLOT+row['group_bytes']+
+                                     ref['extra_bytes']+3440*lab.MIB,lab.AVAILABLE)
+                self.assertEqual(row['prefill_fills'],ref['cold_floor'])
+                self.assertEqual(row['batches'],plan['decode_passes'])
+                self.assertEqual(row['expert_bytes'],(row['prefill_fills']+row['decode_fills'])*lab.SLOT)
+
+    def test_reuse_dead_chunks(self):
+        doc=json.loads((ROOT/'recycled.json').read_bytes())
+        self.assertFalse(doc['console_qualified'])
+        self.assertEqual(doc['binary'],recycle_lab.BINARY)
+        for n,row in zip([443,2048,4096,16320],doc['results'],strict=True):
+            ref=self.reference(row)
+            self.assertEqual(row['prompt'],n)
+            self.assertEqual(row['slots'],ref['slots'])
+            self.assertEqual(row['decode_slots'],recycle_lab.capacity(n,ref['slots']))
+            self.assertEqual(row['retired_chunks'],ref['chunks'])
+            for name in ('expert_bytes','decode_fills'):
+                self.assertEqual(row['old_'+name],ref[name])
+            self.assertEqual(row['prefill_fills'],ref['cold_floor'])
+            self.assertEqual(row['expert_bytes'],(row['prefill_fills']+row['decode_fills'])*lab.SLOT)
+        for n,want in [(25,512),(26,513),(51,513),(52,514),(65,514),(16384,1024)]:
+            self.assertEqual(recycle_lab.capacity(n,512),want)
+        self.assertEqual(recycle_lab.capacity(16384,4090),4096)
+        with self.assertRaises(ValueError):
+            recycle_lab.capacity(16385,512)
+
+    def test_cold_faults(self):
+        h,*rows=map(json.loads,(ROOT/'first-touch.jsonl').read_text().splitlines())
+        self.assertFalse(h['console_qualified'])
+        self.assertEqual(h['source_sha256'],lab.sha(Path(first_touch.__file__)))
+        self.assertEqual(set(h['binaries']),{'zero','deferred'})
+        self.assertEqual(len(rows),12)
+        for arm in h['binaries']:
+            cases=[r for r in rows if r['arm']==arm]
+            self.assertEqual([r['fault'] for r in cases],['pressure','short','corrupt','','',''])
+            for r in cases:
+                self.assertEqual(r['exit'],{'pressure':40,'short':3,'corrupt':3,'':0}[r['fault']])
+                self.assertEqual(r['prediction'],not r['fault'])
+        for n,size in [(1,4),(443,2)]:
+            cases=[r for r in rows if r['prediction'] and r['prompt']==n]
+            self.assertEqual(len(cases),size)
+            for key in ('scores_sha256','ranks_sha256'):
+                self.assertEqual(len({r[key] for r in cases}),1)
+
+    def test_repository_prompts(self):
+        doc=json.loads((ROOT/'code.json').read_bytes())
+        self.assertFalse(doc['console_qualified'])
+        self.assertEqual(doc['source_revision'],layer_code.REV)
+        self.assertEqual((doc['stock'],doc['layer'],doc['slots']),(lab.BINARY,lab.LAYER,2048))
+        for case,n in zip(doc['cases'],[3306,8810,15916],strict=True):
+            self.assertEqual(case['prompt'],n)
+            self.assertTrue(case['correct'] and case['stopped'])
+            a,b=case['results']
+            for key in ('rank_sha256','scores_sha256','cold_floor','engram_bytes','chunk_distinct'):
+                self.assertEqual(a[key],b[key])
+            self.assertEqual(b['prefill_fills'],b['cold_floor'])
+            self.assertGreater(a['prefill_fills'],b['prefill_fills'])
+            for r in [a,b]:
+                self.assertEqual(r['expert_bytes'],lab.SLOT*(r['prefill_fills']+r['decode_fills']))
+
+    def test_loader_pairs(self):
+        h,*pairs=map(json.loads,(ROOT/'first-touch-pairs.jsonl').read_text().splitlines())
+        self.assertEqual(h['reference_sha256'],lab.sha(ROOT/'first-touch.jsonl'))
+        self.assertFalse(h['console_qualified'])
+        self.assertEqual(len(pairs),12)
+        for i,pair in enumerate(pairs):
+            names=['zero','deferred']
+            self.assertEqual([r['arm'] for r in pair],names[::-1] if i%2 else names)
+            for r in pair:
+                self.assertEqual((r['prompt'],r['exit'],r['fault'],r['prediction']),(1,0,'',True))
+                self.assertGreater(r['load_ms'],0)
+            for key in ('scores_sha256','ranks_sha256'):
+                self.assertEqual(pair[0][key],pair[1][key])
+
     def test_matched_caps_and_floors(self):
         _,*windows = map(json.loads,(ROOT.parent/'effort/window.jsonl').read_text().splitlines())
         projections = json.loads((ROOT/'projection-counts.json').read_text())

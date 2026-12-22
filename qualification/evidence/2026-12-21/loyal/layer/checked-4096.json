@@ -1,0 +1,72 @@
+{
+  "scope": "Strix lab, synthetic availability. One trial per width, shared CPU.",
+  "console_qualified": false,
+  "binary": "d3484041b73e14c7b82d489d39d1e1533a013f2bf3ca4e3de4351b12d53d6d3a",
+  "prompt": 4096,
+  "feedback": 50,
+  "scores_sha256": "fb8abe2445affca6177ef8dcc57c5a1a7009afe1a7e65909bb89d8c3f14b06a7",
+  "raw_ranks_sha256": "5892c402fd36b7970c9b27ba9f10bf4bf2ff184cc5fac0f0bcb2c3d4ea727216",
+  "check_sha256": "0907352e5faa1c116142439fe2e767854dfa6784093876ef948630770e55463d",
+  "results": [
+    {
+      "group": 1,
+      "group_bytes": 20971520,
+      "batches": 225649,
+      "split_records": 0,
+      "slots": 2048,
+      "trial_sha256": "b576fc2c3cbb25358e326e5cc2ddb15b6fed0f8b1728cf27b4eafd681c6bb707",
+      "prefill_ms": 307624.89,
+      "mlp_ms": 184228.983,
+      "exposed_ms": 6842.181,
+      "peak_kib": 4570868,
+      "expert_bytes": 10295876864,
+      "prefill_fills": 9041,
+      "decode_fills": 3062
+    },
+    {
+      "group": 2,
+      "group_bytes": 33554432,
+      "batches": 142029,
+      "split_records": 1616,
+      "slots": 2048,
+      "trial_sha256": "38e1e468fcf469447f3256fed9105602ea0ffd7eff99cb75bc0f005bcf1a37fa",
+      "prefill_ms": 397683.967,
+      "mlp_ms": 234155.086,
+      "exposed_ms": 10119.37,
+      "peak_kib": 4576072,
+      "expert_bytes": 10295876864,
+      "prefill_fills": 9041,
+      "decode_fills": 3062
+    },
+    {
+      "group": 4,
+      "group_bytes": 58720256,
+      "batches": 89221,
+      "split_records": 4283,
+      "slots": 2048,
+      "trial_sha256": "e9adbd0fe07aafad5102c10b0b2e84914c9e347ad96bc68afa3b2263de5bc373",
+      "prefill_ms": 253790.594,
+      "mlp_ms": 135504.125,
+      "exposed_ms": 5718.015,
+      "peak_kib": 4587964,
+      "expert_bytes": 10295876864,
+      "prefill_fills": 9041,
+      "decode_fills": 3062
+    },
+    {
+      "group": 8,
+      "group_bytes": 109051904,
+      "batches": 57811,
+      "split_records": 5680,
+      "slots": 2048,
+      "trial_sha256": "7775e19b82a14e72683a4ad8a05ce1c691c2a5ceaa6ac275eaa9f2ee376542ab",
+      "prefill_ms": 313249.319,
+      "mlp_ms": 162419.552,
+      "exposed_ms": 6456.718,
+      "peak_kib": 4611064,
+      "expert_bytes": 10295876864,
+      "prefill_fills": 9041,
+      "decode_fills": 3062
+    }
+  ]
+}

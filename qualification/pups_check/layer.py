@@ -15,6 +15,7 @@ else:
 SCOPE = 'attended layer prefill, unqualified'
 DIRECTORY = check.NATIVE.parent / 'layer/drop'
 MANIFEST = '3361b2612bc96aa9f89983bd73dd28c94d2937b5a60e13a7e5be4c74db070a45'
+REPLAY = 'dc3ae6d4769dc95f80dc88cc91553090d856ff1b38da4e0af47ff9d1a35195a3'
 CASES = {**check.PREDICTIONS,
          '443': (443,25913,19378176,174,[248058,760,40,9764,2380],
                  [22.44838,14.653084,14.432283,14.320923,14.073421])}
@@ -32,7 +33,33 @@ def release(folder):
     return hashes
 
 
-def review(stage, folder, trials, intervals):
+def control_hits(slots, prompt):
+    data = check.read(DIRECTORY.parent/'baseline443.json')
+    check.require(hashlib.sha256(data).hexdigest()==REPLAY, 'wrong control replay')
+    replay = json.loads(data)
+    check.require(replay['input_sha256']==prompt and check.counter(slots)
+                  and 256<=slots<=4096, 'control input or slots')
+    return replay['hits'][slots-256]
+
+
+def window(rows, bounds):
+    # Each counter read occurs somewhere within its collection interval.
+    # Enclose the operation with complete non-overlapping collections.
+    left = max(i for i,r in enumerate(rows) if r['monotonic_ns']<=bounds[0])
+    right = next(i for i,r in enumerate(rows) if r['monotonic_ns']-r['collection_ns']>=bounds[1])
+    active = rows[left+1:right+1]  # baseline is absolute, subsequent samples are deltas
+    fields = ('nfs_server_read_bytes nfs_read_ops nfs_read_extra_transmissions '
+              'nfs_read_queue_ms nfs_read_rtt_ms nfs_read_execute_ms '
+              'rx_bytes rx_dropped pgmajfault irq_count').split()
+    return dict(first_interval=left+1,last_interval=right,nfs_rsize=rows[left]['nfs_rsize'],
+                minimum_sampled_available_kib=min(r['mem_available_kib'] for r in rows[left:right+1]),
+                trial_ns=bounds[1]-bounds[0],leading_ns=bounds[0]-rows[left]['monotonic_ns'],
+                trailing_ns=rows[right]['monotonic_ns']-bounds[1],
+                elapsed_ns=rows[right]['monotonic_ns']-rows[left]['monotonic_ns'],
+                **{k:sum(r[k] for r in active) for k in fields})
+
+
+def review(stage, folder, trials, intervals, control_trials=None):
     check.status(folder,'status')
     check.require(not check.read(folder/'stderr'),'trial diagnostics')
     boot = check.read(folder/'boot_id',37).decode('ascii')
@@ -40,12 +67,25 @@ def review(stage, folder, trials, intervals):
     check.require(stage in CASES,'unknown input')
     hashes = release(trials)
     head,row = check.records(folder/'stdout.jsonl',2)
-    check.compare_prediction(head,row,CASES[stage],SCOPE,512,18224 if stage=='443' else 0)
+    if control_trials is None:
+        check.compare_prediction(head,row,CASES[stage],SCOPE,512,18224 if stage=='443' else 0)
+        name = 'layer-'+stage
+        binary = hashes['pups-layer-trial']
+    else:
+        check.require(stage=='443','control requires 443')
+        binary = check.release(control_trials)['pups-trial']
+        hits = control_hits(head.get('slots'),hashes['443.u32'])
+        check.compare_prediction(head,row,CASES[stage],'attended, unqualified',256,hits)
+        name = 'control-443'
     min_ns = round(1e6*(head['load_ms']+row['step_ms']))-1000
-    bounds = check.timing(folder,'layer-'+stage,boot[:-1],True,min_ns)
-    observed = check.observer(folder,boot[:-1],None,intervals,bounds)
-    return dict(stage='layer-'+stage,layer_preview_match=True,observer=observed,
-                binary_sha256=hashes['pups-layer-trial'],input_sha256=hashes[stage+'.u32'],
+    bounds = check.timing(folder,name,boot[:-1],True,min_ns)
+    rows = []
+    observed = check.observer(folder,boot[:-1],None,intervals,bounds,samples=rows)
+    return dict(stage=name,layer_preview_match=control_trials is None,observer=observed,
+                control_replay_match=control_trials is not None,system_window=window(rows,bounds),
+                slots=head['slots'],load_ms=head['load_ms'],step_ms=row['step_ms'],
+                peak_kib=row['peak_kib'],expert_bytes=row['expert_bytes_total'],
+                binary_sha256=binary,input_sha256=hashes[stage+'.u32'],
                 console_qualified=False,admission_checked=False,inference_supported=False)
 
 
@@ -54,10 +94,11 @@ def main(args):
     p.add_argument('stage',choices=list(CASES))
     p.add_argument('receipt',type=Path)
     p.add_argument('--trials',type=Path,required=True)
+    p.add_argument('--control-trials',type=Path,help='only for the original binary on 443.u32')
     p.add_argument('--intervals',type=int,required=True)
     opt = p.parse_args(args)
     try:
-        result = review(opt.stage,opt.receipt,opt.trials,opt.intervals)
+        result = review(opt.stage,opt.receipt,opt.trials,opt.intervals,opt.control_trials)
     except (ValueError,RecursionError,OSError) as exc:
         print(f'Stop. {exc}',file=sys.stderr)
         return exc.status if isinstance(exc,check.FailedStatus) else 1

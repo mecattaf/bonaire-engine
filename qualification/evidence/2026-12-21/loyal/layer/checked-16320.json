@@ -1,0 +1,42 @@
+{
+  "scope": "Strix lab, synthetic availability. One trial per width, shared CPU.",
+  "console_qualified": false,
+  "binary": "d3484041b73e14c7b82d489d39d1e1533a013f2bf3ca4e3de4351b12d53d6d3a",
+  "prompt": 16320,
+  "feedback": 50,
+  "scores_sha256": "b59c4780f82a6d5cc9762d87baaa62906aba0639b82667a7375687c547644423",
+  "raw_ranks_sha256": "218605233a4c633ea1aa0ef9aac2874575faa2b3d85be920eb7bb6c6c69dee96",
+  "check_sha256": "82580bc022108c48ea7c4f0d09e72966eca9bae7e6edab359b1cfc5b391e4596",
+  "results": [
+    {
+      "group": 1,
+      "group_bytes": 20971520,
+      "batches": 846404,
+      "split_records": 0,
+      "slots": 1920,
+      "trial_sha256": "25ac4310166d2b5ab8894c2baa0f0a7d16aaed049718944d23ed27f4305cef84",
+      "prefill_ms": 1516605.404,
+      "mlp_ms": 884412.518,
+      "exposed_ms": 7491.861,
+      "peak_kib": 4864636,
+      "expert_bytes": 10700804352,
+      "prefill_fills": 9343,
+      "decode_fills": 3236
+    },
+    {
+      "group": 8,
+      "group_bytes": 109051904,
+      "batches": 218575,
+      "split_records": 23961,
+      "slots": 1920,
+      "trial_sha256": "364f0581bc2e370fbfeba355820966233e388cafc2254d576d229c2e33134256",
+      "prefill_ms": 1179948.133,
+      "mlp_ms": 572952.425,
+      "exposed_ms": 6142.922,
+      "peak_kib": 4904368,
+      "expert_bytes": 10700804352,
+      "prefill_fills": 9343,
+      "decode_fills": 3236
+    }
+  ]
+}

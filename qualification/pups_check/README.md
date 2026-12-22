@@ -193,3 +193,67 @@ to continue.
 successes plus [archived model](../evidence/2026-12-21/loyal/native/negative.json)
 and [storage rejections](../evidence/2026-12-21/loyal/storage/checks.json).
 No passing PS4 output has been claimed.
+
+## The separate seven-chunk comparison
+
+Read the [layer study](../../docs/PUPS-LAYER-PREFILL.md) before considering
+the second drop. Keep the two [original](https://github.com/mecattaf/bonaire-engine/releases/tag/pups-linux-jaguar-preview-20261221)
+and [layer](https://github.com/mecattaf/bonaire-engine/releases/tag/pups-layer-linux-jaguar-preview-20261222)
+extractions distinct. The first includes a `trials` directory. The second
+has its own manifest alongside `pups-layer-trial`. Neither includes model
+weights. Verify the signed source, both archive hashes and each extracted
+manifest. Separately verify `MODEL.sha256` against the prepared model root
+on trusted storage before measurement. Record any cache warming it causes.
+The input digests for `one` and `coding` agree across releases.
+
+Use the original checker for the first four stages. Each subsequent
+measurement needs a separate review, new directory, verified governor and
+observer, both stamps and **one prediction**. A failed gate ends the test.
+The table specifies how to label existing evidence. No command in this
+section starts a workload.
+
+| Stamps use STAGE | Recorded executable | Input | Offline checker |
+|---|---|---|---|
+| `one` or `coding` | December 21 `pups-trial` | Original | `check.py` with coverage required |
+| `layer-one` or `layer-coding` | December 22 `pups-layer-trial` | Candidate | `layer.py one` or `layer.py coding` |
+| `layer-443` | December 22 `pups-layer-trial` | Candidate `443.u32` | `layer.py 443` |
+| `control-443` | December 21 `pups-trial` | Same candidate `443.u32` | `layer.py 443` plus `--control-trials` |
+
+The last row is a proposed additional comparison after separate review.
+The early one-chunk fixtures cannot demonstrate scheduling gains.
+Use `CANDIDATE` for the separate directory containing `pups-layer-trial`
+and `TRIALS` for the original directory containing `pups-trial`. In the
+example choose one saved stage. Use that stage's original RESULT and
+INTERVALS. Do not mix folders. Both forms of `layer.py` enforce coverage
+unconditionally.
+
+```sh
+# For layer-443 only
+python3 -B qualification/pups_check/layer.py 443 "${RESULT:?}" \
+  --trials "${CANDIDATE:?}" --intervals "${INTERVALS:?}"
+```
+
+```sh
+# For control-443 only
+python3 -B qualification/pups_check/layer.py 443 "${RESULT:?}" \
+  --trials "${CANDIDATE:?}" --control-trials "${TRIALS:?}" --intervals "${INTERVALS:?}"
+```
+
+The candidate must have 18,224 hits in 25,913 grouped requests. The ordinary
+count depends on the startup slot count. The [replay](../evidence/2026-12-21/loyal/layer/baseline443.json)
+covers 256 through 4,096 slots. Four [native cross-checks](../evidence/2026-12-21/loyal/layer/control443.json)
+validate sampled capacities only. The replay uses floating point, so investigate
+any mismatch. A matching first prediction does not establish a completed call.
+Never execute the output. A successful control reports `control_replay_match`
+and keeps `layer_preview_match` false.
+
+`system_window` reports system activity in complete sampling intervals
+that enclose the trial. It excludes the cumulative baseline, ends at the
+first collection that began at or after the end stamp, and reports the
+time outside the trial on both sides. A collection itself takes time.
+All traffic on the observed root contributes. Server read bytes, RX bytes,
+expert requests, process RSS and sampled system MemAvailable are different
+quantities. Preserve unrelated traffic, cache conditions, start temperatures
+and time since boot with each result. A comparison is confounded if only
+one arm got a warm cache or the available memory differed. Never clear
+system caches or restart an interrupted test to produce a cleaner result.

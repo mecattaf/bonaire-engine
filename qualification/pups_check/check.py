@@ -179,7 +179,7 @@ def timing(folder, stage, boot, required, min_ns):
     return bounds
 
 
-def observer(folder, boot, rsize, intervals, bounds=None):
+def observer(folder, boot, rsize, intervals, bounds=None, *, samples=None):
     if not any(folder.glob('observer.*')) and intervals is None and bounds is None:
         return 'absent'
     status(folder, 'observer.status')
@@ -218,6 +218,8 @@ def observer(folder, boot, rsize, intervals, bounds=None):
             require(not (row['nfs_read_errors'] or row['nfs_read_timeouts']), 'review NFS faults')
             require(row['collection_ns'] <= row['elapsed_ns'], 'overlapping observer samples')
         previous = row['monotonic_ns']
+        if samples is not None:
+            samples.append(row)
     if bounds is not None:
         # The baseline must have finished, and the final sample must only
         # start after the entire trial. A collection spans multiple proc reads.

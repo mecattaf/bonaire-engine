@@ -1,0 +1,36 @@
+{
+  "scope": "Strix lab. December 21 source, synthetic inputs for admission. One prediction.",
+  "console_qualified": false,
+  "revision": "b7eb3d61520e1156c50cd2c50033b9183ab4aafb",
+  "guarded_sha256": "eacad130e46f28e077ae967d5c47572d286a58c62ef98e66cb329cd6cb25651c",
+  "private_sha256": "43f2e275743214973eb294919350b79a6f10256cb8390d03384f1fa64afeeee7",
+  "replay_sha256": "dc3ae6d4769dc95f80dc88cc91553090d856ff1b38da4e0af47ff9d1a35195a3",
+  "ranks_prefix_sha256": "c526ed752b903654ec3d5341db7de61fec611fd632b2992155576f36ccf812b4",
+  "printed_top5_match": true,
+  "results": [
+    {
+      "slots": 256,
+      "original_trial_sha256": "da61737e42e1226335ef156cd7dc867f845657716f10059f9814dbc8492a3a3f",
+      "hits": 1483,
+      "expert_bytes": 20782307840
+    },
+    {
+      "slots": 2048,
+      "original_trial_sha256": "5453c120cd88c0b10bdac2646291233483278a1a7294aaced86a8024a1e43f8e",
+      "hits": 9392,
+      "expert_bytes": 14054216448
+    },
+    {
+      "slots": 2618,
+      "original_trial_sha256": "fefcd7d016ec68450efb35de091ff347993a48fa1c9dc4c537412e29ca966fe7",
+      "hits": 11354,
+      "expert_bytes": 12385166592
+    },
+    {
+      "slots": 2701,
+      "original_trial_sha256": "8c894ebc21ca956f5baa4b62ab981302e72270ad668385e69a229dc17598afdd",
+      "hits": 11601,
+      "expert_bytes": 12175046656
+    }
+  ]
+}

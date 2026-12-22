@@ -1,0 +1,125 @@
+{
+  "scope": "Strix lab. One question at three lengths on repository code. No dispatch.",
+  "console_qualified": false,
+  "stock": "95cb0faa68bde7f7fa69838b88e3c3e467d76502ea7977d329421b4ec5b0b596",
+  "layer": "2f27c4ae7d368a96d506e7162e759b1e14831abf8e2f561292d918f047e74d3d",
+  "source_revision": "6a6960e5dcb1b793ef0c052a0dc171349ddf695c",
+  "slots": 2048,
+  "output_cap": 16,
+  "cases": [
+    {
+      "files": 1,
+      "prompt": 3306,
+      "prompt_sha256": "4af684a5b3275ecb8bae1cfa22a0de85886c3ea32aa1f135a600887ab9d9bfae",
+      "output": 4,
+      "stopped": true,
+      "correct": true,
+      "results": [
+        {
+          "name": "pups",
+          "rank_sha256": "ef9bd2b3395276d98ac11c923a3fb4730b7dcfd4b224f230493e71d72698b754",
+          "raw_rank_sha256": "86b76ea3f4e71d3bcb695c6907d7ee43c7021547840e8cf5044f19bcf3ab42e9",
+          "trial_sha256": "373b2099219af36a7f9c9007ad5cd1f0a0e4933c2bfdf62e1d08c25d7449d399",
+          "peak_kib": 4517004,
+          "scores_sha256": "2665cdd244633b33c27cfcfd7a455a0762962a484109a6601faf8b124cf5c141",
+          "expert_bytes": 101527911424,
+          "engram_bytes": 155009024,
+          "chunk_distinct": 205631,
+          "cold_floor": 9370,
+          "prefill_fills": 119061,
+          "decode_fills": 287
+        },
+        {
+          "name": "layer",
+          "rank_sha256": "ef9bd2b3395276d98ac11c923a3fb4730b7dcfd4b224f230493e71d72698b754",
+          "raw_rank_sha256": "5f136deb69440ca77724e16ad9c65715b2cb2dbfca11f3c5ce8f3c72ddcaa4b2",
+          "trial_sha256": "3788920a31f44f97a6cc3a0b1f54767466f514d87b0049bd460add4fa87a4d05",
+          "peak_kib": 4540956,
+          "scores_sha256": "2665cdd244633b33c27cfcfd7a455a0762962a484109a6601faf8b124cf5c141",
+          "expert_bytes": 8232958464,
+          "engram_bytes": 155009024,
+          "chunk_distinct": 205631,
+          "cold_floor": 9370,
+          "prefill_fills": 9370,
+          "decode_fills": 308
+        }
+      ]
+    },
+    {
+      "files": 3,
+      "prompt": 8810,
+      "prompt_sha256": "2853ba7ab06e9069fe865603b5b1db278a33a543b34ac3a92898398cc4cb689a",
+      "output": 4,
+      "stopped": true,
+      "correct": true,
+      "results": [
+        {
+          "name": "pups",
+          "rank_sha256": "e3baa45ce7c393b7b5875e5ea53c7280ef4307d630027c81183b689714550f9b",
+          "raw_rank_sha256": "f4b7b512779864cadfe82503b06422bd7b8076cd4d5a73e589cdf54ba05b5c3d",
+          "trial_sha256": "98a55d5e4985c54bd52c8d56d1567522644ca296615087f6440845513ddab7f0",
+          "peak_kib": 4517540,
+          "scores_sha256": "cff3f4014caac3f40fa8f1d0b4b45e5a3306a0f0f29f218839d5d6f58660563e",
+          "expert_bytes": 271440929792,
+          "engram_bytes": 385929216,
+          "chunk_distinct": 553253,
+          "cold_floor": 9765,
+          "prefill_fills": 318798,
+          "decode_fills": 286
+        },
+        {
+          "name": "layer",
+          "rank_sha256": "e3baa45ce7c393b7b5875e5ea53c7280ef4307d630027c81183b689714550f9b",
+          "raw_rank_sha256": "fae35a96bfa118760d8aa78d84d32e3ddd6bd3362aed482d2a63a6982c281f13",
+          "trial_sha256": "f1dd03b298464352fdd81dfd98a389d522674a75ec35414e1c830f24c47a5941",
+          "peak_kib": 4729792,
+          "scores_sha256": "cff3f4014caac3f40fa8f1d0b4b45e5a3306a0f0f29f218839d5d6f58660563e",
+          "expert_bytes": 8557070592,
+          "engram_bytes": 385929216,
+          "chunk_distinct": 553253,
+          "cold_floor": 9765,
+          "prefill_fills": 9765,
+          "decode_fills": 294
+        }
+      ]
+    },
+    {
+      "files": 5,
+      "prompt": 15916,
+      "prompt_sha256": "77d466a5df3c8567af93e0f1b708489ca603f62ba0bad5fc64fcec0030216f0d",
+      "output": 4,
+      "stopped": true,
+      "correct": true,
+      "results": [
+        {
+          "name": "pups",
+          "rank_sha256": "f0c899779f451eb19ed6620cef4f9055259a37b79e80062efc72bcdcdaef34fc",
+          "raw_rank_sha256": "010977c73c3a7e4a3c3256eb70d079553204236a3ce0380ddde4632cd18514a2",
+          "trial_sha256": "3baf6efa9b9f1f07a6fd9b7a9111a2e93f487154a0aa6366c09b384a607f6f01",
+          "peak_kib": 4517760,
+          "scores_sha256": "ed2cb43b43f8ee65034be26e1397f42ad0da78e2bffe7aa2d940fa090abed177",
+          "expert_bytes": 508183146752,
+          "engram_bytes": 690315264,
+          "chunk_distinct": 1024846,
+          "cold_floor": 9871,
+          "prefill_fills": 597094,
+          "decode_fills": 285
+        },
+        {
+          "name": "layer",
+          "rank_sha256": "f0c899779f451eb19ed6620cef4f9055259a37b79e80062efc72bcdcdaef34fc",
+          "raw_rank_sha256": "c14aaf5c031fd545f21d684f9f808f33a151550acb885fed1a8e9dfc0fa205ab",
+          "trial_sha256": "0f34c4b5ab9c5a5e91db5c0bcae5d592c4227330885c840a83ad108f8323dca1",
+          "peak_kib": 4963784,
+          "scores_sha256": "ed2cb43b43f8ee65034be26e1397f42ad0da78e2bffe7aa2d940fa090abed177",
+          "expert_bytes": 8642139392,
+          "engram_bytes": 690315264,
+          "chunk_distinct": 1024846,
+          "cold_floor": 9871,
+          "prefill_fills": 9871,
+          "decode_fills": 288
+        }
+      ]
+    }
+  ]
+}

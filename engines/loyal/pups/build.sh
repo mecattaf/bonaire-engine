@@ -73,4 +73,15 @@ if [[ ${PUPS_BUILD_LAYER:-0} == 1 ]]; then
         python3 "$src/tools/check_jaguar.py" test-recycle --objdump "$OBJDUMP" --out test-recycle-audit.json
         sha256sum test-recycle
     fi
+    if [[ ${PUPS_BUILD_FIRST_TOUCH:-0} == 1 ]]; then
+        "$CC" "${flags[@]}" -DPUPS_FIRST_TOUCH_TEST -std=gnu11 -c "$dir/test_first_touch.c" -o first-touch.o
+        for arm in zero deferred; do
+            opt=()
+            if [[ $arm == deferred ]]; then opt=(-DPUPS_FIRST_TOUCH_LAB); fi
+            "$CXX" "${link[@]}" -DPUPS_LAB -DPUPS_LAYER_LAB "${opt[@]}" first-touch.o \
+                -Wl,--wrap=bnr_telemetry_read,--wrap=bnr_lease_read,--wrap=pread -o "test-$arm"
+            python3 "$src/tools/check_jaguar.py" "test-$arm" --objdump "$OBJDUMP" --out "$arm-audit.json"
+            sha256sum "test-$arm"
+        done
+    fi
 fi

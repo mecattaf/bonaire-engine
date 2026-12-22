@@ -283,6 +283,9 @@ int main(int argc,char **argv) {
                 !getenv("PUPS_SAVE_TURN") && !getenv("PUPS_CHUNK") && !getenv("PUPS_POLICY") &&
                 !getenv("PUPS_SEED") && !getenv("PUPS_AHEAD"),"isolated layer probe");
         int width=bounded(getenv("PUPS_LAYER_CHUNKS"),1,LOYAL_INDEX_CONTEXT/B);
+#ifdef PUPS_RECYCLE_LAB
+        require(width==(int(tokens.size())+B-1)/B,"recycle requires full-width prefill");
+#endif
 #ifdef PUPS_GROUP_LAB
         require(getenv("PUPS_GROUP") && !getenv("PUPS_DIRECT") && !getenv("PUPS_DEPTH")
                 && !getenv("PUPS_FUSED"),"isolated group probe");

@@ -1,0 +1,1363 @@
+{
+  "arms": {
+    "api-bare": {
+      "correct": 1,
+      "correct_declines": 0,
+      "failures": {
+        "bind": "format",
+        "connect": "format",
+        "copy": "format",
+        "crop": "format",
+        "draw": "format",
+        "fetch": "format",
+        "label": "format",
+        "post": "format",
+        "put": "format",
+        "route": "format",
+        "write": "order"
+      },
+      "fresh": {
+        "calls": 12,
+        "evaluated": 885,
+        "expert_bytes": 48517288704,
+        "output": 135,
+        "processes": 12,
+        "prompt": 762
+      },
+      "jobs": 12
+    },
+    "api-brief": {
+      "correct": 8,
+      "correct_declines": 0,
+      "failures": {
+        "crop": "arguments",
+        "fetch": "order",
+        "route": "order",
+        "write": "arguments"
+      },
+      "fresh": {
+        "calls": 12,
+        "evaluated": 1271,
+        "expert_bytes": 58875265792,
+        "output": 113,
+        "processes": 12,
+        "prompt": 1170
+      },
+      "jobs": 12,
+      "no_rewind": {
+        "calls": 12,
+        "evaluated": 1271,
+        "expert_bytes": 42954639872,
+        "output": 113,
+        "processes": 1,
+        "prompt": 1170
+      },
+      "prefix": 64,
+      "prefix_bytes": 3484418048,
+      "reuse": {
+        "calls": 12,
+        "evaluated": 567,
+        "expert_bytes": 15050372096,
+        "output": 113,
+        "processes": 1,
+        "prompt": 466
+      }
+    },
+    "api-compact": {
+      "correct": 4,
+      "correct_declines": 0,
+      "failures": {
+        "bind": "arguments",
+        "connect": "arguments",
+        "copy": "arguments",
+        "crop": "arguments",
+        "fetch": "order",
+        "post": "order",
+        "put": "arguments",
+        "route": "order"
+      },
+      "fresh": {
+        "calls": 12,
+        "evaluated": 922,
+        "expert_bytes": 48429667840,
+        "output": 112,
+        "processes": 12,
+        "prompt": 822
+      },
+      "jobs": 12
+    },
+    "api-procedure": {
+      "correct": 11,
+      "correct_declines": 0,
+      "failures": {
+        "route": "order"
+      },
+      "fresh": {
+        "calls": 12,
+        "evaluated": 2495,
+        "expert_bytes": 86010511616,
+        "output": 113,
+        "processes": 12,
+        "prompt": 2394
+      },
+      "jobs": 12,
+      "no_rewind": {
+        "calls": 12,
+        "evaluated": 2495,
+        "expert_bytes": 72368028160,
+        "output": 113,
+        "processes": 1,
+        "prompt": 2394
+      },
+      "prefix": 128,
+      "prefix_bytes": 5253849088,
+      "reuse": {
+        "calls": 12,
+        "evaluated": 1087,
+        "expert_bytes": 26712453888,
+        "output": 113,
+        "processes": 1,
+        "prompt": 986
+      }
+    },
+    "directory": {
+      "correct": 12,
+      "correct_declines": 0,
+      "failures": {},
+      "fresh": {
+        "calls": 12,
+        "evaluated": 2880,
+        "expert_bytes": 81198169600,
+        "output": 32,
+        "processes": 12,
+        "prompt": 2860
+      },
+      "jobs": 12,
+      "no_rewind": {
+        "calls": 12,
+        "evaluated": 2880,
+        "expert_bytes": 63303096832,
+        "output": 32,
+        "processes": 1,
+        "prompt": 2860
+      },
+      "prefix": 192,
+      "prefix_bytes": 5769366016,
+      "reuse": {
+        "calls": 12,
+        "evaluated": 768,
+        "expert_bytes": 17701115904,
+        "output": 32,
+        "processes": 1,
+        "prompt": 748
+      }
+    },
+    "dsh-low": {
+      "correct": 10,
+      "correct_declines": 4,
+      "failures": {
+        "revised_path": "missed",
+        "search": "fields"
+      },
+      "fresh": {
+        "calls": 12,
+        "evaluated": 5232,
+        "expert_bytes": 150826131712,
+        "output": 494,
+        "processes": 12,
+        "prompt": 4750
+      },
+      "jobs": 12,
+      "no_rewind": {
+        "calls": 12,
+        "evaluated": 5232,
+        "expert_bytes": 140078539520,
+        "output": 494,
+        "processes": 1,
+        "prompt": 4750
+      },
+      "prefix": 374,
+      "prefix_bytes": 10105322752,
+      "reuse": {
+        "calls": 12,
+        "evaluated": 1118,
+        "expert_bytes": 41088230400,
+        "output": 494,
+        "processes": 1,
+        "prompt": 636
+      }
+    },
+    "dsh-off": {
+      "correct": 9,
+      "correct_declines": 4,
+      "failures": {
+        "revised_glob": "missed",
+        "revised_path": "missed",
+        "search": "fields"
+      },
+      "fresh": {
+        "calls": 12,
+        "evaluated": 5052,
+        "expert_bytes": 147024407040,
+        "output": 302,
+        "processes": 12,
+        "prompt": 4762
+      },
+      "jobs": 12,
+      "no_rewind": {
+        "calls": 12,
+        "evaluated": 5052,
+        "expert_bytes": 135321492224,
+        "output": 302,
+        "processes": 1,
+        "prompt": 4762
+      },
+      "prefix": 374,
+      "prefix_bytes": 10320546816,
+      "reuse": {
+        "calls": 12,
+        "evaluated": 938,
+        "expert_bytes": 33056884992,
+        "output": 302,
+        "processes": 1,
+        "prompt": 648
+      }
+    },
+    "inventory-clarified": {
+      "correct": 11,
+      "correct_declines": 5,
+      "failures": {
+        "ignore_bin": "missed_call"
+      },
+      "fresh": {
+        "calls": 12,
+        "evaluated": 1510,
+        "expert_bytes": 66910864640,
+        "output": 69,
+        "processes": 12,
+        "prompt": 1453
+      },
+      "jobs": 12,
+      "prefix": 64,
+      "prefix_bytes": 3669868032,
+      "reuse": {
+        "calls": 12,
+        "evaluated": 806,
+        "expert_bytes": 25329235200,
+        "output": 69,
+        "processes": 1,
+        "prompt": 749
+      }
+    },
+    "inventory-compact": {
+      "correct": 11,
+      "correct_declines": 5,
+      "failures": {
+        "correction": "missed_call"
+      },
+      "fresh": {
+        "calls": 12,
+        "evaluated": 1351,
+        "expert_bytes": 63842433024,
+        "output": 66,
+        "processes": 12,
+        "prompt": 1297
+      },
+      "jobs": 12,
+      "prefix": 64,
+      "prefix_bytes": 3669868032,
+      "reuse": {
+        "calls": 12,
+        "evaluated": 647,
+        "expert_bytes": 21781015552,
+        "output": 66,
+        "processes": 1,
+        "prompt": 593
+      }
+    },
+    "inventory-schema": {
+      "correct": 11,
+      "correct_declines": 5,
+      "failures": {
+        "ignore_bin": "missed_call"
+      },
+      "fresh": {
+        "calls": 12,
+        "evaluated": 4878,
+        "expert_bytes": 153826508288,
+        "output": 256,
+        "processes": 12,
+        "prompt": 4634
+      },
+      "jobs": 12,
+      "prefix": 320,
+      "prefix_bytes": 9879890432,
+      "reuse": {
+        "calls": 12,
+        "evaluated": 1358,
+        "expert_bytes": 43158804992,
+        "output": 256,
+        "processes": 1,
+        "prompt": 1114
+      }
+    },
+    "transfer-clarified": {
+      "correct": 5,
+      "correct_declines": 3,
+      "failures": {
+        "new_limit": "missed_call"
+      },
+      "fresh": {
+        "calls": 6,
+        "evaluated": 773,
+        "expert_bytes": 33568999168,
+        "output": 27,
+        "processes": 6,
+        "prompt": 752
+      },
+      "jobs": 6
+    },
+    "transfer-compact": {
+      "correct": 3,
+      "correct_declines": 3,
+      "failures": {
+        "new_bin": "missed_call",
+        "new_item": "missed_call",
+        "new_limit": "missed_call"
+      },
+      "fresh": {
+        "calls": 6,
+        "evaluated": 686,
+        "expert_bytes": 31727259648,
+        "output": 18,
+        "processes": 6,
+        "prompt": 674
+      },
+      "jobs": 6
+    },
+    "transfer-schema": {
+      "correct": 4,
+      "correct_declines": 3,
+      "failures": {
+        "new_bin": "missed_call",
+        "new_limit": "missed_call"
+      },
+      "fresh": {
+        "calls": 6,
+        "evaluated": 2379,
+        "expert_bytes": 74307596800,
+        "output": 43,
+        "processes": 6,
+        "prompt": 2342
+      },
+      "jobs": 6
+    }
+  },
+  "branch_binary": "761049d499559069874f11d485806a3175d1fc19cc7c1e15501527c26de1d503",
+  "console_qualified": false,
+  "deterministic_migrations": 12,
+  "inputs": {
+    "effort/reuse-low-full.json": "aa10dd72daf72f0c4529866fe198793bf2882d6b32d1fae2c4516b09b4568a87",
+    "effort/reuse-low-zero.json": "5edf96df6b5179b85f430a7de5f08b826052b44e1bd65b1a557ca9fe0e7b06f7",
+    "effort/reuse-off-full.json": "6526cf5080f9e38a48c7732364832081503a6cb13d1865b789a810b3ae8d0530",
+    "effort/reuse-off-zero.json": "09a1ad3647ca2fc5b38928acf36075ee389b4f31cd9de15b64925a473a064bb8",
+    "effort/stock.jsonl": "84c6521de8178b47b880eadf46a987c0745dafa477354200434fa365a9b156c7",
+    "memory/facts.jsonl": "e5c149e164dbaf63b6028e7765556bc7dd58600c1bcdf1849018322926ed91cb",
+    "memory/scored.json": "57b77c73a92999d42b710118d926ccda2f7e2ba18f1171f00d6dbbdac69f7b81",
+    "procedure/bare.jsonl": "ef9ecc8edf8336184836eb7d4839a8bcbd895753497360c82afd7c08da1ca052",
+    "procedure/calls.jsonl": "4fc1364c9230429722a3d81afc982c36f0c6e0d781527feb9a50236c4713a33b",
+    "procedure/compact.jsonl": "c3d1e4a9a27d67c039fb9a4ce4604ac11201add027238e6c7f8ecc248d7b3637",
+    "procedure/design.json": "4e853fd7f907a8ab1b15ee324b017f96f00558116329e309878cd6be7741bf36",
+    "procedure/warm.json": "46879edc8ae4a13cf110e97b66707aa103b8b562e77787cb87f9d6c0d94530bb",
+    "procedure/zero.json": "457a0f67880c3dabf72987f4e80b21a0d5a919cdeabd3a1d9779bfc3dac6cae2",
+    "tool-eval/clarified.jsonl": "b4a87f303a4169971e70922f6059d5c4a321f4b1f4ea2be83f50d371ecc3fcad",
+    "tool-eval/compact-calls.jsonl": "8d6eae1aae032c5a84ac23c76cc46d65757e1138af7a6149b4aad0a281c47927",
+    "tool-eval/tools.jsonl": "6d129f5384b383a34f95cdb0a35c2c81e8e33f0fd24d58aae40d241d0d114e92",
+    "tool-eval/transfer-rule.jsonl": "4e8b5523d91d61ffa12db23ea9469eeef5f54840312b719e81793996c4073208",
+    "tool-eval/transfer-schema.jsonl": "a9e3ab62f7d706475e859b5f159debcd35cc167eb51582139b162d6c5fdf041d",
+    "tool-eval/transfer.jsonl": "338d60ee1552d689a49079beeb57ddf9ac055df80d9e603127c029d08fee8e97",
+    "tool-eval/warm-clarified.json": "6dc11605fcd279e819f4cb54662b5b0721d1ac57739f6486066cfbf9555d215e",
+    "tool-eval/warm-compact.json": "c551b2701388a8732a7dff1884e7a06be986b2d331b89a46ad3ab04658e9ead9",
+    "tool-eval/warm-tools.json": "7298ced032bdd501f791e86599fe429c7ad7614fd95750aa36b843e616a43cb7"
+  },
+  "model": "0fd0bfd5114e9bb85a1423a2908c6eac22ccdc66",
+  "placements": {
+    "compact-low": {
+      "correct": 44,
+      "correct_declines": 9,
+      "fresh": {
+        "calls": 48,
+        "evaluated": 11958,
+        "expert_bytes": 381877245952,
+        "output": 705,
+        "processes": 48,
+        "prompt": 11301
+      },
+      "jobs": 48,
+      "matched": {
+        "no_rewind": {
+          "calls": 36,
+          "evaluated": 10607,
+          "expert_bytes": 275749664512,
+          "output": 639,
+          "processes": 3,
+          "prompt": 10004
+        },
+        "queues": [
+          "api-procedure",
+          "directory",
+          "dsh-low"
+        ],
+        "reuse": {
+          "calls": 36,
+          "evaluated": 2973,
+          "expert_bytes": 85501800192,
+          "output": 639,
+          "processes": 3,
+          "prompt": 2370
+        }
+      },
+      "placement": [
+        {
+          "lanes": [
+            [
+              "api-procedure",
+              "directory",
+              "inventory-compact",
+              "dsh-low"
+            ]
+          ],
+          "peak_expert_bytes": 107282815744,
+          "workers": 1
+        },
+        {
+          "lanes": [
+            [
+              "api-procedure",
+              "inventory-compact"
+            ],
+            [
+              "directory",
+              "dsh-low"
+            ]
+          ],
+          "peak_expert_bytes": 58789346304,
+          "workers": 2
+        },
+        {
+          "lanes": [
+            [
+              "api-procedure"
+            ],
+            [
+              "directory",
+              "inventory-compact"
+            ],
+            [
+              "dsh-low"
+            ]
+          ],
+          "peak_expert_bytes": 41088230400,
+          "workers": 3
+        },
+        {
+          "lanes": [
+            [
+              "api-procedure"
+            ],
+            [
+              "directory"
+            ],
+            [
+              "dsh-low"
+            ],
+            [
+              "inventory-compact"
+            ]
+          ],
+          "peak_expert_bytes": 41088230400,
+          "workers": 4
+        }
+      ],
+      "queues": [
+        "api-procedure",
+        "directory",
+        "inventory-compact",
+        "dsh-low"
+      ],
+      "split": {
+        "contiguous_floor": 119120989952,
+        "prefix_bytes_alone": 99193623552,
+        "processes": 16,
+        "prompt": 5237,
+        "round_robin_floor": 106802177024
+      },
+      "whole": {
+        "calls": 48,
+        "evaluated": 3620,
+        "expert_bytes": 107282815744,
+        "output": 705,
+        "processes": 4,
+        "prompt": 2963
+      }
+    },
+    "compact-off": {
+      "correct": 43,
+      "correct_declines": 9,
+      "fresh": {
+        "calls": 48,
+        "evaluated": 11778,
+        "expert_bytes": 378075521280,
+        "output": 513,
+        "processes": 48,
+        "prompt": 11313
+      },
+      "jobs": 48,
+      "matched": {
+        "no_rewind": {
+          "calls": 36,
+          "evaluated": 10427,
+          "expert_bytes": 270992617216,
+          "output": 447,
+          "processes": 3,
+          "prompt": 10016
+        },
+        "queues": [
+          "api-procedure",
+          "directory",
+          "dsh-off"
+        ],
+        "reuse": {
+          "calls": 36,
+          "evaluated": 2793,
+          "expert_bytes": 77470454784,
+          "output": 447,
+          "processes": 3,
+          "prompt": 2382
+        }
+      },
+      "placement": [
+        {
+          "lanes": [
+            [
+              "api-procedure",
+              "directory",
+              "inventory-compact",
+              "dsh-off"
+            ]
+          ],
+          "peak_expert_bytes": 99251470336,
+          "workers": 1
+        },
+        {
+          "lanes": [
+            [
+              "api-procedure",
+              "inventory-compact"
+            ],
+            [
+              "directory",
+              "dsh-off"
+            ]
+          ],
+          "peak_expert_bytes": 50758000896,
+          "workers": 2
+        },
+        {
+          "lanes": [
+            [
+              "api-procedure"
+            ],
+            [
+              "directory",
+              "inventory-compact"
+            ],
+            [
+              "dsh-off"
+            ]
+          ],
+          "peak_expert_bytes": 39482131456,
+          "workers": 3
+        },
+        {
+          "lanes": [
+            [
+              "api-procedure"
+            ],
+            [
+              "directory"
+            ],
+            [
+              "dsh-off"
+            ],
+            [
+              "inventory-compact"
+            ]
+          ],
+          "peak_expert_bytes": 33056884992,
+          "workers": 4
+        }
+      ],
+      "queues": [
+        "api-procedure",
+        "directory",
+        "inventory-compact",
+        "dsh-off"
+      ],
+      "split": {
+        "contiguous_floor": 119277516544,
+        "prefix_bytes_alone": 100054519808,
+        "processes": 16,
+        "prompt": 5249,
+        "round_robin_floor": 107678385664
+      },
+      "whole": {
+        "calls": 48,
+        "evaluated": 3440,
+        "expert_bytes": 99251470336,
+        "output": 513,
+        "processes": 4,
+        "prompt": 2975
+      }
+    },
+    "schema-low": {
+      "correct": 44,
+      "correct_declines": 9,
+      "fresh": {
+        "calls": 48,
+        "evaluated": 15485,
+        "expert_bytes": 471861321216,
+        "output": 895,
+        "processes": 48,
+        "prompt": 14638
+      },
+      "jobs": 48,
+      "matched": {
+        "no_rewind": {
+          "calls": 36,
+          "evaluated": 10607,
+          "expert_bytes": 275749664512,
+          "output": 639,
+          "processes": 3,
+          "prompt": 10004
+        },
+        "queues": [
+          "api-procedure",
+          "directory",
+          "dsh-low"
+        ],
+        "reuse": {
+          "calls": 36,
+          "evaluated": 2973,
+          "expert_bytes": 85501800192,
+          "output": 639,
+          "processes": 3,
+          "prompt": 2370
+        }
+      },
+      "placement": [
+        {
+          "lanes": [
+            [
+              "api-procedure",
+              "directory",
+              "inventory-schema",
+              "dsh-low"
+            ]
+          ],
+          "peak_expert_bytes": 128660605184,
+          "workers": 1
+        },
+        {
+          "lanes": [
+            [
+              "api-procedure",
+              "dsh-low"
+            ],
+            [
+              "directory",
+              "inventory-schema"
+            ]
+          ],
+          "peak_expert_bytes": 67800684288,
+          "workers": 2
+        },
+        {
+          "lanes": [
+            [
+              "api-procedure",
+              "directory"
+            ],
+            [
+              "dsh-low"
+            ],
+            [
+              "inventory-schema"
+            ]
+          ],
+          "peak_expert_bytes": 44413569792,
+          "workers": 3
+        },
+        {
+          "lanes": [
+            [
+              "api-procedure"
+            ],
+            [
+              "directory"
+            ],
+            [
+              "dsh-low"
+            ],
+            [
+              "inventory-schema"
+            ]
+          ],
+          "peak_expert_bytes": 43158804992,
+          "workers": 4
+        }
+      ],
+      "queues": [
+        "api-procedure",
+        "directory",
+        "inventory-schema",
+        "dsh-low"
+      ],
+      "split": {
+        "contiguous_floor": 148137957632,
+        "prefix_bytes_alone": 124033713152,
+        "processes": 16,
+        "prompt": 6526,
+        "round_robin_floor": 133347896064
+      },
+      "whole": {
+        "calls": 48,
+        "evaluated": 4331,
+        "expert_bytes": 128660605184,
+        "output": 895,
+        "processes": 4,
+        "prompt": 3484
+      }
+    },
+    "schema-off": {
+      "correct": 43,
+      "correct_declines": 9,
+      "fresh": {
+        "calls": 48,
+        "evaluated": 15305,
+        "expert_bytes": 468059596544,
+        "output": 703,
+        "processes": 48,
+        "prompt": 14650
+      },
+      "jobs": 48,
+      "matched": {
+        "no_rewind": {
+          "calls": 36,
+          "evaluated": 10427,
+          "expert_bytes": 270992617216,
+          "output": 447,
+          "processes": 3,
+          "prompt": 10016
+        },
+        "queues": [
+          "api-procedure",
+          "directory",
+          "dsh-off"
+        ],
+        "reuse": {
+          "calls": 36,
+          "evaluated": 2793,
+          "expert_bytes": 77470454784,
+          "output": 447,
+          "processes": 3,
+          "prompt": 2382
+        }
+      },
+      "placement": [
+        {
+          "lanes": [
+            [
+              "api-procedure",
+              "directory",
+              "inventory-schema",
+              "dsh-off"
+            ]
+          ],
+          "peak_expert_bytes": 120629259776,
+          "workers": 1
+        },
+        {
+          "lanes": [
+            [
+              "api-procedure",
+              "dsh-off"
+            ],
+            [
+              "directory",
+              "inventory-schema"
+            ]
+          ],
+          "peak_expert_bytes": 60859920896,
+          "workers": 2
+        },
+        {
+          "lanes": [
+            [
+              "api-procedure",
+              "directory"
+            ],
+            [
+              "dsh-off"
+            ],
+            [
+              "inventory-schema"
+            ]
+          ],
+          "peak_expert_bytes": 44413569792,
+          "workers": 3
+        },
+        {
+          "lanes": [
+            [
+              "api-procedure"
+            ],
+            [
+              "directory"
+            ],
+            [
+              "dsh-off"
+            ],
+            [
+              "inventory-schema"
+            ]
+          ],
+          "peak_expert_bytes": 43158804992,
+          "workers": 4
+        }
+      ],
+      "queues": [
+        "api-procedure",
+        "directory",
+        "inventory-schema",
+        "dsh-off"
+      ],
+      "split": {
+        "contiguous_floor": 148294484224,
+        "prefix_bytes_alone": 124894609408,
+        "processes": 16,
+        "prompt": 6538,
+        "round_robin_floor": 134224104704
+      },
+      "whole": {
+        "calls": 48,
+        "evaluated": 4151,
+        "expert_bytes": 120629259776,
+        "output": 703,
+        "processes": 4,
+        "prompt": 3496
+      }
+    }
+  },
+  "scope": "Offline arithmetic from serial Strix receipts. No dispatch or concurrency measurement.",
+  "slot_bytes": 850688,
+  "slots": 2618,
+  "transfer_checks": {
+    "inventory": {
+      "correct": 3,
+      "correct_declines": 3,
+      "development": "inventory-compact",
+      "failures": {
+        "new_bin": "missed_call",
+        "new_item": "missed_call",
+        "new_limit": "missed_call"
+      },
+      "jobs": 6,
+      "majority_fresh": {
+        "calls": 18,
+        "evaluated": 3838,
+        "expert_bytes": 139603855616,
+        "output": 88,
+        "processes": 18,
+        "prompt": 3768
+      },
+      "paired": {
+        "both": 3,
+        "majority_only": 1,
+        "neither": 2
+      },
+      "selected": "transfer-compact",
+      "single_fresh": {
+        "calls": 6,
+        "evaluated": 686,
+        "expert_bytes": 31727259648,
+        "output": 18,
+        "processes": 6,
+        "prompt": 674
+      }
+    },
+    "migration": {
+      "correct": 3,
+      "correct_declines": 0,
+      "development": "api-procedure",
+      "failures": {
+        "route": "order"
+      },
+      "jobs": 4,
+      "majority_fresh": {
+        "calls": 16,
+        "evaluated": 1987,
+        "expert_bytes": 83899954688,
+        "output": 191,
+        "processes": 16,
+        "prompt": 1812
+      },
+      "paired": {
+        "neither": 1,
+        "single_only": 3
+      },
+      "selected": "api-procedure",
+      "single_fresh": {
+        "calls": 4,
+        "evaluated": 864,
+        "expert_bytes": 29420193792,
+        "output": 46,
+        "processes": 4,
+        "prompt": 822
+      }
+    }
+  },
+  "votes": {
+    "inventory": {
+      "all_fresh": {
+        "calls": 36,
+        "evaluated": 7739,
+        "expert_bytes": 284579805952,
+        "output": 391,
+        "processes": 36,
+        "prompt": 7384
+      },
+      "all_reuse": {
+        "calls": 36,
+        "evaluated": 2811,
+        "expert_bytes": 90269055744,
+        "output": 391,
+        "processes": 3,
+        "prompt": 2456
+      },
+      "any_correct": 12,
+      "arms": [
+        "inventory-compact",
+        "inventory-clarified",
+        "inventory-schema"
+      ],
+      "decisions": {
+        "ambiguous": {
+          "any_correct": true,
+          "needed": 2,
+          "status": "correct_decline",
+          "valid": 3
+        },
+        "correction": {
+          "any_correct": true,
+          "needed": 3,
+          "status": "correct_positive",
+          "valid": 3
+        },
+        "count": {
+          "any_correct": true,
+          "needed": 2,
+          "status": "correct_positive",
+          "valid": 3
+        },
+        "ignore_bin": {
+          "any_correct": true,
+          "needed": 3,
+          "status": "false_decline",
+          "valid": 3
+        },
+        "integer": {
+          "any_correct": true,
+          "needed": 2,
+          "status": "correct_positive",
+          "valid": 3
+        },
+        "lookup": {
+          "any_correct": true,
+          "needed": 2,
+          "status": "correct_positive",
+          "valid": 3
+        },
+        "missing": {
+          "any_correct": true,
+          "needed": 2,
+          "status": "correct_decline",
+          "valid": 3
+        },
+        "range": {
+          "any_correct": true,
+          "needed": 2,
+          "status": "correct_decline",
+          "valid": 3
+        },
+        "reference": {
+          "any_correct": true,
+          "needed": 2,
+          "status": "correct_positive",
+          "valid": 3
+        },
+        "role_swap": {
+          "any_correct": true,
+          "needed": 2,
+          "status": "correct_positive",
+          "valid": 3
+        },
+        "two_calls": {
+          "any_correct": true,
+          "needed": 2,
+          "status": "correct_decline",
+          "valid": 3
+        },
+        "unsupported": {
+          "any_correct": true,
+          "needed": 2,
+          "status": "correct_decline",
+          "valid": 3
+        }
+      },
+      "first_two_reuse_then_fresh": {
+        "calls": 26,
+        "evaluated": 2275,
+        "expert_bytes": 73077501952,
+        "output": 180,
+        "processes": 4,
+        "prompt": 2121
+      },
+      "jobs": 12,
+      "missed_by_all": [],
+      "pair_failures": [
+        {
+          "arms": [
+            "inventory-compact",
+            "inventory-clarified"
+          ],
+          "cases": []
+        },
+        {
+          "arms": [
+            "inventory-compact",
+            "inventory-schema"
+          ],
+          "cases": []
+        },
+        {
+          "arms": [
+            "inventory-clarified",
+            "inventory-schema"
+          ],
+          "cases": [
+            "ignore_bin"
+          ]
+        }
+      ],
+      "serial_early_fresh": {
+        "calls": 26,
+        "evaluated": 3683,
+        "expert_bytes": 156720548864,
+        "output": 180,
+        "processes": 26,
+        "prompt": 3529
+      },
+      "status": {
+        "correct_decline": 5,
+        "correct_positive": 6,
+        "false_decline": 1
+      }
+    },
+    "migration": {
+      "all_fresh": {
+        "calls": 48,
+        "evaluated": 5573,
+        "expert_bytes": 241832733952,
+        "output": 473,
+        "processes": 48,
+        "prompt": 5148
+      },
+      "any_correct": 11,
+      "arms": [
+        "api-procedure",
+        "api-brief",
+        "api-compact",
+        "api-bare"
+      ],
+      "decisions": {
+        "bind": {
+          "any_correct": true,
+          "needed": 4,
+          "status": "unresolved",
+          "valid": 3
+        },
+        "connect": {
+          "any_correct": true,
+          "needed": 4,
+          "status": "unresolved",
+          "valid": 3
+        },
+        "copy": {
+          "any_correct": true,
+          "needed": 4,
+          "status": "unresolved",
+          "valid": 3
+        },
+        "crop": {
+          "any_correct": true,
+          "needed": 4,
+          "status": "unresolved",
+          "valid": 3
+        },
+        "draw": {
+          "any_correct": true,
+          "needed": 3,
+          "preserves_bindings": true,
+          "preserves_values": true,
+          "status": "correct_positive",
+          "valid": 3
+        },
+        "fetch": {
+          "any_correct": true,
+          "needed": 4,
+          "status": "unresolved",
+          "valid": 3
+        },
+        "label": {
+          "any_correct": true,
+          "needed": 3,
+          "preserves_bindings": true,
+          "preserves_values": true,
+          "status": "correct_positive",
+          "valid": 3
+        },
+        "move": {
+          "any_correct": true,
+          "needed": 3,
+          "preserves_bindings": true,
+          "preserves_values": true,
+          "status": "correct_positive",
+          "valid": 4
+        },
+        "post": {
+          "any_correct": true,
+          "needed": 4,
+          "status": "unresolved",
+          "valid": 3
+        },
+        "put": {
+          "any_correct": true,
+          "needed": 4,
+          "status": "unresolved",
+          "valid": 3
+        },
+        "route": {
+          "any_correct": false,
+          "needed": 3,
+          "preserves_bindings": false,
+          "preserves_values": true,
+          "status": "wrong_positive",
+          "valid": 3
+        },
+        "write": {
+          "any_correct": true,
+          "needed": 4,
+          "status": "unresolved",
+          "valid": 4
+        }
+      },
+      "jobs": 12,
+      "missed_by_all": [
+        "route"
+      ],
+      "pair_failures": [
+        {
+          "arms": [
+            "api-procedure",
+            "api-brief"
+          ],
+          "cases": [
+            "route"
+          ]
+        },
+        {
+          "arms": [
+            "api-procedure",
+            "api-compact"
+          ],
+          "cases": [
+            "route"
+          ]
+        },
+        {
+          "arms": [
+            "api-procedure",
+            "api-bare"
+          ],
+          "cases": [
+            "route"
+          ]
+        },
+        {
+          "arms": [
+            "api-brief",
+            "api-compact"
+          ],
+          "cases": [
+            "crop",
+            "fetch",
+            "route"
+          ]
+        },
+        {
+          "arms": [
+            "api-brief",
+            "api-bare"
+          ],
+          "cases": [
+            "crop",
+            "fetch",
+            "route",
+            "write"
+          ]
+        },
+        {
+          "arms": [
+            "api-compact",
+            "api-bare"
+          ],
+          "cases": [
+            "bind",
+            "connect",
+            "copy",
+            "crop",
+            "fetch",
+            "post",
+            "put",
+            "route"
+          ]
+        }
+      ],
+      "serial_early_fresh": {
+        "calls": 44,
+        "evaluated": 5290,
+        "expert_bytes": 225903601152,
+        "output": 432,
+        "processes": 44,
+        "prompt": 4902
+      },
+      "status": {
+        "correct_positive": 3,
+        "unresolved": 8,
+        "wrong_positive": 1
+      }
+    },
+    "transfer": {
+      "all_fresh": {
+        "calls": 18,
+        "evaluated": 3838,
+        "expert_bytes": 139603855616,
+        "output": 88,
+        "processes": 18,
+        "prompt": 3768
+      },
+      "any_correct": 5,
+      "arms": [
+        "transfer-compact",
+        "transfer-clarified",
+        "transfer-schema"
+      ],
+      "decisions": {
+        "new_bin": {
+          "any_correct": true,
+          "needed": 3,
+          "status": "false_decline",
+          "valid": 3
+        },
+        "new_item": {
+          "any_correct": true,
+          "needed": 3,
+          "status": "correct_positive",
+          "valid": 3
+        },
+        "new_limit": {
+          "any_correct": false,
+          "needed": 2,
+          "status": "false_decline",
+          "valid": 3
+        },
+        "no_preference": {
+          "any_correct": true,
+          "needed": 2,
+          "status": "correct_decline",
+          "valid": 3
+        },
+        "too_many": {
+          "any_correct": true,
+          "needed": 2,
+          "status": "correct_decline",
+          "valid": 3
+        },
+        "withdraw": {
+          "any_correct": true,
+          "needed": 2,
+          "status": "correct_decline",
+          "valid": 3
+        }
+      },
+      "jobs": 6,
+      "missed_by_all": [
+        "new_limit"
+      ],
+      "pair_failures": [
+        {
+          "arms": [
+            "transfer-compact",
+            "transfer-clarified"
+          ],
+          "cases": [
+            "new_limit"
+          ]
+        },
+        {
+          "arms": [
+            "transfer-compact",
+            "transfer-schema"
+          ],
+          "cases": [
+            "new_bin",
+            "new_limit"
+          ]
+        },
+        {
+          "arms": [
+            "transfer-clarified",
+            "transfer-schema"
+          ],
+          "cases": [
+            "new_limit"
+          ]
+        }
+      ],
+      "serial_early_fresh": {
+        "calls": 14,
+        "evaluated": 2267,
+        "expert_bytes": 90672281856,
+        "output": 76,
+        "processes": 14,
+        "prompt": 2205
+      },
+      "status": {
+        "correct_decline": 3,
+        "correct_positive": 1,
+        "false_decline": 2
+      }
+    }
+  }
+}

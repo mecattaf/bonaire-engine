@@ -161,3 +161,28 @@ Seven steps took 397.33 ms each on average first and 103.35 ms on repeat. Bank t
 The repeated seven steps spent 50.06 ms total in host routing, 36.86 ms in preflight, 8.10 ms selecting outputs and 585.47 ms in boundary submission and retirement. That last number includes roughly 509.41 ms in GPU intervals and 17.54 ms in 574 reads of the local lease. Do not add these nested numbers together. The 1,950 permanent GPU entries served 2,015 of 2,240 requests, and all 225 remaining selections required local host copies. There was no reuse of prior text, KV or recurrent state. This favorable case says little about an unfamiliar continuation.
 
 The program still operates from an NFS root. A repeat with zero new server read payload during feedback does not demonstrate autonomous operation. The console verified its GPU work locally. The Linux filesystem, expert bank and Engram files were hosted on the NAS. See [the disk map](PUPS-SATA.md).
+
+## December 22 follow-up build v12
+
+The GPU runner now queues one exact input while the current position executes.
+During a known prompt the input includes the next embedding and the Engram
+rows for that position. During generation the identity becomes available
+only after sampling. A host worker can then overlap the read with planning.
+It cannot know the next 40 routed expert selections. Unconsumed work is
+drained on reset or shutdown. Counters and token history advance on acceptance.
+A mismatched token, position or digest fails the sequence.
+
+The emitter reuses validated argument bytes for the executor's own cost
+estimator. A mid-call drain can invoke policy callbacks, so the emitter
+resolves arguments again and rejects changed bindings there. Generic cost
+profiles retain the original path.
+
+The receipt checker reports prefetch service time and exposed input wait
+separately. Work can overlap the previous position. Wait is already part
+of input time. Neither time should be added to wall time.
+
+Strix passed the static Jaguar build, both 37-test CTest runs, the real-data
+mock sequence test and digest/short-read rejection, 13 GPU checker tests,
+three batch tests and seven replay tests. No physical GPU execution was
+measured with v12. The previous console numbers above belong to v11.
+These changes do not make a network-mounted filesystem local.

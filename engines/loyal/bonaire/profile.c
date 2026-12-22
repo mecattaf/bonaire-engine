@@ -68,18 +68,25 @@ static uint64_t now_ns(void) {
 /* Probe only known graph emissions with the actual compiled ABI, mappings
  * and weights. The session must use exactly the same addresses and scalars.
  * A position-independent dispatch may share its measurement across tokens. */
-static int lookup(struct loyal_profile *p, const bne_call *c, struct sample **result,
-                  unsigned char key[32], bnr_error *e) {
+static int lookup_args(struct loyal_profile *p, const bne_call *c, struct sample **result,
+                       unsigned char key[32], const bne_executor *x,
+                       const unsigned char *args, size_t bytes, bnr_error *e) {
     if (!p || !c || c->position >= p->positions || p->device != p->arena->executor.device ||
         p->arena->resources[0] != loyal_bindings_code(p->bindings))
         return fail(e, BNR_UNSUPPORTED, "unknown device, position or code");
     int rc = loyal_bindings_validate(p->bindings, c, e);
     if (rc) return rc;
-    unsigned char args[BNE_MAX_KERNARG_BYTES];
-    size_t bytes;
-    rc = bne_call_pack(c, bne_resolve_buffer, &p->arena->executor.table, args, sizeof(args),
-                       &bytes, e);
-    if (rc) return rc;
+    unsigned char local[BNE_MAX_KERNARG_BYTES];
+    if (x) {
+        if (x != &p->arena->executor || !args || bytes > sizeof(local) ||
+            bytes != c->kernel->device.kernarg_size)
+            return fail(e, BNR_GATE_FAILED, "packed dispatch belongs to a different executor or ABI");
+    } else {
+        rc = bne_call_pack(c, bne_resolve_buffer, &p->arena->executor.table, local, sizeof(local),
+                           &bytes, e);
+        if (rc) return rc;
+        args = local;
+    }
     /* Calibration always requests the key and never consults this cache.
      * The position and layer have already passed the binding checks. The
      * call at layer -1 begins each preflight and execution walk. */
@@ -134,14 +141,24 @@ static int lookup(struct loyal_profile *p, const bne_call *c, struct sample **re
     return fail(e, BNR_UNSUPPORTED, "dispatch table exhausted");
 }
 
-static int estimate(void *ctx, const bne_call *c, uint64_t *ns, bnr_error *e) {
+static int lookup(struct loyal_profile *p, const bne_call *c, struct sample **result,
+                  unsigned char key[32], bnr_error *e) {
+    return lookup_args(p, c, result, key, NULL, NULL, 0, e);
+}
+
+static int estimate_packed(void *ctx, const bne_executor *x, const bne_call *c,
+                           const unsigned char *args, size_t bytes, uint64_t *ns, bnr_error *e) {
     struct sample *s;
-    int rc = lookup(ctx, c, &s, NULL, e);
+    int rc = lookup_args(ctx, c, &s, NULL, x, args, bytes, e);
     if (rc) return rc;
     if (!ns || !s->bound || s->bound > CAP_NS - QUEUE_NS)
         return fail(e, BNR_UNSUPPORTED, "unmeasured dispatch");
     *ns = s->bound;
     return 0;
+}
+
+static int estimate(void *ctx, const bne_call *c, uint64_t *ns, bnr_error *e) {
+    return estimate_packed(ctx, NULL, c, NULL, 0, ns, e);
 }
 
 /* Same cap and EOP protocol as diag/probes.c, one dispatch per fence.
@@ -331,6 +348,8 @@ int loyal_profile_calibrate(struct loyal_profile **out, struct loyal_arena *a,
     /* Optional host-only acceleration. Allocation failure retains full
      * per-call digest validation without consuming any extra GPU space. */
     p->memo = calloc(MEMO_CALLS, sizeof(*p->memo));
+    static const struct bne_packed_estimator fast = {estimate, estimate_packed};
+    a->executor.packed_estimator = &fast;
     *out = p;
     return 0;
 }

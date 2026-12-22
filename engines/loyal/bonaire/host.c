@@ -6,11 +6,32 @@
 #include "layout.h"
 #include <fcntl.h>
 #include <math.h>
+#include <pthread.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
+#include <time.h>
 #include <unistd.h>
+
+struct input_job {
+    unsigned position;
+    uint32_t token;
+    struct loyal_history history;
+    uint8_t row[2080], packet[LOYAL_PACKET_BYTES];
+    uint64_t page_bytes, input_reads, ns;
+    int status;
+};
+
+struct lookahead {
+    pthread_t thread;
+    pthread_mutex_t lock;
+    pthread_cond_t changed;
+    bool busy, quit; /* protected by lock */
+    bool started, pending, has_next; /* owner only */
+    uint32_t next;
+    struct input_job job;
+};
 
 struct loyal_host {
     struct loyal_storage *pages,*bank;
@@ -21,12 +42,89 @@ struct loyal_host {
     struct loyal_input init;
     uint8_t hashes[248320*32];
     struct loyal_input_rows rows;
+    struct lookahead ahead;
+    uint64_t page_bytes, input_reads, prefetch_ns, wait_ns;
     int inputs,layer,poison,active,selected;
     bool trace;
     unsigned position;
     int (*stop)(void *);
     void *ctx;
 };
+
+static uint64_t input_clock(void) {
+    struct timespec t;
+    if (clock_gettime(CLOCK_MONOTONIC, &t)) return 0;
+    return (uint64_t)t.tv_sec * 1000000000 + t.tv_nsec;
+}
+
+/* Exactly one thread owns the page handle and row cache during a job.
+ * Even history and counters stay private until begin accepts this key. */
+static int prepare_input(struct loyal_host *h, struct input_job *j) {
+    uint64_t pages = loyal_storage_stats(h->pages)->logical_bytes, reads = h->rows.reads;
+    if (h->stop(h->ctx) || loyal_input_row(&h->rows, h->inputs, h->hashes, j->token, j->row) ||
+        loyal_records(h->pages, &j->history, &j->token, 1, j->packet) || h->stop(h->ctx))
+        return -1;
+    j->page_bytes = loyal_storage_stats(h->pages)->logical_bytes - pages;
+    j->input_reads = h->rows.reads - reads;
+    return 0;
+}
+
+static void *input_worker(void *arg) {
+    struct loyal_host *h = arg;
+    struct lookahead *a = &h->ahead;
+    pthread_mutex_lock(&a->lock);
+    for (;;) {
+        while (!a->busy && !a->quit) pthread_cond_wait(&a->changed, &a->lock);
+        if (a->quit) break;
+        pthread_mutex_unlock(&a->lock);
+        uint64_t start = input_clock();
+        a->job.status = prepare_input(h, &a->job);
+        uint64_t end = input_clock();
+        if (!start || end < start) a->job.status = -1;
+        a->job.ns = end - start;
+        pthread_mutex_lock(&a->lock);
+        a->busy = false;
+        pthread_cond_signal(&a->changed);
+    }
+    pthread_mutex_unlock(&a->lock);
+    return NULL;
+}
+
+static int start_input(struct loyal_host *h) {
+    struct lookahead *a = &h->ahead;
+    if (pthread_mutex_init(&a->lock, NULL)) return -1;
+    if (pthread_cond_init(&a->changed, NULL)) {
+        pthread_mutex_destroy(&a->lock);
+        return -1;
+    }
+    if (pthread_create(&a->thread, NULL, input_worker, h)) {
+        pthread_cond_destroy(&a->changed);
+        pthread_mutex_destroy(&a->lock);
+        return -1;
+    }
+    a->started = true;
+    return 0;
+}
+
+static void queue_input(struct loyal_host *h, unsigned pos, uint32_t token) {
+    struct lookahead *a = &h->ahead;
+    pthread_mutex_lock(&a->lock);
+    a->job.position = pos;
+    a->job.token = token;
+    a->job.history = h->history;
+    a->pending = a->busy = true;
+    pthread_cond_signal(&a->changed);
+    pthread_mutex_unlock(&a->lock);
+}
+
+static int drain_input(struct lookahead *a) {
+    if (!a->pending) return 0;
+    pthread_mutex_lock(&a->lock);
+    while (a->busy) pthread_cond_wait(&a->changed, &a->lock);
+    pthread_mutex_unlock(&a->lock);
+    a->pending = false;
+    return a->job.status;
+}
 
 static int exact(const char *dir,const char *name,size_t bytes) {
     char path[4096];
@@ -75,6 +173,17 @@ static float bf16_at(const uint8_t *ptr) {
 
 void loyal_host_close(struct loyal_host *h) {
     if (!h) return;
+    struct lookahead *a = &h->ahead;
+    if (a->started) {
+        (void)drain_input(a);
+        pthread_mutex_lock(&a->lock);
+        a->quit = true;
+        pthread_cond_signal(&a->changed);
+        pthread_mutex_unlock(&a->lock);
+        pthread_join(a->thread, NULL);
+        pthread_cond_destroy(&a->changed);
+        pthread_mutex_destroy(&a->lock);
+    }
     if (h->inputs>=0) close(h->inputs);
     loyal_cache_destroy(h->cache);
     loyal_storage_close(h->bank);
@@ -137,20 +246,55 @@ int loyal_host_matches_experts(const struct loyal_host *h,
     return h && loyal_cache_matches_spans(h->cache, parts, count);
 }
 
-void loyal_host_poison(struct loyal_host *h) { if (h) h->poison=1; }
+void loyal_host_poison(struct loyal_host *h) {
+    if (!h) return;
+    h->poison = 1;
+    (void)drain_input(&h->ahead);
+}
 static int reject(struct loyal_host *h) { loyal_host_poison(h); return -1; }
+
+int loyal_host_prefetch(struct loyal_host *h, unsigned pos, uint32_t token,
+                        const uint32_t *next) {
+    if (!h || h->poison || h->active || h->position != pos || pos >= LOYAL_INDEX_CONTEXT ||
+        token >= 248320 || (next && (pos + 1 >= LOYAL_INDEX_CONTEXT || *next >= 248320)) ||
+        h->stop(h->ctx)) return reject(h);
+    struct lookahead *a = &h->ahead;
+    if (!a->started && start_input(h)) return reject(h);
+    if (!a->pending) queue_input(h, pos, token);
+    else if (a->job.position != pos || a->job.token != token) return reject(h);
+    a->has_next = next != NULL;
+    if (next) a->next = *next;
+    return 0;
+}
 
 int loyal_host_begin(struct loyal_host *h,unsigned pos,uint32_t token,struct loyal_input *in) {
     if (!h || h->poison || h->active || h->position!=pos || pos>=LOYAL_INDEX_CONTEXT ||
         token>=248320 || !in || h->stop(h->ctx)) return reject(h);
-    uint8_t row[2080];
-    if (loyal_input_row(&h->rows,h->inputs,h->hashes,token,row)) return reject(h);
-    uint8_t packet[LOYAL_PACKET_BYTES];
-    if (loyal_records(h->pages,&h->history,&token,1,packet) || h->stop(h->ctx)) return reject(h);
+    struct lookahead *a = &h->ahead;
+    struct input_job *j = &a->job;
+    if (a->pending) {
+        uint64_t start = input_clock();
+        if (drain_input(a) || j->position != pos || j->token != token) return reject(h);
+        uint64_t end = input_clock();
+        if (!start || end < start || h->stop(h->ctx)) return reject(h);
+        h->wait_ns += end - start;
+        h->prefetch_ns += j->ns;
+    } else {
+        j->history = h->history;
+        j->token = token;
+        if (prepare_input(h, j)) return reject(h);
+    }
+    h->history = j->history;
+    h->page_bytes += j->page_bytes;
+    h->input_reads += j->input_reads;
     if (!pos) memcpy(in,&h->init,sizeof(*in));
-    memcpy(in->scale,row,32);
-    memcpy(in->codes,row+32,2048);
-    memcpy(in->packet,packet,sizeof(packet));
+    memcpy(in->scale,j->row,32);
+    memcpy(in->codes,j->row+32,2048);
+    memcpy(in->packet,j->packet,sizeof(j->packet));
+    if (a->has_next) {
+        a->has_next = false;
+        queue_input(h, pos + 1, a->next);
+    }
     for (int j=0;j<32;j++) {
         float a=pos*powf(1e7f,-j/32.f);
         in->cs[j]=cosf(a);
@@ -204,8 +348,11 @@ uint64_t loyal_host_expert_bytes(const struct loyal_host *h) {
     return h?loyal_storage_stats(h->bank)->logical_bytes:0;
 }
 uint64_t loyal_host_page_bytes(const struct loyal_host *h) {
-    return h?loyal_storage_stats(h->pages)->logical_bytes:0;
+    return h ? h->page_bytes : 0;
 }
+
+uint64_t loyal_host_prefetch_ns(const struct loyal_host *h) { return h ? h->prefetch_ns : 0; }
+uint64_t loyal_host_prefetch_wait_ns(const struct loyal_host *h) { return h ? h->wait_ns : 0; }
 
 int loyal_host_quarters(struct loyal_host *h, const char *path) {
     if (!h || h->poison || h->active || h->position || h->stop(h->ctx)) return -1;
@@ -221,7 +368,7 @@ const struct loyal_transfers *loyal_host_transfers(const struct loyal_host *h) {
     return h ? loyal_cache_transfers(h->cache) : NULL;
 }
 
-uint64_t loyal_host_input_reads(const struct loyal_host *h) { return h ? h->rows.reads : 0; }
+uint64_t loyal_host_input_reads(const struct loyal_host *h) { return h ? h->input_reads : 0; }
 
 void loyal_host_trace_first(struct loyal_host *h) { if (h) h->trace=true; }
 
@@ -234,6 +381,8 @@ int loyal_host_reset_sequence(struct loyal_host *h) {
     for (unsigned i = 0; i < 10; ++i)
         if (h->index[i].count != h->position)
             return reject(h);
+    if (drain_input(&h->ahead)) return reject(h);
+    h->ahead.has_next = false;
     memset(h->index, 0, sizeof(h->index));
     h->history = (struct loyal_history)LOYAL_HISTORY_INIT;
     h->layer = 0;

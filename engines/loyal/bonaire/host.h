@@ -18,6 +18,17 @@ void loyal_host_close(struct loyal_host *h);
 int loyal_host_matches_experts(const struct loyal_host *h,
                                const struct loyal_mapping *parts, size_t count);
 
+/* Optional. Call just before executing position. next is copied immediately
+ * and must be an exact, known prompt token, or NULL. The worker accesses
+ * only private CPU staging. A position or token mismatch poisons the host.
+ * The owner must close or poison on any abandoned execution. */
+int loyal_host_prefetch(struct loyal_host *h, unsigned position, uint32_t token,
+                        const uint32_t *next);
+/* Cumulative worker service and owner wait at begin, in nanoseconds.
+ * Only consumed inputs contribute to these and to page/input counters. */
+uint64_t loyal_host_prefetch_ns(const struct loyal_host *h);
+uint64_t loyal_host_prefetch_wait_ns(const struct loyal_host *h);
+
 /* CPU access requires a retired fence. The first call fills signs, table,
  * and ascending positions. An error poisons this session. */
 int loyal_host_begin(struct loyal_host *h,unsigned position,uint32_t token,

@@ -41,13 +41,13 @@
     },
     {
       "binary": "boundary",
-      "decoded_instructions": 18367,
+      "decoded_instructions": 18376,
       "forbidden": [],
       "passed": true
     },
     {
       "binary": "identity",
-      "decoded_instructions": 10309,
+      "decoded_instructions": 10313,
       "forbidden": [],
       "passed": true
     }

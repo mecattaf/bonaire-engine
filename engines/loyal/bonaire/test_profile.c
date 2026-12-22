@@ -47,15 +47,24 @@ static int check_memo(void *ctx, const bne_call *c, bnr_error *e) {
     unsigned char key[32];
     struct sample *full, *cached;
     CHECK(!lookup(p, c, &full, key, e) && full->bound == UINT64_MAX);
-    CHECK(!lookup(p, c, &cached, NULL, e) && cached == full);
+    bne_executor *x = &p->arena->executor;
+    unsigned char args[BNE_MAX_KERNARG_BYTES];
+    size_t bytes;
+    CHECK(!bne_call_pack(c, bne_resolve_buffer, &x->table, args, sizeof(args), &bytes, e));
+    CHECK(!lookup_args(p, c, &cached, NULL, x, args, bytes, e) && cached == full);
     ++w->calls;
     if (c->layer == -1 && !c->position && w->insert) {
         uint64_t before = p->hits;
+        bne_executor other = *x;
+        CHECK(lookup_args(p, c, &cached, NULL, &other, args, bytes, e) == BNR_GATE_FAILED);
+        CHECK(lookup_args(p, c, &cached, NULL, x, args, bytes - 1, e) == BNR_GATE_FAILED);
         /* Reusing the ordinal with a changed, valid input address must
          * miss. A malformed call must still fail before reaching the cache. */
         bne_call bad = *c;
         bad.arguments[0].value.ref.offset += 16;
         CHECK(!lookup(p, &bad, &cached, NULL, e) && !cached->bound);
+        CHECK(!bne_call_pack(&bad, bne_resolve_buffer, &x->table, args, sizeof(args), &bytes, e));
+        CHECK(!lookup_args(p, &bad, &cached, NULL, x, args, bytes, e) && !cached->bound);
         bad = *c;
         bad.position = p->positions;
         CHECK(lookup(p, &bad, &cached, NULL, e) == BNR_UNSUPPORTED);

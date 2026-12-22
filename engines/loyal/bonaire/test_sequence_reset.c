@@ -43,7 +43,6 @@ int main(int argc, char **argv) {
     struct loyal_host *h = loyal_host_open(argv[2], small, bytes, a.experts, a.parts[LG_EXPERTS-1],
                                           NULL, 0, LOYAL_IO_NORMAL, running, NULL);
     free(loader);
-    free(small);
     CHECK(h);
     /* A sentinel with no admissible dispatch estimates. */
     struct sample sentinel = {0};
@@ -90,24 +89,68 @@ int main(int argc, char **argv) {
     loyal_host_trace_first(h);
     CHECK(!loyal_host_reset_sequence(h));
     CHECK(!h->trace && !h->position && !h->layer && !h->index[9].count && !h->index[9].tail[0][0]);
+    uint32_t next = 409;
+    CHECK(!loyal_host_prefetch(h, 0, 727, &next));
+    next = 17; /* The host copied the token, never the caller's pointer. */
+    CHECK(!loyal_host_prefetch_ns(h) && !loyal_host_prefetch_wait_ns(h));
     CHECK(!loyal_host_begin(h, 0, 727, in));
     CHECK(!memcmp(&saved, in, sizeof(saved)));
+    CHECK(h->ahead.pending && h->history.prev == 727 && h->history.older == 248044);
+    CHECK(loyal_host_prefetch_ns(h) && loyal_host_prefetch_wait_ns(h));
     out->valid = 1;
     for (unsigned j = 0; j < 8; ++j) out->ids[j] = j;
     for (int l = 0; l < 40; ++l) CHECK(!loyal_host_after_wait(h, LG_ROUTE, l, 0, out, in));
     CHECK(!loyal_host_after_wait(h, LG_FINISH, 40, 0, out, in));
     CHECK(loyal_host_expert_bytes(h) == bank && loyal_host_page_bytes(h) == pages);
     CHECK(loyal_host_input_reads(h) == 1);
+    CHECK(!loyal_host_prefetch(h, 1, 409, &next));
+    CHECK(!loyal_host_begin(h, 1, 409, in));
+    struct loyal_input second = *in;
+    CHECK(h->history.prev == 409 && h->history.older == 727);
+    CHECK(loyal_host_input_reads(h) == 2 && loyal_host_page_bytes(h) > pages);
+    uint64_t consumed = loyal_host_page_bytes(h), service = loyal_host_prefetch_ns(h);
+    for (int l = 0; l < 40; ++l) CHECK(!loyal_host_after_wait(h, LG_ROUTE, l, 1, out, in));
+    CHECK(!loyal_host_after_wait(h, LG_FINISH, 40, 1, out, in));
+    /* Discard an unconsumed next token. Neither its history nor its I/O
+     * may appear on the next sequence. Cached verified rows may persist. */
+    CHECK(h->ahead.pending && !loyal_host_reset_sequence(h));
+    CHECK(!h->ahead.pending && h->history.prev == 248044 && h->history.older == 248044);
+    CHECK(loyal_host_page_bytes(h) == consumed && loyal_host_input_reads(h) == 2);
+    CHECK(loyal_host_prefetch_ns(h) == service);
+    CHECK(!loyal_host_begin(h, 0, 727, in) && !memcmp(&saved, in, sizeof(saved)));
+    for (int l = 0; l < 40; ++l) CHECK(!loyal_host_after_wait(h, LG_ROUTE, l, 0, out, in));
+    CHECK(!loyal_host_after_wait(h, LG_FINISH, 40, 0, out, in));
+    CHECK(!loyal_host_begin(h, 1, 409, in) && !memcmp(&second, in, sizeof(second)));
+    for (int l = 0; l < 40; ++l) CHECK(!loyal_host_after_wait(h, LG_ROUTE, l, 1, out, in));
+    CHECK(!loyal_host_after_wait(h, LG_FINISH, 40, 1, out, in));
     CHECK(!loyal_host_reset_sequence(h));
+    CHECK(!loyal_host_prefetch(h, 0, 727, &next));
     CHECK(!loyal_host_begin(h, 0, 727, in));
-    CHECK(loyal_host_reset_sequence(h) && h->poison);
+    CHECK(loyal_host_reset_sequence(h) && h->poison && !h->ahead.pending);
     CHECK(loyal_host_reset_sequence(h));
     loyal_host_close(h);
+    /* Wrong token, wrong position, corrupt embedding digest and immediate
+     * close with a pending read all leave the mapped input untouched. */
+    for (int fault = 0; fault < 4; ++fault) {
+        h = loyal_host_open(argv[2], small, bytes, a.experts, a.parts[LG_EXPERTS-1],
+                            NULL, 0, LOYAL_IO_NORMAL, running, NULL);
+        CHECK(h);
+        if (fault == 2) h->hashes[727 * 32] ^= 1;
+        CHECK(!loyal_host_prefetch(h, 0, 727, NULL));
+        if (fault < 3) {
+            CHECK(loyal_host_begin(h, fault == 1, fault == 0 ? 17 : 727, in));
+            CHECK(h->poison && !h->ahead.pending && h->history.prev == 248044);
+            CHECK(!loyal_host_page_bytes(h) && !loyal_host_input_reads(h));
+        }
+        loyal_host_close(h);
+        CHECK(!memcmp(&saved, in, sizeof(saved)));
+    }
+    free(small);
     CHECK(!loyal_arena_close(&a, &e));
     CHECK(!loyal_bindings_destroy(b, &e));
     bnr_mock_stats stats;
     CHECK(!bnr_mock_get_stats(d, &stats) && !stats.live_bos && !stats.submissions);
     CHECK(!bnr_device_close(d, &e));
-    puts("Fresh history, zeroed GPU scratch, 320 warm expert hits, no disk refills or submissions.");
+    puts("Serial and prefetched inputs match. Reset, drain and rejection passed without submissions.");
     return 0;
 }

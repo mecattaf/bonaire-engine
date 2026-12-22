@@ -90,11 +90,11 @@
     "engines/loyal/bonaire/test_host_identity.c": "144f681c618f55705e6717bff929b1c2dd17f100222f70e9556ed3b65c21c8d0",
     "engines/loyal/bonaire/executor.h": "30ad6062c155e7e2b7f5335f2429212a61a7bd7eada1a1fa556316c92b284317",
     "engines/loyal/bonaire/arena.h": "d8e0251c020cdf742d351eb7d19c4ea74ae8ceba4f0a31c0d0484284855d6674",
-    "engines/loyal/bonaire/host.h": "941e3c72b587270d4aa1cf15c71f38ecdaabfe97bb8b8e2f3d2f5a16795311be",
-    "engines/common/stream.h": "90f05b2fa8c9601a68aae133d5a700811b62c1b908c9fdc4bcffca52a6eea59f",
+    "engines/loyal/bonaire/host.h": "2df71e3bb11d097db6a9c5868632d0d81b6713f560d774683e8c0ae8f982b697",
+    "engines/common/stream.h": "c08a7b4d40012725c6f65425dd686d7180d91a50f2a9b7dc8b751767b9deb222",
     "engines/loyal/bonaire/test_age_tile.c": "a9b5cbae41e4b3048414e8854276a1dbab5449536bcf2012e03aed9ee00a018d",
     "references/loyal_bonaire_review/native.c": "49f0b7c02a7197a53d2a46e6fb5239a848f1ea4b6e41d31d8053ebcc85db184e",
     "references/loyal_bonaire_review/native.py": "0917356674236af79fe7cfb629091355d012f25ac1da11813e79c073f313f590",
-    "qualification/evidence/2026-12-22/loyal/bonaire_review/replay.json": "4f1695832911a04452d5128fefa6c39a64e659e503016b3e45d1bd8c6c3d653e"
+    "qualification/evidence/2026-12-22/loyal/bonaire_review/replay.json": "8741533baa2deec5ea7ebb964646ce8b06761fe22479aff0160d6ea106e2047e"
   }
 }

@@ -213,6 +213,7 @@ SERVICE = ('bank_batches', 'singles', 'doubles', 'quarter_jobs',
            'read_worker_ns', 'verify_worker_ns', 'memo_hits')
 PHASES = ('plan_ns', 'input_ns', 'route_ns', 'finish_ns', 'sample_ns')
 DETAIL = (*PHASES, 'lease_ns', 'lease_reads')
+PREFETCH = ('prefetch_ns', 'prefetch_wait_ns')
 TRAFFIC = ('hits_gpu', 'hits_host', 'gpu_reads', 'gpu_writes')
 
 
@@ -244,10 +245,15 @@ def predictions(rows, inputs, expected, before=None, retention=None, quarters=No
                 'missing or unexpected transfer counters')
     if eop:
         counters.extend(('gpu_ticks', 'submissions'))
-    detail = 'plan_ns' in (rows[0] if before is None else before)
+    schema = rows[0] if before is None else before
+    detail = 'plan_ns' in schema
     if detail:
         require(eop and quarters is not None, 'incomplete phase timing')
         counters.extend(DETAIL)
+    prefetch = any(k in schema for k in PREFETCH)
+    if prefetch:
+        require(detail, 'prefetch requires owner timing')
+        counters.extend(PREFETCH)
     comparisons = []
     next_id = None
     for pos, row in enumerate(rows):
@@ -282,6 +288,10 @@ def predictions(rows, inputs, expected, before=None, retention=None, quarters=No
                     and row['lease_reads'] >= 2*row['submissions']
                     and 0 < row['lease_ns'] <= row['step_ns']
                     and bool(row['sample_ns']) == head, 'impossible phase timing')
+        if prefetch:
+            # Service can start during the preceding prompt step. Only
+            # the wait in host_begin is contained in this step's input.
+            require(row['prefetch_wait_ns'] <= row['input_ns'], 'impossible prefetch wait')
         if quarters is not None:
             one, two = delta['singles'], delta['doubles']
             rest = delta['bank_batches'] - one - two
@@ -318,6 +328,9 @@ def predictions(rows, inputs, expected, before=None, retention=None, quarters=No
                       feedback_hold_ns=sum(r['hold_ns'] for r in feedback))
     if detail:
         timing['feedback_phases'] = {k: sum(r[k] for r in feedback) for k in DETAIL}
+    if prefetch:
+        timing['prompt_prefetch'] = {k: sum(r[k] for r in rows[:len(inputs)]) for k in PREFETCH}
+        timing['feedback_prefetch'] = {k: sum(r[k] for r in feedback) for k in PREFETCH}
     totals = {key: rows[-1][key]-baseline.get(key, 0) for key in ('expert_bytes', 'page_bytes', *extra)}
     tail = {key: rows[-1][key]-rows[len(inputs)-1][key] for key in totals}
     return dict(predictions=comparisons, output_ids=[r['top5'][0] for r in rows[len(inputs)-1:]],

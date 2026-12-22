@@ -192,7 +192,7 @@ class GPUReceipt(unittest.TestCase):
             row['quarter_jobs'] = 0
         self.assertFalse(self.review()['quarters'])
 
-    def test_owner_timings(self):
+    def owner_timings(self):
         self.fixture(54, 8)
         self.rows[6].update(quarters=False, retention=64)
         for i, row in enumerate(self.rows[-61:]):
@@ -201,6 +201,9 @@ class GPUReceipt(unittest.TestCase):
                        quarter_jobs=0, read_worker_ns=100, verify_worker_ns=220, memo_hits=2450*i,
                        plan_ns=111, input_ns=124, route_ns=9100, finish_ns=81000000,
                        sample_ns=1520 if i >= 53 else 0, lease_ns=600000, lease_reads=82)
+
+    def test_owner_timings(self):
+        self.owner_timings()
         self.assertEqual(self.review()['feedback_phases']['lease_reads'], 574)
         for i, name, wrong in [(-1, 'lease_reads', 81), (-61, 'route_ns', 8888),
                                (-1, 'sample_ns', 0), (-1, 'finish_ns', 2000000000)]:
@@ -209,6 +212,35 @@ class GPUReceipt(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self.review()
             self.rows[i][name] = old
+
+    def test_prefetch(self):
+        self.owner_timings()
+        legacy = self.review()
+        self.assertNotIn('feedback_prefetch', legacy)
+        for row in self.rows[-61:]:
+            row.update(prefetch_ns=110, prefetch_wait_ns=124)
+        # A previous prompt step may cover more service than the current
+        # step's entire wall time. Neither timer is a new serial phase.
+        self.rows[-60]['prefetch_ns'] = 2000000001
+        result = self.review()
+        self.assertEqual(result['feedback_phases'], legacy['feedback_phases'])
+        self.assertEqual(result['feedback_ns'], legacy['feedback_ns'])
+        self.assertEqual(result['feedback_prefetch'],
+                         dict(prefetch_ns=7*110, prefetch_wait_ns=7*124))
+        self.assertEqual(result['prompt_prefetch']['prefetch_ns'], 53*110 + 2000000001)
+        for i, key, value in [(-61, 'prefetch_ns', None), (-1, 'prefetch_wait_ns', None),
+                              (-1, 'prefetch_wait_ns', 125), (-1, 'prefetch_ns', -1),
+                              (-1, 'prefetch_wait_ns', True)]:
+            old = self.rows[i].pop(key)
+            if value is not None:
+                self.rows[i][key] = value
+            with self.assertRaises(ValueError):
+                self.review()
+            self.rows[i][key] = old
+        self.fixture()
+        self.rows[-1].update(prefetch_ns=12, prefetch_wait_ns=3)
+        with self.assertRaisesRegex(ValueError, 'prefetch requires'):
+            self.review()
 
     def test_route_changes(self):
         self.routes[2].reverse()

@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
 #include "stream.h"
+#include "engine_internal.h"
 #include <string.h>
 /* Conservative accounting above current PM4 begin/dispatch/finish extents.
  * Actual PM4 emission still checks every bound; no packets are emitted here. */
@@ -91,7 +92,10 @@ int bne_stream_emit(void *userdata, const bne_call *call, bnr_error *e) {
             return rc;
     }
     uint64_t cost = 0;
-    rc = s->profile.estimate(s->profile.userdata, call, &cost, e);
+    const struct bne_packed_estimator *fast = s->executor->packed_estimator;
+    bool reuse = fast && fast->regular == s->profile.estimate && fast->packed;
+    rc = reuse ? fast->packed(s->profile.userdata, s->executor, call, packed, bytes, &cost, e)
+               : s->profile.estimate(s->profile.userdata, call, &cost, e);
     if (rc)
         return rc;
     if (!cost || cost > s->options.max_submission_ns - s->profile.submission_overhead_ns)
@@ -109,6 +113,18 @@ int bne_stream_emit(void *userdata, const bne_call *call, bnr_error *e) {
         rc = drain(s, false, e);
         if (rc)
             return rc;
+        /* A policy or lease callback may have run. Resolve again and
+         * require that the validated identity still names these bytes. */
+        if (reuse && !s->plan_only) {
+            unsigned char current[BNE_MAX_KERNARG_BYTES];
+            size_t n;
+            rc = bne_call_pack(call, bne_resolve_buffer, &s->executor->table, current,
+                               sizeof(current), &n, e);
+            if (rc)
+                return rc;
+            if (n != bytes || memcmp(current, packed, n))
+                return failure(e, BNR_GATE_FAILED, "argument binding changed during drain");
+        }
         offset = 0;
         added = cost + s->profile.submission_overhead_ns;
         if (UINT64_MAX - s->stats.estimated_ns < added)
@@ -120,7 +136,8 @@ int bne_stream_emit(void *userdata, const bne_call *call, bnr_error *e) {
             if (rc)
                 return rc;
         }
-        rc = bne_executor_emit(s->executor, call, e);
+        rc = reuse ? bne_append_packed(s->executor, call, packed, bytes, e)
+                   : bne_executor_emit(s->executor, call, e);
         if (rc)
             return rc;
     }

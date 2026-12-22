@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
 #define _POSIX_C_SOURCE 200809L
-#include "engine.h"
+#include "engine_internal.h"
 #include <errno.h>
 #include <inttypes.h>
 #include <limits.h>
@@ -309,6 +309,12 @@ int bne_executor_emit(void *userdata, const bne_call *c, bnr_error *e) {
     int rc = bne_call_pack(c, bne_resolve_buffer, &x->table, packed, sizeof(packed), &bytes, e);
     if (rc)
         return rc;
+    return bne_append_packed(x, c, packed, bytes, e);
+}
+int bne_append_packed(bne_executor *x, const bne_call *c, const unsigned char *packed,
+                      size_t bytes, bnr_error *e) {
+    if (!x || !x->active || x->fence.private_data || x->poisoned)
+        return failure(e, 20, "executor has no writable submission");
     if (c->kernel->device.kernarg_size != bytes ||
         memcmp(c->local, c->kernel->device.local, sizeof(c->local)))
         return failure(e, 10, "compiled kernel arguments/local dimensions differ from call");
@@ -316,7 +322,7 @@ int bne_executor_emit(void *userdata, const bne_call *c, bnr_error *e) {
     if (off > x->kernargs->size || bytes > x->kernargs->size - off)
         return failure(e, 10, "submission kernarg BO exhausted");
     uint64_t gpu;
-    rc = bnr_bo_address(x->kernargs, off, bytes, &gpu, e);
+    int rc = bnr_bo_address(x->kernargs, off, bytes, &gpu, e);
     if (rc)
         return rc;
     memcpy((unsigned char *)x->kernargs->cpu + off, packed, bytes);

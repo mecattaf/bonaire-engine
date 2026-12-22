@@ -15,10 +15,13 @@
 typedef struct {
     unsigned calls, level, cap, gap;
     bool stop_after_gap;
+    bne_buffer *remap;
 } policy_context;
 static int policy(void *userdata, bne_submission_policy *p, bnr_error *e) {
     (void)e;
     policy_context *c = userdata;
+    if (c->remap)
+        c->remap->offset += 16;
     ++c->calls;
     *p = (bne_submission_policy){
         .level = c->level, .max_prefill_tokens = c->cap, .idle_gap_ms = c->gap};
@@ -41,6 +44,17 @@ static int synthetic_cost(void *userdata, const bne_call *call, uint64_t *cost, 
     (void)e;
     *cost = *(const uint64_t *)userdata;
     return 0;
+}
+static unsigned packed_checks;
+static int packed_cost(void *userdata, const bne_executor *x, const bne_call *call,
+                       const unsigned char *args, size_t bytes, uint64_t *cost, bnr_error *e) {
+    unsigned char expected[BNE_MAX_KERNARG_BYTES];
+    size_t n;
+    bne_buffer_table table = x->table;
+    CHECK(!bne_call_pack(call, bne_resolve_buffer, &table, expected, sizeof(expected), &n, e));
+    CHECK(n == bytes && !memcmp(args, expected, n));
+    ++packed_checks;
+    return synthetic_cost(userdata, call, cost, e);
 }
 static int typed_args(void) {
     bne_kernel k = {.symbol = "example", .argument_spec = "puqf"};
@@ -158,6 +172,38 @@ static int executor(void) {
     CHECK(!bne_stream_finish(&streamed, &e));
     CHECK(!memcmp(&planned.stats, &streamed.stats, sizeof(planned.stats)));
     CHECK(!bnr_mock_get_stats(d, &stats) && stats.submissions == 4);
+    const struct bne_packed_estimator fast = {synthetic_cost, packed_cost};
+    x.packed_estimator = &fast;
+    CHECK(!bne_stream_init(&planned, &x, &profile, &options, true, &e));
+    CHECK(!bne_stream_init(&streamed, &x, &profile, &options, false, &e));
+    a[1] = bne_ptr((bne_ref){2, 2048});
+    CHECK(bne_call_emit(plan_sink, &k, 0, 0, 1, 256, a, 3, &e) == 10);
+    CHECK(!packed_checks);
+    for (unsigned i = 0; i < 5; ++i) {
+        a[1] = bne_ptr((bne_ref){2, i * 4});
+        CHECK(!bne_call_emit(plan_sink, &k, 0, i, 1, 256, a, 3, &e));
+    }
+    CHECK(!bne_stream_finish(&planned, &e));
+    for (unsigned i = 0; i < 5; ++i) {
+        a[1] = bne_ptr((bne_ref){2, i * 4});
+        CHECK(!bne_call_emit(stream_sink, &k, 0, i, 1, 256, a, 3, &e));
+        memcpy(&address, (unsigned char *)x.kernargs->cpu + (i % 2) * 64 + 8, 8);
+        CHECK(address == resources[4]->gpu_va + 128 + i * 4);
+    }
+    CHECK(!bne_stream_finish(&streamed, &e) && packed_checks == 10);
+    CHECK(!memcmp(&planned.stats, &streamed.stats, sizeof(planned.stats)));
+    /* A callback during a drain redirects a valid binding. Neither the old
+     * address nor an unmeasured replacement may reach the next submission. */
+    CHECK(!bne_stream_init(&streamed, &x, &profile, &options, false, &e));
+    for (unsigned i = 0; i < 2; ++i)
+        CHECK(!bne_call_emit(stream_sink, &k, 0, i, 1, 256, a, 3, &e));
+    p.remap = &buffers[1];
+    CHECK(bne_call_emit(stream_sink, &k, 0, 2, 1, 256, a, 3, &e) == 10);
+    CHECK(!x.active && streamed.stats.submissions == 1);
+    CHECK(!bne_executor_discard(&x, &e));
+    p.remap = NULL;
+    buffers[1].offset = 128;
+    a[1] = bne_ptr((bne_ref){2, 0});
     cost = 500000001;
     CHECK(!bne_stream_init(&planned, &x, &profile, &options, true, &e));
     CHECK(bne_call_emit(plan_sink, &k, 0, 0, 1, 256, a, 3, &e) == 30);

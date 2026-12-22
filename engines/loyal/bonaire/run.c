@@ -307,11 +307,19 @@ static int generate(struct owner *o, const uint32_t *tokens, unsigned n, bnr_err
         uint64_t before = bnr_monotonic_ns(), held = held_ns(o);
         uint64_t ticks = x->eop_ticks, submissions = x->eop_count;
         uint64_t direct = o->direct_ns, reads = o->direct_reads;
+        uint64_t work = loyal_host_prefetch_ns(o->host);
+        uint64_t wait = loyal_host_prefetch_wait_ns(o->host);
         struct loyal_timing t = {.clock_ns = bnr_monotonic_ns};
         run.timing = &t;
+        /* Only the prompt has a known successor. During feedback the
+         * current token's verified read can still overlap the plan walk. */
+        if (loyal_host_prefetch(o->host, pos, input, pos + 1 < n ? &tokens[pos + 1] : NULL))
+            return fail(e, stop(o) ? 40 : 10, "host input prefetch rejected");
         int rc = loyal_execute_one(&run, pos, input, head, e);
-        if (rc)
+        if (rc) {
+            loyal_host_poison(o->host);
             return rc;
+        }
         if (stop(o))
             return fail(e, 40, "governor stopped during token");
         uint32_t best[5] = {0};
@@ -334,6 +342,9 @@ static int generate(struct owner *o, const uint32_t *tokens, unsigned n, bnr_err
                ",\"sample_ns\":%" PRIu64,
                t.plan, t.input, t.route, t.finish, o->direct_ns - direct, o->direct_reads - reads,
                head ? after - sample : UINT64_C(0));
+        printf(",\"prefetch_ns\":%" PRIu64 ",\"prefetch_wait_ns\":%" PRIu64,
+               loyal_host_prefetch_ns(o->host) - work,
+               loyal_host_prefetch_wait_ns(o->host) - wait);
         printf(",\"hold_ns\":%" PRIu64, held_ns(o) - held);
         const struct loyal_io_stats *st = loyal_host_bank_stats(o->host);
         printf(",\"bank_ns\":%" PRIu64, st->fetch_ns + st->verify_copy_ns + st->fused_ns);

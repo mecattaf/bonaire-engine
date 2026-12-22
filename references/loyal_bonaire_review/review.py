@@ -145,7 +145,8 @@ def provenance():
     inputs += [DATA / 'roles' / (role + '.jsonl') for role in ROLES]
     sources = [ROOT / s for s in SOURCES]
     sources += [HERE / 'tag_cache.h', HERE / 'review.py', ROOT / 'engines/common/stream.c',
-                ROOT / 'engines/common/engine.h', ROOT / 'device/bonaire_device.h']
+                ROOT / 'engines/common/engine.h', ROOT / 'engines/common/engine_internal.h',
+                ROOT / 'device/bonaire_device.h']
     sources += [ROOT / 'engines/loyal' / f for f in
                 ('cache.c', 'cache.h', 'index.h', 'readers.h', 'bonaire/graph.h',
                  'bonaire/manifest.h', 'bonaire/layout.h', 'bonaire/arena.c',

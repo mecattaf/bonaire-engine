@@ -106,6 +106,8 @@ typedef struct {
      * Counts retired submissions, excluding all host time between them. */
     bool measure_eop;
     uint64_t eop_ticks, eop_count;
+    /* Optional stream-only extension, registered by a trusted cost owner. */
+    const struct bne_packed_estimator *packed_estimator;
 } bne_executor;
 int bne_executor_init(bne_executor *executor, bnr_device *device, bne_buffer_table table,
                       bnr_bo *kernargs, bnr_bo *readback, bnr_bo *const *resources,

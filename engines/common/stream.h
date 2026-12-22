@@ -7,6 +7,15 @@
  * Synthetic profiles are useful only with the recording/mock backends. */
 typedef int (*bne_cost_fn)(void *userdata, const bne_call *call, uint64_t *upper_bound_ns,
                            bnr_error *error);
+/* Only for estimators that cannot mutate calls, bindings, or executor state.
+ * The stream supplies its own freshly validated bytes for this call alone.
+ * The callback must enforce the same identity and bounds as its regular entry. */
+struct bne_packed_estimator {
+    bne_cost_fn regular;
+    int (*packed)(void *userdata, const bne_executor *executor, const bne_call *call,
+                  const unsigned char *args, size_t bytes, uint64_t *upper_bound_ns,
+                  bnr_error *error);
+};
 typedef struct {
     const char *sha256;
     bne_cost_fn estimate;

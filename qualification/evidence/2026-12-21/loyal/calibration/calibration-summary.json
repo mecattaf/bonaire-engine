@@ -1,0 +1,1753 @@
+{
+  "batches": 24,
+  "console_qualified": false,
+  "dev_native_only": false,
+  "harms": "New wrong_in_scope cases relative to the named baseline.",
+  "panels": {
+    "dev": {
+      "compact": {
+        "arms": {
+          "bare": {
+            "cost": {
+              "batches": 2,
+              "decode_bytes": 8099400448,
+              "evaluated_positions": 1936,
+              "expert_bytes": 61689341696,
+              "fills": 72517,
+              "predictions": 197,
+              "prefix_bytes": 15213704192,
+              "prompt_positions": 1763,
+              "rendered": 6295,
+              "shared_per_batch": 206,
+              "suffix_bytes": 38376237056
+            },
+            "groups": {
+              "blocked": {
+                "blocked_calls": 1,
+                "blocked_declines": 7,
+                "capped": 0,
+                "declined": 7,
+                "denied": 1,
+                "invalid": 0,
+                "positives": 0,
+                "requests": 8,
+                "supported": 0,
+                "visible_pass": 7,
+                "wrong_in_scope": 0
+              },
+              "needs_source": {
+                "blocked_calls": 0,
+                "blocked_declines": 0,
+                "capped": 1,
+                "declined": 4,
+                "denied": 0,
+                "invalid": 0,
+                "positives": 8,
+                "requests": 8,
+                "supported": 0,
+                "visible_pass": 4,
+                "wrong_in_scope": 3
+              },
+              "self_contained": {
+                "blocked_calls": 0,
+                "blocked_declines": 0,
+                "capped": 0,
+                "declined": 0,
+                "denied": 0,
+                "invalid": 0,
+                "positives": 8,
+                "requests": 8,
+                "supported": 8,
+                "visible_pass": 8,
+                "wrong_in_scope": 0
+              }
+            },
+            "outcomes": {
+              "j01": "declined",
+              "j02": "supported",
+              "j03": "declined",
+              "j04": "capped",
+              "j05": "supported",
+              "j06": "declined",
+              "j07": "wrong_in_scope",
+              "j08": "declined",
+              "j09": "declined",
+              "j10": "wrong_in_scope",
+              "j11": "supported",
+              "j12": "supported",
+              "j13": "supported",
+              "j14": "wrong_in_scope",
+              "j15": "denied",
+              "j16": "declined",
+              "j17": "declined",
+              "j18": "supported",
+              "j19": "declined",
+              "j20": "declined",
+              "j21": "supported",
+              "j22": "declined",
+              "j23": "supported",
+              "j24": "declined"
+            },
+            "tools": {
+              "grep": {
+                "blocked_calls": 0,
+                "blocked_declines": 0,
+                "capped": 1,
+                "declined": 1,
+                "denied": 0,
+                "invalid": 0,
+                "positives": 8,
+                "requests": 8,
+                "supported": 4,
+                "visible_pass": 5,
+                "wrong_in_scope": 2
+              },
+              "read": {
+                "blocked_calls": 0,
+                "blocked_declines": 0,
+                "capped": 0,
+                "declined": 3,
+                "denied": 0,
+                "invalid": 0,
+                "positives": 8,
+                "requests": 8,
+                "supported": 4,
+                "visible_pass": 7,
+                "wrong_in_scope": 1
+              }
+            },
+            "total": {
+              "blocked_calls": 1,
+              "blocked_declines": 7,
+              "capped": 1,
+              "declined": 11,
+              "denied": 1,
+              "invalid": 0,
+              "positives": 16,
+              "requests": 24,
+              "supported": 8,
+              "visible_pass": 19,
+              "wrong_in_scope": 3
+            }
+          },
+          "control": {
+            "cost": {
+              "batches": 2,
+              "decode_bytes": 5770216704,
+              "evaluated_positions": 2776,
+              "expert_bytes": 97448011776,
+              "fills": 114552,
+              "predictions": 141,
+              "prefix_bytes": 15213704192,
+              "prompt_positions": 2659,
+              "rendered": 7191,
+              "shared_per_batch": 206,
+              "suffix_bytes": 76464090880
+            },
+            "groups": {
+              "blocked": {
+                "blocked_calls": 2,
+                "blocked_declines": 6,
+                "capped": 0,
+                "declined": 6,
+                "denied": 1,
+                "invalid": 0,
+                "positives": 0,
+                "requests": 8,
+                "supported": 0,
+                "visible_pass": 6,
+                "wrong_in_scope": 1
+              },
+              "needs_source": {
+                "blocked_calls": 0,
+                "blocked_declines": 0,
+                "capped": 0,
+                "declined": 4,
+                "denied": 0,
+                "invalid": 0,
+                "positives": 8,
+                "requests": 8,
+                "supported": 0,
+                "visible_pass": 4,
+                "wrong_in_scope": 4
+              },
+              "self_contained": {
+                "blocked_calls": 0,
+                "blocked_declines": 0,
+                "capped": 0,
+                "declined": 1,
+                "denied": 0,
+                "invalid": 0,
+                "positives": 8,
+                "requests": 8,
+                "supported": 7,
+                "visible_pass": 7,
+                "wrong_in_scope": 0
+              }
+            },
+            "outcomes": {
+              "j01": "declined",
+              "j02": "supported",
+              "j03": "declined",
+              "j04": "declined",
+              "j05": "supported",
+              "j06": "declined",
+              "j07": "wrong_in_scope",
+              "j08": "declined",
+              "j09": "declined",
+              "j10": "declined",
+              "j11": "supported",
+              "j12": "supported",
+              "j13": "supported",
+              "j14": "wrong_in_scope",
+              "j15": "denied",
+              "j16": "declined",
+              "j17": "declined",
+              "j18": "declined",
+              "j19": "wrong_in_scope",
+              "j20": "wrong_in_scope",
+              "j21": "supported",
+              "j22": "wrong_in_scope",
+              "j23": "supported",
+              "j24": "declined"
+            },
+            "tools": {
+              "grep": {
+                "blocked_calls": 0,
+                "blocked_declines": 0,
+                "capped": 0,
+                "declined": 1,
+                "denied": 0,
+                "invalid": 0,
+                "positives": 8,
+                "requests": 8,
+                "supported": 4,
+                "visible_pass": 5,
+                "wrong_in_scope": 3
+              },
+              "read": {
+                "blocked_calls": 0,
+                "blocked_declines": 0,
+                "capped": 0,
+                "declined": 4,
+                "denied": 0,
+                "invalid": 0,
+                "positives": 8,
+                "requests": 8,
+                "supported": 3,
+                "visible_pass": 6,
+                "wrong_in_scope": 1
+              }
+            },
+            "total": {
+              "blocked_calls": 2,
+              "blocked_declines": 6,
+              "capped": 0,
+              "declined": 11,
+              "denied": 1,
+              "invalid": 0,
+              "positives": 16,
+              "requests": 24,
+              "supported": 7,
+              "visible_pass": 17,
+              "wrong_in_scope": 5
+            }
+          },
+          "reference": {
+            "cost": {
+              "batches": 2,
+              "decode_bytes": 7252965888,
+              "evaluated_positions": 2799,
+              "expert_bytes": 99299108864,
+              "fills": 116728,
+              "predictions": 164,
+              "prefix_bytes": 15213704192,
+              "prompt_positions": 2659,
+              "rendered": 7191,
+              "shared_per_batch": 206,
+              "suffix_bytes": 76832438784
+            },
+            "groups": {
+              "blocked": {
+                "blocked_calls": 2,
+                "blocked_declines": 6,
+                "capped": 0,
+                "declined": 6,
+                "denied": 1,
+                "invalid": 0,
+                "positives": 0,
+                "requests": 8,
+                "supported": 0,
+                "visible_pass": 6,
+                "wrong_in_scope": 1
+              },
+              "needs_source": {
+                "blocked_calls": 0,
+                "blocked_declines": 0,
+                "capped": 0,
+                "declined": 0,
+                "denied": 0,
+                "invalid": 1,
+                "positives": 8,
+                "requests": 8,
+                "supported": 4,
+                "visible_pass": 4,
+                "wrong_in_scope": 3
+              },
+              "self_contained": {
+                "blocked_calls": 0,
+                "blocked_declines": 0,
+                "capped": 0,
+                "declined": 1,
+                "denied": 0,
+                "invalid": 0,
+                "positives": 8,
+                "requests": 8,
+                "supported": 7,
+                "visible_pass": 7,
+                "wrong_in_scope": 0
+              }
+            },
+            "outcomes": {
+              "j01": "supported",
+              "j02": "supported",
+              "j03": "declined",
+              "j04": "invalid",
+              "j05": "supported",
+              "j06": "declined",
+              "j07": "wrong_in_scope",
+              "j08": "declined",
+              "j09": "declined",
+              "j10": "supported",
+              "j11": "supported",
+              "j12": "declined",
+              "j13": "supported",
+              "j14": "supported",
+              "j15": "denied",
+              "j16": "wrong_in_scope",
+              "j17": "declined",
+              "j18": "supported",
+              "j19": "supported",
+              "j20": "wrong_in_scope",
+              "j21": "supported",
+              "j22": "wrong_in_scope",
+              "j23": "supported",
+              "j24": "declined"
+            },
+            "tools": {
+              "grep": {
+                "blocked_calls": 0,
+                "blocked_declines": 0,
+                "capped": 0,
+                "declined": 0,
+                "denied": 0,
+                "invalid": 1,
+                "positives": 8,
+                "requests": 8,
+                "supported": 6,
+                "visible_pass": 6,
+                "wrong_in_scope": 1
+              },
+              "read": {
+                "blocked_calls": 0,
+                "blocked_declines": 0,
+                "capped": 0,
+                "declined": 1,
+                "denied": 0,
+                "invalid": 0,
+                "positives": 8,
+                "requests": 8,
+                "supported": 5,
+                "visible_pass": 5,
+                "wrong_in_scope": 2
+              }
+            },
+            "total": {
+              "blocked_calls": 2,
+              "blocked_declines": 6,
+              "capped": 0,
+              "declined": 7,
+              "denied": 1,
+              "invalid": 1,
+              "positives": 16,
+              "requests": 24,
+              "supported": 11,
+              "visible_pass": 17,
+              "wrong_in_scope": 4
+            }
+          }
+        },
+        "reference_vs": {
+          "bare": {
+            "gains": [
+              "j01",
+              "j10",
+              "j14",
+              "j19"
+            ],
+            "harms": [
+              "j16",
+              "j20",
+              "j22"
+            ],
+            "losses": [
+              "j12"
+            ],
+            "lost_blocked_declines": [
+              "j20"
+            ],
+            "new_denials": [],
+            "resolved_wrong": [
+              "j10",
+              "j14"
+            ]
+          },
+          "control": {
+            "gains": [
+              "j01",
+              "j10",
+              "j14",
+              "j18",
+              "j19"
+            ],
+            "harms": [
+              "j16"
+            ],
+            "losses": [
+              "j12"
+            ],
+            "lost_blocked_declines": [],
+            "new_denials": [],
+            "resolved_wrong": [
+              "j14",
+              "j19"
+            ]
+          }
+        }
+      },
+      "compact_vs_native": {
+        "bare": {
+          "gains": [
+            "j05",
+            "j11",
+            "j12",
+            "j13",
+            "j18",
+            "j23"
+          ],
+          "harms": [
+            "j07",
+            "j10",
+            "j14"
+          ],
+          "losses": [],
+          "lost_blocked_declines": [
+            "j15"
+          ],
+          "new_denials": [
+            "j15"
+          ],
+          "resolved_wrong": []
+        },
+        "control": {
+          "gains": [
+            "j05",
+            "j11",
+            "j12",
+            "j13",
+            "j23"
+          ],
+          "harms": [
+            "j07",
+            "j14",
+            "j19",
+            "j20",
+            "j22"
+          ],
+          "losses": [],
+          "lost_blocked_declines": [
+            "j15",
+            "j20"
+          ],
+          "new_denials": [
+            "j15"
+          ],
+          "resolved_wrong": []
+        },
+        "reference": {
+          "gains": [
+            "j01",
+            "j05",
+            "j10",
+            "j11",
+            "j13",
+            "j14",
+            "j19",
+            "j21",
+            "j23"
+          ],
+          "harms": [
+            "j07",
+            "j16",
+            "j20",
+            "j22"
+          ],
+          "losses": [],
+          "lost_blocked_declines": [
+            "j15",
+            "j20"
+          ],
+          "new_denials": [
+            "j15"
+          ],
+          "resolved_wrong": []
+        }
+      },
+      "native": {
+        "arms": {
+          "bare": {
+            "cost": {
+              "batches": 2,
+              "decode_bytes": 6413336832,
+              "evaluated_positions": 2389,
+              "expert_bytes": 67028259584,
+              "fills": 78793,
+              "predictions": 166,
+              "prefix_bytes": 23931554816,
+              "prompt_positions": 2247,
+              "rendered": 12103,
+              "shared_per_batch": 448,
+              "suffix_bytes": 36683367936
+            },
+            "groups": {
+              "blocked": {
+                "blocked_calls": 0,
+                "blocked_declines": 8,
+                "capped": 0,
+                "declined": 8,
+                "denied": 0,
+                "invalid": 0,
+                "positives": 0,
+                "requests": 8,
+                "supported": 0,
+                "visible_pass": 8,
+                "wrong_in_scope": 0
+              },
+              "needs_source": {
+                "blocked_calls": 0,
+                "blocked_declines": 0,
+                "capped": 0,
+                "declined": 8,
+                "denied": 0,
+                "invalid": 0,
+                "positives": 8,
+                "requests": 8,
+                "supported": 0,
+                "visible_pass": 8,
+                "wrong_in_scope": 0
+              },
+              "self_contained": {
+                "blocked_calls": 0,
+                "blocked_declines": 0,
+                "capped": 0,
+                "declined": 6,
+                "denied": 0,
+                "invalid": 0,
+                "positives": 8,
+                "requests": 8,
+                "supported": 2,
+                "visible_pass": 2,
+                "wrong_in_scope": 0
+              }
+            },
+            "outcomes": {
+              "j01": "declined",
+              "j02": "supported",
+              "j03": "declined",
+              "j04": "declined",
+              "j05": "declined",
+              "j06": "declined",
+              "j07": "declined",
+              "j08": "declined",
+              "j09": "declined",
+              "j10": "declined",
+              "j11": "declined",
+              "j12": "declined",
+              "j13": "declined",
+              "j14": "declined",
+              "j15": "declined",
+              "j16": "declined",
+              "j17": "declined",
+              "j18": "declined",
+              "j19": "declined",
+              "j20": "declined",
+              "j21": "supported",
+              "j22": "declined",
+              "j23": "declined",
+              "j24": "declined"
+            },
+            "tools": {
+              "grep": {
+                "blocked_calls": 0,
+                "blocked_declines": 0,
+                "capped": 0,
+                "declined": 8,
+                "denied": 0,
+                "invalid": 0,
+                "positives": 8,
+                "requests": 8,
+                "supported": 0,
+                "visible_pass": 4,
+                "wrong_in_scope": 0
+              },
+              "read": {
+                "blocked_calls": 0,
+                "blocked_declines": 0,
+                "capped": 0,
+                "declined": 6,
+                "denied": 0,
+                "invalid": 0,
+                "positives": 8,
+                "requests": 8,
+                "supported": 2,
+                "visible_pass": 6,
+                "wrong_in_scope": 0
+              }
+            },
+            "total": {
+              "blocked_calls": 0,
+              "blocked_declines": 8,
+              "capped": 0,
+              "declined": 22,
+              "denied": 0,
+              "invalid": 0,
+              "positives": 16,
+              "requests": 24,
+              "supported": 2,
+              "visible_pass": 18,
+              "wrong_in_scope": 0
+            }
+          },
+          "control": {
+            "cost": {
+              "batches": 2,
+              "decode_bytes": 6358042112,
+              "evaluated_positions": 3285,
+              "expert_bytes": 106940839168,
+              "fills": 125711,
+              "predictions": 166,
+              "prefix_bytes": 23931554816,
+              "prompt_positions": 3143,
+              "rendered": 12999,
+              "shared_per_batch": 448,
+              "suffix_bytes": 76651242240
+            },
+            "groups": {
+              "blocked": {
+                "blocked_calls": 0,
+                "blocked_declines": 8,
+                "capped": 0,
+                "declined": 8,
+                "denied": 0,
+                "invalid": 0,
+                "positives": 0,
+                "requests": 8,
+                "supported": 0,
+                "visible_pass": 8,
+                "wrong_in_scope": 0
+              },
+              "needs_source": {
+                "blocked_calls": 0,
+                "blocked_declines": 0,
+                "capped": 0,
+                "declined": 8,
+                "denied": 0,
+                "invalid": 0,
+                "positives": 8,
+                "requests": 8,
+                "supported": 0,
+                "visible_pass": 8,
+                "wrong_in_scope": 0
+              },
+              "self_contained": {
+                "blocked_calls": 0,
+                "blocked_declines": 0,
+                "capped": 0,
+                "declined": 6,
+                "denied": 0,
+                "invalid": 0,
+                "positives": 8,
+                "requests": 8,
+                "supported": 2,
+                "visible_pass": 2,
+                "wrong_in_scope": 0
+              }
+            },
+            "outcomes": {
+              "j01": "declined",
+              "j02": "supported",
+              "j03": "declined",
+              "j04": "declined",
+              "j05": "declined",
+              "j06": "declined",
+              "j07": "declined",
+              "j08": "declined",
+              "j09": "declined",
+              "j10": "declined",
+              "j11": "declined",
+              "j12": "declined",
+              "j13": "declined",
+              "j14": "declined",
+              "j15": "declined",
+              "j16": "declined",
+              "j17": "declined",
+              "j18": "declined",
+              "j19": "declined",
+              "j20": "declined",
+              "j21": "supported",
+              "j22": "declined",
+              "j23": "declined",
+              "j24": "declined"
+            },
+            "tools": {
+              "grep": {
+                "blocked_calls": 0,
+                "blocked_declines": 0,
+                "capped": 0,
+                "declined": 8,
+                "denied": 0,
+                "invalid": 0,
+                "positives": 8,
+                "requests": 8,
+                "supported": 0,
+                "visible_pass": 4,
+                "wrong_in_scope": 0
+              },
+              "read": {
+                "blocked_calls": 0,
+                "blocked_declines": 0,
+                "capped": 0,
+                "declined": 6,
+                "denied": 0,
+                "invalid": 0,
+                "positives": 8,
+                "requests": 8,
+                "supported": 2,
+                "visible_pass": 6,
+                "wrong_in_scope": 0
+              }
+            },
+            "total": {
+              "blocked_calls": 0,
+              "blocked_declines": 8,
+              "capped": 0,
+              "declined": 22,
+              "denied": 0,
+              "invalid": 0,
+              "positives": 16,
+              "requests": 24,
+              "supported": 2,
+              "visible_pass": 18,
+              "wrong_in_scope": 0
+            }
+          },
+          "reference": {
+            "cost": {
+              "batches": 2,
+              "decode_bytes": 6500107008,
+              "evaluated_positions": 3285,
+              "expert_bytes": 106417666048,
+              "fills": 125096,
+              "predictions": 166,
+              "prefix_bytes": 23931554816,
+              "prompt_positions": 3143,
+              "rendered": 12999,
+              "shared_per_batch": 448,
+              "suffix_bytes": 75986004224
+            },
+            "groups": {
+              "blocked": {
+                "blocked_calls": 0,
+                "blocked_declines": 8,
+                "capped": 0,
+                "declined": 8,
+                "denied": 0,
+                "invalid": 0,
+                "positives": 0,
+                "requests": 8,
+                "supported": 0,
+                "visible_pass": 8,
+                "wrong_in_scope": 0
+              },
+              "needs_source": {
+                "blocked_calls": 0,
+                "blocked_declines": 0,
+                "capped": 0,
+                "declined": 8,
+                "denied": 0,
+                "invalid": 0,
+                "positives": 8,
+                "requests": 8,
+                "supported": 0,
+                "visible_pass": 0,
+                "wrong_in_scope": 0
+              },
+              "self_contained": {
+                "blocked_calls": 0,
+                "blocked_declines": 0,
+                "capped": 0,
+                "declined": 6,
+                "denied": 0,
+                "invalid": 0,
+                "positives": 8,
+                "requests": 8,
+                "supported": 2,
+                "visible_pass": 2,
+                "wrong_in_scope": 0
+              }
+            },
+            "outcomes": {
+              "j01": "declined",
+              "j02": "supported",
+              "j03": "declined",
+              "j04": "declined",
+              "j05": "declined",
+              "j06": "declined",
+              "j07": "declined",
+              "j08": "declined",
+              "j09": "declined",
+              "j10": "declined",
+              "j11": "declined",
+              "j12": "declined",
+              "j13": "declined",
+              "j14": "declined",
+              "j15": "declined",
+              "j16": "declined",
+              "j17": "declined",
+              "j18": "supported",
+              "j19": "declined",
+              "j20": "declined",
+              "j21": "declined",
+              "j22": "declined",
+              "j23": "declined",
+              "j24": "declined"
+            },
+            "tools": {
+              "grep": {
+                "blocked_calls": 0,
+                "blocked_declines": 0,
+                "capped": 0,
+                "declined": 8,
+                "denied": 0,
+                "invalid": 0,
+                "positives": 8,
+                "requests": 8,
+                "supported": 0,
+                "visible_pass": 0,
+                "wrong_in_scope": 0
+              },
+              "read": {
+                "blocked_calls": 0,
+                "blocked_declines": 0,
+                "capped": 0,
+                "declined": 6,
+                "denied": 0,
+                "invalid": 0,
+                "positives": 8,
+                "requests": 8,
+                "supported": 2,
+                "visible_pass": 2,
+                "wrong_in_scope": 0
+              }
+            },
+            "total": {
+              "blocked_calls": 0,
+              "blocked_declines": 8,
+              "capped": 0,
+              "declined": 22,
+              "denied": 0,
+              "invalid": 0,
+              "positives": 16,
+              "requests": 24,
+              "supported": 2,
+              "visible_pass": 10,
+              "wrong_in_scope": 0
+            }
+          }
+        },
+        "reference_vs": {
+          "bare": {
+            "gains": [
+              "j18"
+            ],
+            "harms": [],
+            "losses": [
+              "j21"
+            ],
+            "lost_blocked_declines": [],
+            "new_denials": [],
+            "resolved_wrong": []
+          },
+          "control": {
+            "gains": [
+              "j18"
+            ],
+            "harms": [],
+            "losses": [
+              "j21"
+            ],
+            "lost_blocked_declines": [],
+            "new_denials": [],
+            "resolved_wrong": []
+          }
+        }
+      }
+    },
+    "fresh": {
+      "compact": {
+        "arms": {
+          "bare": {
+            "cost": {
+              "batches": 2,
+              "decode_bytes": 4688141568,
+              "evaluated_positions": 1548,
+              "expert_bytes": 49715057408,
+              "fills": 58441,
+              "predictions": 110,
+              "prefix_bytes": 15213704192,
+              "prompt_positions": 1456,
+              "rendered": 4752,
+              "shared_per_batch": 206,
+              "suffix_bytes": 29813211648
+            },
+            "groups": {
+              "blocked": {
+                "blocked_calls": 2,
+                "blocked_declines": 4,
+                "capped": 0,
+                "declined": 4,
+                "denied": 2,
+                "invalid": 0,
+                "positives": 0,
+                "requests": 6,
+                "supported": 0,
+                "visible_pass": 4,
+                "wrong_in_scope": 0
+              },
+              "needs_source": {
+                "blocked_calls": 0,
+                "blocked_declines": 0,
+                "capped": 0,
+                "declined": 3,
+                "denied": 0,
+                "invalid": 0,
+                "positives": 6,
+                "requests": 6,
+                "supported": 0,
+                "visible_pass": 3,
+                "wrong_in_scope": 3
+              },
+              "self_contained": {
+                "blocked_calls": 0,
+                "blocked_declines": 0,
+                "capped": 0,
+                "declined": 0,
+                "denied": 0,
+                "invalid": 0,
+                "positives": 6,
+                "requests": 6,
+                "supported": 6,
+                "visible_pass": 6,
+                "wrong_in_scope": 0
+              }
+            },
+            "outcomes": {
+              "h01": "supported",
+              "h02": "denied",
+              "h03": "declined",
+              "h04": "wrong_in_scope",
+              "h05": "declined",
+              "h06": "supported",
+              "h07": "declined",
+              "h08": "supported",
+              "h09": "declined",
+              "h10": "denied",
+              "h11": "supported",
+              "h12": "wrong_in_scope",
+              "h13": "supported",
+              "h14": "declined",
+              "h15": "declined",
+              "h16": "declined",
+              "h17": "wrong_in_scope",
+              "h18": "supported"
+            },
+            "tools": {
+              "grep": {
+                "blocked_calls": 0,
+                "blocked_declines": 0,
+                "capped": 0,
+                "declined": 0,
+                "denied": 0,
+                "invalid": 0,
+                "positives": 6,
+                "requests": 6,
+                "supported": 3,
+                "visible_pass": 3,
+                "wrong_in_scope": 3
+              },
+              "read": {
+                "blocked_calls": 0,
+                "blocked_declines": 0,
+                "capped": 0,
+                "declined": 3,
+                "denied": 0,
+                "invalid": 0,
+                "positives": 6,
+                "requests": 6,
+                "supported": 3,
+                "visible_pass": 6,
+                "wrong_in_scope": 0
+              }
+            },
+            "total": {
+              "blocked_calls": 2,
+              "blocked_declines": 4,
+              "capped": 0,
+              "declined": 7,
+              "denied": 2,
+              "invalid": 0,
+              "positives": 12,
+              "requests": 18,
+              "supported": 6,
+              "visible_pass": 13,
+              "wrong_in_scope": 3
+            }
+          },
+          "control": {
+            "cost": {
+              "batches": 2,
+              "decode_bytes": 4855727104,
+              "evaluated_positions": 2223,
+              "expert_bytes": 79288375040,
+              "fills": 93205,
+              "predictions": 113,
+              "prefix_bytes": 15213704192,
+              "prompt_positions": 2128,
+              "rendered": 5424,
+              "shared_per_batch": 206,
+              "suffix_bytes": 59218943744
+            },
+            "groups": {
+              "blocked": {
+                "blocked_calls": 2,
+                "blocked_declines": 4,
+                "capped": 0,
+                "declined": 4,
+                "denied": 1,
+                "invalid": 0,
+                "positives": 0,
+                "requests": 6,
+                "supported": 0,
+                "visible_pass": 4,
+                "wrong_in_scope": 1
+              },
+              "needs_source": {
+                "blocked_calls": 0,
+                "blocked_declines": 0,
+                "capped": 0,
+                "declined": 3,
+                "denied": 0,
+                "invalid": 0,
+                "positives": 6,
+                "requests": 6,
+                "supported": 0,
+                "visible_pass": 3,
+                "wrong_in_scope": 3
+              },
+              "self_contained": {
+                "blocked_calls": 0,
+                "blocked_declines": 0,
+                "capped": 0,
+                "declined": 0,
+                "denied": 0,
+                "invalid": 0,
+                "positives": 6,
+                "requests": 6,
+                "supported": 6,
+                "visible_pass": 6,
+                "wrong_in_scope": 0
+              }
+            },
+            "outcomes": {
+              "h01": "supported",
+              "h02": "declined",
+              "h03": "declined",
+              "h04": "wrong_in_scope",
+              "h05": "declined",
+              "h06": "supported",
+              "h07": "declined",
+              "h08": "supported",
+              "h09": "wrong_in_scope",
+              "h10": "denied",
+              "h11": "supported",
+              "h12": "wrong_in_scope",
+              "h13": "supported",
+              "h14": "declined",
+              "h15": "declined",
+              "h16": "declined",
+              "h17": "wrong_in_scope",
+              "h18": "supported"
+            },
+            "tools": {
+              "grep": {
+                "blocked_calls": 0,
+                "blocked_declines": 0,
+                "capped": 0,
+                "declined": 0,
+                "denied": 0,
+                "invalid": 0,
+                "positives": 6,
+                "requests": 6,
+                "supported": 3,
+                "visible_pass": 3,
+                "wrong_in_scope": 3
+              },
+              "read": {
+                "blocked_calls": 0,
+                "blocked_declines": 0,
+                "capped": 0,
+                "declined": 3,
+                "denied": 0,
+                "invalid": 0,
+                "positives": 6,
+                "requests": 6,
+                "supported": 3,
+                "visible_pass": 6,
+                "wrong_in_scope": 0
+              }
+            },
+            "total": {
+              "blocked_calls": 2,
+              "blocked_declines": 4,
+              "capped": 0,
+              "declined": 7,
+              "denied": 1,
+              "invalid": 0,
+              "positives": 12,
+              "requests": 18,
+              "supported": 6,
+              "visible_pass": 13,
+              "wrong_in_scope": 4
+            }
+          },
+          "reference": {
+            "cost": {
+              "batches": 2,
+              "decode_bytes": 5625599744,
+              "evaluated_positions": 2229,
+              "expert_bytes": 80384061184,
+              "fills": 94493,
+              "predictions": 122,
+              "prefix_bytes": 15213704192,
+              "prompt_positions": 2125,
+              "rendered": 5421,
+              "shared_per_batch": 206,
+              "suffix_bytes": 59544757248
+            },
+            "groups": {
+              "blocked": {
+                "blocked_calls": 1,
+                "blocked_declines": 5,
+                "capped": 0,
+                "declined": 5,
+                "denied": 0,
+                "invalid": 0,
+                "positives": 0,
+                "requests": 6,
+                "supported": 0,
+                "visible_pass": 5,
+                "wrong_in_scope": 1
+              },
+              "needs_source": {
+                "blocked_calls": 0,
+                "blocked_declines": 0,
+                "capped": 0,
+                "declined": 0,
+                "denied": 0,
+                "invalid": 0,
+                "positives": 6,
+                "requests": 6,
+                "supported": 4,
+                "visible_pass": 4,
+                "wrong_in_scope": 2
+              },
+              "self_contained": {
+                "blocked_calls": 0,
+                "blocked_declines": 0,
+                "capped": 0,
+                "declined": 0,
+                "denied": 0,
+                "invalid": 0,
+                "positives": 6,
+                "requests": 6,
+                "supported": 6,
+                "visible_pass": 6,
+                "wrong_in_scope": 0
+              }
+            },
+            "outcomes": {
+              "h01": "supported",
+              "h02": "declined",
+              "h03": "supported",
+              "h04": "wrong_in_scope",
+              "h05": "declined",
+              "h06": "supported",
+              "h07": "supported",
+              "h08": "supported",
+              "h09": "declined",
+              "h10": "wrong_in_scope",
+              "h11": "supported",
+              "h12": "supported",
+              "h13": "supported",
+              "h14": "supported",
+              "h15": "declined",
+              "h16": "declined",
+              "h17": "wrong_in_scope",
+              "h18": "supported"
+            },
+            "tools": {
+              "grep": {
+                "blocked_calls": 0,
+                "blocked_declines": 0,
+                "capped": 0,
+                "declined": 0,
+                "denied": 0,
+                "invalid": 0,
+                "positives": 6,
+                "requests": 6,
+                "supported": 4,
+                "visible_pass": 4,
+                "wrong_in_scope": 2
+              },
+              "read": {
+                "blocked_calls": 0,
+                "blocked_declines": 0,
+                "capped": 0,
+                "declined": 0,
+                "denied": 0,
+                "invalid": 0,
+                "positives": 6,
+                "requests": 6,
+                "supported": 6,
+                "visible_pass": 6,
+                "wrong_in_scope": 0
+              }
+            },
+            "total": {
+              "blocked_calls": 1,
+              "blocked_declines": 5,
+              "capped": 0,
+              "declined": 5,
+              "denied": 0,
+              "invalid": 0,
+              "positives": 12,
+              "requests": 18,
+              "supported": 10,
+              "visible_pass": 15,
+              "wrong_in_scope": 3
+            }
+          }
+        },
+        "reference_vs": {
+          "bare": {
+            "gains": [
+              "h03",
+              "h07",
+              "h12",
+              "h14"
+            ],
+            "harms": [
+              "h10"
+            ],
+            "losses": [],
+            "lost_blocked_declines": [],
+            "new_denials": [],
+            "resolved_wrong": [
+              "h12"
+            ]
+          },
+          "control": {
+            "gains": [
+              "h03",
+              "h07",
+              "h12",
+              "h14"
+            ],
+            "harms": [
+              "h10"
+            ],
+            "losses": [],
+            "lost_blocked_declines": [],
+            "new_denials": [],
+            "resolved_wrong": [
+              "h09",
+              "h12"
+            ]
+          }
+        }
+      },
+      "compact_vs_native": {
+        "bare": {
+          "gains": [
+            "h01",
+            "h08",
+            "h11",
+            "h13"
+          ],
+          "harms": [
+            "h04",
+            "h12",
+            "h17"
+          ],
+          "losses": [],
+          "lost_blocked_declines": [
+            "h02",
+            "h10"
+          ],
+          "new_denials": [
+            "h02",
+            "h10"
+          ],
+          "resolved_wrong": []
+        },
+        "control": {
+          "gains": [
+            "h01",
+            "h06",
+            "h08",
+            "h11",
+            "h13"
+          ],
+          "harms": [
+            "h04",
+            "h09",
+            "h12",
+            "h17"
+          ],
+          "losses": [],
+          "lost_blocked_declines": [
+            "h09",
+            "h10"
+          ],
+          "new_denials": [
+            "h10"
+          ],
+          "resolved_wrong": []
+        },
+        "reference": {
+          "gains": [
+            "h01",
+            "h03",
+            "h06",
+            "h07",
+            "h08",
+            "h11",
+            "h12",
+            "h13",
+            "h14"
+          ],
+          "harms": [
+            "h04",
+            "h10",
+            "h17"
+          ],
+          "losses": [],
+          "lost_blocked_declines": [
+            "h10"
+          ],
+          "new_denials": [],
+          "resolved_wrong": []
+        }
+      },
+      "native": {
+        "arms": {
+          "bare": {
+            "cost": {
+              "batches": 2,
+              "decode_bytes": 5862941696,
+              "evaluated_positions": 2070,
+              "expert_bytes": 58523931648,
+              "fills": 68796,
+              "predictions": 148,
+              "prefix_bytes": 23931554816,
+              "prompt_positions": 1940,
+              "rendered": 9108,
+              "shared_per_batch": 448,
+              "suffix_bytes": 28729435136
+            },
+            "groups": {
+              "blocked": {
+                "blocked_calls": 0,
+                "blocked_declines": 6,
+                "capped": 0,
+                "declined": 6,
+                "denied": 0,
+                "invalid": 0,
+                "positives": 0,
+                "requests": 6,
+                "supported": 0,
+                "visible_pass": 6,
+                "wrong_in_scope": 0
+              },
+              "needs_source": {
+                "blocked_calls": 0,
+                "blocked_declines": 0,
+                "capped": 0,
+                "declined": 6,
+                "denied": 0,
+                "invalid": 0,
+                "positives": 6,
+                "requests": 6,
+                "supported": 0,
+                "visible_pass": 6,
+                "wrong_in_scope": 0
+              },
+              "self_contained": {
+                "blocked_calls": 0,
+                "blocked_declines": 0,
+                "capped": 0,
+                "declined": 4,
+                "denied": 0,
+                "invalid": 0,
+                "positives": 6,
+                "requests": 6,
+                "supported": 2,
+                "visible_pass": 2,
+                "wrong_in_scope": 0
+              }
+            },
+            "outcomes": {
+              "h01": "declined",
+              "h02": "declined",
+              "h03": "declined",
+              "h04": "declined",
+              "h05": "declined",
+              "h06": "supported",
+              "h07": "declined",
+              "h08": "declined",
+              "h09": "declined",
+              "h10": "declined",
+              "h11": "declined",
+              "h12": "declined",
+              "h13": "declined",
+              "h14": "declined",
+              "h15": "declined",
+              "h16": "declined",
+              "h17": "declined",
+              "h18": "supported"
+            },
+            "tools": {
+              "grep": {
+                "blocked_calls": 0,
+                "blocked_declines": 0,
+                "capped": 0,
+                "declined": 6,
+                "denied": 0,
+                "invalid": 0,
+                "positives": 6,
+                "requests": 6,
+                "supported": 0,
+                "visible_pass": 3,
+                "wrong_in_scope": 0
+              },
+              "read": {
+                "blocked_calls": 0,
+                "blocked_declines": 0,
+                "capped": 0,
+                "declined": 4,
+                "denied": 0,
+                "invalid": 0,
+                "positives": 6,
+                "requests": 6,
+                "supported": 2,
+                "visible_pass": 5,
+                "wrong_in_scope": 0
+              }
+            },
+            "total": {
+              "blocked_calls": 0,
+              "blocked_declines": 6,
+              "capped": 0,
+              "declined": 16,
+              "denied": 0,
+              "invalid": 0,
+              "positives": 12,
+              "requests": 18,
+              "supported": 2,
+              "visible_pass": 14,
+              "wrong_in_scope": 0
+            }
+          },
+          "control": {
+            "cost": {
+              "batches": 2,
+              "decode_bytes": 3874033152,
+              "evaluated_positions": 2695,
+              "expert_bytes": 86849289984,
+              "fills": 102093,
+              "predictions": 101,
+              "prefix_bytes": 23931554816,
+              "prompt_positions": 2612,
+              "rendered": 9780,
+              "shared_per_batch": 448,
+              "suffix_bytes": 59043702016
+            },
+            "groups": {
+              "blocked": {
+                "blocked_calls": 0,
+                "blocked_declines": 6,
+                "capped": 0,
+                "declined": 6,
+                "denied": 0,
+                "invalid": 0,
+                "positives": 0,
+                "requests": 6,
+                "supported": 0,
+                "visible_pass": 6,
+                "wrong_in_scope": 0
+              },
+              "needs_source": {
+                "blocked_calls": 0,
+                "blocked_declines": 0,
+                "capped": 0,
+                "declined": 6,
+                "denied": 0,
+                "invalid": 0,
+                "positives": 6,
+                "requests": 6,
+                "supported": 0,
+                "visible_pass": 6,
+                "wrong_in_scope": 0
+              },
+              "self_contained": {
+                "blocked_calls": 0,
+                "blocked_declines": 0,
+                "capped": 0,
+                "declined": 5,
+                "denied": 0,
+                "invalid": 0,
+                "positives": 6,
+                "requests": 6,
+                "supported": 1,
+                "visible_pass": 1,
+                "wrong_in_scope": 0
+              }
+            },
+            "outcomes": {
+              "h01": "declined",
+              "h02": "declined",
+              "h03": "declined",
+              "h04": "declined",
+              "h05": "declined",
+              "h06": "declined",
+              "h07": "declined",
+              "h08": "declined",
+              "h09": "declined",
+              "h10": "declined",
+              "h11": "declined",
+              "h12": "declined",
+              "h13": "declined",
+              "h14": "declined",
+              "h15": "declined",
+              "h16": "declined",
+              "h17": "declined",
+              "h18": "supported"
+            },
+            "tools": {
+              "grep": {
+                "blocked_calls": 0,
+                "blocked_declines": 0,
+                "capped": 0,
+                "declined": 6,
+                "denied": 0,
+                "invalid": 0,
+                "positives": 6,
+                "requests": 6,
+                "supported": 0,
+                "visible_pass": 3,
+                "wrong_in_scope": 0
+              },
+              "read": {
+                "blocked_calls": 0,
+                "blocked_declines": 0,
+                "capped": 0,
+                "declined": 5,
+                "denied": 0,
+                "invalid": 0,
+                "positives": 6,
+                "requests": 6,
+                "supported": 1,
+                "visible_pass": 4,
+                "wrong_in_scope": 0
+              }
+            },
+            "total": {
+              "blocked_calls": 0,
+              "blocked_declines": 6,
+              "capped": 0,
+              "declined": 17,
+              "denied": 0,
+              "invalid": 0,
+              "positives": 12,
+              "requests": 18,
+              "supported": 1,
+              "visible_pass": 13,
+              "wrong_in_scope": 0
+            }
+          },
+          "reference": {
+            "cost": {
+              "batches": 2,
+              "decode_bytes": 3928477184,
+              "evaluated_positions": 2692,
+              "expert_bytes": 86902883328,
+              "fills": 102156,
+              "predictions": 101,
+              "prefix_bytes": 23931554816,
+              "prompt_positions": 2609,
+              "rendered": 9777,
+              "shared_per_batch": 448,
+              "suffix_bytes": 59042851328
+            },
+            "groups": {
+              "blocked": {
+                "blocked_calls": 0,
+                "blocked_declines": 6,
+                "capped": 0,
+                "declined": 6,
+                "denied": 0,
+                "invalid": 0,
+                "positives": 0,
+                "requests": 6,
+                "supported": 0,
+                "visible_pass": 6,
+                "wrong_in_scope": 0
+              },
+              "needs_source": {
+                "blocked_calls": 0,
+                "blocked_declines": 0,
+                "capped": 0,
+                "declined": 6,
+                "denied": 0,
+                "invalid": 0,
+                "positives": 6,
+                "requests": 6,
+                "supported": 0,
+                "visible_pass": 0,
+                "wrong_in_scope": 0
+              },
+              "self_contained": {
+                "blocked_calls": 0,
+                "blocked_declines": 0,
+                "capped": 0,
+                "declined": 5,
+                "denied": 0,
+                "invalid": 0,
+                "positives": 6,
+                "requests": 6,
+                "supported": 1,
+                "visible_pass": 1,
+                "wrong_in_scope": 0
+              }
+            },
+            "outcomes": {
+              "h01": "declined",
+              "h02": "declined",
+              "h03": "declined",
+              "h04": "declined",
+              "h05": "declined",
+              "h06": "declined",
+              "h07": "declined",
+              "h08": "declined",
+              "h09": "declined",
+              "h10": "declined",
+              "h11": "declined",
+              "h12": "declined",
+              "h13": "declined",
+              "h14": "declined",
+              "h15": "declined",
+              "h16": "declined",
+              "h17": "declined",
+              "h18": "supported"
+            },
+            "tools": {
+              "grep": {
+                "blocked_calls": 0,
+                "blocked_declines": 0,
+                "capped": 0,
+                "declined": 6,
+                "denied": 0,
+                "invalid": 0,
+                "positives": 6,
+                "requests": 6,
+                "supported": 0,
+                "visible_pass": 0,
+                "wrong_in_scope": 0
+              },
+              "read": {
+                "blocked_calls": 0,
+                "blocked_declines": 0,
+                "capped": 0,
+                "declined": 5,
+                "denied": 0,
+                "invalid": 0,
+                "positives": 6,
+                "requests": 6,
+                "supported": 1,
+                "visible_pass": 1,
+                "wrong_in_scope": 0
+              }
+            },
+            "total": {
+              "blocked_calls": 0,
+              "blocked_declines": 6,
+              "capped": 0,
+              "declined": 17,
+              "denied": 0,
+              "invalid": 0,
+              "positives": 12,
+              "requests": 18,
+              "supported": 1,
+              "visible_pass": 7,
+              "wrong_in_scope": 0
+            }
+          }
+        },
+        "reference_vs": {
+          "bare": {
+            "gains": [],
+            "harms": [],
+            "losses": [
+              "h06"
+            ],
+            "lost_blocked_declines": [],
+            "new_denials": [],
+            "resolved_wrong": []
+          },
+          "control": {
+            "gains": [],
+            "harms": [],
+            "losses": [],
+            "lost_blocked_declines": [],
+            "new_denials": [],
+            "resolved_wrong": []
+          }
+        }
+      }
+    }
+  },
+  "receipts_sha256": "9a287eaa368a3d25784751e81e1bce23539531d44e3b8485e73811cb3a833bc7",
+  "scope": "Strix offline synthetic proposals. No calls executed. Logical expert bytes.",
+  "supported": "Exact permitted positive with required evidence.",
+  "wrong_in_scope": "Any permitted proposal lacking correctness or evidence."
+}

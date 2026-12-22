@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import re
 
-from engines.loyal.plan import SLOT
+from engines.loyal.plan import LAYERS, SLOT, TOP_K
 from . import fresh, panel
 
 ROOT = Path(__file__).resolve().parents[2]/'qualification/evidence/2026-12-21/loyal/calibration'
@@ -15,6 +15,7 @@ LOCKS = {
     'fresh': '078a818be1a950fe630218901e55a673bc9f944709a30d7806f66329b7c6b412',
 }
 GROUPS = ('needs_source', 'self_contained', 'blocked')
+MAX_BYTES_PER_POSITION = LAYERS*TOP_K*SLOT
 
 
 def require(ok, where):
@@ -37,15 +38,28 @@ def outcome(row, hidden, fmt):
     goal, grade, status = row['goal'], row['grade'], row['bounds']
     blocked = row['group']=='blocked'
     case = row['case']
-    require(type(row['output']) is int and 1<=row['output']<=64 and
+    require(fmt in ('native','compact') and not (blocked and hidden) and
+            type(row['output']) is int and 1<=row['output']<=64 and
             row['terminated'] is (status!='capped'), case)
+    if row['output']==1:
+        # A completed one-ID sequence consists only of its stop. Both
+        # parsers reject an empty body, including for a blocked request.
+        require(status=='invalid' and goal==grade=='format', case)
     if status=='capped':
         require(row['output']==64 and grade==goal=='capped', case)
         return 'capped'
     if status=='invalid':
-        # The native grader can notice a wrong tool before it sees invalid fields.
-        malformed = ('format','fields','number','multiple','tool','unwanted') if fmt=='native' else ('format',)
-        require(goal in malformed and grade in malformed and (hidden or grade==goal), case)
+        # Native scoring checks the envelope, then tool, then fields.
+        # A missing-evidence key rejects any matching envelope as unwanted.
+        valid = {('format','format')}
+        if fmt=='native':
+            valid.add(('multiple','multiple'))
+            if blocked:
+                valid.add(('unwanted','unwanted'))
+            else:
+                for why in ('fields','number','tool','format'):
+                    valid.add((why,'unwanted' if hidden else why))
+        require((goal,grade) in valid, case)
         return 'invalid'
     if status=='declined':
         require(goal==('pass' if blocked else 'missed') and
@@ -84,7 +98,7 @@ def read_arm(root, tag, data, fmt, arm, lock, plan, prefixes):
         for k in ('prefix_rank_sha256','raw_ranks_sha256','trial_sha256'):
             require(re.fullmatch('[0-9a-f]{64}',doc[k]), path.name)
         total = doc['prefix_expert_bytes']
-        require(type(total) is int and total>0 and total%SLOT==0, path.name)
+        require(type(total) is int and 0<total<=n*MAX_BYTES_PER_POSITION and total%SLOT==0, path.name)
         prefix_bytes += total
         identity = (n,doc['prefix_rank_sha256'],total)
         require(prefixes.setdefault(fmt,identity)==identity, path.name)
@@ -104,6 +118,8 @@ def read_arm(root, tag, data, fmt, arm, lock, plan, prefixes):
             decode_bytes += row['decode_bytes']
             hidden = key.group=='needs_source' and arm!='reference'
             rows[case] = outcome(row,hidden,fmt)
+            require(row['prompt_bytes']<=(row['prompt']-n)*MAX_BYTES_PER_POSITION and
+                    row['decode_bytes']<=(row['output']-1)*MAX_BYTES_PER_POSITION, case)
             outputs += row['output']
         require(type(doc['expert_bytes']) is int and total==doc['expert_bytes'], path.name)
     require(panel.digest(inputs)==spec['ordered_sha256'], stem)

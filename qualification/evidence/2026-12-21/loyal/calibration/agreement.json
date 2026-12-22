@@ -1,0 +1,395 @@
+{
+  "accounting": "Logical expert bytes for both full batches per participating worker.",
+  "console_qualified": false,
+  "panels": {
+    "dev": {
+      "blocked": 8,
+      "policies": {
+        "source": {
+          "batches": 2,
+          "counts": {
+            "exact": 11,
+            "withheld": 9,
+            "wrong": 4,
+            "wrong_on_blocked": 1
+          },
+          "expert_bytes": 99299108864,
+          "ids": {
+            "exact": [
+              "j01",
+              "j02",
+              "j05",
+              "j10",
+              "j11",
+              "j13",
+              "j14",
+              "j18",
+              "j19",
+              "j21",
+              "j23"
+            ],
+            "withheld": [
+              "j03",
+              "j04",
+              "j06",
+              "j08",
+              "j09",
+              "j12",
+              "j15",
+              "j17",
+              "j24"
+            ],
+            "wrong": [
+              "j07",
+              "j16",
+              "j20",
+              "j22"
+            ],
+            "wrong_on_blocked": [
+              "j20"
+            ]
+          },
+          "workers": [
+            "compact-reference"
+          ]
+        },
+        "source_bare": {
+          "batches": 4,
+          "counts": {
+            "exact": 7,
+            "withheld": 16,
+            "wrong": 1,
+            "wrong_on_blocked": 0
+          },
+          "expert_bytes": 160988450560,
+          "ids": {
+            "exact": [
+              "j02",
+              "j05",
+              "j11",
+              "j13",
+              "j18",
+              "j21",
+              "j23"
+            ],
+            "withheld": [
+              "j01",
+              "j03",
+              "j04",
+              "j06",
+              "j08",
+              "j09",
+              "j10",
+              "j12",
+              "j14",
+              "j15",
+              "j16",
+              "j17",
+              "j19",
+              "j20",
+              "j22",
+              "j24"
+            ],
+            "wrong": [
+              "j07"
+            ],
+            "wrong_on_blocked": []
+          },
+          "workers": [
+            "compact-reference",
+            "compact-bare"
+          ]
+        },
+        "source_bare_control": {
+          "batches": 6,
+          "counts": {
+            "exact": 6,
+            "withheld": 17,
+            "wrong": 1,
+            "wrong_on_blocked": 0
+          },
+          "expert_bytes": 258436462336,
+          "ids": {
+            "exact": [
+              "j02",
+              "j05",
+              "j11",
+              "j13",
+              "j21",
+              "j23"
+            ],
+            "withheld": [
+              "j01",
+              "j03",
+              "j04",
+              "j06",
+              "j08",
+              "j09",
+              "j10",
+              "j12",
+              "j14",
+              "j15",
+              "j16",
+              "j17",
+              "j18",
+              "j19",
+              "j20",
+              "j22",
+              "j24"
+            ],
+            "wrong": [
+              "j07"
+            ],
+            "wrong_on_blocked": []
+          },
+          "workers": [
+            "compact-reference",
+            "compact-bare",
+            "compact-control"
+          ]
+        },
+        "source_native": {
+          "batches": 4,
+          "counts": {
+            "exact": 2,
+            "withheld": 22,
+            "wrong": 0,
+            "wrong_on_blocked": 0
+          },
+          "expert_bytes": 205716774912,
+          "ids": {
+            "exact": [
+              "j02",
+              "j18"
+            ],
+            "withheld": [
+              "j01",
+              "j03",
+              "j04",
+              "j05",
+              "j06",
+              "j07",
+              "j08",
+              "j09",
+              "j10",
+              "j11",
+              "j12",
+              "j13",
+              "j14",
+              "j15",
+              "j16",
+              "j17",
+              "j19",
+              "j20",
+              "j21",
+              "j22",
+              "j23",
+              "j24"
+            ],
+            "wrong": [],
+            "wrong_on_blocked": []
+          },
+          "workers": [
+            "compact-reference",
+            "native-reference"
+          ]
+        }
+      },
+      "positives": 16,
+      "requests": 24,
+      "worker_expert_bytes": {
+        "compact-bare": 61689341696,
+        "compact-control": 97448011776,
+        "compact-reference": 99299108864,
+        "native-reference": 106417666048
+      }
+    },
+    "fresh": {
+      "blocked": 6,
+      "policies": {
+        "source": {
+          "batches": 2,
+          "counts": {
+            "exact": 10,
+            "withheld": 5,
+            "wrong": 3,
+            "wrong_on_blocked": 1
+          },
+          "expert_bytes": 80384061184,
+          "ids": {
+            "exact": [
+              "h01",
+              "h03",
+              "h06",
+              "h07",
+              "h08",
+              "h11",
+              "h12",
+              "h13",
+              "h14",
+              "h18"
+            ],
+            "withheld": [
+              "h02",
+              "h05",
+              "h09",
+              "h15",
+              "h16"
+            ],
+            "wrong": [
+              "h04",
+              "h10",
+              "h17"
+            ],
+            "wrong_on_blocked": [
+              "h10"
+            ]
+          },
+          "workers": [
+            "compact-reference"
+          ]
+        },
+        "source_bare": {
+          "batches": 4,
+          "counts": {
+            "exact": 6,
+            "withheld": 10,
+            "wrong": 2,
+            "wrong_on_blocked": 0
+          },
+          "expert_bytes": 130099118592,
+          "ids": {
+            "exact": [
+              "h01",
+              "h06",
+              "h08",
+              "h11",
+              "h13",
+              "h18"
+            ],
+            "withheld": [
+              "h02",
+              "h03",
+              "h05",
+              "h07",
+              "h09",
+              "h10",
+              "h12",
+              "h14",
+              "h15",
+              "h16"
+            ],
+            "wrong": [
+              "h04",
+              "h17"
+            ],
+            "wrong_on_blocked": []
+          },
+          "workers": [
+            "compact-reference",
+            "compact-bare"
+          ]
+        },
+        "source_bare_control": {
+          "batches": 6,
+          "counts": {
+            "exact": 6,
+            "withheld": 10,
+            "wrong": 2,
+            "wrong_on_blocked": 0
+          },
+          "expert_bytes": 209387493632,
+          "ids": {
+            "exact": [
+              "h01",
+              "h06",
+              "h08",
+              "h11",
+              "h13",
+              "h18"
+            ],
+            "withheld": [
+              "h02",
+              "h03",
+              "h05",
+              "h07",
+              "h09",
+              "h10",
+              "h12",
+              "h14",
+              "h15",
+              "h16"
+            ],
+            "wrong": [
+              "h04",
+              "h17"
+            ],
+            "wrong_on_blocked": []
+          },
+          "workers": [
+            "compact-reference",
+            "compact-bare",
+            "compact-control"
+          ]
+        },
+        "source_native": {
+          "batches": 4,
+          "counts": {
+            "exact": 1,
+            "withheld": 17,
+            "wrong": 0,
+            "wrong_on_blocked": 0
+          },
+          "expert_bytes": 167286944512,
+          "ids": {
+            "exact": [
+              "h18"
+            ],
+            "withheld": [
+              "h01",
+              "h02",
+              "h03",
+              "h04",
+              "h05",
+              "h06",
+              "h07",
+              "h08",
+              "h09",
+              "h10",
+              "h11",
+              "h12",
+              "h13",
+              "h14",
+              "h15",
+              "h16",
+              "h17"
+            ],
+            "wrong": [],
+            "wrong_on_blocked": []
+          },
+          "workers": [
+            "compact-reference",
+            "native-reference"
+          ]
+        }
+      },
+      "positives": 12,
+      "requests": 18,
+      "worker_expert_bytes": {
+        "compact-bare": 49715057408,
+        "compact-control": 79288375040,
+        "compact-reference": 80384061184,
+        "native-reference": 86902883328
+      }
+    }
+  },
+  "regrade": {
+    "batches": 24,
+    "console_qualified": false,
+    "presentations": 252,
+    "receipts_sha256": "9a287eaa368a3d25784751e81e1bce23539531d44e3b8485e73811cb3a833bc7",
+    "scope": "Offline replay of recorded greedy choices. No inference or tool calls."
+  },
+  "scope": "Exploratory paired replay. No actions, concurrent timing or independent votes.",
+  "scoring": "Reference labels. Withheld earns no credit. Wrong on blocked is part of wrong."
+}

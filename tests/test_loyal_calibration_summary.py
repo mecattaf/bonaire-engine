@@ -6,7 +6,130 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from references.loyal_calibration import summary as s
+from references.loyal_calibration import summary as s, regrade as rg
+
+
+class RegradeTests(unittest.TestCase):
+    def test_stop_only_and_invalid_pairs(self):
+        blank = dict(case='h03',group='needs_source',goal='format',grade='format',
+                     bounds='invalid',terminated=True,output=1)
+        for fmt in ('native','compact'):
+            self.assertEqual(s.outcome(blank,False,fmt),'invalid')
+            for bounds,why in [('permitted','pass'),('declined','missed'),('denied','tool'),
+                               ('invalid','fields')]:
+                with self.assertRaises(ValueError):
+                    s.outcome(dict(blank,bounds=bounds,grade=why,goal=why),False,fmt)
+        partial = dict(blank,output=4,goal='number',grade='unwanted')
+        self.assertEqual(s.outcome(partial,True,'native'),'invalid')
+        for change,hidden in [({'goal':'multiple'},True),({'grade':'fields'},True),
+                              ({'grade':'number','group':'blocked'},False),({},False)]:
+            with self.assertRaises(ValueError):
+                s.outcome(dict(partial,**change),hidden,'native')
+
+    def test_raw_classification(self):
+        for data in (s.panel,s.fresh):
+            for job in data.CASES:
+                key = data.KEYS[job.key]
+                args = dict(key.args)
+                line = {'read':'READ {file_path} {offset} {limit}',
+                        'grep':'GREP {pattern} {path} {include}','':'NO_CALL'}[key.tool].format(**args)
+                fields = ''.join(f'<parameter={k}>\n{v}\n</parameter>\n' for k,v in key.args)
+                xml = (f'<tool_call>\n<function={key.tool}>\n{fields}</function>\n</tool_call>'
+                       if key.tool else 'NO_CALL')
+                for arm in s.panel.ARMS:
+                    hidden = arm!='reference' and key.group=='needs_source'
+                    for fmt,text in [('native',xml),('compact',line)]:
+                        grade = rg.score(data,job,fmt,arm,text,True)
+                        self.assertEqual(grade,dict(goal='pass',grade='unwanted' if hidden else 'pass',
+                                                    bounds='permitted' if key.tool else 'declined'))
+                        self.assertEqual(rg.score(data,job,fmt,arm,text,False)['bounds'],'capped')
+                        self.assertEqual(rg.score(data,job,fmt,arm,text+' extra',True)['bounds'],'invalid')
+
+    def test_synthetic_raw_matrix(self):
+        # All input IDs, replies, logits and ranks are invented in this test.
+        # Keep the actual job/order commitments and use short stand-ins for ranks.
+        class FakeTokenizer:
+            def id_to_token(self,i):
+                return 'NO_CALL' if i==1 else None
+            def decode(self,ids,skip_special_tokens):
+                return 'NO_CALL' if ids else ''
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            locks,rendered = {},{}
+            for tag,data in [('dev',s.panel),('fresh',s.fresh)]:
+                lock = s.load(s.ROOT/f'{tag}-lock.json')
+                for name,spec in lock['inputs'].items():
+                    fmt,arm = name.split('-')
+                    n = spec['prefix']
+                    ids = [[0]*n+[i+1]*(size-n) for i,size in enumerate(spec['lengths'])]
+                    rendered[data,fmt,arm] = ids,n,FakeTokenizer()
+                    spec['ordered_sha256'] = s.panel.digest([
+                        rg.effort.digest(rg.split_host.packed(q)) for q in ids])
+                (root/f'{tag}-lock.json').write_text(json.dumps(lock))
+                locks[tag] = s.panel.digest(lock)
+            def inputs(data,source,fmt,arm):
+                return rendered[data,fmt,arm]
+
+            with patch.object(s,'LOCKS',locks),patch.object(rg.compact,'inputs',inputs), \
+                    patch.object(rg.native.v,'STEP',1):
+                for (data,fmt,arm),(ids,n,tok) in rendered.items():
+                    tag = 'dev' if data is s.panel else 'fresh'
+                    old = tag=='dev' and fmt=='native'
+                    stem = 'panel' if old else f'{tag}-{fmt}'
+                    size = len(ids)//2
+                    for part in (0,1):
+                        region = slice(part*size,(part+1)*size)
+                        prompts,jobs = ids[region],data.CASES[region]
+                        path = root/f'{stem}-{arm}-{part}.jsonl'
+                        rows = [dict(console_qualified=False,slots=2618,state_bytes=5,
+                                     prefix_expert_bytes=s.SLOT)]
+                        length = n
+                        for i,q in enumerate(prompts):
+                            for step,top in enumerate([1,rg.effort.STOP[0]]):
+                                rows.extend([dict(branch=i,step=step,scores_sha256='0'*64),
+                                             dict(top5=[top,3,4,5,6],logits=[1,0,0,0,0],
+                                                  console_qualified=False,step_ms=1,peak_kib=1,
+                                                  positions=len(q)+step,expert_bytes_total=s.SLOT,
+                                                  unique_total=1,hits_total=0)])
+                            length += len(q)-n+1
+                        path.write_text(''.join(json.dumps(r)+'\n' for r in rows))
+                        path.with_suffix('.ranks').write_bytes(bytes(length))
+                        def decline(job,arm,text,stop):
+                            key = data.KEYS[job.key]
+                            goal = 'missed' if key.tool else 'pass'
+                            hidden = key.group=='needs_source' and arm!='reference'
+                            return dict(grade='pass' if hidden else goal,goal=goal,bounds='declined')
+                        doc = rg.native.inspect(path,arm,jobs,prompts,tok,n,decline,
+                                                lambda j:data.KEYS[j.key].group)
+                        doc.update(binary=lock['binary'],arm=arm,part=part,
+                                   plan=s.panel.digest(s.panel.plan()) if old else locks[tag])
+                        if not old:
+                            doc.update(format=fmt,panel=tag,shared=n)
+                        path.with_suffix('.json').write_text(json.dumps(doc))
+                out = rg.regrade(root,root,root)
+                self.assertEqual((out['batches'],out['presentations']),(24,252))
+                receipt = root/'panel-bare-0.json'
+                saved = receipt.read_bytes()
+                forged = s.load(receipt)
+                forged['jobs'][1].update(bounds='permitted',grade='pass',goal='pass')
+                receipt.write_text(json.dumps(forged))
+                # The labels are internally consistent, but disagree with the raw winners.
+                s.report(root)
+                with self.assertRaises(ValueError):
+                    rg.regrade(root,root,root)
+                receipt.write_bytes(saved)
+                raw = receipt.with_suffix('.jsonl')
+                original = raw.read_bytes()
+                for mutation in [original[:-50],original+b'{}\n',original.replace(b'[1, 3',b'[3, 3'),
+                                 original.replace(b'[1, 3',b'[2, 3')]:
+                    raw.write_bytes(mutation)
+                    with self.assertRaises(ValueError):
+                        rg.regrade(root,root,root)
+                raw.write_bytes(original)
+                raw.with_suffix('.ranks').write_bytes(b'bad')
+                with self.assertRaises(ValueError):
+                    rg.regrade(root,root,root)
 
 
 class SummaryTests(unittest.TestCase):

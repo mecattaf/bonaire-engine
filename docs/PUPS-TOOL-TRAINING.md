@@ -76,6 +76,9 @@ nor success after a tool result. The sample is too small to estimate
 failure rates in deployment. Once examples influence a design, reserve
 an additional untouched family for subsequent evaluation.
 
+[The follow-up](PUPS-SPECIALISTS.md) changes the call syntax and tests
+the distinction between a correction and missing information.
+
 ## What a training target would contain
 
 The existing [template audit](PUPS-TOKENIZER.md) found an empty assistant

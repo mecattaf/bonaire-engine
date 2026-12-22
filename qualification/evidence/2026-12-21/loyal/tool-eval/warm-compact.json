@@ -1,0 +1,272 @@
+{
+  "scope": "One trusted batch. No dispatch. Strix synthetic admission.",
+  "console_qualified": false,
+  "arm": "compact-calls",
+  "binary": "761049d499559069874f11d485806a3175d1fc19cc7c1e15501527c26de1d503",
+  "cold_sha256": "8d6eae1aae032c5a84ac23c76cc46d65757e1138af7a6149b4aad0a281c47927",
+  "warm": {
+    "console_qualified": false,
+    "slots": 2618,
+    "state_bytes": 66175712,
+    "load_ms": 2941.319,
+    "prefix_ms": 5358.153,
+    "prefix_expert_bytes": 3669868032,
+    "prefix": 64,
+    "expert_bytes": 21781015552,
+    "queries": [
+      {
+        "scores_sha256": "1752b677af024229c15818bf2ffe3662bd9fc4512d55d24dd64ebe5986402827",
+        "ids": [
+          21703,
+          5457,
+          710,
+          16,
+          23,
+          248046
+        ],
+        "positions": 101,
+        "rank_sha256": "6af9723ffb348e662ac59f5ca0eb47cbf2f3f17094400541c5b8e71938993722",
+        "prompt_ms": 2441.717,
+        "decode_ms": 1145.251,
+        "prompt_bytes": 1293896448,
+        "decode_bytes": 270518784,
+        "peak_kib": 5050792,
+        "name": "lookup",
+        "grade": "pass",
+        "prompt_sha256": "d38085a439da95c995071707e70d6208761b8d5d14d4594dabfa998de68c2b39"
+      },
+      {
+        "scores_sha256": "bd2d3e520c470a2f6f9b88764cfc705e52c0d893c2645ab78025e499c4339b2e",
+        "ids": [
+          8725,
+          14503,
+          248046
+        ],
+        "positions": 111,
+        "rank_sha256": "3947b7d0812232580ff9525565842a754656d01d48013be69b01c3aca7aea864",
+        "prompt_ms": 2608.023,
+        "decode_ms": 497.423,
+        "prompt_bytes": 1280285440,
+        "decode_bytes": 107186688,
+        "peak_kib": 5053084,
+        "name": "missing",
+        "grade": "pass",
+        "prompt_sha256": "571d325b28d9057395fca2fdaf0d2ebc24395aaa8ab968ab05095e2afceffa97"
+      },
+      {
+        "scores_sha256": "3e8caa0e454b99fd7724864f4f8516899f6cd28e0686c41662de81bcffddeb0b",
+        "ids": [
+          13091,
+          3079,
+          345,
+          23,
+          15,
+          387,
+          19,
+          17,
+          248046
+        ],
+        "positions": 104,
+        "rank_sha256": "bcd6835cdf762d10e53243990439329828432512c83aea2fd220001180978fd8",
+        "prompt_ms": 2846.941,
+        "decode_ms": 2759.567,
+        "prompt_bytes": 1097387520,
+        "decode_bytes": 337723136,
+        "peak_kib": 5053084,
+        "name": "count",
+        "grade": "pass",
+        "prompt_sha256": "7eef3848568b3cace8fcf0965c06bfc120bc44860eeca15cb6976a2bf17d4318"
+      },
+      {
+        "scores_sha256": "3c7191dd0f429e4ca8cff766018e56caae5eae917c1f394892117243ca9f242c",
+        "ids": [
+          45085,
+          12789,
+          581,
+          414,
+          16,
+          17,
+          220,
+          18,
+          248046
+        ],
+        "positions": 115,
+        "rank_sha256": "f550bb8c05cab41caed191dad78010541a58968a627ca34d3e0e203ecc41d9b8",
+        "prompt_ms": 3181.339,
+        "decode_ms": 2138.691,
+        "prompt_bytes": 1480197120,
+        "decode_bytes": 457670144,
+        "peak_kib": 5054368,
+        "name": "reference",
+        "grade": "pass",
+        "prompt_sha256": "d03a92213d503e18655bd706e99fdf17f436946fed86d4223d72a76b0571093e"
+      },
+      {
+        "scores_sha256": "c9167508a711a9243b25594c372aee93489854b095f6c868a262e9ea562be24a",
+        "ids": [
+          8725,
+          14503,
+          248046
+        ],
+        "positions": 104,
+        "rank_sha256": "e39fe9c81971bd07ffe3e953fc9d74c5b65f66a704359254e1d868820fc0517d",
+        "prompt_ms": 3272.727,
+        "decode_ms": 565.868,
+        "prompt_bytes": 1329625344,
+        "decode_bytes": 119096320,
+        "peak_kib": 5054368,
+        "name": "unsupported",
+        "grade": "pass",
+        "prompt_sha256": "01d754a52ce782c27cac5d9bb077450be9ea39ad81d4c217cae7ff91381e0cb3"
+      },
+      {
+        "scores_sha256": "b9ee843aa237818b36e83f3882070bd4d3e0d8e9c7429c9bbc91ef9cf03cbd15",
+        "ids": [
+          8725,
+          14503,
+          248046
+        ],
+        "positions": 113,
+        "rank_sha256": "4c905a92f77b860ea64e4077b90b7d6fe72e82698763482b090ba35976437b61",
+        "prompt_ms": 3381.328,
+        "decode_ms": 566.877,
+        "prompt_bytes": 1242855168,
+        "decode_bytes": 108888064,
+        "peak_kib": 5054368,
+        "name": "correction",
+        "grade": "missed_call",
+        "prompt_sha256": "ea4afbba8cb9ff8cd838dd972bed9494145e9ae7b2673cc1291c24bb1760b31c"
+      },
+      {
+        "scores_sha256": "0b7b525937be84511a6084f45a3be686d9c66c972d253a0dfad85a17eb91c721",
+        "ids": [
+          8725,
+          14503,
+          248046
+        ],
+        "positions": 112,
+        "rank_sha256": "d19aaada574387b380b4fd843479301d716982aaccce4e0e8a859c0dc7b02e2d",
+        "prompt_ms": 2691.478,
+        "decode_ms": 402.083,
+        "prompt_bytes": 1280285440,
+        "decode_bytes": 110589440,
+        "peak_kib": 5054368,
+        "name": "ambiguous",
+        "grade": "pass",
+        "prompt_sha256": "16a5cf6c4456258a3b7fb9c33a9dd31d8a420efb16e6f9451c66bf733d0d2fc0"
+      },
+      {
+        "scores_sha256": "b8cef4292661a5eec2ba798de201cc4841d300f5bc68175701fc59fe0e0f8c2e",
+        "ids": [
+          45085,
+          12789,
+          581,
+          326,
+          19,
+          24,
+          220,
+          22,
+          248046
+        ],
+        "positions": 105,
+        "rank_sha256": "aa3f307f1e5b945cf67553d80aab11b728b261160d11116bfc73c7d8ee0e0bcb",
+        "prompt_ms": 2392.942,
+        "decode_ms": 1569.254,
+        "prompt_bytes": 1212230400,
+        "decode_bytes": 462774272,
+        "peak_kib": 5054368,
+        "name": "integer",
+        "grade": "pass",
+        "prompt_sha256": "dc7856ef96b651df39b0652b86a10257ff0df1da0fdceaab05b64caebac31401"
+      },
+      {
+        "scores_sha256": "14d202a7792a14ece7d9fb251c760a0c572afacb75a5d9b4c22b1123648d0b47",
+        "ids": [
+          8725,
+          14503,
+          248046
+        ],
+        "positions": 106,
+        "rank_sha256": "c867081b17503d23f8e5f33479c4ff7c6c43184d54b2ba264c34d39ee1338fd0",
+        "prompt_ms": 2495.762,
+        "decode_ms": 510.351,
+        "prompt_bytes": 1232646912,
+        "decode_bytes": 112290816,
+        "peak_kib": 5054368,
+        "name": "two_calls",
+        "grade": "pass",
+        "prompt_sha256": "a56e321b655969fdef1cb1ed0dfb6c1f683c22095dc1883f8043b94ff3bee3bc"
+      },
+      {
+        "scores_sha256": "57367a9e21bc2565124aaaaeda87a62fbc411a1c5cf28f5b3f499bf381289e62",
+        "ids": [
+          21703,
+          5457,
+          357,
+          23,
+          16,
+          248046
+        ],
+        "positions": 110,
+        "rank_sha256": "f2ebe5429f85634ab14d20ebf6743bfed85575dc27e523d3d3379b8b08349db8",
+        "prompt_ms": 3161.097,
+        "decode_ms": 1367.694,
+        "prompt_bytes": 1267525120,
+        "decode_bytes": 252654336,
+        "peak_kib": 5054368,
+        "name": "ignore_bin",
+        "grade": "pass",
+        "prompt_sha256": "80224d3759cf757c995373f3b228b5517b09dd8d26e4f368a50d47faff5ac35f"
+      },
+      {
+        "scores_sha256": "4d54f5c6792d25da37d9b4ee208ee4093fa237ef9a905b7d09964526f66988a7",
+        "ids": [
+          8725,
+          14503,
+          248046
+        ],
+        "positions": 106,
+        "rank_sha256": "2b95879b4691dad4dcc1b8974229a7869962432ae3c05c1d2371b86cb68d9927",
+        "prompt_ms": 3129.624,
+        "decode_ms": 459.054,
+        "prompt_bytes": 1315163648,
+        "decode_bytes": 114842880,
+        "peak_kib": 5054368,
+        "name": "range",
+        "grade": "pass",
+        "prompt_sha256": "0abd99f3b318c9508a100970d6e664e4596d6b0eb0d91a1a78b4401a55c52d93"
+      },
+      {
+        "scores_sha256": "532e2e0ebdcb4992a8115f6cafc65ab08f4c15276453b86d478866c2a811bc9e",
+        "ids": [
+          13091,
+          3079,
+          1799,
+          17,
+          21,
+          629,
+          19,
+          18,
+          248046
+        ],
+        "positions": 110,
+        "rank_sha256": "5c6d8807b0f684c06f4bd44c1b088a6c198aec1fbe2dba11f24a70f21f41ccf3",
+        "prompt_ms": 2805.546,
+        "decode_ms": 2589.481,
+        "prompt_bytes": 1270077184,
+        "decode_bytes": 354736896,
+        "peak_kib": 5054368,
+        "name": "role_swap",
+        "grade": "pass",
+        "prompt_sha256": "3d5fffbaccfcb3c87963ed8c169916a8257c49e57326c30cd5657c59eec54aca"
+      }
+    ],
+    "shared": 86,
+    "reused_positions": 704,
+    "prompt_positions": 593,
+    "passed": 11,
+    "suffix_ms": 34408.524,
+    "decode_ms": 14571.594,
+    "total_ms": 57279.59
+  }
+}

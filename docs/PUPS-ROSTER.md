@@ -36,8 +36,8 @@ The [pinned Pups map](https://huggingface.co/LoyalAI/Pack-of-Pups/blob/0fd0bfd51
 has 30 linear-attention `out_proj` and ten full-attention `o_proj` tensors,
 each with 2,048 rows and 4,096 columns. The
 [22 numerical outliers](PUPS-REVISION.md) are an illustrative subset.
-Their differences from Qwen do not identify their rank or establish that
-Loyal used LoRA. The following are arithmetic examples with rank 8 and
+The [rank study](PUPS-SPECTRUM.md) measures the differences from Qwen.
+It cannot establish whether Loyal used LoRA. The following are arithmetic examples with rank 8 and
 separate FP16 factors.
 
 | Target set | One adapter | Eight stored | Extra MACs per token, one active |

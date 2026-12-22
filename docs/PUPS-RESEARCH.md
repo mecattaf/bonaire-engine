@@ -13,6 +13,7 @@ The [LoyalAI checkpoint](https://huggingface.co/LoyalAI/Pack-of-Pups/tree/0fd0bf
 | One local detail, unfamiliar wording | [Cited reference](PUPS-RETRIEVAL.md) or source lines | Confirm the returned passage actually contains the missing fact. A similarity score cannot establish it. |
 | Repeated transformation | [Brief or distilled procedure](PUPS-PROCEDURE.md) | Compare with trusted tooling. Check bindings, side effects and output format. |
 | Related questions, same revision | [One prepared prefix](PUPS-BRANCHES.md), changing suffix | Match exact tokens, keep requests in one trust boundary and charge setup. |
+| Stable set of known tools | [Compare a compact contract and the native schema](PUPS-SPECIALISTS.md) | Validate arguments, corrections and abstentions. Keep authorization external. |
 | Missing prerequisites or failed verification | Get the missing evidence, then escalate or decline | Do not keep resampling the same prompt and treating agreement as proof. |
 
 [When to add context](PUPS-ROUTING.md) compares unaided prompts and selective escalation. [Reading a call graph](PUPS-IMPACT.md) and [answering factual questions](PUPS-FACTS.md) show different tradeoffs. There is no single best context length. These are small offline studies with fixed tasks and explicit scoring. No PS4 inference has been measured.

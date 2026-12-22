@@ -2,8 +2,11 @@
 import contextlib
 import io
 import json
+import os
+import stat
 import struct
 from pathlib import Path
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -41,6 +44,9 @@ class ControlTest(unittest.TestCase):
             0x80184550: bytes(24),
             0x80184551: bytes(24),
         }
+        for axis in range(6):
+            value = 0 if axis in (2, 5) else 128
+            self.replies[0x80184540 + axis] = struct.pack('=6i', value, 0, 255, 0, 0, 0)
 
     def check_device(self):
         def answer(fd, request, payload):
@@ -55,6 +61,66 @@ class ControlTest(unittest.TestCase):
         self.check_device()
         self.replies[0x80084502] = struct.pack('=HHHH', 3, 0x054c, 0x09cc, 1)
         self.check_device()
+
+    def test_initial_analog_and_stream_use_same_limits(self):
+        for axis in range(6):
+            request = 0x80184540 + axis
+            low, high = (0, 15) if axis in (2, 5) else (96, 160)
+            for value in (low-1, low, high, high+1):
+                reply = struct.pack('=6i', value, 0, 255, 0, 0, 0)
+                data = frame(0, 3, axis, value) + frame(10, 3, 17, -1) + frame(20, 3, 17, 0)
+                with self.subTest(axis=axis, value=value), patch.dict(self.replies, {request: reply}):
+                    if low <= value <= high:
+                        self.check_device()
+                        self.assertEqual(pad.collect(data, 1), [dict(button='up', hold_us=10)])
+                    else:
+                        with self.assertRaisesRegex(ValueError, 'center sticks'):
+                            self.check_device()
+                        with self.assertRaisesRegex(ValueError, 'analog motion'):
+                            pad.collect(data, 1)
+            reply = struct.pack('=6i', low, 0, 1023, 0, 0, 0)
+            with patch.dict(self.replies, {request: reply}), self.assertRaisesRegex(ValueError, 'range'):
+                self.check_device()
+
+    def test_capture_path_refuses_held_axis_before_ready(self):
+        # All device operations, including the initial open, are synthetic.
+        node = Path('/sys/devices/usb1/1-2/1-2:1.0/0003:054C:05C4.0002/input/input8/event7')
+        driver = Path('/sys/bus/hid/drivers/playstation')
+        info = SimpleNamespace(st_mode=stat.S_IFCHR, st_rdev=os.makedev(13, 71))
+        events = (frame(10, 3, 17, -1) + frame(100010, 3, 17, 0) +
+                  frame(200000, 3, 17, 1) + frame(299000, 3, 17, 0))
+        raw = b''.join(pad.EVENT.pack(*e) for e in events)
+        for held in (True, False):
+            responses = self.replies.copy()
+            if held:
+                responses[0x80184545] = struct.pack('=6i', 80, 0, 255, 0, 0, 0)
+            frames = []
+            with (self.subTest(held=held), contextlib.redirect_stderr(io.StringIO()) as err,
+                  patch.object(pad.sys, 'platform', 'linux'),
+                  patch.object(pad.os, 'uname', return_value=SimpleNamespace(machine='x86_64')),
+                  patch.object(pad.os, 'open', return_value=71) as op,
+                  patch.object(pad.os, 'close') as close,
+                  patch.object(pad.os, 'fstat', return_value=info),
+                  patch.object(Path, 'resolve', side_effect=[node, driver]),
+                  patch.object(pad.fcntl, 'ioctl', side_effect=lambda fd, q, data: responses[q]),
+                  patch.object(pad.select, 'select', return_value=([71], [], [])) as wait,
+                  patch.object(pad.os, 'read', return_value=raw) as read):
+                if held:
+                    with self.assertRaisesRegex(ValueError, 'center sticks'):
+                        pad.capture('/dev/input/event7', 2, frames)
+                    wait.assert_not_called()
+                    read.assert_not_called()
+                    self.assertEqual(frames, [])
+                    self.assertNotIn('Ready', err.getvalue())
+                else:
+                    steps = pad.capture('/dev/input/event7', 2, frames)
+                    self.assertEqual(steps, [dict(button='up', hold_us=100000),
+                                             dict(button='down', hold_us=99000)])
+                    pad.check_frames(frames, steps)
+                    self.assertEqual(len(frames), 4)
+                    self.assertIn('Ready', err.getvalue())
+                op.assert_called_once_with('/dev/input/event7', os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW)
+                close.assert_called_once_with(71)
 
     def test_wrong_device_or_held_input(self):
         for request, reply in [

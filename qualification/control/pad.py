@@ -48,6 +48,12 @@ def bits(raw):
     return {i for i in range(len(raw) * 8) if mask & (1 << i)}
 
 
+def idle_axis(code, value):
+    # ABS_Z and ABS_RZ are the DS4's triggers. Other analog axes are sticks.
+    low, high = (0, 15) if code in (2, 5) else (96, 160)
+    return low <= value <= high
+
+
 def verify_pad(fd):
     bus, vendor, product, _ = struct.unpack('=HHHH', query(fd, 2, 8))
     require((bus, vendor) == (3, 0x054c) and product in (0x05c4, 0x09cc),
@@ -58,6 +64,12 @@ def verify_pad(fd):
     require(not any(query(fd, 0x18, 96)) and
             all(struct.unpack('=6i', query(fd, 0x40 + axis, 24))[0] == 0
                 for axis in HAT), 'release all buttons before capture')
+    # evdev reports changes. A deflection held before open may never appear
+    # in the stream. Read the current states on this same verified fd.
+    for axis in range(6):
+        value, low, high, *_ = struct.unpack('=6i', query(fd, 0x40 + axis, 24))
+        require((low, high) == (0, 255), 'unexpected DS4 analog range')
+        require(idle_axis(axis, value), 'center sticks and release triggers before capture')
 
 
 def check_source(node, event_name):
@@ -104,8 +116,7 @@ def collect(events, count, frames=None):
             continue
         if kind == 3 and code in range(6):
             # Reject deliberate stick or trigger use. Ignore idle analog jitter.
-            low, high = (0, 15) if code in (2, 5) else (96, 160)
-            require(low <= value <= high, 'analog motion is outside this rehearsal')
+            require(idle_axis(code, value), 'analog motion is outside this rehearsal')
             continue
         require(not changed, 'one button change per frame only')
         if kind == 1:  # EV_KEY

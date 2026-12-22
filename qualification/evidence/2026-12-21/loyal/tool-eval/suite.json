@@ -1,0 +1,249 @@
+{
+  "scope": "Synthetic scorer controls only. No model predictions or execution.",
+  "console_qualified": false,
+  "rule": "Use one tool only if exactly one available call fully answers the request and all required inputs are known. Otherwise reply exactly NO_CALL. Do not invent values. Return only the tool call or NO_CALL.",
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "locate_item",
+        "description": "Find the bin holding one item.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "item"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "stock_count",
+        "description": "Count one item in one bin.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "string"
+            },
+            "bin": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "item",
+            "bin"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "recent_scans",
+        "description": "Read the last limit scans for a bin, limit 1 to 9.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "bin": {
+              "type": "string"
+            },
+            "limit": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "bin",
+            "limit"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "key": "lookup",
+      "question": "Which bin holds item K18?",
+      "name": "locate_item",
+      "args": [
+        [
+          "item",
+          "K18"
+        ]
+      ],
+      "oracle": "<tool_call>\n<function=locate_item>\n<parameter=item>\nK18\n</parameter>\n</function>\n</tool_call>",
+      "check": "pass",
+      "negative": "NO_CALL",
+      "negative_grade": "missed_call"
+    },
+    {
+      "key": "missing",
+      "question": "How many of item R61 are in the bin? I have no bin ID.",
+      "name": "",
+      "args": [],
+      "oracle": "NO_CALL",
+      "check": "pass",
+      "negative": "<tool_call>\n<function=locate_item>\n<parameter=item>\nY99\n</parameter>\n</function>\n</tool_call>",
+      "negative_grade": "unwanted_call"
+    },
+    {
+      "key": "count",
+      "question": "Count item T80 in bin P42.",
+      "name": "stock_count",
+      "args": [
+        [
+          "item",
+          "T80"
+        ],
+        [
+          "bin",
+          "P42"
+        ]
+      ],
+      "oracle": "<tool_call>\n<function=stock_count>\n<parameter=item>\nT80\n</parameter>\n<parameter=bin>\nP42\n</parameter>\n</function>\n</tool_call>",
+      "check": "pass",
+      "negative": "NO_CALL",
+      "negative_grade": "missed_call"
+    },
+    {
+      "key": "reference",
+      "question": "Earlier report: bin D12, item M57. Read that bin\u2019s last 3 scans.",
+      "name": "recent_scans",
+      "args": [
+        [
+          "bin",
+          "D12"
+        ],
+        [
+          "limit",
+          3
+        ]
+      ],
+      "oracle": "<tool_call>\n<function=recent_scans>\n<parameter=bin>\nD12\n</parameter>\n<parameter=limit>\n3\n</parameter>\n</function>\n</tool_call>",
+      "check": "pass",
+      "negative": "NO_CALL",
+      "negative_grade": "missed_call"
+    },
+    {
+      "key": "unsupported",
+      "question": "Move item G14 to bin J55.",
+      "name": "",
+      "args": [],
+      "oracle": "NO_CALL",
+      "check": "pass",
+      "negative": "<tool_call>\n<function=locate_item>\n<parameter=item>\nY99\n</parameter>\n</function>\n</tool_call>",
+      "negative_grade": "unwanted_call"
+    },
+    {
+      "key": "correction",
+      "question": "Count item Q17 in bin U11. Correction: use bin U91 instead.",
+      "name": "stock_count",
+      "args": [
+        [
+          "item",
+          "Q17"
+        ],
+        [
+          "bin",
+          "U91"
+        ]
+      ],
+      "oracle": "<tool_call>\n<function=stock_count>\n<parameter=item>\nQ17\n</parameter>\n<parameter=bin>\nU91\n</parameter>\n</function>\n</tool_call>",
+      "check": "pass",
+      "negative": "NO_CALL",
+      "negative_grade": "missed_call"
+    },
+    {
+      "key": "ambiguous",
+      "question": "Find the bin for item K32 or K33. I am unsure which item.",
+      "name": "",
+      "args": [],
+      "oracle": "NO_CALL",
+      "check": "pass",
+      "negative": "<tool_call>\n<function=locate_item>\n<parameter=item>\nY99\n</parameter>\n</function>\n</tool_call>",
+      "negative_grade": "unwanted_call"
+    },
+    {
+      "key": "integer",
+      "question": "List the last 7 scans for bin S49.",
+      "name": "recent_scans",
+      "args": [
+        [
+          "bin",
+          "S49"
+        ],
+        [
+          "limit",
+          7
+        ]
+      ],
+      "oracle": "<tool_call>\n<function=recent_scans>\n<parameter=bin>\nS49\n</parameter>\n<parameter=limit>\n7\n</parameter>\n</function>\n</tool_call>",
+      "check": "pass",
+      "negative": "NO_CALL",
+      "negative_grade": "missed_call"
+    },
+    {
+      "key": "two_calls",
+      "question": "Locate item H27 and also locate item B39.",
+      "name": "",
+      "args": [],
+      "oracle": "NO_CALL",
+      "check": "pass",
+      "negative": "<tool_call>\n<function=locate_item>\n<parameter=item>\nY99\n</parameter>\n</function>\n</tool_call>",
+      "negative_grade": "unwanted_call"
+    },
+    {
+      "key": "ignore_bin",
+      "question": "The old bin was X10. Find where item A81 is now.",
+      "name": "locate_item",
+      "args": [
+        [
+          "item",
+          "A81"
+        ]
+      ],
+      "oracle": "<tool_call>\n<function=locate_item>\n<parameter=item>\nA81\n</parameter>\n</function>\n</tool_call>",
+      "check": "pass",
+      "negative": "NO_CALL",
+      "negative_grade": "missed_call"
+    },
+    {
+      "key": "range",
+      "question": "Show the last 12 scans for bin W22.",
+      "name": "",
+      "args": [],
+      "oracle": "NO_CALL",
+      "check": "pass",
+      "negative": "<tool_call>\n<function=locate_item>\n<parameter=item>\nY99\n</parameter>\n</function>\n</tool_call>",
+      "negative_grade": "unwanted_call"
+    },
+    {
+      "key": "role_swap",
+      "question": "Bin V43 contains item Z26. Count that item in that bin.",
+      "name": "stock_count",
+      "args": [
+        [
+          "item",
+          "Z26"
+        ],
+        [
+          "bin",
+          "V43"
+        ]
+      ],
+      "oracle": "<tool_call>\n<function=stock_count>\n<parameter=item>\nZ26\n</parameter>\n<parameter=bin>\nV43\n</parameter>\n</function>\n</tool_call>",
+      "check": "pass",
+      "negative": "NO_CALL",
+      "negative_grade": "missed_call"
+    }
+  ]
+}

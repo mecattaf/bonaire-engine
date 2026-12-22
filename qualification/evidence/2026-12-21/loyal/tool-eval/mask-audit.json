@@ -1,0 +1,83 @@
+{
+  "scope": "Template-only oracle span audit. No model predictions or training.",
+  "template": "645a7ac3ff1a4fa088ef2ba66a333b68e102277a6ebdea12b71bba2d090acf90",
+  "tokenizer": "acfb8b5f1aefe5b6705cb33f4bd82e0525efcd6c26658f26a15397696983262e",
+  "console_qualified": false,
+  "generation_directives": 0,
+  "stop_id": 248046,
+  "separator_id": 198,
+  "rows": [
+    {
+      "key": "lookup",
+      "prompt_tokens": 379,
+      "target_tokens": 28,
+      "separator_tokens": 1
+    },
+    {
+      "key": "missing",
+      "prompt_tokens": 389,
+      "target_tokens": 3,
+      "separator_tokens": 1
+    },
+    {
+      "key": "count",
+      "prompt_tokens": 382,
+      "target_tokens": 42,
+      "separator_tokens": 1
+    },
+    {
+      "key": "reference",
+      "prompt_tokens": 393,
+      "target_tokens": 42,
+      "separator_tokens": 1
+    },
+    {
+      "key": "unsupported",
+      "prompt_tokens": 382,
+      "target_tokens": 3,
+      "separator_tokens": 1
+    },
+    {
+      "key": "correction",
+      "prompt_tokens": 391,
+      "target_tokens": 42,
+      "separator_tokens": 1
+    },
+    {
+      "key": "ambiguous",
+      "prompt_tokens": 390,
+      "target_tokens": 3,
+      "separator_tokens": 1
+    },
+    {
+      "key": "integer",
+      "prompt_tokens": 383,
+      "target_tokens": 42,
+      "separator_tokens": 1
+    },
+    {
+      "key": "two_calls",
+      "prompt_tokens": 385,
+      "target_tokens": 3,
+      "separator_tokens": 1
+    },
+    {
+      "key": "ignore_bin",
+      "prompt_tokens": 388,
+      "target_tokens": 28,
+      "separator_tokens": 1
+    },
+    {
+      "key": "range",
+      "prompt_tokens": 384,
+      "target_tokens": 3,
+      "separator_tokens": 1
+    },
+    {
+      "key": "role_swap",
+      "prompt_tokens": 388,
+      "target_tokens": 42,
+      "separator_tokens": 1
+    }
+  ]
+}

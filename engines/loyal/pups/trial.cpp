@@ -165,6 +165,9 @@ struct Model {
         }
         position+=n;
         if (!final) return {};
+#if defined(PUPS_LAB) && defined(PUPS_MIXER_PROBE)
+        capture_mixer_input(x.data()+(n-1)*H);
+#endif
         auto before=bnr_monotonic_ns();
         Mix m(w,"hyper_connection_mixer.",x.data()+(n-1)*H,1,true);
         Row scores=w.project(w.tensors.at("head"),m.blend.data(),D,1);

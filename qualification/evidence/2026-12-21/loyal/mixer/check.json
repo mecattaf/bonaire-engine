@@ -1,0 +1,13 @@
+{
+  "scope": "Strix lab, synthetic telemetry", "console_qualified": false,
+  "training": false, "positions": 54, "slots": 2618, "prompt_sha256": "40f5dd18dc870a2df6182b88b532754a80798aee260982e9bb3c4ca9257dcc58",
+  "terminal_fp32": 8192, "terminal_sha256": "4a9aa61610e154a164cd221f7871e17488e3b26f31572b583f98b3c0fe3284f0",
+  "logits": 248320, "baseline_sha256": "45812dafc7203238b4daa3136d9cc1f433e04a067abf7497f97e5c72decc2761",
+  "rank_per_projection": 8, "controls": {
+    "zero": {"scores_sha256": "45812dafc7203238b4daa3136d9cc1f433e04a067abf7497f97e5c72decc2761", "changed_fp32": 0, "max_abs_delta": 0},
+    "down": {"scores_sha256": "e10049c4823f8af87255e7c1a92d2c3f5a394f6cef677af15ef9ae5f7e59278a", "changed_fp32": 248320, "max_abs_delta": 0.0976686478},
+    "up": {"scores_sha256": "7212aa3689e13b8e34f5fc66ce16e19447b101210a5d5d9d99346b65e5d016cc", "changed_fp32": 248320, "max_abs_delta": 0.26210928},
+    "both": {"scores_sha256": "aff321b3905cc51a3c022f202a2fc82e044600a10f258fbfa722a6f1b6fcc555", "changed_fp32": 248319, "max_abs_delta": 0.274593353},
+    "zero_after": {"scores_sha256": "45812dafc7203238b4daa3136d9cc1f433e04a067abf7497f97e5c72decc2761", "changed_fp32": 0, "max_abs_delta": 0}
+  }
+}

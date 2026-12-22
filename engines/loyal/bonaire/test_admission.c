@@ -9,6 +9,10 @@ static void *release_hold(void *arg) {
     atomic_store(&o->paused, false);
     return NULL;
 }
+static uint64_t held_ns(struct owner *o) {
+    uint64_t ns;
+    return timed_boundary(o, &ns) ? ns : 0;
+}
 int main(void) {
     float logits[] = {-4, -2, -7, -2, -1, -3, -2, -1, -2};
     const uint32_t expected[] = {4, 7, 1, 3, 6};
@@ -43,16 +47,28 @@ int main(void) {
     int rc = stop(&o);
     if (rc || atomic_load(&o.paused) || pthread_join(thread, NULL))
         return 7;
-    if (!held_ns(&o) || o.waiting)
+    if (!held_ns(&o) || o.waiting || o.arena.governor_sleep_ns)
         return 10;
+    atomic_store(&o.paused, true);
+    bne_submission_policy p = {0};
+    if (pthread_create(&thread, NULL, release_hold, &o))
+        return 16;
+    rc = policy(&o, &p, NULL);
+    if (rc || pthread_join(thread, NULL) || !o.arena.governor_sleep_ns ||
+        o.arena.governor_sleep_ns % UINT64_C(100000000) ||
+        o.arena.governor_sleep_ns > held_ns(&o) || p.level || p.max_prefill_tokens != 64)
+        return 17;
     uint64_t prior = held_ns(&o);
     hold(&o, true);
     hold(&o, true);
     hold(&o, false);
-    if (held_ns(&o) != prior || o.waiting != 1)
+    uint64_t during, after;
+    uint64_t split = timed_boundary(&o, &during);
+    if (!split || during <= prior || o.waiting != 1 || o.held_ns != prior)
         return 11;
     hold(&o, false);
-    if (held_ns(&o) <= prior || o.waiting)
+    uint64_t end = timed_boundary(&o, &after);
+    if (end < split || after < during || after - during > end - split || o.waiting)
         return 12;
     atomic_store(&o.issued, 0);
     atomic_store(&o.paused, true);

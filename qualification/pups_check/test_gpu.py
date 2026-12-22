@@ -77,12 +77,12 @@ class GPUReceipt(unittest.TestCase):
                 tokens.append(ids[0])
             self.rows.append(row)
 
-    def review(self, suffix='', extra=b'', repeat=False):
+    def review(self, suffix='', extra=b'', repeat=False, write128=False):
         err = ''.join('route ' + ' '.join(map(str, [i, *r]))+'\n' for i, r in enumerate(self.routes))
         (self.folder/'stderr').write_text(err+suffix)
         data = ''.join(json.dumps(r)+'\n' for r in self.rows)
         (self.folder/'stdout').write_bytes(data.encode()+extra)
-        return gpu.review(self.folder, self.prompt, self.outputs, repeat)
+        return gpu.review(self.folder, self.prompt, self.outputs, repeat, write128=write128)
 
     def test_one(self):
         self.rows[-1]['logits'][0] += 0.001
@@ -166,6 +166,86 @@ class GPUReceipt(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self.review()
             self.rows[index][key] = old
+
+    def write_only_trial(self):
+        self.fixture(3, 1, paired=True)
+        self.rows[0].update(host=264*MIB + 2048*850688, write_only=True)
+        self.rows[6].update(active_host_slots=1024, retention=128, quarters=False,
+                            available_bytes=(432+256+8+8)*MIB + 1024*850688)
+        for i, row in enumerate(self.rows[-3:]):
+            row.update(hits_gpu=319*i, hits_host=i, gpu_reads=0, gpu_writes=320+i,
+                       bank_ns=9000, hold_ns=123, bank_batches=80, singles=0, doubles=0,
+                       quarter_jobs=0, read_worker_ns=100, verify_worker_ns=220, memo_hits=0,
+                       plan_ns=111, input_ns=124, route_ns=9100, finish_ns=81000000,
+                       sample_ns=1520 if i == 2 else 0, lease_ns=600000, lease_reads=82,
+                       prefetch_ns=100, prefetch_wait_ns=50)
+
+    def test_write128(self):
+        self.assertNotIn('write_only', self.review())
+        with self.assertRaisesRegex(ValueError, 'missing write128'):
+            self.review(write128=True)
+        self.rows[0].update(write_only=True, host=264*MIB)
+        with self.assertRaisesRegex(ValueError, 'invalid write128'):
+            self.review()
+        self.write_only_trial()
+        result = self.review(write128=True)
+        self.assertEqual(self.review(), result)
+        self.assertTrue(result['write_only'])
+        self.assertEqual(result['active_host_slots'], 1024)
+        self.assertEqual(result['gpu_reads'], 0)
+        self.rows[6]['quarters'] = True
+        self.assertTrue(self.review()['quarters'])
+        for row, key, wrong in (
+            (0, 'write_only', 1), (0, 'write_only', False), (0, 'host', 256*MIB + 2048*850688),
+            (6, 'available_bytes', self.rows[6]['available_bytes']-1),
+            (6, 'active_host_slots', 1033), (6, 'retention', 96), (6, 'retention', 64),
+        ):
+            old = self.rows[row][key]
+            self.rows[row][key] = wrong
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                self.review()
+            self.rows[row][key] = old
+        self.rows[-1]['gpu_reads'] = 1
+        with self.assertRaisesRegex(ValueError, 'cold readback'):
+            self.review()
+
+    def test_write128_replay(self):
+        self.write_only_trial()
+        warm = [dict(stage='warm', reset_ns=500)]
+        for i, row in enumerate(self.rows[-3:], start=3):
+            warm.append(dict(row, hits_gpu=319*i, hits_host=i, gpu_writes=320+i))
+        self.rows.extend(warm)
+        result = self.review(repeat=True, write128=True)
+        self.assertTrue(result['replay_top5_match'])
+        self.assertEqual(result['warm']['hits_host'], 3)
+        self.assertEqual(result['warm']['gpu_reads'], 0)
+        self.rows[-1]['gpu_reads'] = 1
+        with self.assertRaisesRegex(ValueError, 'warm readback'):
+            self.review()
+
+    def test_calibration_sleep(self):
+        self.assertNotIn('calibration_sleep_ns', self.review())
+        self.rows[-2]['elapsed_ns'] = 550_000_000_000
+        self.rows[6]['governor_sleep_ns'] = 100_000_000
+        self.rows[7]['governor_sleep_ns'] = 540_000_000_000
+        self.assertEqual(self.review()['calibration_sleep_ns'], 540_100_000_000)
+        for wrong in (True, 0, -100000000, 100000000.0, 99999999, 100000001, 540_100_000_000):
+            self.rows[6]['governor_sleep_ns'] = wrong
+            with self.subTest(sleep=wrong), self.assertRaises(ValueError):
+                self.review()
+        self.rows[6]['governor_sleep_ns'] = 10_000_000_000
+        with self.assertRaisesRegex(ValueError, 'interval'):
+            self.review()
+        del self.rows[6]['governor_sleep_ns']
+        self.rows[7]['bound_ns'] += 1
+        with self.assertRaisesRegex(ValueError, 'bad probe bound'):
+            self.review()
+        self.rows[7]['bound_ns'] -= 1
+        for i in (0, 5, -3, -2, -1):
+            self.rows[i]['governor_sleep_ns'] = 100_000_000
+            with self.subTest(index=i), self.assertRaises(ValueError):
+                self.review()
+            del self.rows[i]['governor_sleep_ns']
 
     def test_quarter_work(self):
         self.fixture(54, 8)

@@ -4,6 +4,12 @@
  */
 #include "graph.h"
 #include "layout.h"
+#ifdef LOYAL_PAIR
+#include "duo.h"
+#ifdef LOYAL_TENTATIVE
+#include "tentative.h"
+#endif
+#endif
 
 uint64_t loyal_graph_bytes(enum loyal_buffer id, unsigned slots) {
     switch (id) {
@@ -12,9 +18,19 @@ uint64_t loyal_graph_bytes(enum loyal_buffer id, unsigned slots) {
     case LG_HEAD: return 516505600;
     case LG_EXPERTS: return slots>=8 && slots<=1958 ? (uint64_t)slots*LOYAL_SLOT_BYTES : 0;
     case LG_STATE: return sizeof(struct loyal_graph_state);
+#ifdef LOYAL_PAIR
+    #ifdef LOYAL_TENTATIVE
+    case LG_WORK: return 2u*DUO_STRIDE+loyal_tentative_bytes();
+#else
+    case LG_WORK: return 2u*DUO_STRIDE;
+#endif
+    case LG_READ: return 2u*sizeof(struct loyal_output);
+    case LG_INPUT: return 2u*sizeof(struct loyal_input);
+#else
     case LG_WORK: return sizeof(struct loyal_work);
     case LG_READ: return sizeof(struct loyal_output);
     case LG_INPUT: return sizeof(struct loyal_input);
+#endif
     default: return 0;
     }
 }

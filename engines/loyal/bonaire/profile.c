@@ -4,6 +4,12 @@
  * No PM4 is emitted for a mock device. */
 #define _POSIX_C_SOURCE 200809L
 #include "profile.h"
+#ifdef LOYAL_PAIR
+#include "duo.h"
+#ifdef LOYAL_TENTATIVE
+#include "tentative.h"
+#endif
+#endif
 #include "hash.h"
 #include <inttypes.h>
 #include <stdlib.h>
@@ -20,11 +26,18 @@ struct sample {
     uint64_t bound;
 };
 
-/* One entry per call of the current single-token graph. The ordinal is
+/* One entry per call through the end of the optional commit. The ordinal is
  * only a hint. Every byte that enters the calibration digest must match,
  * including the resolved addresses. Larger future graphs fall back to
  * the same measured lookup. The owner serializes both graph walks. */
-enum { MEMO_CALLS = 1345, MEMO_ARGS = 80 };
+#ifdef LOYAL_TENTATIVE
+enum { MEMO_CALLS = 2548 + 61, MEMO_KIB = 576 };
+#elif defined(LOYAL_PAIR)
+enum { MEMO_CALLS = 2548, MEMO_KIB = 576 };
+#else
+enum { MEMO_CALLS = 1345, MEMO_KIB = 320 };
+#endif
+enum { MEMO_ARGS = 80 };
 struct dispatch_memo {
     size_t index, bytes;
     uint64_t entry;
@@ -32,7 +45,7 @@ struct dispatch_memo {
     char bundle[64];
     unsigned char args[MEMO_ARGS], key[32];
 };
-_Static_assert(MEMO_CALLS * sizeof(struct dispatch_memo) <= 320 * 1024,
+_Static_assert(MEMO_CALLS * sizeof(struct dispatch_memo) <= MEMO_KIB * 1024,
                "dispatch cache exceeds host budget");
 
 struct loyal_profile {
@@ -71,7 +84,8 @@ static uint64_t now_ns(void) {
 static int lookup_args(struct loyal_profile *p, const bne_call *c, struct sample **result,
                        unsigned char key[32], const bne_executor *x,
                        const unsigned char *args, size_t bytes, bnr_error *e) {
-    if (!p || !c || c->position >= p->positions || p->device != p->arena->executor.device ||
+    if (!p || !c || c->position >= p->positions || !c->position_count ||
+        c->position_count > p->positions - c->position || p->device != p->arena->executor.device ||
         p->arena->resources[0] != loyal_bindings_code(p->bindings))
         return fail(e, BNR_UNSUPPORTED, "unknown device, position or code");
     int rc = loyal_bindings_validate(p->bindings, c, e);
@@ -92,7 +106,13 @@ static int lookup_args(struct loyal_profile *p, const bne_call *c, struct sample
      * call at layer -1 begins each preflight and execution walk. */
     struct dispatch_memo *m = NULL;
     if (!key && p->memo) {
-        if (c->layer == -1) p->cursor = 0;
+        /* Paired walks emit two layer -1 embeddings. Reset only on the
+         * first input, or both positions will compete for ordinal zero. */
+        if (c->layer == -1
+#ifdef LOYAL_PAIR
+            && c->arguments[0].value.ref.offset == offsetof(struct loyal_input, codes)
+#endif
+        ) p->cursor = 0;
         if (p->cursor < MEMO_CALLS) m = &p->memo[p->cursor++];
         if (bytes > MEMO_ARGS) m = NULL;
         if (m && m->bytes && m->bytes == bytes && m->index <= p->mask &&
@@ -163,17 +183,22 @@ static int estimate(void *ctx, const bne_call *c, uint64_t *ns, bnr_error *e) {
 
 /* Same cap and EOP protocol as diag/probes.c, one dispatch per fence.
  * The queue policy and live device lease apply to every measurement. */
-static int probe(bne_executor *x, const bne_call *c, uint64_t *wall, uint64_t *ticks,
-                 bnr_error *e) {
+static int probe(struct loyal_arena *arena, const bne_call *c, uint64_t *wall,
+                 uint64_t *ticks, bnr_error *e) {
+    bne_executor *x = &arena->executor;
     int rc = bnr_bo_cpu_write_begin(x->readback, e);
     if (rc) return rc;
     unsigned char *rb = x->readback->cpu;
     memset(rb, 0, 24);
     rc = bne_executor_begin(x, e);
     if (!rc) rc = bne_executor_emit(x, c, e);
+    uint64_t before = arena->governor_sleep_ns;
     uint64_t start = now_ns();
     if (!rc && !start) rc = fail(e, BNR_INFRA, "unavailable clock");
     if (!rc) rc = bne_executor_submit(x, 0, 0, CAP_NS, e);
+    /* Policy and both lease callbacks run before the actual queue submit.
+     * Never deduct fence waits, GPU time, host preemption or I/O thread holds. */
+    uint64_t sleep = arena->governor_sleep_ns - before;
     if (!rc) rc = bne_executor_wait(x, WAIT_NS, e);
     uint64_t end = now_ns();
     if (rc) {
@@ -187,7 +212,9 @@ static int probe(bne_executor *x, const bne_call *c, uint64_t *wall, uint64_t *t
     memcpy(&label, rb + 16, 4);
     if (!a || b <= a || b - a > CAP_NS / 10 || label != 0x600df00d || end <= start)
         return fail(e, BNR_GATE_FAILED, "invalid EOP label, clock or interval");
-    *wall = end - start;
+    if (sleep >= end - start || sleep % UINT64_C(100000000))
+        return fail(e, BNR_GATE_FAILED, "invalid pre-submit sleep interval");
+    *wall = end - start - sleep;
     *ticks = b - a;
     return 0;
 }
@@ -199,6 +226,19 @@ static int probe(bne_executor *x, const bne_call *c, uint64_t *wall, uint64_t *t
  * the transform width are constants. The conv rings repeat after nine
  * positions. Every attention length and QKV write is retained verbatim. */
 static bool probe_candidate(const bne_call *c) {
+#ifdef LOYAL_PAIR
+    /* Row one has different packed addresses. Its first conv ring is
+     * offset by one, so include index 9 as well as indices 0..8. */
+    if (c->position <= 1) return true;
+    if (c->position == 9 && !strcmp(c->kernel->symbol, "loyal_conv")) return true;
+#ifdef LOYAL_TENTATIVE
+    /* Both the probe and the final ring-store address vary through all
+     * nine phases. These calls always describe the second position. */
+    if (!strcmp(c->kernel->symbol, "loyal_conv_probe") ||
+        !strcmp(c->kernel->symbol, "loyal_conv_commit"))
+        return c->position <= 9;
+#endif
+#endif
     if (!c->position) return true;
     if (c->arguments[c->argument_count-1].kind != BNE_U32) return false;
     const char *name = c->kernel->symbol;
@@ -214,10 +254,11 @@ static int measure(void *ctx, const bne_call *c, bnr_error *e) {
     struct sample *s;
     int rc = lookup(p, c, &s, key, e);
     if (rc || s->bound) return rc;
+    uint64_t before = p->arena->governor_sleep_ns;
     uint64_t max_wall = 0, max_ticks = 0;
     for (unsigned i = 0; i < SAMPLES; ++i) {
         uint64_t wall = 0, ticks = 0;
-        rc = probe(&p->arena->executor, c, &wall, &ticks, e);
+        rc = probe(p->arena, c, &wall, &ticks, e);
         if (rc) {
             fprintf(p->log, "{\"probe_failure\":\"%s\",\"position\":%u,\"layer\":%d,"
                             "\"groups\":%u,\"status\":%d}\n",
@@ -229,8 +270,16 @@ static int measure(void *ctx, const bne_call *c, bnr_error *e) {
         if (ticks > max_ticks) max_ticks = ticks;
     }
     uint64_t high = max_wall > max_ticks * 10 ? max_wall : max_ticks * 10;
-    if (high > (CAP_NS - QUEUE_NS) / 3)
+    uint64_t sleep = p->arena->governor_sleep_ns - before;
+    if (high > (CAP_NS - QUEUE_NS) / 3) {
+        fprintf(p->log, "{\"probe_failure\":\"%s\",\"position\":%u,\"layer\":%d,"
+                        "\"groups\":%u,\"max_wall_ns\":%" PRIu64 ",\"max_gpu_ticks\":%" PRIu64
+                        ",\"governor_sleep_ns\":%" PRIu64 ",\"status\":%d}\n",
+                c->kernel->symbol, c->position, c->layer, c->groups[0], max_wall, max_ticks,
+                sleep, BNR_UNSUPPORTED);
+        fflush(p->log);
         return fail(e, BNR_UNSUPPORTED, "measured cost exceeds stream budget");
+    }
     memcpy(s->key, key, sizeof(s->key));
     s->bound = high * 3;
     ++p->measured;
@@ -240,9 +289,11 @@ static int measure(void *ctx, const bne_call *c, bnr_error *e) {
     bnr_sha256_update(&p->receipt, &s->bound, sizeof(s->bound));
     fprintf(p->log, "{\"kernel\":\"%s\",\"position\":%u,\"layer\":%d,\"groups\":%u,"
                     "\"key\":\"%s\",\"samples\":%u,\"max_wall_ns\":%" PRIu64
-                    ",\"max_gpu_ticks\":%" PRIu64 ",\"bound_ns\":%" PRIu64 "}\n",
+                    ",\"max_gpu_ticks\":%" PRIu64 ",\"bound_ns\":%" PRIu64,
             c->kernel->symbol, c->position, c->layer, c->groups[0], hex, (unsigned)SAMPLES,
             max_wall, max_ticks, s->bound);
+    if (sleep) fprintf(p->log, ",\"governor_sleep_ns\":%" PRIu64, sleep);
+    fputs("}\n", p->log);
     return ferror(p->log) ? fail(e, BNR_INFRA, "cannot record measurement") : 0;
 }
 
@@ -262,7 +313,8 @@ static int reset(struct loyal_arena *a, bool prepare, bnr_error *e) {
             memset(bo->cpu, 0, bo->size);
         }
     }
-    struct loyal_input *in = a->buffers[LG_INPUT - 1].bo->cpu;
+    struct loyal_input initial = {0};
+    struct loyal_input *in = &initial;
     for (unsigned j = 0; j < LOYAL_INDEX_MAX_IDS; ++j) in->all[j] = in->ids[j] = j;
     if (prepare) {
         size_t first = a->first[LG_EXPERTS - 1];
@@ -281,6 +333,11 @@ static int reset(struct loyal_arena *a, bool prepare, bnr_error *e) {
             memcpy(in->down[i], down, sizeof(down));
         }
     }
+    struct loyal_input *rows = a->buffers[LG_INPUT - 1].bo->cpu;
+    memcpy(rows, in, sizeof(*in));
+#ifdef LOYAL_PAIR
+    memcpy(rows + 1, in, sizeof(*in));
+#endif
     bnr_cpu_write_complete();
     return 0;
 }
@@ -301,7 +358,7 @@ int loyal_profile_calibrate(struct loyal_profile **out, struct loyal_arena *a,
         !a->executor.device || !a->executor.policy || a->executor.active ||
         a->executor.poisoned || a->executor.fence.private_data ||
         a->count > LG_BO_MAX || !a->resources[0] || a->resources[0] != loyal_bindings_code(b) ||
-        !a->buffers[LG_INPUT - 1].bo || a->buffers[LG_INPUT - 1].bo->size < sizeof(struct loyal_input) ||
+        !a->buffers[LG_INPUT - 1].bo || a->buffers[LG_INPUT - 1].bo->size < loyal_graph_bytes(LG_INPUT, 0) ||
         !a->executor.readback || a->executor.readback->size < 24)
         return fail(e, BNR_GATE_FAILED, "invalid or busy arena");
     const bnr_caps *caps = bnr_device_caps(a->executor.device);
@@ -313,6 +370,9 @@ int loyal_profile_calibrate(struct loyal_profile **out, struct loyal_arena *a,
      * per-position QKV writes and thirty varying attention shapes. */
     size_t count = 4096;
     while (count < 2 * (1600 + 40 * positions)) count *= 2;
+#ifdef LOYAL_PAIR
+    count *= 2; /* separate second-row scratch, plus paired U8 dispatches */
+#endif
     p->samples = calloc(count, sizeof(*p->samples));
     if (!p->samples) {
         free(p);
@@ -331,6 +391,19 @@ int loyal_profile_calibrate(struct loyal_profile **out, struct loyal_arena *a,
     int rc = reset(a, true, e);
     for (unsigned pos = 0; !rc && pos < positions; ++pos)
         rc = loyal_graph_emit(&graph, pos, true, e);
+#ifdef LOYAL_PAIR
+    for (unsigned pos = 0; !rc && pos + 1 < positions; ++pos)
+        if (loyal_duo_fits(pos))
+            rc = loyal_duo_emit(&graph, pos, true, e);
+#ifdef LOYAL_TENTATIVE
+    /* All other calls are covered by the normal pair. Probe and commit
+     * differ only in the nine ring phases, never in attention geometry. */
+    for (unsigned pos = 0; !rc && pos < 9 && pos + 1 < positions; ++pos) {
+        rc = loyal_tentative_emit(&graph, pos, e);
+        if (!rc) rc = loyal_tentative_commit(&graph, pos, e);
+    }
+#endif
+#endif
     if (!rc) rc = reset(a, false, e);
     if (!rc) {
         unsigned char digest[32];

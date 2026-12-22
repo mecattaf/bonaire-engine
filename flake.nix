@@ -25,13 +25,14 @@
           hash = "sha256-1LrpJ5elD4GpNSR2LgQQpJzYTPoPmXeVvAFyrI+x2Wo=";
         };
       });
-      mkEngine = p: p.stdenv.mkDerivation {
+      mkEngine = p: paired: p.stdenv.mkDerivation {
         pname = "bonaire-engine";
         version = "0.1.0";
         src = self;
         nativeBuildInputs = [ pkgs.cmake pkgs.pkg-config pkgs.python3 pkgs.binutils pkgs.qemu ];
         buildInputs = [ (drm p) ];
         cmakeFlags = [ "-DBONAIRE_JAGUAR=ON" "-DBUILD_TESTING=ON" ]
+          ++ pkgs.lib.optional paired "-DBONAIRE_LOYAL_PAIR=ON"
           ++ pkgs.lib.optional (self ? rev) "-DBONAIRE_ENGINE_COMMIT=${self.rev}";
         doCheck = true;
         dontPatchELF = p.stdenv.hostPlatform.isMusl;
@@ -43,6 +44,7 @@
         '';
         postInstall = ''
           python3 ../tools/check_jaguar.py "$out/bin/bonaire-diag" "$out/bin/bonaire-governor" "$out/bin/bonaire-control" "$out/bin/pups-gpu" \
+            ${pkgs.lib.optionalString paired ''"$out/bin/pups-gpu-pair" "$out/bin/pups-gpu-tentative"''} \
             --out "$out/share/bonaire/jaguar-isa.json"
           BONAIRE_EMULATOR='qemu-x86_64 -cpu max,-avx2,-fma,-fma4,-bmi2,-avx512f' \
             BONAIRE_DIAG="$out/bin/bonaire-diag" \
@@ -56,8 +58,9 @@
       };
     in {
       packages.${system} = {
-        default = mkEngine pkgs;
-        static = mkEngine pkgs.pkgsStatic;
+        default = mkEngine pkgs false;
+        static = mkEngine pkgs.pkgsStatic false;
+        static-pair = mkEngine pkgs.pkgsStatic true;
         kernel-compiler = pkgs.llvmPackages_21.clang;
         lab-runtime = labRuntime;
         lab-linker = labLinker;

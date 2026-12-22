@@ -1,0 +1,19 @@
+{
+  "kind": "static-whole-function-counts",
+  "note": "Not weighted by loop trip counts.",
+  "kernels": {
+    "loyal_u8_pair": {
+      "SMEM": 2,
+      "SALU": 73,
+      "VALU": 220,
+      "VMEM": 14,
+      "LDS": 10
+    },
+    "__clang_ocl_kern_imp_loyal_u8_pair": {
+      "SALU": 68,
+      "VALU": 227,
+      "VMEM": 14,
+      "LDS": 10
+    }
+  }
+}

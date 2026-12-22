@@ -21,10 +21,10 @@ SOURCES = ('references/loyal_bonaire_review/schedule.c', 'engines/loyal/bonaire/
 
 def build(binary, *, flags=()):
     stream = (ROOT / 'engines/common/stream.c').read_text()
-    arena = (ROOT / 'engines/loyal/bonaire/arena.c').read_text().replace(' ', '')
+    arena = ''.join((ROOT / 'engines/loyal/bonaire/arena.c').read_text().split())
     if ('BEGIN_WORDS = 64, CALL_WORDS = 64, END_WORDS = 64' not in stream
             or '(s->current_args + 63) & ~(size_t)63' not in stream
-            or 'a->ib,4096,policy' not in arena
+            or 'a->ib,sizeof(a->ib)/sizeof(a->ib[0]),policy,ctx,e)' not in arena
             or '16384,4096,BNR_GTT_USWC,BNR_KERNARGS' not in arena):
         raise ValueError('review stream geometry before replaying')
     compiler = os.environ.get('BONAIRE_LOYAL_CLANG', os.environ.get('CC', 'cc'))
@@ -149,7 +149,7 @@ def provenance():
                 ROOT / 'device/bonaire_device.h']
     sources += [ROOT / 'engines/loyal' / f for f in
                 ('cache.c', 'cache.h', 'index.h', 'readers.h', 'bonaire/graph.h',
-                 'bonaire/manifest.h', 'bonaire/layout.h', 'bonaire/arena.c',
+                 'bonaire/manifest.h', 'bonaire/layout.h', 'bonaire/arena.c', 'bonaire/arena.h',
                  'bonaire/bindings.c', 'bonaire/bindings.h', 'bonaire/executor.c',
                  'bonaire/host.c', 'bonaire/buffer_ranges.h')]
     sources += [ROOT / 'kernels' / f for f in

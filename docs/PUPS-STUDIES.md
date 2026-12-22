@@ -1,6 +1,6 @@
 # Pack of Pups field index
 
-**One original CUH-1003A, Linux, the existing NAS and switch, and published Pups v2.** See the [short console GPU trial](PUPS-GPU-TRIAL.md) for measured results. Keep the model unchanged and each invocation on one worker. The host retains tool authorization.
+**One original CUH-1003A, Linux, the existing NAS and switch, and published Pups v2.** See the [first GPU trial](PUPS-GPU-TRIAL.md), [paired measurements](PUPS-PAIR-RESULTS.md), [mode guide](PUPS-PAIR-GPU.md) and [Garlic implementation matrix](PUPS-GARLIC-TRANSFER.md). Keep the model unchanged and each invocation on one worker. The host retains tool authorization.
 
 Before power, verify [Orbis Internet isolation](operations/original-2013-arrival.md#a3-establish-the-be550-path-without-exposing-orbis-to-updates) on Ethernet and any saved Wi-Fi. Start with the [operator rehearsal](PUPS-HUMAN-REHEARSAL.md). Stock menu observation stands alone. The December 22 trials used the NAS network root. Review the [first attended session](PUPS-ADMISSION.md) and [receipt checklist](../qualification/pups_check/README.md) before Linux work.
 

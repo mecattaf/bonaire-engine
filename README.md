@@ -12,6 +12,11 @@ constrained runtime. Gufo and FastFlowLM are references, not required hosts.
 
 ## Pack of Pups on one original PS4
 
+[PS4 paired inference measurements](docs/PUPS-PAIR-RESULTS.md) cover the
+64-output coding comparison, the cost of expert misses, and exact prompt
+restore. [Garlic transfer decisions](docs/PUPS-GARLIC-TRANSFER.md) distinguish
+implemented work from open experiments.
+
 **Pack of Pups v2 completed GPU inference on an original CUH-1003A.**
 See [GPU trials, limits and reproduction](docs/PUPS-GPU-TRIAL.md).
 The [field index](docs/PUPS-STUDIES.md)

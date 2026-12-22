@@ -6,7 +6,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "graph.h"
+#include "arena.h"
 /* Use the production schema checks, populating only the manifest fields. */
 #include "bindings.c"
 
@@ -14,6 +14,10 @@
 #include "tag_cache.h"
 
 enum { WIDTH = 32, CALLS = 1345, SEGMENTS = 51 };
+/* The replay models the scalar stream. Paired builds have a larger IB. */
+enum { IB_WORDS = sizeof(((struct loyal_arena *)0)->ib) /
+                  sizeof(((struct loyal_arena *)0)->ib[0]) };
+_Static_assert(IB_WORDS == 4096, "review scalar IB geometry before replaying");
 struct segment {
     enum loyal_phase phase;
     int layer;
@@ -231,7 +235,7 @@ static void lower(bne_call *c, unsigned row, struct bag *bag) {
           n == c->kernel->device.kernarg_size, "lowered ABI");
     /* Same geometric admission as stream.c, before any cost/governor cap. */
     unsigned offset = (unsigned)align_to(bag->args, 64);
-    if ((bag->calls + 3) * 64 > 4096 || offset + n > 16384) {
+    if ((bag->calls + 3) * 64 > IB_WORDS || offset + n > 16384) {
         close_chunk(bag, false);
         offset = 0;
     }

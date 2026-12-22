@@ -21,6 +21,17 @@ struct pool {
     size_t available;
 };
 
+/* Shadow nodes are indexed by GPU slot. A live shadow retains the original
+ * verified host bytes, without copying. It is cheaper to reclaim than any
+ * host-only entry. Neither failed batch may touch these bytes. */
+struct write_only {
+    struct pool shadows;
+    struct entry shadow[1958];
+    unsigned char *extra[8];
+    unsigned char second[8 * LOYAL_SLOT_BYTES];
+};
+_Static_assert(sizeof(struct write_only) < 8u * 1024 * 1024, "write-only cache budget");
+
 struct loyal_cache {
     struct entry entries[40 * 256];
     struct pool gpu, host, hot;
@@ -36,6 +47,7 @@ struct loyal_cache {
     void *ctx;
     loyal_read_run_fn read_run;
     struct loyal_readers *readers;
+    struct write_only *write;
 #if defined(LOYAL_AGE_TILE_EXPERIMENT) && LOYAL_AGE_TILE_EXPERIMENT
     /* Only the private tiled owner assigns stable scratch by expert ID. */
     unsigned char *tile_written;
@@ -162,8 +174,10 @@ static uint32_t gpu_offset(const struct loyal_cache *c, const unsigned char *ptr
 void loyal_cache_destroy(struct loyal_cache *cache) {
     if (cache && cache->readers)
         loyal_readers_destroy(cache->readers);
-    if (cache)
+    if (cache) {
         free(cache->parts);
+        free(cache->write);
+    }
     free(cache);
 }
 
@@ -273,19 +287,33 @@ static void offsets(const struct loyal_cache *c, uint32_t layer, const uint32_t 
     }
 }
 
-int loyal_cache_retention(struct loyal_cache *c, unsigned age) {
+static int retention(struct loyal_cache *c, unsigned age, int write_only) {
     if (age != 32 && age != 64 && age != 96 && age != 128)
         return -1;
-    if (!c || !c->many || c->gpu_capacity < 16 || c->host.available < 8 ||
+    if (!c || !c->many || c->gpu_capacity < (write_only ? 24u : 16u) || c->host.available < 8 ||
         c->gpu.available != c->gpu_capacity)
         return -1;
+    if (write_only) {
+        c->write = calloc(1, sizeof(*c->write));
+        if (!c->write) return -1;
+    }
     for (unsigned i = 0; i < 8; ++i)
         c->transient[i] = take_gpu(c);
+    if (write_only)
+        for (unsigned i = 0; i < 8; ++i)
+            c->write->extra[i] = take_gpu(c);
     size_t target = (c->gpu.available + c->host.available) * 3 / 4;
     c->victim_age = age;
-    c->limit = target > c->gpu.available ? target - c->gpu.available : 0;
+    /* With clean evictions the GPU no longer demotes every victim into
+     * the hot list. Keep the 3/4 protected fraction within the host pool,
+     * leaving at least 1/4 there for first-touch admissions. */
+    c->limit = write_only ? c->host.available * 3 / 4 :
+               target > c->gpu.available ? target - c->gpu.available : 0;
     return 0;
 }
+
+int loyal_cache_retention(struct loyal_cache *c, unsigned age) { return retention(c, age, 0); }
+int loyal_cache_write_only(struct loyal_cache *c, unsigned age) { return retention(c, age, 1); }
 
 int loyal_cache_age32(struct loyal_cache *c) { return loyal_cache_retention(c, 32); }
 int loyal_cache_age64(struct loyal_cache *c) { return loyal_cache_retention(c, 64); }
@@ -324,6 +352,10 @@ static void upload_slot(unsigned char *dst, const unsigned char *src) {
     memcpy(dst, src, LOYAL_SLOT_BYTES);
 }
 
+static unsigned char *transient(struct loyal_cache *c, unsigned lane) {
+    return lane < 8 ? c->transient[lane] : c->write->extra[lane - 8];
+}
+
 static void copy_transient(struct loyal_cache *c, unsigned lane, uint32_t expert,
                            const unsigned char *src) {
 #if defined(LOYAL_AGE_TILE_EXPERIMENT) && LOYAL_AGE_TILE_EXPERIMENT
@@ -334,18 +366,41 @@ static void copy_transient(struct loyal_cache *c, unsigned lane, uint32_t expert
 #else
     (void)expert;
 #endif
-    upload_slot(c->transient[lane], src);
+    upload_slot(transient(c, lane), src);
     ++c->traffic.gpu_writes;
 }
 
-/* All eight misses were verified before entering this function. GPU hits
+static unsigned char *replace_clean(struct loyal_cache *c, unsigned char *host) {
+    struct write_only *w = c->write;
+    struct entry *victim = c->gpu.available ? NULL : c->gpu.oldest;
+    unsigned char *ptr = victim ? victim->data : take_gpu(c);
+    uint32_t offset = gpu_offset(c, ptr);
+    assert(offset != UINT32_MAX);
+    struct entry *backup = &w->shadow[offset / LOYAL_SLOT_BYTES];
+    if (victim) {
+        detach(victim);
+        if (backup->owner) {
+            detach(backup);
+            protect(c, victim, backup->data);
+        }
+        /* Otherwise the victim is clean and its verified host copy was
+         * reclaimed earlier. The next miss goes through many as usual. */
+    }
+    upload_slot(ptr, host);
+    append(&w->shadows, backup, host);
+    return ptr;
+}
+
+/* All misses were verified before entering this function. GPU hits
  * are touched before any victim selection. Short-lived expert copies live
  * only until the next retired fence, including across host evictions. */
-static void stream(struct loyal_cache *c, uint32_t layer, const uint32_t ids[8],
-                   unsigned char *verified, int in_host, uint32_t gate[8][4], uint32_t down[8][4]) {
+static void stream(struct loyal_cache *c, uint32_t layer, const uint32_t *ids,
+                   unsigned n, unsigned rows, unsigned char *verified, int in_host,
+                   uint32_t gate[][4], uint32_t down[][4]) {
     struct loyal_transfers *t = &c->traffic;
-    ++t->routes;
-    for (unsigned i = 0; i < 8; ++i) {
+    t->routes += rows;
+    t->gpu_hit += rows * 8 - n;
+    for (unsigned i = 0; i < n; ++i) {
         struct entry *e = &c->entries[layer * 256 + ids[i]];
         if (e->owner != &c->gpu) continue;
         ++t->gpu_hit;
@@ -354,17 +409,19 @@ static void stream(struct loyal_cache *c, uint32_t layer, const uint32_t ids[8],
         append(&c->gpu, e, e->data);
         planes(gpu_offset(c, e->data), ids[i], gate[i], down[i]);
     }
-    for (unsigned i = 0; i < 8; ++i) {
+    for (unsigned i = 0; i < n; ++i) {
         struct entry *e = &c->entries[layer * 256 + ids[i]];
         if (!e->owner || e->owner == &c->gpu) continue;
         ++t->host_hit;
         if (e->owner == &c->hot) --c->protected;
         detach(e);
         struct entry *victim = c->gpu.oldest;
-        unsigned char *ptr = c->transient[i];
+        unsigned char *ptr = transient(c, i);
         if (c->gpu.available || t->routes - victim->used >= c->victim_age * 40) {
             unsigned char *host = e->data;
-            if (c->gpu.available) {
+            if (c->write) {
+                ptr = replace_clean(c, host);
+            } else if (c->gpu.available) {
                 ptr = take_gpu(c);
                 upload_slot(ptr, host);
                 assert(c->empty < 1958);
@@ -387,16 +444,23 @@ static void stream(struct loyal_cache *c, uint32_t layer, const uint32_t ids[8],
         }
         planes(gpu_offset(c, ptr), ids[i], gate[i], down[i]);
     }
-    for (unsigned i = 0; i < 8; ++i) {
+    unsigned installed = 0;
+    for (unsigned i = 0; i < n; ++i) {
         struct entry *e = &c->entries[layer * 256 + ids[i]];
         /* A host hit served via scratch might since have been evicted
          * from the host pool. Its returned address is still valid. */
         if (gate[i][0] != UINT32_MAX) continue;
+        if (!in_host && installed == 8) verified = c->write->second;
+        ++installed;
         unsigned char *host;
         if (in_host) host = verified;
         else if (c->empty) host = c->vacant[--c->empty];
         else if (c->host.available) host = take_unused(&c->host);
-        else {
+        else if (c->write && c->write->shadows.oldest) {
+            struct entry *backup = c->write->shadows.oldest;
+            host = backup->data;
+            detach(backup);
+        } else {
             struct entry *old = c->host.oldest;
             host = old->data;
             detach(old);
@@ -406,7 +470,7 @@ static void stream(struct loyal_cache *c, uint32_t layer, const uint32_t ids[8],
         copy_transient(c, i, ids[i], verified);
         verified += LOYAL_SLOT_BYTES;
         ++t->file;
-        planes(gpu_offset(c, c->transient[i]), ids[i], gate[i], down[i]);
+        planes(gpu_offset(c, transient(c, i)), ids[i], gate[i], down[i]);
     }
 }
 
@@ -449,7 +513,7 @@ int loyal_cache_route(struct loyal_cache *c, uint32_t layer, const uint32_t expe
                 c->host.available -= count;
             }
             if (hole) --c->empty;
-            stream(c, layer, experts, verified, unused || hole, gate_up, down);
+            stream(c, layer, experts, 8, 1, verified, unused || hole, gate_up, down);
             return 0;
         }
         for (unsigned pass = 0; pass < 2; ++pass) {
@@ -471,6 +535,47 @@ int loyal_cache_route(struct loyal_cache *c, uint32_t layer, const uint32_t expe
         if (promote(c, layer * 256 + experts[i], NULL))
             return -1;
     offsets(c, layer, experts, gate_up, down);
+    return 0;
+}
+
+int loyal_cache_route_pair(struct loyal_cache *c, uint32_t layer, const uint32_t ids[16],
+                           struct loyal_offsets out[2]) {
+    if (!out) return -1;
+    memset(out, 0xff, 2 * sizeof(*out));
+    if (!c || !c->write || !ids || layer >= 40 || !valid_route(ids) || !valid_route(ids + 8))
+        return -1;
+
+    /* A union hit must be pinned before ANY admission. Calling the single
+     * route twice could evict row two's host hits or reuse row one's scratch. */
+    uint32_t unique[16], missing[16], gate[16][4], down[16][4];
+    unsigned index[16], n = 0, count = 0;
+    for (unsigned i = 0; i < 16; ++i) {
+        unsigned j = 0;
+        while (j < n && unique[j] != ids[i]) ++j;
+        index[i] = j;
+        if (j != n) continue;
+        unique[n++] = ids[i];
+        uint32_t key = layer * 256 + ids[i];
+        if (!c->entries[key].owner) missing[count++] = key;
+    }
+
+    int unused = count && count <= c->host.available;
+    unsigned char *verified = unused ? c->host.unused : c->stage + LOYAL_SLOT_BYTES;
+    if (count && c->many(c->ctx, missing, count > 8 ? 8 : count, verified))
+        return -1;
+    if (count > 8 && c->many(c->ctx, missing + 8, count - 8,
+                             unused ? verified + 8 * LOYAL_SLOT_BYTES : c->write->second))
+        return -1;
+    if (unused) {
+        c->host.unused += count * LOYAL_SLOT_BYTES;
+        c->host.available -= count;
+    }
+    memset(gate, 0xff, sizeof(gate));
+    stream(c, layer, unique, n, 2, verified, unused, gate, down);
+    for (unsigned i = 0; i < 16; ++i) {
+        memcpy(out[i / 8].gate_up[i % 8], gate[index[i]], sizeof(gate[0]));
+        memcpy(out[i / 8].down[i % 8], down[index[i]], sizeof(down[0]));
+    }
     return 0;
 }
 

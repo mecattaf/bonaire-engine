@@ -306,3 +306,16 @@ alone could accept the wrong schedule. Check provenance independently.
 The private telemetry test link can emit the same scope as the guarded
 binary. Keep the executable identity, actual invocation and sensor
 evidence with the result. Never execute a predicted action.
+
+## Paired and write-only GPU trials
+
+The new checker is separate from the CPU protocols above. See the [build and mode guide](../../docs/PUPS-PAIR-GPU.md) and [measured limits](../../docs/PUPS-PAIR-RESULTS.md). Use `gpu.py --write128` to require write-only weight traffic for a scalar trial. The presence of the marker always triggers its extra memory and transfer checks. Use `paired.py` for either grouped build, including the initial single-position check. Pass the matching independent geometry fixture and explicitly select the actual mode. Example for the long paired comparison, using the same read-only fixtures for both arms
+
+```sh
+python3 -IB qualification/pups_check/paired.py "$CONTROL" --prompt 54 --outputs 64 \
+  --mode batch --build tentative --trace "$TRACE" --coding64 "$REFERENCE"
+python3 -IB qualification/pups_check/paired.py "$CANDIDATE" --prompt 54 --outputs 64 \
+  --mode lookup --build tentative --trace "$TRACE" --coding64 "$REFERENCE"
+```
+
+Include the independent output arrival clock from the observer, with all rejected work charged. A positive checker result verifies the fields, first routes and predicted IDs against the pinned controls. Inspect score differences, thermal coverage, kernel deltas and boot identity separately. Keep every failure and avoid pooling short repeats with first-use continuations.

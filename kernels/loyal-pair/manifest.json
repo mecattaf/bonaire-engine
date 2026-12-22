@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "format": "PKRN",
+  "target": "gfx704",
+  "bundle_sha256": "d8011a7bd55de8d9336a30af9afa48cb3adae907334d394a4aa8357e5d0c9feb",
+  "text_sha256": "7a257c7677e1149340e4f3c32404fc7377d757aaa12533fdaf5c9e4d05367401",
+  "text_bytes": 3240,
+  "kernel_count": 1,
+  "compiler": {
+    "version": "clang version 21.1.8",
+    "executable": "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
+    "executable_sha256": "d7ac76f0c6bf05109d918cadd3b8e813ba19463290e3f88c622c6a09dfbbb4c9",
+    "target": "bonaire",
+    "commands": [
+      [
+        "/nix/store/546z2n8r63az6sbi68gddc9pz62p7mxa-clang-21.1.8/bin/clang",
+        "-x",
+        "cl",
+        "-cl-std=CL1.2",
+        "-cl-no-stdinc",
+        "-target",
+        "amdgcn-amd-amdhsa",
+        "-mcpu=bonaire",
+        "-nogpulib",
+        "-O3",
+        "-ffast-math",
+        "-Xclang",
+        "-target-feature",
+        "-Xclang",
+        "-flat-for-global",
+        "-Xclang",
+        "-target-feature",
+        "-Xclang",
+        "-enable-ds128",
+        "-save-temps=obj",
+        "-c",
+        "/tmp/pair-lab.xyOSf4Bm/kernels/loyal-pair/pair.cl",
+        "-o",
+        "/tmp/pair-lab.xyOSf4Bm/native/kernels.o"
+      ]
+    ],
+    "assembly_object_same_pipeline": true
+  },
+  "status": "builds",
+  "evidence_location": "lab",
+  "kernels": [
+    {
+      "name": "loyal_u8_pair",
+      "entry_offset": 0,
+      "rsrc1": 11272391,
+      "rsrc2": 140,
+      "user_sgprs": 6,
+      "kernarg_sgpr": 4,
+      "lds_allocation_bytes": 0,
+      "scratch_bytes": 0,
+      "kernarg_size": 48,
+      "declared_lds_bytes": 0,
+      "entry_text_bytes": 1616,
+      "descriptor_sha256": "ae9ab930ee6a6f567ad77cdd35e28d6002cbfebdf934e12b3d5feddd43859d7d",
+      "kernarg_schema": [
+        {
+          "offset": 0,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "uint*",
+          "address_space": "global"
+        },
+        {
+          "offset": 8,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "_Float16*",
+          "address_space": "global"
+        },
+        {
+          "offset": 16,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "f4*",
+          "address_space": "global"
+        },
+        {
+          "offset": 24,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "f4*",
+          "address_space": "global"
+        },
+        {
+          "offset": 32,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        },
+        {
+          "offset": 40,
+          "size": 8,
+          "value_kind": "global_buffer",
+          "type_name": "float*",
+          "address_space": "global"
+        }
+      ],
+      "local_dims": [
+        64,
+        1,
+        1
+      ],
+      "wavefront_size": 64,
+      "sgpr_count": 32,
+      "vgpr_count": 29,
+      "interface": "linear.pair/loyal-v2/f32.u8-f16-bf16.2048",
+      "status": "builds"
+    }
+  ],
+  "audit": {
+    "forbidden_instruction_count": 0,
+    "assembly_sha256": "c357a3ae65945fcee3ff375bcbbc0d1fd8b14e99a949b860fffd8d8397d17669"
+  },
+  "source_sha256": "1d108a64315762cc14b54f6efda01b9032d4cd1ea3b24d6f91b0a2534db54317",
+  "source_tree": {
+    "pair.cl": "1d108a64315762cc14b54f6efda01b9032d4cd1ea3b24d6f91b0a2534db54317"
+  }
+}

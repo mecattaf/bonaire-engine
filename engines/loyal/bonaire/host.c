@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
 #define _POSIX_C_SOURCE 200809L
 #include "host.h"
+#include "branch_host.h"
 #include "hash.h"
 #include "input_rows.h"
 #include "layout.h"
@@ -30,6 +31,10 @@ struct lookahead {
     bool busy, quit; /* protected by lock */
     bool started, pending, has_next; /* owner only */
     uint32_t next;
+#ifdef LOYAL_PAIR
+    bool group, has_after; /* owner only, never queued until row one is consumed */
+    uint32_t after;
+#endif
     struct input_job job;
 };
 
@@ -43,6 +48,11 @@ struct loyal_host {
     uint8_t hashes[248320*32];
     struct loyal_input_rows rows;
     struct lookahead ahead;
+    const struct loyal_host_checkpoint *checkpoint;
+#ifdef LOYAL_TENTATIVE
+    struct loyal_host_checkpoint tentative;
+    unsigned tentative_layers;
+#endif
     uint64_t page_bytes, input_reads, prefetch_ns, wait_ns;
     int inputs,layer,poison,active,selected;
     bool trace;
@@ -124,6 +134,13 @@ static int drain_input(struct lookahead *a) {
     pthread_mutex_unlock(&a->lock);
     a->pending = false;
     return a->job.status;
+}
+
+static void clear_hints(struct lookahead *a) {
+    a->has_next = false;
+#ifdef LOYAL_PAIR
+    a->group = a->has_after = false;
+#endif
 }
 
 static int exact(const char *dir,const char *name,size_t bytes) {
@@ -249,7 +266,9 @@ int loyal_host_matches_experts(const struct loyal_host *h,
 void loyal_host_poison(struct loyal_host *h) {
     if (!h) return;
     h->poison = 1;
+    h->checkpoint = NULL;
     (void)drain_input(&h->ahead);
+    clear_hints(&h->ahead);
 }
 static int reject(struct loyal_host *h) { loyal_host_poison(h); return -1; }
 
@@ -259,6 +278,13 @@ int loyal_host_prefetch(struct loyal_host *h, unsigned pos, uint32_t token,
         token >= 248320 || (next && (pos + 1 >= LOYAL_INDEX_CONTEXT || *next >= 248320)) ||
         h->stop(h->ctx)) return reject(h);
     struct lookahead *a = &h->ahead;
+#ifdef LOYAL_PAIR
+    if (a->group) return reject(h);
+#endif
+#ifdef LOYAL_TENTATIVE
+    if (h->checkpoint == &h->tentative && h->tentative.position != pos + 1)
+        return reject(h); /* Never queue past an unresolved pair. */
+#endif
     if (!a->started && start_input(h)) return reject(h);
     if (!a->pending) queue_input(h, pos, token);
     else if (a->job.position != pos || a->job.token != token) return reject(h);
@@ -267,9 +293,8 @@ int loyal_host_prefetch(struct loyal_host *h, unsigned pos, uint32_t token,
     return 0;
 }
 
-int loyal_host_begin(struct loyal_host *h,unsigned pos,uint32_t token,struct loyal_input *in) {
-    if (!h || h->poison || h->active || h->position!=pos || pos>=LOYAL_INDEX_CONTEXT ||
-        token>=248320 || !in || h->stop(h->ctx)) return reject(h);
+static int prepare_row(struct loyal_host *h, unsigned pos, uint32_t token,
+                       struct loyal_input *in) {
     struct lookahead *a = &h->ahead;
     struct input_job *j = &a->job;
     if (a->pending) {
@@ -300,15 +325,32 @@ int loyal_host_begin(struct loyal_host *h,unsigned pos,uint32_t token,struct loy
         in->cs[j]=cosf(a);
         in->cs[j+32]=sinf(a);
     }
+    return 0;
+}
+
+static int begin_first(struct loyal_host *h,unsigned pos,uint32_t token,struct loyal_input *in) {
+    if (!h || h->poison || h->active || h->position!=pos || pos>=LOYAL_INDEX_CONTEXT ||
+        token>=248320 || !in || h->stop(h->ctx)) return reject(h);
+    if (prepare_row(h, pos, token, in)) return reject(h);
     h->active=1;
     h->layer=0;
     h->selected=0;
     return 0;
 }
 
+int loyal_host_begin(struct loyal_host *h,unsigned pos,uint32_t token,struct loyal_input *in) {
+#ifdef LOYAL_PAIR
+    if (h && h->ahead.group) return reject(h);
+#endif
+#ifdef LOYAL_TENTATIVE
+    if (h && h->checkpoint == &h->tentative) return reject(h);
+#endif
+    return begin_first(h, pos, token, in);
+}
+
 int loyal_host_after_wait(struct loyal_host *h,enum loyal_phase phase,int layer,unsigned pos,
                           const struct loyal_output *out,struct loyal_input *in) {
-    if (!h || !in || !out || h->poison || !h->active || h->position!=pos ||
+    if (!h || !in || !out || h->poison || h->active!=1 || h->position!=pos ||
         h->layer!=layer || h->stop(h->ctx)) return reject(h);
     if (phase==LG_FINISH) {
         if (layer!=40 || h->selected) return reject(h);
@@ -358,6 +400,10 @@ int loyal_host_quarters(struct loyal_host *h, const char *path) {
     if (!h || h->poison || h->active || h->position || h->stop(h->ctx)) return -1;
     return loyal_storage_enable_quarters(h->bank, path);
 }
+int loyal_host_write_only(struct loyal_host *h, unsigned age) {
+    if (!h || h->poison || h->active || h->position || h->checkpoint || h->stop(h->ctx)) return -1;
+    return loyal_cache_write_only(h->cache, age);
+}
 int loyal_host_retention(struct loyal_host *h, unsigned age) {
     if (!h || h->poison || h->active || h->position || h->stop(h->ctx)) return -1;
     return loyal_cache_retention(h->cache, age);
@@ -372,17 +418,64 @@ uint64_t loyal_host_input_reads(const struct loyal_host *h) { return h ? h->inpu
 
 void loyal_host_trace_first(struct loyal_host *h) { if (h) h->trace=true; }
 
+static bool at_boundary(const struct loyal_host *h, unsigned position) {
+    if (!h || h->poison || h->active || h->selected || h->position != position ||
+        position > LOYAL_INDEX_CONTEXT || h->layer != (position ? 40 : 0) ||
+        !h->stop || h->stop(h->ctx))
+        return false;
+    for (unsigned l = 0; l < 10; ++l)
+        if (h->index[l].count != position)
+            return false;
+    return true;
+}
+
+int loyal_host_mark(struct loyal_host *h, struct loyal_host_checkpoint *mark, unsigned position) {
+    if (!mark || !at_boundary(h, position) || h->checkpoint || position == LOYAL_INDEX_CONTEXT ||
+        h->ahead.pending || h->ahead.has_next)
+        return reject(h);
+    mark->position = position;
+    mark->history = h->history;
+    for (unsigned l = 0; l < 10; ++l)
+        memcpy(mark->tail[l], h->index[l].tail, sizeof(mark->tail[l]));
+    h->checkpoint = mark;
+    return 0;
+}
+
+int loyal_host_resolve(struct loyal_host *h, const struct loyal_host_checkpoint *mark,
+                       unsigned position, bool restore) {
+    if (!mark || !at_boundary(h, position) || h->checkpoint != mark ||
+        mark->position > position || drain_input(&h->ahead) || h->stop(h->ctx))
+        return reject(h);
+    clear_hints(&h->ahead);
+    if (restore) {
+        unsigned first = mark->position / LOYAL_INDEX_GROUP;
+        unsigned groups = position / LOYAL_INDEX_GROUP - first;
+        for (unsigned l = 0; l < 10; ++l) {
+            struct loyal_index *idx = &h->index[l];
+            if (groups)
+                memset(idx->keys + first, 0, groups * sizeof(idx->keys[0]));
+            memcpy(idx->tail, mark->tail[l], sizeof(idx->tail));
+            idx->count = mark->position;
+        }
+        h->history = mark->history;
+        h->position = mark->position;
+        h->layer = h->position ? 40 : 0;
+    }
+    h->checkpoint = NULL;
+    return 0;
+}
+
 int loyal_host_reset_sequence(struct loyal_host *h) {
     /* Only LG_FINISH closes a successful position. All ten indexers must
      * have appended that position, including the dense prefill prefix. */
-    if (!h || h->poison || h->active || h->selected || h->layer != 40 ||
+    if (!h || h->poison || h->active || h->selected || h->checkpoint || h->layer != 40 ||
         !h->position || h->position > LOYAL_INDEX_CONTEXT || !h->stop || h->stop(h->ctx))
         return reject(h);
     for (unsigned i = 0; i < 10; ++i)
         if (h->index[i].count != h->position)
             return reject(h);
     if (drain_input(&h->ahead)) return reject(h);
-    h->ahead.has_next = false;
+    clear_hints(&h->ahead);
     memset(h->index, 0, sizeof(h->index));
     h->history = (struct loyal_history)LOYAL_HISTORY_INIT;
     h->layer = 0;
@@ -394,3 +487,7 @@ int loyal_host_reset_sequence(struct loyal_host *h) {
 const struct loyal_io_stats *loyal_host_bank_stats(const struct loyal_host *h) {
     return h ? loyal_storage_stats(h->bank) : NULL;
 }
+
+#ifdef LOYAL_PAIR
+#include "host_pair.inc"
+#endif

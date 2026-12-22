@@ -82,7 +82,7 @@ int loyal_arena_open(struct loyal_arena *a,bnr_device *d,const loyal_bindings *b
     a->resources[a->count++]=end;
     a->gtt_bytes+=args->size+end->size;
     return bne_executor_init(&a->executor,d,(bne_buffer_table){a->buffers,LG_LAST},
-                             args,end,a->resources,a->count,a->ib,4096,policy,ctx,e);
+                             args,end,a->resources,a->count,a->ib,sizeof(a->ib)/sizeof(a->ib[0]),policy,ctx,e);
 }
 
 int loyal_arena_close(struct loyal_arena *a,bnr_error *e) {

@@ -56,6 +56,11 @@ struct loyal_transfers {
     uint64_t routes, file, gpu_hit, host_hit, gpu_writes, gpu_reads;
 };
 int loyal_cache_retention(struct loyal_cache *ctx, unsigned age);
+/* Alternative for write-combined mappings. Same ages and one-shot selection
+ * as retention. Requires a spans cache with many, >=24 GPU and >=8 host
+ * slots. Reserves 16 transient GPU slots for singles and pairs, and <8 MiB
+ * extra host scratch and metadata. No reads from any GPU mapping. */
+int loyal_cache_write_only(struct loyal_cache *ctx, unsigned age);
 int loyal_cache_age32(struct loyal_cache *c);
 int loyal_cache_age64(struct loyal_cache *c);
 const struct loyal_transfers *loyal_cache_transfers(const struct loyal_cache *c);
@@ -74,6 +79,14 @@ int loyal_cache_route(struct loyal_cache *cache, uint32_t layer, const uint32_t 
 struct loyal_offsets {
     uint32_t gate_up[8][4], down[8][4];
 };
+/* Write-only mode only. Two consecutive rows of the SAME layer. Retire
+ * prior readers first and both rows before the next route. Cross-row
+ * duplicates share a GPU address and count as second-row GPU hits. Each
+ * successful pair advances routes by two. Authenticate the full union in
+ * batches of at most eight before admitting any miss. On error invalidate
+ * both output rows and leave the cache and transfer counters unchanged. */
+int loyal_cache_route_pair(struct loyal_cache *cache, uint32_t layer, const uint32_t ids[16],
+                           struct loyal_offsets out[2]);
 int loyal_cache_prefill(struct loyal_cache *cache, uint32_t layer, size_t count,
                         const uint32_t *ids, struct loyal_offsets *out);
 

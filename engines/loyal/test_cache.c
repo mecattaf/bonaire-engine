@@ -30,6 +30,7 @@ static int read_slot(void *ctx, uint32_t id, void *dst) {
 
 static int read_many(void *ctx,const uint32_t *ids,size_t n,void *dst) {
     struct source *s=ctx;
+    CHECK(n && n <= 8);
     ++s->runs;
     for (size_t j=0;j<n;j++)
         if (read_slot(s,ids[j],(unsigned char *)dst+j*LOYAL_SLOT_BYTES)) return -1;
@@ -112,7 +113,109 @@ static void check_staging(unsigned misalign) {
     free(raw);
 }
 
+static void check_pair(struct loyal_cache *c, const struct loyal_mapping *parts,
+                       const uint32_t ids[16], unsigned layer) {
+    struct loyal_offsets out[2];
+    CHECK(!loyal_cache_route_pair(c, layer, ids, out));
+    for (unsigned i = 0; i < 16; ++i) {
+        const uint32_t *g = out[i/8].gate_up[i%8], *d = out[i/8].down[i%8];
+        uint32_t base = g[0], slot = base / LOYAL_SLOT_BYTES, id;
+        CHECK(base % LOYAL_SLOT_BYTES == 0 && slot < 32);
+        unsigned part = 0;
+        while (part < 3 && slot >= parts[part].slots)
+            slot -= parts[part++].slots;
+        CHECK(part < 3);
+        unsigned char *ptr = (unsigned char *)parts[part].base + slot * LOYAL_SLOT_BYTES;
+        memcpy(&id, ptr, sizeof(id));
+        CHECK(id == layer*256 + ids[i] && ptr[LOYAL_SLOT_BYTES-1] == ids[i]);
+        CHECK(g[1] == ((ids[i]%64)*2)%5 && g[2] == base+435968 && g[3]*2 == base+419584);
+        CHECK(d[0] == base+567040 && d[1] == ids[i]%64%5 &&
+              d[2] == base+785152 && d[3]*2 == base+776960);
+        for (unsigned j = 0; j < i; ++j)
+            CHECK((base == out[j/8].gate_up[j%8][0]) == (ids[i] == ids[j]));
+    }
+    const struct loyal_transfers *t = loyal_cache_transfers(c);
+    CHECK(!t->gpu_reads && t->gpu_writes == t->host_hit + t->file &&
+          t->gpu_writes + t->gpu_hit == t->routes*8);
+}
+
+static void check_write_only(unsigned hosts) {
+    size_t s = LOYAL_SLOT_BYTES;
+    unsigned char *gpu = malloc(32*s), *host = malloc(hosts*s);
+    CHECK(gpu && host);
+    /* Two mapping boundaries inside the transient reservation. */
+    struct loyal_mapping parts[] = {{gpu+27*s,5}, {gpu+19*s,8}, {gpu,19}};
+    struct source src = {.fail_id = UINT32_MAX};
+    struct loyal_cache *c = loyal_cache_create_spans(parts, 3, host, hosts*s,
+                                                     read_slot, read_many, &src);
+    uint32_t ids[16], gate[8][4], down[8][4];
+    for (unsigned i = 0; i < 16; ++i) ids[i] = 128 + i;
+    struct loyal_offsets out[2];
+    CHECK(c && loyal_cache_route_pair(c, 0, ids, out));
+    CHECK(loyal_cache_write_only(NULL, 64) && loyal_cache_write_only(c, 33));
+    CHECK(!loyal_cache_write_only(c, 32) && loyal_cache_write_only(c, 32));
+    CHECK(loyal_cache_retention(c, 32) && loyal_cache_prefill(c, 1, 2, ids, out));
+    const struct loyal_transfers *t = loyal_cache_transfers(c);
+    CHECK(t && loyal_cache_route_pair(c, 40, ids, out));
+    CHECK(loyal_cache_route_pair(c, 0, NULL, out) && loyal_cache_route_pair(c, 0, ids, NULL));
+    ids[14] = ids[13];
+    CHECK(loyal_cache_route_pair(c, 0, ids, out) && !src.runs);
+    ids[14] = 142;
+    /* Fail in the second batch, both in free host memory and in scratch. */
+    src.fail_id = 39*256 + ids[15];
+    CHECK(loyal_cache_route_pair(c, 39, ids, out));
+    CHECK(src.runs == 2 && src.reads == 16 && !t->routes && !t->file);
+    for (size_t j = 0; j < sizeof(out); ++j) CHECK(((unsigned char *)out)[j] == 255);
+    src.fail_id = UINT32_MAX;
+    check_pair(c, parts, ids, 39);
+    CHECK(t->file == 16 && t->routes == 2 && src.runs == 4);
+    if (hosts == 8) {
+        /* Row one misses could prematurely overwrite row two's host hits. */
+        check_pair(c, parts, ids, 39);
+        CHECK(t->file == 24 && t->host_hit == 8);
+        check_pair(c, parts, ids, 39);
+        CHECK(t->file == 24 && t->host_hit == 16);
+    } else {
+        check_pair(c, parts, ids, 39);
+        CHECK(t->file == 16 && t->host_hit == 16);
+    }
+    /* Keep the first eight hot. A hit in row two must survive row one. */
+    for (unsigned i = 0; i < 32*40; ++i)
+        CHECK(!loyal_cache_route(c, 39, ids, gate, down));
+    for (unsigned i = 0; i < 8; ++i) ids[i] = 220+i;
+    check_pair(c, parts, ids, 39);
+    check_pair(c, parts, ids, 39);
+    for (unsigned i = 0; i < 8; ++i) ids[i+8] = ids[7-i];
+    uint64_t before = t->gpu_hit;
+    check_pair(c, parts, ids, 39);
+    CHECK(t->gpu_hit == before+8);
+    uint32_t first[8] = {128,129,130,131,132,133,134,135};
+    for (unsigned i = 0; i < 32*40; ++i)
+        CHECK(!loyal_cache_route(c, 39, first, gate, down));
+    check_pair(c, parts, ids, 39);
+    CHECK(!t->gpu_reads);
+    /* The older half was exchanged. Revisit all sixteen originals. */
+    for (unsigned i = 0; i < 16; ++i) ids[i] = i+128;
+    before = t->file;
+    check_pair(c, parts, ids, 39);
+    if (hosts == 24) CHECK(t->file == before);
+    else CHECK(t->file > before);
+    struct loyal_transfers saved = *t;
+    src.fail_id = ids[14];
+    CHECK(loyal_cache_route_pair(c, 0, ids, out));
+    CHECK(!memcmp(&saved, t, sizeof(saved)));
+    src.fail_id = UINT32_MAX;
+    check_pair(c, parts, ids, 39);
+    check_pair(c, parts, ids, 0);
+    CHECK(!t->gpu_reads);
+    loyal_cache_destroy(c);
+    free(host);
+    free(gpu);
+}
+
 int main(void) {
+    check_write_only(8);
+    check_write_only(24);
     check_staging(0);
     check_staging(1);
     const size_t bytes = 8 * LOYAL_SLOT_BYTES;
@@ -268,7 +371,7 @@ int main(void) {
     struct loyal_mapping larger[]={{gpu,5},{gpu+5*LOYAL_SLOT_BYTES,11}};
     s=(struct source){.fail_id=ids[2]};
     c=loyal_cache_create_spans(larger,2,host,bytes,read_slot,read_many,&s);
-    CHECK(c && !loyal_cache_transfers(c) && !loyal_cache_age32(c));
+    CHECK(c && loyal_cache_write_only(c, 32) && !loyal_cache_transfers(c) && !loyal_cache_age32(c));
     CHECK(loyal_cache_age32(c) && loyal_cache_prefill(c,0,1,ids,batch));
     const struct loyal_transfers *t=loyal_cache_transfers(c);
     CHECK(t && loyal_cache_route(c,0,ids,gate,down) && t->routes==0);

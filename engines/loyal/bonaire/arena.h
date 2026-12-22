@@ -12,8 +12,16 @@ struct loyal_arena {
     size_t count, first[LG_LAST], parts[LG_LAST];
     struct loyal_mapping experts[LG_PARTS_MAX];
     uint64_t gtt_bytes,vram_bytes;
+    /* Written only by the submitting thread in pre-submit gate callbacks. */
+    uint64_t governor_sleep_ns;
     bne_executor executor;
+    /* At 64 dwords per call plus start/end, the scalar IB holds 62
+     * dispatches. A paired layer often needs more before its route fence. */
+#ifdef LOYAL_PAIR
+    uint32_t ib[8192];
+#else
     uint32_t ib[4096];
+#endif
 };
 
 /* Requires the existing gated device, policy, and loaded Linux VM code.

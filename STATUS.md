@@ -2,6 +2,11 @@
 
 ## 22 December 2026 — Pups on one original machine
 
+[PS4 paired inference measurements](docs/PUPS-PAIR-RESULTS.md) cover the
+64-output coding comparison, the cost of expert misses, and exact prompt
+restore. [Garlic transfer decisions](docs/PUPS-GARLIC-TRANSFER.md) distinguish
+implemented work from open experiments.
+
 **[Pups v2 completed a short GPU trial on the CUH-1003A](docs/PUPS-GPU-TRIAL.md).** The [field index](docs/PUPS-STUDIES.md)
 separates three guarded CPU previews from the lab experiments. Keep Linux,
 the existing NAS and the published v2 checkpoint. The GPU trial used the existing network root. Begin with [the visible controller rehearsal](docs/PUPS-HUMAN-REHEARSAL.md)

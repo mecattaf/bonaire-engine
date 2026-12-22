@@ -1,6 +1,15 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
 #include "bindings.h"
+#ifdef LOYAL_TENTATIVE
+#ifndef LOYAL_PAIR
+#error LOYAL_TENTATIVE requires LOYAL_PAIR
+#endif
+#include "tentative_manifest.h"
+#elif defined(LOYAL_PAIR)
+#include "pair_manifest.h"
+#else
 #include "manifest.h"
+#endif
 #include "pkrn.h"
 #include <stdlib.h>
 #include <string.h>
@@ -142,11 +151,74 @@ const bne_kernel *loyal_bindings_find(const loyal_bindings *b, const char *symbo
     return NULL;
 }
 
+#ifdef LOYAL_PAIR
+/* The paired shader has no width scalar. Every legal call reads 2048
+ * weights per output row and writes two independent arrays. The graph
+ * validates exact tensor offsets and the owning arena bounds the BOs. */
+static bool pair_shape(const bne_call *c) {
+    uint32_t g = c->groups[0];
+    int layer = c->layer;
+    if (layer < 0 || layer > 40 || c->argument_count != 6)
+        return false;
+    if (layer == 40)
+        return g == 248320; /* entire vocabulary */
+    switch (g) {
+    case 512:  /* shared gate/up or attention K/V */
+    case 1024: /* joined shared gate and up */
+    case 8192: /* QKV, Q, or PLE key */
+        return true;
+    case 640: return layer % 4 == 3; /* attention index */
+    case 4096: return layer % 4 != 3; /* recurrent Z */
+    case 2048:
+    case 10240: return layer == 1; /* PLE value, or key and value */
+    default: return false;
+    }
+}
+
+static bool pair_ranges(const bne_call *c) {
+    static const unsigned align[] = {4, 2, 16, 16, 4, 4};
+    uint64_t n = c->groups[0];
+    const uint64_t bytes[] = {2048*n, 32*n, 8192, 8192, 4*n, 4*n};
+    for (unsigned i = 0; i < COUNT(bytes); ++i) {
+        bne_ref a = c->arguments[i].value.ref;
+        if (a.offset % align[i] || a.offset > UINT64_MAX - bytes[i])
+            return false;
+        /* Both activations can in principle read the same input. A store
+         * must never overlap any operand, including the other output. */
+        if (i < 4)
+            continue;
+        for (unsigned j = 0; j < i; ++j) {
+            bne_ref b = c->arguments[j].value.ref;
+            if (a.buffer == b.buffer && a.offset < b.offset + bytes[j] &&
+                b.offset < a.offset + bytes[i])
+                return false;
+        }
+    }
+    return true;
+}
+#endif
+
 /* Every launch is a flattened 1D grid. Scalars follow all pointers. */
 static bool valid_shape(const struct loyal_kernel_pin *p, const bne_call *c) {
     uint32_t g = c->groups[0], pos = c->position;
+#ifdef LOYAL_PAIR
+    if (!strcmp(p->symbol, "loyal_u8_pair"))
+        return pair_shape(c) && pair_ranges(c);
+#endif
     if (p->groups && p->groups != g)
         return false;
+#ifdef LOYAL_TENTATIVE
+    if (!strcmp(p->symbol, "loyal_conv_probe") || !strcmp(p->symbol, "loyal_conv_commit") ||
+        !strcmp(p->symbol, "loyal_delta_probe")) {
+        if (c->layer < 0 || c->layer >= 40 || c->layer % 4 == 3 || !pos)
+            return false;
+        if (!strcmp(p->symbol, "loyal_conv_probe")) {
+            uint32_t slot = c->arguments[4].value.u32;
+            return slot == pos % 3 || (c->layer == 1 && slot == (pos % 3) * 3 + pos / 3 % 3);
+        }
+        return true;
+    }
+#endif
     const bne_arg *last = &c->arguments[c->argument_count - 1];
     if (last->kind != BNE_U32)
         return p->groups != 0;
@@ -200,7 +272,13 @@ int loyal_bindings_validate(const loyal_bindings *b, const bne_call *c, bnr_erro
     int rc = bne_call_size(c, &bytes, e);
     if (rc)
         return rc;
-    if (c->position_count != 1 || c->position >= 16384 || c->layer < -1 || c->layer > 40 ||
+    unsigned positions = 1;
+#ifdef LOYAL_PAIR
+    if (!strcmp(loyal_pins[i].symbol, "loyal_u8_pair"))
+        positions = 2;
+#endif
+    if (c->position_count != positions || c->position > 16384 - positions ||
+        c->layer < -1 || c->layer > 40 ||
         !c->argument_count || c->groups[1] != 1 || c->groups[2] != 1 ||
         memcmp(c->local, c->kernel->device.local, sizeof(c->local)) ||
         bytes != loyal_pins[i].bytes || !valid_shape(&loyal_pins[i], c))

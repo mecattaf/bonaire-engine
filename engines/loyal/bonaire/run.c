@@ -3,6 +3,16 @@
  * The CPU owns verified sparse reads, index maintenance and greedy sampling. */
 #define _POSIX_C_SOURCE 200809L
 #include "executor.h"
+#ifdef LOYAL_PAIR
+#include "duo.h"
+#include "draft_policy.h"
+#include "branch.h"
+#ifdef LOYAL_TENTATIVE
+#define PAIR_BUILD "tentative"
+#else
+#define PAIR_BUILD "checkpoint"
+#endif
+#endif
 #include "governor.h"
 #include "hash.h"
 #include "linux_vm_bundles.h"
@@ -45,7 +55,13 @@ struct owner {
     uint64_t hold_start, held_ns;
     /* Only the submitting thread performs direct checks. */
     uint64_t direct_ns, direct_reads;
-    bool uploaded, repeat, placing;
+    bool uploaded, repeat, placing, write_only;
+#ifdef LOYAL_PAIR
+    enum loyal_mode mode;
+    const char *mode_name, *kernels;
+    struct loyal_branch *branch;
+    float *replay;
+#endif
 };
 static int fail(bnr_error *e, int code, const char *msg) {
     if (e) {
@@ -103,15 +119,23 @@ static void hold(struct owner *o, bool enter) {
     }
     pthread_mutex_unlock(&o->hold_lock);
 }
-static uint64_t held_ns(struct owner *o) {
+/* A prompt input may still be waiting as its preceding group retires.
+ * Sample wall time and the union of open and completed holds together,
+ * otherwise a single pause could be charged entirely to the next group. */
+static uint64_t timed_boundary(struct owner *o, uint64_t *held) {
     pthread_mutex_lock(&o->hold_lock);
-    uint64_t ns = o->held_ns;
+    uint64_t now = bnr_monotonic_ns();
+    if (!now || (o->waiting && (!o->hold_start || now < o->hold_start))) {
+        atomic_store(&o->stopped, true);
+        now = 0;
+    }
+    *held = o->held_ns + ((now && o->waiting) ? now - o->hold_start : 0);
     pthread_mutex_unlock(&o->hold_lock);
-    return ns;
+    return now;
 }
 /* Stop new work on a soft throttle. Only the independent watcher updates
  * sensor admission. Never block that thread or extend the lease ourselves. */
-static int permit(struct owner *o, bool direct) {
+static int permit(struct owner *o, bool direct, bool submitting) {
     uint64_t start = 0;
     while (!expired(o)) {
         bool held = atomic_load(&o->paused);
@@ -141,15 +165,18 @@ static int permit(struct owner *o, bool direct) {
             start = now;
             hold(o, true);
         }
-        nanosleep(&(struct timespec){0, 100000000}, NULL);
+        /* Only credit completed requested sleep on the submitter. Keep all
+         * wake-up latency, policy checks and interrupted sleeps in the cost. */
+        if (!nanosleep(&(struct timespec){0, 100000000}, NULL) && submitting)
+            o->arena.governor_sleep_ns += UINT64_C(100000000);
     }
     atomic_store(&o->stopped, true);
     if (start)
         hold(o, false);
     return BNR_GOVERNOR_STOP;
 }
-static int stop(void *arg) { return permit(arg, false); }
-static int live_lease(void *arg) { return permit(arg, true); }
+static int stop(void *arg) { return permit(arg, false, false); }
+static int live_lease(void *arg) { return permit(arg, true, true); }
 static int policy(void *arg, bne_submission_policy *p, bnr_error *e) {
     struct owner *o = arg;
     if (o->placing) {
@@ -158,7 +185,7 @@ static int policy(void *arg, bne_submission_policy *p, bnr_error *e) {
             t.mem_available < (432 + 256 + 256 + 8) * MIB)
             return fail(e, 40, "insufficient memory for next BO");
     }
-    if (stop(arg))
+    if (permit(o, false, true))
         return fail(e, 40, "governor no longer permits work");
     *p = (bne_submission_policy){0, 64, 0};
     return 0;
@@ -229,6 +256,23 @@ static int qualify(void *arg, const struct loyal_execution *r, unsigned pos, boo
 static uint64_t page(uint64_t n) {
     return (n + 4095) & ~UINT64_C(4095);
 }
+/* The write-only cache authenticates a pair of rows before publishing
+ * offsets. Reserve its eight additional staging slots and metadata. */
+static uint64_t host_extra(const struct owner *o) {
+    return o->write_only ? 8 * MIB : 0;
+}
+static uint64_t branch_reserve(const struct owner *o) {
+#ifdef LOYAL_PAIR
+#ifdef LOYAL_TENTATIVE
+    return o->mode == PREFIX_REPLAY ? loyal_branch_gtt_bytes() : 0;
+#else
+    return o->mode > BATCH ? loyal_branch_gtt_bytes() : 0;
+#endif
+#else
+    (void)o;
+    return 0;
+#endif
+}
 static int plan(struct owner *o, unsigned slots, unsigned host, bnr_gate *g, bnr_error *e) {
     bnr_caps c = {0};
     int rc = bnr_query_caps(NODE, &c, e);
@@ -255,17 +299,26 @@ static int plan(struct owner *o, unsigned slots, unsigned host, bnr_gate *g, bnr
                     .lease_check = live_lease,
                     .lease_userdata = o,
                     .placement_aware = true,
-                    .gtt_package_bytes = o->arena_bytes + 8 * MIB,
+                    .gtt_package_bytes = o->arena_bytes + 8 * MIB + branch_reserve(o),
                     .vram_package_bytes = VRAM,
                     .vram_reserve_bytes = 64 * MIB,
-                    .host_package_bytes = 256 * MIB + (uint64_t)host * LOYAL_SLOT_BYTES};
+                    .host_package_bytes = 256 * MIB + host_extra(o) + (uint64_t)host * LOYAL_SLOT_BYTES};
     g->package_bytes = g->gtt_package_bytes + VRAM + g->host_package_bytes;
     rc = bnr_check_ledger(&c, g, e);
     if (!rc)
         printf("{\"stage\":\"plan\",\"gpu_slots\":%u,\"host_slots\":%u,"
                "\"gtt\":%" PRIu64 ",\"vram\":%" PRIu64 ",\"host\":%" PRIu64
-               ",\"dispatch\":false}\n",
-               slots, host, g->gtt_package_bytes, g->vram_package_bytes, g->host_package_bytes);
+               #ifdef LOYAL_PAIR
+               ",\"dispatch\":false%s,\"pair_build\":\"" PAIR_BUILD "\",\"mode\":\"%s\"}\n",
+#else
+               ",\"dispatch\":false%s}\n",
+#endif
+               slots, host, g->gtt_package_bytes, g->vram_package_bytes, g->host_package_bytes,
+               o->write_only ? ",\"write_only\":true" : ""
+#ifdef LOYAL_PAIR
+               , o->mode_name
+#endif
+        );
     return rc;
 }
 /* Stable descending order, scanning every logit once for finiteness. */
@@ -288,6 +341,9 @@ static int top_five(const float *logits, unsigned n, uint32_t best[5]) {
     }
     return 0;
 }
+#ifdef LOYAL_PAIR
+#include "generate_duo.inc"
+#endif
 static int generate(struct owner *o, const uint32_t *tokens, unsigned n, bnr_error *e) {
     struct loyal_execution run = {.arena = &o->arena,
                                   .host = o->host,
@@ -300,11 +356,24 @@ static int generate(struct owner *o, const uint32_t *tokens, unsigned n, bnr_err
                                   .ctx = o};
     bne_executor *x = &o->arena.executor;
     x->measure_eop = true;
+#ifdef LOYAL_PAIR
+    if (o->mode != SCALAR) {
+        if (branch_reserve(o)) {
+            o->replay = malloc(sizeof(float)*VOCAB);
+            if (!o->replay) return fail(e,20,"no branch comparison scratch");
+            int rc = loyal_branch_open(&run, o->kernels, &o->branch, e);
+            if (rc) return rc;
+        }
+        return generate_duo(o, &run, tokens, n, e);
+    }
+#endif
     uint32_t next = 0;
     for (unsigned pos = 0; pos < o->positions; pos++) {
         uint32_t input = pos < n ? tokens[pos] : next;
         bool head = pos + 1 >= n;
-        uint64_t before = bnr_monotonic_ns(), held = held_ns(o);
+        uint64_t held, total;
+        uint64_t before = timed_boundary(o, &held);
+        if (!before) return fail(e, 20, "invalid position clock");
         uint64_t ticks = x->eop_ticks, submissions = x->eop_count;
         uint64_t direct = o->direct_ns, reads = o->direct_reads;
         uint64_t work = loyal_host_prefetch_ns(o->host);
@@ -330,7 +399,9 @@ static int generate(struct owner *o, const uint32_t *tokens, unsigned n, bnr_err
                 return fail(e, 10, "nonfinite logits");
             next = best[0];
         }
-        uint64_t after = bnr_monotonic_ns();
+        uint64_t after = timed_boundary(o, &total);
+        if (after <= before || total < held || total - held > after - before)
+            return fail(e, 20, "inconsistent position clocks");
         printf("{\"position\":%u,\"input\":%u,\"step_ns\":%" PRIu64 ",\"expert_bytes\":%" PRIu64
                ",\"page_bytes\":%" PRIu64 ",\"gpu_execution\":true,\"console_qualified\":false",
                pos, input, after - before, loyal_host_expert_bytes(o->host),
@@ -345,7 +416,7 @@ static int generate(struct owner *o, const uint32_t *tokens, unsigned n, bnr_err
         printf(",\"prefetch_ns\":%" PRIu64 ",\"prefetch_wait_ns\":%" PRIu64,
                loyal_host_prefetch_ns(o->host) - work,
                loyal_host_prefetch_wait_ns(o->host) - wait);
-        printf(",\"hold_ns\":%" PRIu64, held_ns(o) - held);
+        printf(",\"hold_ns\":%" PRIu64, total - held);
         const struct loyal_io_stats *st = loyal_host_bank_stats(o->host);
         printf(",\"bank_ns\":%" PRIu64, st->fetch_ns + st->verify_copy_ns + st->fused_ns);
         printf(",\"bank_batches\":%" PRIu64 ",\"singles\":%" PRIu64 ",\"doubles\":%" PRIu64
@@ -427,7 +498,7 @@ static int execute(struct owner *o, const bnr_gate *gate, const char *dir, const
      * free memory after actual placement instead of assuming reuse. Keep
      * the full worst-case ledger, auxiliary budget and OS reserve. */
     bnr_telemetry t;
-    uint64_t reserve = gate->os_reserve_bytes + 256 * MIB + 8 * MIB;
+    uint64_t reserve = gate->os_reserve_bytes + 256 * MIB + 8 * MIB + host_extra(o) + branch_reserve(o);
     if (bnr_telemetry_read("/sys", "/proc", &t) || t.mem_available < reserve || stop(o)) {
         free(small);
         return fail(e, 40, "insufficient post-placement headroom");
@@ -451,7 +522,10 @@ static int execute(struct owner *o, const bnr_gate *gate, const char *dir, const
         return fail(e, stop(o) ? 40 : 10, "host cache or authenticated sparse input rejected");
     if (o->quarters && loyal_host_quarters(o->host, o->quarters))
         return fail(e, stop(o) ? 40 : 10, "quarter table rejected");
-    if (age && loyal_host_retention(o->host, age))
+    if (o->write_only && !age)
+        return fail(e, 40, "write-only cache requires a host working set");
+    if (age && (o->write_only ? loyal_host_write_only(o->host, age)
+                              : loyal_host_retention(o->host, age)))
         return fail(e, 10, "expert staging rejected");
     loyal_host_trace_first(o->host);
     if ((rc = bne_session_init(&o->session, o->digest, LOYAL_INDEX_CONTEXT,
@@ -483,6 +557,15 @@ static int execute(struct owner *o, const bnr_gate *gate, const char *dir, const
 }
 static int close_owner(struct owner *o, bnr_error *e) {
     int rc = 0;
+#ifdef LOYAL_PAIR
+    if (o->branch) {
+        rc = loyal_branch_retire(o->branch, UINT64_C(2000000000), e);
+        if (!rc) rc = loyal_branch_close(o->branch, e);
+        if (rc) return rc;
+        o->branch = NULL;
+    }
+    free(o->replay);
+#endif
     if (o->visibility)
         rc = bne_visibility_destroy(o->visibility, e);
     if (!rc && o->arena.count)
@@ -503,12 +586,29 @@ int main(int argc, char **argv) {
     bool dry = argc == 2 && !strcmp(argv[1], "plan");
     bool valid = argc == 7 || argc == 9 || argc == 10;
     bool repeat = valid && !strcmp(argv[1], "repeat");
+#ifdef LOYAL_PAIR
+    /* Keep scalar trials for isolated admission. Multi-position runs
+     * need explicit paired mode and the joint cache policy. */
+    const char *mode_name = dry ? "trial" : valid ? argv[1] : "";
+    enum loyal_mode mode = SCALAR;
+    if (!strcmp(mode_name,"batch")) mode=BATCH;
+    if (!strcmp(mode_name,"lookup")) mode=LOOKUP;
+    if (!strcmp(mode_name,"syntax")) mode=SYNTAX;
+    if (!strcmp(mode_name,"reject")) mode=CHALLENGE;
+    if (!strcmp(mode_name,"prefix")) mode=PREFIX_REPLAY;
+    if ((mode==SCALAR && strcmp(mode_name,"trial")) ||
+        (mode!=SCALAR && (argc!=10 || strcmp(argv[8],"write128")))) {
+        fputs("usage: pair plan | trial PREPARED KERNELS LEASE ONE.u32 1 | (batch|lookup|syntax|reject|prefix) PREPARED KERNELS LEASE INPUT.u32 OUTPUT_COUNT HOST_SLOTS write128 QUARTER_TABLE\n", stderr);
+        return 20;
+    }
+#else
     if (!dry && !repeat && (!valid || strcmp(argv[1], "trial"))) {
         fputs(
-            "usage: pups-gpu plan | (trial|repeat) PREPARED KERNELS LEASE INPUT.u32 OUTPUT_COUNT [HOST_SLOTS RETENTION [QUARTER_TABLE]]\n",
+            "usage: pups-gpu plan | (trial|repeat) PREPARED KERNELS LEASE INPUT.u32 OUTPUT_COUNT [HOST_SLOTS (64|96|128|write128) [QUARTER_TABLE]]\n",
             stderr);
         return 20;
     }
+#endif
     uint32_t tokens[LOYAL_INDEX_CONTEXT];
     unsigned n = 0, want = 1;
     if (!dry) {
@@ -532,14 +632,22 @@ int main(int argc, char **argv) {
     }
     struct owner o = {.repeat = repeat, .positions = dry ? 1 : n + want - 1,
                       .hold_lock = PTHREAD_MUTEX_INITIALIZER, .retention = 64};
+#ifdef LOYAL_PAIR
+    o.mode = mode;
+    o.mode_name = mode_name;
+    o.kernels = dry ? NULL : argv[3];
+    if ((mode == SCALAR) != (o.positions == 1) || (mode == PREFIX_REPLAY && n < 2)) return 20;
+#endif
     unsigned slots = o.positions == 1 ? 320 : 1958, host = o.positions == 1 ? 0 : 2048;
     if (argc >= 9) {
         if (o.positions == 1 ||
             (strcmp(argv[7], "2048") && strcmp(argv[7], "2304") && strcmp(argv[7], "2560")) ||
-            (strcmp(argv[8], "64") && strcmp(argv[8], "96") && strcmp(argv[8], "128")))
+            (strcmp(argv[8], "64") && strcmp(argv[8], "96") && strcmp(argv[8], "128") &&
+             strcmp(argv[8], "write128")))
             return 20;
         host = (unsigned)atoi(argv[7]);
-        o.retention = (unsigned)atoi(argv[8]);
+        o.write_only = !strcmp(argv[8], "write128");
+        o.retention = o.write_only ? 128 : (unsigned)atoi(argv[8]);
         if (argc == 10) o.quarters = argv[9];
     }
     bnr_gate g;

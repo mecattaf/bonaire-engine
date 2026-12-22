@@ -79,22 +79,22 @@
   ],
   "checked_slots": 2253440,
   "source_and_replay_sha256": {
-    "engines/loyal/cache.c": "2d94e63a586bbdf8fddd1324f3c48821ad27f2bb348ba9d4e0a999fa8f1cbef6",
-    "engines/loyal/cache.h": "0cc0b86e7ef43890e6bdb5edd86cb9b4d6312f5a9e0d15ef6cc3f8954ee74d42",
+    "engines/loyal/cache.c": "5189a7168700b555c17a668e14c320568952e786604a4873c485ea5bf8dc557f",
+    "engines/loyal/cache.h": "e58224cb1db20f1ad3cf660b594fb1b2afb003193ba20062ab79a8a49db40f38",
     "engines/loyal/readers.c": "6bccab302e829454eaaa78ba65a87626539c15ed5bae65af1291f0dcb688d0ea",
-    "engines/loyal/test_cache.c": "5df6f55e165a24a71da393823c901c1d27d8bdff600af2c470bff208731bf636",
+    "engines/loyal/test_cache.c": "c01f76f276aecf6746c53cae3ef7c2da0161e319452a3c3502ff3bbb06d23f2e",
     "engines/loyal/bonaire/age_tile.h": "69c41a5c0007c876e87377d9698fa581f99310748e1940d91e6e3f06540788c6",
     "engines/loyal/bonaire/age_tile.inc": "718b24f39334586b2bb8bbc0215959e27c77fc755b9badd5550c9c5e8c1a808c",
     "engines/loyal/bonaire/test_age_boundary.c": "eaea6ea4e9fa07220ad78840323121c9850f0620f8661f1867447b3d83cbd4be",
     "engines/loyal/bonaire/test_executor.c": "49cfb627bb11ad9c02c42050621fde4912fd6ba02071ee74445a2250a1fcac0e",
     "engines/loyal/bonaire/test_host_identity.c": "144f681c618f55705e6717bff929b1c2dd17f100222f70e9556ed3b65c21c8d0",
     "engines/loyal/bonaire/executor.h": "30ad6062c155e7e2b7f5335f2429212a61a7bd7eada1a1fa556316c92b284317",
-    "engines/loyal/bonaire/arena.h": "d8e0251c020cdf742d351eb7d19c4ea74ae8ceba4f0a31c0d0484284855d6674",
-    "engines/loyal/bonaire/host.h": "2df71e3bb11d097db6a9c5868632d0d81b6713f560d774683e8c0ae8f982b697",
+    "engines/loyal/bonaire/arena.h": "e9dad590979122ed9b14feddd76ea302c30e9990e1e5307d9f1c1cfe70e38e61",
+    "engines/loyal/bonaire/host.h": "8ed7d719177d6b306b0f52f2351a0f7a615f86d531204c254b790240a5d57719",
     "engines/common/stream.h": "c08a7b4d40012725c6f65425dd686d7180d91a50f2a9b7dc8b751767b9deb222",
     "engines/loyal/bonaire/test_age_tile.c": "a9b5cbae41e4b3048414e8854276a1dbab5449536bcf2012e03aed9ee00a018d",
     "references/loyal_bonaire_review/native.c": "49f0b7c02a7197a53d2a46e6fb5239a848f1ea4b6e41d31d8053ebcc85db184e",
     "references/loyal_bonaire_review/native.py": "0917356674236af79fe7cfb629091355d012f25ac1da11813e79c073f313f590",
-    "qualification/evidence/2026-12-22/loyal/bonaire_review/replay.json": "8741533baa2deec5ea7ebb964646ce8b06761fe22479aff0160d6ea106e2047e"
+    "qualification/evidence/2026-12-22/loyal/bonaire_review/replay.json": "217bda4ce6a2fadabf5fa2cefb1979291e4d00e3d64b26168029a4669e641f31"
   }
 }

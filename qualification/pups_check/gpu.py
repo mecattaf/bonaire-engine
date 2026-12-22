@@ -3,6 +3,7 @@
 
 Example: python3 -IB gpu.py /path/to/one --prompt 1 --outputs 1
 Pass the expected prefix length and output count independently of the trial.
+Write-only plans are checked automatically. Use --write128 to require one.
 The review checks receipts, not live device admission, identity or thermal coverage.
 """
 import argparse
@@ -111,8 +112,16 @@ def setup(rows, positions):
             (host == 2048 or (timed and slots == 1958 and host in (2304, 2560))),
             'invalid host budget')
     gtt = {320: 2127167488, 1536: 3161604096, 1958: 3520598016}[slots]
-    fields(rows[0], dict(stage='plan', gpu_slots=slots, host_slots=host,
-                        gtt=gtt, vram=896*MIB, host=256*MIB + host*850688, dispatch=False))
+    # write128 reserves eight extra staging slots and their metadata. The
+    # reservation affects both the original ledger and the post-upload pool.
+    write_only = 'write_only' in rows[0]
+    extra = 8*MIB if write_only else 0
+    plan = dict(stage='plan', gpu_slots=slots, host_slots=host, gtt=gtt, vram=896*MIB,
+                host=256*MIB + extra + host*850688, dispatch=False)
+    if write_only:
+        require(slots == 1958 and rows[6].get('retention') == 128, 'invalid write128 policy')
+        plan['write_only'] = True
+    fields(rows[0], plan)
     clock(rows[1])
     for name, row in zip(('gtt', 'vram'), rows[2:4]):
         fields(row, dict(stage=name, target_bytes=256*MIB, allocated_bytes=256*MIB,
@@ -138,11 +147,17 @@ def setup(rows, positions):
         if timed:
             require(cache['retention'] in ((64, 96, 128) if cache['active_host_slots'] >= 320 else (0,)),
                     'invalid expert policy')
-        room = (cache['available_bytes'] - (432 + 256 + 8)*MIB) // 850688
+        room = (cache['available_bytes'] - (432 + 256 + 8)*MIB - extra) // 850688
         require(cache['active_host_slots'] == min(room, host), 'incorrect post-upload pool')
-        profile(rows[7:-2], rows[-2], positions)
+        probes = rows[7:-2]
     else:
-        profile(rows[6:-2], rows[-2], positions)
+        probes = rows[6:-2]
+    sleep_ns = profile(probes, rows[-2], positions)
+    if sleep_ns:
+        elapsed = rows[-1]['elapsed_ns'] - rows[5]['elapsed_ns']
+        require(sleep_ns + sum(p['max_wall_ns'] for p in probes) <= elapsed,
+                'probe time exceeds calibration interval')
+    return sleep_ns
 
 
 def probes(pos, paired=False):
@@ -183,9 +198,21 @@ def profile(rows, summary, positions):
     require(re.fullmatch('[a-f0-9]{64}', summary['cost_sha256']), 'bad profile digest')
     seen = set()
     counts = [Counter() for _ in range(positions)]
+    sleep_ns = 0
     for row in rows:
-        fields(row, dict(samples=2), 'position groups max_wall_ns max_gpu_ticks bound_ns',
-               nested='layer kernel key')
+        counters = 'position groups max_wall_ns max_gpu_ticks bound_ns'
+        if 'governor_sleep_ns' in row:
+            counters += ' governor_sleep_ns'
+        fields(row, dict(samples=2), counters, nested='layer kernel key')
+        if 'governor_sleep_ns' in row:
+            # Two samples, three pre-submit guards per sample, at most
+            # 900 complete 100 ms sleeps in each. The recorded wall time
+            # already excludes just the requested duration of these sleeps.
+            slept = row['governor_sleep_ns']
+            unit = 100_000_000
+            require(unit <= slept <= 6*900*unit and slept % unit == 0,
+                    'invalid calibration governor sleep')
+            sleep_ns += slept
         key = row['key']
         require(re.fullmatch('[a-f0-9]{64}', key) and key not in seen, 'invalid or repeated key')
         seen.add(key)
@@ -207,6 +234,7 @@ def profile(rows, summary, positions):
         wanted.update((('bf16_mv', 64), layer) for layer in range(40) if layer % 4 != 3)
         wanted[('u8_mv', 10240), 1] = 1
         require(pairs == wanted, 'incorrect paired projection layers')
+    return sleep_ns
 
 
 SERVICE = ('bank_batches', 'singles', 'doubles', 'quarter_jobs',
@@ -343,7 +371,7 @@ def predictions(rows, inputs, expected, before=None, retention=None, quarters=No
                 feedback_ns=elapsed, feedback_tokens_per_second=len(feedback)*1e9/elapsed if elapsed else None)
 
 
-def review(folder, prompt, outputs, repeat=False):
+def review(folder, prompt, outputs, repeat=False, *, write128=False):
     require((1 <= prompt <= 54 or prompt == 164) and 1 <= outputs <= 64, 'unsupported prompt or output size')
     check.status(folder, 'status')
     inputs, routes, expected = reference(prompt)
@@ -361,13 +389,21 @@ def review(folder, prompt, outputs, repeat=False):
     ready = [i for i, row in enumerate(rows) if row.get('stage') == 'ready']
     require(len(ready) == 1, 'missing or repeated ready')
     start = ready[0]+1
-    setup(rows[:start], positions)
+    sleep_ns = setup(rows[:start], positions)
+    write_only = 'write_only' in rows[0]
+    require(not write128 or write_only, 'missing write128 policy')
     cold = rows[start:start+positions]
     require(len(cold) == positions, 'incomplete first sequence')
     retention = rows[6].get('retention')
     quarters = rows[6].get('quarters')
     paired = 'paired_projections' in rows[start-2]
     answer = predictions(cold, inputs, expected, retention=retention, quarters=quarters, paired=paired)
+    if sleep_ns:
+        answer['calibration_sleep_ns'] = sleep_ns
+    if write_only:
+        # predictions() enforces monotonic lifetime transfer counters.
+        require(answer['gpu_reads'] == 0, 'write128 cold readback')
+        answer['write_only'] = True
     if paired:
         answer.update(paired_projections=71)
     if quarters is not None:
@@ -384,6 +420,8 @@ def review(folder, prompt, outputs, repeat=False):
         fields(replay[0], dict(stage='warm'), 'reset_ns')
         require(replay[0]['reset_ns'] > 0, 'invalid reset duration')
         warm = predictions(replay[1:], inputs, expected, cold[-1], retention, quarters, paired)
+        if write_only:
+            require(warm['gpu_reads'] == 0, 'write128 warm readback')
         pairs = list(zip(cold[len(inputs)-1:], replay[len(inputs):]))
         same = all(a['top5'] == b['top5'] for a, b in pairs)
         matched = matched and same
@@ -403,9 +441,10 @@ def main():
     parser.add_argument('--prompt', type=int, required=True, help='coding prefix length in tokens')
     parser.add_argument('--outputs', type=int, required=True)
     parser.add_argument('--repeat', action='store_true', help='require warm replay in the same trial')
+    parser.add_argument('--write128', action='store_true', help='require the write-only cache policy')
     opt = parser.parse_args()
     try:
-        result = review(opt.folder, opt.prompt, opt.outputs, opt.repeat)
+        result = review(opt.folder, opt.prompt, opt.outputs, opt.repeat, write128=opt.write128)
     except (OSError, ValueError, TypeError, KeyError, AttributeError, RecursionError) as err:
         print('GPU receipt rejected:', err, file=sys.stderr)
         return 2

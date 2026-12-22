@@ -1,0 +1,41 @@
+{
+  "kind": "static-whole-function-counts",
+  "note": "Not weighted by loop trip counts.",
+  "kernels": {
+    "loyal_conv_probe": {
+      "SMEM": 2,
+      "SALU": 31,
+      "VALU": 34,
+      "VMEM": 7
+    },
+    "__clang_ocl_kern_imp_loyal_conv_probe": {
+      "SALU": 14,
+      "VALU": 58,
+      "VMEM": 7
+    },
+    "loyal_delta_probe": {
+      "SMEM": 4,
+      "SALU": 54,
+      "VALU": 46,
+      "VMEM": 9,
+      "LDS": 10
+    },
+    "__clang_ocl_kern_imp_loyal_delta_probe": {
+      "SALU": 58,
+      "VALU": 50,
+      "VMEM": 11,
+      "LDS": 10
+    },
+    "loyal_conv_commit": {
+      "SMEM": 1,
+      "SALU": 8,
+      "VALU": 3,
+      "VMEM": 2
+    },
+    "__clang_ocl_kern_imp_loyal_conv_commit": {
+      "SALU": 9,
+      "VALU": 8,
+      "VMEM": 2
+    }
+  }
+}

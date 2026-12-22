@@ -1,0 +1,1 @@
+{"depths":[1,2,4],"cuts_kib":[0,64,128,256],"late_completion_drained":true,"reversed_scatter":true,"overlap_refused":true,"gap_canaries_intact":true,"stop_after_first_pread_bytes":[850688,129280]}

@@ -1,0 +1,10 @@
+test_alignment_and_batch_boundary (test_loyal_linux_lab.LinuxGeometry.test_alignment_and_batch_boundary) ... ok
+test_prefill_trim_decode_transition (test_loyal_linux_lab.LinuxGeometry.test_prefill_trim_decode_transition) ... ok
+test_replay_checks_every_arm_and_comparison (test_loyal_linux_lab.LinuxGeometry.test_replay_checks_every_arm_and_comparison) ... ok
+test_serialization_and_missing_ids (test_loyal_linux_lab.LinuxGeometry.test_serialization_and_missing_ids) ... ok
+test_both_apis_drain_before_scrub (test_loyal_linux_lab.LinuxStage.test_both_apis_drain_before_scrub) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.364s
+
+OK

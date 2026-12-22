@@ -1,0 +1,2108 @@
+{
+  "scope": "Strix buffered local warm reads. Timing includes verification and dispatch. No network, inference, cold-cache or console result.",
+  "console_qualified": false,
+  "layer": "2f27c4ae7d368a96d506e7162e759b1e14831abf8e2f561292d918f047e74d3d",
+  "kernel": "7.4.0-rc6",
+  "binary_sha256": "f04572acb12045ce707fd7922fd850022d005bf5b2ab58c51918d0073c685b8e",
+  "traces": [
+    {
+      "prompt": 443,
+      "feedback": 50,
+      "slots": 2618,
+      "check_sha256": "6dbfcf4d1ddb832f2161f9fe84cba7cc1deb48ccbced1660f4ac0914552a2c28",
+      "prefill": {
+        "records": 7689,
+        "bytes": 6540940032,
+        "distinct_records": 7689,
+        "jobs": 1087,
+        "batch_counts": {
+          "1": 44,
+          "2": 32,
+          "3": 38,
+          "4": 33,
+          "5": 28,
+          "6": 30,
+          "7": 41,
+          "8": 841
+        },
+        "sha256": "7ec366ac924999eed5eb980801afbbe7d10b3c7a8100a326ee300723bf8af982",
+        "distinct_pages": 1598695,
+        "page_spans": {
+          "208": 2850,
+          "209": 4839
+        },
+        "preads_cut128": 53823,
+        "cold_units_if_each_pread_independent": {
+          "4KiB": 1604151,
+          "128KiB": 53823,
+          "1024KiB": 7689
+        },
+        "contiguous_only_hypothesis": {
+          "preadv_count": 6396,
+          "run_lengths": {
+            "1": 5438,
+            "2": 739,
+            "3": 133,
+            "4": 64,
+            "5": 17,
+            "6": 2,
+            "7": 3
+          },
+          "max_request_bytes": 5954816,
+          "cold_units_if_each_preadv_independent": {
+            "4KiB": 1602933,
+            "128KiB": 53000,
+            "1024KiB": 7684
+          }
+        },
+        "removed_staging_copy_bytes": 6540940032,
+        "depth4_stock_waves": 2027
+      },
+      "decode": {
+        "records": 2613,
+        "bytes": 2222847744,
+        "distinct_records": 2513,
+        "jobs": 1413,
+        "batch_counts": {
+          "1": 690,
+          "2": 406,
+          "3": 205,
+          "4": 78,
+          "5": 23,
+          "6": 9,
+          "7": 1,
+          "8": 1
+        },
+        "sha256": "84fbfb4633f4eb4c3aec04608dec6afe85fdd1bd75b843b4e6d40c29624d9c34",
+        "distinct_pages": 523661,
+        "page_spans": {
+          "208": 996,
+          "209": 1617
+        },
+        "preads_cut128": 18291,
+        "cold_units_if_each_pread_independent": {
+          "4KiB": 545121,
+          "128KiB": 18291,
+          "1024KiB": 2613
+        },
+        "contiguous_only_hypothesis": {
+          "preadv_count": 2594,
+          "run_lengths": {
+            "1": 2575,
+            "2": 19
+          },
+          "max_request_bytes": 1701376,
+          "cold_units_if_each_preadv_independent": {
+            "4KiB": 545102,
+            "128KiB": 18278,
+            "1024KiB": 2613
+          }
+        },
+        "removed_staging_copy_bytes": 2222847744,
+        "depth4_stock_waves": 1447
+      },
+      "combined": {
+        "records": 10302,
+        "bytes": 8763787776,
+        "distinct_records": 7884,
+        "jobs": 2500,
+        "batch_counts": {
+          "1": 734,
+          "2": 438,
+          "3": 243,
+          "4": 111,
+          "5": 51,
+          "6": 39,
+          "7": 42,
+          "8": 842
+        },
+        "sha256": "7964b529050d2627c5bb699ef2e23da0bb979c1dec5bbfca2d48d76295cbd578",
+        "distinct_pages": 1639110,
+        "page_spans": {
+          "208": 3846,
+          "209": 6456
+        },
+        "preads_cut128": 72114,
+        "cold_units_if_each_pread_independent": {
+          "4KiB": 2149272,
+          "128KiB": 72114,
+          "1024KiB": 10302
+        },
+        "contiguous_only_hypothesis": {
+          "preadv_count": 8990,
+          "run_lengths": {
+            "1": 8013,
+            "2": 758,
+            "3": 133,
+            "4": 64,
+            "5": 17,
+            "6": 2,
+            "7": 3
+          },
+          "max_request_bytes": 5954816,
+          "cold_units_if_each_preadv_independent": {
+            "4KiB": 2148035,
+            "128KiB": 71278,
+            "1024KiB": 10297
+          }
+        },
+        "removed_staging_copy_bytes": 8763787776,
+        "depth4_stock_waves": 3474
+      }
+    },
+    {
+      "prompt": 4096,
+      "feedback": 50,
+      "slots": 2048,
+      "check_sha256": "0907352e5faa1c116142439fe2e767854dfa6784093876ef948630770e55463d",
+      "prefill": {
+        "records": 9041,
+        "bytes": 7691070208,
+        "distinct_records": 9041,
+        "jobs": 1770,
+        "batch_counts": {
+          "1": 449,
+          "2": 170,
+          "3": 88,
+          "4": 65,
+          "5": 41,
+          "6": 43,
+          "7": 47,
+          "8": 867
+        },
+        "sha256": "1080ba07dc423588bc74100807dc11e686a3687b1eeb0bb1222044239ef204fe",
+        "distinct_pages": 1878670,
+        "page_spans": {
+          "208": 3373,
+          "209": 5668
+        },
+        "preads_cut128": 63287,
+        "cold_units_if_each_pread_independent": {
+          "4KiB": 1886196,
+          "128KiB": 63287,
+          "1024KiB": 9041
+        },
+        "contiguous_only_hypothesis": {
+          "preadv_count": 7733,
+          "run_lengths": {
+            "1": 6763,
+            "2": 748,
+            "3": 136,
+            "4": 64,
+            "5": 17,
+            "6": 2,
+            "7": 3
+          },
+          "max_request_bytes": 5954816,
+          "cold_units_if_each_preadv_independent": {
+            "4KiB": 1884967,
+            "128KiB": 62452,
+            "1024KiB": 9036
+          }
+        },
+        "removed_staging_copy_bytes": 7691070208,
+        "depth4_stock_waves": 2768
+      },
+      "decode": {
+        "records": 3062,
+        "bytes": 2604806656,
+        "distinct_records": 2785,
+        "jobs": 1475,
+        "batch_counts": {
+          "1": 592,
+          "2": 470,
+          "3": 225,
+          "4": 108,
+          "5": 61,
+          "6": 15,
+          "7": 4
+        },
+        "sha256": "43f423ca01427f200f555c63a22bc4411ddcf6566fa4a1dd6fe7721e7b8dae18",
+        "distinct_pages": 580282,
+        "page_spans": {
+          "208": 1119,
+          "209": 1943
+        },
+        "preads_cut128": 21434,
+        "cold_units_if_each_pread_independent": {
+          "4KiB": 638839,
+          "128KiB": 21434,
+          "1024KiB": 3062
+        },
+        "contiguous_only_hypothesis": {
+          "preadv_count": 3039,
+          "run_lengths": {
+            "1": 3016,
+            "2": 23
+          },
+          "max_request_bytes": 1701376,
+          "cold_units_if_each_preadv_independent": {
+            "4KiB": 638818,
+            "128KiB": 21417,
+            "1024KiB": 3062
+          }
+        },
+        "removed_staging_copy_bytes": 2604806656,
+        "depth4_stock_waves": 1555
+      },
+      "combined": {
+        "records": 12103,
+        "bytes": 10295876864,
+        "distinct_records": 9078,
+        "jobs": 3245,
+        "batch_counts": {
+          "1": 1041,
+          "2": 640,
+          "3": 313,
+          "4": 173,
+          "5": 102,
+          "6": 58,
+          "7": 51,
+          "8": 867
+        },
+        "sha256": "46c46e30680829277d368b30d03ebc14f7c60a64f9be793d55cdebd01b024f42",
+        "distinct_pages": 1886322,
+        "page_spans": {
+          "208": 4492,
+          "209": 7611
+        },
+        "preads_cut128": 84721,
+        "cold_units_if_each_pread_independent": {
+          "4KiB": 2525035,
+          "128KiB": 84721,
+          "1024KiB": 12103
+        },
+        "contiguous_only_hypothesis": {
+          "preadv_count": 10772,
+          "run_lengths": {
+            "1": 9779,
+            "2": 771,
+            "3": 136,
+            "4": 64,
+            "5": 17,
+            "6": 2,
+            "7": 3
+          },
+          "max_request_bytes": 5954816,
+          "cold_units_if_each_preadv_independent": {
+            "4KiB": 2523785,
+            "128KiB": 83869,
+            "1024KiB": 12098
+          }
+        },
+        "removed_staging_copy_bytes": 10295876864,
+        "depth4_stock_waves": 4323
+      }
+    },
+    {
+      "prompt": 16320,
+      "feedback": 50,
+      "slots": 2048,
+      "check_sha256": "82580bc022108c48ea7c4f0d09e72966eca9bae7e6edab359b1cfc5b391e4596",
+      "prefill": {
+        "records": 9343,
+        "bytes": 7947977984,
+        "distinct_records": 9343,
+        "jobs": 2064,
+        "batch_counts": {
+          "1": 735,
+          "2": 177,
+          "3": 89,
+          "4": 65,
+          "5": 41,
+          "6": 43,
+          "7": 48,
+          "8": 866
+        },
+        "sha256": "8af5c1c614ff5d7faad41379c504ba5666558503745b6495dfbba5b0d278c0ed",
+        "distinct_pages": 1941165,
+        "page_spans": {
+          "208": 3505,
+          "209": 5838
+        },
+        "preads_cut128": 65401,
+        "cold_units_if_each_pread_independent": {
+          "4KiB": 1949182,
+          "128KiB": 65401,
+          "1024KiB": 9343
+        },
+        "contiguous_only_hypothesis": {
+          "preadv_count": 8035,
+          "run_lengths": {
+            "1": 7065,
+            "2": 748,
+            "3": 136,
+            "4": 64,
+            "5": 17,
+            "6": 2,
+            "7": 3
+          },
+          "max_request_bytes": 5954816,
+          "cold_units_if_each_preadv_independent": {
+            "4KiB": 1947953,
+            "128KiB": 64566,
+            "1024KiB": 9338
+          }
+        },
+        "removed_staging_copy_bytes": 7947977984,
+        "depth4_stock_waves": 3062
+      },
+      "decode": {
+        "records": 3080,
+        "bytes": 2620119040,
+        "distinct_records": 2804,
+        "jobs": 1507,
+        "batch_counts": {
+          "1": 639,
+          "2": 453,
+          "3": 230,
+          "4": 108,
+          "5": 53,
+          "6": 20,
+          "7": 4
+        },
+        "sha256": "6a55ea6735f3f9ef00f4b01f792478b177dc832320cfe94949fbda07b73810c0",
+        "distinct_pages": 584214,
+        "page_spans": {
+          "208": 1143,
+          "209": 1937
+        },
+        "preads_cut128": 21560,
+        "cold_units_if_each_pread_independent": {
+          "4KiB": 642577,
+          "128KiB": 21560,
+          "1024KiB": 3080
+        },
+        "contiguous_only_hypothesis": {
+          "preadv_count": 3057,
+          "run_lengths": {
+            "1": 3034,
+            "2": 23
+          },
+          "max_request_bytes": 1701376,
+          "cold_units_if_each_preadv_independent": {
+            "4KiB": 642557,
+            "128KiB": 21543,
+            "1024KiB": 3080
+          }
+        },
+        "removed_staging_copy_bytes": 2620119040,
+        "depth4_stock_waves": 1584
+      },
+      "combined": {
+        "records": 12423,
+        "bytes": 10568097024,
+        "distinct_records": 9370,
+        "jobs": 3571,
+        "batch_counts": {
+          "1": 1374,
+          "2": 630,
+          "3": 319,
+          "4": 173,
+          "5": 94,
+          "6": 63,
+          "7": 52,
+          "8": 866
+        },
+        "sha256": "86918b46ddb482fb2ef71cdea2b9f13d3b767614cd4f1af5f4eff5c77fd7be20",
+        "distinct_pages": 1946747,
+        "page_spans": {
+          "208": 4648,
+          "209": 7775
+        },
+        "preads_cut128": 86961,
+        "cold_units_if_each_pread_independent": {
+          "4KiB": 2591759,
+          "128KiB": 86961,
+          "1024KiB": 12423
+        },
+        "contiguous_only_hypothesis": {
+          "preadv_count": 11092,
+          "run_lengths": {
+            "1": 10099,
+            "2": 771,
+            "3": 136,
+            "4": 64,
+            "5": 17,
+            "6": 2,
+            "7": 3
+          },
+          "max_request_bytes": 5954816,
+          "cold_units_if_each_preadv_independent": {
+            "4KiB": 2590510,
+            "128KiB": 86109,
+            "1024KiB": 12418
+          }
+        },
+        "removed_staging_copy_bytes": 10568097024,
+        "depth4_stock_waves": 4646
+      }
+    }
+  ],
+  "timings": {
+    "prefill": {
+      "sample": {
+        "records": 32,
+        "bytes": 27222016,
+        "distinct_records": 32,
+        "jobs": 4,
+        "batch_counts": {
+          "8": 4
+        },
+        "sha256": "31483f4ba05b9549c1328d32be086d8f47d90e444e5738bbb40f0377e623707a",
+        "distinct_pages": 6661,
+        "page_spans": {
+          "208": 13,
+          "209": 19
+        },
+        "preads_cut128": 224,
+        "cold_units_if_each_pread_independent": {
+          "4KiB": 6675,
+          "128KiB": 224,
+          "1024KiB": 32
+        },
+        "contiguous_only_hypothesis": {
+          "preadv_count": 20,
+          "run_lengths": {
+            "1": 13,
+            "2": 3,
+            "3": 3,
+            "4": 1
+          },
+          "max_request_bytes": 3402752,
+          "cold_units_if_each_preadv_independent": {
+            "4KiB": 6663,
+            "128KiB": 216,
+            "1024KiB": 32
+          }
+        },
+        "removed_staging_copy_bytes": 27222016,
+        "depth4_stock_waves": 8
+      },
+      "runs": [
+        {
+          "depth": 1,
+          "summary": {
+            "stock": {
+              "median_ms": 87.501,
+              "median_cpu_ms": 87.245,
+              "range_ms": [
+                83.139,
+                90.179
+              ],
+              "wins_vs_stock": 0
+            },
+            "fused": {
+              "median_ms": 86.669,
+              "median_cpu_ms": 85.67,
+              "range_ms": [
+                84.448,
+                96.231
+              ],
+              "wins_vs_stock": 5
+            },
+            "stage": {
+              "median_ms": 85.421,
+              "median_cpu_ms": 85.204,
+              "range_ms": [
+                83.641,
+                91.373
+              ],
+              "wins_vs_stock": 4
+            },
+            "cut128": {
+              "median_ms": 85.155,
+              "median_cpu_ms": 84.657,
+              "range_ms": [
+                83.68,
+                96.47
+              ],
+              "wins_vs_stock": 5
+            }
+          },
+          "raw": [
+            {
+              "depth": 1,
+              "round": 0,
+              "arm": "stock",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 84965104,
+              "cpu_ns": 84718143,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 1,
+              "round": 0,
+              "arm": "fused",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 84728428,
+              "cpu_ns": 84497143,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 1,
+              "round": 0,
+              "arm": "cut128",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 84785315,
+              "cpu_ns": 83987061,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 1,
+              "round": 0,
+              "arm": "stage",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 85463364,
+              "cpu_ns": 85228973,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 1,
+              "round": 1,
+              "arm": "fused",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 86273411,
+              "cpu_ns": 85752475,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 1,
+              "round": 1,
+              "arm": "stage",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 83932036,
+              "cpu_ns": 83697522,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 1,
+              "round": 1,
+              "arm": "stock",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 89652002,
+              "cpu_ns": 89390349,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 1,
+              "round": 1,
+              "arm": "cut128",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 84038437,
+              "cpu_ns": 83810180,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 1,
+              "round": 2,
+              "arm": "stage",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 83640556,
+              "cpu_ns": 83413513,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 1,
+              "round": 2,
+              "arm": "cut128",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 83679711,
+              "cpu_ns": 83450956,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 1,
+              "round": 2,
+              "arm": "fused",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 84447528,
+              "cpu_ns": 84225566,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 1,
+              "round": 2,
+              "arm": "stock",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 83139311,
+              "cpu_ns": 82803909,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 1,
+              "round": 3,
+              "arm": "cut128",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 84935919,
+              "cpu_ns": 84155802,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 1,
+              "round": 3,
+              "arm": "stock",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 88067043,
+              "cpu_ns": 87772626,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 1,
+              "round": 3,
+              "arm": "stage",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 89447868,
+              "cpu_ns": 89123195,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 1,
+              "round": 3,
+              "arm": "fused",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 86134279,
+              "cpu_ns": 85838480,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 1,
+              "round": 4,
+              "arm": "stage",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 84374500,
+              "cpu_ns": 84129554,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 1,
+              "round": 4,
+              "arm": "cut128",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 86470563,
+              "cpu_ns": 86211617,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 1,
+              "round": 4,
+              "arm": "fused",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 90486115,
+              "cpu_ns": 90172836,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 1,
+              "round": 4,
+              "arm": "stock",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 86935670,
+              "cpu_ns": 86717554,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 1,
+              "round": 5,
+              "arm": "cut128",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 85374866,
+              "cpu_ns": 85158426,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 1,
+              "round": 5,
+              "arm": "stock",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 90178816,
+              "cpu_ns": 89857178,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 1,
+              "round": 5,
+              "arm": "stage",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 85378193,
+              "cpu_ns": 85179313,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 1,
+              "round": 5,
+              "arm": "fused",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 89058984,
+              "cpu_ns": 85586867,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 1,
+              "round": 6,
+              "arm": "stock",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 86855599,
+              "cpu_ns": 86059670,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 1,
+              "round": 6,
+              "arm": "fused",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 96231460,
+              "cpu_ns": 95891586,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 1,
+              "round": 6,
+              "arm": "cut128",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 96469979,
+              "cpu_ns": 96101450,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 1,
+              "round": 6,
+              "arm": "stage",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 91373469,
+              "cpu_ns": 88410324,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 1,
+              "round": 7,
+              "arm": "fused",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 87064634,
+              "cpu_ns": 85461374,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 1,
+              "round": 7,
+              "arm": "stage",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 88950639,
+              "cpu_ns": 85624759,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 1,
+              "round": 7,
+              "arm": "stock",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 89629379,
+              "cpu_ns": 89380855,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 1,
+              "round": 7,
+              "arm": "cut128",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 90134672,
+              "cpu_ns": 87685582,
+              "exact": true,
+              "untimed_scatter_exact": true
+            }
+          ]
+        },
+        {
+          "depth": 4,
+          "summary": {
+            "stock": {
+              "median_ms": 39.693,
+              "median_cpu_ms": 91.666,
+              "range_ms": [
+                35.032,
+                61.018
+              ],
+              "wins_vs_stock": 0
+            },
+            "fused": {
+              "median_ms": 36.206,
+              "median_cpu_ms": 91.873,
+              "range_ms": [
+                35.171,
+                42.931
+              ],
+              "wins_vs_stock": 4
+            },
+            "stage": {
+              "median_ms": 35.421,
+              "median_cpu_ms": 89.925,
+              "range_ms": [
+                27.187,
+                39.399
+              ],
+              "wins_vs_stock": 8
+            },
+            "cut128": {
+              "median_ms": 36.073,
+              "median_cpu_ms": 94.895,
+              "range_ms": [
+                30.736,
+                39.346
+              ],
+              "wins_vs_stock": 7
+            }
+          },
+          "raw": [
+            {
+              "depth": 4,
+              "round": 0,
+              "arm": "stock",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 36120865,
+              "cpu_ns": 94846327,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 4,
+              "round": 0,
+              "arm": "fused",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 35783910,
+              "cpu_ns": 101688463,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 4,
+              "round": 0,
+              "arm": "cut128",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 37126241,
+              "cpu_ns": 96337842,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 4,
+              "round": 0,
+              "arm": "stage",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 34134219,
+              "cpu_ns": 96209618,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 4,
+              "round": 1,
+              "arm": "fused",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 35326167,
+              "cpu_ns": 98381600,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 4,
+              "round": 1,
+              "arm": "stage",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 33057409,
+              "cpu_ns": 90900422,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 4,
+              "round": 1,
+              "arm": "stock",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 35031712,
+              "cpu_ns": 97581995,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 4,
+              "round": 1,
+              "arm": "cut128",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 30736121,
+              "cpu_ns": 105674973,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 4,
+              "round": 2,
+              "arm": "stage",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 34606430,
+              "cpu_ns": 88950062,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 4,
+              "round": 2,
+              "arm": "cut128",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 31394082,
+              "cpu_ns": 93739050,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 4,
+              "round": 2,
+              "arm": "fused",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 36332515,
+              "cpu_ns": 85270540,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 4,
+              "round": 2,
+              "arm": "stock",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 38770511,
+              "cpu_ns": 95130398,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 4,
+              "round": 3,
+              "arm": "cut128",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 36694547,
+              "cpu_ns": 91792959,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 4,
+              "round": 3,
+              "arm": "stock",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 39757073,
+              "cpu_ns": 88068752,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 4,
+              "round": 3,
+              "arm": "stage",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 39148906,
+              "cpu_ns": 96288352,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 4,
+              "round": 3,
+              "arm": "fused",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 40360791,
+              "cpu_ns": 89565156,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 4,
+              "round": 4,
+              "arm": "stage",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 27186787,
+              "cpu_ns": 84211811,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 4,
+              "round": 4,
+              "arm": "cut128",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 36196658,
+              "cpu_ns": 86834067,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 4,
+              "round": 4,
+              "arm": "fused",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 35171074,
+              "cpu_ns": 89693586,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 4,
+              "round": 4,
+              "arm": "stock",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 61017595,
+              "cpu_ns": 87402269,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 4,
+              "round": 5,
+              "arm": "cut128",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 39346358,
+              "cpu_ns": 90110553,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 4,
+              "round": 5,
+              "arm": "stock",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 40698517,
+              "cpu_ns": 85507162,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 4,
+              "round": 5,
+              "arm": "stage",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 38246714,
+              "cpu_ns": 85205163,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 4,
+              "round": 5,
+              "arm": "fused",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 42931309,
+              "cpu_ns": 88149814,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 4,
+              "round": 6,
+              "arm": "stock",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 41734702,
+              "cpu_ns": 90406884,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 4,
+              "round": 6,
+              "arm": "fused",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 36079427,
+              "cpu_ns": 94855615,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 4,
+              "round": 6,
+              "arm": "cut128",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 34315561,
+              "cpu_ns": 96970428,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 4,
+              "round": 6,
+              "arm": "stage",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 39398606,
+              "cpu_ns": 88051018,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 4,
+              "round": 7,
+              "arm": "fused",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 41638981,
+              "cpu_ns": 94051869,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 4,
+              "round": 7,
+              "arm": "stage",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 36236494,
+              "cpu_ns": 94465220,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 4,
+              "round": 7,
+              "arm": "stock",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 39629091,
+              "cpu_ns": 92925355,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 4,
+              "round": 7,
+              "arm": "cut128",
+              "calls": 4,
+              "bytes": 27222016,
+              "wall_ns": 35948901,
+              "cpu_ns": 96050479,
+              "exact": true,
+              "untimed_scatter_exact": true
+            }
+          ]
+        }
+      ]
+    },
+    "feedback": {
+      "sample": {
+        "records": 39,
+        "bytes": 33176832,
+        "distinct_records": 39,
+        "jobs": 24,
+        "batch_counts": {
+          "1": 14,
+          "2": 6,
+          "3": 3,
+          "4": 1
+        },
+        "sha256": "cb22d54d0b1d4e7ad6cbb0ec6674a14cbcbcc2c3e386b994e0a4eda90c3b044c",
+        "distinct_pages": 8138,
+        "page_spans": {
+          "208": 13,
+          "209": 26
+        },
+        "preads_cut128": 273,
+        "cold_units_if_each_pread_independent": {
+          "4KiB": 8138,
+          "128KiB": 273,
+          "1024KiB": 39
+        },
+        "contiguous_only_hypothesis": {
+          "preadv_count": 39,
+          "run_lengths": {
+            "1": 39
+          },
+          "max_request_bytes": 850688,
+          "cold_units_if_each_preadv_independent": {
+            "4KiB": 8138,
+            "128KiB": 273,
+            "1024KiB": 39
+          }
+        },
+        "removed_staging_copy_bytes": 33176832,
+        "depth4_stock_waves": 24
+      },
+      "runs": [
+        {
+          "depth": 1,
+          "summary": {
+            "stock": {
+              "median_ms": 109.406,
+              "median_cpu_ms": 108.773,
+              "range_ms": [
+                107.748,
+                114.727
+              ],
+              "wins_vs_stock": 0
+            },
+            "fused": {
+              "median_ms": 108.96,
+              "median_cpu_ms": 108.673,
+              "range_ms": [
+                105.21,
+                119.665
+              ],
+              "wins_vs_stock": 5
+            },
+            "stage": {
+              "median_ms": 109.243,
+              "median_cpu_ms": 108.468,
+              "range_ms": [
+                107.448,
+                111.635
+              ],
+              "wins_vs_stock": 5
+            },
+            "cut128": {
+              "median_ms": 109.005,
+              "median_cpu_ms": 108.563,
+              "range_ms": [
+                104.527,
+                115.33
+              ],
+              "wins_vs_stock": 5
+            }
+          },
+          "raw": [
+            {
+              "depth": 1,
+              "round": 0,
+              "arm": "stock",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 108492311,
+              "cpu_ns": 108237745,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 1,
+              "round": 0,
+              "arm": "fused",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 107746895,
+              "cpu_ns": 107453182,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 1,
+              "round": 0,
+              "arm": "cut128",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 104659874,
+              "cpu_ns": 104400067,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 1,
+              "round": 0,
+              "arm": "stage",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 107447790,
+              "cpu_ns": 106703065,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 1,
+              "round": 1,
+              "arm": "fused",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 105209661,
+              "cpu_ns": 104933628,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 1,
+              "round": 1,
+              "arm": "stage",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 107490962,
+              "cpu_ns": 107253624,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 1,
+              "round": 1,
+              "arm": "stock",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 108838263,
+              "cpu_ns": 105734579,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 1,
+              "round": 1,
+              "arm": "cut128",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 104526662,
+              "cpu_ns": 104121267,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 1,
+              "round": 2,
+              "arm": "stage",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 109170790,
+              "cpu_ns": 108552013,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 1,
+              "round": 2,
+              "arm": "cut128",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 111824925,
+              "cpu_ns": 110810153,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 1,
+              "round": 2,
+              "arm": "fused",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 108408733,
+              "cpu_ns": 108093768,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 1,
+              "round": 2,
+              "arm": "stock",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 107748077,
+              "cpu_ns": 107520445,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 1,
+              "round": 3,
+              "arm": "cut128",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 113544477,
+              "cpu_ns": 109049469,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 1,
+              "round": 3,
+              "arm": "stock",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 109081732,
+              "cpu_ns": 108855522,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 1,
+              "round": 3,
+              "arm": "stage",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 109315573,
+              "cpu_ns": 109080040,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 1,
+              "round": 3,
+              "arm": "fused",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 108135388,
+              "cpu_ns": 107899842,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 1,
+              "round": 4,
+              "arm": "stage",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 109904984,
+              "cpu_ns": 107069508,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 1,
+              "round": 4,
+              "arm": "cut128",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 107653198,
+              "cpu_ns": 107418335,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 1,
+              "round": 4,
+              "arm": "fused",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 109511312,
+              "cpu_ns": 109252294,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 1,
+              "round": 4,
+              "arm": "stock",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 111696673,
+              "cpu_ns": 111381897,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 1,
+              "round": 5,
+              "arm": "cut128",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 115330396,
+              "cpu_ns": 115059223,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 1,
+              "round": 5,
+              "arm": "stock",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 110059375,
+              "cpu_ns": 109785569,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 1,
+              "round": 5,
+              "arm": "stage",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 111634505,
+              "cpu_ns": 111370069,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 1,
+              "round": 5,
+              "arm": "fused",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 119664729,
+              "cpu_ns": 119295783,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 1,
+              "round": 6,
+              "arm": "stock",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 114726597,
+              "cpu_ns": 108690861,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 1,
+              "round": 6,
+              "arm": "fused",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 110585347,
+              "cpu_ns": 110153064,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 1,
+              "round": 6,
+              "arm": "cut128",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 108598731,
+              "cpu_ns": 108076316,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 1,
+              "round": 6,
+              "arm": "stage",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 108610684,
+              "cpu_ns": 108383196,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 1,
+              "round": 7,
+              "arm": "fused",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 110493715,
+              "cpu_ns": 109595817,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 1,
+              "round": 7,
+              "arm": "stage",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 109371429,
+              "cpu_ns": 109136154,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 1,
+              "round": 7,
+              "arm": "stock",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 109730135,
+              "cpu_ns": 109488772,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 1,
+              "round": 7,
+              "arm": "cut128",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 109412085,
+              "cpu_ns": 109171737,
+              "exact": true,
+              "untimed_scatter_exact": true
+            }
+          ]
+        },
+        {
+          "depth": 4,
+          "summary": {
+            "stock": {
+              "median_ms": 78.771,
+              "median_cpu_ms": 115.015,
+              "range_ms": [
+                73.121,
+                86.635
+              ],
+              "wins_vs_stock": 0
+            },
+            "fused": {
+              "median_ms": 82.432,
+              "median_cpu_ms": 114.226,
+              "range_ms": [
+                76.923,
+                94.107
+              ],
+              "wins_vs_stock": 1
+            },
+            "stage": {
+              "median_ms": 76.366,
+              "median_cpu_ms": 112.043,
+              "range_ms": [
+                72.48,
+                94.288
+              ],
+              "wins_vs_stock": 5
+            },
+            "cut128": {
+              "median_ms": 75.843,
+              "median_cpu_ms": 114.519,
+              "range_ms": [
+                72.973,
+                95.842
+              ],
+              "wins_vs_stock": 5
+            }
+          },
+          "raw": [
+            {
+              "depth": 4,
+              "round": 0,
+              "arm": "stock",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 75153812,
+              "cpu_ns": 108677066,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 4,
+              "round": 0,
+              "arm": "fused",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 76922868,
+              "cpu_ns": 107300810,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 4,
+              "round": 0,
+              "arm": "cut128",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 74574569,
+              "cpu_ns": 112756790,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 4,
+              "round": 0,
+              "arm": "stage",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 76846924,
+              "cpu_ns": 107454490,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 4,
+              "round": 1,
+              "arm": "fused",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 82324895,
+              "cpu_ns": 107808304,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 4,
+              "round": 1,
+              "arm": "stage",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 74732658,
+              "cpu_ns": 110742849,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 4,
+              "round": 1,
+              "arm": "stock",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 78730897,
+              "cpu_ns": 111765423,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 4,
+              "round": 1,
+              "arm": "cut128",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 75497740,
+              "cpu_ns": 112050667,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 4,
+              "round": 2,
+              "arm": "stage",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 75885953,
+              "cpu_ns": 111313134,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 4,
+              "round": 2,
+              "arm": "cut128",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 82152439,
+              "cpu_ns": 115309101,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 4,
+              "round": 2,
+              "arm": "fused",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 78901599,
+              "cpu_ns": 116245048,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 4,
+              "round": 2,
+              "arm": "stock",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 73121390,
+              "cpu_ns": 106962233,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 4,
+              "round": 3,
+              "arm": "cut128",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 74932414,
+              "cpu_ns": 107587823,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 4,
+              "round": 3,
+              "arm": "stock",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 86634963,
+              "cpu_ns": 114364755,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 4,
+              "round": 3,
+              "arm": "stage",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 80357685,
+              "cpu_ns": 115912835,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 4,
+              "round": 3,
+              "arm": "fused",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 82538107,
+              "cpu_ns": 118940975,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 4,
+              "round": 4,
+              "arm": "stage",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 94287734,
+              "cpu_ns": 140730537,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 4,
+              "round": 4,
+              "arm": "cut128",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 95842045,
+              "cpu_ns": 128986272,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 4,
+              "round": 4,
+              "arm": "fused",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 83354106,
+              "cpu_ns": 125371676,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 4,
+              "round": 4,
+              "arm": "stock",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 81502914,
+              "cpu_ns": 120408896,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 4,
+              "round": 5,
+              "arm": "cut128",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 76187661,
+              "cpu_ns": 115253147,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 4,
+              "round": 5,
+              "arm": "stock",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 78179016,
+              "cpu_ns": 120063269,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 4,
+              "round": 5,
+              "arm": "stage",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 75595876,
+              "cpu_ns": 110117132,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 4,
+              "round": 5,
+              "arm": "fused",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 94107334,
+              "cpu_ns": 112207800,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 4,
+              "round": 6,
+              "arm": "stock",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 82889369,
+              "cpu_ns": 116383303,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 4,
+              "round": 6,
+              "arm": "fused",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 86741393,
+              "cpu_ns": 127481425,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 4,
+              "round": 6,
+              "arm": "cut128",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 72972538,
+              "cpu_ns": 113784413,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 4,
+              "round": 6,
+              "arm": "stage",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 80591095,
+              "cpu_ns": 112773156,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 4,
+              "round": 7,
+              "arm": "fused",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 79566232,
+              "cpu_ns": 110332322,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 4,
+              "round": 7,
+              "arm": "stage",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 72480260,
+              "cpu_ns": 113488144,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 4,
+              "round": 7,
+              "arm": "stock",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 78811148,
+              "cpu_ns": 115664836,
+              "exact": true,
+              "untimed_scatter_exact": true
+            },
+            {
+              "depth": 4,
+              "round": 7,
+              "arm": "cut128",
+              "calls": 24,
+              "bytes": 33176832,
+              "wall_ns": 86804782,
+              "cpu_ns": 126538627,
+              "exact": true,
+              "untimed_scatter_exact": true
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

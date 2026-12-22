@@ -1,0 +1,6 @@
+7.4.0-rc6
+Cpus_allowed_list:	0-5
+bank statfs type ext2/ext3
+Python 3.14.6
+gcc (GCC) 16.2.0
+x86_64-unknown-linux-musl-gcc (GCC) 16.2.0

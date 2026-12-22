@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "gate": "Jaguar-host-ISA",
+  "provenance": "lab-static-audit",
+  "binaries": [
+    {
+      "binary": "linux-results/fixture",
+      "decoded_instructions": 14943,
+      "forbidden": [],
+      "passed": true
+    },
+    {
+      "binary": "linux-results/bench",
+      "decoded_instructions": 15482,
+      "forbidden": [],
+      "passed": true
+    }
+  ],
+  "passed": true
+}

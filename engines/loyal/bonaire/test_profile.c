@@ -111,12 +111,12 @@ int main(int argc, char **argv) {
         w.calls = 0;
         unsigned prev = w.keys;
         CHECK(!loyal_graph_emit(&graph, points[i], true, &e));
-        CHECK(w.calls == 1416 && w.keys > prev);
+        CHECK(w.calls == 1345 && w.keys > prev);
         printf("position %u, %u new dispatch keys\n", points[i], w.keys-prev);
         w.insert = false;
         w.calls = 0;
         CHECK(!loyal_graph_emit(&graph, points[i], false, &e));
-        CHECK(w.calls == 1410);
+        CHECK(w.calls == 1339);
     }
     p.memo = calloc(MEMO_CALLS, sizeof(*p.memo));
     CHECK(p.memo);
@@ -128,14 +128,14 @@ int main(int argc, char **argv) {
         CHECK(!loyal_graph_emit(&memo, points[i], true, &e));
         CHECK(w.calls == MEMO_CALLS);
         /* Most identities stay fixed even across large position jumps. */
-        if (i) CHECK(p.hits - before >= 1340);
+        if (i) CHECK(p.hits - before >= MEMO_CALLS - 76);
         else CHECK(p.hits - before == 1); /* Extra sentinel probe at position zero. */
         uint64_t planned = p.hits;
         w.insert = false;
         CHECK(!loyal_graph_emit(&memo, points[i], true, &e));
         CHECK(p.hits - planned == MEMO_CALLS);
         CHECK(!loyal_graph_emit(&memo, points[i], false, &e));
-        CHECK(p.hits - planned == MEMO_CALLS + 1410);
+        CHECK(p.hits - planned == MEMO_CALLS + 1339);
         printf("position %u, %" PRIu64 " repeated decode keys of %u, %zu bytes reserved\n",
                points[i], planned - before - (i == 0) + MEMO_CALLS, 2 * MEMO_CALLS,
                MEMO_CALLS * sizeof(*p.memo));

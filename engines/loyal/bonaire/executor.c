@@ -122,7 +122,11 @@ static int boundary(void *ctx, enum loyal_phase phase, int layer, unsigned pos, 
         layer != (int)p->layer || phase != expected || !p->stream.current_calls)
         return reject(e, BNR_GATE_FAILED, "unexpected Pups graph boundary");
     p->stream.options.completed_tokens = p->head && phase == LG_FINISH;
+    struct loyal_timing *t = p->plan ? NULL : r->timing;
+    uint64_t start = t ? t->clock_ns() : 0;
     int rc = bne_stream_finish(&p->stream, e);
+    if (t)
+        t->finish += t->clock_ns() - start;
     if (rc)
         return rc;
     if (!p->stream.finished || !p->stream.stats.submissions || !idle(&a->executor))
@@ -138,8 +142,12 @@ static int boundary(void *ctx, enum loyal_phase phase, int layer, unsigned pos, 
             if (rc)
                 return rc;
         }
+        if (t)
+            start = t->clock_ns();
         rc = loyal_host_after_wait(r->host, phase, layer, pos, a->buffers[LG_READ - 1].bo->cpu,
                                    a->buffers[LG_INPUT - 1].bo->cpu);
+        if (t)
+            t->route += t->clock_ns() - start;
         if (phase != LG_FINISH)
             bnr_cpu_write_complete();
         if (rc)
@@ -165,7 +173,7 @@ static int walk(struct pass *p, bnr_error *e) {
 int loyal_execute_one(const struct loyal_execution *r, unsigned pos, uint32_t token, bool head,
                       bnr_error *e) {
     if (!r || !r->arena || !r->host || !r->bindings || !r->session || !r->cost || !r->qualify ||
-        !r->cost->estimate)
+        !r->cost->estimate || (r->timing && !r->timing->clock_ns))
         return reject(e, BNR_UNSUPPORTED, "Pups requires a qualified caller and cost profile");
     bne_session *session = r->session;
     if (session->context_cap != LOYAL_INDEX_CONTEXT ||
@@ -177,7 +185,13 @@ int loyal_execute_one(const struct loyal_execution *r, unsigned pos, uint32_t to
     if (rc)
         return rc;
     struct pass p = {.run = r, .position = pos, .plan = true, .head = head};
+    struct loyal_timing *t = r->timing;
+    if (t)
+        t->route = t->finish = 0;
+    uint64_t start = t ? t->clock_ns() : 0;
     rc = walk(&p, e);
+    if (t)
+        t->plan = t->clock_ns() - start;
     if (rc)
         return rc;
     rc = r->qualify(r->ctx, r, pos, head, e);
@@ -191,7 +205,11 @@ int loyal_execute_one(const struct loyal_execution *r, unsigned pos, uint32_t to
     struct loyal_arena *a = r->arena;
     rc = write_begin(a, false, e);
     if (!rc) {
+        if (t)
+            start = t->clock_ns();
         rc = loyal_host_begin(r->host, pos, token, a->buffers[LG_INPUT - 1].bo->cpu);
+        if (t)
+            t->input = t->clock_ns() - start;
         bnr_cpu_write_complete();
         if (rc)
             rc = reject(e, BNR_GATE_FAILED, "Pups host rejected input");

@@ -1,0 +1,436 @@
+{
+  "date": "2026-12-22",
+  "platform": "CUH-1003A Linux",
+  "model": "Pack of Pups v2",
+  "console_qualified": false,
+  "context_allocation": 16384,
+  "unresolved_idle_interrupt_load": true,
+  "coverage": "Mount-wide NFS server read bytes bracketed by stdout line observations, including unrelated activity. All holds included. One prediction or 54 inputs then seven feedback positions. Warm repeats clear sequence state.",
+  "runs": {
+    "one": {
+      "binary_sha256": "242f61590911e9d94eddf101ecd298c055f3048c594f74abf73b407c8f4314b1",
+      "stdout_sha256": "712312bf041f8b3cff8f425a040f9131691c7ec24344c5c6b192e754d23b6c13",
+      "network_sha256": "a2723275cdc92d8b758ff1f41cca1c3a928fb89870a65113ad7f9bd7b618d34f",
+      "telemetry": {
+        "samples": 39,
+        "max_c": 73.5,
+        "min_available": 3254538240,
+        "level1": 0,
+        "max_gap_ns": 1072675491
+      },
+      "first": {
+        "feedback_ns": 0,
+        "feedback_tokens_per_second": null,
+        "feedback_gpu_ticks": 0,
+        "feedback_hold_ns": 0,
+        "prompt_hold_ns": 0,
+        "prompt_first_ns": 3226375059,
+        "max_abs_error": 1.4450073244631767e-06,
+        "output_ids": [
+          4211
+        ],
+        "feedback_counters": {
+          "expert_bytes": 0,
+          "page_bytes": 0,
+          "bank_ns": 0,
+          "bank_batches": 0,
+          "singles": 0,
+          "doubles": 0,
+          "quarter_jobs": 0,
+          "read_worker_ns": 0,
+          "verify_worker_ns": 0,
+          "memo_hits": 0
+        },
+        "ready_ns": 29600174653,
+        "first_routes": {
+          "set_changes": [],
+          "order_changes": [],
+          "ordered_matches": 320,
+          "libdrm_name_warnings": 2
+        },
+        "active_host_slots": 0,
+        "quarters": false,
+        "retention": 0,
+        "prompt_server_read_bytes": 139268300,
+        "feedback_server_read_bytes": 0,
+        "feedback_step_ns": []
+      }
+    },
+    "whole": {
+      "binary_sha256": "242f61590911e9d94eddf101ecd298c055f3048c594f74abf73b407c8f4314b1",
+      "stdout_sha256": "a900793df4a60a2f83b77e519f26fd5912fc19a7089a7538b8d9a1e23e231bbd",
+      "network_sha256": "8f46a421fbb883bbb6fb89be3a263a0b5fe1dda360885934de7445d9c967a7a0",
+      "telemetry": {
+        "samples": 102,
+        "max_c": 74.0,
+        "min_available": 2262237184,
+        "level1": 0,
+        "max_gap_ns": 1072777698
+      },
+      "first": {
+        "feedback_ns": 3750714041,
+        "feedback_tokens_per_second": 1.8663113005900307,
+        "feedback_gpu_ticks": 51310737,
+        "feedback_hold_ns": 0,
+        "prompt_hold_ns": 0,
+        "prompt_first_ns": 61640972755,
+        "max_abs_error": 0.00012013806152388895,
+        "output_ids": [
+          292,
+          271,
+          727,
+          1822,
+          4406,
+          198,
+          262,
+          264
+        ],
+        "feedback_counters": {
+          "expert_bytes": 88471552,
+          "page_bytes": 327680,
+          "hits_gpu": 2015,
+          "hits_host": 121,
+          "gpu_reads": 0,
+          "gpu_writes": 225,
+          "bank_ns": 2550610521,
+          "bank_batches": 87,
+          "singles": 71,
+          "doubles": 15,
+          "quarter_jobs": 0,
+          "read_worker_ns": 1245955934,
+          "verify_worker_ns": 1806825131,
+          "memo_hits": 19327
+        },
+        "ready_ns": 32948336099,
+        "first_routes": {
+          "set_changes": [],
+          "order_changes": [],
+          "ordered_matches": 320,
+          "libdrm_name_warnings": 2
+        },
+        "active_host_slots": 2048,
+        "quarters": false,
+        "retention": 64,
+        "prompt_server_read_bytes": 2154225652,
+        "feedback_server_read_bytes": 69369884,
+        "feedback_step_ns": [
+          572399712,
+          339223935,
+          404120093,
+          806882360,
+          588831587,
+          553160690,
+          486095664
+        ]
+      }
+    },
+    "split": {
+      "binary_sha256": "242f61590911e9d94eddf101ecd298c055f3048c594f74abf73b407c8f4314b1",
+      "stdout_sha256": "a7786c1b5466235dc01baf63ade9461a52aff6db7d36996f4ecd32c0a27c3ab9",
+      "network_sha256": "db64f4c5d4e4c48bd7295f26f51098878ab224a308706d0e01ee62455c8f2f88",
+      "telemetry": {
+        "samples": 98,
+        "max_c": 76.0,
+        "min_available": 2207801344,
+        "level1": 0,
+        "max_gap_ns": 1082672796
+      },
+      "first": {
+        "feedback_ns": 2467065233,
+        "feedback_tokens_per_second": 2.8373793713950004,
+        "feedback_gpu_ticks": 51274525,
+        "feedback_hold_ns": 0,
+        "prompt_hold_ns": 0,
+        "prompt_first_ns": 46944008298,
+        "max_abs_error": 0.00012013806152388895,
+        "output_ids": [
+          292,
+          271,
+          727,
+          1822,
+          4406,
+          198,
+          262,
+          264
+        ],
+        "feedback_counters": {
+          "expert_bytes": 88471552,
+          "page_bytes": 327680,
+          "hits_gpu": 2015,
+          "hits_host": 121,
+          "gpu_reads": 0,
+          "gpu_writes": 225,
+          "bank_ns": 1245034464,
+          "bank_batches": 87,
+          "singles": 71,
+          "doubles": 15,
+          "quarter_jobs": 404,
+          "read_worker_ns": 2274083058,
+          "verify_worker_ns": 1995881747,
+          "memo_hits": 19327
+        },
+        "ready_ns": 35804036591,
+        "first_routes": {
+          "set_changes": [],
+          "order_changes": [],
+          "ordered_matches": 320,
+          "libdrm_name_warnings": 2
+        },
+        "active_host_slots": 2048,
+        "quarters": true,
+        "retention": 64,
+        "prompt_server_read_bytes": 2172922669,
+        "feedback_server_read_bytes": 69552258,
+        "feedback_step_ns": [
+          359013306,
+          240536741,
+          283204607,
+          525974146,
+          422276977,
+          331736241,
+          304323215
+        ]
+      },
+      "warm": {
+        "feedback_ns": 1052771918,
+        "feedback_tokens_per_second": 6.649113526221546,
+        "feedback_gpu_ticks": 51242273,
+        "feedback_hold_ns": 0,
+        "prompt_hold_ns": 0,
+        "prompt_first_ns": 7390034416,
+        "max_abs_error": 0.00012013806152388895,
+        "output_ids": [
+          292,
+          271,
+          727,
+          1822,
+          4406,
+          198,
+          262,
+          264
+        ],
+        "feedback_counters": {
+          "expert_bytes": 0,
+          "page_bytes": 0,
+          "hits_gpu": 2015,
+          "hits_host": 225,
+          "gpu_reads": 0,
+          "gpu_writes": 225,
+          "bank_ns": 0,
+          "bank_batches": 0,
+          "singles": 0,
+          "doubles": 0,
+          "quarter_jobs": 0,
+          "read_worker_ns": 0,
+          "verify_worker_ns": 0,
+          "memo_hits": 19327
+        },
+        "reset_ns": 90232746,
+        "replay_max_abs_error": 0.0,
+        "prompt_server_read_bytes": 748,
+        "feedback_server_read_bytes": 68,
+        "feedback_step_ns": [
+          146228812,
+          147513859,
+          146559813,
+          153104662,
+          151665091,
+          154698346,
+          153001335
+        ]
+      }
+    },
+    "paired_one": {
+      "binary_sha256": "8a96a68e54184f938f68fa76b9f8518fa3ac883952d1980e2ff72d90da00329a",
+      "stdout_sha256": "69fb8d740b6a28a430dc151f295da28f2ca7beec7e3dea8caddb2f0b753ddddb",
+      "network_sha256": "acdeb7dac8867fe68104114adb228a393a56409a7561be55539520fd3b280d3d",
+      "telemetry": {
+        "samples": 38,
+        "max_c": 74.0,
+        "min_available": 3208605696,
+        "level1": 0,
+        "max_gap_ns": 1062676251
+      },
+      "first": {
+        "feedback_ns": 0,
+        "feedback_tokens_per_second": null,
+        "feedback_gpu_ticks": 0,
+        "feedback_hold_ns": 0,
+        "prompt_hold_ns": 0,
+        "prompt_first_ns": 2422655529,
+        "max_abs_error": 1.4450073244631767e-06,
+        "output_ids": [
+          4211
+        ],
+        "feedback_counters": {
+          "expert_bytes": 0,
+          "page_bytes": 0,
+          "bank_ns": 0,
+          "bank_batches": 0,
+          "singles": 0,
+          "doubles": 0,
+          "quarter_jobs": 0,
+          "read_worker_ns": 0,
+          "verify_worker_ns": 0,
+          "memo_hits": 0
+        },
+        "feedback_phases": {
+          "plan_ns": 0,
+          "input_ns": 0,
+          "route_ns": 0,
+          "finish_ns": 0,
+          "sample_ns": 0,
+          "lease_ns": 0,
+          "lease_reads": 0
+        },
+        "ready_ns": 29519779017,
+        "first_routes": {
+          "set_changes": [],
+          "order_changes": [],
+          "ordered_matches": 320,
+          "libdrm_name_warnings": 2
+        },
+        "active_host_slots": 0,
+        "quarters": false,
+        "retention": 0,
+        "prompt_server_read_bytes": 52105216,
+        "feedback_server_read_bytes": 0,
+        "feedback_step_ns": []
+      }
+    },
+    "paired": {
+      "binary_sha256": "8a96a68e54184f938f68fa76b9f8518fa3ac883952d1980e2ff72d90da00329a",
+      "stdout_sha256": "43e61c61ddbaffc5b3966b1c292a9e7ad71e269b92d215e0e391f082bb4ead0e",
+      "network_sha256": "970e365f2035aca1954c8dc79071e3dd589125c6665cffe6a8186593c9058098",
+      "telemetry": {
+        "samples": 101,
+        "max_c": 76.75,
+        "min_available": 1420398592,
+        "level1": 0,
+        "max_gap_ns": 1102719121
+      },
+      "first": {
+        "feedback_ns": 2781293420,
+        "feedback_tokens_per_second": 2.516814640865903,
+        "feedback_gpu_ticks": 50938098,
+        "feedback_hold_ns": 0,
+        "prompt_hold_ns": 0,
+        "prompt_first_ns": 59276698763,
+        "max_abs_error": 0.00012013806152388895,
+        "output_ids": [
+          292,
+          271,
+          727,
+          1822,
+          4406,
+          198,
+          262,
+          264
+        ],
+        "feedback_counters": {
+          "expert_bytes": 88471552,
+          "page_bytes": 327680,
+          "hits_gpu": 2015,
+          "hits_host": 121,
+          "gpu_reads": 0,
+          "gpu_writes": 225,
+          "bank_ns": 1976571407,
+          "bank_batches": 87,
+          "singles": 71,
+          "doubles": 15,
+          "quarter_jobs": 404,
+          "read_worker_ns": 4564553092,
+          "verify_worker_ns": 1956178788,
+          "memo_hits": 18333
+        },
+        "feedback_phases": {
+          "plan_ns": 36823257,
+          "input_ns": 66257735,
+          "route_ns": 2036002798,
+          "finish_ns": 589559777,
+          "sample_ns": 8085343,
+          "lease_ns": 20488069,
+          "lease_reads": 574
+        },
+        "ready_ns": 28138693271,
+        "first_routes": {
+          "set_changes": [],
+          "order_changes": [],
+          "ordered_matches": 320,
+          "libdrm_name_warnings": 2
+        },
+        "active_host_slots": 2048,
+        "quarters": true,
+        "retention": 64,
+        "prompt_server_read_bytes": 2209171460,
+        "feedback_server_read_bytes": 57114624,
+        "feedback_step_ns": [
+          434277720,
+          310244758,
+          270903525,
+          649483227,
+          373068374,
+          456959818,
+          286355998
+        ]
+      },
+      "warm": {
+        "feedback_ns": 723461387,
+        "feedback_tokens_per_second": 9.67570643822073,
+        "feedback_gpu_ticks": 50941480,
+        "feedback_hold_ns": 0,
+        "prompt_hold_ns": 0,
+        "prompt_first_ns": 4945122620,
+        "max_abs_error": 0.00012013806152388895,
+        "output_ids": [
+          292,
+          271,
+          727,
+          1822,
+          4406,
+          198,
+          262,
+          264
+        ],
+        "feedback_counters": {
+          "expert_bytes": 0,
+          "page_bytes": 0,
+          "hits_gpu": 2015,
+          "hits_host": 225,
+          "gpu_reads": 0,
+          "gpu_writes": 225,
+          "bank_ns": 0,
+          "bank_batches": 0,
+          "singles": 0,
+          "doubles": 0,
+          "quarter_jobs": 0,
+          "read_worker_ns": 0,
+          "verify_worker_ns": 0,
+          "memo_hits": 18333
+        },
+        "feedback_phases": {
+          "plan_ns": 36862517,
+          "input_ns": 419236,
+          "route_ns": 50055390,
+          "finish_ns": 585474386,
+          "sample_ns": 8104403,
+          "lease_ns": 17538957,
+          "lease_reads": 574
+        },
+        "reset_ns": 94859140,
+        "replay_max_abs_error": 0.0,
+        "prompt_server_read_bytes": 0,
+        "feedback_server_read_bytes": 0,
+        "feedback_step_ns": [
+          100722750,
+          99259135,
+          99534349,
+          106183767,
+          105647711,
+          106752094,
+          105361581
+        ]
+      }
+    }
+  }
+}

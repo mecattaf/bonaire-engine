@@ -143,7 +143,9 @@ static struct span range(const struct loyal_storage *s, uint32_t id) {
 }
 
 /* The pool drains every callback before the owner can change output or
- * reuse scratch. Each request index owns a disjoint pair of buffers. */
+ * reuse scratch. Each request owns a disjoint range of unpublished CPU
+ * memory. Fused POSIX reads need neither alignment padding nor a copy.
+ * The owner clears the entire request on failure, even previous groups. */
 static int work(void *ctx, uint32_t id, void *dst) {
     struct loyal_storage *s = ctx;
     if (s->split) {
@@ -173,7 +175,7 @@ static int work(void *ctx, uint32_t id, void *dst) {
     if (!s->output)
         return pread(s->fd, dst, span.bytes, (off_t)span.offset) == (ssize_t)span.bytes ? 0 : -1;
     size_t i = ((unsigned char *)dst - s->output) / s->record;
-    unsigned char *src = s->scratch + i * s->stride + span.skip;
+    unsigned char *src = s->fused ? dst : s->scratch + i * s->stride + span.skip;
     uint64_t begin = s->fused && s->bank ? now_ns() : 0;
     if (s->fused && pread(s->fd, src, s->record, (off_t)span.offset) != (ssize_t)s->record)
         return -1;
@@ -197,7 +199,8 @@ static int work(void *ctx, uint32_t id, void *dst) {
         if (memcmp(s->pages[id], digest, sizeof(digest)))
             return -1;
     }
-    memcpy(dst, src, s->record);
+    if (!s->fused)
+        memcpy(dst, src, s->record);
     return 0;
 }
 
@@ -408,6 +411,9 @@ int loyal_storage_enable_fused(struct loyal_storage *s) {
         s->failed = 1;
         return -1;
     }
+    /* No jobs outstanding. All subsequent reads use the caller's staging. */
+    free(s->scratch);
+    s->scratch = NULL;
     s->fused = 1;
     return 0;
 }

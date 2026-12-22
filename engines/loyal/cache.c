@@ -4,6 +4,9 @@
 
 #include <stdlib.h>
 #include <string.h>
+#if defined(__SSE2__) && !defined(memcpy)
+#include <emmintrin.h>
+#endif
 
 struct entry {
     struct entry *prev, *next;
@@ -301,6 +304,26 @@ static void protect(struct loyal_cache *c, struct entry *e, unsigned char *ptr) 
     }
 }
 
+/* Jaguar supports 128-bit streaming stores. Fill aligned USWC lines in
+ * order, without reading the mapping. Retain the device owner's separate
+ * write/submit/retire barriers. The generic cache permits unaligned spans. */
+static void upload_slot(unsigned char *dst, const unsigned char *src) {
+#if defined(__SSE2__) && !defined(memcpy)
+    _Static_assert(LOYAL_SLOT_BYTES % 64 == 0, "partial expert cache line");
+    if (!((uintptr_t)dst % 64)) {
+        for (size_t j = 0; j < LOYAL_SLOT_BYTES; j += 64) {
+            for (size_t k = j; k < j + 64; k += 16) {
+                __m128i x = _mm_loadu_si128((const __m128i *)(src + k));
+                _mm_stream_si128((__m128i *)(dst + k), x);
+            }
+        }
+        _mm_sfence();
+        return;
+    }
+#endif
+    memcpy(dst, src, LOYAL_SLOT_BYTES);
+}
+
 static void copy_transient(struct loyal_cache *c, unsigned lane, uint32_t expert,
                            const unsigned char *src) {
 #if defined(LOYAL_AGE_TILE_EXPERIMENT) && LOYAL_AGE_TILE_EXPERIMENT
@@ -311,7 +334,7 @@ static void copy_transient(struct loyal_cache *c, unsigned lane, uint32_t expert
 #else
     (void)expert;
 #endif
-    memcpy(c->transient[lane], src, LOYAL_SLOT_BYTES);
+    upload_slot(c->transient[lane], src);
     ++c->traffic.gpu_writes;
 }
 
@@ -319,7 +342,7 @@ static void copy_transient(struct loyal_cache *c, unsigned lane, uint32_t expert
  * are touched before any victim selection. Short-lived expert copies live
  * only until the next retired fence, including across host evictions. */
 static void stream(struct loyal_cache *c, uint32_t layer, const uint32_t ids[8],
-                   const unsigned char *verified, uint32_t gate[8][4], uint32_t down[8][4]) {
+                   unsigned char *verified, int in_host, uint32_t gate[8][4], uint32_t down[8][4]) {
     struct loyal_transfers *t = &c->traffic;
     ++t->routes;
     for (unsigned i = 0; i < 8; ++i) {
@@ -343,7 +366,7 @@ static void stream(struct loyal_cache *c, uint32_t layer, const uint32_t ids[8],
             unsigned char *host = e->data;
             if (c->gpu.available) {
                 ptr = take_gpu(c);
-                memcpy(ptr, host, LOYAL_SLOT_BYTES);
+                upload_slot(ptr, host);
                 assert(c->empty < 1958);
                 c->vacant[c->empty++] = host;
             } else {
@@ -353,7 +376,7 @@ static void stream(struct loyal_cache *c, uint32_t layer, const uint32_t ids[8],
                 memcpy(host, ptr, LOYAL_SLOT_BYTES);
                 ++t->gpu_reads;
                 protect(c, victim, host);
-                memcpy(ptr, c->stage, LOYAL_SLOT_BYTES);
+                upload_slot(ptr, c->stage);
             }
             e->used = t->routes;
             append(&c->gpu, e, ptr);
@@ -370,14 +393,15 @@ static void stream(struct loyal_cache *c, uint32_t layer, const uint32_t ids[8],
          * from the host pool. Its returned address is still valid. */
         if (gate[i][0] != UINT32_MAX) continue;
         unsigned char *host;
-        if (c->empty) host = c->vacant[--c->empty];
+        if (in_host) host = verified;
+        else if (c->empty) host = c->vacant[--c->empty];
         else if (c->host.available) host = take_unused(&c->host);
         else {
             struct entry *old = c->host.oldest;
             host = old->data;
             detach(old);
         }
-        memcpy(host, verified, LOYAL_SLOT_BYTES);
+        if (!in_host) memcpy(host, verified, LOYAL_SLOT_BYTES);
         append(&c->host, e, host);
         copy_transient(c, i, ids[i], verified);
         verified += LOYAL_SLOT_BYTES;
@@ -408,11 +432,24 @@ int loyal_cache_route(struct loyal_cache *c, uint32_t layer, const uint32_t expe
          * Touch GPU hits before host hits, then install verified misses.
          * At most eight protected slots are needed. */
         unsigned char *verified = c->stage + LOYAL_SLOT_BYTES;
+        /* During warm-up, verify in unowned host slots. Each multi-read
+         * needs one contiguous range. A singleton also fits a hole from
+         * a previous promotion. Never lend a live victim to the reader. */
+        int unused = c->transient[0] && count && count <= c->host.available;
+        int hole = c->transient[0] && !unused && count == 1 && c->empty;
+        if (unused) verified = c->host.unused;
+        if (hole) verified = c->vacant[c->empty - 1];
         if (count && (c->many ? c->many(c->ctx, missing, count, verified)
                               : loyal_read_many(c->readers, missing, count, verified)))
             return -1;
         if (c->transient[0]) {
-            stream(c, layer, experts, verified, gate_up, down);
+            /* Claim the verified slots before a host hit can add a hole. */
+            if (unused) {
+                c->host.unused += count * LOYAL_SLOT_BYTES;
+                c->host.available -= count;
+            }
+            if (hole) --c->empty;
+            stream(c, layer, experts, verified, unused || hole, gate_up, down);
             return 0;
         }
         for (unsigned pass = 0; pass < 2; ++pass) {

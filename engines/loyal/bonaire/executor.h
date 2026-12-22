@@ -15,6 +15,14 @@ struct loyal_execution;
 typedef int (*loyal_qualification)(void *ctx, const struct loyal_execution *execution,
                                    unsigned position, bool head, bnr_error *error);
 
+/* Optional owner-thread timings for a single position. Route includes
+ * the verified bank reads. Finish includes final submission and retirement
+ * at each boundary. No timing is used for admission or cost estimates. */
+struct loyal_timing {
+    uint64_t (*clock_ns)(void);
+    uint64_t plan, input, route, finish;
+};
+
 struct loyal_execution {
     struct loyal_arena *arena;
     struct loyal_host *host;
@@ -24,6 +32,7 @@ struct loyal_execution {
     uint64_t max_submission_ns, wait_timeout_ns;
     loyal_qualification qualify;
     void *ctx;
+    struct loyal_timing *timing;
 };
 
 /* One caller, one already qualified live session. head=false is one prefill

@@ -1,6 +1,6 @@
 # Pack of Pups on Bonaire, grouping known prompt rows
 
-**An eight-row CPU replay saved 5.14 GB of transfers between the CPU and write-combined memory across four cold jobs. It added 64.65 MB of logical expert file reads.** With the same 840,384 prompt dispatches, the minimum number of device submissions under the current stream geometry fell from 24,436 to 15,068. Either file access or the execution cost limit could erase the benefit on a console.
+**An eight-row CPU replay saved 5.14 GB of transfers between the CPU and write-combined memory across four cold jobs. It added 64.65 MB of logical expert file reads.** In the 21 December baseline, with the same 840,384 prompt dispatches, the minimum number of device submissions under the tested stream geometry fell from 24,436 to 15,068. Either file access or the execution cost limit could erase the benefit on a console.
 
 The [experiment](../references/loyal_bonaire_review/schedule.c) ran on a Strix CPU. It consumes recorded expert IDs, emits the actual single-position BNE graph, repacks its arguments with synthetic labels and moves identity tags through the cache. It never loads weights, executes shader math, generates PM4 or accesses a GPU. A separate [native cache experiment](../engines/loyal/bonaire/age_tile.h) implements post-wait slot reclaim behind a build flag. The [live adapter](../engines/loyal/bonaire/executor.c) remains single-position and unqualified. No console, model, kernel, deployed runtime or launch setting changed.
 
@@ -81,6 +81,20 @@ The [Strix HIP review](PUPS-DONORS-GPU.md) found six different top-eight sets in
 
 A live implementation would need a separate qualified multi-row host transaction handling ordered embedding and Engram history, valid router readbacks, authenticated file failures, preflight and execution agreement, pending resource ownership, poison and recovery, measured kernel costs and governor rechecks on every submission. The [historical PS4 run](operations/live-linux-9b.md) achieved 24.780024 tokens/s with a different 9B model and later stopped a long prefill at 85 °C. That measurement supplies neither Pups speed nor approval for additional thermal load. Preserve the [current admission gates](PUPS-ADMISSION.md).
 
+## Paired projections, 22 December
+
+The [new replay](../qualification/evidence/2026-12-22/loyal/bonaire_review/replay.json) uses the same recorded inputs with [71 fewer dispatches per position](PUPS-GARLIC-KERNELS.md). Across 90 combinations of input and schedule, only call count and minimum submissions changed. The [native check](../qualification/evidence/2026-12-22/loyal/bonaire_review/native.json) again matched all 2,253,440 expert slot identities. The earlier tables and sanitizer results refer to the unpaired graph.
+
+| Work across four roles | Original | Paired |
+|---|---:|---:|
+| Dispatches for 596 prompt positions | 840,384 | 798,068 |
+| Minimum prompt submissions at width 8 | 15,068 | 15,067 |
+| Minimum prompt submissions at width 15 | 14,441 | 13,273 |
+| Dispatches for 192 decode positions | 271,872 | 258,240 |
+| Minimum decode submissions | 7,872 | 7,872 |
+
+Grouping changes how many calls fit between two host decisions. Pairing alone leaves every route decision intact. The replay measures no elapsed device time. The tag adapters force the ordinary copy path so that every simulated transfer passes through the identity check. The full-payload tests still exercise the production cache. On Strix the seven tests passed with GCC 15.3 and musl. The static Jaguar build reproduced the new receipts and [passed the instruction audit](../qualification/evidence/2026-12-22/loyal/bonaire_review/jaguar-audit.json) for all eight binaries.
+
 ## Reproduce on a compute host
 
 Use a C11 compiler with Linux section garbage collection. Set `BONAIRE_LOYAL_CLANG` or `CC` to the compiler if needed. The program reserves sparse virtual address ranges for the cache and touches identity tags only. Run from a staged checkout in a private runtime.
@@ -88,14 +102,14 @@ Use a C11 compiler with Linux section garbage collection. Set `BONAIRE_LOYAL_CLA
 ```sh
 ~/.local/bin/runtime-test -- python3 -B -m unittest discover -s tests -p test_loyal_bonaire_review.py -v
 ~/.local/bin/runtime-test -- python3 -B references/loyal_bonaire_review/review.py > replay.json
-cmp replay.json qualification/evidence/2026-12-21/loyal/bonaire_review/replay.json
+cmp replay.json qualification/evidence/2026-12-22/loyal/bonaire_review/replay.json
 ~/.local/bin/runtime-test -- python3 -B -m references.loyal_bonaire_review.native > native.json
-cmp native.json qualification/evidence/2026-12-21/loyal/bonaire_review/native.json
+cmp native.json qualification/evidence/2026-12-22/loyal/bonaire_review/native.json
 ```
 
-All six tests passed on Strix. A separate undefined-behavior sanitizer run covered 36 graph cases, all 42 native cases and the eight negative controls. The full-byte fixture also passed AddressSanitizer. Controls reject aliased work, input or readback, reversed state updates, future attention IDs, unsupported native age batching, expired offsets and a retained simulated wait.
+On 21 December the original six tests passed on Strix. A separate undefined-behavior sanitizer run covered 36 graph cases, all 42 native cases and the eight negative controls. The full-byte fixture also passed AddressSanitizer. Controls reject aliased work, input or readback, reversed state updates, future attention IDs, unsupported native age batching, expired offsets and a retained simulated wait.
 
-The replay used Clang 21.1.8. A second build using GCC 16.2.0 and static musl reproduced every counter and negative control on the same host. The [Jaguar ISA audit](../qualification/evidence/2026-12-21/loyal/bonaire_review/jaguar-audit.json) found no prohibited instructions in eight host test executables. None contains a console entrypoint.
+The original replay used Clang 21.1.8. A second build using GCC 16.2.0 and static musl reproduced every counter and negative control on the same host. The [Jaguar ISA audit](../qualification/evidence/2026-12-21/loyal/bonaire_review/jaguar-audit.json) found no prohibited instructions in eight host test executables. None contains a console entrypoint.
 
 With `CC` set to the musl compiler, `BONAIRE_LOYAL_CLANG` unset and `OBJDUMP` pointing to GNU objdump, use a fresh compute-side scratch checkout.
 
@@ -107,9 +121,9 @@ from references.loyal_bonaire_review import native, review
 flags = ("-static", "-march=btver2", "-mno-avx2", "-mno-fma", "-mno-bmi2")
 review.build("jaguar-review", flags=flags)
 native_result = native.check(native.build(Path.cwd(), flags=flags))
-assert native_result == json.loads((review.DATA / "bonaire_review/native.json").read_text())
+assert native_result == json.loads((review.RECEIPTS / "native.json").read_text())
 result = review.replay(Path.cwd() / "jaguar-review")
-assert result == json.loads((review.DATA / "bonaire_review/replay.json").read_text())
+assert result == json.loads((review.RECEIPTS / "replay.json").read_text())
 PY
 ~/.local/bin/runtime-test -- python3 -B tools/check_jaguar.py jaguar-review default enabled full metadata executor boundary identity --objdump "$OBJDUMP"
 ```

@@ -11,6 +11,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 DATA = ROOT / 'qualification/evidence/2026-12-21/loyal'
+RECEIPTS = ROOT / 'qualification/evidence/2026-12-22/loyal/bonaire_review'
 ROLES = ('design', 'implement', 'test', 'review')
 COUNTERS = ('file', 'uswc_read', 'uswc_write')
 WIDTHS = (1, 7, 8, 15, 16, 31, 32)
@@ -76,7 +77,7 @@ def run(binary, data, prompt, decode=0, *, first=0, width=1, mode='lru', reject=
     for phase, n, heads in [('prompt', prompt, 1), ('decode', decode, decode)]:
         c = result[phase]
         if (c['positions'] != n or c['state_updates'] != 81 * n or c['logits'] != heads
-                or c['calls'] != 1410 * n + 6 * heads or c['checked_slots'] != 320 * n
+                or c['calls'] != 1339 * n + 6 * heads or c['checked_slots'] != 320 * n
                 or c['index_appends'] != 10 * n or c['route'] != 40 * c['tiles']
                 or c['finish'] != c['tiles'] or c['stream_floor'] * 62 < c['calls']
                 or (phase == 'decode' and c['tiles'] != n)):

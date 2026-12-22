@@ -50,6 +50,10 @@ static void run(int corrupt, int short_read, int revoke) {
         CHECK(!memcmp(data + LOYAL_SLOT_BYTES, dst + 1, LOYAL_SLOT_BYTES));
         CHECK(!loyal_storage_read(s, 0, dst + 1));
         CHECK(!memcmp(data, dst + 1, LOYAL_SLOT_BYTES));
+        CHECK(pwrite(s->fd, "x", 1, QUARTER - 1) == 1);
+        CHECK(loyal_storage_read_many(s, (uint32_t[]){1,0}, 2, dst + 1));
+        CHECK(s->failed && errno == EIO && dst[0] == 0x7f && dst[size + 1] == 0x7f);
+        for (size_t j = 1; j <= size; ++j) CHECK(!dst[j]);
     }
     CHECK(!loyal_storage_close_checked(s));
     free(data);

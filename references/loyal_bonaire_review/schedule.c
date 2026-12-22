@@ -13,7 +13,7 @@
 #define CHECK(test, why) do { if (!(test)) { fprintf(stderr, "%s\n", why); exit(2); } } while (0)
 #include "tag_cache.h"
 
-enum { WIDTH = 32, CALLS = 1416, SEGMENTS = 51 };
+enum { WIDTH = 32, CALLS = 1345, SEGMENTS = 51 };
 struct segment {
     enum loyal_phase phase;
     int layer;
@@ -201,6 +201,16 @@ static void lower(bne_call *c, unsigned row, struct bag *bag) {
             unsigned *tag = owner(id, off, row);
             if (how != 'w') CHECK(*tag == t->pos + 1, "stale work");
             if (how != 'r') *tag = t->pos + 1;
+            /* The paired projection writes a second adjacent field in the
+             * same dispatch. Require the exact output extent to tag it. */
+            if (how == 'w') {
+                if (off == WO(key) && c->groups[0] == 10240)
+                    *owner(id, WO(value), row) = t->pos + 1;
+                if (off == WO(sg) && c->groups[0] == 1024)
+                    *owner(id, WO(su), row) = t->pos + 1;
+                if (off == WO(a) && c->groups[0] == 64)
+                    *owner(id, WO(b), row) = t->pos + 1;
+            }
         } else if (id == LG_READ) {
             CHECK(how == 'w', "unexpected device readback access");
             *owner(id, off, row) = stamp(t->pos, c->layer);
@@ -281,7 +291,7 @@ static void tile(unsigned begin, unsigned n, bool head) {
         struct loyal_graph graph = {&binding, {emit, t}, boundary, t};
         bool final = head && j == n - 1;
         CHECK(!loyal_graph_emit(&graph, t->pos, final, NULL) &&
-              t->ncall == 1410 + 6u * final &&
+              t->ncall == 1339 + 6u * final &&
               t->nseg == (begin >= LOYAL_INDEX_MAX_IDS ? 51u : 41u), "graph shape");
     }
     CHECK(!bne_session_begin(&session, begin, n, NULL), "begin tile");

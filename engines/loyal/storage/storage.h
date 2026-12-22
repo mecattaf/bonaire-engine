@@ -41,8 +41,9 @@ int loyal_storage_close_checked(struct loyal_storage *s);
 void loyal_storage_close(struct loyal_storage *s);
 
 /* Opt in after open, before reading. Only buffered POSIX handles support
- * this mode. Each worker reads into private scratch, authenticates the
- * record and copies the payload in one pass. Check the return value.
+ * this mode. Each worker reads and authenticates in its own part of dst.
+ * Supply private CPU staging, never a published slot or device mapping.
+ * Consume only after success. A failed group clears the entire request.
  * The owner checks admission before and after each group of <= depth. */
 int loyal_storage_enable_fused(struct loyal_storage *s);
 /* Optional v2 quarter hashes. Requires a depth-four fused bank before first use. */

@@ -89,7 +89,9 @@ int bnr_check_ledger(const bnr_caps *caps, const bnr_gate *gate, bnr_error *erro
 int bnr_device_close(bnr_device *device, bnr_error *error);
 /* Optional private command storage for a serial Linux session. Must be
  * reserved once on a gated, idle device, in dwords. Charged against GTT.
- * Submit fails on excess length. The storage lives until device close. */
+ * Submit fails on excess length. The storage lives until device close.
+ * The last ordered resource list can be reused until a member retires
+ * or a different resource list replaces it. Fences still retain every BO. */
 int bnr_device_reserve_ib(bnr_device *device, size_t max_dw, bnr_error *error);
 int bnr_bo_alloc(bnr_device *device, uint64_t bytes, uint64_t alignment, enum bnr_domain domain,
                  enum bnr_usage usage, bnr_bo **buffer, bnr_error *error);

@@ -3,6 +3,7 @@
  * costs here are solely for verifying ownership and argument contracts.
  */
 #include "arena.h"
+#include "layout.h"
 #include "bonaire_mock.h"
 #include "stream.h"
 #include <inttypes.h>
@@ -15,6 +16,8 @@
 struct fixture {
     bool full,stop,head;
     unsigned routes,selects,calls,finish,submits,seen;
+    uint64_t shared,linear,ple;
+    const loyal_bindings *bindings;
     bnr_device *dev;
     struct loyal_arena arena;
     bne_stream stream;
@@ -38,10 +41,56 @@ static int fake_read(void *ctx,uint32_t id,void *dst) {
     memcpy(dst,&id,4);
     return 0;
 }
+/* Inspect the exact first pointer, boundary between matrices and ABI in
+ * every layer. The mock cannot prove numerical equivalence on hardware. */
+static bool pair_check(struct fixture *f,const bne_call *c) {
+    unsigned g=c->groups[0];
+    bool u8=!strcmp(c->kernel->symbol,"loyal_u8_mv");
+    if (!(u8 && (g==1024 || g==10240)) &&
+        !(g==64 && !strcmp(c->kernel->symbol,"loyal_bf16_mv"))) return true;
+    if (c->layer<0 || c->layer>=40) return false;
+    unsigned l=(unsigned)c->layer;
+    uint64_t bit=UINT64_C(1)<<l;
+    uint64_t *seen=g==64 ? &f->linear : g==1024 ? &f->shared : &f->ple;
+    if (*seen&bit) return false;
+    *seen|=bit;
+    enum tensor_id a=g==64 ? LINEAR_ATTN_IN_PROJ_A :
+        g==1024 ? MLP_SHARED_EXPERT_GATE_PROJ : PLE_KEY_PROJ;
+    enum tensor_id b=g==64 ? LINEAR_ATTN_IN_PROJ_B :
+        g==1024 ? MLP_SHARED_EXPERT_UP_PROJ : PLE_VALUE_PROJ;
+    unsigned first=g==10240 ? 8192 : g/2;
+    unsigned plane=u8 ? LG_SHARED : LG_SMALL;
+    const bne_arg *args=c->arguments;
+    unsigned i=u8 ? 2 : 1;
+    if (shape[a].width!=2048 || shape[b].width!=2048 || shape[a].rows!=first ||
+        shape[b].rows!=g-first || shape[a].u8!=u8 || shape[b].u8!=u8 ||
+        args[0].value.ref.buffer!=plane || args[0].value.ref.offset!=tensor[l][a].data ||
+        args[0].value.ref.offset+first*2048*(u8 ? 1u : 2u)!=tensor[l][b].data ||
+        (u8 && (args[1].value.ref.buffer!=LG_SHARED ||
+                args[1].value.ref.offset!=tensor[l][a].scales ||
+                args[1].value.ref.offset+first*32!=tensor[l][b].scales)) ||
+        args[i].value.ref.buffer!=LG_WORK || args[i+1].value.ref.buffer!=LG_WORK ||
+        args[i+2].value.u32!=2048) return false;
+#define OFF(name) offsetof(struct loyal_work,name)
+    if (args[i].value.ref.offset!=(g==10240 ? OFF(emb) : OFF(h)) ||
+        args[i+1].value.ref.offset!=(g==64 ? OFF(a) : g==1024 ? OFF(sg) : OFF(key)) ||
+        args[i+1].value.ref.offset+first*4!=(g==64 ? OFF(b) : g==1024 ? OFF(su) : OFF(value)))
+        return false;
+#undef OFF
+    bne_call bad=*c;
+    bnr_error ignored={0};
+    bad.arguments[i+2]=bne_u32(4096);
+    if (loyal_bindings_validate(f->bindings,&bad,&ignored)!=BNR_GATE_FAILED) return false;
+    bad=*c;
+    bad.layer=g==64 ? 3 : g==1024 ? 40 : 2;
+    return loyal_bindings_validate(f->bindings,&bad,&ignored)==BNR_GATE_FAILED;
+}
+
 static int emit(void *ctx,const bne_call *call,bnr_error *e) {
     struct fixture *f=ctx;
     f->calls++;
     if (f->stop) return BNR_GOVERNOR_STOP;
+    if (!pair_check(f,call)) return BNR_GATE_FAILED;
     for (unsigned j=0;j<call->argument_count;j++) if (call->arguments[j].kind==BNE_POINTER) {
         bne_ref r=call->arguments[j].value.ref;
         if (r.buffer>LG_LAST || r.offset>=loyal_graph_bytes(r.buffer,1958)) return BNR_GATE_FAILED;
@@ -113,6 +162,7 @@ int main(int argc,char **argv) {
     CHECK(!bnr_mock_open(&caps,&gate,&f.dev,&e));
     loyal_bindings *b=NULL;
     CHECK(!loyal_bindings_create(f.dev,argv[1],&b,&e));
+    f.bindings=b;
     struct loyal_graph graph={b,{emit,&f},boundary,&f};
     CHECK(loyal_graph_emit(&graph,16384,true,&e)==BNR_GATE_FAILED);
     CHECK(!f.calls);
@@ -130,8 +180,11 @@ int main(int argc,char **argv) {
     for (size_t j=0;j<sizeof(positions)/sizeof(*positions);j++) {
         unsigned p=positions[j];
         f.routes=f.selects=f.finish=f.calls=f.submits=f.seen=0;
+        f.shared=f.linear=f.ple=0;
         f.head=j!=1;
         CHECK(!loyal_graph_emit(&graph,p,f.head,&e));
+        CHECK(f.calls==(f.head ? 1345u : 1339u));
+        CHECK(f.shared==UINT64_C(0xffffffffff) && f.linear==UINT64_C(0x7777777777) && f.ple==2);
         CHECK(f.routes==40 && f.selects==(p>=2051 ? 10u : 0u) && f.finish==1);
         CHECK(f.seen==((2u<<LG_LAST)-2u-(f.head?0u:1u<<LG_HEAD)));
         CHECK(!f.full || f.submits==f.routes+f.selects+1);

@@ -54,7 +54,8 @@ static int launch(struct step *s,const char *op,unsigned groups,const bne_arg *a
 #define MV(id,in,out) TRY(project(s,(id),W(in),sizeof(((struct loyal_work *)0)->in), \
                                   W(out),sizeof(((struct loyal_work *)0)->out)))
 
-static int project(struct step *s,enum tensor_id id,bne_arg in,size_t input,bne_arg out,size_t output) {
+static int project_rows(struct step *s,enum tensor_id id,enum tensor_id next,bne_arg in,
+                        size_t input,bne_arg out,size_t output,size_t extra) {
     unsigned width=shape[id].width,rows=shape[id].rows;
     unsigned q=tensor[s->layer][id].data, d=tensor[s->layer][id].scales;
     uint64_t count=(uint64_t)rows*width;
@@ -69,6 +70,19 @@ static int project(struct step *s,enum tensor_id id,bne_arg in,size_t input,bne_
         }
         return BNR_GATE_FAILED;
     }
+    /* Each output workgroup still owns one independent dot product.
+     * Combining matrices is valid only for an exact ordered concatenation
+     * of the published data and scale planes. Check both row counts. */
+    if (next!=TENSOR_COUNT) {
+        uint64_t end=q+count*(shape[id].u8 ? 1u : 2u);
+        uint64_t scales=shape[id].u8 ? d+count/64 : 0;
+        if (width!=2048 || shape[next].width!=width || shape[next].u8!=shape[id].u8 ||
+            (uint64_t)shape[next].rows*4!=extra || !extra ||
+            tensor[s->layer][next].data!=end || tensor[s->layer][next].scales!=scales)
+            return BNR_GATE_FAILED;
+        rows+=shape[next].rows;
+        count=(uint64_t)rows*width;
+    }
     if (shape[id].u8) {
         if (!d || q+count>loyal_graph_bytes(LG_SHARED,0) ||
             d+count/64>loyal_graph_bytes(LG_SHARED,0))
@@ -80,6 +94,17 @@ static int project(struct step *s,enum tensor_id id,bne_arg in,size_t input,bne_
     }
     return 0;
 }
+
+static int project(struct step *s,enum tensor_id id,bne_arg in,size_t input,bne_arg out,size_t output) {
+    return project_rows(s,id,TENSOR_COUNT,in,input,out,output,0);
+}
+
+#define WORK_BYTES(f) sizeof(((struct loyal_work *)0)->f)
+#define PAIR(first,next,src,a,b) do { \
+    _Static_assert(offsetof(struct loyal_work,a)+WORK_BYTES(a)==offsetof(struct loyal_work,b), \
+                   "paired projection output gap or reversed order"); \
+    TRY(project_rows(s,first,next,W(src),WORK_BYTES(src),W(a),WORK_BYTES(a),WORK_BYTES(b))); \
+} while (0)
 
 static int mix(struct step *s,int kind) {
     static const enum tensor_id ids[][4]={
@@ -102,8 +127,7 @@ static int mix(struct step *s,int kind) {
 
 static int lookup(struct step *s) {
     RUN(ple_row,16,I(packet),W(emb));
-    MV(PLE_KEY_PROJ,emb,key);
-    MV(PLE_VALUE_PROJ,emb,value);
+    PAIR(PLE_KEY_PROJ,PLE_VALUE_PROJ,emb,key,value);
     RUN(hc_norm,4,W(key),PARAM(PLE_NORM_KEY),W(kn));
     RUN(hc_norm,4,W(x),PARAM(PLE_NORM_QUERY),W(qn));
     RUN(ple_gate,4,W(kn),W(qn),W(value),W(pv));
@@ -117,8 +141,7 @@ static int recurrent(struct step *s) {
     int l=s->layer-s->layer/4;
     MV(LINEAR_ATTN_IN_PROJ_QKV,h,qkv);
     RUN(conv,32,W(qkv),PARAM(LINEAR_ATTN_CONV1D),S(conv[l]),U(s->pos%3));
-    MV(LINEAR_ATTN_IN_PROJ_A,h,a);
-    MV(LINEAR_ATTN_IN_PROJ_B,h,b);
+    PAIR(LINEAR_ATTN_IN_PROJ_A,LINEAR_ATTN_IN_PROJ_B,h,a,b);
     MV(LINEAR_ATTN_IN_PROJ_Z,h,z);
     RUN(delta_params,32,W(qkv),W(a),W(b),PARAM(LINEAR_ATTN_DT_BIAS),PARAM(LINEAR_ATTN_A_LOG),W(params));
     RUN(delta_step,4096,W(qkv),W(params),S(delta[l]),W(y));
@@ -155,8 +178,7 @@ static int experts(struct step *s) {
     MV(MLP_GATE,h,router);
     RUN(router,1,W(router),R(ids),W(weights),R(valid));
     TRY(s->graph->boundary(s->graph->owner,LG_ROUTE,s->layer,s->pos,s->error));
-    MV(MLP_SHARED_EXPERT_GATE_PROJ,h,sg);
-    MV(MLP_SHARED_EXPERT_UP_PROJ,h,su);
+    PAIR(MLP_SHARED_EXPERT_GATE_PROJ,MLP_SHARED_EXPERT_UP_PROJ,h,sg,su);
     RUN(shared_mul,2,W(sg),W(su),W(sh));
     MV(MLP_SHARED_EXPERT_DOWN_PROJ,sh,shared);
     MV(MLP_SHARED_EXPERT_GATE,h,scale);

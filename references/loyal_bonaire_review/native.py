@@ -11,7 +11,7 @@ from . import review
 
 SOURCE = Path('engines/loyal')
 HERE = Path('references/loyal_bonaire_review')
-RECEIPT = review.DATA / 'bonaire_review/replay.json'
+RECEIPT = review.RECEIPTS / 'replay.json'
 KEYS = (*review.COUNTERS, 'batch_callbacks', 'checked_slots')
 
 

@@ -43,6 +43,8 @@ struct owner {
     pthread_mutex_t hold_lock;
     unsigned waiting;
     uint64_t hold_start, held_ns;
+    /* Only the submitting thread performs direct checks. */
+    uint64_t direct_ns, direct_reads;
     bool uploaded, repeat, placing;
 };
 static int fail(bnr_error *e, int code, const char *msg) {
@@ -115,7 +117,14 @@ static int permit(struct owner *o, bool direct) {
         bool held = atomic_load(&o->paused);
         if (direct) {
             bnr_lease l;
-            if (bnr_lease_read(o->path, &l) || !allowed(&l, false) ||
+            uint64_t begin = bnr_monotonic_ns();
+            int rc = bnr_lease_read(o->path, &l);
+            uint64_t end = bnr_monotonic_ns();
+            if (!begin || end < begin)
+                break;
+            o->direct_ns += end - begin;
+            ++o->direct_reads;
+            if (rc || !allowed(&l, false) ||
                 bnr_lease_validate(&l, o->boot, bnr_monotonic_ns(), AGE))
                 break;
             held |= l.level == 1;
@@ -259,6 +268,26 @@ static int plan(struct owner *o, unsigned slots, unsigned host, bnr_gate *g, bnr
                slots, host, g->gtt_package_bytes, g->vram_package_bytes, g->host_package_bytes);
     return rc;
 }
+/* Stable descending order, scanning every logit once for finiteness. */
+static int top_five(const float *logits, unsigned n, uint32_t best[5]) {
+    float scores[5] = {0};
+    for (unsigned i = 0; i < n; i++) {
+        float v = logits[i];
+        if (!isfinite(v))
+            return -1;
+        if (i >= 5 && v <= scores[4])
+            continue;
+        unsigned j = i < 5 ? i : 4;
+        while (j && scores[j - 1] < v) {
+            scores[j] = scores[j - 1];
+            best[j] = best[j - 1];
+            j--;
+        }
+        scores[j] = v;
+        best[j] = i;
+    }
+    return 0;
+}
 static int generate(struct owner *o, const uint32_t *tokens, unsigned n, bnr_error *e) {
     struct loyal_execution run = {.arena = &o->arena,
                                   .host = o->host,
@@ -277,6 +306,9 @@ static int generate(struct owner *o, const uint32_t *tokens, unsigned n, bnr_err
         bool head = pos + 1 >= n;
         uint64_t before = bnr_monotonic_ns(), held = held_ns(o);
         uint64_t ticks = x->eop_ticks, submissions = x->eop_count;
+        uint64_t direct = o->direct_ns, reads = o->direct_reads;
+        struct loyal_timing t = {.clock_ns = bnr_monotonic_ns};
+        run.timing = &t;
         int rc = loyal_execute_one(&run, pos, input, head, e);
         if (rc)
             return rc;
@@ -284,28 +316,24 @@ static int generate(struct owner *o, const uint32_t *tokens, unsigned n, bnr_err
             return fail(e, 40, "governor stopped during token");
         uint32_t best[5] = {0};
         const struct loyal_output *out = o->arena.buffers[LG_READ - 1].bo->cpu;
+        uint64_t sample = bnr_monotonic_ns();
         if (head) {
-            for (unsigned i = 0; i < VOCAB; i++) {
-                float v = out->logits[i];
-                if (!isfinite(v))
-                    return fail(e, 10, "nonfinite logits");
-                unsigned j = i < 5 ? i : 5;
-                while (j && out->logits[best[j - 1]] < v) {
-                    if (j < 5)
-                        best[j] = best[j - 1];
-                    j--;
-                }
-                if (j < 5)
-                    best[j] = i;
-            }
+            if (top_five(out->logits, VOCAB, best))
+                return fail(e, 10, "nonfinite logits");
             next = best[0];
         }
+        uint64_t after = bnr_monotonic_ns();
         printf("{\"position\":%u,\"input\":%u,\"step_ns\":%" PRIu64 ",\"expert_bytes\":%" PRIu64
                ",\"page_bytes\":%" PRIu64 ",\"gpu_execution\":true,\"console_qualified\":false",
-               pos, input, bnr_monotonic_ns() - before, loyal_host_expert_bytes(o->host),
+               pos, input, after - before, loyal_host_expert_bytes(o->host),
                loyal_host_page_bytes(o->host));
         printf(",\"gpu_ticks\":%" PRIu64 ",\"submissions\":%" PRIu64, x->eop_ticks - ticks,
                x->eop_count - submissions);
+        printf(",\"plan_ns\":%" PRIu64 ",\"input_ns\":%" PRIu64 ",\"route_ns\":%" PRIu64
+               ",\"finish_ns\":%" PRIu64 ",\"lease_ns\":%" PRIu64 ",\"lease_reads\":%" PRIu64
+               ",\"sample_ns\":%" PRIu64,
+               t.plan, t.input, t.route, t.finish, o->direct_ns - direct, o->direct_reads - reads,
+               head ? after - sample : UINT64_C(0));
         printf(",\"hold_ns\":%" PRIu64, held_ns(o) - held);
         const struct loyal_io_stats *st = loyal_host_bank_stats(o->host);
         printf(",\"bank_ns\":%" PRIu64, st->fetch_ns + st->verify_copy_ns + st->fused_ns);

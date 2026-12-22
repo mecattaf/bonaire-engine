@@ -152,13 +152,24 @@ static int drm_va_free(void *h) {
 static int drm_free_bo(void *h) {
     return amdgpu_bo_free(h);
 }
-static int drm_submit(void *opaque, void *ib_handle, uint64_t address, uint32_t dw,
-                      void *const *handles, size_t count, uint64_t *sequence) {
-    (void)ib_handle;
+static int drm_list_create(void *opaque, void *const *handles, size_t count, void **out) {
     struct drm_backend *b = opaque;
     amdgpu_bo_list_handle list = NULL;
     int rc =
         amdgpu_bo_list_create(b->device, (uint32_t)count, (amdgpu_bo_handle *)handles, NULL, &list);
+    if (!rc)
+        *out = list;
+    return rc;
+}
+static int drm_list_destroy(void *list) {
+    return amdgpu_bo_list_destroy(list);
+}
+static int drm_submit(void *opaque, void *ib_handle, uint64_t address, uint32_t dw,
+                      void *const *handles, size_t count, void *reserved, uint64_t *sequence) {
+    (void)ib_handle;
+    struct drm_backend *b = opaque;
+    void *list = reserved;
+    int rc = reserved ? 0 : drm_list_create(b, handles, count, &list);
     if (rc)
         return rc;
     struct amdgpu_cs_ib_info ib = {.ib_mc_address = address, .size = dw};
@@ -171,6 +182,8 @@ static int drm_submit(void *opaque, void *ib_handle, uint64_t address, uint32_t 
     rc = amdgpu_cs_submit(b->context, 0, &request, 1);
     if (!rc)
         *sequence = request.seq_no;
+    if (reserved)
+        return rc;
     /* The ioctl has consumed the list; fence retention belongs to runtime.c. */
     int cleanup = amdgpu_bo_list_destroy(list);
     /* A list-destroy failure after accepted GPU work must never cause runtime
@@ -207,6 +220,8 @@ static const struct bnr_ops drm_ops = {.alloc = drm_alloc,
                                        .va_unmap = drm_va_unmap,
                                        .va_free = drm_va_free,
                                        .free = drm_free_bo,
+                                       .list_create = drm_list_create,
+                                       .list_destroy = drm_list_destroy,
                                        .submit = drm_submit,
                                        .wait = drm_wait,
                                        .reset = drm_reset,

@@ -406,6 +406,21 @@ int bnr_va_span_resources(const bnr_va_span *span, uint64_t offset, uint64_t byt
     }
     return BNR_OK;
 }
+/* A serial reservation owns at most one libdrm list. The handles are a
+ * snapshot, never a borrowed caller array. libdrm retains its list on a
+ * failed destroy, so keep the snapshot for teardown and refuse new work. */
+static int drop_list(bnr_device *d, bnr_error *e) {
+    int rc = d->ops->list_destroy(d->reserved_list);
+    if (rc) {
+        d->poisoned = true;
+        return bnr_error_set(e, BNR_INFRA, rc, "destroying BO list failed; resources retained");
+    }
+    free(d->list_handles);
+    d->list_handles = NULL;
+    d->reserved_list = NULL;
+    d->list_count = 0;
+    return BNR_OK;
+}
 int bnr_bo_free(bnr_bo *b, bnr_error *e) {
     if (!b)
         return BNR_OK;
@@ -416,6 +431,14 @@ int bnr_bo_free(bnr_bo *b, bnr_error *e) {
     if (p->references)
         return bnr_error_set(e, BNR_INFRA, EBUSY, "BO retained by an outstanding fence");
     int rc = 0;
+    /* Invalidate before unmapping, even if a future BO reuses the handle. */
+    for (size_t i = 0; i < d->list_count; i++)
+        if (d->list_handles[i] == p->handle) {
+            rc = drop_list(d, e);
+            if (rc)
+                return rc;
+            break;
+        }
     if (p->gpu_mapped) {
         rc = d->ops->va_unmap(p->handle, b->size, b->gpu_va);
         if (rc)
@@ -600,6 +623,23 @@ static int validate_stream(const bnr_pm4 *ib, bnr_bo *const *resources, size_t n
                              "PM4 stream lacks final EOP label or complete dependency barrier");
     return BNR_OK;
 }
+static int prepare_list(bnr_device *d, void **handles, size_t count, bnr_error *e) {
+    if (d->reserved_list) {
+        if (count == d->list_count && !memcmp(handles, d->list_handles, count * sizeof(*handles)))
+            return BNR_OK;
+        int rc = drop_list(d, e);
+        if (rc)
+            return rc;
+    }
+    void *list = NULL;
+    int rc = d->ops->list_create(d->backend, handles, count, &list);
+    if (rc)
+        return bnr_error_set(e, BNR_INFRA, rc, "creating reserved BO list failed");
+    d->reserved_list = list;
+    d->list_handles = handles;
+    d->list_count = count;
+    return BNR_OK;
+}
 int bnr_submit(bnr_device *d, const bnr_pm4 *ib, bnr_bo *const *resources, size_t n,
                uint32_t tokens, uint64_t work, bnr_fence *f, bnr_error *e) {
     if (!d || !ib || !f || !ib->begun || !ib->finished || !ib->used_dw ||
@@ -682,15 +722,29 @@ int bnr_submit(bnr_device *d, const bnr_pm4 *ib, bnr_bo *const *resources, size_
     }
     handles[n] = ((struct bnr_bo_private *)p->ib->private_data)->handle;
     bnr_cpu_write_complete();
+    if (d->reserved_ib) {
+        rc = prepare_list(d, handles, n + 1, e);
+        if (handles != d->list_handles)
+            free(handles);
+        if (rc) {
+            free(p->resources);
+            free(p);
+            return rc;
+        }
+        handles = d->list_handles;
+    }
     /* Stream validation and IB allocation/mapping can block. A lease that
      * was fresh before that work may have expired or been revoked by now.
      * Nothing is in flight yet, so refuse and release only this private IB. */
     if (d->gate.lease_check(d->gate.lease_userdata)) {
         bnr_error cleanup_error = {0};
         int cleanup = d->reserved_ib ? 0 : bnr_bo_free(p->ib, &cleanup_error);
-        free(handles);
+        if (!d->reserved_ib)
+            free(handles);
         free(p->resources);
         free(p);
+        if (d->reserved_list && drop_list(d, e))
+            return BNR_INFRA;
         if (cleanup) {
             d->poisoned = true;
             return bnr_error_set(e, BNR_INFRA, cleanup,
@@ -701,13 +755,16 @@ int bnr_submit(bnr_device *d, const bnr_pm4 *ib, bnr_bo *const *resources, size_
                              "governor lease changed during submission preparation");
     }
     rc = d->ops->submit(d->backend, handles[n], p->ib->gpu_va, (uint32_t)(padded / 4), handles,
-                        n + 1, &f->sequence);
-    free(handles);
+                        n + 1, d->reserved_list, &f->sequence);
+    if (!d->reserved_ib)
+        free(handles);
     if (rc) {
         bnr_error cleanup_error = {0};
         int cleanup = d->reserved_ib ? 0 : bnr_bo_free(p->ib, &cleanup_error);
         free(p->resources);
         free(p);
+        if (d->reserved_list && drop_list(d, e))
+            return BNR_INFRA;
         if (cleanup) {
             d->poisoned = true;
             return bnr_error_set(e, BNR_INFRA, rc,

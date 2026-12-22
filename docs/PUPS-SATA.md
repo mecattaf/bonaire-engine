@@ -25,4 +25,10 @@ The [CUH-1001A storage benchmark](https://github.com/kamdog6414/jupi/blob/e76750
 
 ## Implication for Pack of Pups
 
-A visible partition table establishes neither safe free space nor a supported Linux model directory. The working NFS boot has no demonstrated Linux filesystem on this drive for the model. Preserve all partitions. No formatting, raw-disk benchmarks, mounting, swap activation, firmware changes or additional boot tests were performed. Use the existing NAS for the [guarded storage comparison](PUPS-STORAGE.md).
+A visible partition table establishes neither safe free space nor a supported Linux model directory. The working NFS boot has no demonstrated Linux filesystem on this drive for the model. Preserve all partitions. No formatting, raw-disk benchmarks, mounting, swap activation, firmware changes or additional boot tests were performed. The [guarded storage comparison](PUPS-STORAGE.md) measured the network baseline only.
+
+## December 22 mounted storage check
+
+On the original console, findmnt on the resolved model files returned the same NFS mount as the root filesystem. The prepared expert bank measured 8,711,045,120 bytes and the Engram file 4,428,660,736 bytes. Linux saw the HGST 500 GB drive via Sony USB bridge 054c:084e with no mounted partition. Linux sysfs reported 976,773,168 sectors. The 15 contiguous partition extents ran from sector 2,048 through 976,773,119 inclusive. The 2,096 sectors outside those extents include disk metadata and cannot contain this model. These observations reveal nothing about free space inside a partition. No disk contents were accessed for the geometry check.
+
+Running independently would require both a local model source and an independent operating environment. An existing Linux-readable volume with verified free space could supply the model, while a network root would still depend on the server. Keep Ethernet connected for this boot.

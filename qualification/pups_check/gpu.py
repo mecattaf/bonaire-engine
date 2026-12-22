@@ -145,7 +145,7 @@ def setup(rows, positions):
         profile(rows[6:-2], rows[-2], positions)
 
 
-def probes(pos):
+def probes(pos, paired=False):
     # Unique packed launches. Position-independent kernels share a measurement.
     names = Counter({('prepare_qkv', 18): 10, ('index_score', 16*(pos+1)): 10,
                      ('attn_part', 16*(pos//64+1)): 10, ('attn_merge', 16): 1,
@@ -160,12 +160,26 @@ def probes(pos):
                       ('mlp_add', 8), ('gate_up', 8192), ('down', 16384), ('fwht', 4),
                       ('silu_fwht', 8), ('mix', 8), ('shared_mul', 2), ('router', 1),
                       ('ple_row', 16), ('ple_gate', 4), ('ple_add', 32)])
+        if paired:
+            # One kernel writes both halves. PLE takes one key and one value,
+            # shared gate/up replace 80 of the 100 width-2048, 512-row calls.
+            names['u8_mv', 512] -= 80
+            names['u8_mv', 1024] = 40
+            names['u8_mv', 8192] -= 1
+            names['u8_mv', 2048] -= 1
+            names['u8_mv', 10240] = 1
+            del names['bf16_mv', 32]
+            names['bf16_mv', 64] = 30
     return +names
 
 
 def profile(rows, summary, positions):
-    fields(summary, dict(positions=positions, measured_dispatches=len(rows), queue_ns=5000000),
-           nested='cost_sha256')
+    fixed = dict(positions=positions, measured_dispatches=len(rows), queue_ns=5000000)
+    paired = 'paired_projections' in summary
+    if paired:
+        fixed['paired_projections'] = 71
+    fields(summary, fixed, nested='cost_sha256')
+    pairs = Counter()
     require(re.fullmatch('[a-f0-9]{64}', summary['cost_sha256']), 'bad profile digest')
     seen = set()
     counts = [Counter() for _ in range(positions)]
@@ -179,16 +193,26 @@ def profile(rows, summary, positions):
         require(pos < positions and type(layer) is int and -1 <= layer <= 40 and
                 0 < row['groups'] <= 248320 and row['kernel'].startswith('loyal_'),
                 'bad probe geometry')
-        counts[pos][row['kernel'][6:], row['groups']] += 1
+        kind = (row['kernel'][6:], row['groups'])
+        counts[pos][kind] += 1
+        if paired and kind in (('u8_mv', 1024), ('u8_mv', 10240), ('bf16_mv', 64)):
+            pairs[kind, layer] += 1
         ns, ticks = row['max_wall_ns'], row['max_gpu_ticks']
         require(ns and ticks and row['bound_ns'] == 3 * max(ns, 10 * ticks) <= 495000000,
                 'bad probe bound')
     for pos, counts_at_pos in enumerate(counts):
-        require(counts_at_pos == probes(pos), 'missing or unexpected kernels at ' + str(pos))
+        require(counts_at_pos == probes(pos, paired), 'missing or unexpected kernels at ' + str(pos))
+    if paired:
+        wanted = Counter((('u8_mv', 1024), layer) for layer in range(40))
+        wanted.update((('bf16_mv', 64), layer) for layer in range(40) if layer % 4 != 3)
+        wanted[('u8_mv', 10240), 1] = 1
+        require(pairs == wanted, 'incorrect paired projection layers')
 
 
 SERVICE = ('bank_batches', 'singles', 'doubles', 'quarter_jobs',
            'read_worker_ns', 'verify_worker_ns', 'memo_hits')
+PHASES = ('plan_ns', 'input_ns', 'route_ns', 'finish_ns', 'sample_ns')
+DETAIL = (*PHASES, 'lease_ns', 'lease_reads')
 TRAFFIC = ('hits_gpu', 'hits_host', 'gpu_reads', 'gpu_writes')
 
 
@@ -201,7 +225,7 @@ def measurements(row):
     return names
 
 
-def predictions(rows, inputs, expected, before=None, retention=None, quarters=None):
+def predictions(rows, inputs, expected, before=None, retention=None, quarters=None, paired=False):
     # Storage and transfer counters live for the entire session. EOP readings,
     # wall time and submission counts are per position, including on replay.
     baseline = before or {}
@@ -220,18 +244,23 @@ def predictions(rows, inputs, expected, before=None, retention=None, quarters=No
                 'missing or unexpected transfer counters')
     if eop:
         counters.extend(('gpu_ticks', 'submissions'))
+    detail = 'plan_ns' in (rows[0] if before is None else before)
+    if detail:
+        require(eop and quarters is not None, 'incomplete phase timing')
+        counters.extend(DETAIL)
     comparisons = []
     next_id = None
     for pos, row in enumerate(rows):
         token = inputs[pos] if pos < len(inputs) else next_id
         head = pos >= len(inputs)-1
+        calls = (1416 if head else 1410) - (71 if paired else 0)
         fields(row, dict(position=pos, input=token, gpu_execution=True, console_qualified=False),
                ' '.join(counters),
                nested='top5 logits' if head else '')
         if retention is not None:
             require(row['hold_ns'] <= row['step_ns'], 'impossible governor wait')
         if eop:
-            require(41 <= row['submissions'] <= (1416 if head else 1410) and
+            require(41 <= row['submissions'] <= calls and
                     row['submissions'] <= row['gpu_ticks'] <= 50000000*row['submissions'] and
                     row['gpu_ticks']*10 <= row['step_ns']*1.03, 'impossible EOP accounting')
         ex, pg = row['expert_bytes'], row['page_bytes']
@@ -247,6 +276,12 @@ def predictions(rows, inputs, expected, before=None, retention=None, quarters=No
                     and delta['gpu_reads'] <= delta['hits_host'], 'invalid expert transfers')
         if 'bank_ns' in delta:
             require(delta['bank_ns'] <= row['step_ns'], 'invalid bank time')
+        if detail:
+            require(sum(row[k] for k in PHASES) <= row['step_ns']
+                    and row['route_ns'] >= delta['bank_ns']
+                    and row['lease_reads'] >= 2*row['submissions']
+                    and 0 < row['lease_ns'] <= row['step_ns']
+                    and bool(row['sample_ns']) == head, 'impossible phase timing')
         if quarters is not None:
             one, two = delta['singles'], delta['doubles']
             rest = delta['bank_batches'] - one - two
@@ -256,7 +291,7 @@ def predictions(rows, inputs, expected, before=None, retention=None, quarters=No
                     delta['quarter_jobs'] == (4*(one + 2*two) if quarters else 0),
                     'invalid reader work')
             require(delta['read_worker_ns'] + delta['verify_worker_ns'] <= 4*delta['bank_ns']
-                    and delta['memo_hits'] <= 2*(1416 if head else 1410),
+                    and delta['memo_hits'] <= 2*calls,
                     'impossible worker time or dispatch hits')
         previous = row
         expert, pages = ex, pg
@@ -281,6 +316,8 @@ def predictions(rows, inputs, expected, before=None, retention=None, quarters=No
     if retention is not None:
         timing = dict(prompt_hold_ns=sum(r['hold_ns'] for r in rows[:len(inputs)]),
                       feedback_hold_ns=sum(r['hold_ns'] for r in feedback))
+    if detail:
+        timing['feedback_phases'] = {k: sum(r[k] for r in feedback) for k in DETAIL}
     totals = {key: rows[-1][key]-baseline.get(key, 0) for key in ('expert_bytes', 'page_bytes', *extra)}
     tail = {key: rows[-1][key]-rows[len(inputs)-1][key] for key in totals}
     return dict(predictions=comparisons, output_ids=[r['top5'][0] for r in rows[len(inputs)-1:]],
@@ -316,7 +353,10 @@ def review(folder, prompt, outputs, repeat=False):
     require(len(cold) == positions, 'incomplete first sequence')
     retention = rows[6].get('retention')
     quarters = rows[6].get('quarters')
-    answer = predictions(cold, inputs, expected, retention=retention, quarters=quarters)
+    paired = 'paired_projections' in rows[start-2]
+    answer = predictions(cold, inputs, expected, retention=retention, quarters=quarters, paired=paired)
+    if paired:
+        answer.update(paired_projections=71)
     if quarters is not None:
         answer.update(quarters=quarters)
     if retention is not None:
@@ -330,7 +370,7 @@ def review(folder, prompt, outputs, repeat=False):
         require(len(replay) == positions+1, 'wrong warm sequence length')
         fields(replay[0], dict(stage='warm'), 'reset_ns')
         require(replay[0]['reset_ns'] > 0, 'invalid reset duration')
-        warm = predictions(replay[1:], inputs, expected, cold[-1], retention, quarters)
+        warm = predictions(replay[1:], inputs, expected, cold[-1], retention, quarters, paired)
         pairs = list(zip(cold[len(inputs)-1:], replay[len(inputs):]))
         same = all(a['top5'] == b['top5'] for a, b in pairs)
         matched = matched and same

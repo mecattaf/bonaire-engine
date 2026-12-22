@@ -124,3 +124,40 @@ python3 -IB engines/loyal/storage/quarter_pins.py "$PREPARED/bank" "$TABLE"
 ```
 
 For separate attended trials after fresh admission, use the same v9 binary with `trial ... coding.u32 8 2048 64` and then with the table path as the final argument. Keep taskset, telemetry, network measurement and output review identical. Compare cold runs with the same cache policy. Do not select a winner from a zero-miss repeat. Preserve the controls and stop conditions above. The status checker requires the correct number of quarter jobs and verifies per-step time bounds. The two worker time counters sum concurrent operations, so they can exceed elapsed time. Keep end-to-end throughput inclusive of holds.
+
+## Sequential PS4 reader comparison
+
+The [December 22 receipts](../qualification/evidence/2026-12-22/loyal/ps4-reader.json) come from one original CUH-1003A on a single Linux boot with 17 active compute units. The same 54 input tokens produced one prediction during the prompt and seven feedback steps. Every rate below counts those seven steps only. The firmware fan target stayed at 80 °C. These are short attended measurements with an unresolved idle interrupt load.
+
+The v9 trials changed only the reader option for the first pass. Whole records ran first. The second trial also repeated the request with fresh sequence state. Both began with empty application caches and used 2,048 host slots, 1,950 persistent GPU slots and eight temporary GPU slots. The filesystem cache was uncontrolled.
+
+| v9 mode | Setup or reset | Prompt with first output | Seven more | Tokens/s | Expert bank | NFS data read during feedback |
+|---|---:|---:|---:|---:|---:|---:|
+| Whole | 32.95 s | 61.64 s | 3.751 s | 1.87 | 2.551 s | 69.37 MB |
+| Split | 35.80 s | 46.94 s | 2.467 s | 2.84 | 1.245 s | 69.55 MB |
+| Split repeat | 0.090 s | 7.39 s | 1.053 s | 6.65 | 0 s | 68 bytes |
+
+The two first passes fetched 104 previously unseen experts across 87 batches. The reader used 404 quarter jobs for 71 singleton and 15 doubleton batches. The one triple stayed whole. Dividing the sum of worker read and verification times by bank wall time gives 1.20 active workers on average for whole records and 3.43 for split. This suggests parallel work explains much of the gain. No holds were recorded during feedback. Both runs matched all 320 first-position router IDs in order and the full ordered top five on eight outputs. Each repeat recomputed the entire model.
+
+The NAS received output via a line-buffered SSH stream. A local observer on the PS4 read the fifth byte counter from the root NFS entry in /proc/self/mountstats on every output line. Differences between observations following positions 53 and 60 measure mount-wide server read payload, including background activity. They omit protocol overhead. Those byte counts differ from the 88,471,552 logical bytes of expert records plus 327,680 bytes of Engram pages requested by the program in each first pass.
+
+The native coding trace contains 2,919 unique experts during the prompt. Seven feedback steps used 1,029 distinct experts and 104 had never occurred in that prompt. A demand cache of any size starts with those first touches. [Cross-request replay](PUPS-PLACEMENT.md) found that preserving entries between two different requested jobs helped prompt reads. Preloading a full cache at cold startup increased total reads in all four comparisons.
+
+## V11 • paired projections, direct staging and local governor files
+
+**The first request slowed to 2.52 tokens/s. The exact repeat rose to 9.68 tokens/s.** The [same receipt](../qualification/evidence/2026-12-22/loyal/ps4-reader.json) records the first prediction as paired_one and the pair as paired. All 320 ordered routes at position zero and the ordered top five for every output matched. Maximum absolute error on reported logits was 0.000121 rounded up. First and repeated top-five logits matched at print precision. This is a joint comparison with uncontrolled filesystem cache state. Individual causal gains cannot be assigned to these changes.
+
+* Following the [Garlic comparison](PUPS-GARLIC-KERNELS.md), combine 71 pairs of adjacent matrices into longer grids using the existing kernels. One headed position now has 1,345 dispatches. Calibration still measures each new packed signature. Retain all 41 waits in this short sequence.
+* Reuse the ordered resource list on the [reserved buffer path](../device/README.md), retain both lease checks per submission and keep the independent governor. On the NFS-root test machine, use a fresh private directory in the existing local tmpfs under /run, outside /run/user, for the live lease and telemetry. Both wrapped processes must see the same directory. Check its filesystem on the device. Archive telemetry on the NAS when finished. Do not copy a lease or restart a governor to get around a hold.
+* Authenticate directly in private staging or unused host slots. Write complete aligned cache lines to the GPU mappings on Jaguar. Preserve order and every scale. Keep five scores locally while checking each vocabulary logit for finiteness. Lower IDs still win ties.
+
+| V11 split | Setup or reset | Prompt with first output | Seven more | Tokens/s | Server read payload during feedback |
+|---|---:|---:|---:|---:|---:|
+| First | 28.14 s | 59.28 s | 2.781 s | 2.52 | 57.11 MB |
+| Repeat | 0.095 s | 4.95 s | 0.723 s | 9.68 | 0 bytes |
+
+Seven steps took 397.33 ms each on average first and 103.35 ms on repeat. Bank time increased from 1.245 seconds in v9 split to 1.977 in v11 split despite lower payload. Summed worker read time rose from 2.274 to 4.565 seconds. There were no feedback holds. The full input stage, including file embedding, Engram gathering, RoPE and publication, averaged 9.47 ms first and 0.060 ms on repeat. Eliminating that entire measured input stage with all else fixed gives 2.58 tokens/s on the first pass. The GPU still computes the gated Engram contribution.
+
+The repeated seven steps spent 50.06 ms total in host routing, 36.86 ms in preflight, 8.10 ms selecting outputs and 585.47 ms in boundary submission and retirement. That last number includes roughly 509.41 ms in GPU intervals and 17.54 ms in 574 reads of the local lease. Do not add these nested numbers together. The 1,950 permanent GPU entries served 2,015 of 2,240 requests, and all 225 remaining selections required local host copies. There was no reuse of prior text, KV or recurrent state. This favorable case says little about an unfamiliar continuation.
+
+The program still operates from an NFS root. A repeat with zero new server read payload during feedback does not demonstrate autonomous operation. The console verified its GPU work locally. The Linux filesystem, expert bank and Engram files were hosted on the NAS. See [the disk map](PUPS-SATA.md).

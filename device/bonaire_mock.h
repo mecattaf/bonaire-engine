@@ -5,6 +5,7 @@
 typedef struct bnr_mock_stats {
     unsigned live_bos,live_cpu_maps,live_vas,live_gpu_maps,submissions;
     unsigned operations;
+    unsigned list_creates, list_destroys;
 } bnr_mock_stats;
 int bnr_mock_open(const bnr_caps *caps,const bnr_gate *gate,bnr_device **out,bnr_error *error);
 /* Fail exactly the Nth subsequent backend operation (zero disables). */

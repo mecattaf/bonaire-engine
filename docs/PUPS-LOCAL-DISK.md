@@ -1,6 +1,6 @@
 # Can the original 500 GB drive hold a Linux model cache?
 
-**Yes in principle. Keep the next CUH-1003A run on the NAS.** Another
+**The target is a fully local CUH-1003A run.** Another
 early Aeolia PS4 has hosted a Linux filesystem image on its factory-size
 drive. On our unit we have **zero verified bytes available to Linux for a
 persistent local cache**. The amount of free space in Sony's filesystem

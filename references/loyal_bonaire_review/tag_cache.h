@@ -151,7 +151,7 @@ static void stage_rows(unsigned layer, unsigned rows, const uint32_t *ids,
             cache->transient[i] = scratch[rank[row[i]] - 1];
         }
         CHECK(!count || !cache->many(cache->ctx, missing, count, verified), "tile miss");
-        stream(cache, layer, row, verified, out[j].gate_up, out[j].down);
+        stream(cache, layer, row, verified, 0, out[j].gate_up, out[j].down);
     }
     memcpy(cache->transient, scratch, sizeof(cache->transient));
     reserved = 0;

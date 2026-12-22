@@ -59,6 +59,7 @@ static void run(unsigned depth, enum scenario scenario) {
 
     CHECK(!loyal_storage_enable_fused(s));
     CHECK(!loyal_storage_enable_fused(s));
+    CHECK(!s->scratch);
     gate.calls = 0;
     gate.stop_at = scenario == STOP_FIRST ? 1 : scenario == STOP_LAST ? 2 * (8 / depth) : 0;
     const uint32_t ids[] = {4, 2, 0, 5, 6, 3, 1, 7};
@@ -72,6 +73,12 @@ static void run(unsigned depth, enum scenario scenario) {
         CHECK(s->stats.fused_ns && !s->stats.fetch_ns && !s->stats.verify_copy_ns);
         for (size_t i = 0; i < 8 * sizeof(page); ++i)
             CHECK(dst[i + 1] == ids[i / sizeof(page)] + 1);
+        /* Explicit reads still see and reject a changed backing file. */
+        CHECK(pwrite(s->fd, "x", 1, 0) == 1);
+        CHECK(loyal_storage_read_many(s, ids, 8, dst + 1) && s->failed && errno == EIO);
+        CHECK(dst[0] == 0xa5 && dst[sizeof(dst) - 1] == 0xa5);
+        for (size_t i = 1; i < sizeof(dst) - 1; ++i)
+            CHECK(!dst[i]);
     } else {
         CHECK(rc && errno == (gate.stop_at ? ECANCELED : EIO));
         CHECK(s->stats.reads == (scenario == STOP_FIRST ? 0 : 8 - depth));
@@ -85,10 +92,50 @@ static void run(unsigned depth, enum scenario scenario) {
     CHECK(!loyal_storage_close_checked(s));
 }
 
-int main(void) {
+/* Optional: test_fused BANK_DIR QUARTERS_SHA256. Authenticate real records,
+ * then substitute an anonymous private copy for fault injection. Only the
+ * application data fd changes, never the trusted tables or original files. */
+static void bank_failure(const char *bank, const char *quarters, int truncate_last) {
+    struct loyal_storage *s = loyal_storage_open(bank, LOYAL_IO_POSIX, LOYAL_IO_RANDOM, 4);
+    CHECK(s && !loyal_storage_enable_fused(s));
+    if (quarters) CHECK(!loyal_storage_enable_quarters(s, quarters));
+    /* A full first group and a failing final group of whole or split jobs. */
+    const uint32_t ids[] = {0, 1, 2, 3, 4, 5, 6, 7};
+    size_t n = quarters ? 6 : 8, bytes = n * LOYAL_SLOT_BYTES;
+    unsigned char *dst = malloc(bytes + 2);
+    CHECK(dst);
+    dst[0] = dst[bytes + 1] = 0xa5;
+    CHECK(!loyal_storage_read_many(s, ids, n, dst + 1));
+    CHECK(s->stats.batches == 2 && s->stats.quarter_jobs == (quarters ? 8u : 0u));
+    FILE *copy = tmpfile();
+    CHECK(copy);
+    if (!truncate_last) dst[bytes] ^= 1;
+    size_t len = bytes - truncate_last;
+    CHECK(write(fileno(copy), dst + 1, len) == (ssize_t)len);
+    CHECK(!close(s->fd));
+    s->fd = dup(fileno(copy));
+    CHECK(s->fd >= 0 && !fclose(copy));
+    memset(dst + 1, 0x7f, bytes);
+    CHECK(loyal_storage_read_many(s, ids, n, dst + 1) && errno == EIO && s->failed);
+    CHECK(s->stats.batches == 3 && dst[0] == 0xa5 && dst[bytes + 1] == 0xa5);
+    for (size_t j = 1; j <= bytes; ++j) CHECK(!dst[j]);
+    CHECK(loyal_storage_read(s, 0, dst + 1));
+    CHECK(!loyal_storage_close_checked(s));
+    free(dst);
+}
+
+int main(int argc, char **argv) {
+    CHECK(argc == 1 || argc == 3);
     for (unsigned depth = 1; depth <= 4; depth *= 2)
         for (int scenario = OK; scenario <= STOP_LAST; ++scenario)
             run(depth, scenario);
+    if (argc == 3) {
+        for (int truncate_last = 0; truncate_last <= 1; ++truncate_last) {
+            bank_failure(argv[1], NULL, truncate_last);
+            bank_failure(argv[1], argv[2], truncate_last);
+        }
+        puts("real bank and quarter rereads rejected corruption and short final records");
+    }
     puts("fused POSIX ordering, digest, short read, admission and poisoning passed");
     return 0;
 }

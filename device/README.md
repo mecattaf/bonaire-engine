@@ -14,6 +14,10 @@ Submissions accept at most 10 tokens and 500000000 ns of estimated GPU work. Onl
 
 The real backend accepts only Liverpool PCI IDs 0x9920, 0x9922 and 0x9923, GFX7, advertised GFX ring 0 and a plausible nonzero CU count. Gladius/Neo and Strix are explicitly unsupported. No hand-built PM4 has been submitted to Strix.
 
+The serial `bnr_device_reserve_ib` path also retains one AMDGPU resource list. Only an exact match of the ordered live handles, including the reserved IB, can reuse it. Every submission still validates PM4 and both lease checks, uploads the current IB and retains all resources through fence release. Replacement and retirement of a member destroy the list first. A failed destruction blocks new work and leaves the list available for teardown retry, consistent with [libdrm 2.4.125](https://dri.freedesktop.org/libdrm/libdrm-2.4.125.tar.xz) in `amdgpu/amdgpu_bo.c`. One-shot IB callers keep their original submission path.
+
+[Native Garlic 1.23](https://github.com/leonardo-alegria/garlic-llm/blob/6b7dee70698a2dd21d0e9509316a23bff6e1557c/chat/engine.c#L1294-L1343) submits a command buffer through GNM and waits on an end-of-pipe label. Linux uses explicit BO lists, DRM fences and reset checks. For 41 submissions with unchanged handles, reuse removes 40 list creations and 40 destructions over that interval including teardown. All 41 GPU submissions and waits remain. The saved wall time requires measurement on the console.
+
 `bonaire_mock.h` provides a CPU driver double with distinct GPU VAs, operation fault injection, completion/reset injection and an immutable copy of the last accepted padded IB. It executes no shaders and never qualifies console numerics. The mock tests check complete golden packet arrays, rejected CPU/unlisted addresses, bad resource ABI, allocation rollback, destruction retries, ledger/lease refusal, fence lifetimes, repeated submissions and retained reset evidence.
 
 ## Validation

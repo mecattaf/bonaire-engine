@@ -23,7 +23,7 @@ class GPUReceipt(unittest.TestCase):
         (self.folder/'status').write_text('0\n')
         self.fixture()
 
-    def fixture(self, prompt=1, outputs=1):
+    def fixture(self, prompt=1, outputs=1, paired=False):
         self.prompt, self.outputs = prompt, outputs
         positions = prompt + outputs - 1
         tokens, self.routes, expected = gpu.reference(prompt)
@@ -49,7 +49,7 @@ class GPUReceipt(unittest.TestCase):
             self.rows.append(dict(stage='cache', active_host_slots=2048, available_bytes=3000*MIB))
         measured = 0
         for pos in range(positions):
-            for name, groups in gpu.probes(pos).elements():
+            for name, groups in gpu.probes(pos, paired).elements():
                 measured += 1
                 self.rows.append(dict(position=pos, kernel='loyal_'+name, layer=0, groups=groups,
                                       key=f'{measured:064x}', samples=2, max_wall_ns=1000,
@@ -57,6 +57,15 @@ class GPUReceipt(unittest.TestCase):
         self.rows.extend([dict(positions=positions, measured_dispatches=measured,
                                cost_sha256='a'*64, queue_ns=5000000),
                           dict(stage='ready', elapsed_ns=200)])
+        if paired:
+            self.rows[-2]['paired_projections'] = 71
+            locations = {('loyal_u8_mv', 1024): iter(range(40)),
+                         ('loyal_u8_mv', 10240): iter([1]),
+                         ('loyal_bf16_mv', 64): iter(i for i in range(40) if i % 4 != 3)}
+            for record in self.rows:
+                key = record.get('kernel'), record.get('groups')
+                if key in locations:
+                    record['layer'] = next(locations[key])
         for pos in range(positions):
             row = dict(position=pos, input=tokens[pos], step_ns=2000000000, expert_bytes=272220160,
                        page_bytes=65536, gpu_execution=True, console_qualified=False)
@@ -85,6 +94,30 @@ class GPUReceipt(unittest.TestCase):
         self.assertAlmostEqual(result['max_abs_error'], 0.001)
         self.assertIsNone(result['feedback_tokens_per_second'])
         self.assertFalse(result['console_qualified'])
+
+    def test_paired_projections(self):
+        self.fixture(paired=True)
+        self.assertEqual(self.review()['measured_dispatches'], 825)
+        self.fixture(54, 8, paired=True)
+        result = self.review()
+        self.assertEqual(result['paired_projections'], 71)
+        self.assertEqual(result['measured_dispatches'], 2753)
+        summary = self.rows[-63]
+        summary.pop('paired_projections')
+        with self.assertRaises(ValueError):
+            self.review()
+        summary['paired_projections'] = 71
+        ple = next(r for r in self.rows if r.get('groups') == 10240)
+        ab = next(r for r in self.rows if r.get('groups') == 64 and r.get('kernel') == 'loyal_bf16_mv')
+        for row, key, wrong in [(summary, 'paired_projections', 70), (ple, 'groups', 8192),
+                                (ple, 'layer', 2), (ab, 'layer', 3),
+                                (self.rows[-1], 'submissions', 1346),
+                                (self.rows[-61], 'submissions', 1340)]:
+            old = row[key]
+            row[key] = wrong
+            with self.assertRaises(ValueError):
+                self.review()
+            row[key] = old
 
     def test_coding(self):
         self.fixture(54, 8)
@@ -158,6 +191,24 @@ class GPUReceipt(unittest.TestCase):
         for row in self.rows[-61:]:
             row['quarter_jobs'] = 0
         self.assertFalse(self.review()['quarters'])
+
+    def test_owner_timings(self):
+        self.fixture(54, 8)
+        self.rows[6].update(quarters=False, retention=64)
+        for i, row in enumerate(self.rows[-61:]):
+            row.update(hits_gpu=320*i, hits_host=0, gpu_reads=0, gpu_writes=320,
+                       bank_ns=9000, hold_ns=0, bank_batches=80, singles=0, doubles=0,
+                       quarter_jobs=0, read_worker_ns=100, verify_worker_ns=220, memo_hits=2450*i,
+                       plan_ns=111, input_ns=124, route_ns=9100, finish_ns=81000000,
+                       sample_ns=1520 if i >= 53 else 0, lease_ns=600000, lease_reads=82)
+        self.assertEqual(self.review()['feedback_phases']['lease_reads'], 574)
+        for i, name, wrong in [(-1, 'lease_reads', 81), (-61, 'route_ns', 8888),
+                               (-1, 'sample_ns', 0), (-1, 'finish_ns', 2000000000)]:
+            old = self.rows[i][name]
+            self.rows[i][name] = wrong
+            with self.assertRaises(ValueError):
+                self.review()
+            self.rows[i][name] = old
 
     def test_route_changes(self):
         self.routes[2].reverse()

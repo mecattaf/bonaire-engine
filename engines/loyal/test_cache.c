@@ -64,7 +64,57 @@ static void check_route(struct loyal_cache *c, const unsigned char *gpu, uint32_
     }
 }
 
+/* The streaming store path needs line-aligned destinations. Also exercise
+ * the generic fallback with unaligned mappings and unaligned CPU sources. */
+static void check_staging(unsigned misalign) {
+    size_t bytes = 8 * LOYAL_SLOT_BYTES;
+    unsigned char *raw = malloc(2 * bytes + 66), *host = malloc(bytes + 1);
+    unsigned char *expected = malloc(LOYAL_SLOT_BYTES);
+    CHECK(raw && host && expected);
+    unsigned char *gpu = raw + (64 - (uintptr_t)raw % 64) + misalign;
+    gpu[-1] = gpu[2 * bytes] = 0xa5;
+    struct loyal_mapping part = {gpu, 16};
+    struct source s = {.fail_id = 7};
+    struct loyal_cache *c = loyal_cache_create_spans(&part, 1, host + 1, bytes,
+                                                      read_slot, read_many, &s);
+    CHECK(c && !loyal_cache_age64(c));
+    uint32_t ids[8] = {0, 1, 2, 3, 4, 5, 6, 7};
+    uint32_t gate[8][4], down[8][4];
+    CHECK(loyal_cache_route(c, 0, ids, gate, down));
+    CHECK(!loyal_cache_transfers(c)->routes && gate[0][0] == UINT32_MAX);
+    s.fail_id = UINT32_MAX;
+    /* Warm host, promote to GPU, then fail a singleton in a vacant host
+     * slot. Its retry and subsequent hit must use the newly verified data. */
+    for (unsigned step = 0; step < 6; ++step) {
+        if (step == 2) {
+            s.fail_id = ids[3] = 8;
+            CHECK(loyal_cache_route(c, 0, ids, gate, down));
+            CHECK(loyal_cache_transfers(c)->routes == 2 && down[3][0] == UINT32_MAX);
+            s.fail_id = UINT32_MAX;
+        }
+        if (step == 4) {
+            ids[1] = 9;
+            ids[2] = 10;
+        }
+        CHECK(!loyal_cache_route(c, 0, ids, gate, down));
+        for (unsigned i = 0; i < 8; ++i) {
+            CHECK(gate[i][0] <= 2 * bytes - LOYAL_SLOT_BYTES);
+            memset(expected, ids[i], LOYAL_SLOT_BYTES);
+            memcpy(expected, &ids[i], sizeof(ids[i]));
+            CHECK(!memcmp(gpu + gate[i][0], expected, LOYAL_SLOT_BYTES));
+        }
+    }
+    CHECK(gpu[-1] == 0xa5 && gpu[2 * bytes] == 0xa5);
+    CHECK(s.runs == 5 && s.reads == 20 && loyal_cache_transfers(c)->file == 11);
+    loyal_cache_destroy(c);
+    free(expected);
+    free(host);
+    free(raw);
+}
+
 int main(void) {
+    check_staging(0);
+    check_staging(1);
     const size_t bytes = 8 * LOYAL_SLOT_BYTES;
     unsigned char *gpu = malloc(bytes), *host = malloc(bytes);
     struct source s = {0, UINT32_MAX, 0};

@@ -19,7 +19,7 @@ class TraceTest(unittest.TestCase):
                     lab.rows(path)
 
     def test_receipt_pins_and_counts(self):
-        receipt = json.loads((lab.DATA / 'bonaire_review/replay.json').read_text())
+        receipt = json.loads((lab.RECEIPTS / 'replay.json').read_text())
         self.assertEqual(receipt['source_and_input_sha256'], lab.provenance())
         self.assertFalse(receipt['console_qualified'])
         sweep = receipt['age_tile_four_roles_sweep']
@@ -35,8 +35,23 @@ class TraceTest(unittest.TestCase):
             self.assertEqual(total['decode']['positions'], 192)
             self.assertEqual(total['decode']['stream_floor'], 192 * 41)
         self.assertEqual([sweep[7][k] for k in lab.COUNTERS], [27314, 17417, 71830])
-        self.assertEqual(sweep[7]['prompt_stream_floor'], 15068)
+        self.assertEqual(sweep[7]['prompt_stream_floor'], 15067)
         self.assertEqual(sweep[6]['prompt_stream_floor'], 13890)
+
+    def test_paired_projection_equivalence(self):
+        old = json.loads((lab.DATA / 'bonaire_review/replay.json').read_text())
+        paired = json.loads((lab.RECEIPTS / 'replay.json').read_text())
+        self.assertEqual(paired['trials'].keys(), old['trials'].keys())
+        for name, trial in paired['trials'].items():
+            before = old['trials'][name]['jobs']
+            self.assertEqual(trial['jobs'].keys(), before.keys())
+            for job, result in trial['jobs'].items():
+                for phase in ('prompt', 'decode'):
+                    expected = before[job][phase].copy()
+                    actual = result[phase].copy()
+                    expected['calls'] -= 71 * expected['positions']
+                    self.assertLessEqual(actual.pop('stream_floor'), expected.pop('stream_floor'))
+                    self.assertEqual(actual, expected, (name, job, phase))
 
 
 @unittest.skipUnless(shutil.which(os.environ.get('BONAIRE_LOYAL_CLANG',
@@ -51,8 +66,8 @@ class GraphTest(unittest.TestCase):
         lab.build(cls.exe)
 
     def test_zero_through_last_and_sparse_seam(self):
-        for start, n, route, select, floor in [(0, 1, 40, 0, 41), (2048, 8, 80, 10, 214),
-                                          (16352, 32, 40, 10, 764)]:
+        for start, n, route, select, floor in [(0, 1, 40, 0, 41), (2048, 8, 80, 10, 212),
+                                          (16352, 32, 40, 10, 725)]:
             x = lab.run(self.exe, lab.control_rows(n), n, width=32, first=start,
                         mode='age-tile')
             self.assertEqual(x['gpu_slots'], 1954)
@@ -73,7 +88,7 @@ class GraphTest(unittest.TestCase):
 
     def test_native_builds_and_trace_match(self):
         actual = native.verify()
-        self.assertEqual(actual, json.loads((lab.DATA / 'bonaire_review/native.json').read_text()))
+        self.assertEqual(actual, json.loads((lab.RECEIPTS / 'native.json').read_text()))
         self.assertEqual(sum(map(len, actual['matched'].values())), 42)
         self.assertEqual(actual['checked_slots'], 2253440)
         self.assertTrue(actual['host_identity_test'])

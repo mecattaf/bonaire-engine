@@ -10,6 +10,17 @@ static void *release_hold(void *arg) {
     return NULL;
 }
 int main(void) {
+    float logits[] = {-4, -2, -7, -2, -1, -3, -2, -1, -2};
+    const uint32_t expected[] = {4, 7, 1, 3, 6};
+    uint32_t best[5];
+    if (top_five(logits, 9, best) || memcmp(best, expected, sizeof(expected)))
+        return 13;
+    logits[8] = -INFINITY;
+    if (!top_five(logits, 9, best))
+        return 14;
+    logits[8] = NAN;
+    if (!top_five(logits, 9, best))
+        return 15;
     bnr_lease l = {.level = 1, .prefill_chunk_limit = 16};
     if (allowed(&l, true) || !allowed(&l, false))
         return 1;

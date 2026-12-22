@@ -310,7 +310,15 @@ static int execute(void) {
     bnr_error e = {0};
     return loyal_execute_one(&f.run, f.pos, 42, f.head, &e);
 }
+static uint64_t tick(void) {
+    static uint64_t clock;
+    return ++clock;
+}
 int main(void) {
+    setup(0, true, OK);
+    struct loyal_timing t = {0};
+    f.run.timing = &t;
+    CHECK(execute() == BNR_UNSUPPORTED && !f.writes);
     setup(0, true, OK);
     f.run.qualify = NULL;
     CHECK(execute() == BNR_UNSUPPORTED);
@@ -374,7 +382,10 @@ int main(void) {
     for (size_t i = 0; i < COUNT(positions); ++i)
         for (unsigned head = 0; head <= 1; head++) {
             setup(positions[i], head, OK);
+            t.clock_ns = tick;
+            f.run.timing = &t;
             CHECK(!execute());
+            CHECK(t.plan == 1 && t.input == 1 && t.route == f.retired && t.finish == f.retired);
             CHECK(f.session.committed == f.pos + 1 && !f.session.poisoned && !f.session.in_flight);
             CHECK(f.host.routes == 40 && f.host.finishes == 1);
             CHECK(f.host.selects == (f.pos >= LOYAL_INDEX_MAX_IDS ? 10u : 0u));

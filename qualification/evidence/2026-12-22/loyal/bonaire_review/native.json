@@ -1,0 +1,100 @@
+{
+  "scope": "CPU-only native cache. Full synthetic slots in unit test, tags in trace replay.",
+  "console_qualified": false,
+  "default_cache_test": true,
+  "enabled_cache_test": true,
+  "full_payload_test": true,
+  "host_identity_test": true,
+  "all_distinct_slots": 10240,
+  "counters": [
+    "file",
+    "uswc_read",
+    "uswc_write",
+    "batch_callbacks",
+    "checked_slots"
+  ],
+  "matched": {
+    "age-tile/7": [
+      "roles/design",
+      "roles/implement",
+      "roles/test",
+      "roles/review",
+      "coding",
+      "review"
+    ],
+    "age-tile/8": [
+      "roles/design",
+      "roles/implement",
+      "roles/test",
+      "roles/review",
+      "coding",
+      "review"
+    ],
+    "age-tile/15": [
+      "roles/design",
+      "roles/implement",
+      "roles/test",
+      "roles/review",
+      "coding",
+      "review"
+    ],
+    "age-tile/16": [
+      "roles/design",
+      "roles/implement",
+      "roles/test",
+      "roles/review",
+      "coding",
+      "review"
+    ],
+    "age-tile/31": [
+      "roles/design",
+      "roles/implement",
+      "roles/test",
+      "roles/review",
+      "coding",
+      "review"
+    ],
+    "age-tile/32": [
+      "roles/design",
+      "roles/implement",
+      "roles/test",
+      "roles/review",
+      "coding",
+      "review"
+    ],
+    "age-ramp/32": [
+      "roles/design",
+      "roles/implement",
+      "roles/test",
+      "roles/review",
+      "coding",
+      "review"
+    ]
+  },
+  "cpu_executor": [
+    "positions 0 and 1, 60 KV references, 1280 expert references",
+    "positions 2050 and 2051, 81980 KV references, 1280 expert references",
+    "positions 16382 and 16383, 81980 KV references, 1280 expert references",
+    "CPU executor, KV and ticket checks passed"
+  ],
+  "checked_slots": 2253440,
+  "source_and_replay_sha256": {
+    "engines/loyal/cache.c": "2d94e63a586bbdf8fddd1324f3c48821ad27f2bb348ba9d4e0a999fa8f1cbef6",
+    "engines/loyal/cache.h": "0cc0b86e7ef43890e6bdb5edd86cb9b4d6312f5a9e0d15ef6cc3f8954ee74d42",
+    "engines/loyal/readers.c": "6bccab302e829454eaaa78ba65a87626539c15ed5bae65af1291f0dcb688d0ea",
+    "engines/loyal/test_cache.c": "5df6f55e165a24a71da393823c901c1d27d8bdff600af2c470bff208731bf636",
+    "engines/loyal/bonaire/age_tile.h": "69c41a5c0007c876e87377d9698fa581f99310748e1940d91e6e3f06540788c6",
+    "engines/loyal/bonaire/age_tile.inc": "718b24f39334586b2bb8bbc0215959e27c77fc755b9badd5550c9c5e8c1a808c",
+    "engines/loyal/bonaire/test_age_boundary.c": "eaea6ea4e9fa07220ad78840323121c9850f0620f8661f1867447b3d83cbd4be",
+    "engines/loyal/bonaire/test_executor.c": "49cfb627bb11ad9c02c42050621fde4912fd6ba02071ee74445a2250a1fcac0e",
+    "engines/loyal/bonaire/test_host_identity.c": "144f681c618f55705e6717bff929b1c2dd17f100222f70e9556ed3b65c21c8d0",
+    "engines/loyal/bonaire/executor.h": "30ad6062c155e7e2b7f5335f2429212a61a7bd7eada1a1fa556316c92b284317",
+    "engines/loyal/bonaire/arena.h": "d8e0251c020cdf742d351eb7d19c4ea74ae8ceba4f0a31c0d0484284855d6674",
+    "engines/loyal/bonaire/host.h": "941e3c72b587270d4aa1cf15c71f38ecdaabfe97bb8b8e2f3d2f5a16795311be",
+    "engines/common/stream.h": "90f05b2fa8c9601a68aae133d5a700811b62c1b908c9fdc4bcffca52a6eea59f",
+    "engines/loyal/bonaire/test_age_tile.c": "a9b5cbae41e4b3048414e8854276a1dbab5449536bcf2012e03aed9ee00a018d",
+    "references/loyal_bonaire_review/native.c": "49f0b7c02a7197a53d2a46e6fb5239a848f1ea4b6e41d31d8053ebcc85db184e",
+    "references/loyal_bonaire_review/native.py": "0917356674236af79fe7cfb629091355d012f25ac1da11813e79c073f313f590",
+    "qualification/evidence/2026-12-22/loyal/bonaire_review/replay.json": "4f1695832911a04452d5128fefa6c39a64e659e503016b3e45d1bd8c6c3d653e"
+  }
+}

@@ -20,6 +20,8 @@ struct mock {
     size_t last_dw;
     struct mock_bo *bos;
     struct mock_va *vas;
+    void **list;
+    size_t list_count;
 };
 struct mock_bo {
     struct mock *owner;
@@ -135,6 +137,9 @@ static int map_va(void *opaque, uint64_t bytes, uint64_t address) {
 }
 static int unmap_va(void *opaque, uint64_t bytes, uint64_t address) {
     struct mock_bo *b = opaque;
+    for (size_t i = 0; i < b->owner->list_count; i++)
+        if (b->owner->list[i] == b)
+            return -EBUSY;
     int rc = operation(b->owner);
     if (rc)
         return rc;
@@ -180,13 +185,45 @@ static int free_bo(void *opaque) {
     free(b);
     return 0;
 }
+static int list_create(void *opaque, void *const *handles, size_t count, void **out) {
+    struct mock *m = opaque;
+    int rc = operation(m);
+    if (rc)
+        return rc;
+    if (m->list || !count)
+        return -EINVAL;
+    m->list = calloc(count, sizeof(*handles));
+    if (!m->list)
+        return -ENOMEM;
+    memcpy(m->list, handles, count * sizeof(*handles));
+    m->list_count = count;
+    m->stats.list_creates++;
+    *out = m;
+    return 0;
+}
+static int list_destroy(void *opaque) {
+    struct mock *m = opaque;
+    int rc = operation(m);
+    if (rc)
+        return rc;
+    if (!m->list)
+        return -EINVAL;
+    free(m->list);
+    m->list = NULL;
+    m->list_count = 0;
+    m->stats.list_destroys++;
+    return 0;
+}
 static int submit(void *opaque, void *ib, uint64_t address, uint32_t dw, void *const *handles,
-                  size_t count, uint64_t *sequence) {
+                  size_t count, void *reserved, uint64_t *sequence) {
     (void)address;
     struct mock *m = opaque;
     int rc = operation(m);
     if (rc)
         return rc;
+    if (reserved && (reserved != m || count != m->list_count ||
+                     memcmp(m->list, handles, count * sizeof(*handles))))
+        return -EINVAL;
     for (size_t i = 0; i < count; i++) {
         struct mock_bo *b = handles[i];
         if (b->owner != m || !b->gpu_mapped)
@@ -238,6 +275,8 @@ static const struct bnr_ops mock_ops = {.alloc = alloc_bo,
                                         .va_unmap = unmap_va,
                                         .va_free = free_va,
                                         .free = free_bo,
+                                        .list_create = list_create,
+                                        .list_destroy = list_destroy,
                                         .submit = submit,
                                         .wait = wait,
                                         .reset = reset,

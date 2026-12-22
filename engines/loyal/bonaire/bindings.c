@@ -159,12 +159,17 @@ static bool valid_shape(const struct loyal_kernel_pin *p, const bne_call *c) {
         case 4096:
         case 512: return g == 2048;
         case 2048:
+            if (g == 10240) return c->layer == 1;    /* PLE key and value */
+            if (g == 1024) return c->layer >= 0 && c->layer < 40; /* shared gate and up */
             return g == 8192 || g == 4096 || g == 2048 || g == 640 || g == 512 || g == 248320;
         default: return false;
         }
     }
-    if (!strcmp(op, "bf16_mv"))
-        return (s == 8192 && g == 4) || (s == 2048 && (g == 32 || g == 256 || g == 1));
+    if (!strcmp(op, "bf16_mv")) {
+        if (g == 64) /* recurrent A and B */
+            return s == 2048 && c->layer >= 0 && c->layer < 40 && c->layer % 4 != 3;
+        return (s == 8192 && g == 4) || (s == 2048 && (g == 256 || g == 1));
+    }
     if (!strcmp(op, "fwht"))
         return (s == 4 && g == 4) || (s == 1 && g == 8);
     if (!strcmp(op, "conv"))

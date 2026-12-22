@@ -24,7 +24,7 @@ struct sample {
  * only a hint. Every byte that enters the calibration digest must match,
  * including the resolved addresses. Larger future graphs fall back to
  * the same measured lookup. The owner serializes both graph walks. */
-enum { MEMO_CALLS = 1416, MEMO_ARGS = 80 };
+enum { MEMO_CALLS = 1345, MEMO_ARGS = 80 };
 struct dispatch_memo {
     size_t index, bytes;
     uint64_t entry;
@@ -321,7 +321,7 @@ int loyal_profile_calibrate(struct loyal_profile **out, struct loyal_arena *a,
         bnr_sha256_hex(digest, p->digest);
         p->cost = (bne_cost_profile){p->digest, estimate, p, QUEUE_NS};
         fprintf(log, "{\"measured_dispatches\":%zu,\"positions\":%u,\"cost_sha256\":\"%s\","
-                     "\"queue_ns\":%" PRIu64 "}\n", p->measured, positions, p->digest, QUEUE_NS);
+                     "\"paired_projections\":71,\"queue_ns\":%" PRIu64 "}\n", p->measured, positions, p->digest, QUEUE_NS);
         if (fflush(log) || ferror(log)) rc = fail(e, BNR_INFRA, "receipt flush failed");
     }
     if (rc) {

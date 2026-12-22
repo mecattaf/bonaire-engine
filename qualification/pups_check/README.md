@@ -7,28 +7,68 @@ one saved output agrees with the expected format and numbers. It does not
 verify the operator, console, firmware, boot history, model contents, lease,
 thermal admission, hardware safety or readiness for another stage.
 
+**Prepare the files before running anything.** Use the [current installation paths](../../docs/PUPS-ADMISSION.md#three-differences-from-the-usb-instructions).
+Arrange a separate current-boot kernel log view and preserve the log around
+every stage, including idle observation. [C7 reads](../../governor/governor.c#L156-L227)
+leave `gpu_reset` false. Check for amdgpu timeouts and resets, OOM and
+I/O faults independently. Stop on new faults, lost management, missing
+log coverage or abnormal physical behavior. For an attended preview
+stage plan the [observer and console stamps](#verify-the-recorded-time-window)
+before starting it. The CLI allows review of older partial receipts without
+those stamps. Require `--require-coverage` for the attended measurement.
+
 ## Bounded idle record
 
-After the [H1 observations](../run-cards/original-2013-headless.md#h1-sensor-and-physical-fan-observations)
-and complete exit of the bounded governor, keep its original files intact.
-Copy the final revoked lease as `lease`, the unmodified CSV as `telemetry.csv`
-and the governor's `status`, `stderr` and `boot_id` as described below
-into a separate private receipt directory. Run on a trusted offline copy.
+For the [H1 observations](../run-cards/original-2013-headless.md#h1-sensor-and-physical-fan-observations)
+save the verified host's `boot_id`, raw governor `stderr` and exit `status`
+as described below. After the bounded governor exits completely, preserve
+the final revoked lease as `lease` and the unmodified CSV as `telemetry.csv`.
+Keep the originals intact. These five files make one private idle receipt.
+Run on a trusted offline copy.
 
 ```sh
 python3 -B qualification/pups_check/idle.py "${IDLE_RECEIPT:?}"
 ```
 
-This checks the recorded status, exact field layout, 301 samples, spacing,
-span, observed 80 °C target, initial cooldown below 72 °C, both sensors below
-82 °C, level zero, and a final level-four revocation on the recorded boot.
-It reports the longest gap, last 60 intervals, sensor offset, change,
-constant channels and minimum available memory. **Review them by eye.**
-Long gaps, unexplained readings, ongoing rise, loss of management or airflow
-and new faults require investigation even with a zero exit. Keep the inlet
-and physical observations with the raw trace. The checker cannot establish
-sensor refresh, lease authenticity, continuous coverage or thermal admission.
-Never reuse the H1 lease for H2.
+This checks status, layout, 301 samples at least a second apart spanning
+at least 300 seconds, the 80 °C target, level zero and a final level-four
+revocation on the recorded boot. The initial cooldown below 72 °C and the
+strict 0–82 °C sample bounds are **extra Pups checks**. C7 itself can
+remain at level zero briefly above the preview's temperature limit.
+
+For these finite readings the checker also replays the [C7 rules](../../governor/governor.c#L86-L121)
+that can leave level zero. It takes the hotter sensor at each sample,
+including when the hotter channel changes. A run at or above 77 °C for
+60 seconds triggers level one. A reading below 77 °C resets that timer.
+Once 600 seconds have elapsed, an increase strictly over 1 °C/min also
+triggers level one. C7 compares with the latest sample at least 60 seconds
+old, dividing by actual elapsed time. The ordinary H1 window ends before
+this rule becomes active. A delayed window can reach it.
+
+The [CSV timestamp](../../governor/main.c#L124-L143) follows sensor collection
+and the policy step. A replay disagreement stops the check for review.
+Timing near a threshold can differ from C7's internal sample clock.
+Even an agreeing replay cannot establish what happened between readings.
+
+**Review gaps and the last lease separately.** The report gives the longest
+interval and its preceding sample number (starting at 1), time beyond
+the nominal 300 seconds, longest warm span, and the time from the final
+CSV stamp to the revocation stamp. The two preview consumers
+([storage](../../engines/loyal/storage/trial.c#L25-L42) and
+[CPU](../../engines/loyal/pups/runtime.h#L52-L83)) reject leases older than
+five seconds. The checker flags sample gaps and revocation lag strictly
+over that age for comparison only. H1 has no such consumer or native
+upper limit. Shorter gaps do not establish continuous coverage either.
+Inspect interruptions, delayed revocation or unrelated same-boot files
+against the original log and operator timeline. Never reuse H1's lease for H2.
+
+Review sensor disagreement, constant channels, trends, minimum available
+memory and physical observations including inlet, fan and exhaust even
+on exit zero. The historical field `last_minute_change_c` measures the last
+60 intervals. Read `last_60_intervals_ns` for their actual duration.
+Unexplained readings, ongoing rise, loss of airflow or missing evidence
+block further work. The checker cannot establish sensor refresh, lease
+authenticity or thermal admission.
 
 The [five-minute rehearsal](../evidence/2026-12-21/loyal/idle/README.md)
 used fixed synthetic readings on Strix.

@@ -13,7 +13,9 @@
 | H2 | Review the C7 fixtures and policy tests. H1 revokes on exit. Only after a successful H1 review, start one continuous governor on the same boot with its own new telemetry file and stable absolute lease path. Preserve the lock inode and require level zero. Never replace a stopped governor to bypass a latch. |
 | Guarded trials | Verify the signed preview, model receipts and input IDs. Capture each new window independently. Run [Engram pages, then the expert bank](PUPS-STORAGE.md), then [one CPU prediction](PUPS-NATIVE.md#attended-trial), with review between stages. Use the installed runtime wrapper for every trial. No GPU submission, chat server, cluster or unattended replay. |
 
-Review the [bounded idle record](../qualification/pups_check/README.md#bounded-idle-record) and each saved preview output with the [offline checker](../qualification/pups_check/README.md). Preserve the real exit status. A match does not establish device admission. The [thermal replay](PUPS-THERMAL.md) explains why the continuous governor matters even below 82 °C. See the [screen feedback comparison](PUPS-FEEDBACK.md) before considering any menu automation.
+Read the [receipt instructions](../qualification/pups_check/README.md) **before H1**. Review the [bounded idle record](../qualification/pups_check/README.md#bounded-idle-record) before H2. For each admitted trial, start a separate observer, wait for the baseline, save the console's beginning stamp, preserve raw stdout, stderr and the real exit status, then save the ending stamp. Allow a complete observer sample after the end. Use the actual interval count and `--require-coverage` in the offline check. The example's 30 intervals may be too short. Missing coverage ends that measurement. Keep partial evidence and never repeat a trial just to fill a gap. A match does not establish device admission. The [thermal replay](PUPS-THERMAL.md) explains why the continuous governor matters even below 82 °C. See the [screen feedback comparison](PUPS-FEEDBACK.md) before considering any menu automation.
+
+**Keep an independent view of kernel faults.** The [C7 reader](../governor/governor.c#L156-L227) zeroes its telemetry and never populates `gpu_reset`. Both [storage](../engines/loyal/storage/trial.c#L25-L42) and [CPU](../engines/loyal/pups/runtime.h#L63-L83) inspect this flag. Neither detects a real reset through that path. From a verified host session, preserve the current boot's kernel log, monitor new entries during H1, H2 and each trial, then review the full interval after each exit. Check for amdgpu timeouts or resets, OOM, I/O faults and missing log coverage. If access, continuity or management is lost, stop new work. Follow the [run card's stop conditions](../qualification/run-cards/original-2013-headless.md#stop-conditions) even on exit zero. The observer samples counters only. A temperature reading cannot confirm airflow.
 
 ## Three differences from the USB instructions
 
@@ -22,6 +24,18 @@ Review the [bounded idle record](../qualification/pups_check/README.md#bounded-i
 3. **Paths.** The dormant root contains the [C7 drop](../releases/lab-preview-original-2013-2026-12-04.json) at `/var/lib/bonaire`. The versioned example directory is absent. All 107 manifest entries checked, and the two executable and source hashes match the release receipt. The [H2 recipe instructions](../qualification/evidence/2026-12-04/h2-fixtures/README.md) permit a verified alternate prefix. Retain the original script. In a separate reviewed copy, changing only the assignment to `H2_PREFIX=/var/lib/bonaire` gives SHA-256 `a670b0a7ba4adfa4059370e91e31b85a623eabc43bac7dff0875dcec80ab0f76`. That copy has no VM or console execution evidence. Verify it as a complete script before use. The drop's qualification directory is root-owned mode 0755. Use fresh private user-owned absolute paths for telemetry and leases outside the wrapper's private `/run/user` and `/dev`. Preserve the same path across governor and consumer.
 
 The staged Python 3.14.6 matches the host-check interpreter path used by the observer. Bubblewrap 0.11.2 is in the user profile. The installed wrapper matched [tools/runtime-test](../tools/runtime-test) byte for byte. Recheck executable availability in the actual SSH session. Six files under `/var/lib/bonaire/models/pups-v2-20261221/trials` passed the [December 21 manifest](https://github.com/mecattaf/bonaire-engine/blob/b7eb3d61520e1156c50cd2c50033b9183ab4aafb/qualification/evidence/2026-12-21/loyal/native/SHA256SUMS). These checks cover files at rest. Verify the exact selected build again before use.
+
+For **this installation**, substitute the following values in the [H1 and H2 examples](../qualification/run-cards/original-2013-headless.md#h1-sensor-and-physical-fan-observations). Never run both governors together.
+
+| Argument | Bounded H1 | Continuous H2 after review |
+|---|---|---|
+| Wrapped executable | `/var/lib/bonaire/bin/bonaire-governor` | Same verified C7 binary |
+| `--setpoint` | `80` only after observing 80 °C | Recheck the same value |
+| `--samples` | `301` | Omit entirely |
+| `--lease` | `"${H1_DIR:?}/lease"` | `"${H2_DIR:?}/lease"` |
+| `--telemetry` | `"${H1_DIR:?}/telemetry.csv"` | `"${H2_DIR:?}/telemetry.csv"` |
+
+Use distinct, new, private directories on the verified console, each with a checked absolute path and write access for the operator. Set `LEASE` for the consumer to the exact H2 lease path. Keep the continuous governor alive through work and draining. Record the observed fan, exhaust, inlet and placement alongside the logs. Inspect the idle checker’s longest gap and revocation lag. A gap can conceal a fault or temperature change. Resolve any interruption before proceeding.
 
 ## Recovery
 

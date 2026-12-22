@@ -207,14 +207,12 @@ uint64_t loyal_host_page_bytes(const struct loyal_host *h) {
     return h?loyal_storage_stats(h->pages)->logical_bytes:0;
 }
 
-int loyal_host_age32(struct loyal_host *h) {
+int loyal_host_retention(struct loyal_host *h, unsigned age) {
     if (!h || h->poison || h->active || h->position || h->stop(h->ctx)) return -1;
-    return loyal_cache_age32(h->cache);
+    return loyal_cache_retention(h->cache, age);
 }
-int loyal_host_age64(struct loyal_host *h) {
-    if (!h || h->poison || h->active || h->position || h->stop(h->ctx)) return -1;
-    return loyal_cache_age64(h->cache);
-}
+int loyal_host_age32(struct loyal_host *h) { return loyal_host_retention(h, 32); }
+int loyal_host_age64(struct loyal_host *h) { return loyal_host_retention(h, 64); }
 const struct loyal_transfers *loyal_host_transfers(const struct loyal_host *h) {
     return h ? loyal_cache_transfers(h->cache) : NULL;
 }

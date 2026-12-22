@@ -75,7 +75,7 @@ int main(int argc, char **argv) {
     CHECK(p.samples);
     struct walk w = {.p=&p, .insert=true};
     struct loyal_graph graph = {b, {check_shape, &w}, boundary, &p};
-    unsigned points[] = {0, 1, 2, 53, 60, 2047, 2050, 2051, 16383};
+    unsigned points[] = {0, 1, 2, 53, 60, 64, 128, 163, 170, 2047, 2050, 2051, 16383};
     for (unsigned i = 0; i < sizeof(points)/sizeof(*points); ++i) {
         w.insert = true;
         w.calls = 0;

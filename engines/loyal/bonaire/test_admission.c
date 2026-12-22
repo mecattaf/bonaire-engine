@@ -25,13 +25,24 @@ int main(void) {
     l.idle_gap_ms = 10;
     if (allowed(&l, false))
         return 5;
-    struct owner o = {.issued = bnr_monotonic_ns(), .paused = true};
+    struct owner o = {.hold_lock = PTHREAD_MUTEX_INITIALIZER, .issued = bnr_monotonic_ns(), .paused = true};
     pthread_t thread;
     if (pthread_create(&thread, NULL, release_hold, &o))
         return 6;
     int rc = stop(&o);
     if (rc || atomic_load(&o.paused) || pthread_join(thread, NULL))
         return 7;
+    if (!held_ns(&o) || o.waiting)
+        return 10;
+    uint64_t prior = held_ns(&o);
+    hold(&o, true);
+    hold(&o, true);
+    hold(&o, false);
+    if (held_ns(&o) != prior || o.waiting != 1)
+        return 11;
+    hold(&o, false);
+    if (held_ns(&o) <= prior || o.waiting)
+        return 12;
     atomic_store(&o.issued, 0);
     atomic_store(&o.paused, true);
     if (stop(&o) != BNR_GOVERNOR_STOP)

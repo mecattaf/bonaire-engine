@@ -270,24 +270,22 @@ static void offsets(const struct loyal_cache *c, uint32_t layer, const uint32_t 
     }
 }
 
-int loyal_cache_age32(struct loyal_cache *c) {
+int loyal_cache_retention(struct loyal_cache *c, unsigned age) {
+    if (age != 32 && age != 64 && age != 96 && age != 128)
+        return -1;
     if (!c || !c->many || c->gpu_capacity < 16 || c->host.available < 8 ||
         c->gpu.available != c->gpu_capacity)
         return -1;
     for (unsigned i = 0; i < 8; ++i)
         c->transient[i] = take_gpu(c);
     size_t target = (c->gpu.available + c->host.available) * 3 / 4;
-    c->victim_age = 32;
+    c->victim_age = age;
     c->limit = target > c->gpu.available ? target - c->gpu.available : 0;
     return 0;
 }
 
-int loyal_cache_age64(struct loyal_cache *c) {
-    if (loyal_cache_age32(c))
-        return -1;
-    c->victim_age = 64;
-    return 0;
-}
+int loyal_cache_age32(struct loyal_cache *c) { return loyal_cache_retention(c, 32); }
+int loyal_cache_age64(struct loyal_cache *c) { return loyal_cache_retention(c, 64); }
 
 const struct loyal_transfers *loyal_cache_transfers(const struct loyal_cache *c) {
     return c && c->transient[0] ? &c->traffic : NULL;

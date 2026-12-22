@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-only
-"""Review a saved pups-gpu trial against the pinned coding prompt, offline.
+"""Review a saved pups-gpu trial against pinned coding or review inputs, offline.
 
 Example: python3 -IB gpu.py /path/to/one --prompt 1 --outputs 1
 Pass the expected prefix length and output count independently of the trial.
@@ -23,6 +23,10 @@ require = check.require
 fields = check.fields
 MIB = 1 << 20
 PINS = {
+    'review.json': 'ed661a5889f91d5738490f23818c912078364b95741533d6e19ab38d059f2b47',
+    'review.jsonl': 'a0b98638a0e29bdc5740fd5a92b1beb58477b2e9543cfb3bcc22a5ec6dd0203c',
+    'forward/review.jsonl': '488dce8136e5928470e2efb065d99780c015b27ae76bceb5f9993010b92410ca',
+    'review-reference.json': 'cc614519d23e2e900e061f60edf49e48385172a00be7ce7f2d5e93fbe2f22833',
     'coding.json': '6c569861b4cd12213ef9fff360efad5073481d20f63dcef44824e17e027bcd52',
     'coding.jsonl': '42c836f2863e176516f76e9aecf94d9884afc49afebe1e394129202b7d52328a',
     'forward/coding.jsonl': '5a29f7dee833a535fd8d7e310f1c48fa0134f53ccd83862bda4ddf7ea731b136',
@@ -32,19 +36,29 @@ PINS = {
 
 def reference(prompt):
     def pinned(name):
-        data = check.read(check.NATIVE.parent / name, 1 << 20)
+        base = (check.BASE / 'evidence/2026-12-22/loyal' if name == 'review-reference.json'
+                else check.NATIVE.parent)
+        data = check.read(base / name, 1256574 if name == 'forward/review.jsonl' else 1 << 20)
         require(hashlib.sha256(data).hexdigest() == PINS[name], 'changed reference ' + name)
         return data
 
-    tokens = json.loads(pinned('coding.json'))[:prompt]
-    routes = json.loads(pinned('coding.jsonl').splitlines()[0])
-    first = json.loads(pinned('forward/coding.jsonl').splitlines()[prompt-1])['loyal']
+    task = 'review' if prompt == 164 else 'coding'
+    tokens = json.loads(pinned(task + '.json'))[:prompt]
+    routes = json.loads(pinned(task + '.jsonl').splitlines()[0])
+    first = json.loads(pinned('forward/' + task + '.jsonl').splitlines()[prompt-1])['loyal']
     expected = [(first['ids'], first['logits'])]
     if prompt == 54:
         # Continuation references only apply to the complete coding prompt.
         for line in pinned('native/final-local.jsonl').splitlines()[2:]:
             row = json.loads(line)
             require(row['positions'] == 54 + len(expected), 'reference positions')
+            expected.append((row['top5'], row['logits']))
+    if prompt == 164:
+        predictions = json.loads(pinned('review-reference.json'))['predictions']
+        require(len(predictions) == 8 and predictions[0]['top5'] == first['ids'],
+                'review reference disagreement')
+        for row in predictions[1:]:
+            require(row['positions'] == 164 + len(expected), 'review reference positions')
             expected.append((row['top5'], row['logits']))
     return tokens, routes, expected
 
@@ -90,7 +104,12 @@ def setup(rows, positions):
     slots = rows[0].get('gpu_slots')
     require(type(slots) is int and slots in ((320,) if positions == 1 else (1536, 1958)),
             'unexpected GPU pool')
-    host = 0 if positions == 1 else 2048
+    timed = 'retention' in rows[6]
+    host = rows[0].get('host_slots')
+    require(type(host) is int, 'host slots must be integral')
+    require(host == 0 if positions == 1 else
+            (host == 2048 or (timed and slots == 1958 and host in (2304, 2560))),
+            'invalid host budget')
     gtt = {320: 2127167488, 1536: 3161604096, 1958: 3520598016}[slots]
     fields(rows[0], dict(stage='plan', gpu_slots=slots, host_slots=host,
                         gtt=gtt, vram=896*MIB, host=256*MIB + host*850688, dispatch=False))
@@ -109,7 +128,11 @@ def setup(rows, positions):
     require(0 < rows[5]['elapsed_ns'] < rows[-1]['elapsed_ns'], 'invalid setup interval')
     if rows[6].get('stage') == 'cache' or positions > 1:
         cache = rows[6]
-        fields(cache, dict(stage='cache'), 'active_host_slots available_bytes')
+        fields(cache, dict(stage='cache'), 'active_host_slots available_bytes' +
+               (' retention' if timed else ''))
+        if timed:
+            require(cache['retention'] in ((64, 96, 128) if cache['active_host_slots'] >= 320 else (0,)),
+                    'invalid expert policy')
         room = (cache['available_bytes'] - (432 + 256 + 8)*MIB) // 850688
         require(cache['active_host_slots'] == min(room, host), 'incorrect post-upload pool')
         profile(rows[7:-2], rows[-2], positions)
@@ -171,7 +194,7 @@ def measurements(row):
     return names
 
 
-def predictions(rows, inputs, expected, before=None):
+def predictions(rows, inputs, expected, before=None, retention=None):
     # Storage and transfer counters live for the entire session. EOP readings,
     # wall time and submission counts are per position, including on replay.
     baseline = before or {}
@@ -181,6 +204,11 @@ def predictions(rows, inputs, expected, before=None):
     previous = baseline
     eop = 'gpu_ticks' in rows[0] or len(rows) > 1 or before is not None
     counters = ['expert_bytes', 'page_bytes', 'step_ns', *extra]
+    timing = {}
+    if retention is not None:
+        counters.append('hold_ns')
+        require(('hits_gpu' in extra) == bool(retention) and 'bank_ns' in extra,
+                'missing or unexpected transfer counters')
     if eop:
         counters.extend(('gpu_ticks', 'submissions'))
     comparisons = []
@@ -191,6 +219,8 @@ def predictions(rows, inputs, expected, before=None):
         fields(row, dict(position=pos, input=token, gpu_execution=True, console_qualified=False),
                ' '.join(counters),
                nested='top5 logits' if head else '')
+        if retention is not None:
+            require(row['hold_ns'] <= row['step_ns'], 'impossible governor wait')
         if eop:
             require(41 <= row['submissions'] <= (1416 if head else 1410) and
                     row['submissions'] <= row['gpu_ticks'] <= 50000000*row['submissions'] and
@@ -228,11 +258,14 @@ def predictions(rows, inputs, expected, before=None):
                                     ordered_match=ids == ref_ids, abs_error=deviations))
     feedback = rows[len(inputs):]
     elapsed = sum(row['step_ns'] for row in feedback)
+    if retention is not None:
+        timing = dict(prompt_hold_ns=sum(r['hold_ns'] for r in rows[:len(inputs)]),
+                      feedback_hold_ns=sum(r['hold_ns'] for r in feedback))
     totals = {key: rows[-1][key]-baseline.get(key, 0) for key in ('expert_bytes', 'page_bytes', *extra)}
     tail = {key: rows[-1][key]-rows[len(inputs)-1][key] for key in totals}
     return dict(predictions=comparisons, output_ids=[r['top5'][0] for r in rows[len(inputs)-1:]],
                 max_abs_error=max((v for c in comparisons for v in c['abs_error'] if v is not None),
-                                  default=None), **totals, feedback_counters=tail,
+                                  default=None), **totals, **timing, feedback_counters=tail,
                 prompt_first_ns=sum(r['step_ns'] for r in rows[:len(inputs)]),
                 gpu_ticks=sum(r['gpu_ticks'] for r in rows) if eop else None,
                 submissions=sum(r['submissions'] for r in rows) if eop else None,
@@ -241,7 +274,7 @@ def predictions(rows, inputs, expected, before=None):
 
 
 def review(folder, prompt, outputs, repeat=False):
-    require(1 <= prompt <= 54 and 1 <= outputs <= 64, 'unsupported prompt or output size')
+    require((1 <= prompt <= 54 or prompt == 164) and 1 <= outputs <= 64, 'unsupported prompt or output size')
     check.status(folder, 'status')
     inputs, routes, expected = reference(prompt)
     first = first_routes(folder/'stderr', routes)
@@ -261,7 +294,10 @@ def review(folder, prompt, outputs, repeat=False):
     setup(rows[:start], positions)
     cold = rows[start:start+positions]
     require(len(cold) == positions, 'incomplete first sequence')
-    answer = predictions(cold, inputs, expected)
+    retention = rows[6].get('retention')
+    answer = predictions(cold, inputs, expected, retention=retention)
+    if retention is not None:
+        answer.update(retention=retention, active_host_slots=rows[6]['active_host_slots'])
     replay = rows[start+positions:]
     require(replay or not repeat, 'missing warm replay')
     complete = len(answer['predictions']) == outputs
@@ -271,7 +307,7 @@ def review(folder, prompt, outputs, repeat=False):
         require(len(replay) == positions+1, 'wrong warm sequence length')
         fields(replay[0], dict(stage='warm'), 'reset_ns')
         require(replay[0]['reset_ns'] > 0, 'invalid reset duration')
-        warm = predictions(replay[1:], inputs, expected, cold[-1])
+        warm = predictions(replay[1:], inputs, expected, cold[-1], retention)
         pairs = list(zip(cold[len(inputs)-1:], replay[len(inputs):]))
         same = all(a['top5'] == b['top5'] for a, b in pairs)
         matched = matched and same

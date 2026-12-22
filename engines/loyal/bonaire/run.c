@@ -39,7 +39,10 @@ struct owner {
     struct loyal_profile *profile;
     bne_session session;
     void *pool;
-    unsigned positions;
+    unsigned positions, retention;
+    pthread_mutex_t hold_lock;
+    unsigned waiting;
+    uint64_t hold_start, held_ns;
     bool uploaded, repeat, placing;
 };
 static int fail(bnr_error *e, int code, const char *msg) {
@@ -83,6 +86,27 @@ static void *watch(void *arg) {
         nanosleep(&(struct timespec){0, 200000000}, NULL);
     return NULL;
 }
+/* Count wall time with at least one blocked participant, even when
+ * several reader threads pause together. This can overlap bank time. */
+static void hold(struct owner *o, bool enter) {
+    pthread_mutex_lock(&o->hold_lock);
+    uint64_t now = bnr_monotonic_ns();
+    if (enter) {
+        if (!o->waiting++)
+            o->hold_start = now;
+    } else if (!o->waiting || !now || now < o->hold_start) {
+        atomic_store(&o->stopped, true);
+    } else if (!--o->waiting) {
+        o->held_ns += now - o->hold_start;
+    }
+    pthread_mutex_unlock(&o->hold_lock);
+}
+static uint64_t held_ns(struct owner *o) {
+    pthread_mutex_lock(&o->hold_lock);
+    uint64_t ns = o->held_ns;
+    pthread_mutex_unlock(&o->hold_lock);
+    return ns;
+}
 /* Stop new work on a soft throttle. Only the independent watcher updates
  * sensor admission. Never block that thread or extend the lease ourselves. */
 static int permit(struct owner *o, bool direct) {
@@ -99,13 +123,20 @@ static int permit(struct owner *o, bool direct) {
         uint64_t now = bnr_monotonic_ns();
         if (!now || now < start || (start && now - start >= UINT64_C(90000000000)))
             break;
-        if (!held)
+        if (!held) {
+            if (start)
+                hold(o, false);
             return expired(o);
-        if (!start)
+        }
+        if (!start) {
             start = now;
+            hold(o, true);
+        }
         nanosleep(&(struct timespec){0, 100000000}, NULL);
     }
     atomic_store(&o->stopped, true);
+    if (start)
+        hold(o, false);
     return BNR_GOVERNOR_STOP;
 }
 static int stop(void *arg) { return permit(arg, false); }
@@ -244,7 +275,7 @@ static int generate(struct owner *o, const uint32_t *tokens, unsigned n, bnr_err
     for (unsigned pos = 0; pos < o->positions; pos++) {
         uint32_t input = pos < n ? tokens[pos] : next;
         bool head = pos + 1 >= n;
-        uint64_t before = bnr_monotonic_ns();
+        uint64_t before = bnr_monotonic_ns(), held = held_ns(o);
         uint64_t ticks = x->eop_ticks, submissions = x->eop_count;
         int rc = loyal_execute_one(&run, pos, input, head, e);
         if (rc)
@@ -275,6 +306,7 @@ static int generate(struct owner *o, const uint32_t *tokens, unsigned n, bnr_err
                loyal_host_page_bytes(o->host));
         printf(",\"gpu_ticks\":%" PRIu64 ",\"submissions\":%" PRIu64, x->eop_ticks - ticks,
                x->eop_count - submissions);
+        printf(",\"hold_ns\":%" PRIu64, held_ns(o) - held);
         const struct loyal_io_stats *st = loyal_host_bank_stats(o->host);
         printf(",\"bank_ns\":%" PRIu64, st->fetch_ns + st->verify_copy_ns + st->fused_ns);
         const struct loyal_transfers *tr = loyal_host_transfers(o->host);
@@ -359,8 +391,11 @@ static int execute(struct owner *o, const bnr_gate *gate, const char *dir, const
     uint64_t room = (t.mem_available - reserve) / LOYAL_SLOT_BYTES;
     if (room < host)
         host = (unsigned)room;
-    printf("{\"stage\":\"cache\",\"active_host_slots\":%u,\"available_bytes\":%" PRIu64 "}\n", host,
-           t.mem_available);
+    /* Each layer intervenes once before the same ID can recur. A tiny
+     * probationary pool would lose new slots before a second touch. */
+    unsigned age = host >= 320 ? o->retention : 0;
+    printf("{\"stage\":\"cache\",\"active_host_slots\":%u,\"retention\":%u,"
+           "\"available_bytes\":%" PRIu64 "}\n", host, age, t.mem_available);
     size_t size = (size_t)host * LOYAL_SLOT_BYTES;
     if (size)
         o->pool = malloc(size);
@@ -369,7 +404,7 @@ static int execute(struct owner *o, const bnr_gate *gate, const char *dir, const
     free(small);
     if (!o->host)
         return fail(e, stop(o) ? 40 : 10, "host cache or authenticated sparse input rejected");
-    if (host >= 8 && loyal_host_age64(o->host))
+    if (age && loyal_host_retention(o->host, age))
         return fail(e, 10, "expert staging rejected");
     loyal_host_trace_first(o->host);
     if ((rc = bne_session_init(&o->session, o->digest, LOYAL_INDEX_CONTEXT,
@@ -419,10 +454,11 @@ static int close_owner(struct owner *o, bnr_error *e) {
 int main(int argc, char **argv) {
     setvbuf(stdout, NULL, _IOLBF, 0);
     bool dry = argc == 2 && !strcmp(argv[1], "plan");
-    bool repeat = argc == 7 && !strcmp(argv[1], "repeat");
-    if (!dry && !repeat && (argc != 7 || strcmp(argv[1], "trial"))) {
+    bool valid = argc == 7 || argc == 9;
+    bool repeat = valid && !strcmp(argv[1], "repeat");
+    if (!dry && !repeat && (!valid || strcmp(argv[1], "trial"))) {
         fputs(
-            "usage: pups-gpu plan | (trial|repeat) PREPARED KERNELS LEASE INPUT.u32 OUTPUT_COUNT\n",
+            "usage: pups-gpu plan | (trial|repeat) PREPARED KERNELS LEASE INPUT.u32 OUTPUT_COUNT [HOST_SLOTS RETENTION]\n",
             stderr);
         return 20;
     }
@@ -447,8 +483,17 @@ int main(int argc, char **argv) {
             if (tokens[j] >= VOCAB)
                 return 20;
     }
-    struct owner o = {.repeat = repeat, .positions = dry ? 1 : n + want - 1};
+    struct owner o = {.repeat = repeat, .positions = dry ? 1 : n + want - 1,
+                      .hold_lock = PTHREAD_MUTEX_INITIALIZER, .retention = 64};
     unsigned slots = o.positions == 1 ? 320 : 1958, host = o.positions == 1 ? 0 : 2048;
+    if (argc == 9) {
+        if (o.positions == 1 ||
+            (strcmp(argv[7], "2048") && strcmp(argv[7], "2304") && strcmp(argv[7], "2560")) ||
+            (strcmp(argv[8], "64") && strcmp(argv[8], "96") && strcmp(argv[8], "128")))
+            return 20;
+        host = (unsigned)atoi(argv[7]);
+        o.retention = (unsigned)atoi(argv[8]);
+    }
     bnr_gate g;
     bnr_error e = {0};
     int rc = plan(&o, slots, host, &g, &e);
@@ -474,6 +519,7 @@ int main(int argc, char **argv) {
     if (!rc && expired(&o))
         rc = fail(&e, 40, "expired before completion");
 done:
+    pthread_mutex_destroy(&o.hold_lock);
     if (rc)
         fprintf(stderr, "Pup GPU status %d: %s\n", rc, e.message);
     return rc;

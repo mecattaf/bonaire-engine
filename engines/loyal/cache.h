@@ -55,6 +55,7 @@ int loyal_cache_matches_spans(const struct loyal_cache *cache,
 struct loyal_transfers {
     uint64_t routes, file, gpu_hit, host_hit, gpu_writes, gpu_reads;
 };
+int loyal_cache_retention(struct loyal_cache *ctx, unsigned age);
 int loyal_cache_age32(struct loyal_cache *c);
 int loyal_cache_age64(struct loyal_cache *c);
 const struct loyal_transfers *loyal_cache_transfers(const struct loyal_cache *c);

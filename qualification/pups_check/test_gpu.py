@@ -104,6 +104,36 @@ class GPUReceipt(unittest.TestCase):
                     self.review()
                 self.rows[index][key] = old
 
+    def test_review_reference(self):
+        self.fixture(164, 8)
+        result = self.review()
+        self.assertTrue(result['matched_ids_and_route_sets'])
+        self.assertEqual(result['output_ids'], [248068, 1596, 1144, 310, 3286, 279, 709, 13])
+        self.assertEqual(result['measured_dispatches'], 6234)
+        self.rows[-1]['top5'][0] = 123456
+        self.assertFalse(self.review()['matched_ids_and_route_sets'])
+
+    def test_hold_and_retention(self):
+        self.fixture(54, 8)
+        self.rows[0].update(host_slots=2304, host=256*MIB + 2304*850688)
+        self.rows[6].update(active_host_slots=2304, retention=128)
+        for i, row in enumerate(self.rows[-61:]):
+            row.update(hits_gpu=320*i, hits_host=0, gpu_reads=0, gpu_writes=320,
+                       bank_ns=9000, hold_ns=123)
+        review = self.review()
+        self.assertEqual(review['prompt_hold_ns'], 54*123)
+        self.assertEqual(review['feedback_hold_ns'], 7*123)
+        self.assertEqual(review['retention'], 128)
+        self.assertEqual(review['active_host_slots'], 2304)
+        self.assertEqual(review['feedback_tokens_per_second'], 0.5)
+        for index, key, value in [(0, 'host_slots', 4096), (6, 'retention', 65),
+                                  (6, 'retention', 0), (-1, 'hold_ns', 2000000001)]:
+            old = self.rows[index][key]
+            self.rows[index][key] = value
+            with self.assertRaises(ValueError):
+                self.review()
+            self.rows[index][key] = old
+
     def test_route_changes(self):
         self.routes[2].reverse()
         result = self.review()

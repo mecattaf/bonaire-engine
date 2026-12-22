@@ -58,3 +58,34 @@ The v7 run peaked at 75 °C. Of 163 samples, 50 were level 1 under the rolling t
 2. Test distinct requests in one session and vary cache retention on longer routes. A very small host pool can evict new entries before their second use. Avoid extrapolating from the 2,048-slot trial to machines under memory pressure.
 3. Compare verified local and network reads and measure network payload and verification time independently. No drive changes were made. Preserve the digest checks and the model's precision.
 4. For recurring instructions, compare prompt batching against exact prefix reuse including recurrent state, indices, Engram history and KV. A plain KV snapshot cannot restore this model's full sequence state. Use separate accuracy checks on changed suffixes.
+
+## Follow-up cache experiment, v8
+
+**Lab-tested only.** The [measured v7 build](https://github.com/mecattaf/bonaire-engine/releases/tag/pups-gpu-linux-liverpool-preview-20261222) remains available. The next build adds per-position wall time with at least one participant blocked by the soft throttle. Concurrent waits count once. This can overlap bank time. Keep both numbers alongside total wall time. The admission rules and context allocation are unchanged.
+
+For a multi-position trial or repeat, two optional trailing integers select the requested host pool (2048, 2304 or 2560) and retention in tokens (64, 96 or 128). Defaults remain 2048 and 64. Post-placement memory can reduce the active pool. Below 320 active host slots the engine uses direct GPU admission because the same layer cannot recur for another 39 layers. Review the actual slot count before comparing runs. Adding 256 host slots costs 207.7 MiB and can displace filesystem cache.
+
+### Why test the longer prompt
+
+The 164-token review trace includes seven subsequent feedback steps and visits 6,181 distinct experts. The implementation trace visits 5,989, with 5,201 in common. Independent C and Python replays counted the following events in the review task. Each cell gives expert file fills followed by GPU victim readbacks. These are counts from native Strix traces. Changing tasks in one session is simulated here. The runner's repeat mode still replays one identical request.
+
+| Host slots | Retention | Fresh review | Review after implementation | Review after review |
+|---:|---:|---:|---:|---:|
+| 2,048 | 64 | 7,450 / 1,290 | 5,056 / 1,799 | 4,906 / 1,703 |
+| 2,048 | 128 | 7,511 / 312 | 4,903 / 476 | 4,587 / 132 |
+| 2,304 | 128 | 7,152 / 312 | 4,393 / 477 | 4,161 / 131 |
+| 2,560 | 128 | 6,910 / 312 | 3,989 / 477 | 3,690 / 130 |
+
+Replay order is position then layer. Sort the two integer indices before replaying a layer-major trace. Native review route SHA-256 is `54a220a2d1da059235e3603b78630f697133fdf9eead16f6da612ef8bae9d2b5`. Implementation is `8f707e501043322bb10835951f84c14c2c3214b34c7d33c3aac5cae9e2232f17`. The archived forward reference differs from native routes in seven of the review prompt's 6,560 expert sets. The first 40 ordered sets match. Treat these counts as hypotheses until actual PS4 counters and outputs are available.
+
+### Run order after fresh admission
+
+Use the short controls first. Compare 2048/64 and 2048/128 on the longer review before testing 2304/128. Keep separate receipts. Check the [input](../qualification/evidence/2026-12-21/loyal/review.json) as 164 little-endian uint32 IDs, SHA-256 `4adb378af2fa853b34f24d7f4ae2fa90a9d694249f0506daeb81c251feb460db`. The [reference continuation](../qualification/evidence/2026-12-22/loyal/review-reference.json) comes from native Strix inference. Example for one admitted run with separate stdout, stderr and status capture as above.
+
+```sh
+~/.local/bin/runtime-test --allow-render /dev/dri/renderD128 -- \
+  taskset -c 2-7 "$BIN" repeat "$PREPARED" "$KERNELS" "$LEASE" "$REVIEW_INPUT" 8 2048 128
+python3 -IB qualification/pups_check/gpu.py "$REVIEW_RUN" --prompt 164 --outputs 8 --repeat
+```
+
+Compare ordered top fives, numerical deviation, first-position routes, telemetry coverage, prompt, feedback, waits and cache traffic. The 164-token reference has only been checked offline. It provides no evidence of a console speedup or usable 16K context.

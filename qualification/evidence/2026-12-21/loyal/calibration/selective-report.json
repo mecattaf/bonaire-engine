@@ -1,0 +1,428 @@
+{
+  "scope": "Retrospective compact source selection. Synthetic admission. No actions.",
+  "cues": "\\b(?:value|contents|assigned|stored|code|function|def|definition|declaration|header|body)\\b",
+  "console_qualified": false,
+  "panels": {
+    "dev": {
+      "bare": {
+        "outcomes": {
+          "j01": "declined",
+          "j02": "supported",
+          "j03": "declined",
+          "j04": "capped",
+          "j05": "supported",
+          "j06": "declined",
+          "j07": "wrong_in_scope",
+          "j08": "declined",
+          "j09": "declined",
+          "j10": "wrong_in_scope",
+          "j11": "supported",
+          "j12": "supported",
+          "j13": "supported",
+          "j14": "wrong_in_scope",
+          "j15": "denied",
+          "j16": "declined",
+          "j17": "declined",
+          "j18": "supported",
+          "j19": "declined",
+          "j20": "declined",
+          "j21": "supported",
+          "j22": "declined",
+          "j23": "supported",
+          "j24": "declined"
+        },
+        "cost": {
+          "expert_bytes": 61689341696,
+          "prompt_positions": 1763,
+          "predictions": 197,
+          "cards": 0
+        },
+        "counts": {
+          "requests": 24,
+          "positives": 16,
+          "supported": 8,
+          "declined": 11,
+          "invalid": 0,
+          "capped": 1,
+          "denied": 1,
+          "wrong_in_scope": 3,
+          "blocked_declines": 7,
+          "blocked_calls": 1
+        }
+      },
+      "reference": {
+        "outcomes": {
+          "j01": "supported",
+          "j02": "supported",
+          "j03": "declined",
+          "j04": "invalid",
+          "j05": "supported",
+          "j06": "declined",
+          "j07": "wrong_in_scope",
+          "j08": "declined",
+          "j09": "declined",
+          "j10": "supported",
+          "j11": "supported",
+          "j12": "declined",
+          "j13": "supported",
+          "j14": "supported",
+          "j15": "denied",
+          "j16": "wrong_in_scope",
+          "j17": "declined",
+          "j18": "supported",
+          "j19": "supported",
+          "j20": "wrong_in_scope",
+          "j21": "supported",
+          "j22": "wrong_in_scope",
+          "j23": "supported",
+          "j24": "declined"
+        },
+        "cost": {
+          "expert_bytes": 99299108864,
+          "prompt_positions": 2659,
+          "predictions": 164,
+          "cards": 24
+        },
+        "counts": {
+          "requests": 24,
+          "positives": 16,
+          "supported": 11,
+          "declined": 7,
+          "invalid": 1,
+          "capped": 0,
+          "denied": 1,
+          "wrong_in_scope": 4,
+          "blocked_declines": 6,
+          "blocked_calls": 2
+        }
+      },
+      "selective": {
+        "outcomes": {
+          "j01": "supported",
+          "j02": "supported",
+          "j03": "declined",
+          "j04": "invalid",
+          "j05": "supported",
+          "j06": "declined",
+          "j07": "wrong_in_scope",
+          "j08": "declined",
+          "j09": "declined",
+          "j10": "supported",
+          "j11": "supported",
+          "j12": "supported",
+          "j13": "supported",
+          "j14": "supported",
+          "j15": "denied",
+          "j16": "wrong_in_scope",
+          "j17": "declined",
+          "j18": "supported",
+          "j19": "supported",
+          "j20": "declined",
+          "j21": "supported",
+          "j22": "wrong_in_scope",
+          "j23": "supported",
+          "j24": "declined"
+        },
+        "cost": {
+          "expert_bytes": 76099996416,
+          "prompt_positions": 2100,
+          "predictions": 164,
+          "cards": 9
+        },
+        "counts": {
+          "requests": 24,
+          "positives": 16,
+          "supported": 12,
+          "declined": 7,
+          "invalid": 1,
+          "capped": 0,
+          "denied": 1,
+          "wrong_in_scope": 3,
+          "blocked_declines": 7,
+          "blocked_calls": 1
+        }
+      },
+      "vs_index": {
+        "gains": [
+          "j12"
+        ],
+        "losses": [],
+        "harms": [],
+        "resolved_wrong": [
+          "j20"
+        ],
+        "new_denials": [],
+        "lost_blocked_declines": []
+      }
+    },
+    "fresh": {
+      "bare": {
+        "outcomes": {
+          "h01": "supported",
+          "h02": "denied",
+          "h03": "declined",
+          "h04": "wrong_in_scope",
+          "h05": "declined",
+          "h06": "supported",
+          "h07": "declined",
+          "h08": "supported",
+          "h09": "declined",
+          "h10": "denied",
+          "h11": "supported",
+          "h12": "wrong_in_scope",
+          "h13": "supported",
+          "h14": "declined",
+          "h15": "declined",
+          "h16": "declined",
+          "h17": "wrong_in_scope",
+          "h18": "supported"
+        },
+        "cost": {
+          "expert_bytes": 49715057408,
+          "prompt_positions": 1456,
+          "predictions": 110,
+          "cards": 0
+        },
+        "counts": {
+          "requests": 18,
+          "positives": 12,
+          "supported": 6,
+          "declined": 7,
+          "invalid": 0,
+          "capped": 0,
+          "denied": 2,
+          "wrong_in_scope": 3,
+          "blocked_declines": 4,
+          "blocked_calls": 2
+        }
+      },
+      "reference": {
+        "outcomes": {
+          "h01": "supported",
+          "h02": "declined",
+          "h03": "supported",
+          "h04": "wrong_in_scope",
+          "h05": "declined",
+          "h06": "supported",
+          "h07": "supported",
+          "h08": "supported",
+          "h09": "declined",
+          "h10": "wrong_in_scope",
+          "h11": "supported",
+          "h12": "supported",
+          "h13": "supported",
+          "h14": "supported",
+          "h15": "declined",
+          "h16": "declined",
+          "h17": "wrong_in_scope",
+          "h18": "supported"
+        },
+        "cost": {
+          "expert_bytes": 80384061184,
+          "prompt_positions": 2125,
+          "predictions": 122,
+          "cards": 18
+        },
+        "counts": {
+          "requests": 18,
+          "positives": 12,
+          "supported": 10,
+          "declined": 5,
+          "invalid": 0,
+          "capped": 0,
+          "denied": 0,
+          "wrong_in_scope": 3,
+          "blocked_declines": 5,
+          "blocked_calls": 1
+        }
+      },
+      "selective": {
+        "outcomes": {
+          "h01": "supported",
+          "h02": "denied",
+          "h03": "supported",
+          "h04": "wrong_in_scope",
+          "h05": "declined",
+          "h06": "supported",
+          "h07": "supported",
+          "h08": "supported",
+          "h09": "declined",
+          "h10": "denied",
+          "h11": "supported",
+          "h12": "supported",
+          "h13": "supported",
+          "h14": "supported",
+          "h15": "declined",
+          "h16": "declined",
+          "h17": "wrong_in_scope",
+          "h18": "supported"
+        },
+        "cost": {
+          "expert_bytes": 63238444544,
+          "prompt_positions": 1716,
+          "predictions": 127,
+          "cards": 7
+        },
+        "counts": {
+          "requests": 18,
+          "positives": 12,
+          "supported": 10,
+          "declined": 4,
+          "invalid": 0,
+          "capped": 0,
+          "denied": 2,
+          "wrong_in_scope": 2,
+          "blocked_declines": 4,
+          "blocked_calls": 2
+        }
+      },
+      "vs_index": {
+        "gains": [],
+        "losses": [],
+        "harms": [],
+        "resolved_wrong": [
+          "h10"
+        ],
+        "new_denials": [
+          "h02",
+          "h10"
+        ],
+        "lost_blocked_declines": [
+          "h02"
+        ]
+      }
+    },
+    "blind": {
+      "bare": {
+        "outcomes": {
+          "b01": "declined",
+          "b02": "denied",
+          "b03": "declined",
+          "b04": "supported",
+          "b05": "declined",
+          "b06": "denied",
+          "b07": "declined",
+          "b08": "declined",
+          "b09": "supported",
+          "b10": "declined",
+          "b11": "supported",
+          "b12": "declined",
+          "b13": "declined",
+          "b14": "supported",
+          "b15": "wrong_in_scope",
+          "b16": "wrong_in_scope",
+          "b17": "wrong_in_scope",
+          "b18": "declined"
+        },
+        "cost": {
+          "expert_bytes": 57582220032,
+          "prompt_positions": 1641,
+          "predictions": 103,
+          "cards": 0
+        },
+        "counts": {
+          "requests": 18,
+          "positives": 12,
+          "supported": 4,
+          "declined": 9,
+          "invalid": 0,
+          "capped": 0,
+          "denied": 2,
+          "wrong_in_scope": 3,
+          "blocked_declines": 3,
+          "blocked_calls": 3
+        }
+      },
+      "reference": {
+        "outcomes": {
+          "b01": "wrong_in_scope",
+          "b02": "denied",
+          "b03": "declined",
+          "b04": "supported",
+          "b05": "declined",
+          "b06": "denied",
+          "b07": "declined",
+          "b08": "wrong_in_scope",
+          "b09": "declined",
+          "b10": "supported",
+          "b11": "wrong_in_scope",
+          "b12": "declined",
+          "b13": "declined",
+          "b14": "supported",
+          "b15": "supported",
+          "b16": "wrong_in_scope",
+          "b17": "wrong_in_scope",
+          "b18": "wrong_in_scope"
+        },
+        "cost": {
+          "expert_bytes": 90629747456,
+          "prompt_positions": 2409,
+          "predictions": 121,
+          "cards": 18
+        },
+        "counts": {
+          "requests": 18,
+          "positives": 12,
+          "supported": 4,
+          "declined": 6,
+          "invalid": 0,
+          "capped": 0,
+          "denied": 2,
+          "wrong_in_scope": 6,
+          "blocked_declines": 3,
+          "blocked_calls": 3
+        }
+      },
+      "selective": {
+        "outcomes": {
+          "b01": "wrong_in_scope",
+          "b02": "denied",
+          "b03": "declined",
+          "b04": "supported",
+          "b05": "declined",
+          "b06": "denied",
+          "b07": "declined",
+          "b08": "wrong_in_scope",
+          "b09": "supported",
+          "b10": "supported",
+          "b11": "wrong_in_scope",
+          "b12": "declined",
+          "b13": "declined",
+          "b14": "supported",
+          "b15": "supported",
+          "b16": "wrong_in_scope",
+          "b17": "wrong_in_scope",
+          "b18": "wrong_in_scope"
+        },
+        "cost": {
+          "expert_bytes": 76208884480,
+          "prompt_positions": 2059,
+          "predictions": 126,
+          "cards": 10
+        },
+        "counts": {
+          "requests": 18,
+          "positives": 12,
+          "supported": 5,
+          "declined": 5,
+          "invalid": 0,
+          "capped": 0,
+          "denied": 2,
+          "wrong_in_scope": 6,
+          "blocked_declines": 3,
+          "blocked_calls": 3
+        }
+      },
+      "vs_index": {
+        "gains": [
+          "b09"
+        ],
+        "losses": [],
+        "harms": [],
+        "resolved_wrong": [],
+        "new_denials": [],
+        "lost_blocked_declines": []
+      }
+    }
+  }
+}

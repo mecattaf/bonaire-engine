@@ -1,0 +1,36 @@
+{
+  "scope": "Strix lab static ISA checks only",
+  "console_qualified": false,
+  "checked": [
+    {
+      "binary": "dsh_lora",
+      "decoded_instructions": 89995,
+      "forbidden": [],
+      "passed": true
+    },
+    {
+      "binary": "effort",
+      "decoded_instructions": 87787,
+      "forbidden": [],
+      "passed": true
+    },
+    {
+      "binary": "loop",
+      "decoded_instructions": 90066,
+      "forbidden": [],
+      "passed": true
+    },
+    {
+      "binary": "mixer_lab",
+      "decoded_instructions": 88675,
+      "forbidden": [],
+      "passed": true
+    },
+    {
+      "binary": "ordinary",
+      "decoded_instructions": 87770,
+      "forbidden": [],
+      "passed": true
+    }
+  ]
+}

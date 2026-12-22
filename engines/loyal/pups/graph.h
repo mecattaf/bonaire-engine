@@ -88,8 +88,14 @@ struct Mix {
         Row h(n*H);
         for (int t=0;t<n*4;t++) norm(x+t*D,weight+(t%4)*D,h.data()+t*D,D);
         Row down=w.project(p+"input_mix_weight_down",h,n);
+#if defined(PUPS_LAB) && defined(PUPS_MIXER_LAB)
+        if (last) mixer_lab::project(true,h,down);
+#endif
         for (auto &v:down) v=silu(v*.25f);
         Row up=w.project(p+"input_mix_weight_up",down,n);
+#if defined(PUPS_LAB) && defined(PUPS_MIXER_LAB)
+        if (last) mixer_lab::project(false,down,up);
+#endif
         for (int i=0;i<n*H;i++) blend[(i/H)*D+i%D]+=sigmoid(up[i])*h[i]*.25f;
         if (!last) {
             inject=w.project(p+"block_inject_weight",h,n);
@@ -164,6 +170,11 @@ struct Attention {
     Row run(Weights &w,const string &p,const Row &h,int n,int start) {
         Row q=w.project(p+"q_proj",h,n),k=w.project(p+"k_proj",h,n),
             v=w.project(p+"v_proj",h,n);
+#if defined(PUPS_LAB) && defined(PUPS_DSH_LORA)
+        dsh_project(w.pool,p+"q_proj",h,q,n);
+        dsh_project(w.pool,p+"k_proj",h,k,n);
+        dsh_project(w.pool,p+"v_proj",h,v,n);
+#endif
         Row index_qk=w.project(p+"indexer.index_qk_proj",h,n,
                                start+n<=LOYAL_INDEX_MAX_IDS?512:0);
         const float *qn=w.param(p+"q_norm.weight"), *kn=w.param(p+"k_norm.weight"),
@@ -226,6 +237,12 @@ struct Attention {
                 for (int u=0;u<256;u++) y[u]*=sigmoid(query[256+u]);
             }
         });
+#if defined(PUPS_LAB) && defined(PUPS_DSH_LORA)
+        Row projected=w.project(p+"o_proj",out,n);
+        dsh_project(w.pool,p+"o_proj",out,projected,n);
+        return projected;
+#else
         return w.project(p+"o_proj",out,n);
+#endif
     }
 };

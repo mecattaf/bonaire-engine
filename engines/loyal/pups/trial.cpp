@@ -31,7 +31,12 @@ struct Model {
     Model(Gate &g,const string &source,const string &cache,int slots,int mode_id,int depth,loyal_io_mode mode,
           loyal_io_backend backend):
         pool(g),w(pool,source,cache),ple(g,cache+"/pages",depth,backend==LOYAL_IO_POSIX?mode:LOYAL_IO_RANDOM),
-        experts(pool,cache+"/bank",slots,mode_id,depth,mode,backend),attention(10),delta(30) {}
+        experts(pool,cache+"/bank",slots,mode_id,depth,mode,backend),
+#if defined(PUPS_LAB) && defined(PUPS_LOOP_PROBE)
+        attention(recurrence::blocks()/4),delta(3*recurrence::blocks()/4) {}
+#else
+        attention(10),delta(30) {}
+#endif
 
     Row mlp(const string &p,Row &h,int n,int layer) {
         Row logits=w.project(p+"gate",h,n);
@@ -121,7 +126,15 @@ struct Model {
             embed(tokens,x);
         }
         input_wait_ns+=bnr_monotonic_ns()-wait;
+#if defined(PUPS_LAB) && defined(PUPS_LOOP_PROBE)
+        recurrence::Session loop;
+        for (int state=0;state<recurrence::blocks();state++) {
+            const int l=recurrence::layer(state);
+            loop.before(pool,x,state);
+#else
         for (int l=0;l<40;l++) {
+            const int state=l;
+#endif
             pool.gate.check();
             string p="layers."+std::to_string(l)+".";
             if (l==1) {
@@ -145,10 +158,10 @@ struct Model {
             auto before=bnr_monotonic_ns();
             Mix a(w,p+"attn_hyper_connection.",x.data(),n);
             if (l%4==3) {
-                a.add(x,attention[l/4].run(w,p+"self_attn.",a.blend,n,position));
+                a.add(x,attention[state/4].run(w,p+"self_attn.",a.blend,n,position));
                 attention_ns+=bnr_monotonic_ns()-before;
             } else {
-                a.add(x,delta[l-l/4].run(w,p+"linear_attn.",a.blend,n));
+                a.add(x,delta[state-state/4].run(w,p+"linear_attn.",a.blend,n));
                 delta_ns+=bnr_monotonic_ns()-before;
             }
             before=bnr_monotonic_ns();
@@ -233,7 +246,13 @@ int main(int argc,char **argv) {
             fprintf(stderr,"refused: need a fresh level-0 lease, cold sensors, 80 C target and free memory\n");
             return 40;
         }
+#if defined(PUPS_LAB) && defined(PUPS_EFFORT_PROBE)
+        require(!strcmp(argv[3],"mock") && !getenv("PUPS_RESTORE") && !getenv("PUPS_SAVE")
+                && !getenv("PUPS_SAVE_TURN"),"isolated effort probe");
+        int steps=bounded(argv[5],1,1024);
+#else
         int steps=bounded(argv[5],1,64);
+#endif
         struct stat st{};
         require(!lstat(argv[4],&st) && S_ISREG(st.st_mode) && st.st_size>0 &&
                 !(st.st_size%4) && st.st_size/4+steps-1<=LOYAL_INDEX_CONTEXT,"invalid prompt length");

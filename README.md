@@ -21,6 +21,8 @@ is a separate single-console candidate.
 the unaided, retrieval, dependency lookup and prefix-reuse experiments.
 [Specializing Pups](docs/PUPS-SPECIALISTS.md) compares tool selection
 and a frozen-model experiment with separate low-rank adjustments.
+[The transfer experiments](docs/PUPS-TRANSFER-LAB.md) test dsh-specific
+LoRA, repeated layers and a separate host for the harness.
 [Check attended admission first](docs/PUPS-ADMISSION.md) before console work.
 
 The first package is the unchanged Garlic Qwen3.5-9B control. Published-precision Ternary-Bonsai-2-9B, Ornith-1.5-9B and Bonsai 2.5 27B follow in gate order. Every model runs whole on one console.

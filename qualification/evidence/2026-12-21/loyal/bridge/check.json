@@ -1,0 +1,179 @@
+{
+  "scope": "Pinned FP32 bridge on two synthetic positions. Each operation tested separately. No decoder execution, no model quality or timing claim.",
+  "console_qualified": false,
+  "revision": "1574631bdf25566d969a65292cc41234da4228c8",
+  "config_sha256": "9eb222e64ec11f3c52f11962a92b28f6b812ffbcda0e265eb9c8c91c91082ab7",
+  "weights_sha256": "c1c81ce74de1d82389cdc172cbd4ff01404f2877853b45532389dcbdbb0f54cc",
+  "numpy": "2.5.1",
+  "safetensors": "0.8.0",
+  "tensors": 46,
+  "parameters": 12812288,
+  "payload_bytes": 51249152,
+  "results": [
+    {
+      "total": 2,
+      "extra_pass": 1,
+      "slots": [
+        0,
+        0
+      ],
+      "before_layer": 12,
+      "max_abs_error": 5.092841046661079e-07,
+      "relative_l2_change": 0.09811862154431626
+    },
+    {
+      "total": 2,
+      "extra_pass": 1,
+      "slots": [
+        0,
+        0
+      ],
+      "before_layer": 15,
+      "max_abs_error": 4.6481223936467586e-07,
+      "relative_l2_change": 0.013202301776403195
+    },
+    {
+      "total": 2,
+      "extra_pass": 1,
+      "slots": [
+        0,
+        0
+      ],
+      "before_layer": 19,
+      "max_abs_error": 6.412580608738949e-07,
+      "relative_l2_change": 0.01468312896947333
+    },
+    {
+      "total": 2,
+      "extra_pass": 1,
+      "slots": [
+        0,
+        0
+      ],
+      "before_layer": 23,
+      "max_abs_error": 5.374452456408108e-07,
+      "relative_l2_change": 0.015801216405290062
+    },
+    {
+      "total": 2,
+      "extra_pass": 1,
+      "slots": [
+        0,
+        0
+      ],
+      "before_layer": 27,
+      "max_abs_error": 4.721386384076709e-07,
+      "relative_l2_change": 0.017639279351894067
+    },
+    {
+      "total": 3,
+      "extra_pass": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "before_layer": 12,
+      "max_abs_error": 5.539400227405622e-07,
+      "relative_l2_change": 0.09415316474928283
+    },
+    {
+      "total": 3,
+      "extra_pass": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "before_layer": 15,
+      "max_abs_error": 4.77554106481648e-07,
+      "relative_l2_change": 0.009315732409966332
+    },
+    {
+      "total": 3,
+      "extra_pass": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "before_layer": 19,
+      "max_abs_error": 4.711248866584583e-07,
+      "relative_l2_change": 0.01049034154288327
+    },
+    {
+      "total": 3,
+      "extra_pass": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "before_layer": 23,
+      "max_abs_error": 4.748970923174056e-07,
+      "relative_l2_change": 0.011091761019478886
+    },
+    {
+      "total": 3,
+      "extra_pass": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "before_layer": 27,
+      "max_abs_error": 4.519283072212943e-07,
+      "relative_l2_change": 0.012206133729346702
+    },
+    {
+      "total": 3,
+      "extra_pass": 2,
+      "slots": [
+        1,
+        0
+      ],
+      "before_layer": 12,
+      "max_abs_error": 6.379957557811622e-07,
+      "relative_l2_change": 0.09797180862521249
+    },
+    {
+      "total": 3,
+      "extra_pass": 2,
+      "slots": [
+        1,
+        0
+      ],
+      "before_layer": 15,
+      "max_abs_error": 4.793558039395407e-07,
+      "relative_l2_change": 0.013017461280900129
+    },
+    {
+      "total": 3,
+      "extra_pass": 2,
+      "slots": [
+        1,
+        0
+      ],
+      "before_layer": 19,
+      "max_abs_error": 4.7382760293146475e-07,
+      "relative_l2_change": 0.014467881325250046
+    },
+    {
+      "total": 3,
+      "extra_pass": 2,
+      "slots": [
+        1,
+        0
+      ],
+      "before_layer": 23,
+      "max_abs_error": 4.5759312961024534e-07,
+      "relative_l2_change": 0.015610442879051228
+    },
+    {
+      "total": 3,
+      "extra_pass": 2,
+      "slots": [
+        1,
+        0
+      ],
+      "before_layer": 27,
+      "max_abs_error": 4.5056446040803166e-07,
+      "relative_l2_change": 0.017393391676818474
+    }
+  ]
+}

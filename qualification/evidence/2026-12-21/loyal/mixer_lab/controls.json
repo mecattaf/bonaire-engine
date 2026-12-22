@@ -1,0 +1,23 @@
+{
+  "console_qualified": false,
+  "scope": "Strix lab, synthetic telemetry",
+  "positions": 54,
+  "slots": 2618,
+  "binary_sha256": "03b826087391905e23740272a381f97cca4f137a4cd3cff18d82e83a822f31e7",
+  "default_sha256": "4e7b60bf2f9e718941f70b380791478eac53eddc8d6ebc802f67cfe69f763d6a",
+  "source": {
+    "engines/loyal/pups/graph.h": "b87a93f8fe9983c7c24f22cef720703581c7c36e45cf98ac1b0521eaf0380bca",
+    "engines/loyal/pups/trial.cpp": "aecbc3fcdd8538b6367ff39331f400dc85b66989a53fe670c98562560e0a9d48",
+    "references/loyal_memory/mixer_lab.cpp": "5a3e1769c52d2196774133ac13863c1bc47e8ce459cc727ea795c61ca077ac07"
+  },
+  "prompt_sha256": "40f5dd18dc870a2df6182b88b532754a80798aee260982e9bb3c4ca9257dcc58",
+  "feature_bytes": 32768,
+  "feature_mode": "0600",
+  "feature_sha256": "4a9aa61610e154a164cd221f7871e17488e3b26f31572b583f98b3c0fe3284f0",
+  "synthetic_sha256": "2141e2b31bfce5f107bd5a6b929057e4f89814d22a4330b339cd8ae3f0c15113",
+  "scores": {
+    "capture": "45812dafc7203238b4daa3136d9cc1f433e04a067abf7497f97e5c72decc2761",
+    "zero": "45812dafc7203238b4daa3136d9cc1f433e04a067abf7497f97e5c72decc2761",
+    "synthetic": "aff321b3905cc51a3c022f202a2fc82e044600a10f258fbfa722a6f1b6fcc555"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "revision": "b9620df2d09738fbf84b5a641cfa7086c59bf2d1",
+  "weights_sha256": "919c6168ec4a209092a9495306631eb0748d5fade7273a4ceee2a0498534a287",
+  "config_sha256": "d6bcb292250204a51ed592cb3f23d650bf7e744bf414cc3bae802169d58865e5",
+  "base": "Qwen/Qwen4-35B-A3B",
+  "rank": 32,
+  "alpha": 64,
+  "tensors": 80,
+  "dtype": "F32",
+  "bytes": 27537056,
+  "scalars": 6881280,
+  "groups": {
+    "k": {
+      "delta_over_loyal_l2": 0.0012678551
+    },
+    "o": {
+      "delta_over_loyal_l2": 0.0008631495
+    },
+    "q": {
+      "delta_over_loyal_l2": 0.001343225,
+      "gate_fraction_squared": 0.4966681873
+    },
+    "v": {
+      "delta_over_loyal_l2": 0.0009306435
+    }
+  },
+  "console_qualified": false
+}

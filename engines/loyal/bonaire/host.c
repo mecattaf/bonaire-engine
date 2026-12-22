@@ -130,6 +130,11 @@ fail:
     return NULL;
 }
 
+int loyal_host_matches_experts(const struct loyal_host *h,
+                               const struct loyal_mapping *parts, size_t count) {
+    return h && loyal_cache_matches_spans(h->cache, parts, count);
+}
+
 void loyal_host_poison(struct loyal_host *h) { if (h) h->poison=1; }
 static int reject(struct loyal_host *h) { loyal_host_poison(h); return -1; }
 

@@ -47,6 +47,8 @@ The [single-position executor](../engines/loyal/bonaire/executor.c) now rejects 
 
 The [isolated boundary fixture](../engines/loyal/bonaire/test_age_boundary.c) connects the real executor to the existing CPU stream double and test host callbacks. It carries the same BNE session, state allocation, native index and cache owner across each pair of positions. It checks sentinel values at both ends of each referenced 512-element KV row. Across 0–1, 2,050–2,051 and 16,382–16,383, the fixture inspected 164,020 KV references and 3,840 expert references. Artificial prior history is zero. It also checks retained and failed waits, stale tickets, invalid mappings, overflowing allocations and the 16K frontier. This exercises one position at a time. Production host wiring stays unchanged.
 
+The [host](../engines/loyal/bonaire/host.c) and the executor receive their expert maps separately. Matching sizes alone could let the host write to another arena while returning plausible offsets. The executor now compares the immutable mapping copy inside the cache against the arena before qualification and again immediately before session begin. Every base, slot count and part order must match. A [CPU fixture](../engines/loyal/bonaire/test_host_identity.c) exercises the real predicate and cache with adjacent mappings, a reversed array, a resized or substituted part, a flat allocation and actual synthetic promotions. The [executor double](../engines/loyal/bonaire/test_executor.c) also changes the binding after planning and verifies refusal before any write. The owner remains responsible for allocation lifetime, physical GPU backing and content verification.
+
 A device trial would also need room outside the arena totals above. The [device runtime](../device/runtime.c) allocates a separate instruction buffer on submission, rounded for the queried alignment and physical pages. A GTT budget equal to the arena alone would leave no room for that allocation.
 
 ## Four cold roles
@@ -93,7 +95,7 @@ cmp native.json qualification/evidence/2026-12-21/loyal/bonaire_review/native.js
 
 All six tests passed on Strix. A separate undefined-behavior sanitizer run covered 36 graph cases, all 42 native cases and the eight negative controls. The full-byte fixture also passed AddressSanitizer. Controls reject aliased work, input or readback, reversed state updates, future attention IDs, unsupported native age batching, expired offsets and a retained simulated wait.
 
-The replay used Clang 21.1.8. A second build using GCC 16.2.0 and static musl reproduced every counter and negative control on the same host. The [Jaguar ISA audit](../qualification/evidence/2026-12-21/loyal/bonaire_review/jaguar-audit.json) found no prohibited instructions in seven host test executables. None contains a console entrypoint.
+The replay used Clang 21.1.8. A second build using GCC 16.2.0 and static musl reproduced every counter and negative control on the same host. The [Jaguar ISA audit](../qualification/evidence/2026-12-21/loyal/bonaire_review/jaguar-audit.json) found no prohibited instructions in eight host test executables. None contains a console entrypoint.
 
 With `CC` set to the musl compiler, `BONAIRE_LOYAL_CLANG` unset and `OBJDUMP` pointing to GNU objdump, use a fresh compute-side scratch checkout.
 
@@ -109,5 +111,5 @@ assert native_result == json.loads((review.DATA / "bonaire_review/native.json").
 result = review.replay(Path.cwd() / "jaguar-review")
 assert result == json.loads((review.DATA / "bonaire_review/replay.json").read_text())
 PY
-~/.local/bin/runtime-test -- python3 -B tools/check_jaguar.py jaguar-review default enabled full metadata executor boundary --objdump "$OBJDUMP"
+~/.local/bin/runtime-test -- python3 -B tools/check_jaguar.py jaguar-review default enabled full metadata executor boundary identity --objdump "$OBJDUMP"
 ```

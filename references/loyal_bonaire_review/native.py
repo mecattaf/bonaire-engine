@@ -32,6 +32,11 @@ def build(directory, *, flags=()):
     msg = build_and_test('full', 'bonaire/test_age_tile.c', enabled)
     if msg != 'full-payload slot and retirement checks passed':
         raise ValueError(msg)
+    identity = build_and_test('identity', 'bonaire/test_host_identity.c',
+                              ['-Idevice', '-Icommon', '-Iengines/common', '-Iengines/loyal/storage',
+                               '-ffunction-sections', '-fdata-sections', '-Wl,--gc-sections'])
+    if identity != 'host and cache mapping identity checked':
+        raise ValueError(identity)
     graph = ['-Idevice', '-Iengines/common', '-Iengines/loyal/storage', '-ffp-contract=off',
              '-ffunction-sections', '-fdata-sections', '-Wl,--gc-sections', '-lm',
              SOURCE / 'bonaire/executor.c', SOURCE / 'bonaire/graph.c',
@@ -79,6 +84,7 @@ def check(exe):
     files = [review.ROOT / p for p in (SOURCE / 'cache.c', SOURCE / 'cache.h', SOURCE / 'readers.c',
              SOURCE / 'test_cache.c', SOURCE / 'bonaire/age_tile.h', SOURCE / 'bonaire/age_tile.inc',
              SOURCE / 'bonaire/test_age_boundary.c', SOURCE / 'bonaire/test_executor.c',
+             SOURCE / 'bonaire/test_host_identity.c',
              SOURCE / 'bonaire/executor.h', SOURCE / 'bonaire/arena.h', SOURCE / 'bonaire/host.h',
              Path('engines/common/stream.h'),
              SOURCE / 'bonaire/test_age_tile.c', HERE / 'native.c', HERE / 'native.py')]
@@ -86,7 +92,8 @@ def check(exe):
               for p in [*files, RECEIPT]}
     return dict(scope='CPU-only native cache. Full synthetic slots in unit test, tags in trace replay.',
                 console_qualified=False, default_cache_test=True, enabled_cache_test=True,
-                full_payload_test=True, all_distinct_slots=10240, counters=list(KEYS), matched=matched,
+                full_payload_test=True, host_identity_test=True,
+                all_distinct_slots=10240, counters=list(KEYS), matched=matched,
                 cpu_executor=(exe.parent / 'boundary.txt').read_text().splitlines(),
                 checked_slots=slots, source_and_replay_sha256=hashes)
 

@@ -76,6 +76,7 @@ class GraphTest(unittest.TestCase):
         self.assertEqual(actual, json.loads((lab.DATA / 'bonaire_review/native.json').read_text()))
         self.assertEqual(sum(map(len, actual['matched'].values())), 42)
         self.assertEqual(actual['checked_slots'], 2253440)
+        self.assertTrue(actual['host_identity_test'])
         self.assertEqual(actual['cpu_executor'], [
             'positions 0 and 1, 60 KV references, 1280 expert references',
             'positions 2050 and 2051, 81980 KV references, 1280 expert references',

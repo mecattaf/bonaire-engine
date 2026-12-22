@@ -14,6 +14,9 @@ struct loyal_host *loyal_host_open(const char *prepared, const uint8_t *small,
                                    size_t count,void *host,size_t host_bytes,
                                    enum loyal_io_mode mode,int (*stop)(void *),void *ctx);
 void loyal_host_close(struct loyal_host *h);
+/* Slot descriptors are offsets relative to this exact ordered map. */
+int loyal_host_matches_experts(const struct loyal_host *h,
+                               const struct loyal_mapping *parts, size_t count);
 
 /* CPU access requires a retired fence. The first call fills signs, table,
  * and ascending positions. An error poisons this session. */

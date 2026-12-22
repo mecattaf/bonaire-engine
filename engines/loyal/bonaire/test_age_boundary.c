@@ -176,6 +176,7 @@ static void setup_row(unsigned pos, bool head, enum fault fault) {
     f.arena.buffers[LG_STATE - 1].bo->cpu = g.state;
     for (unsigned i = 0; i < 2; ++i) {
         f.arena.experts[i] = g.parts[i];
+        f.host.parts[i] = g.parts[i];
         f.arena.resources[f.arena.first[LG_EXPERTS - 1] + i]->cpu = g.parts[i].base;
     }
 }

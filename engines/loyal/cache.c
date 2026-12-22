@@ -121,6 +121,16 @@ static struct loyal_cache *create(const struct loyal_mapping *parts, size_t coun
     return c;
 }
 
+int loyal_cache_matches_spans(const struct loyal_cache *c,
+                              const struct loyal_mapping *parts, size_t count) {
+    if (!c || !parts || count != c->part_count)
+        return 0;
+    for (size_t i = 0; i < count; ++i)
+        if (parts[i].base != c->parts[i].base || parts[i].slots != c->parts[i].slots)
+            return 0;
+    return 1;
+}
+
 static unsigned char *take_gpu(struct loyal_cache *c) {
     size_t at = c->gpu_capacity - c->gpu.available;
     for (size_t i = 0; i < c->part_count; ++i) {

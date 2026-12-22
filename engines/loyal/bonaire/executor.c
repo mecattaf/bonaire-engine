@@ -77,7 +77,8 @@ static bool ready(const struct loyal_execution *r) {
     return slots >= 8 && slots <= 1958 && experts->id == LG_EXPERTS && !experts->offset &&
            experts->bytes == loyal_graph_bytes(LG_EXPERTS, slots) &&
            (parts == 1 ? experts->bo == a->resources[first] && !experts->span
-                       : experts->span && !experts->bo);
+                       : experts->span && !experts->bo) &&
+           loyal_host_matches_experts(r->host, a->experts, parts);
 }
 
 static int emit(void *ctx, const bne_call *call, bnr_error *e) {

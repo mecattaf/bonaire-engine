@@ -29,12 +29,15 @@ enum fault {
     WRITE_REJECT,
     HOST_REJECT,
     LATE_FENCE,
-    FINISH_REJECT
+    FINISH_REJECT,
+    REMAP_AFTER_PLAN
 };
 
 struct loyal_host {
     unsigned begin, routes, selects, finishes;
     bool poisoned;
+    size_t count;
+    struct loyal_mapping parts[LG_PARTS_MAX];
 };
 struct loyal_bindings {
     bne_kernel slot;
@@ -101,6 +104,10 @@ static int qualify(void *ctx, const struct loyal_execution *run, unsigned pos, b
     CHECK(ctx == &f && run == &f.run && pos == f.pos && head == f.head);
     CHECK(!f.host.begin && !f.writes && !f.session.in_flight);
     ++f.qualified;
+    if (f.fault == REMAP_AFTER_PLAN && f.qualified == 2) {
+        /* Model a stale host binding. All arena BO checks still succeed. */
+        f.host.parts[1].base = &f;
+    }
     if (f.fault == DENY || (f.fault == REVOKE && f.qualified == 2))
         return BNR_UNSUPPORTED;
     return 0;
@@ -192,6 +199,15 @@ void bnr_cpu_write_complete(void) {
     check_idle();
     ++f.barriers;
 }
+int loyal_host_matches_experts(const struct loyal_host *h,
+                               const struct loyal_mapping *parts, size_t count) {
+    if (h->count != count)
+        return 0;
+    for (size_t i = 0; i < count; ++i)
+        if (h->parts[i].base != parts[i].base || h->parts[i].slots != parts[i].slots)
+            return 0;
+    return 1;
+}
 int loyal_host_begin(struct loyal_host *h, unsigned pos, uint32_t token, struct loyal_input *in) {
     check_idle();
     CHECK(h == &f.host && !h->begin && in == &f.input && pos == f.pos && token == 42);
@@ -265,6 +281,8 @@ static void setup(unsigned pos, bool head, enum fault fault) {
             }
         }
     }
+    f.host.count = a->parts[LG_EXPERTS - 1];
+    memcpy(f.host.parts, a->experts, f.host.count * sizeof(*a->experts));
     a->resources[a->count - 2]->usage = BNR_KERNARGS;
     a->resources[a->count - 2]->cpu = a->resources[a->count - 2];
     a->resources[a->count - 2]->size = 16384;
@@ -308,6 +326,18 @@ int main(void) {
     setup(0, true, OK);
     f.arena.experts[1].base = NULL;
     CHECK(execute() == BNR_GATE_FAILED);
+    setup(0, true, OK);
+    f.host.parts[0].base = &f;
+    CHECK(execute() == BNR_GATE_FAILED && !f.qualified && !f.planned && !f.writes);
+    setup(0, true, OK);
+    --f.host.parts[1].slots;
+    CHECK(execute() == BNR_GATE_FAILED && !f.qualified && !f.writes);
+    setup(0, true, OK);
+    --f.host.count;
+    CHECK(execute() == BNR_GATE_FAILED && !f.qualified && !f.writes);
+    setup(0, true, REMAP_AFTER_PLAN);
+    CHECK(execute() == BNR_GATE_FAILED && f.qualified == 2 && f.planned && !f.writes);
+    CHECK(!f.host.begin && !f.session.in_flight && !f.session.committed && !f.session.poisoned);
     setup(0, true, OK);
     --f.arena.buffers[LG_STATE - 1].bytes;
     CHECK(execute() == BNR_GATE_FAILED && !f.qualified);

@@ -44,6 +44,11 @@ struct loyal_cache *loyal_cache_create_spans(const struct loyal_mapping *parts, 
                                              void *host, size_t host_bytes, loyal_read_fn read_slot,
                                              loyal_many_fn many, void *ctx);
 
+/* Original ordered CPU mappings, compared by value. The device owner still
+ * verifies VA backing, lifetime and retirement of the associated BOs. */
+int loyal_cache_matches_spans(const struct loyal_cache *cache,
+                              const struct loyal_mapping *parts, size_t count);
+
 /* Optional streaming trial. Select once before any use of a spans cache.
  * Reserve eight transient GPU slots. Requires at least 16 GPU slots and
  * eight host slots. No layer-batched prefill in this mode. */

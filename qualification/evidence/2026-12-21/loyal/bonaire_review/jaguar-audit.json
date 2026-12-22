@@ -11,37 +11,43 @@
     },
     {
       "binary": "default",
-      "decoded_instructions": 12857,
+      "decoded_instructions": 12884,
       "forbidden": [],
       "passed": true
     },
     {
       "binary": "enabled",
-      "decoded_instructions": 13501,
+      "decoded_instructions": 13534,
       "forbidden": [],
       "passed": true
     },
     {
       "binary": "full",
-      "decoded_instructions": 12799,
+      "decoded_instructions": 12832,
       "forbidden": [],
       "passed": true
     },
     {
       "binary": "metadata",
-      "decoded_instructions": 13236,
+      "decoded_instructions": 13269,
       "forbidden": [],
       "passed": true
     },
     {
       "binary": "executor",
-      "decoded_instructions": 9314,
+      "decoded_instructions": 9424,
       "forbidden": [],
       "passed": true
     },
     {
       "binary": "boundary",
-      "decoded_instructions": 18212,
+      "decoded_instructions": 18264,
+      "forbidden": [],
+      "passed": true
+    },
+    {
+      "binary": "identity",
+      "decoded_instructions": 10278,
       "forbidden": [],
       "passed": true
     }

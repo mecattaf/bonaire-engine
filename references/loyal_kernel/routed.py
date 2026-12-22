@@ -22,8 +22,10 @@ from references.loyal import LEVELS
 def _compile():
     with tempfile.TemporaryDirectory() as folder:
         lib = Path(folder) / 'routed.so'
+        # This reference uses Clang vector types and needs no host ISA probe.
+        # A virtual CPU can expose inconsistent AVX10 feature combinations.
         subprocess.run([os.environ.get('BONAIRE_LOYAL_CLANG', 'clang'), '-std=c11', '-O3',
-                        '-march=native', '-ffp-contract=off', '-fno-strict-aliasing',
+                        '-ffp-contract=off', '-fno-strict-aliasing',
                         '-Wall', '-Wextra', '-Werror', '-fPIC', '-shared',
                         str(Path(__file__).with_suffix('.c')), '-o', str(lib)], check=True)
         fn = c.CDLL(str(lib)).project

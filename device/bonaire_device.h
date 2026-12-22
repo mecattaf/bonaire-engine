@@ -87,6 +87,10 @@ int bnr_device_set_gate(bnr_device *device, const bnr_gate *gate, bnr_error *err
 int bnr_check_ledger(const bnr_caps *caps, const bnr_gate *gate, bnr_error *error);
 /* Close/free refuse outstanding fences instead of releasing GPU-owned memory. */
 int bnr_device_close(bnr_device *device, bnr_error *error);
+/* Optional private command storage for a serial Linux session. Must be
+ * reserved once on a gated, idle device, in dwords. Charged against GTT.
+ * Submit fails on excess length. The storage lives until device close. */
+int bnr_device_reserve_ib(bnr_device *device, size_t max_dw, bnr_error *error);
 int bnr_bo_alloc(bnr_device *device, uint64_t bytes, uint64_t alignment, enum bnr_domain domain,
                  enum bnr_usage usage, bnr_bo **buffer, bnr_error *error);
 /* One reserved GPU VA span can be backed by several ordinary <=256MiB BOs.

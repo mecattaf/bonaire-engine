@@ -25,6 +25,8 @@ struct bnr_device {
     uint64_t allocated_bytes, gtt_bytes, vram_bytes;
     size_t bo_count, fence_count, span_count;
     bool gated, poisoned;
+    bnr_bo *reserved_ib;
+    size_t reserved_ib_dw;
 };
 struct bnr_bo_private {
     bnr_device *device;

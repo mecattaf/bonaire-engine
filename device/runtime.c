@@ -108,11 +108,31 @@ int bnr_device_open(const char *node, const bnr_gate *g, bnr_device **out, bnr_e
     *out = d;
     return BNR_OK;
 }
+int bnr_device_reserve_ib(bnr_device *d, size_t max_dw, bnr_error *e) {
+    if (!d || !d->gated || d->reserved_ib || d->fence_count || !max_dw || max_dw > MAX_BO / 4)
+        return bnr_error_set(e, BNR_GATE_FAILED, EINVAL, "invalid serial IB reservation");
+    uint64_t size = d->caps.ib_size_alignment ? d->caps.ib_size_alignment : 32;
+    uint64_t start = d->caps.ib_start_alignment ? d->caps.ib_start_alignment : 256;
+    if (!power2(size) || !power2(start) || size > MAX_BO || start > MAX_BO)
+        return bnr_error_set(e, BNR_UNSUPPORTED, 0, "unsupported kernel IB alignment");
+    int rc = bnr_bo_alloc(d, align_up(max_dw * 4, size), start, BNR_GTT_USWC, BNR_IB,
+                          &d->reserved_ib, e);
+    if (!rc)
+        d->reserved_ib_dw = max_dw;
+    return rc;
+}
 int bnr_device_close(bnr_device *d, bnr_error *e) {
     if (!d)
         return BNR_OK;
-    if (d->bo_count || d->fence_count || d->span_count)
+    if (d->bo_count != (size_t)(d->reserved_ib != NULL) || d->fence_count || d->span_count)
         return bnr_error_set(e, BNR_INFRA, EBUSY, "device still owns buffers or fences");
+    if (d->reserved_ib) {
+        int rc = bnr_bo_free(d->reserved_ib, e);
+        if (rc) {
+            d->poisoned = true;
+            return rc;
+        }
+    }
     d->ops->close(d->backend);
     free(d);
     return BNR_OK;
@@ -634,7 +654,18 @@ int bnr_submit(bnr_device *d, const bnr_pm4 *ib, bnr_bo *const *resources, size_
         return bnr_error_set(e, BNR_UNSUPPORTED, 0, "unsupported kernel IB alignment");
     }
     uint64_t padded = align_up(ib->used_dw * 4, size_align);
-    int rc = bnr_bo_alloc(d, padded, start_align, BNR_GTT_USWC, BNR_IB, &p->ib, e);
+    /* The per-device fence check above serializes command-buffer reuse.
+     * Keep validation, both lease checks, CPU publication and reference
+     * ownership identical to the one-shot IB path. */
+    int rc;
+    if (d->reserved_ib) {
+        p->ib = d->reserved_ib;
+        rc = ib->used_dw > d->reserved_ib_dw || padded > p->ib->size
+                 ? bnr_error_set(e, BNR_GATE_FAILED, ERANGE, "submission exceeds reserved IB")
+                 : bnr_bo_cpu_write_begin(p->ib, e);
+    } else {
+        rc = bnr_bo_alloc(d, padded, start_align, BNR_GTT_USWC, BNR_IB, &p->ib, e);
+    }
     if (rc) {
         free(p->resources);
         free(p);
@@ -656,7 +687,7 @@ int bnr_submit(bnr_device *d, const bnr_pm4 *ib, bnr_bo *const *resources, size_
      * Nothing is in flight yet, so refuse and release only this private IB. */
     if (d->gate.lease_check(d->gate.lease_userdata)) {
         bnr_error cleanup_error = {0};
-        int cleanup = bnr_bo_free(p->ib, &cleanup_error);
+        int cleanup = d->reserved_ib ? 0 : bnr_bo_free(p->ib, &cleanup_error);
         free(handles);
         free(p->resources);
         free(p);
@@ -674,7 +705,7 @@ int bnr_submit(bnr_device *d, const bnr_pm4 *ib, bnr_bo *const *resources, size_
     free(handles);
     if (rc) {
         bnr_error cleanup_error = {0};
-        int cleanup = bnr_bo_free(p->ib, &cleanup_error);
+        int cleanup = d->reserved_ib ? 0 : bnr_bo_free(p->ib, &cleanup_error);
         free(p->resources);
         free(p);
         if (cleanup) {
@@ -733,7 +764,7 @@ int bnr_fence_release(bnr_device *d, bnr_fence *f, bnr_error *e) {
         return bnr_error_set(e, BNR_INFRA, EBUSY,
                              "GPU completion not established; resources retained");
     ((struct bnr_bo_private *)p->ib->private_data)->references = 0;
-    int rc = bnr_bo_free(p->ib, e);
+    int rc = d->reserved_ib ? 0 : bnr_bo_free(p->ib, e);
     if (rc)
         return rc;
     for (size_t i = 0; i < p->count; i++)

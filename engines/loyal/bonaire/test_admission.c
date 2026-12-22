@@ -1,0 +1,42 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+#define main pups_gpu_entry
+#include "run.c"
+#undef main
+
+static void *release_hold(void *arg) {
+    struct owner *o = arg;
+    nanosleep(&(struct timespec){0, 50000000}, NULL);
+    atomic_store(&o->paused, false);
+    return NULL;
+}
+int main(void) {
+    bnr_lease l = {.level = 1, .prefill_chunk_limit = 16};
+    if (allowed(&l, true) || !allowed(&l, false))
+        return 1;
+    l.level = 2;
+    if (allowed(&l, false))
+        return 2;
+    l.level = 0;
+    if (allowed(&l, false))
+        return 3;
+    l.prefill_chunk_limit = 64;
+    if (!allowed(&l, true))
+        return 4;
+    l.idle_gap_ms = 10;
+    if (allowed(&l, false))
+        return 5;
+    struct owner o = {.issued = bnr_monotonic_ns(), .paused = true};
+    pthread_t thread;
+    if (pthread_create(&thread, NULL, release_hold, &o))
+        return 6;
+    int rc = stop(&o);
+    if (rc || atomic_load(&o.paused) || pthread_join(thread, NULL))
+        return 7;
+    atomic_store(&o.issued, 0);
+    atomic_store(&o.paused, true);
+    if (stop(&o) != BNR_GOVERNOR_STOP)
+        return 8;
+    atomic_store(&o.issued, bnr_monotonic_ns());
+    atomic_store(&o.paused, false);
+    return stop(&o) == BNR_GOVERNOR_STOP ? 0 : 9;
+}

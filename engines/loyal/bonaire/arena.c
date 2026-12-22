@@ -9,6 +9,7 @@ static uint64_t page(uint64_t bytes) { return (bytes+4095)&~UINT64_C(4095); }
 /* Consecutive 256-slot blocks keep every physical expert page-aligned at
  * the split, without a gap in its shader-visible 850,688-byte stride. */
 static int allocate(struct loyal_arena *a,bnr_device *d,unsigned slots,enum loyal_buffer id,
+                    bne_policy_fn policy,void *ctx,
                     bnr_error *e) {
     bne_buffer *b=&a->buffers[id-1];
     b->id=id;
@@ -31,6 +32,13 @@ static int allocate(struct loyal_arena *a,bnr_device *d,unsigned slots,enum loya
         if (id==LG_STATE) usage=BNR_STATE;
         if (id==LG_WORK || id==LG_INPUT) usage=BNR_WORKSPACE;
         if (id==LG_READ) { usage=BNR_READBACK; domain=BNR_GTT_CACHED; }
+        /* Some kernels retain idle TTM pages. Check before each bounded
+         * allocation, rather than double-counting or assuming pool reuse. */
+        if (!bnr_device_caps(d)->mock) {
+            bne_submission_policy admission={0};
+            CHECK(policy(ctx,&admission,e));
+            if (admission.level) return BNR_GOVERNOR_STOP;
+        }
         bnr_bo **bo=&a->resources[a->count];
         if (b->span)
             CHECK(bnr_bo_alloc_in_span(b->span,off,bytes,4096,domain,usage,bo,e));
@@ -63,7 +71,7 @@ int loyal_arena_open(struct loyal_arena *a,bnr_device *d,const loyal_bindings *b
     a->resources[a->count++]=loyal_bindings_code(bindings);
     a->gtt_bytes=a->resources[0]->size;
     for (unsigned id=LG_SHARED;id<=LG_LAST;id++)
-        CHECK(allocate(a,d,slots,id,e));
+        CHECK(allocate(a,d,slots,id,policy,ctx,e));
     struct loyal_input *input=a->buffers[LG_INPUT-1].bo->cpu;
     for (unsigned j=0;j<LOYAL_INDEX_MAX_IDS;j++) input->all[j]=j;
     bnr_cpu_write_complete();

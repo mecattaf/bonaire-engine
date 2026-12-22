@@ -2,10 +2,9 @@
 
 ## 22 December 2026 — Pups on one original machine
 
-**Pups has no measured PS4 result.** The [field index](docs/PUPS-STUDIES.md)
+**[Pups v2 completed a short GPU trial on the CUH-1003A](docs/PUPS-GPU-TRIAL.md).** The [field index](docs/PUPS-STUDIES.md)
 separates three guarded CPU previews from the lab experiments. Keep Linux,
-the existing NAS and the published v2 checkpoint. The NAS network root was
-inactive at inspection. Begin with [the visible controller rehearsal](docs/PUPS-HUMAN-REHEARSAL.md)
+the existing NAS and the published v2 checkpoint. The GPU trial used the existing network root. Begin with [the visible controller rehearsal](docs/PUPS-HUMAN-REHEARSAL.md)
 and review [admission](docs/PUPS-ADMISSION.md) before Linux work.
 
 The [December 21 original](docs/PUPS-NATIVE.md) comes first, with separate
@@ -24,7 +23,7 @@ separate. None of the three previews ships model weights.
 | Can the host trust a tool proposal? | [Compact instructions with a source index](docs/PUPS-COMPACT.md) gave 10/12 exact positive proposals and 5/6 correct declines on new projects. | On [harder corrections](docs/PUPS-CONTRAST.md) that fell to 4/12 and 3/6. [Selective context](docs/PUPS-SELECTIVE.md) needs independent host review. |
 | Should we change the loader? | [Deferring first touch](docs/PUPS-COLD-BUFFERS.md) improved all twelve paired local starts. The biggest memory change was on early interruption. | The guarded path is unchanged. Check startup and sustained pressure on the target. |
 | Which adaptation should ship? | [Stock low effort](docs/PUPS-DECISIONS.md) completed 10/12 short tasks by 64 outputs. The fitted specialist lost on held-out exact calls. | Retain one pass. Keep the host responsible for scope. [Four menu rotations](docs/PUPS-METHOD-AUDIT.md) agreed on one wrong directory. |
-| Is the GPU ready? | [Schedule simulation](docs/PUPS-EXECUTOR.md) reaches position 16,383. Earlier physical 9B evidence applies to a different graph. | Pups needs actual allocations, visibility, calibration, admission, retirement and numerical review. |
+| Is the GPU ready? | [Short GPU run](docs/PUPS-GPU-TRIAL.md) matched the eight reference top fives. [Schedule simulation](docs/PUPS-EXECUTOR.md) reaches position 16,383. | Resolve the idle interrupt load and verify longer inputs, diverse prompts and sustained behavior. |
 
 ## 21 December 2026 — guarded Pack of Pups trial
 

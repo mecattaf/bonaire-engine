@@ -1,0 +1,305 @@
+# SPDX-License-Identifier: GPL-3.0-only
+"""Review a saved pups-gpu trial against the pinned coding prompt, offline.
+
+Example: python3 -IB gpu.py /path/to/one --prompt 1 --outputs 1
+Pass the expected prefix length and output count independently of the trial.
+The review checks receipts, not live device admission, identity or thermal coverage.
+"""
+import argparse
+from collections import Counter
+import hashlib
+import json
+from pathlib import Path
+import re
+import sys
+
+if __package__:
+    from . import check
+else:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import check
+
+require = check.require
+fields = check.fields
+MIB = 1 << 20
+PINS = {
+    'coding.json': '6c569861b4cd12213ef9fff360efad5073481d20f63dcef44824e17e027bcd52',
+    'coding.jsonl': '42c836f2863e176516f76e9aecf94d9884afc49afebe1e394129202b7d52328a',
+    'forward/coding.jsonl': '5a29f7dee833a535fd8d7e310f1c48fa0134f53ccd83862bda4ddf7ea731b136',
+    'native/final-local.jsonl': 'ade0321b1b9582a19e8429b50a7802517eb615b5d4c279e97cfff36a58ae1228',
+}
+
+
+def reference(prompt):
+    def pinned(name):
+        data = check.read(check.NATIVE.parent / name, 1 << 20)
+        require(hashlib.sha256(data).hexdigest() == PINS[name], 'changed reference ' + name)
+        return data
+
+    tokens = json.loads(pinned('coding.json'))[:prompt]
+    routes = json.loads(pinned('coding.jsonl').splitlines()[0])
+    first = json.loads(pinned('forward/coding.jsonl').splitlines()[prompt-1])['loyal']
+    expected = [(first['ids'], first['logits'])]
+    if prompt == 54:
+        # Continuation references only apply to the complete coding prompt.
+        for line in pinned('native/final-local.jsonl').splitlines()[2:]:
+            row = json.loads(line)
+            require(row['positions'] == 54 + len(expected), 'reference positions')
+            expected.append((row['top5'], row['logits']))
+    return tokens, routes, expected
+
+
+def first_routes(path, expected):
+    routes, notices = [], 0
+    for line in check.read(path).decode('ascii').splitlines():
+        if re.fullmatch(r'/nix/store/[a-z0-9_-]+(?:\.[a-z0-9-]+)*/share/libdrm/amdgpu\.ids: '
+                        r'No such file or directory', line):
+            notices += 1
+            continue
+        require(re.fullmatch(r'route [0-9]+(?: [0-9]+){8}', line), 'unexpected GPU stderr')
+        layer, *ids = map(int, line.split()[1:])
+        require(layer == len(routes) and len(set(ids)) == 8 and max(ids) < 256,
+                'invalid or unordered routing receipt')
+        routes.append(ids)
+    require(len(routes) == len(expected) == 40, 'missing or excess routes')
+    return dict(set_changes=[i for i, (a, b) in enumerate(zip(routes, expected)) if set(a) != set(b)],
+                order_changes=[i for i, (a, b) in enumerate(zip(routes, expected)) if a != b],
+                ordered_matches=sum(x == y for a, b in zip(routes, expected) for x, y in zip(a, b)),
+                libdrm_name_warnings=notices)
+
+
+def clock(row):
+    fields(row, dict(stage='clock', samples_completed=4, status=0, eop_100mhz_calibrated=True),
+           nested='samples interval_hz')
+    samples, hz = row['samples'], row['interval_hz']
+    require(isinstance(samples, list) and len(samples) == 4 and
+            isinstance(hz, list) and len(hz) == 3, 'clock sample count')
+    for s in samples:
+        fields(s, {}, 'eop_ticks monotonic_ns')
+        require(min(s.values()) > 0, 'missing timestamp')
+    for a, b, frequency in zip(samples, samples[1:], hz):
+        ticks = b['eop_ticks'] - a['eop_ticks']
+        ns = b['monotonic_ns'] - a['monotonic_ns']
+        require(ns > 0 and ticks > 0 and type(frequency) in (int, float)
+                and 97e6 <= frequency <= 103e6 and abs(ticks * 1e9 / ns - frequency) < 1e-5,
+                'inconsistent EOP calibration')
+
+
+def setup(rows, positions):
+    require(len(rows) > 8, 'incomplete GPU receipt')
+    slots = rows[0].get('gpu_slots')
+    require(type(slots) is int and slots in ((320,) if positions == 1 else (1536, 1958)),
+            'unexpected GPU pool')
+    host = 0 if positions == 1 else 2048
+    gtt = {320: 2127167488, 1536: 3161604096, 1958: 3520598016}[slots]
+    fields(rows[0], dict(stage='plan', gpu_slots=slots, host_slots=host,
+                        gtt=gtt, vram=896*MIB, host=256*MIB + host*850688, dispatch=False))
+    clock(rows[1])
+    for name, row in zip(('gtt', 'vram'), rows[2:4]):
+        fields(row, dict(stage=name, target_bytes=256*MIB, allocated_bytes=256*MIB,
+                         checked_bos=1, total_bos=1, os_reserve_bytes=400*MIB,
+                         context_budget_bytes=32*MIB, checksum_algorithm='mix-sum32-xor32-v1',
+                         background_load_qualified=False, ttm_swapout_observation=None, status=0),
+               'minimum_mem_available_bytes max_ns')
+        require(0 < row['max_ns'] < 160000000 and row['minimum_mem_available_bytes'] >= 128*MIB,
+                'invalid ' + name + ' calibration')
+    fields(rows[4], dict(stage='upload'))
+    fields(rows[5], dict(stage='uploaded', verified_pieces=11, verified_bytes=2382045184), 'elapsed_ns')
+    fields(rows[-1], dict(stage='ready'), 'elapsed_ns')
+    require(0 < rows[5]['elapsed_ns'] < rows[-1]['elapsed_ns'], 'invalid setup interval')
+    if rows[6].get('stage') == 'cache' or positions > 1:
+        cache = rows[6]
+        fields(cache, dict(stage='cache'), 'active_host_slots available_bytes')
+        room = (cache['available_bytes'] - (432 + 256 + 8)*MIB) // 850688
+        require(cache['active_host_slots'] == min(room, host), 'incorrect post-upload pool')
+        profile(rows[7:-2], rows[-2], positions)
+    else:
+        profile(rows[6:-2], rows[-2], positions)
+
+
+def probes(pos):
+    # Unique packed launches. Position-independent kernels share a measurement.
+    names = Counter({('prepare_qkv', 18): 10, ('index_score', 16*(pos+1)): 10,
+                     ('attn_part', 16*(pos//64+1)): 10, ('attn_merge', 16): 1,
+                     ('conv', 32): 30*(pos < 3) + (pos < 9)})
+    if pos == 0:
+        names.update({('u8_mv', 256): 81, ('u8_mv', 512): 100, ('u8_mv', 640): 10,
+                      ('u8_mv', 2048): 81, ('u8_mv', 4096): 30, ('u8_mv', 8192): 122,
+                      ('u8_mv', 248320): 1, ('bf16_mv', 4): 80, ('bf16_mv', 32): 60,
+                      ('bf16_mv', 256): 40, ('bf16_mv', 1): 40, ('hc_norm', 4): 84,
+                      ('delta_params', 32): 30, ('delta_step', 4096): 30, ('delta_out', 32): 30})
+        names.update([('embed', 2), ('hc_silu', 1), ('hc_blend', 8), ('residual', 32),
+                      ('mlp_add', 8), ('gate_up', 8192), ('down', 16384), ('fwht', 4),
+                      ('silu_fwht', 8), ('mix', 8), ('shared_mul', 2), ('router', 1),
+                      ('ple_row', 16), ('ple_gate', 4), ('ple_add', 32)])
+    return +names
+
+
+def profile(rows, summary, positions):
+    fields(summary, dict(positions=positions, measured_dispatches=len(rows), queue_ns=5000000),
+           nested='cost_sha256')
+    require(re.fullmatch('[a-f0-9]{64}', summary['cost_sha256']), 'bad profile digest')
+    seen = set()
+    counts = [Counter() for _ in range(positions)]
+    for row in rows:
+        fields(row, dict(samples=2), 'position groups max_wall_ns max_gpu_ticks bound_ns',
+               nested='layer kernel key')
+        key = row['key']
+        require(re.fullmatch('[a-f0-9]{64}', key) and key not in seen, 'invalid or repeated key')
+        seen.add(key)
+        pos, layer = row['position'], row['layer']
+        require(pos < positions and type(layer) is int and -1 <= layer <= 40 and
+                0 < row['groups'] <= 248320 and row['kernel'].startswith('loyal_'),
+                'bad probe geometry')
+        counts[pos][row['kernel'][6:], row['groups']] += 1
+        ns, ticks = row['max_wall_ns'], row['max_gpu_ticks']
+        require(ns and ticks and row['bound_ns'] == 3 * max(ns, 10 * ticks) <= 495000000,
+                'bad probe bound')
+    for pos, counts_at_pos in enumerate(counts):
+        require(counts_at_pos == probes(pos), 'missing or unexpected kernels at ' + str(pos))
+
+
+TRAFFIC = ('hits_gpu', 'hits_host', 'gpu_reads', 'gpu_writes')
+
+
+def measurements(row):
+    names = []
+    if any(key in row for key in TRAFFIC):
+        names.extend(TRAFFIC)
+    if 'bank_ns' in row:
+        names.append('bank_ns')
+    return names
+
+
+def predictions(rows, inputs, expected, before=None):
+    # Storage and transfer counters live for the entire session. EOP readings,
+    # wall time and submission counts are per position, including on replay.
+    baseline = before or {}
+    expert = baseline.get('expert_bytes', 0)
+    pages = baseline.get('page_bytes', 0)
+    extra = measurements(rows[0] if before is None else before)
+    previous = baseline
+    eop = 'gpu_ticks' in rows[0] or len(rows) > 1 or before is not None
+    counters = ['expert_bytes', 'page_bytes', 'step_ns', *extra]
+    if eop:
+        counters.extend(('gpu_ticks', 'submissions'))
+    comparisons = []
+    next_id = None
+    for pos, row in enumerate(rows):
+        token = inputs[pos] if pos < len(inputs) else next_id
+        head = pos >= len(inputs)-1
+        fields(row, dict(position=pos, input=token, gpu_execution=True, console_qualified=False),
+               ' '.join(counters),
+               nested='top5 logits' if head else '')
+        if eop:
+            require(41 <= row['submissions'] <= (1416 if head else 1410) and
+                    row['submissions'] <= row['gpu_ticks'] <= 50000000*row['submissions'] and
+                    row['gpu_ticks']*10 <= row['step_ns']*1.03, 'impossible EOP accounting')
+        ex, pg = row['expert_bytes'], row['page_bytes']
+        require(row['step_ns'] and 0 <= ex-expert <= 320*850688 and ex % 850688 == 0
+                and 0 <= pg-pages <= 16*4096 and pg % 4096 == 0, 'invalid step counters')
+        require(before is not None or pos or (ex == 320*850688 and pg == 16*4096),
+                'incorrect cold reads')
+        delta = {key: row[key]-previous.get(key, 0) for key in extra}
+        require(all(count >= 0 for count in delta.values()), 'regressing lifetime counter')
+        if 'hits_gpu' in delta:
+            require(delta['hits_gpu'] + delta['hits_host'] + (ex-expert)//850688 == 320
+                    and delta['gpu_writes'] + delta['hits_gpu'] == 320
+                    and delta['gpu_reads'] <= delta['hits_host'], 'invalid expert transfers')
+        if 'bank_ns' in delta:
+            require(delta['bank_ns'] <= row['step_ns'], 'invalid bank time')
+        previous = row
+        expert, pages = ex, pg
+        if not head:
+            continue
+        ids, scores = row['top5'], row['logits']
+        require(isinstance(ids, list) and len(ids) == len(set(ids)) == 5
+                and all(check.counter(i) and i < 248320 for i in ids)
+                and isinstance(scores, list) and len(scores) == 5
+                and all(type(v) in (float, int) and abs(v) <= 3.403e38 for v in scores)
+                and scores == sorted(scores, reverse=True), 'bad top five')
+        next_id = ids[0]
+        if len(comparisons) < len(expected):
+            ref_ids, ref_scores = expected[len(comparisons)]
+            # Never compare scores belonging to different token IDs.
+            by_id = dict(zip(ref_ids, ref_scores))
+            deviations = [abs(v-by_id[i]) if i in by_id else None for i, v in zip(ids, scores)]
+            comparisons.append(dict(position=pos, ids=ids, expected_ids=ref_ids,
+                                    ordered_match=ids == ref_ids, abs_error=deviations))
+    feedback = rows[len(inputs):]
+    elapsed = sum(row['step_ns'] for row in feedback)
+    totals = {key: rows[-1][key]-baseline.get(key, 0) for key in ('expert_bytes', 'page_bytes', *extra)}
+    tail = {key: rows[-1][key]-rows[len(inputs)-1][key] for key in totals}
+    return dict(predictions=comparisons, output_ids=[r['top5'][0] for r in rows[len(inputs)-1:]],
+                max_abs_error=max((v for c in comparisons for v in c['abs_error'] if v is not None),
+                                  default=None), **totals, feedback_counters=tail,
+                prompt_first_ns=sum(r['step_ns'] for r in rows[:len(inputs)]),
+                gpu_ticks=sum(r['gpu_ticks'] for r in rows) if eop else None,
+                submissions=sum(r['submissions'] for r in rows) if eop else None,
+                feedback_gpu_ticks=sum(r['gpu_ticks'] for r in feedback) if eop else None,
+                feedback_ns=elapsed, feedback_tokens_per_second=len(feedback)*1e9/elapsed if elapsed else None)
+
+
+def review(folder, prompt, outputs, repeat=False):
+    require(1 <= prompt <= 54 and 1 <= outputs <= 64, 'unsupported prompt or output size')
+    check.status(folder, 'status')
+    inputs, routes, expected = reference(prompt)
+    first = first_routes(folder/'stderr', routes)
+    positions = prompt + outputs - 1
+    data = check.read(folder/'stdout', 8 << 20)
+    require(data.endswith(b'\n') and data.count(b'\n') <= 10000, 'bad GPU receipt length')
+    rows = []
+    for line in data[:-1].split(b'\n'):
+        require(0 < len(line) <= 4096, 'bad GPU stdout line')
+        row = json.loads(line.decode('ascii'), object_pairs_hook=check.unique,
+                         parse_constant=check.number, parse_float=check.number)
+        require(isinstance(row, dict), 'non-object GPU record')
+        rows.append(row)
+    ready = [i for i, row in enumerate(rows) if row.get('stage') == 'ready']
+    require(len(ready) == 1, 'missing or repeated ready')
+    start = ready[0]+1
+    setup(rows[:start], positions)
+    cold = rows[start:start+positions]
+    require(len(cold) == positions, 'incomplete first sequence')
+    answer = predictions(cold, inputs, expected)
+    replay = rows[start+positions:]
+    require(replay or not repeat, 'missing warm replay')
+    complete = len(answer['predictions']) == outputs
+    matched = complete and not first['set_changes'] and all(
+        r['ordered_match'] for r in answer['predictions'])
+    if replay:
+        require(len(replay) == positions+1, 'wrong warm sequence length')
+        fields(replay[0], dict(stage='warm'), 'reset_ns')
+        require(replay[0]['reset_ns'] > 0, 'invalid reset duration')
+        warm = predictions(replay[1:], inputs, expected, cold[-1])
+        pairs = list(zip(cold[len(inputs)-1:], replay[len(inputs):]))
+        same = all(a['top5'] == b['top5'] for a, b in pairs)
+        matched = matched and same
+        drift = max(abs(x-y) for a, b in pairs for x, y in zip(a['logits'], b['logits'])) if same else None
+        answer.update(warm=warm, reset_ns=replay[0]['reset_ns'],
+                      replay_top5_match=same, replay_max_abs_error=drift)
+    return dict(scope='offline GPU receipt only, numerical deviations require review',
+                matched_ids_and_route_sets=matched, all_outputs_compared=complete,
+                console_qualified=False, first_routes=first, positions=positions,
+                upload_ns=rows[5]['elapsed_ns'], ready_ns=rows[start-1]['elapsed_ns'],
+                measured_dispatches=rows[start-2]['measured_dispatches'], **answer)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    parser.add_argument('folder', type=Path)
+    parser.add_argument('--prompt', type=int, required=True, help='coding prefix length in tokens')
+    parser.add_argument('--outputs', type=int, required=True)
+    parser.add_argument('--repeat', action='store_true', help='require warm replay in the same trial')
+    opt = parser.parse_args()
+    try:
+        result = review(opt.folder, opt.prompt, opt.outputs, opt.repeat)
+    except (OSError, ValueError, TypeError, KeyError, AttributeError, RecursionError) as err:
+        print('GPU receipt rejected:', err, file=sys.stderr)
+        return 2
+    print(json.dumps(result, indent=2, allow_nan=False))
+    return 0 if result['matched_ids_and_route_sets'] else 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())

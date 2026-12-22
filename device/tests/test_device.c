@@ -204,7 +204,74 @@ static void stream_binding_rejections(void) {
     bnr_mock_stats s={0}; CHECK(bnr_mock_get_stats(d,&s)==0); CHECK(!s.submissions);
     clean(d,buffers,3);
 }
+static void reserved_ib(void) {
+    bnr_device *d=open_mock();
+    bnr_bo *buffers[]={bo(d,BNR_CODE),bo(d,BNR_KERNARGS),bo(d,BNR_READBACK)};
+    bnr_error e={0};
+    uint32_t words[256];
+    bnr_pm4 ib=make_ib(words,256,buffers);
+    bnr_fence f={0}, concurrent={0};
+    bnr_mock_stats before={0}, after={0};
+    CHECK(bnr_device_reserve_ib(d,0,&e)==10);
+    CHECK(bnr_device_reserve_ib(d,SIZE_MAX,&e)==10);
+    CHECK(bnr_device_reserve_ib(d,(8u<<20)/4,&e)==10); /* ledger includes live buffers */
+    CHECK(!bnr_device_reserve_ib(d,4096,&e));
+    CHECK(bnr_device_reserve_ib(d,4096,&e)==10);
+    CHECK(!bnr_mock_get_stats(d,&before) && before.live_bos==4);
+    for (unsigned i=0;i<32;++i) {
+        words[ib.used_dw-2]=100+i; /* distinct EOP label */
+        CHECK(!bnr_submit(d,&ib,buffers,3,1,1,&f,&e));
+        CHECK(bnr_submit(d,&ib,buffers,3,1,1,&concurrent,&e)==20);
+        CHECK(bnr_device_close(d,&e)==20 && bnr_fence_release(d,&f,&e)==20);
+        CHECK(!bnr_wait(d,&f,1000000,&e));
+        CHECK(bnr_submit(d,&ib,buffers,3,1,1,&concurrent,&e)==20);
+        CHECK(!bnr_fence_release(d,&f,&e));
+        const uint32_t *accepted=NULL;
+        size_t dw=0;
+        CHECK(!bnr_mock_last_ib(d,&accepted,&dw) && dw>=ib.used_dw);
+        CHECK(!memcmp(accepted,words,ib.used_dw*4));
+        for(size_t j=ib.used_dw;j<dw;++j) CHECK(accepted[j]==0xffff1000);
+    }
+    CHECK(!bnr_mock_get_stats(d,&after) && after.live_bos==4 && after.submissions==32);
+    CHECK(after.operations-before.operations==3*32); /* submit/wait/reset only */
+    CHECK(!bnr_mock_fail_after(d,1,EIO));
+    CHECK(bnr_submit(d,&ib,buffers,3,1,1,&f,&e)==20 && !f.private_data);
+    CHECK(!bnr_submit(d,&ib,buffers,3,1,1,&f,&e));
+    CHECK(!bnr_mock_set_completion(d,false,0,0));
+    CHECK(bnr_wait(d,&f,1,&e)==20 && e.system_errno==ETIMEDOUT);
+    CHECK(bnr_fence_release(d,&f,&e)==20 && bnr_device_close(d,&e)==20);
+    CHECK(!bnr_mock_set_completion(d,true,0,0));
+    CHECK(!bnr_wait(d,&f,1,&e) && !bnr_fence_release(d,&f,&e));
+    CHECK(bnr_submit(d,&ib,buffers,3,1,1,&f,&e)==20); /* still poisoned */
+    for (unsigned i=0;i<3;++i) CHECK(!bnr_bo_free(buffers[i],&e));
+    CHECK(!bnr_mock_get_stats(d,&after) && after.live_bos==1);
+    CHECK(!bnr_mock_fail_after(d,2,EIO));
+    CHECK(bnr_device_close(d,&e)==20 && !bnr_device_close(d,&e));
+}
+static void reserved_ib_rejections(void) {
+    for (unsigned reject=0; reject<2; ++reject) {
+        unsigned checks=0;
+        bnr_gate g=gate();
+        g.lease_check=expires_during_preparation;
+        g.lease_userdata=&checks;
+        bnr_device *d=NULL;
+        bnr_error e={0};
+        CHECK(!bnr_mock_open(NULL,&g,&d,&e));
+        bnr_bo *buffers[]={bo(d,BNR_CODE),bo(d,BNR_KERNARGS),bo(d,BNR_READBACK)};
+        uint32_t words[256];
+        bnr_pm4 ib=make_ib(words,256,buffers);
+        bnr_fence f={0};
+        CHECK(!bnr_device_reserve_ib(d,ib.used_dw-reject,&e));
+        CHECK(bnr_submit(d,&ib,buffers,3,1,1,&f,&e)==(reject?10:40));
+        CHECK(!f.private_data && !f.sequence && checks==2-reject);
+        bnr_mock_stats s={0};
+        CHECK(!bnr_mock_get_stats(d,&s) && !s.submissions && s.live_bos==4);
+        for(unsigned i=0;i<3;i++) CHECK(!bnr_bo_free(buffers[i],&e));
+        CHECK(!bnr_device_close(d,&e));
+    }
+}
 int main(void) {
+    reserved_ib(); reserved_ib_rejections();
     packet_golden(); packet_rejections(); allocation_failures(); ledger_and_bindings();
     submission_lifetimes(); lease_revoked_before_driver_submit(); failed_submit_and_timeout();
     reset_evidence(); stream_binding_rejections();

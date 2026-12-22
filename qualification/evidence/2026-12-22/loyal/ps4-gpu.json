@@ -1,0 +1,216 @@
+{
+  "date": "2026-12-22",
+  "platform": "CUH-1003A Linux",
+  "model": "Pack of Pups v2",
+  "console_qualified": false,
+  "context_allocation": 16384,
+  "unresolved_idle_interrupt_load": true,
+  "coverage": "One input and one 54-token prompt. Repeat retains immutable records and recomputes sequence state. Governor holds included in wall times.",
+  "binary_archive_sha256": "57c5e9a83e328b6469c38646730548c32d08d572f060556690c5eb7a8bc0a855",
+  "runs": {
+    "one": {
+      "binary_sha256": "a50f24630938668bdbdd4df436b1b51417a8afa4c5f867535bb477cc50d0bba7",
+      "stdout_sha256": "a7ac6dce26b432edd08e01de3815e4306f15d1dffa4868ed798a3c18637d77b9",
+      "telemetry": {
+        "samples": 132,
+        "max_c": 73.0,
+        "min_available": 4567908352,
+        "level1": 0,
+        "max_level": 0
+      },
+      "first": {
+        "matched_ids_and_route_sets": true,
+        "all_outputs_compared": true,
+        "first_routes": {
+          "set_changes": [],
+          "order_changes": [],
+          "ordered_matches": 320,
+          "libdrm_name_warnings": 2
+        },
+        "positions": 1,
+        "upload_ns": 128446149261,
+        "ready_ns": 132242865345,
+        "measured_dispatches": 896,
+        "output_ids": [
+          4211
+        ],
+        "max_abs_error": 1.4450073244631767e-06,
+        "expert_bytes": 272220160,
+        "page_bytes": 65536,
+        "prompt_first_ns": 3883207159,
+        "gpu_ticks": null,
+        "submissions": null,
+        "feedback_gpu_ticks": null,
+        "feedback_ns": 0,
+        "feedback_tokens_per_second": null
+      }
+    },
+    "coding": {
+      "binary_sha256": "d5859124fe3533726495f6828b11aa799ad4540067ad34e821b0b63f71cbf2a4",
+      "stdout_sha256": "da1df5a439252cd127da400bd44e27a01bf7f84838a2ec1891f7507ca758a922",
+      "telemetry": {
+        "samples": 123,
+        "max_c": 74.0,
+        "min_available": 2275745792,
+        "level1": 0,
+        "max_level": 0
+      },
+      "first": {
+        "matched_ids_and_route_sets": true,
+        "all_outputs_compared": true,
+        "first_routes": {
+          "set_changes": [],
+          "order_changes": [],
+          "ordered_matches": 320,
+          "libdrm_name_warnings": 2
+        },
+        "positions": 61,
+        "upload_ns": 23843819453,
+        "ready_ns": 33286346285,
+        "measured_dispatches": 2824,
+        "output_ids": [
+          292,
+          271,
+          727,
+          1822,
+          4406,
+          198,
+          262,
+          264
+        ],
+        "max_abs_error": 0.00012013806152388895,
+        "expert_bytes": 2571629824,
+        "page_bytes": 2195456,
+        "prompt_first_ns": 85259534681,
+        "gpu_ticks": 409848201,
+        "submissions": 2501,
+        "feedback_gpu_ticks": 51462966,
+        "feedback_ns": 7699582372,
+        "feedback_tokens_per_second": 0.9091402184949571,
+        "feedback_step_ns": [
+          952763495,
+          742908329,
+          715020053,
+          1893761732,
+          1290940463,
+          1242370144,
+          861818156
+        ]
+      }
+    },
+    "resident": {
+      "binary_sha256": "2f73824af77e173be5b90cb555ecb94692a70311297068e65dd74fe3ee0a2ac1",
+      "stdout_sha256": "bb3d1aeed057f941ba48bdda9d29301201a2835fa88396a0db2df310e466b8de",
+      "telemetry": {
+        "samples": 163,
+        "max_c": 75.0,
+        "min_available": 2250727424,
+        "level1": 50,
+        "max_level": 1
+      },
+      "first": {
+        "matched_ids_and_route_sets": true,
+        "all_outputs_compared": true,
+        "first_routes": {
+          "set_changes": [],
+          "order_changes": [],
+          "ordered_matches": 320,
+          "libdrm_name_warnings": 2
+        },
+        "positions": 61,
+        "upload_ns": 46267340056,
+        "ready_ns": 54748875971,
+        "measured_dispatches": 2824,
+        "output_ids": [
+          292,
+          271,
+          727,
+          1822,
+          4406,
+          198,
+          262,
+          264
+        ],
+        "max_abs_error": 0.00012013806152388895,
+        "expert_bytes": 2571629824,
+        "page_bytes": 2195456,
+        "hits_gpu": 14294,
+        "hits_host": 2203,
+        "gpu_reads": 0,
+        "gpu_writes": 5226,
+        "bank_ns": 53024403471,
+        "feedback_counters": {
+          "expert_bytes": 88471552,
+          "page_bytes": 327680,
+          "hits_gpu": 2015,
+          "hits_host": 121,
+          "gpu_reads": 0,
+          "gpu_writes": 225,
+          "bank_ns": 2435971965
+        },
+        "prompt_first_ns": 79942655514,
+        "gpu_ticks": 408473830,
+        "submissions": 2501,
+        "feedback_gpu_ticks": 51309489,
+        "feedback_ns": 3762660592,
+        "feedback_tokens_per_second": 1.8603857108140676,
+        "reset_ns": 87516896,
+        "replay_top5_match": true,
+        "replay_max_abs_error": 0.0,
+        "feedback_step_ns": [
+          582078157,
+          355117174,
+          427106091,
+          830213799,
+          606120975,
+          512067244,
+          449957152
+        ]
+      },
+      "repeat": {
+        "output_ids": [
+          292,
+          271,
+          727,
+          1822,
+          4406,
+          198,
+          262,
+          264
+        ],
+        "max_abs_error": 0.00012013806152388895,
+        "expert_bytes": 0,
+        "page_bytes": 0,
+        "hits_gpu": 18194,
+        "hits_host": 1326,
+        "gpu_reads": 0,
+        "gpu_writes": 1326,
+        "bank_ns": 0,
+        "feedback_counters": {
+          "expert_bytes": 0,
+          "page_bytes": 0,
+          "hits_gpu": 2015,
+          "hits_host": 225,
+          "gpu_reads": 0,
+          "gpu_writes": 225,
+          "bank_ns": 0
+        },
+        "prompt_first_ns": 18785669172,
+        "gpu_ticks": 408420496,
+        "submissions": 2501,
+        "feedback_gpu_ticks": 51291690,
+        "feedback_ns": 5652977989,
+        "feedback_tokens_per_second": 1.2382853804881497,
+        "feedback_step_ns": [
+          1370136632,
+          152716391,
+          150995169,
+          160570976,
+          161229617,
+          159328639,
+          3498000565
+        ]
+      }
+    }
+  }
+}

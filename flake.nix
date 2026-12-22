@@ -42,7 +42,7 @@
           ctest --output-on-failure
         '';
         postInstall = ''
-          python3 ../tools/check_jaguar.py "$out/bin/bonaire-diag" "$out/bin/bonaire-governor" "$out/bin/bonaire-control" \
+          python3 ../tools/check_jaguar.py "$out/bin/bonaire-diag" "$out/bin/bonaire-governor" "$out/bin/bonaire-control" "$out/bin/pups-gpu" \
             --out "$out/share/bonaire/jaguar-isa.json"
           BONAIRE_EMULATOR='qemu-x86_64 -cpu max,-avx2,-fma,-fma4,-bmi2,-avx512f' \
             BONAIRE_DIAG="$out/bin/bonaire-diag" \

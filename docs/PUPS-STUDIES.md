@@ -1,8 +1,8 @@
 # Pack of Pups field index
 
-**One original CUH-1003A, Linux, the existing NAS and switch, and published Pups v2.** There is no measured Pups console result. Keep the model unchanged and each invocation on one worker. The host retains tool authorization.
+**One original CUH-1003A, Linux, the existing NAS and switch, and published Pups v2.** See the [short console GPU trial](PUPS-GPU-TRIAL.md) for measured results. Keep the model unchanged and each invocation on one worker. The host retains tool authorization.
 
-Before power, verify [Orbis Internet isolation](operations/original-2013-arrival.md#a3-establish-the-be550-path-without-exposing-orbis-to-updates) on Ethernet and any saved Wi-Fi. Start with the [operator rehearsal](PUPS-HUMAN-REHEARSAL.md). Stock menu observation stands alone. The prepared network root was inactive at inspection. Review the [first attended session](PUPS-ADMISSION.md) and [receipt checklist](../qualification/pups_check/README.md) before Linux work.
+Before power, verify [Orbis Internet isolation](operations/original-2013-arrival.md#a3-establish-the-be550-path-without-exposing-orbis-to-updates) on Ethernet and any saved Wi-Fi. Start with the [operator rehearsal](PUPS-HUMAN-REHEARSAL.md). Stock menu observation stands alone. The December 22 trials used the NAS network root. Review the [first attended session](PUPS-ADMISSION.md) and [receipt checklist](../qualification/pups_check/README.md) before Linux work.
 
 ## Three guarded CPU previews
 
@@ -42,7 +42,7 @@ The [three-way offline comparison](PUPS-COMPARE.md) takes individually reviewed 
 | Give more memory to Engram? | [Seven traces and three full comparisons](PUPS-WIDTH.md#more-verified-rows-on-real-code) | Charge the space against expert slots. One extra expert miss outweighed all the saved pages on the short example. Keep the current cache for the first visit. |
 | Can we fetch known pages together? | [Engram sweep](PUPS-SWEEP.md) | In the lab, fetching all known addresses once helped long prompts. The 443-ID savings disappeared during feedback. |
 | Where should spare RAM go? | [Layer reserve](PUPS-RESIDENCY.md), [post-prefill growth](PUPS-GROWTH.md), [file page reuse](PUPS-PAGE-LAB.md), [equal-memory replay](PUPS-PAGE-GROWTH.md) | Give verified expert slots priority on the recorded long trace. Measure memory pressure and feedback separately. |
-| Which compute path? | [Jaguar CPU](PUPS-NATIVE.md), [sparse selection](PUPS-INDEX.md), [GPU execution](PUPS-EXECUTOR.md), [GPU replay](PUPS-BONAIRE-REVIEW.md), [GPU priorities](PUPS-GPU-PRIORITIES.md) | GPU grouping counts individual rows. CPU grouping counts chunks. Device admission, synchronized retirement and GPU timings remain open. |
+| Which compute path? | [Jaguar CPU](PUPS-NATIVE.md), [sparse selection](PUPS-INDEX.md), [GPU execution](PUPS-EXECUTOR.md), [GPU replay](PUPS-BONAIRE-REVIEW.md), [GPU priorities](PUPS-GPU-PRIORITIES.md) | GPU grouping counts individual rows. CPU grouping counts chunks. A short GPU diagnostic passed. Qualification remains open. |
 | What state can survive? | [Prefix files](PUPS-SNAPSHOT.md), [serial rewind](PUPS-BRANCHES.md), [role history](PUPS-PROFILES.md), [gating](PUPS-GATES.md) | Preserve the whole hybrid state. Match exact IDs, model, execution setup and trust boundary. Learned lexical rows and prompt state have different identities. |
 
 ## What was compressed

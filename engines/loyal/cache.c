@@ -25,6 +25,7 @@ struct loyal_cache {
     unsigned char *transient[8], *vacant[1958];
     size_t empty, protected, limit;
     size_t gpu_capacity;
+    unsigned victim_age;
     struct loyal_mapping *parts;
     size_t part_count;
     loyal_many_fn many;
@@ -276,7 +277,15 @@ int loyal_cache_age32(struct loyal_cache *c) {
     for (unsigned i = 0; i < 8; ++i)
         c->transient[i] = take_gpu(c);
     size_t target = (c->gpu.available + c->host.available) * 3 / 4;
+    c->victim_age = 32;
     c->limit = target > c->gpu.available ? target - c->gpu.available : 0;
+    return 0;
+}
+
+int loyal_cache_age64(struct loyal_cache *c) {
+    if (loyal_cache_age32(c))
+        return -1;
+    c->victim_age = 64;
     return 0;
 }
 
@@ -332,7 +341,7 @@ static void stream(struct loyal_cache *c, uint32_t layer, const uint32_t ids[8],
         detach(e);
         struct entry *victim = c->gpu.oldest;
         unsigned char *ptr = c->transient[i];
-        if (c->gpu.available || t->routes - victim->used >= 32 * 40) {
+        if (c->gpu.available || t->routes - victim->used >= c->victim_age * 40) {
             unsigned char *host = e->data;
             if (c->gpu.available) {
                 ptr = take_gpu(c);

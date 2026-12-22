@@ -285,6 +285,12 @@ int bne_executor_init(bne_executor *x, bnr_device *d, bne_buffer_table table, bn
 int bne_executor_begin(bne_executor *x, bnr_error *e) {
     if (!x || x->active || x->fence.private_data || x->poisoned)
         return failure(e, 20, "executor is busy or poisoned");
+    if (x->measure_eop) {
+        int begin = bnr_bo_cpu_write_begin(x->readback, e);
+        if (begin)
+            return begin;
+        memset(x->readback->cpu, 0, 24);
+    }
     x->ib.used_dw = 0;
     x->ib.begun = false;
     x->ib.finished = false;
@@ -377,6 +383,21 @@ int bne_executor_wait(bne_executor *x, uint64_t timeout, bnr_error *e) {
         }
         if (!rc)
             bnr_cpu_read_begin();
+        if (!rc && x->measure_eop) {
+            uint64_t begin, end;
+            uint32_t label;
+            const unsigned char *p = x->readback->cpu;
+            memcpy(&begin, p, 8);
+            memcpy(&end, p + 8, 8);
+            memcpy(&label, p + 16, 4);
+            if (!begin || end <= begin || end - begin > UINT64_C(50000000) ||
+                label != 0x600df00d || x->eop_ticks > UINT64_MAX - (end - begin)) {
+                x->poisoned = true;
+                return failure(e, 10, "missing or out-of-range calibrated GPU interval");
+            }
+            x->eop_ticks += end - begin;
+            x->eop_count++;
+        }
     }
     return rc;
 }

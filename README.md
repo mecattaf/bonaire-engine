@@ -12,10 +12,12 @@ constrained runtime. Gufo and FastFlowLM are references, not required hosts.
 
 ## Pack of Pups on one original PS4
 
-**No Pups console result exists yet.** The [field index](docs/PUPS-STUDIES.md)
+**Pack of Pups v2 completed GPU inference on an original CUH-1003A.**
+See [GPU trials, limits and reproduction](docs/PUPS-GPU-TRIAL.md).
+The [field index](docs/PUPS-STUDIES.md)
 separates Strix measurements, offline replays and operator instructions.
 Start with [the visible controller rehearsal](docs/PUPS-HUMAN-REHEARSAL.md).
-The NAS network root was inactive at inspection. Review
+Review
 [attended admission](docs/PUPS-ADMISSION.md) before Linux work.
 
 There are three guarded CPU previews. Begin with the [December 21 original](docs/PUPS-NATIVE.md).

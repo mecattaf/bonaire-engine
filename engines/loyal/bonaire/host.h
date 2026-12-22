@@ -26,10 +26,17 @@ int loyal_host_after_wait(struct loyal_host *h,enum loyal_phase phase,int layer,
                           unsigned position,const struct loyal_output *out,
                           struct loyal_input *in);
 void loyal_host_poison(struct loyal_host *h);
+const struct loyal_io_stats *loyal_host_bank_stats(const struct loyal_host *h);
 uint64_t loyal_host_expert_bytes(const struct loyal_host *h);
 uint64_t loyal_host_page_bytes(const struct loyal_host *h);
 /* Optional. Select before the first position of a new streaming session. */
 int loyal_host_age32(struct loyal_host *h);
+int loyal_host_age64(struct loyal_host *h);
 const struct loyal_transfers *loyal_host_transfers(const struct loyal_host *h);
 uint64_t loyal_host_input_reads(const struct loyal_host *h);
+void loyal_host_trace_first(struct loyal_host *h);
+/* After a clean, committed, nonpending session only. The owner must
+ * reset profile and host before bne_session_reset and discard the whole
+ * session on any failure. Verified caches and I/O counters persist. */
+int loyal_host_reset_sequence(struct loyal_host *h);
 #endif

@@ -102,6 +102,10 @@ typedef struct {
     bne_policy_fn policy;
     void *policy_userdata;
     bool active, poisoned;
+    /* Opt-in only after independent 100 MHz EOP clock calibration.
+     * Counts retired submissions, excluding all host time between them. */
+    bool measure_eop;
+    uint64_t eop_ticks, eop_count;
 } bne_executor;
 int bne_executor_init(bne_executor *executor, bnr_device *device, bne_buffer_table table,
                       bnr_bo *kernargs, bnr_bo *readback, bnr_bo *const *resources,

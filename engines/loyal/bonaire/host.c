@@ -22,6 +22,7 @@ struct loyal_host {
     uint8_t hashes[248320*32];
     struct loyal_input_rows rows;
     int inputs,layer,poison,active,selected;
+    bool trace;
     unsigned position;
     int (*stop)(void *);
     void *ctx;
@@ -97,14 +98,15 @@ struct loyal_host *loyal_host_open(const char *dir,const uint8_t *small,size_t s
     int n=snprintf(path,sizeof(path),"%s/bank",dir);
     if (n<0 || (size_t)n>=sizeof(path)) goto fail;
     h->bank=loyal_storage_open_checked(path,0,LOYAL_IO_POSIX,mode,4,stop,ctx);
-    if (!h->bank) goto fail;
+    if (!h->bank || (mode != LOYAL_IO_DIRECT && loyal_storage_enable_fused(h->bank))) goto fail;
     h->cache=loyal_cache_create_spans(parts,count,host,host_bytes,loyal_storage_read,
                                      loyal_storage_read_many,h->bank);
     if (!h->cache) goto fail;
     n=snprintf(path,sizeof(path),"%s/pages",dir);
     if (n<0 || (size_t)n>=sizeof(path)) goto fail;
     h->pages=loyal_storage_open_checked(path,1,LOYAL_IO_POSIX,mode,4,stop,ctx);
-    if (!h->pages || loyal_storage_enable_row_cache(h->pages)) goto fail;
+    if (!h->pages || (mode != LOYAL_IO_DIRECT && loyal_storage_enable_fused(h->pages)) ||
+        loyal_storage_enable_row_cache(h->pages)) goto fail;
 #define LOAD(name,sha,dst) if (asset(h,dir,name,sha,h->dst,sizeof(h->dst))) goto fail
     LOAD("bank/steps.f32","1d72f89d78fc7a0899c9bc90fbc276cd28bb0478f761641f866eea76db6e25a2",init.lut);
     LOAD("bank/signs-512.f32","da1e1126b36ce3d9b5cace27bf0e2e229cc2b2636020d848fb7176f75988a0ca",init.signs512);
@@ -184,6 +186,11 @@ int loyal_host_after_wait(struct loyal_host *h,enum loyal_phase phase,int layer,
             return 0;
         }
     }
+    if (h->trace && !pos) {
+        fprintf(stderr, "route %d",layer);
+        for (int j=0;j<8;j++) fprintf(stderr," %u",out->ids[j]);
+        fputc('\n',stderr);
+    }
     struct loyal_offsets planes;
     if (out->valid!=1 || loyal_cache_route(h->cache,layer,out->ids,planes.gate_up,planes.down) ||
         h->stop(h->ctx)) return reject(h);
@@ -204,8 +211,35 @@ int loyal_host_age32(struct loyal_host *h) {
     if (!h || h->poison || h->active || h->position || h->stop(h->ctx)) return -1;
     return loyal_cache_age32(h->cache);
 }
+int loyal_host_age64(struct loyal_host *h) {
+    if (!h || h->poison || h->active || h->position || h->stop(h->ctx)) return -1;
+    return loyal_cache_age64(h->cache);
+}
 const struct loyal_transfers *loyal_host_transfers(const struct loyal_host *h) {
     return h ? loyal_cache_transfers(h->cache) : NULL;
 }
 
 uint64_t loyal_host_input_reads(const struct loyal_host *h) { return h ? h->rows.reads : 0; }
+
+void loyal_host_trace_first(struct loyal_host *h) { if (h) h->trace=true; }
+
+int loyal_host_reset_sequence(struct loyal_host *h) {
+    /* Only LG_FINISH closes a successful position. All ten indexers must
+     * have appended that position, including the dense prefill prefix. */
+    if (!h || h->poison || h->active || h->selected || h->layer != 40 ||
+        !h->position || h->position > LOYAL_INDEX_CONTEXT || !h->stop || h->stop(h->ctx))
+        return reject(h);
+    for (unsigned i = 0; i < 10; ++i)
+        if (h->index[i].count != h->position)
+            return reject(h);
+    memset(h->index, 0, sizeof(h->index));
+    h->history = (struct loyal_history)LOYAL_HISTORY_INIT;
+    h->layer = 0;
+    h->position = 0;
+    h->trace = false;
+    return h->stop(h->ctx) ? reject(h) : 0;
+}
+
+const struct loyal_io_stats *loyal_host_bank_stats(const struct loyal_host *h) {
+    return h ? loyal_storage_stats(h->bank) : NULL;
+}

@@ -249,6 +249,27 @@ int main(void) {
     CHECK(t->gpu_reads==1 && t->gpu_writes==t->file+t->host_hit);
     CHECK(t->gpu_writes+t->gpu_hit==8*t->routes);
     loyal_cache_destroy(c);
+    /* The 64-token policy must preserve all offsets past the first
+     * 32-token threshold, then permit a single stale victim exchange. */
+    CHECK(loyal_cache_age64(NULL));
+    c=loyal_cache_create_spans(larger,2,host,bytes,read_slot,read_many,&s);
+    CHECK(c && !loyal_cache_age64(c) && loyal_cache_age32(c) && loyal_cache_age64(c));
+    t=loyal_cache_transfers(c);
+    CHECK(t && !loyal_cache_route(c,0,ids,gate,down));
+    CHECK(!loyal_cache_route(c,0,ids,gate,down));
+    for (unsigned step=1;step<=2560;step++) {
+        uint32_t mixed[8]={0,3,63,64,65,127,128,240};
+        CHECK(!loyal_cache_route(c,0,mixed,gate,down));
+        CHECK(t->gpu_reads == (step == 2560));
+        for (int i=0;i<8;i++) {
+            uint32_t actual;
+            CHECK(gate[i][0] < 2*bytes);
+            memcpy(&actual,gpu+gate[i][0],4);
+            CHECK(actual==mixed[i]);
+        }
+    }
+    CHECK(t->file == 9 && t->gpu_writes+t->gpu_hit==8*t->routes);
+    loyal_cache_destroy(c);
     free(host);
     free(gpu);
     return 0;

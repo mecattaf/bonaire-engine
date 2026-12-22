@@ -21,3 +21,26 @@ class Selective(unittest.TestCase):
                               mixed['counts']['blocked_declines']),totals)
             self.assertLess(arms['bare']['cost']['expert_bytes'],mixed['cost']['expert_bytes'])
             self.assertLess(mixed['cost']['expert_bytes'],arms['reference']['cost']['expert_bytes'])
+
+
+class Checkpoint(unittest.TestCase):
+    def test_matched_proposals(self):
+        from references.loyal_calibration import checkpoint_run as runner
+        doc=runner.review()
+        self.assertEqual(doc,summary.load(summary.ROOT/'checkpoint-report.json'))
+        self.assertFalse(doc['console_qualified'])
+        for arm,cards in zip(runner.ARMS,(0,12,4),strict=True):
+            result=doc['arms'][arm]
+            self.assertEqual(result['counts']['positives'],8)
+            self.assertEqual(result['counts']['requests'],12)
+            self.assertEqual(result['cards'],cards)
+        self.assertEqual(runner.choices('selective')['t05'],'bare')
+
+    def test_frozen_inputs(self):
+        from pathlib import Path
+        import os
+        from references.loyal_calibration import checkpoint_run as runner
+        if not os.environ.get('PUPS_IMPACT_SOURCE'):
+            self.skipTest('requires official tokenizer and template')
+        table,n,_=runner.inputs(Path(os.environ['PUPS_IMPACT_SOURCE']))
+        self.assertEqual(runner.plan(table,n),summary.load(summary.ROOT/'checkpoint-lock.json'))

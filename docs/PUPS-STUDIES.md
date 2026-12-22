@@ -58,7 +58,7 @@ The [three-way offline comparison](PUPS-COMPARE.md) takes individually reviewed 
 | Question | Studies | Decision |
 |---|---|---|
 | Does the task need help? | [No assistance](PUPS-ROUTING.md), [reusable procedure](PUPS-PROCEDURE.md), [reference bank](PUPS-RAG.md), [retrieval trials](PUPS-RETRIEVAL.md) | Give a complete brief. Add evidence only where it resolves a missing fact. Recheck the no-assistance arm after each change. |
-| Which source evidence helps? | [Calibration panel](PUPS-CALIBRATION.md), [compact proposals](PUPS-COMPACT.md), [contrasting inputs](PUPS-CONTRAST.md) | Score exact positive actions and blocked requests separately. A parseable proposal can still be wrong. |
+| Which source evidence helps? | [Calibration panel](PUPS-CALIBRATION.md), [compact proposals](PUPS-COMPACT.md), [contrasting inputs](PUPS-CONTRAST.md), [when to add context](PUPS-SELECTIVE.md) | Score exact positive actions and blocked requests separately. A parseable proposal can still be wrong. |
 | Can the host resolve the task? | [Literal requests](PUPS-LITERAL.md), [patch verification](PUPS-PATCHCHECK.md) | Use explicit fields and trusted signatures where available. Keep ambiguous prose in review. |
 | When is a graph useful? | [Kythe](PUPS-KYTHE.md), [Clang](PUPS-CLANG.md), [static resolution](PUPS-RESOLVE.md), [impact questions](PUPS-IMPACT.md) | Use the graph to resolve symbols when its scope is complete. Preserve unresolved sites. Test the final change independently. |
 | Where should dsh run? | [Tokenizer](PUPS-TOKENIZER.md), [wire fixture](PUPS-DSH-WIRE.md), [host split](PUPS-SPLIT-HOST.md), [effort evidence](PUPS-HARNESS-EVIDENCE.md) | Keep tools, private state and authorization on the host. A socket-pair experiment is the current limit. |

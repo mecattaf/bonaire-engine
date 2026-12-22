@@ -67,7 +67,7 @@ The [standalone test](../engines/loyal/storage/test_sweep.c) checked 1, 65, 129 
 
 ## Reproduce
 
-Use the [CPU setup](PUPS-CPU-CROSSOVER.md), the prepared page bank, `stripe` and `code-tests` siblings and an empty output directory. With `PUPS_BUILD_EXPERIMENTS=1` in the layer build, `test-sweep` tests authenticated storage alone and `test-gather` runs the complete graph. Use only isolated compute. The [storage driver](../engines/loyal/storage/sweep_lab.py) verifies prompt and transcript hashes against the [previous capacity tests](../qualification/evidence/2026-12-21/loyal/layer/row-capacity.jsonl). The graph driver checks the original vocabulary and rank hashes, every reported logit, all expert counters, phase boundaries and expected Engram bytes.
+Use the [CPU setup](PUPS-CPU-CROSSOVER.md), the prepared page bank, `stripe` and `code-tests` siblings and an empty output directory. With `PUPS_BUILD_EXPERIMENTS=1` in the layer build, `test-sweep` tests authenticated storage alone and `test-gather` runs the complete graph. Use only isolated compute. The [storage driver](../engines/loyal/storage/sweep_lab.py) verifies prompt and transcript hashes against the [previous capacity tests](../qualification/evidence/2026-12-21/loyal/layer/row-capacity.jsonl). Keep the original private `stripe/group-N-8.jsonl` and `stripe/layer-N.ranks` for each log length N. The graph drivers use the archived sweep and gather receipts as references. To validate a fresh chain, compare the new packet and page evidence to those references separately. The graph driver checks the original vocabulary and rank hashes, every reported logit, all expert counters, phase boundaries and expected Engram bytes.
 
 ```sh
 ./test-retry ../pages 443 0 < ../stripe/443.u32

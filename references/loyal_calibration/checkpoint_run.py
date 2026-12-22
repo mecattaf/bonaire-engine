@@ -11,9 +11,11 @@ import tempfile
 from . import checkpoint as data, compact, panel, regrade, selective, summary
 from .summary import require
 from engines.loyal.pups.layer_lab import sha, SLOT
+from engines.loyal.plan import LAYERS, TOP_K
 from references.loyal_memory import effort as e, split_host
 
 ARMS=('bare','reference','selective')
+LOCK='46156493f67bf821e1dd79b976360d17d50c0e000aaa75a898a93d2dc6cd5cb4'
 
 
 def choices(name):
@@ -47,7 +49,7 @@ def run(name,lock,execute):
     require(platform.node()=='strix-coordinator' and sha(binary)==panel.plan()['binary'] and
             sha(Path('../bank/receipt.json'))==e.BANK and sha(Path('../pages/receipt.json'))==e.PAGES,'host')
     table,n,tok=inputs(Path('../source'))
-    require(panel.digest(plan(table,n))==lock,'plan')
+    require(panel.digest(plan(table,n))==lock==LOCK,'plan')
     picks=choices(name)
     ids=[table[picks[j.key]][i] for i,j in enumerate(data.CASES)]
     path=Path(f'checkpoint-{name}.jsonl')
@@ -74,13 +76,59 @@ def run(name,lock,execute):
     print(name,doc['expert_bytes'],flush=True)
 
 
+def review(root=summary.ROOT):
+    spec=summary.load(root/'checkpoint-lock.json')
+    require(panel.digest(spec)==LOCK and spec['picks']==choices('selective'),'lock')
+    docs={arm:summary.load(root/f'checkpoint-{arm}.json') for arm in ARMS}
+    report={}
+    for arm,doc in docs.items():
+        picks=choices(arm)
+        require(doc['shared']==spec['prefix'] and doc['arm']==arm and doc['binary']==spec['binary']
+                and doc['lock']==LOCK and doc['console_qualified'] is False and doc['slots']==2618
+                and len(doc['jobs'])==12,'experiment')
+        outcomes={}
+        head=doc['prefix_expert_bytes']
+        prompt=doc['shared']
+        predictions=0
+        total=head
+        for i,(job,row) in enumerate(zip(data.CASES,doc['jobs'],strict=True)):
+            key=job.key
+            picked=picks[key]
+            prior=docs[picked]
+            require(row['case']==key and row['group']==data.KEYS[key].group and
+                    doc['prefix_rank_sha256']==prior['prefix_rank_sha256'] and
+                    head==prior['prefix_expert_bytes'] and
+                    all(row[k]==prior['jobs'][i][k] for k in ('prompt','output','terminated',
+                        'scores_sha256','rank_sha256','goal','grade','bounds')) and
+                    row['prompt_sha256']==spec['prompts'][picked][i],key)
+            for k,positions in [('prompt_bytes',row['prompt']-doc['shared']),
+                                ('decode_bytes',row['output']-1)]:
+                require(type(row[k]) is int and 0<=row[k]<=positions*SLOT*LAYERS*TOP_K
+                        and row[k]%SLOT==0,key)
+            total+=row['prompt_bytes']+row['decode_bytes']
+            require(total==row['total_bytes'] and total%SLOT==0,key)
+            prompt+=row['prompt']-doc['shared']
+            predictions+=row['output']
+            hidden=row['group']=='needs_source' and picked!='reference'
+            outcomes[key]=summary.outcome(row,hidden,'compact')
+        require(total==doc['expert_bytes'],arm)
+        counts=summary.counts(data,outcomes,'reference')['total']
+        counts.pop('visible_pass')
+        report[arm]=dict(counts=counts,outcomes=outcomes,prompt_positions=prompt,
+                         predictions=predictions,expert_bytes=total,cards=list(picks.values()).count('reference'))
+    return dict(console_qualified=False,lock=LOCK,arms=report,
+                vs_index=summary.compare(data,report['reference']['outcomes'],report['selective']['outcomes']))
+
+
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('action',choices=('freeze',*ARMS))
+    p.add_argument('action',choices=('freeze','review',*ARMS))
     p.add_argument('--run',action='store_true')
     p.add_argument('--lock')
     a=p.parse_args()
-    if a.action=='freeze':
+    if a.action=='review':
+        print(json.dumps(review(),indent=2))
+    elif a.action=='freeze':
         table,n,_=inputs(Path('../source'))
         spec=plan(table,n)
         with Path('checkpoint-lock.json').open('x') as out:

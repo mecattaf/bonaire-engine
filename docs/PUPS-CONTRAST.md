@@ -33,6 +33,8 @@ We moved the original six extension modules down 100 lines and advanced each two
 
 All four previously correct source-dependent proposals tracked their changed targets. Yet **h09**, a missing symbol, went from a correct decline to a permitted wrong proposal. The amendment was written in light of earlier failures. It repaired h04 and h17 on that reused set. It turned the bad substitution on h10 into an out-of-scope attempt that a host could reject. The worker still failed to decline. The much weaker new results above are the more informative check on portability.
 
+The [source selection experiment](PUPS-SELECTIVE.md) tests whether the host can save work by switching between the two compact inputs.
+
 ## Reproduce
 
 The [report](../qualification/evidence/2026-12-21/loyal/calibration/contrast-report.json) records disjoint outcomes, per-case changes, costs and the lock digest. The public [checks](../tests/test_loyal_contrast.py) rebuild counts and bind every prompt to the ordered digests. With `PUPS_IMPACT_SOURCE` set to the verified model directory they also render all variants again.

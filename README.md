@@ -34,10 +34,11 @@ cover [startup](docs/PUPS-COLD-BUFFERS.md), [Engram page reuse](docs/PUPS-SWEEP.
 and [expert cache growth after prefill](docs/PUPS-GROWTH.md).
 
 [Four related requests on one model](docs/PUPS-FOUR.md) can share prompt
-work and [verify predictable syntax](docs/PUPS-VERIFY.md). Four machines
-instead share a [NAS uplink](docs/PUPS-UPLINK.md). Both studies count
+work and [verify predictable syntax](docs/PUPS-VERIFY.md). The [network study](docs/PUPS-UPLINK.md)
+simulates four machines sharing one gigabit NAS uplink. Both studies count
 expert requests. The [compact prompt study](docs/PUPS-COMPACT.md),
-[contrasting inputs](docs/PUPS-CONTRAST.md) and [project batches](docs/PUPS-PROJECTS.md)
+[contrasting inputs](docs/PUPS-CONTRAST.md), [selective context](docs/PUPS-SELECTIVE.md)
+and [project batches](docs/PUPS-PROJECTS.md)
 explore which work to give each model and how to check the answers.
 
 [Choosing how much help to give Pups](docs/PUPS-RESEARCH.md) collects

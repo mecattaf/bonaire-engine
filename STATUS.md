@@ -2,17 +2,26 @@
 
 ## 22 December 2026 — Pups on one original machine
 
-The [field index](docs/PUPS-STUDIES.md) links the engineering studies and
-operator material. Both CPU preview binaries were rebuilt and checked
-against their separate release manifests. Neither has a physical Pups
-result. Keep Linux, the NAS and the original checkpoint. The NAS network
-root was inactive at inspection. Start with [the visible controller
-rehearsal](docs/PUPS-HUMAN-REHEARSAL.md). Review [admission](docs/PUPS-ADMISSION.md)
-before attempting any Linux work.
+**Pups has no measured PS4 result.** The [field index](docs/PUPS-STUDIES.md)
+separates three guarded CPU previews from the lab experiments. Keep Linux,
+the existing NAS and the published v2 checkpoint. The NAS network root was
+inactive at inspection. Begin with [the visible controller rehearsal](docs/PUPS-HUMAN-REHEARSAL.md)
+and review [admission](docs/PUPS-ADMISSION.md) before Linux work.
+
+The [December 21 original](docs/PUPS-NATIVE.md) comes first, with separate
+reviews after pages, bank and each CPU prediction. Compare the
+[layer-only preview](docs/PUPS-LAYER-PREFILL.md) next. A matching result
+is a prerequisite for the optional [grouped preview](qualification/evidence/2026-12-21/loyal/morning/drop/README.md).
+Keep each manifest and [single-prediction receipt](qualification/pups_check/README.md)
+separate. None of the three previews ships model weights.
 
 | Question | Strongest result | What remains |
 |---|---|---|
-| Can prefill avoid repeated reads? | [One read per selected expert](docs/PUPS-LAYER-PREFILL.md) on prompts up to 16,320 IDs, including a separate 15,916-ID code example. | Compare the 443-ID fixture across the two CPU builds after separate approval. Count NFS and compute costs independently. |
+| Can prefill avoid repeated reads? | [One read per selected expert](docs/PUPS-LAYER-PREFILL.md) on prompts up to 16,320 IDs. At 443 IDs both later schedules require 7,689 expert fills. | [Compare three reviewed receipts](docs/PUPS-COMPARE.md) from the same boot. Count logical expert reads, NFS traffic and time independently. |
+| Does grouping save time? | In the [six-round Strix comparison](docs/PUPS-CPU-CROSSOVER.md), grouped processing reduced median paired prompt time by 35.79% versus the original at 2,048 slots. Feedback took 1.38% longer. | The lab links use fixed capacity and synthetic admission. Measure actual slots and load time separately on the console. |
+| Which memory savings matter? | The [Engram sweep](docs/PUPS-SWEEP.md) cut prompt page requests from 33,434 to 16,629 on the 16,320-ID log. In a separate experiment [growing the expert cache](docs/PUPS-GROWTH.md) saved 649 reads over 50 feedback positions. | Both are lab changes. The first prediction cannot measure a feedback improvement. |
+| Where should four requests run? | [One model sharing prompt work](docs/PUPS-FOUR.md) and [verifying syntax](docs/PUPS-VERIFY.md) preserved all 1,084 greedy predictions across three panels. In a separate [project study](docs/PUPS-PROJECTS.md), grouping four requests cut logical expert reads by 55.8% with native tools at 1,920 slots. | Measure [NAS contention](docs/PUPS-UPLINK.md) before spreading related requests across machines. |
+| Can the host trust a tool proposal? | [Compact instructions with a source index](docs/PUPS-COMPACT.md) gave 10/12 exact positive proposals and 5/6 correct declines on new projects. | Test [contrasting inputs](docs/PUPS-CONTRAST.md). Keep authorization and independent checks on the host. |
 | Should we change the loader? | [Deferring first touch](docs/PUPS-COLD-BUFFERS.md) improved all twelve paired local starts. The biggest memory change was on early interruption. | The guarded path is unchanged. Check startup and sustained pressure on the target. |
 | Which adaptation should ship? | [Stock low effort](docs/PUPS-DECISIONS.md) completed 10/12 short tasks by 64 outputs. The fitted specialist lost on held-out exact calls. | Retain one pass. Keep the host responsible for scope. [Four menu rotations](docs/PUPS-METHOD-AUDIT.md) agreed on one wrong directory. |
 | Is the GPU ready? | [Schedule simulation](docs/PUPS-EXECUTOR.md) reaches position 16,383. Earlier physical 9B evidence applies to a different graph. | Pups needs actual allocations, visibility, calibration, admission, retirement and numerical review. |

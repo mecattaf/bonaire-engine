@@ -62,13 +62,13 @@ def prefix_digest(path,n):
         for layer in range(40) for p in [(layer*n+pos)*256])).hexdigest()
 
 
-def inspect(path,ref,ids,n,mode,original):
+def inspect(path,ref,ids,n,mode,original,slots=SLOTS):
     head,*records,footer=map(json.loads,path.read_bytes().splitlines())
     chunks=(n+63)//64
     extra=(2*chunks+4+84+68+228+68+12*max(4,min(8,chunks))+8)*MIB
     check(not head['console_qualified'] and head['prefix']==n and head['cap']==64 and
-          head['slots']==SLOTS and head['extra']==extra and head['mode']==mode and
-          extra+3440*MIB+SLOTS*SLOT<=AVAILABLE)
+          head['slots']==slots and head['extra']==extra and head['mode']==mode and
+          extra+3440*MIB+slots*SLOT<=AVAILABLE)
     canon=prior_ranks(original,ref,n)
     groups=[]
     jobs=[]
@@ -122,7 +122,7 @@ def totals(doc,nested):
                 measured_ms=round(ms+sum(r['ms'] for r in work),3))
 
 
-def run(fmt,arm,part,nested,execute):
+def run(fmt,arm,part,nested,execute,maximum=False):
     check(platform.node()=='strix-coordinator' and sha(Path('../bank/receipt.json'))==v.e.BANK and
           sha(Path('../pages/receipt.json'))==v.e.PAGES)
     native=fmt=='native'
@@ -138,7 +138,22 @@ def run(fmt,arm,part,nested,execute):
     binary=Path('test-nested' if nested else 'test-joint')
     pin=PIN if nested else v.JOINT
     check(sha(binary)==pin)
-    path=Path(f"projects-{fmt}-{arm}-{part}-{'nested' if nested else 'serial'}.jsonl")
+    schedule='nested' if nested else 'serial'
+    path=Path(f"projects-{fmt}-{arm}-{part}-{schedule}.jsonl")
+    slots=SLOTS
+    if maximum:
+        from .project_budget import budget
+        lock=v.ARCHIVE/'calibration/project-budget.json'
+        study=json.loads(lock.read_bytes())
+        check(study['arm']==arm and sha(lock)==sha(Path('project-budget.json')))
+        pair,=(p for p in study['pairs'] if p['format']==fmt and p['part']==part)
+        prior=pair[schedule]
+        control=path.with_suffix('.json')
+        check(sha(control)==prior['receipt_sha256'] and budget(n,nested)==prior['memory'])
+        expected=prior['maximum']
+        slots=prior['memory']['maximum_slots']
+        check(slots==expected['slots'])
+        path=path.with_name('capacity-'+path.name)
     if execute:
         with tempfile.TemporaryDirectory(dir='.') as tmp:
             files=[]
@@ -147,20 +162,51 @@ def run(fmt,arm,part,nested,execute):
                 f.write_bytes(split_host.packed(prompt))
                 files.append(f)
             with path.open('xb') as out,path.with_suffix('.ranks').open('xb') as ranks:
-                subprocess.run([binary.resolve(),'../source','..','mock',str(n),'64',str(SLOTS),
+                subprocess.run([binary.resolve(),'../source','..','mock',str(n),'64',str(slots),
                                 str(mode),*files],env={'PUPS_RANKS':'1'},stdout=out,stderr=ranks,check=True)
     if nested:
-        result=inspect(path,ref,ids,n,mode,original)
+        result=inspect(path,ref,ids,n,mode,original,slots)
     else:
-        result=v.read_run(path,ref['jobs'],n,mode,SLOTS,True)
+        result=v.read_run(path,ref['jobs'],n,mode,slots,True)
         check(prefix_digest(path,n)==ref['prefix_rank_sha256'])
         for r,digest in zip(result['jobs'],prior_ranks(original,ref,n),strict=True):
             r['canonical_sha256']=digest
     result.update(binary=pin,format=fmt,nested=nested,arm=arm,part=part,source_sha256=sha(original.with_suffix('.json')),
                   totals=totals(result,nested))
+    if maximum:
+        check_capacity(result,json.loads(control.read_bytes()),expected)
+        result['budget_sha256']=sha(lock)
     with path.with_suffix('.json').open('x') as out:
         print(json.dumps(result,indent=2,allow_nan=False),file=out)
     print(path.stem,result['totals'],flush=True)
+
+
+def phase_fills(doc):
+    values=dict(prefix=doc['prefix_expert_bytes'],project=0,suffix=0,
+                feedback=sum(j['decode']['expert_bytes'] for j in doc['jobs']))
+    if doc['nested']:
+        for g in doc['groups']:
+            values['project']+=g['project']['expert_bytes']
+            values['suffix']+=g['suffixes']['expert_bytes']
+    else:
+        values['suffix']=sum(j['prefill']['expert_bytes'] for j in doc['jobs'])
+    check(all(v>=0 and v%SLOT==0 for v in values.values()))
+    return {k:v//SLOT for k,v in values.items()}
+
+
+def check_capacity(result,control,expected):
+    check(not result['console_qualified'] and result['slots']==expected['slots'] and
+          result['slots']>control['slots']==SLOTS and
+          result['totals']==totals(result,result['nested']) and
+          result['totals']['fills']==expected['fills'] and phase_fills(result)==expected['phase_fills'])
+    check(all(result[k]==control[k] for k in ('prefix_ranks_sha256','raw_ranks_sha256',
+              'prefix','extra','mode','source_sha256','binary','format','arm','part','nested')))
+    for row,prior in zip(result['jobs'],control['jobs'],strict=True):
+        check(all(row[k]==prior[k] for k in ('case','prompt_sha256','canonical_sha256','scores_sha256',
+                  'output','stop','matches','blocks','rejected_blocks','executed','rewound')))
+        check(row['peak_kib']*1024+432*MIB<=AVAILABLE)
+    if result['nested']:
+        check(result['misses_sha256']==expected['u32_misses_sha256'])
 
 
 if __name__=='__main__':
@@ -170,5 +216,6 @@ if __name__=='__main__':
     p.add_argument('part',type=int,choices=(0,1))
     p.add_argument('--nested',action='store_true')
     p.add_argument('--run',action='store_true')
+    p.add_argument('--maximum',action='store_true')
     args=p.parse_args()
-    run(args.fmt,args.arm,args.part,args.nested,args.run)
+    run(args.fmt,args.arm,args.part,args.nested,args.run,args.maximum)

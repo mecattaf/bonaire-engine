@@ -156,6 +156,9 @@ if [[ ${PUPS_BUILD_LAYER:-0} == 1 ]]; then
         "$CC" "${flags[@]}" -std=gnu11 -static -s -DPUPS_SWEEP_LAB \
             "$storage/test_sweep.c" "$storage/records.c" storage.o hash.o bank.o readers.o \
             -pthread -lm -o test-sweep
+        "$CC" "${flags[@]}" -std=gnu11 -static -s -DPUPS_SWEEP_LAB -DPUPS_SWEEP_RETRY \
+            "$storage/test_sweep.c" "$storage/records.c" storage.o hash.o bank.o readers.o \
+            -pthread -lm -o test-retry
         "$CC" "${flags[@]}" -std=gnu11 -DPUPS_SWEEP_LAB -c "$storage/records.c" -o sweep.o
         "$CXX" "${flags[@]}" -static -s -std=c++17 "${mock[@]}" "$dir/trial.cpp" \
             -DPUPS_GROUP_LAB -DPUPS_TILE_LAB -DPUPS_SWEEP_LAB \
@@ -165,7 +168,7 @@ if [[ ${PUPS_BUILD_LAYER:-0} == 1 ]]; then
             -DPUPS_GROUP_LAB -DPUPS_TILE_LAB -DPUPS_SWEEP_LAB -DPUPS_RECLAIM_LAB \
             governor.o hash.o bank.o readers.o index.o storage.o sweep.o cold.o test_inputs.o \
             -pthread -lm -o test-combined
-        for id in sweep gather combined; do
+        for id in sweep retry gather combined; do
             python3 "$src/tools/check_jaguar.py" "test-$id" --objdump "$OBJDUMP" --out "$id-audit.json"
             sha256sum "test-$id"
         done

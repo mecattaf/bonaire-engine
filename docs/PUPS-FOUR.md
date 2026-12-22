@@ -39,8 +39,10 @@ applies to discarded guesses. This fixture checks state separation and
 rollback, with no task grade.
 
 [Five refusals](../qualification/evidence/2026-12-21/loyal/morning/wave-negative.json)
-cover an oversized tail, insufficient memory, an incomplete project group,
-incompatible project boundaries and admission withdrawal. All stopped before
+cover an oversized tail, insufficient memory and admission withdrawal in `test-wave`.
+The other two use `test-nested`, which requires a group of four and a suitable
+common token prefix. Project identity is outside that test. The ordinary wave
+also accepts partial groups. All five failures stopped before
 a prediction. Reproduce in the private test directory with
 `python3 -B -m engines.loyal.pups.wave_seam --run` and separately
 `python3 -B -m engines.loyal.pups.wave_seam --negative`.

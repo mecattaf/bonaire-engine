@@ -11,6 +11,8 @@ from .contrast_rule import AMENDED
 from .summary import require
 
 STUDIES=('revised','amended','blind','contrast')
+CONTROLS=(('native','reference'),('compact','bare'))
+LOCK='109f459a8685b2ac61f779d07236af12c29c2c2941e9ee9f016100c81eea3861'
 
 
 def revised():
@@ -64,30 +66,33 @@ def locks(source):
 
 def review(root,source):
     table=summary.load(root/'contrast-lock.json')
-    require(locks(source)==table,'input locks')
+    require(panel.digest(table)==LOCK and locks(source)==table,'input locks')
     experiments={}
-    for name in STUDIES:
+    specs=[(name,'compact','reference') for name in STUDIES]
+    for name,fmt,arm in specs+[('blind',*control) for control in CONTROLS]:
         data,rule=design(name)
-        ids,n,tok=compact.inputs(data,source,'compact','reference',rule)
+        ids,n,tok=compact.inputs(data,source,fmt,arm,rule)
         outcomes={}
         logical=predictions=0
         prefix=None
         for part in (0,1):
-            path=root/f'{name}-compact-reference-{part}.jsonl'
+            path=root/f'{name}-{fmt}-{arm}-{part}.jsonl'
             doc=summary.load(path.with_suffix('.json'))
             chunk=slice(part*9,part*9+9)
             require(doc['binary']==table[name]['binary'] and doc['panel']==name and
                     doc['plan']==panel.digest(table[name]) and doc['shared']==n and doc['part']==part and
-                    doc['arm']=='reference' and doc['format']=='compact' and not doc['console_qualified'],name)
-            regrade.batch(path,doc,data,'compact','reference',data.CASES[chunk],ids[chunk],n,tok)
+                    doc['arm']==arm and doc['format']==fmt and not doc['console_qualified'],name)
+            regrade.batch(path,doc,data,fmt,arm,data.CASES[chunk],ids[chunk],n,tok)
             require(prefix is None or prefix==doc['prefix_rank_sha256'],name)
             prefix=doc['prefix_rank_sha256']
             logical+=doc['expert_bytes']
             for row in doc['jobs']:
-                outcomes[row['case']]=summary.outcome(row,False,'compact')
+                hidden=row['group']=='needs_source' and arm!='reference'
+                outcomes[row['case']]=summary.outcome(row,hidden,fmt)
                 predictions+=row['output']
         require(len(outcomes)==18,name)
-        experiments[name]=dict(outcomes=outcomes,counts=summary.counts(data,outcomes,'reference'),
+        key=f'{name}-{fmt}-{arm}' if (fmt,arm) in CONTROLS else name
+        experiments[key]=dict(outcomes=outcomes,counts=summary.counts(data,outcomes,arm),
                                cost=dict(expert_bytes=logical,predictions=predictions,
                                          prompt_positions=sum(map(len,ids))-16*n,prefix=n))
     original=summary.report(root)['panels']['fresh']['compact']['arms']['reference']['outcomes']
@@ -102,8 +107,11 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('action',choices=('freeze','review',*STUDIES))
     p.add_argument('--lock')
+    p.add_argument('--control',choices=('native-reference','compact-bare'))
     p.add_argument('--part',type=int,choices=(0,1))
     args=p.parse_args()
+    if args.control and args.action!='blind':
+        p.error('supplementary controls apply to blind only')
     source=Path('../source')
     if args.action=='freeze':
         table=locks(source)
@@ -114,6 +122,7 @@ if __name__=='__main__':
         print(json.dumps(review(Path('.'),source),indent=2))
     else:
         table=summary.load(Path('contrast-lock.json'))
-        require(panel.digest(table)==args.lock and args.part in (0,1),'experiment identity')
+        require(panel.digest(table)==args.lock==LOCK and args.part in (0,1),'experiment identity')
         data,rule=design(args.action)
-        compact.experiment(data,args.action,'compact','reference',args.part,panel.digest(table[args.action]),rule)
+        fmt,arm=(args.control or 'compact-reference').split('-')
+        compact.experiment(data,args.action,fmt,arm,args.part,panel.digest(table[args.action]),rule)

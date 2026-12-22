@@ -20,6 +20,10 @@ before starting it. The original `check.py` allows review of older partial
 receipts without those stamps. Require `--require-coverage` for attended
 measurements with `check.py`. The separate `layer.py` always requires coverage.
 
+## Idle network counters at H0
+
+Use the [saved H0 window](../../docs/PUPS-SKY2.md#review-a-saved-h0-idle-window) to inspect Ethernet interrupts, traffic and per-CPU work together. Keep the network observer separate from trial stamps and the H1 governor below. Neither analysis grants admission.
+
 ## Bounded idle record
 
 For the [H1 observations](../run-cards/original-2013-headless.md#h1-sensor-and-physical-fan-observations)

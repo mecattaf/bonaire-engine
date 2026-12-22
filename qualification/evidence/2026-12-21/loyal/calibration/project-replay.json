@@ -1,0 +1,1077 @@
+{
+  "arm": "reference",
+  "console_qualified": false,
+  "pairs": [
+    {
+      "format": "native",
+      "nested": {
+        "fills": 30321,
+        "groups": [
+          {
+            "decode": [
+              {
+                "discarded": 0,
+                "executed": 2,
+                "fills": 183,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 49,
+                "fills": 3376,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 2,
+                "fills": 248,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 2,
+                "fills": 39,
+                "replay_fills": 0,
+                "replayed": 0
+              }
+            ],
+            "fills": 10165,
+            "project": 3493,
+            "start": 0,
+            "suffixes": [
+              2826
+            ],
+            "u32_misses_sha256": "d19a70ffcf052492941e44d42900cb244e9959134aebbe29477491df69288d09"
+          },
+          {
+            "decode": [
+              {
+                "discarded": 0,
+                "executed": 2,
+                "fills": 153,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 2,
+                "fills": 40,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 2,
+                "fills": 23,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 2,
+                "fills": 11,
+                "replay_fills": 0,
+                "replayed": 0
+              }
+            ],
+            "fills": 6680,
+            "project": 3479,
+            "start": 4,
+            "suffixes": [
+              2974
+            ],
+            "u32_misses_sha256": "1e177e727489e9432f5f0832139e23803d754dcaad988f914dc1705d3cd8ae65"
+          },
+          {
+            "decode": [
+              {
+                "discarded": 0,
+                "executed": 2,
+                "fills": 184,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 2,
+                "fills": 25,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 2,
+                "fills": 19,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 2,
+                "fills": 9,
+                "replay_fills": 0,
+                "replayed": 0
+              }
+            ],
+            "fills": 6160,
+            "project": 3162,
+            "start": 8,
+            "suffixes": [
+              2761
+            ],
+            "u32_misses_sha256": "c2e1792bb0a86a4fce1fec016d9127cfa03ab9f588c464c922a9bd0dfe200887"
+          }
+        ],
+        "native_order_checked": true,
+        "peak_slots": 1920,
+        "prefix_fills": 7316,
+        "receipt_sha256": "6ba04a2ef2052e3c20e5bb24405186ed4fc57ec00375efbd9a7f571b8c7eaa42",
+        "u32_misses_sha256": "6410fecaee19399011c30c851062b9085ee451072bae51b94591f6d6dc4d18cc"
+      },
+      "part": 0,
+      "serial": {
+        "fills": 68221,
+        "groups": [
+          {
+            "decode": [
+              {
+                "discarded": 0,
+                "executed": 2,
+                "fills": 184,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 49,
+                "fills": 3251,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 2,
+                "fills": 171,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 2,
+                "fills": 181,
+                "replay_fills": 0,
+                "replayed": 0
+              }
+            ],
+            "fills": 22825,
+            "project": 0,
+            "start": 0,
+            "suffixes": [
+              4801,
+              4616,
+              4833,
+              4788
+            ],
+            "u32_misses_sha256": "f5aabb18916e1210e24a7d319d573ff41b4fc15b1ee1fc7cfab02595a1a995f4"
+          },
+          {
+            "decode": [
+              {
+                "discarded": 0,
+                "executed": 2,
+                "fills": 152,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 2,
+                "fills": 146,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 2,
+                "fills": 154,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 2,
+                "fills": 159,
+                "replay_fills": 0,
+                "replayed": 0
+              }
+            ],
+            "fills": 19531,
+            "project": 0,
+            "start": 4,
+            "suffixes": [
+              4343,
+              4898,
+              4977,
+              4702
+            ],
+            "u32_misses_sha256": "69282c56ca91cd3983c20a77b5d111a67a8a30f573d6aa7fca0f75ac7e3500e6"
+          },
+          {
+            "decode": [
+              {
+                "discarded": 0,
+                "executed": 2,
+                "fills": 168,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 2,
+                "fills": 180,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 2,
+                "fills": 147,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 2,
+                "fills": 177,
+                "replay_fills": 0,
+                "replayed": 0
+              }
+            ],
+            "fills": 18549,
+            "project": 0,
+            "start": 8,
+            "suffixes": [
+              4537,
+              4372,
+              4408,
+              4560
+            ],
+            "u32_misses_sha256": "847958e60ef8b79a519fbe99f01f1fbb1680c7e2fd62e9328d9460b14f0c5004"
+          }
+        ],
+        "native_order_checked": false,
+        "peak_slots": 1920,
+        "prefix_fills": 7316,
+        "receipt_sha256": "017b2358a6185f4fad032c24f8aa3d35ada9418fcbec282b353f4f61e6bc8d70",
+        "u32_misses_sha256": "443c745c5585ee61035734299754c0a1081e83a8896ff9c8696f3449f89c33eb"
+      }
+    },
+    {
+      "format": "native",
+      "nested": {
+        "fills": 30469,
+        "groups": [
+          {
+            "decode": [
+              {
+                "discarded": 0,
+                "executed": 2,
+                "fills": 194,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 2,
+                "fills": 24,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 2,
+                "fills": 11,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 2,
+                "fills": 19,
+                "replay_fills": 0,
+                "replayed": 0
+              }
+            ],
+            "fills": 6655,
+            "project": 3587,
+            "start": 0,
+            "suffixes": [
+              2820
+            ],
+            "u32_misses_sha256": "ea20c7b5361804c4bdc946ac96a3f432a9240be69d648ec562ad00dc568df222"
+          },
+          {
+            "decode": [
+              {
+                "discarded": 0,
+                "executed": 2,
+                "fills": 209,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 49,
+                "fills": 3352,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 2,
+                "fills": 206,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 2,
+                "fills": 34,
+                "replay_fills": 0,
+                "replayed": 0
+              }
+            ],
+            "fills": 10189,
+            "project": 3298,
+            "start": 4,
+            "suffixes": [
+              3090
+            ],
+            "u32_misses_sha256": "eec8b9a28f575005e114a59694df824035777cd2eaebe3ecd23c1e478abd0cd5"
+          },
+          {
+            "decode": [
+              {
+                "discarded": 0,
+                "executed": 2,
+                "fills": 176,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 2,
+                "fills": 25,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 2,
+                "fills": 21,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 2,
+                "fills": 10,
+                "replay_fills": 0,
+                "replayed": 0
+              }
+            ],
+            "fills": 6309,
+            "project": 3394,
+            "start": 8,
+            "suffixes": [
+              2683
+            ],
+            "u32_misses_sha256": "4aec5663ae22b333b3c74fd8695039d322ab558dbc940b25253e51e2076513dd"
+          }
+        ],
+        "native_order_checked": true,
+        "peak_slots": 1920,
+        "prefix_fills": 7316,
+        "receipt_sha256": "d7b9a2c268edbe4c4599a358113ea080f9654590ebdbcc753ba99c6a2b84fe49",
+        "u32_misses_sha256": "400ce807c54893c29e8f0fbf21e3da884929570f8560141c30960c4a3aeec090"
+      },
+      "part": 1,
+      "serial": {
+        "fills": 69374,
+        "groups": [
+          {
+            "decode": [
+              {
+                "discarded": 0,
+                "executed": 2,
+                "fills": 162,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 2,
+                "fills": 146,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 2,
+                "fills": 148,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 2,
+                "fills": 182,
+                "replay_fills": 0,
+                "replayed": 0
+              }
+            ],
+            "fills": 20102,
+            "project": 0,
+            "start": 0,
+            "suffixes": [
+              5035,
+              5128,
+              4636,
+              4665
+            ],
+            "u32_misses_sha256": "a7f774a5e2f98e524b7ac578f666c642cf0ec9f62b1ead776da203d7cf63c457"
+          },
+          {
+            "decode": [
+              {
+                "discarded": 0,
+                "executed": 2,
+                "fills": 130,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 49,
+                "fills": 3269,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 2,
+                "fills": 181,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 2,
+                "fills": 197,
+                "replay_fills": 0,
+                "replayed": 0
+              }
+            ],
+            "fills": 23269,
+            "project": 0,
+            "start": 4,
+            "suffixes": [
+              4949,
+              4864,
+              4906,
+              4773
+            ],
+            "u32_misses_sha256": "5c5bf64d98a028fb74af7aabd1016abf5c83bea5859e9ac82fe0797b6e12e4ce"
+          },
+          {
+            "decode": [
+              {
+                "discarded": 0,
+                "executed": 2,
+                "fills": 182,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 2,
+                "fills": 161,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 2,
+                "fills": 155,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 2,
+                "fills": 148,
+                "replay_fills": 0,
+                "replayed": 0
+              }
+            ],
+            "fills": 18687,
+            "project": 0,
+            "start": 8,
+            "suffixes": [
+              4442,
+              4654,
+              4655,
+              4290
+            ],
+            "u32_misses_sha256": "55246569b404c3dd261a1ef4e8ba3313914784fb1db0d3a18463687fe019150f"
+          }
+        ],
+        "native_order_checked": false,
+        "peak_slots": 1920,
+        "prefix_fills": 7316,
+        "receipt_sha256": "f87eeaf37fa62a94d67f1489c41cc4d0ae19320eaac78b047fc71ca008ddd6c8",
+        "u32_misses_sha256": "dfff102d67d622d5c3138f138a562e3370346fd9f9b9d199bcedaebe9b999370"
+      }
+    },
+    {
+      "format": "compact",
+      "nested": {
+        "fills": 29093,
+        "groups": [
+          {
+            "decode": [
+              {
+                "discarded": 0,
+                "executed": 8,
+                "fills": 789,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 7,
+                "fills": 266,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 2,
+                "fills": 155,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 8,
+                "fills": 510,
+                "replay_fills": 0,
+                "replayed": 0
+              }
+            ],
+            "fills": 8003,
+            "project": 3404,
+            "start": 0,
+            "suffixes": [
+              2879
+            ],
+            "u32_misses_sha256": "20e5d6fe39095e01e5ed1f142123ef1b7c0e2e3ff44ddaafa55a125934f77b19"
+          },
+          {
+            "decode": [
+              {
+                "discarded": 0,
+                "executed": 7,
+                "fills": 520,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 2,
+                "fills": 131,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 7,
+                "fills": 234,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 2,
+                "fills": 50,
+                "replay_fills": 0,
+                "replayed": 0
+              }
+            ],
+            "fills": 7282,
+            "project": 3350,
+            "start": 4,
+            "suffixes": [
+              2997
+            ],
+            "u32_misses_sha256": "c77307853713a37a35855e1e7bd9406d561a97f5619a77593bc5b2a1cedd3b7a"
+          },
+          {
+            "decode": [
+              {
+                "discarded": 0,
+                "executed": 2,
+                "fills": 189,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 7,
+                "fills": 667,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 8,
+                "fills": 547,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 2,
+                "fills": 102,
+                "replay_fills": 0,
+                "replayed": 0
+              }
+            ],
+            "fills": 7573,
+            "project": 3258,
+            "start": 8,
+            "suffixes": [
+              2810
+            ],
+            "u32_misses_sha256": "cafa13423ccf9936339bad17b589b3f6a108e81993024cea518c8511ca36c9eb"
+          }
+        ],
+        "native_order_checked": true,
+        "peak_slots": 1920,
+        "prefix_fills": 6235,
+        "receipt_sha256": "589acc7b099d27a801e77220987dd8eb6781d18c4760707786cc4e8b3f48ab48",
+        "u32_misses_sha256": "230e0a18eb4e4e051040190e680287adf6da23e441272e8650944772928822f6"
+      },
+      "part": 0,
+      "serial": {
+        "fills": 67473,
+        "groups": [
+          {
+            "decode": [
+              {
+                "discarded": 0,
+                "executed": 8,
+                "fills": 709,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 7,
+                "fills": 556,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 2,
+                "fills": 182,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 8,
+                "fills": 666,
+                "replay_fills": 0,
+                "replayed": 0
+              }
+            ],
+            "fills": 20791,
+            "project": 0,
+            "start": 0,
+            "suffixes": [
+              4734,
+              4566,
+              4637,
+              4741
+            ],
+            "u32_misses_sha256": "c5b2b4e376b389bd57f831a5aecefb30b0b790a4a0fb1210fc00f0ae4c180bc0"
+          },
+          {
+            "decode": [
+              {
+                "discarded": 0,
+                "executed": 7,
+                "fills": 497,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 2,
+                "fills": 169,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 7,
+                "fills": 537,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 2,
+                "fills": 166,
+                "replay_fills": 0,
+                "replayed": 0
+              }
+            ],
+            "fills": 20495,
+            "project": 0,
+            "start": 4,
+            "suffixes": [
+              4443,
+              4969,
+              4940,
+              4774
+            ],
+            "u32_misses_sha256": "0b8a610f5785c9517f5fd9b4cb0e2ed2ebab9819c4730723265adaf672a14129"
+          },
+          {
+            "decode": [
+              {
+                "discarded": 0,
+                "executed": 2,
+                "fills": 179,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 7,
+                "fills": 711,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 8,
+                "fills": 561,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 2,
+                "fills": 184,
+                "replay_fills": 0,
+                "replayed": 0
+              }
+            ],
+            "fills": 19952,
+            "project": 0,
+            "start": 8,
+            "suffixes": [
+              4646,
+              4448,
+              4511,
+              4712
+            ],
+            "u32_misses_sha256": "17c82b7d5336e5c79eb5a670cbbed087f0594bde9ebf7fc8389f87affc58d8fc"
+          }
+        ],
+        "native_order_checked": false,
+        "peak_slots": 1920,
+        "prefix_fills": 6235,
+        "receipt_sha256": "b8fc06b57141dcac3e00bd94c6fc42771c76a8349a73e6172317b66829ea531d",
+        "u32_misses_sha256": "c2ea92020cd7c1d0a75e860eecfc989a25d19342458a9e45605d1d681ef796d2"
+      }
+    },
+    {
+      "format": "compact",
+      "nested": {
+        "fills": 30169,
+        "groups": [
+          {
+            "decode": [
+              {
+                "discarded": 0,
+                "executed": 8,
+                "fills": 703,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 8,
+                "fills": 387,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 8,
+                "fills": 204,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 7,
+                "fills": 493,
+                "replay_fills": 0,
+                "replayed": 0
+              }
+            ],
+            "fills": 8267,
+            "project": 3581,
+            "start": 0,
+            "suffixes": [
+              2899
+            ],
+            "u32_misses_sha256": "d4816f0e0bcf084891380d9669e7259235945f4774423f58c28ebd027adf38ef"
+          },
+          {
+            "decode": [
+              {
+                "discarded": 0,
+                "executed": 2,
+                "fills": 216,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 7,
+                "fills": 669,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 8,
+                "fills": 523,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 7,
+                "fills": 273,
+                "replay_fills": 0,
+                "replayed": 0
+              }
+            ],
+            "fills": 8112,
+            "project": 3292,
+            "start": 4,
+            "suffixes": [
+              3139
+            ],
+            "u32_misses_sha256": "04413715c2c73f6bd6acde77131ec1723895988ac23350ef3ed91f8587ded59b"
+          },
+          {
+            "decode": [
+              {
+                "discarded": 0,
+                "executed": 7,
+                "fills": 644,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 7,
+                "fills": 299,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 7,
+                "fills": 423,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 2,
+                "fills": 129,
+                "replay_fills": 0,
+                "replayed": 0
+              }
+            ],
+            "fills": 7555,
+            "project": 3331,
+            "start": 8,
+            "suffixes": [
+              2729
+            ],
+            "u32_misses_sha256": "b69c362ec049784afbbe1470e1373d49fb443ae78d4df9a4edb1e1a025b41841"
+          }
+        ],
+        "native_order_checked": true,
+        "peak_slots": 1920,
+        "prefix_fills": 6235,
+        "receipt_sha256": "74035e63c8ea84508b9bcd6e182921ff010ae39c62af212792106ec7560be659",
+        "u32_misses_sha256": "d9a9226f4785efd87367e0e1e784cd8aa4ca866c0c4752845d45172254c4751d"
+      },
+      "part": 1,
+      "serial": {
+        "fills": 70105,
+        "groups": [
+          {
+            "decode": [
+              {
+                "discarded": 0,
+                "executed": 8,
+                "fills": 568,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 8,
+                "fills": 656,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 8,
+                "fills": 527,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 7,
+                "fills": 691,
+                "replay_fills": 0,
+                "replayed": 0
+              }
+            ],
+            "fills": 21994,
+            "project": 0,
+            "start": 0,
+            "suffixes": [
+              5031,
+              5106,
+              4642,
+              4773
+            ],
+            "u32_misses_sha256": "1c76dac300933a7d7b62d3897722a41a6f30a32b23e36f918873bf98c08767c6"
+          },
+          {
+            "decode": [
+              {
+                "discarded": 0,
+                "executed": 2,
+                "fills": 148,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 7,
+                "fills": 635,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 8,
+                "fills": 653,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 7,
+                "fills": 615,
+                "replay_fills": 0,
+                "replayed": 0
+              }
+            ],
+            "fills": 21471,
+            "project": 0,
+            "start": 4,
+            "suffixes": [
+              4984,
+              4848,
+              4735,
+              4853
+            ],
+            "u32_misses_sha256": "34eab822f97d870e7c835aa38c343397992d29ce11e3b0a39a9746b3f5dadfc9"
+          },
+          {
+            "decode": [
+              {
+                "discarded": 0,
+                "executed": 7,
+                "fills": 562,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 7,
+                "fills": 693,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 7,
+                "fills": 515,
+                "replay_fills": 0,
+                "replayed": 0
+              },
+              {
+                "discarded": 0,
+                "executed": 2,
+                "fills": 168,
+                "replay_fills": 0,
+                "replayed": 0
+              }
+            ],
+            "fills": 20405,
+            "project": 0,
+            "start": 8,
+            "suffixes": [
+              4513,
+              4794,
+              4807,
+              4353
+            ],
+            "u32_misses_sha256": "59d45f1a05cedead5f4ed0dbf345db7244cad5ef4df81f425c6638899b34173d"
+          }
+        ],
+        "native_order_checked": false,
+        "peak_slots": 1920,
+        "prefix_fills": 6235,
+        "receipt_sha256": "889c351e7b85af310e253179501b9473511056816af04a0aa0bcacdeada512e5",
+        "u32_misses_sha256": "ce2d32c02ebb51b5ab3b6c121628bf98679a1b2c3982a1167fa81b1efef96803"
+      }
+    }
+  ],
+  "scope": "Offline Strix rank replay. All expert-byte counters. Native order digest only for nested.",
+  "slot_bytes": 850688,
+  "slots": 1920
+}

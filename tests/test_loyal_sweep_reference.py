@@ -65,6 +65,8 @@ class SweepReferenceTests(unittest.TestCase):
                 adjacent = [i for i in range(1,len(pages)) if pages[i]==pages[i-1]+1]
                 self.assertEqual(len(adjacent),joins)
                 self.assertEqual(sum(i%8 != 0 for i in adjacent),within)
+                if n==15916:
+                    self.assertEqual(sum(i%4 != 0 for i in adjacent),10556)
 
                 # Reuse the independent Python row-cache model for the 64-ID control.
                 baseline, = (r for r in trace['results'] if r['width']==64)

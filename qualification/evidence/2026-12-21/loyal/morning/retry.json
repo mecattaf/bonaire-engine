@@ -1,0 +1,22 @@
+{
+  "console_qualified": false,
+  "scope": "Strix lab. Callback cleared before retry on the same handle. Fresh handle in another process.",
+  "binary": "ae987e6f8b566435ea409ce7b6c3c7484b715bc238916252adf86abe50e96538",
+  "input_sha256": "f0279f4f698347d6363054d8ca5e8bf67061e5e5badc057721fa782d159d706d",
+  "retry": {
+    "unchanged_history": true,
+    "zeroed": true,
+    "poisoned": true,
+    "reads": 8
+  },
+  "fresh": {
+    "width": 1,
+    "prompt_pages": 16,
+    "feedback_pages": 0,
+    "packets_sha256": "50caa06f4234ffe8f1f1093707a1ba547806d80b9dd0cbcf74eaa59fc4a49383",
+    "history": [
+      248045,
+      248044
+    ]
+  }
+}

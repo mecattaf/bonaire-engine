@@ -1,0 +1,392 @@
+{
+  "arm": "reference",
+  "available_bytes": 5905580032,
+  "base_bytes": 3607101440,
+  "console_qualified": false,
+  "pairs": [
+    {
+      "format": "native",
+      "nested": {
+        "matched": {
+          "expert_bytes": 25793710848,
+          "fills": 30321,
+          "half_life": 9.0,
+          "peak_slots": 1920,
+          "phase_fills": {
+            "feedback": 4310,
+            "prefix": 7316,
+            "project": 10134,
+            "suffix": 8561
+          },
+          "slots": 1920,
+          "u32_misses_sha256": "6410fecaee19399011c30c851062b9085ee451072bae51b94591f6d6dc4d18cc"
+        },
+        "maximum": {
+          "expert_bytes": 25253523968,
+          "fills": 29686,
+          "half_life": 9.440625,
+          "peak_slots": 2014,
+          "phase_fills": {
+            "feedback": 4134,
+            "prefix": 7316,
+            "project": 9868,
+            "suffix": 8368
+          },
+          "slots": 2014,
+          "u32_misses_sha256": "a9b3aa20d3bcee82196c2e8637b4c837dcfedea8c448aca494ffebf61354b718"
+        },
+        "memory": {
+          "expert_budget_bytes": 1713373184,
+          "extra_bytes": 585105408,
+          "matched_unspent_bytes": 80052224,
+          "maximum_slots": 2014,
+          "maximum_unspent_bytes": 87552
+        },
+        "receipt_sha256": "6ba04a2ef2052e3c20e5bb24405186ed4fc57ec00375efbd9a7f571b8c7eaa42"
+      },
+      "part": 0,
+      "serial": {
+        "matched": {
+          "expert_bytes": 58034786048,
+          "fills": 68221,
+          "half_life": 9.0,
+          "peak_slots": 1920,
+          "phase_fills": {
+            "feedback": 5070,
+            "prefix": 7316,
+            "project": 0,
+            "suffix": 55835
+          },
+          "slots": 1920,
+          "u32_misses_sha256": "443c745c5585ee61035734299754c0a1081e83a8896ff9c8696f3449f89c33eb"
+        },
+        "maximum": {
+          "expert_bytes": 50703556864,
+          "fills": 59603,
+          "half_life": 11.146875,
+          "peak_slots": 2378,
+          "phase_fills": {
+            "feedback": 4138,
+            "prefix": 7316,
+            "project": 0,
+            "suffix": 48149
+          },
+          "slots": 2378,
+          "u32_misses_sha256": "fbb7798e43cba20c58970f161a50a81cc4a54f046b28bbf718850b121bfb6e1c"
+        },
+        "memory": {
+          "expert_budget_bytes": 2023751680,
+          "extra_bytes": 274726912,
+          "matched_unspent_bytes": 390430720,
+          "maximum_slots": 2378,
+          "maximum_unspent_bytes": 815616
+        },
+        "receipt_sha256": "017b2358a6185f4fad032c24f8aa3d35ada9418fcbec282b353f4f61e6bc8d70"
+      }
+    },
+    {
+      "format": "native",
+      "nested": {
+        "matched": {
+          "expert_bytes": 25919612672,
+          "fills": 30469,
+          "half_life": 9.0,
+          "peak_slots": 1920,
+          "phase_fills": {
+            "feedback": 4281,
+            "prefix": 7316,
+            "project": 10279,
+            "suffix": 8593
+          },
+          "slots": 1920,
+          "u32_misses_sha256": "400ce807c54893c29e8f0fbf21e3da884929570f8560141c30960c4a3aeec090"
+        },
+        "maximum": {
+          "expert_bytes": 25389634048,
+          "fills": 29846,
+          "half_life": 9.440625,
+          "peak_slots": 2014,
+          "phase_fills": {
+            "feedback": 4113,
+            "prefix": 7316,
+            "project": 10022,
+            "suffix": 8395
+          },
+          "slots": 2014,
+          "u32_misses_sha256": "100e38d1249e394155dd29ce63535cd596b80a5d0b37818905d8dd90097a8c33"
+        },
+        "memory": {
+          "expert_budget_bytes": 1713373184,
+          "extra_bytes": 585105408,
+          "matched_unspent_bytes": 80052224,
+          "maximum_slots": 2014,
+          "maximum_unspent_bytes": 87552
+        },
+        "receipt_sha256": "d7b9a2c268edbe4c4599a358113ea080f9654590ebdbcc753ba99c6a2b84fe49"
+      },
+      "part": 1,
+      "serial": {
+        "matched": {
+          "expert_bytes": 59015629312,
+          "fills": 69374,
+          "half_life": 9.0,
+          "peak_slots": 1920,
+          "phase_fills": {
+            "feedback": 5061,
+            "prefix": 7316,
+            "project": 0,
+            "suffix": 56997
+          },
+          "slots": 1920,
+          "u32_misses_sha256": "dfff102d67d622d5c3138f138a562e3370346fd9f9b9d199bcedaebe9b999370"
+        },
+        "maximum": {
+          "expert_bytes": 51712472832,
+          "fills": 60789,
+          "half_life": 11.146875,
+          "peak_slots": 2378,
+          "phase_fills": {
+            "feedback": 4123,
+            "prefix": 7316,
+            "project": 0,
+            "suffix": 49350
+          },
+          "slots": 2378,
+          "u32_misses_sha256": "664e4632f8a4885643991b2be7e17593560770a61c6bdb926c80e391f0dfeb25"
+        },
+        "memory": {
+          "expert_budget_bytes": 2023751680,
+          "extra_bytes": 274726912,
+          "matched_unspent_bytes": 390430720,
+          "maximum_slots": 2378,
+          "maximum_unspent_bytes": 815616
+        },
+        "receipt_sha256": "f87eeaf37fa62a94d67f1489c41cc4d0ae19320eaac78b047fc71ca008ddd6c8"
+      }
+    },
+    {
+      "format": "compact",
+      "nested": {
+        "matched": {
+          "expert_bytes": 24749065984,
+          "fills": 29093,
+          "half_life": 9.0,
+          "peak_slots": 1920,
+          "phase_fills": {
+            "feedback": 4160,
+            "prefix": 6235,
+            "project": 10012,
+            "suffix": 8686
+          },
+          "slots": 1920,
+          "u32_misses_sha256": "230e0a18eb4e4e051040190e680287adf6da23e441272e8650944772928822f6"
+        },
+        "maximum": {
+          "expert_bytes": 23924749312,
+          "fills": 28124,
+          "half_life": 9.6796875,
+          "peak_slots": 2065,
+          "phase_fills": {
+            "feedback": 3883,
+            "prefix": 6235,
+            "project": 9620,
+            "suffix": 8386
+          },
+          "slots": 2065,
+          "u32_misses_sha256": "98836c2d63c53813ff7c3209f6cd10022117170851ab9a2ec751b71733f5daa3"
+        },
+        "memory": {
+          "expert_budget_bytes": 1757413376,
+          "extra_bytes": 541065216,
+          "matched_unspent_bytes": 124092416,
+          "maximum_slots": 2065,
+          "maximum_unspent_bytes": 742656
+        },
+        "receipt_sha256": "589acc7b099d27a801e77220987dd8eb6781d18c4760707786cc4e8b3f48ab48"
+      },
+      "part": 0,
+      "serial": {
+        "matched": {
+          "expert_bytes": 57398471424,
+          "fills": 67473,
+          "half_life": 9.0,
+          "peak_slots": 1920,
+          "phase_fills": {
+            "feedback": 5117,
+            "prefix": 6235,
+            "project": 0,
+            "suffix": 56121
+          },
+          "slots": 1920,
+          "u32_misses_sha256": "c2ea92020cd7c1d0a75e860eecfc989a25d19342458a9e45605d1d681ef796d2"
+        },
+        "maximum": {
+          "expert_bytes": 49393497344,
+          "fills": 58063,
+          "half_life": 11.390625,
+          "peak_slots": 2430,
+          "phase_fills": {
+            "feedback": 4106,
+            "prefix": 6235,
+            "project": 0,
+            "suffix": 47722
+          },
+          "slots": 2430,
+          "u32_misses_sha256": "c2c3a1b0d751351018907614c7160723b18e18543544213e4e46ec04a9a3610f"
+        },
+        "memory": {
+          "expert_budget_bytes": 2067791872,
+          "extra_bytes": 230686720,
+          "matched_unspent_bytes": 434470912,
+          "maximum_slots": 2430,
+          "maximum_unspent_bytes": 620032
+        },
+        "receipt_sha256": "b8fc06b57141dcac3e00bd94c6fc42771c76a8349a73e6172317b66829ea531d"
+      }
+    },
+    {
+      "format": "compact",
+      "nested": {
+        "matched": {
+          "expert_bytes": 25664406272,
+          "fills": 30169,
+          "half_life": 9.0,
+          "peak_slots": 1920,
+          "phase_fills": {
+            "feedback": 4963,
+            "prefix": 6235,
+            "project": 10204,
+            "suffix": 8767
+          },
+          "slots": 1920,
+          "u32_misses_sha256": "d9a9226f4785efd87367e0e1e784cd8aa4ca866c0c4752845d45172254c4751d"
+        },
+        "maximum": {
+          "expert_bytes": 24822225152,
+          "fills": 29179,
+          "half_life": 9.6796875,
+          "peak_slots": 2065,
+          "phase_fills": {
+            "feedback": 4659,
+            "prefix": 6235,
+            "project": 9809,
+            "suffix": 8476
+          },
+          "slots": 2065,
+          "u32_misses_sha256": "212a5844088e40a57b65a6b971653a11e5b6ffebf11bddb635efb47211a4dd4d"
+        },
+        "memory": {
+          "expert_budget_bytes": 1757413376,
+          "extra_bytes": 541065216,
+          "matched_unspent_bytes": 124092416,
+          "maximum_slots": 2065,
+          "maximum_unspent_bytes": 742656
+        },
+        "receipt_sha256": "74035e63c8ea84508b9bcd6e182921ff010ae39c62af212792106ec7560be659"
+      },
+      "part": 1,
+      "serial": {
+        "matched": {
+          "expert_bytes": 59637482240,
+          "fills": 70105,
+          "half_life": 9.0,
+          "peak_slots": 1920,
+          "phase_fills": {
+            "feedback": 6431,
+            "prefix": 6235,
+            "project": 0,
+            "suffix": 57439
+          },
+          "slots": 1920,
+          "u32_misses_sha256": "ce2d32c02ebb51b5ab3b6c121628bf98679a1b2c3982a1167fa81b1efef96803"
+        },
+        "maximum": {
+          "expert_bytes": 51422388224,
+          "fills": 60448,
+          "half_life": 11.390625,
+          "peak_slots": 2430,
+          "phase_fills": {
+            "feedback": 5122,
+            "prefix": 6235,
+            "project": 0,
+            "suffix": 49091
+          },
+          "slots": 2430,
+          "u32_misses_sha256": "8726f54c2444632486caac50e0bd6d620a2be84431aba925c7c897fc7c1d8bc1"
+        },
+        "memory": {
+          "expert_budget_bytes": 2067791872,
+          "extra_bytes": 230686720,
+          "matched_unspent_bytes": 434470912,
+          "maximum_slots": 2430,
+          "maximum_unspent_bytes": 620032
+        },
+        "receipt_sha256": "889c351e7b85af310e253179501b9473511056816af04a0aa0bcacdeada512e5"
+      }
+    }
+  ],
+  "scope": "Fixed Strix router traces. Maximum slot counts modeled only. No timing or physical I/O.",
+  "slot_bytes": 850688,
+  "totals": {
+    "compact": {
+      "matched": {
+        "nested": {
+          "expert_bytes": 50413472256,
+          "fills": 59262,
+          "slots": 1920
+        },
+        "saved_bytes": 66622481408,
+        "saved_fills": 78316,
+        "serial": {
+          "expert_bytes": 117035953664,
+          "fills": 137578,
+          "slots": 1920
+        }
+      },
+      "maximum": {
+        "nested": {
+          "expert_bytes": 48746974464,
+          "fills": 57303,
+          "slots": 2065
+        },
+        "saved_bytes": 52068911104,
+        "saved_fills": 61208,
+        "serial": {
+          "expert_bytes": 100815885568,
+          "fills": 118511,
+          "slots": 2430
+        }
+      }
+    },
+    "native": {
+      "matched": {
+        "nested": {
+          "expert_bytes": 51713323520,
+          "fills": 60790,
+          "slots": 1920
+        },
+        "saved_bytes": 65337091840,
+        "saved_fills": 76805,
+        "serial": {
+          "expert_bytes": 117050415360,
+          "fills": 137595,
+          "slots": 1920
+        }
+      },
+      "maximum": {
+        "nested": {
+          "expert_bytes": 50643158016,
+          "fills": 59532,
+          "slots": 2014
+        },
+        "saved_bytes": 51772871680,
+        "saved_fills": 60860,
+        "serial": {
+          "expert_bytes": 102416029696,
+          "fills": 120392,
+          "slots": 2378
+        }
+      }
+    }
+  }
+}

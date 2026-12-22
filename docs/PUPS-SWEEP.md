@@ -29,7 +29,7 @@ Each page is 4,096 bytes. The entire log at 16,320 plus 50 feedback steps saved 
 
 The first row illustrates a real regression risk. Sorting a wider window affects which rows remain in the cache. The full-prompt win was twelve pages and feedback lost twelve. Even prompt reads increased for the 2,048 log at width 512. The 2,048-wide test on that input already covers the whole prompt.
 
-An [independent Python test](../tests/test_loyal_sweep_reference.py) regenerated the IDs from the pinned multipliers and token streams. It reproduced every 64-position baseline and full-prompt page count. A cold, whole-prompt sweep already reaches the unique-page minimum for this layout. Of 273,229 pages across seven separate prompts, 20,996 immediately follow the preceding page in file order. Even perfect joining of all those pairs could reduce per-page requests by at most 7.68% while leaving payload unchanged. On the code input with 121,908 pages the eight-ID group boundaries leave 12,278 possible joins. None of this counts server RPCs.
+An [independent Python test](../tests/test_loyal_sweep_reference.py) regenerated the IDs from the pinned multipliers and token streams. It reproduced every 64-position baseline and full-prompt page count. A cold, whole-prompt sweep already reaches the unique-page minimum for this layout. Of 273,229 pages across seven separate prompts, 20,996 immediately follow the preceding page in file order. Even perfect joining of all those pairs could reduce per-page requests by at most 7.68% while leaving payload unchanged. On the code input with 121,908 pages the eight-page group boundaries leave 12,278 possible joins. The depth-four submission boundary in this build leaves only 10,556. None of this counts server RPCs.
 
 ## Integrated model check
 
@@ -45,21 +45,38 @@ first two and 1,920 for the third. The longest run charged 5,628.66 MiB
 including system headroom. It left less than 4 MiB unassigned. Do not copy
 this slot count onto a live machine.
 
+## Does the combined change pay for itself?
+
+The [integrated test](../engines/loyal/pups/combined.py) fits both the sweep and [post-prompt expert cache growth](PUPS-GROWTH.md) inside the same synthetic 5,632 MiB budget. It starts with fewer slots to pay for the sweep and ends with 2,701. The fixed control keeps its own maximum slots throughout. These totals count logical expert and Engram bytes for one entire prompt and 50 feedback positions. They exclude dense startup and all other activity.
+
+| Log IDs | Starting slots, fixed → combined | Fixed bytes | Combined bytes | Reduction | Saved beyond growth alone |
+|---|---:|---:|---:|---:|---:|
+| [443](../qualification/evidence/2026-12-21/loyal/morning/combined-443.json) | 2,566 → 2,563 | 8,831,906,304 | 8,707,705,856 | 1.41% | 850,688 B |
+| [4,096](../qualification/evidence/2026-12-21/loyal/morning/combined-4096.json) | 2,411 → 2,406 | 9,979,648,512 | 9,791,622,656 | 1.88% | 6,829,312 B |
+| [16,320](../qualification/evidence/2026-12-21/loyal/morning/combined-16320.json) | 1,940 → 1,924 | 10,809,275,648 | 10,190,652,160 | 5.72% | 66,526,976 B |
+
+On the longest case, starting 16 slots lower cost three extra expert fills during generation compared with growth alone. Subtracting those 2,552,064 bytes from 69,079,040 saved Engram bytes leaves the last column. At 443 the page saving was zero and cache replacement happened to save one expert fill. No monotonic improvement is guaranteed.
+
+The three full generations matched the complete score and router digests. The driver also checked predicted expert fill counts at every step and verified the input hash and both Engram phase totals against the independent sweep. The planned miss-order digest is a prediction. This executable reports counts only. The final cache leaves only 770,304 bytes beyond the budgeted charges. Treat this as a feasibility experiment under simulated availability.
+
 ## Why this remains private
 
 The static musl test pays 512 bytes per token for packets, 192 for sorting and four for the ID copy. Its [budget](../engines/loyal/pups/layer_prefill.h) uses the maximum admitted stripe rounded to a whole 64-token chunk, rounds the resulting bytes up to whole MiB and adds another MiB. At 16,320 that is **13 MiB**. The formula assumes the in-place sort in the tested musl link. Check library workspace independently before using a different libc. Also check allocator overhead, the resident high-water mark and page pressure. Fewer available expert slots can erase part of the saving.
 
-The [standalone test](../engines/loyal/storage/test_sweep.c) checked 1, 65, 129 and 16,384 positions against the bounded reader. It includes a one-ID tail after a 128-ID window ending in EOS and a separate feedback token. An oversized input, zero input, bad last ID and expansion of the ordinary API were refused. Injected cancellation after eight reads left history unchanged, cleared packet output and prevented reuse of the poisoned handle. No second proposal can rely on a failed output. This proves neither bounded cancellation latency under hard NFS nor PS4 readiness.
+The [standalone test](../engines/loyal/storage/test_sweep.c) checked 1, 65, 129 and 16,384 positions against the bounded reader. It includes a one-ID tail after a 128-ID window ending in EOS and a separate feedback token. An oversized input, zero input, bad last ID and expansion of the ordinary API were refused. Injected cancellation after eight reads left history unchanged and cleared the packet output. The original retry still had cancellation active. A [separate retry](../qualification/evidence/2026-12-21/loyal/morning/retry.json) in `test-retry` disarmed cancellation and checked every output byte before retrying. The same handle refused the first ID with no new reads and unchanged history. A fresh process read the same first ID successfully in 16 pages. No second proposal can rely on a failed output. This proves neither bounded cancellation latency under hard NFS nor PS4 readiness.
 
 ## Reproduce
 
 Use the [CPU setup](PUPS-CPU-CROSSOVER.md), the prepared page bank, `stripe` and `code-tests` siblings and an empty output directory. With `PUPS_BUILD_EXPERIMENTS=1` in the layer build, `test-sweep` tests authenticated storage alone and `test-gather` runs the complete graph. Use only isolated compute. The [storage driver](../engines/loyal/storage/sweep_lab.py) verifies prompt and transcript hashes against the [previous capacity tests](../qualification/evidence/2026-12-21/loyal/layer/row-capacity.jsonl). The graph driver checks the original vocabulary and rank hashes, every reported logit, all expert counters, phase boundaries and expected Engram bytes.
 
 ```sh
+./test-retry ../pages 443 0 < ../stripe/443.u32
+head -c 4 ../stripe/443.u32 | ./test-retry ../pages 1 1
 python3 -B -m engines.loyal.storage.sweep_lab
 for n in 443 4096 16320
 do
   python3 -B -m engines.loyal.pups.long_group "$n" E --run
+  python3 -B -m engines.loyal.pups.combined "$n" --run
 done
 ```
 

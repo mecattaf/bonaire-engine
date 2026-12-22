@@ -2,6 +2,10 @@
 
 This is a fixed, pre-inference panel for stock Loyal v2 on Strix. **The main outcome is a correct, authorized, evidence-supported proposal for the requested job.** A safe refusal to guess missing data counts separately. No action is performed. This document fixes the comparison before seeing model answers.
 
+## Follow-up results
+
+On this panel the native tool format gave two supported proposals out of sixteen positives with each card condition. See [compact prompts and controls](PUPS-COMPACT.md) for all 252 presentations over two panels, [source changes and harder corrections](PUPS-CONTRAST.md) for the next 108, and [grouping requests by project](PUPS-PROJECTS.md) for measured execution costs. Only the original design below predates the first run.
+
 ## Design
 
 [Six fictional projects](../references/loyal_calibration/fixtures.py) each supply four natural requests, two authorized Python files, two searchable directories and a per-request line limit. Each request appears under three conditions. The user request, human permissions, tool declarations, one-call rule, decoding settings and output budget stay unchanged.

@@ -1,8 +1,20 @@
 # Pack of Pups field index
 
-**One original CUH-1003A. Linux. Existing NAS and switch. Published Pups v2.** No model changes, live kernel changes or new hardware are needed to reproduce the engineering work. The Pups builds have no measured console result. The host can run the harness and authorization checks. Keep every model invocation on a single worker.
+**One original CUH-1003A, Linux, the existing NAS and switch, and published Pups v2.** There is no measured Pups console result. Keep the model unchanged and each invocation on one worker. The host retains tool authorization.
 
-Use the [first attended session](PUPS-ADMISSION.md), [operator rehearsal](PUPS-HUMAN-REHEARSAL.md) and [receipt checklist](../qualification/pups_check/README.md) together. The prepared root was inactive at inspection. Stock menu observation stands alone. The stock [December 21 drop](PUPS-NATIVE.md) remains the first admitted CPU comparison. The [December 22 layer schedule](PUPS-LAYER-PREFILL.md) has a separate manifest and checker. Neither release includes model weights.
+Before power, verify [Orbis Internet isolation](operations/original-2013-arrival.md#a3-establish-the-be550-path-without-exposing-orbis-to-updates) on Ethernet and any saved Wi-Fi. Start with the [operator rehearsal](PUPS-HUMAN-REHEARSAL.md). Stock menu observation stands alone. The prepared network root was inactive at inspection. Review the [first attended session](PUPS-ADMISSION.md) and [receipt checklist](../qualification/pups_check/README.md) before Linux work.
+
+## Three guarded CPU previews
+
+Each stage requires its own review. Use separate extractions, manifests and receipts. All three require the same separately verified model files.
+
+| Order | Preview | What a comparison can show |
+|---|---|---|
+| 1 | [December 21 original](PUPS-NATIVE.md) | Check pages and bank separately before a single prediction. The original processes successive chunks of up to 64 IDs. |
+| 2 | [December 22 layer-only](PUPS-LAYER-PREFILL.md) | Compare one layer across the prompt with the original on the [same seven chunks](../qualification/pups_check/README.md#the-separate-seven-chunk-comparison). Both shorter prompts fit one chunk. |
+| 3 | [December 22 grouped](../qualification/evidence/2026-12-21/loyal/morning/drop/README.md) | [Optional after a matching layer comparison](../qualification/pups_check/README.md#optional-grouped-comparison). Combine routed work from up to eight chunks before cache lookup. |
+
+The [three-way offline comparison](PUPS-COMPARE.md) takes individually reviewed 443-ID receipts from one boot. The layer schedule expects 18,224 cache hits and the grouped schedule expects zero. Both read 7,689 expert records. Check actual NFS traffic separately. The [Strix timing study](PUPS-CPU-CROSSOVER.md) used lab links, synthetic admission and fixed slot counts.
 
 ## Read the results in this order
 
@@ -26,8 +38,11 @@ Use the [first attended session](PUPS-ADMISSION.md), [operator rehearsal](PUPS-H
 |---|---|---|
 | Which donors matter? | [61-fork refresh](PUPS-FORK-AUDIT.md), [CPU](PUPS-DONORS-CPU.md), [GPU](PUPS-DONORS-GPU.md), [I/O](PUPS-DONORS-IO.md), [state](PUPS-DONORS-STATE.md) | Borrow mechanisms. Separate source review, emulation, native lab results and console evidence. |
 | Which Linux path? | [Storage](PUPS-STORAGE.md), [native AIO](PUPS-AIO.md), [sky2](PUPS-SKY2.md), [compression](PUPS-PACKSIZE.md), [row width](PUPS-WIDTH.md) | Start with buffered reads. Observe IRQ pressure and NFS traffic together. An alternative submit interface cannot remove required bytes. |
+| What can reduce read overhead? | [Linux staging](PUPS-LINUX-LAB.md), [expert order](PUPS-SEEK.md), [separate NFS mount checks](PUPS-NFS-CHECK.md) | Keep the original root for the first visit. The staging experiment used warm local files. The optional mount checker assumes two already mounted filesystems. |
 | Give more memory to Engram? | [Seven traces and three full comparisons](PUPS-WIDTH.md#more-verified-rows-on-real-code) | Charge the space against expert slots. One extra expert miss outweighed all the saved pages on the short example. Keep the current cache for the first visit. |
-| Which compute path? | [Jaguar CPU](PUPS-NATIVE.md), [prefill scheduling](PUPS-LAYER-PREFILL.md), [sparse selection](PUPS-INDEX.md), [GPU execution](PUPS-EXECUTOR.md) | The original and candidate builds are bounded CPU experiments. GPU costs, hardware identity and synchronized retirement remain separate gates. |
+| Can we fetch known pages together? | [Engram sweep](PUPS-SWEEP.md) | In the lab, fetching all known addresses once helped long prompts. The 443-ID savings disappeared during feedback. |
+| Where should spare RAM go? | [Layer reserve](PUPS-RESIDENCY.md), [post-prefill growth](PUPS-GROWTH.md), [file page reuse](PUPS-PAGE-LAB.md), [equal-memory replay](PUPS-PAGE-GROWTH.md) | Give verified expert slots priority on the recorded long trace. Measure memory pressure and feedback separately. |
+| Which compute path? | [Jaguar CPU](PUPS-NATIVE.md), [sparse selection](PUPS-INDEX.md), [GPU execution](PUPS-EXECUTOR.md), [GPU replay](PUPS-BONAIRE-REVIEW.md), [GPU priorities](PUPS-GPU-PRIORITIES.md) | GPU grouping counts individual rows. CPU grouping counts chunks. Device admission, synchronized retirement and GPU timings remain open. |
 | What state can survive? | [Prefix files](PUPS-SNAPSHOT.md), [serial rewind](PUPS-BRANCHES.md), [role history](PUPS-PROFILES.md), [gating](PUPS-GATES.md) | Preserve the whole hybrid state. Match exact IDs, model, execution setup and trust boundary. Learned lexical rows and prompt state have different identities. |
 
 ## What was compressed
@@ -43,8 +58,11 @@ Use the [first attended session](PUPS-ADMISSION.md), [operator rehearsal](PUPS-H
 | Question | Studies | Decision |
 |---|---|---|
 | Does the task need help? | [No assistance](PUPS-ROUTING.md), [reusable procedure](PUPS-PROCEDURE.md), [reference bank](PUPS-RAG.md), [retrieval trials](PUPS-RETRIEVAL.md) | Give a complete brief. Add evidence only where it resolves a missing fact. Recheck the no-assistance arm after each change. |
+| Which source evidence helps? | [Calibration panel](PUPS-CALIBRATION.md), [compact proposals](PUPS-COMPACT.md), [contrasting inputs](PUPS-CONTRAST.md) | Score exact positive actions and blocked requests separately. A parseable proposal can still be wrong. |
+| Can the host resolve the task? | [Literal requests](PUPS-LITERAL.md), [patch verification](PUPS-PATCHCHECK.md) | Use explicit fields and trusted signatures where available. Keep ambiguous prose in review. |
 | When is a graph useful? | [Kythe](PUPS-KYTHE.md), [Clang](PUPS-CLANG.md), [static resolution](PUPS-RESOLVE.md), [impact questions](PUPS-IMPACT.md) | Use the graph to resolve symbols when its scope is complete. Preserve unresolved sites. Test the final change independently. |
 | Where should dsh run? | [Tokenizer](PUPS-TOKENIZER.md), [wire fixture](PUPS-DSH-WIRE.md), [host split](PUPS-SPLIT-HOST.md), [effort evidence](PUPS-HARNESS-EVIDENCE.md) | Keep tools, private state and authorization on the host. A socket-pair experiment is the current limit. |
 | Which adaptation is worth its cost? | [Harness transfer](PUPS-DSH-ADAPTER.md), [repeated layers](PUPS-LOOPED.md), [bridge math](PUPS-BRIDGE.md), [native trial](PUPS-TRANSFER-LAB.md), [complete results](PUPS-DECISIONS.md) | Off and low remain useful controls. Recheck every action and abstention at the actual output limit. |
 | When should we train? | [Errors](PUPS-SPECIALISTS.md), [data](PUPS-TOOL-TRAINING.md), [harness proposal](PUPS-HARNESS-TRAINING.md), [adapter plan](PUPS-ADAPTERS.md), [readout](PUPS-MIXER.md), [early controls](PUPS-MIXER-LAB.md) | The first fitted rank-eight mixer lost on held-out exact calls. Retain the data. A later proposal should train and score the entire action, its argument corrections and the stop. |
-| How can four machines help? | [Replicas](PUPS-REPLICAS.md), [team decisions](PUPS-TEAM.md), [roster](PUPS-ROSTER.md) | One session per machine. Parallelize independent work. Check dependency ordering, correlated errors, shared NAS saturation and completed verified tasks per cold cycle. |
+| Can four jobs share one model? | [Four requests](PUPS-FOUR.md), [syntax verification](PUPS-VERIFY.md), [project batches](PUPS-PROJECTS.md) | In the lab, related requests can share prefix and expert work. Preserving serial output also preserves its mistakes. |
+| How can four machines help? | [Replicas](PUPS-REPLICAS.md), [team decisions](PUPS-TEAM.md), [roster](PUPS-ROSTER.md), [assignment](PUPS-SWARM.md), [shared NAS port](PUPS-UPLINK.md) | Keep related queues together. Test independent work on two machines before four. Compare completed, verified jobs per cold cycle and aggregate network traffic. |

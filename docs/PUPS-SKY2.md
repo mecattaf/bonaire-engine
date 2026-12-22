@@ -13,6 +13,18 @@ The original CUH-1003A ran Linux 6.15.4-crashnt-2 with NFS root. Archived consol
 1. At idle, pair monotonic snapshots of interface RX/TX packets and bytes, its IRQ line, per-CPU NET_RX counts and [softirq time](https://docs.kernel.org/filesystems/proc.html). In [softnet_stat](https://github.com/feeRnt/ps4-linux-12xx/blob/d70956c5002f1872343eaffd3276ba11b0a229cb/net/core/net-procfs.c#L140-L153), hexadecimal fields 13 and 3 give CPU ID and time_squeeze. [Budget exhaustion](https://github.com/feeRnt/ps4-linux-12xx/blob/d70956c5002f1872343eaffd3276ba11b0a229cb/net/core/dev.c#L7509-L7520) alone cannot identify a PHY fault.
 2. After admission, compare identical prompts, cache state and I/O paths with default placement and [avoid-softirq](../engines/loyal/pups/linux_cpu.h). The opt-in trial samples total softirq share during model load. At 20% or more it can exclude the busiest eligible CPU from six compute lanes if six remain available. Record softirq_cpu, softirq_pct, excluded, output agreement, prefill and decode latency. The threshold is experimental. Warm loads may give too little evidence. Keep IRQ and NIC settings unchanged.
 
+## Review a saved H0 idle window
+
+Use the private [H0 observer capture](PUPS-PROBE.md#attended-capture) with only `boot_id` (the same boot's lowercase UUID followed by LF), `observer.jsonl`, `observer.status`, `observer.stderr` and `observer.sha256`. The [offline checker](../qualification/pups_check/irq.py) rejects trial stamps `begin.jsonl` and `end.jsonl`. From the checkout, pass the folder and the original interval count, excluding the baseline.
+
+```sh
+python3 -B qualification/pups_check/irq.py "${RESULT:?}" --intervals "${INTERVALS:?}"
+```
+
+Find the row in `pairs` whose `seq` equals `peak_irq_seq`. Compare IRQs with eth0 traffic, root NFS reads and per-CPU deltas in that same interval. `peak_seq` gives the first maximum rate for each counter using actual elapsed time. Softnet counters span interfaces. A CPU's `softirq_pct` covers all softirqs and stays null if any interval lacks a usable share.
+
+**No admission is granted.** The checker cannot establish idleness or diagnose a PHY fault. Preserve incomplete evidence. An unexplained idle storm still blocks compute.
+
 ## Kernel finding
 
 The [recorded driver](https://github.com/feeRnt/ps4-linux-12xx/blob/d70956c5002f1872343eaffd3276ba11b0a229cb/drivers/net/ethernet/marvell/sky2.c#L3030-L3088) is byte-identical to [9ab8e63](https://github.com/feeRnt/ps4-linux-12xx/blob/9ab8e63923aa2899f323ba99bb61b5c33898d9bc/drivers/net/ethernet/marvell/sky2.c). Neither contains PHY polling. The optional GPL-2.0-only [7.2.11 port](https://github.com/mecattaf/dotfiles/blob/9676b73a6030fdb54f0e715fb26930a2a6643e3f/pkgs/ps4-platform/patches/0001-sky2-aeolia-poll-phy.patch) matches [JUPI 0001](https://github.com/kamdog6414/jupi/blob/20a5b195d3637a07fe2fa272d9c46178c8bb4010/releases/jupi-1.0-20261124/kernel/patches/0001-sky2-aeolia-poll-phy.patch) apart from the header and timer API context. It defaults off and requires single-port Sony Aeolia with Aeolia MSI. [JUPI’s separate 0003 active-mode diagnostic](https://github.com/kamdog6414/jupi/blob/20a5b195d3637a07fe2fa272d9c46178c8bb4010/releases/jupi-1.0-20261124/kernel/patches/0003-sky2-jupi-report-aeolia-phy-mode.patch) would help distinguish a requested option from a matched device. [Prior build and VM checks](operations/original-2013-aeolia-phy-candidate.json) did not exercise the NIC.

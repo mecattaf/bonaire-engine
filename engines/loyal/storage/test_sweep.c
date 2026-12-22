@@ -50,7 +50,18 @@ int main(int argc, char **argv) {
         g.cancel = 1;
         memset(data,0x55,n*LOYAL_PACKET_BYTES);
         if (!loyal_sweep(g.pages,&h,ids,n,data) || h.prev != old.prev || h.older != old.older ||
-            !stop(&g) || !loyal_records(g.pages,&h,ids,1,data)) return 8;
+            !stop(&g)) return 8;
+#ifdef PUPS_SWEEP_RETRY
+        /* Disarm the callback so that the original failure must be sticky. */
+        g.cancel = 0;
+        if (stop(&g) || loyal_storage_stats(g.pages)->reads != 8) return 11;
+        for (size_t i=0;i<width*LOYAL_PACKET_BYTES;i++) if (data[i]) return 12;
+#endif
+        if (!loyal_records(g.pages,&h,ids,1,data)) return 8;
+#ifdef PUPS_SWEEP_RETRY
+        if (loyal_storage_stats(g.pages)->reads != 8 ||
+            h.prev != old.prev || h.older != old.older) return 13;
+#endif
         for (size_t i=0;i<width*LOYAL_PACKET_BYTES;i++) if (data[i]) return 9;
         printf("{\"unchanged_history\":true,\"zeroed\":true,\"poisoned\":true,"
                "\"reads\":%llu}\n",(unsigned long long)loyal_storage_stats(g.pages)->reads);

@@ -1,0 +1,22 @@
+{
+  "cases": [
+    {
+      "case": "fixed geometry",
+      "exit": 3,
+      "predictions": 0
+    },
+    {
+      "case": "slot override",
+      "exit": 3,
+      "predictions": 0
+    },
+    {
+      "case": "withdraw at transition",
+      "exit": 40,
+      "predictions": 1
+    }
+  ],
+  "scope": "Strix lab, synthetic availability, distinct feedback slab",
+  "binary": "b90f458ee6363bd03986194d17d5f7a4a28ab45e0c2670d8c7d6f8407d865c30",
+  "console_qualified": false
+}

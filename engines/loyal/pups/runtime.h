@@ -211,19 +211,58 @@ inline Bytes verified(Gate &g, const string &path, size_t size, const char *sha)
     return dst;
 }
 
+#ifdef PUPS_STAGE_LAB
+#if !defined(PUPS_LAYER_LAB) || !defined(PUPS_LAB) || defined(PUPS_LAYER_CANDIDATE)
+#error private CPU staging experiment requires the mock layer build
+#endif
+#include "engines/loyal/linux_lab/reader.h"
+#endif
 struct Storage {
     std::unique_ptr<loyal_storage,decltype(&loyal_storage_close)> ptr;
+#ifdef PUPS_STAGE_LAB
+    std::unique_ptr<loyal_stage,decltype(&loyal_stage_close)> stage{nullptr,loyal_stage_close};
+    Storage(Gate &g, const string &path, bool pages, int depth, loyal_io_mode mode,
+            loyal_io_backend backend=LOYAL_IO_POSIX):ptr(nullptr,loyal_storage_close) {
+        require(depth==4 && mode==LOYAL_IO_RANDOM && backend==LOYAL_IO_POSIX &&
+                !getenv("PUPS_FUSED") && !getenv("PUPS_INPUT_STATS"),"isolated stage probe");
+        if (pages) {
+            ptr.reset(loyal_storage_open_checked(path.c_str(),true,backend,mode,depth,Gate::cancelled,&g));
+            require(bool(ptr),"cannot open verified pages");
+        } else {
+            stage.reset(loyal_stage_open(path.c_str(),depth,0,Gate::cancelled,&g));
+            require(bool(stage),"cannot open staging reader");
+        }
+    }
+#else
     Storage(Gate &g, const string &path, bool pages, int depth, loyal_io_mode mode,
             loyal_io_backend backend=LOYAL_IO_POSIX):
         ptr(loyal_storage_open_checked(path.c_str(),pages,backend,mode,depth,
                                        Gate::cancelled,&g),loyal_storage_close) {
         require(bool(ptr),"cannot open verified storage");
     }
+#endif
     void close() {
+#ifdef PUPS_STAGE_LAB
+        if (stage) {
+            require(!loyal_stage_close_checked(stage.release()),"stage shutdown");
+            return;
+        }
+#endif
         require(!loyal_storage_close_checked(ptr.release()),"storage shutdown");
     }
     void read(const uint32_t *ids, int n, uint8_t *dst) {
+#ifdef PUPS_STAGE_LAB
+        if (stage) {
+            require(!loyal_stage_read_many(stage.get(),ids,n,dst),"stage read or checksum");
+            return;
+        }
+#endif
         require(!loyal_storage_read_many(ptr.get(),ids,n,dst),"storage read or checksum");
     }
-    uint64_t bytes() const { return loyal_storage_stats(ptr.get())->logical_bytes; }
+    uint64_t bytes() const {
+#ifdef PUPS_STAGE_LAB
+        if (stage) return loyal_stage_bytes(stage.get());
+#endif
+        return loyal_storage_stats(ptr.get())->logical_bytes;
+    }
 };

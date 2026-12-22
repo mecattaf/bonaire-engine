@@ -162,6 +162,9 @@ static void load(const std::string &path,std::vector<Sample> &samples) {
     check(!strcmp(sha,"1d72f89d78fc7a0899c9bc90fbc276cd28bb0478f761641f866eea76db6e25a2"),"step digest");
 }
 
+#ifdef PUPS_TILE_TEST
+#include "test_tile.inc"
+#else
 #include "test_dense.inc"
 #include "test_rotate.inc"
 
@@ -187,3 +190,4 @@ int main(int argc,char **argv) {
     }
     return 0;
 }
+#endif

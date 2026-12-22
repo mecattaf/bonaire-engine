@@ -1,0 +1,110 @@
+{
+  "scope": "Strix mock revocation and malformed input",
+  "console_qualified": false,
+  "binaries": {
+    "test-verify": "b9356338114d897374a78721db7805ed48d4a1dadfda623f8c6d6fd4f1516a11",
+    "test-release": "567c530d5843e4ef583147df2106f03ea63de573a50a9a146d50a33182213ad6",
+    "test-stage": "f54858afb1b90b48715ae3727f872963d5cc25b2058933b13241725400f9a9fb",
+    "test-exchange": "8a40f08cf1d52fc9d69e7183ff276b52971ae45298e5b991d4c45e15bbb98199",
+    "test-tiled": "451984e3b3f3bc583ce4784c8df72288fd258ae2697495d492d824638dbe643b",
+    "test-both": "1aa1100347d206f7fddfd8b5a6f25a122e147af5245728cd8af28ed4f5257633"
+  },
+  "cases": [
+    {
+      "binary": "test-verify",
+      "case": "usage",
+      "exit": 2,
+      "no_prediction": true
+    },
+    {
+      "binary": "test-verify",
+      "case": "hot",
+      "exit": 40,
+      "no_prediction": true
+    },
+    {
+      "binary": "test-verify",
+      "case": "short",
+      "exit": 3,
+      "no_prediction": true
+    },
+    {
+      "binary": "test-verify",
+      "case": "oversized",
+      "exit": 3,
+      "no_prediction": true
+    },
+    {
+      "binary": "test-verify",
+      "case": "too_few_slots",
+      "exit": 3,
+      "no_prediction": true
+    },
+    {
+      "binary": "test-verify",
+      "case": "slot_budget",
+      "exit": 3,
+      "no_prediction": true
+    },
+    {
+      "binary": "test-verify",
+      "case": "out_of_vocab",
+      "exit": 3,
+      "no_prediction": true
+    },
+    {
+      "binary": "test-verify",
+      "case": "cap",
+      "exit": 3,
+      "no_prediction": true
+    },
+    {
+      "binary": "test-verify",
+      "case": "missing_prefix",
+      "exit": 3,
+      "no_prediction": true
+    },
+    {
+      "binary": "test-verify",
+      "case": "prefix",
+      "exit": 3,
+      "no_prediction": true
+    },
+    {
+      "binary": "test-verify",
+      "case": "withdrawn_after_block",
+      "exit": 40,
+      "no_prediction": true
+    },
+    {
+      "binary": "test-release",
+      "case": "withdrawn_after_block",
+      "exit": 40,
+      "no_prediction": true
+    },
+    {
+      "binary": "test-stage",
+      "case": "withdrawn",
+      "exit": 40,
+      "no_prediction": true
+    },
+    {
+      "binary": "test-exchange",
+      "case": "withdrawn",
+      "exit": 40,
+      "no_prediction": true
+    },
+    {
+      "binary": "test-tiled",
+      "case": "withdrawn",
+      "exit": 40,
+      "no_prediction": true
+    },
+    {
+      "binary": "test-both",
+      "case": "withdrawn",
+      "exit": 40,
+      "no_prediction": true
+    }
+  ]
+}

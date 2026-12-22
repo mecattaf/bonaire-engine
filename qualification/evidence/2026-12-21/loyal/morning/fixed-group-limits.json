@@ -1,0 +1,128 @@
+{
+  "refusals": [
+    {
+      "binary": "pups-group-trial",
+      "case": "relative",
+      "exit": 40,
+      "no_prediction": true
+    },
+    {
+      "binary": "pups-group-trial",
+      "case": "no_lease",
+      "exit": 40,
+      "no_prediction": true
+    },
+    {
+      "binary": "pups-group-trial",
+      "case": "option",
+      "exit": 2,
+      "no_prediction": true
+    },
+    {
+      "binary": "test-group-layer",
+      "case": "hot",
+      "exit": 40,
+      "no_prediction": true
+    },
+    {
+      "binary": "test-group-layer",
+      "case": "cap",
+      "exit": 3,
+      "no_prediction": true
+    },
+    {
+      "binary": "test-group-layer",
+      "case": "reply",
+      "exit": 3,
+      "no_prediction": true
+    },
+    {
+      "binary": "test-group-memory",
+      "case": "short-one",
+      "exit": 3,
+      "no_prediction": true
+    },
+    {
+      "binary": "test-group-memory",
+      "case": "short-coding",
+      "exit": 3,
+      "no_prediction": true
+    },
+    {
+      "binary": "test-group-memory",
+      "case": "short-443",
+      "exit": 3,
+      "no_prediction": true
+    },
+    {
+      "binary": "test-group-memory",
+      "case": "short-4096",
+      "exit": 3,
+      "no_prediction": true
+    },
+    {
+      "binary": "test-group-memory",
+      "case": "short-16320",
+      "exit": 3,
+      "no_prediction": true
+    }
+  ],
+  "positive": [
+    {
+      "case": "one",
+      "delta": 0,
+      "available": 4069916672,
+      "slots": 512,
+      "peak_kib": 3021372,
+      "printed_top5_match": true
+    },
+    {
+      "case": "one",
+      "delta": 850687,
+      "available": 4070767359,
+      "slots": 512,
+      "peak_kib": 3021116,
+      "printed_top5_match": true
+    },
+    {
+      "case": "one",
+      "delta": 850688,
+      "available": 4070767360,
+      "slots": 513,
+      "peak_kib": 3022140,
+      "printed_top5_match": true
+    },
+    {
+      "case": "one",
+      "delta": 3484418048,
+      "available": 7554334720,
+      "slots": 4096,
+      "peak_kib": 3074364,
+      "printed_top5_match": true
+    },
+    {
+      "case": "coding",
+      "delta": 0,
+      "available": 4069916672,
+      "slots": 512,
+      "peak_kib": 3026812,
+      "printed_top5_match": true
+    },
+    {
+      "case": "443",
+      "delta": 0,
+      "available": 4157997056,
+      "slots": 512,
+      "peak_kib": 3075108,
+      "printed_top5_match": true
+    }
+  ],
+  "scope": "Strix. Private telemetry links of guarded object. Synthetic availability.",
+  "console_qualified": false,
+  "binaries": {
+    "grouped.o": "985567fb528b2456588ef99ad55ca5a6aefab8a4966e2e8fc38b7487dda8038e",
+    "pups-group-trial": "4a07859344186226c98dd319b0329d687013ac2ea71732166976cfcfc23991ec",
+    "test-group-layer": "6e17c425ca408d829b6d87c7c3d67f61877518bf0ee8870036200b3336615275",
+    "test-group-memory": "2d22cc1bbae9442527c1c6a7591011f8e43f64fae383c95005f0de8f1f4e588f"
+  }
+}

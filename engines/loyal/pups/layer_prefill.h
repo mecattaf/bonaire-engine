@@ -9,7 +9,7 @@
 #endif
 
 namespace layer_prefill {
-#ifdef PUPS_GROUP_LAB
+#if defined(PUPS_GROUP_LAB) || defined(PUPS_GROUP_CANDIDATE)
 static int group_width=1;
 static uint64_t allowance() { return (12*group_width+8)*MiB; }
 
@@ -53,7 +53,7 @@ static Row run(Model &m,const std::vector<int> &ids,int width) {
         for (int l=0;l<40;l++) {
             g.budget();
             string p="layers."+std::to_string(l)+".";
-#ifdef PUPS_GROUP_LAB
+#if defined(PUPS_GROUP_LAB) || defined(PUPS_GROUP_CANDIDATE)
             RoutedGroup group;
             std::vector<Mix> mixes;
             mixes.reserve(group_width);
@@ -78,7 +78,7 @@ static Row run(Model &m,const std::vector<int> &ids,int width) {
                     m.delta_ns+=bnr_monotonic_ns()-before;
                 }
                 before=bnr_monotonic_ns();
-#ifdef PUPS_GROUP_LAB
+#if defined(PUPS_GROUP_LAB) || defined(PUPS_GROUP_CANDIDATE)
                 mixes.emplace_back(m.w,p+"mlp_hyper_connection.",x.data(),n);
                 m.experts.gather=&group;
                 m.mlp(p+"mlp.",mixes.back().blend,n,l);

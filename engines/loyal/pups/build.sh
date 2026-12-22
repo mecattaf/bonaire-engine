@@ -61,6 +61,26 @@ if [[ ${PUPS_BUILD_LAYER:-0} == 1 ]]; then
     ./pups-layer-trial missing missing mock missing 1 && exit 1 || test "$?" = 40
     ./pups-layer-trial missing missing /mock/layer-fixture missing 1 && exit 1 || test "$?" = 40
     TEST_HOT=1 ./test-layer-fixed missing missing /mock/layer-fixture missing 1 && exit 1 || test "$?" = 40
+    if [[ ${PUPS_BUILD_FIXED_GROUP:-0} == 1 ]]; then
+        "$CXX" "${flags[@]}" -std=c++17 -DPUPS_LAYER_CANDIDATE -DPUPS_GROUP_CANDIDATE \
+            -c "$dir/trial.cpp" -o grouped.o
+        "$CXX" -static -s grouped.o "${objs[@]}" -pthread -lm -o pups-group-trial
+        for variant in layer memory; do
+            "$CXX" -static -s grouped.o "${objs[@]}" "$variant-inputs.o" -pthread -lm \
+                -Wl,--wrap=bnr_telemetry_read,--wrap=bnr_lease_read -o "test-group-$variant"
+        done
+        "$CC" "${flags[@]}" -std=gnu11 -c "$dir/test_group_trip.c" -o group-trip.o
+        "$CXX" -static -s grouped.o "${objs[@]}" layer-inputs.o group-trip.o -pthread -lm \
+            -Wl,--wrap=bnr_telemetry_read,--wrap=bnr_lease_read \
+            -Wl,--wrap=loyal_storage_open_checked,--wrap=loyal_storage_read_many -o test-group-trip
+        for target in pups-group-trial test-group-layer test-group-memory test-group-trip; do
+            python3 "$src/tools/check_jaguar.py" "$target" --objdump "$OBJDUMP" --out "$target-audit.json"
+        done
+        sha256sum grouped.o pups-group-trial test-group-layer test-group-memory
+        ./pups-group-trial missing missing mock missing 1 && exit 1 || test "$?" = 40
+        ./pups-group-trial missing missing /mock/layer-fixture missing 1 && exit 1 || test "$?" = 40
+        TEST_HOT=1 ./test-group-layer missing missing /mock/layer-fixture missing 1 && exit 1 || test "$?" = 40
+    fi
     if [[ ${PUPS_BUILD_GROUP:-0} == 1 ]]; then
         "$CXX" "${link[@]}" -DPUPS_LAB -DPUPS_LAYER_LAB -DPUPS_GROUP_LAB test_inputs.o \
             -Wl,--wrap=bnr_telemetry_read,--wrap=bnr_lease_read -o test-group
@@ -105,5 +125,38 @@ if [[ ${PUPS_BUILD_LAYER:-0} == 1 ]]; then
             -Wl,--wrap=bnr_telemetry_read,--wrap=bnr_lease_read -o test-row-layer
         python3 "$src/tools/check_jaguar.py" test-row-layer --objdump "$OBJDUMP" --out row-audit.json
         sha256sum test-row-layer test-rows-*
+    fi
+    if [[ ${PUPS_BUILD_EXPERIMENTS:-0} == 1 ]]; then
+        # Separate links only. The operator binaries above never include
+        # staged buffers, speculative execution or the lab telemetry shim.
+        "$CC" "${flags[@]}" -std=gnu11 -c "$src/engines/loyal/linux_lab/reader.c" -o stage.o
+        mock=(-DPUPS_LAB -DPUPS_LAYER_LAB -Wl,--wrap=bnr_telemetry_read,--wrap=bnr_lease_read)
+        for id in stage exchange tiled both verify release joint wave nested reclaim; do
+            input="$dir/trial.cpp"
+            extra=()
+            last=()
+            case "$id" in
+                stage) extra=(-DPUPS_STAGE_LAB); last=(stage.o) ;;
+                exchange) extra=(-DPUPS_STAGE_LAB -DPUPS_EXCHANGE_LAB); last=(stage.o) ;;
+                tiled) extra=(-DPUPS_GROUP_LAB -DPUPS_TILE_LAB) ;;
+                reclaim) extra=(-DPUPS_GROUP_LAB -DPUPS_TILE_LAB -DPUPS_RECLAIM_LAB) ;;
+                both) extra=(-DPUPS_GROUP_LAB -DPUPS_TILE_LAB -DPUPS_STAGE_LAB -DPUPS_EXCHANGE_LAB stage.o) ;;
+                verify) input="$dir/verify.cpp"; extra=(-DPUPS_VERIFY_LAB) ;;
+                release) input="$dir/verify.cpp"; extra=(-DPUPS_VERIFY_LAB -DPUPS_RELEASE_LAB) ;;
+                joint) input="$dir/verify.cpp"; extra=(-DPUPS_VERIFY_LAB -DPUPS_RELEASE_LAB -DPUPS_GROUP_LAB -DPUPS_TILE_LAB) ;;
+                wave) input="$dir/verify.cpp"; extra=(-DPUPS_VERIFY_LAB -DPUPS_RELEASE_LAB -DPUPS_GROUP_LAB -DPUPS_TILE_LAB -DPUPS_WAVE_LAB) ;;
+                nested) input="$dir/verify.cpp"; extra=(-DPUPS_VERIFY_LAB -DPUPS_RELEASE_LAB -DPUPS_GROUP_LAB -DPUPS_TILE_LAB -DPUPS_WAVE_LAB -DPUPS_NEST_LAB) ;;
+            esac
+            "$CXX" "${flags[@]}" -static -s -std=c++17 "${mock[@]}" "$input" "${extra[@]}" \
+                "${objs[@]}" test_inputs.o "${last[@]}" -pthread -lm -o "test-$id"
+            python3 "$src/tools/check_jaguar.py" "test-$id" --objdump "$OBJDUMP" --out "$id-audit.json"
+            sha256sum "test-$id"
+        done
+        "$CXX" "${flags[@]}" -static -s -std=c++17 -DPUPS_TILE_TEST "$dir/simd/test.cpp" hash.o bank.o -o test-tile
+        python3 "$src/tools/check_jaguar.py" test-tile --objdump "$OBJDUMP" --out tile-audit.json
+        sha256sum test-tile
+        ./test-tile
+        "$CXX" "${flags[@]}" -static -s -std=c++17 "$dir/test_offer.cpp" -o test-offer
+        ./test-offer
     fi
 fi

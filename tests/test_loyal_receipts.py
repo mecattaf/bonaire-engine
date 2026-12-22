@@ -39,6 +39,11 @@ def fixture(stage):
                       logits=[15.452563, 13.49055, 13.128324, 12.877264, 12.451505],
                       expert_bytes_total=272220160, engram_bytes_total=65536,
                       unique_total=320, input_reads=1)
+    if stage == '443':
+        result.update(positions=443,input_reads=174,unique_total=25913,hits_total=18224,
+                      expert_bytes_total=6540940032,engram_bytes_total=19378176,
+                      top5=[248058,760,40,9764,2380],
+                      logits=[22.44838,14.653084,14.432283,14.320923,14.073421])
     return [header, result]
 
 
@@ -108,7 +113,7 @@ class ReceiptTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'wrong layer preview'):
             layer.release(self.folder)
 
-    def test_layer_must_match_profile_and_stamps(self):
+    def layer_observer(self):
         script = 'qualification/pups_probe/observe.py'
         self.write('observer.sha256',check.digest(check.BASE.parent/script)+'  '+script+'\n')
         self.write('observer.status','0\n')
@@ -116,16 +121,14 @@ class ReceiptTest(unittest.TestCase):
         rows = probe_rows()
         rows[1].update(monotonic_ns=101*10**9,elapsed_ns=100*10**9)
         self.write('observer.jsonl',encode(rows))
+
+    def test_layer_must_match_profile_and_stamps(self):
+        self.layer_observer()
         hashes = {k:v for v,k in (l.split() for l in (layer.DIRECTORY/'SHA256SUMS').read_text().splitlines())}
         with patch.object(layer,'release',return_value=hashes):
             for stage in ('one','coding','443'):
-                header,row = fixture('coding' if stage=='443' else stage)
+                header,row = fixture(stage)
                 header.update(scope=layer.SCOPE)
-                if stage=='443':
-                    row.update(positions=443,input_reads=174,unique_total=25913,hits_total=18224,
-                               expert_bytes_total=6540940032,engram_bytes_total=19378176,
-                               top5=[248058,760,40,9764,2380],
-                               logits=[22.44838,14.653084,14.432283,14.320923,14.073421])
                 with self.assertRaises(ValueError):
                     self.verify('coding' if stage=='443' else stage,[header,row])
                 def verify():
@@ -143,6 +146,80 @@ class ReceiptTest(unittest.TestCase):
                 self.write('stdout.jsonl',encode([header,dict(row,hits_total=row['hits_total']+1)]))
                 with self.assertRaises(ValueError):
                     verify()
+
+    def test_group_manifest_and_explicit_flag(self):
+        group = layer.GROUP_DIRECTORY/'SHA256SUMS'
+        self.assertEqual(check.digest(group),layer.GROUP_MANIFEST)
+        self.write('SHA256SUMS',group.read_text())
+        self.write('pups-group-trial','wrong binary')
+        with self.assertRaisesRegex(ValueError,'artifact mismatch'):
+            layer.release(self.folder,group=True)
+        with self.assertRaisesRegex(ValueError,'wrong layer preview'):
+            layer.release(self.folder)
+        self.write('SHA256SUMS',(layer.DIRECTORY/'SHA256SUMS').read_text())
+        with self.assertRaisesRegex(ValueError,'wrong group preview'):
+            layer.release(self.folder,group=True)
+        with self.assertRaisesRegex(ValueError,'mutually exclusive'):
+            layer.review('443',self.folder,self.folder,1,self.folder,group=True)
+        args = ['443',str(self.folder),'--trials',str(self.folder),'--intervals','1']
+        for flags in [['--group','--control-trials',str(self.folder)],['--gro']]:
+            with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as exc:
+                layer.main(args+flags)
+            self.assertEqual(exc.exception.code,2)
+        self.write('status','40\n')
+        with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(layer.main(args+['--group']),40)
+            self.assertEqual(out.getvalue(),'')
+
+    def test_group_match_stamps_and_distinct_counters(self):
+        self.layer_observer()
+        hashes = {k:v for v,k in (l.split() for l in
+                  (layer.GROUP_DIRECTORY/'SHA256SUMS').read_text().splitlines())}
+        for stage in ('one','coding','443'):
+            ref = json.loads((layer.GROUP_DIRECTORY.parent/f'fixed-group-{stage}.json').read_bytes())
+            header,row = fixture(stage)
+            header.update(scope='attended grouped prefill, unqualified',slots=ref['slots'])
+            if stage=='443':
+                row.update(unique_total=7689,hits_total=0)
+            self.write('stdout.jsonl',encode([header,row]))
+            begin = dict(boot_id=BOOT,stage='group-'+stage,monotonic_ns=10**9)
+            self.write('begin.jsonl',encode([begin]))
+            self.write('end.jsonl',encode([dict(begin,monotonic_ns=101*10**9-500)]))
+            args = [stage,str(self.folder),'--trials',str(self.folder),'--intervals','1','--group']
+            with patch.object(layer,'release',return_value=hashes) as release:
+                with contextlib.redirect_stdout(io.StringIO()) as out:
+                    self.assertEqual(layer.main(args),0)
+                result = json.loads(out.getvalue())
+                release.assert_called_once_with(self.folder,group=True)
+                self.assertEqual(result['stage'],'group-'+stage)
+                self.assertTrue(result['group_preview_match'])
+                for key in ('layer_preview_match','control_replay_match','admission_checked',
+                            'console_qualified','inference_supported'):
+                    self.assertIs(result[key],False)
+                self.assertEqual(result['binary_sha256'],ref['binaries']['pups-group-trial'])
+                self.assertEqual(result['input_sha256'],ref['input_sha256'])
+                self.assertEqual(result['derived_group_width'],7 if stage=='443' else 1)
+                self.assertEqual(result['derived_reserve_bytes'],ref['reserve'])
+                self.assertEqual(result['expert_bytes'],850688*ref['prefill_fills'])
+                for bad in [dict(header,scope=layer.SCOPE),dict(header,slots=511),
+                            dict(header,scope='attended, unqualified')]:
+                    self.write('stdout.jsonl',encode([bad,row]))
+                    with self.assertRaises(ValueError):
+                        layer.review(stage,self.folder,self.folder,1,group=True)
+                if stage=='443':
+                    # The old layer schedule has the same payload and logits.
+                    wrong = dict(row,unique_total=25913,hits_total=18224)
+                    self.write('stdout.jsonl',encode([header,wrong]))
+                    with self.assertRaises(ValueError):
+                        layer.review(stage,self.folder,self.folder,1,group=True)
+                self.write('stdout.jsonl',encode([header,row]))
+                self.write('begin.jsonl',encode([dict(begin,stage='layer-'+stage)]))
+                with self.assertRaises(ValueError):
+                    layer.review(stage,self.folder,self.folder,1,group=True)
+                self.write('begin.jsonl',encode([begin]))
+                self.write('end.jsonl',encode([dict(begin,monotonic_ns=101*10**9)]))
+                with self.assertRaisesRegex(ValueError,'does not bracket'):
+                    layer.review(stage,self.folder,self.folder,1,group=True)
 
     def test_control_replay_and_original_scope(self):
         manifest = (layer.DIRECTORY/'SHA256SUMS').read_text()
@@ -178,13 +255,7 @@ class ReceiptTest(unittest.TestCase):
         row.update(positions=n,input_reads=reads,unique_total=count,hits_total=9392,
                    expert_bytes_total=14054216448,engram_bytes_total=size,top5=ids,logits=logits)
         self.write('stdout.jsonl',encode([header,row]))
-        script='qualification/pups_probe/observe.py'
-        self.write('observer.sha256',check.digest(check.BASE.parent/script)+'  '+script+'\n')
-        self.write('observer.status','0\n')
-        self.write('observer.stderr','')
-        rows=probe_rows()
-        rows[1].update(monotonic_ns=101*10**9,elapsed_ns=100*10**9)
-        self.write('observer.jsonl',encode(rows))
+        self.layer_observer()
         begin=dict(boot_id=BOOT,stage='control-443',monotonic_ns=10**9)
         self.write('begin.jsonl',encode([begin]))
         self.write('end.jsonl',encode([dict(begin,monotonic_ns=101*10**9-500)]))

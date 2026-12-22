@@ -2,11 +2,32 @@
 #pragma once
 #include "weights.h"
 #include "simd/project.h"
+#ifdef PUPS_GROUP_CANDIDATE
+#if !defined(PUPS_LAYER_CANDIDATE) || defined(PUPS_LAB) || defined(PUPS_GROUP_LAB) || \
+    defined(PUPS_TILE_LAB) || defined(PUPS_RECYCLE_LAB) || defined(PUPS_LAYER_LAB)
+#error fixed grouped candidate requires the guarded layer build alone
+#endif
+#endif
+#ifdef PUPS_TILE_LAB
+#if !defined(PUPS_LAYER_LAB) || !defined(PUPS_LAB) || defined(PUPS_RECYCLE_LAB) || defined(PUPS_LAYER_CANDIDATE)
+#error four-row tiles are for the isolated CPU lab only
+#endif
+#endif
+#if defined(PUPS_TILE_LAB) || defined(PUPS_GROUP_CANDIDATE)
+#include "simd/tile.h"
+#endif
 #include <list>
+#ifdef PUPS_EXCHANGE_LAB
+#if !defined(PUPS_STAGE_LAB) || defined(PUPS_RECYCLE_LAB) || defined(PUPS_LEGACY_IO)
+#error exchanging verified slots requires the separate staging build
+#endif
+#endif
 #ifdef PUPS_GROUP_LAB
 #if !defined(PUPS_LAYER_LAB) || !defined(PUPS_LAB) || defined(PUPS_LAYER_CANDIDATE)
 #error grouped expert trial needs the isolated layer lab
 #endif
+#endif
+#if defined(PUPS_GROUP_LAB) || defined(PUPS_GROUP_CANDIDATE)
 // Stage only the routed sublayer. All recurrent operations, dense products
 // and routing decisions remain chronological and at most B positions each.
 struct RoutedGroup {
@@ -40,6 +61,27 @@ class ExpertCache {
     bool admitting;
     std::vector<Entry> index;
     std::unique_ptr<uint8_t[]> data;
+#ifdef PUPS_RECLAIM_LAB
+#if !defined(PUPS_TILE_LAB) || !defined(PUPS_GROUP_LAB) || !defined(PUPS_LAB) || \
+    defined(PUPS_EXCHANGE_LAB) || defined(PUPS_RECYCLE_LAB) || defined(PUPS_VERIFY_LAB)
+#error two-phase capacity requires the single-request tiled CPU test
+#endif
+    // The original allocation never moves. No prefill record is copied.
+    int prompt_limit=0;
+    std::unique_ptr<uint8_t[]> supplemental;
+    uint8_t *phase_address(int slot) {
+        require(slot>=0 && slot<limit,"two-phase index");
+        if (prompt_limit && slot>=prompt_limit)
+            return supplemental.get()+size_t(slot-prompt_limit)*LOYAL_SLOT_BYTES;
+        return data.get()+size_t(slot)*LOYAL_SLOT_BYTES;
+    }
+#endif
+#ifdef PUPS_EXCHANGE_LAB
+    // Only the owner thread exchanges pointers. Ownership of the
+    // underlying allocations never moves. No cache index can name a
+    // buffer still leased by the reader.
+    std::vector<uint8_t*> slots_by_address;
+#endif
 #ifdef PUPS_RECYCLE_LAB
 #if !defined(PUPS_LAYER_LAB) || !defined(PUPS_LAB) || defined(PUPS_GROUP_LAB) || defined(PUPS_LAYER_CANDIDATE)
 #error recycling experiment requires the private ungrouped layer build
@@ -92,9 +134,41 @@ public:
     // Keep active-layer records until the last chronological chunk. Its
     // normal score trim must run before the next layer uses the same slack.
     bool hold_layer=false;
+#ifdef PUPS_RECLAIM_LAB
+    void resume(Gate &g,int target) {
+        require(admitting && !hold_layer && !prompt_limit && limit<=target && target<=4096,
+                "two-phase transition");
+        g.budget();
+        const uint64_t bytes=uint64_t(target-limit)*LOYAL_SLOT_BYTES;
+        require(g.available>=432*MiB+bytes,"growth budget");
+        prompt_limit=limit;
+        if (bytes) supplemental.reset(new uint8_t[bytes]);
+        g.budget();
+        limit=target;
+        printf("{\"prefill_slots\":%d,\"feedback_slots\":%d,\"new_bytes\":%llu}\n",
+               prompt_limit,limit,(unsigned long long)bytes);
+    }
+#endif
+#ifdef PUPS_RELEASE_LAB
+#if !defined(PUPS_LAYER_LAB) || !defined(PUPS_VERIFY_LAB)
+#error reserve release needs the isolated serial suffix driver
+#endif
+    // Future jobs may append at most one chronological chunk at a time.
+    // No new layer sweep is legal after this transition.
+    bool suffix_only=false;
+    void release_layer() {
+        require(!suffix_only && admitting && !hold_layer,"layer transition");
+        suffix_only=true;
+    }
+#endif
 #endif
     ExpertCache(int slots,int mode):limit(slots),protected_limit(mode==1?slots*3/4:0),admitting(mode==2),
-        index(40*256),data(new uint8_t[size_t(slots)*LOYAL_SLOT_BYTES]) {}
+        index(40*256),data(new uint8_t[size_t(slots)*LOYAL_SLOT_BYTES]) {
+#ifdef PUPS_EXCHANGE_LAB
+        slots_by_address.reserve(slots);
+        for (int i=0;i<slots;i++) slots_by_address.push_back(data.get()+size_t(i)*LOYAL_SLOT_BYTES);
+#endif
+    }
 #ifdef PUPS_PROFILE_LAB
     // At most 15 completed branches of 63 feedback positions each.
     std::array<uint16_t,10240> prior{};
@@ -133,7 +207,7 @@ public:
         double half=std::min(32.,std::max(4.,1.5*limit/320.));
         double decay=std::pow(.5,1./half);
         std::vector<int> eligible;
-#ifdef PUPS_GROUP_LAB
+#if defined(PUPS_GROUP_LAB) || defined(PUPS_GROUP_CANDIDATE)
         // Preserve the per-chunk powers and update order. All records from
         // preceding subchunks would be held until the final trim.
         for (int k=first;k<first+256;k++) keep[k]=index[k].slot>=0;
@@ -170,6 +244,16 @@ public:
 #if defined(PUPS_LAYER_LAB) || defined(PUPS_LAYER_CANDIDATE)
         require(limit>=512,"active-layer reserve");
         int base=limit-256;
+#ifdef PUPS_RELEASE_LAB
+        if (suffix_only) {
+#ifdef PUPS_WAVE_LAB
+            require(!hold_layer && ids.size()<=4*8*B,"suffix group cannot pin a layer");
+#else
+            require(!hold_layer && ids.size()<=8*B,"suffix cannot pin a layer");
+#endif
+            base=limit;
+        }
+#endif
         cap=hold_layer?256:base/40+(layer<base%40);
 #endif
         for (int i=cap;i<int(eligible.size());i++) keep[eligible[i]]=false;
@@ -187,11 +271,19 @@ public:
         if (!admitting) touch(key,true);
 #ifdef PUPS_RECYCLE_LAB
         return address(e.slot);
+#elif defined(PUPS_RECLAIM_LAB)
+        return phase_address(e.slot);
+#elif defined(PUPS_EXCHANGE_LAB)
+        return slots_by_address.at(e.slot);
 #else
         return data.get()+size_t(e.slot)*LOYAL_SLOT_BYTES;
 #endif
     }
+#ifdef PUPS_EXCHANGE_LAB
+    const uint8_t *put(int key,int count,uint8_t *&verified) {
+#else
     const uint8_t *put(int key,int count,const uint8_t *verified) {
+#endif
         Entry &e=index[key];
         require(e.slot<0,"duplicate slot");
         if (admitting && !keep[key]) return verified;
@@ -205,12 +297,20 @@ public:
             victim.slot=-1;
             recent.pop_front();
         } else e.slot=used++;
+#ifdef PUPS_EXCHANGE_LAB
+        auto &slot=slots_by_address.at(e.slot);
+        std::swap(slot,verified);
+        uint8_t *dst=slot;
+#else
 #ifdef PUPS_RECYCLE_LAB
         uint8_t *dst=address(e.slot);
+#elif defined(PUPS_RECLAIM_LAB)
+        uint8_t *dst=phase_address(e.slot);
 #else
         uint8_t *dst=data.get()+size_t(e.slot)*LOYAL_SLOT_BYTES;
 #endif
         memcpy(dst,verified,LOYAL_SLOT_BYTES);
+#endif
         if (admitting) return dst;
         recent.push_back(key);
         e.it=std::prev(recent.end());
@@ -221,17 +321,23 @@ public:
 };
 
 struct Experts {
+#ifdef PUPS_WAVE_LAB
+    bnr_sha256 ordered_reads{};
+#endif
     Workers &pool;
     Storage storage;
     ExpertCache cache;
     Bytes lut,signs512,signs2048;
     uint8_t parts[5][512]{};
     Bytes scratch[2];
+#ifdef PUPS_EXCHANGE_LAB
+    uint8_t *targets[2][8]{};
+#endif
 #ifndef PUPS_LEGACY_IO
     FetchLane lane;
 #endif
     uint64_t hits=0, unique=0, exposed=0;
-#ifdef PUPS_GROUP_LAB
+#if defined(PUPS_GROUP_LAB) || defined(PUPS_GROUP_CANDIDATE)
     RoutedGroup *gather=nullptr;
     uint64_t batches=0,fragments=0;
 #endif
@@ -250,6 +356,10 @@ struct Experts {
             parts[j][256+b]=b*(243/pow)%81;
         }
         for (auto &s:scratch) s.resize(8*LOYAL_SLOT_BYTES);
+#ifdef PUPS_EXCHANGE_LAB
+        for (int i=0;i<2;i++) for (int j=0;j<8;j++)
+            targets[i][j]=scratch[i].data()+size_t(j)*LOYAL_SLOT_BYTES;
+#endif
     }
 
     struct Group {
@@ -261,7 +371,7 @@ struct Experts {
         if (!ng) return;
         int offset[9]{};
         for (int j=0;j<ng;j++) offset[j+1]=offset[j]+groups[j].uses->size();
-#ifdef PUPS_GROUP_LAB
+#if defined(PUPS_GROUP_LAB) || defined(PUPS_GROUP_CANDIDATE)
         for (int j=0;j<ng;j++) {
             auto n=groups[j].uses->size();
             require(n>0 && n<=8*B,"group projection shape");
@@ -278,7 +388,7 @@ struct Experts {
                 int g=a/rows;
                 const Group &group=groups[g];
                 const float *src[B]; float *dst[B];
-#ifdef PUPS_GROUP_LAB
+#if defined(PUPS_GROUP_LAB) || defined(PUPS_GROUP_CANDIDATE)
                 for (int start=0;start<int(group.uses->size());start+=B) {
                     if (pool.gate.revoked()) return;
                     int n=std::min(B,int(group.uses->size())-start);
@@ -288,8 +398,13 @@ struct Experts {
                         src[i]=down?buf:rot.data()+(idx/8)*D;
                         dst[i]=down?out.data()+idx*D:buf;
                     }
+#if defined(PUPS_TILE_LAB) || defined(PUPS_GROUP_CANDIDATE)
+                    pups_simd::pair_project<decltype(width)::value,4>(group.base,group.key,a-g*rows,b-g*rows,
+                                                                       src,dst,n,parts,(const float*)lut.data());
+#else
                     pups_simd::project<decltype(width)::value>(group.base,group.key,a-g*rows,b-g*rows,
                                                                 src,dst,n,parts,(const float*)lut.data());
+#endif
                 }
 #else
                 int n=group.uses->size();
@@ -299,8 +414,13 @@ struct Experts {
                     src[i]=down?buf:rot.data()+(idx/8)*D;
                     dst[i]=down?out.data()+idx*D:buf;
                 }
+#if defined(PUPS_TILE_LAB) || defined(PUPS_GROUP_CANDIDATE)
+                pups_simd::pair_project<decltype(width)::value,4>(group.base,group.key,a-g*rows,b-g*rows,
+                                                                   src,dst,n,parts,(const float*)lut.data());
+#else
                 pups_simd::project<decltype(width)::value>(group.base,group.key,a-g*rows,b-g*rows,
                                                             src,dst,n,parts,(const float*)lut.data());
+#endif
 #endif
             });
         };
@@ -317,7 +437,7 @@ struct Experts {
 
     template<class Shared>
     Row run(int layer,Row &x,const std::vector<int> &ids,const Row &prob,bool prompt,Shared shared) {
-#ifdef PUPS_GROUP_LAB
+#if defined(PUPS_GROUP_LAB) || defined(PUPS_GROUP_CANDIDATE)
         if (gather) {
             require(prompt,"grouped decode");
             gather->append(x,ids,prob,shared());
@@ -347,8 +467,17 @@ struct Experts {
 #endif
         auto submit=[&](int i,int dest) {
             if (i>=nm) return;
+#ifdef PUPS_WAVE_LAB
+            // Host-order uint32 on the pinned little-endian test system.
+            bnr_sha256_update(&ordered_reads,missing+i,std::min(nm-i,8)*sizeof(uint32_t));
+#endif
             auto fn=[&,i,dest]{
+#ifdef PUPS_EXCHANGE_LAB
+                require(!loyal_stage_readv(storage.stage.get(),missing+i,std::min(nm-i,8),targets[dest]),
+                        "scatter read or checksum");
+#else
                 storage.read(missing+i,std::min(nm-i,8),scratch[dest].data());
+#endif
             };
 #ifdef PUPS_LEGACY_IO
             inflight=std::async(std::launch::async,fn);
@@ -377,7 +506,11 @@ struct Experts {
             for (int j=0;j<count;++j) {
                 int key=missing[i+j];
                 auto &group=by_id[key%256];
+#ifdef PUPS_EXCHANGE_LAB
+                auto *ptr=cache.put(key,group.size(),targets[buf][j]);
+#else
                 auto *ptr=cache.put(key,group.size(),scratch[buf].data()+j*LOYAL_SLOT_BYTES);
+#endif
                 batch[j]={key,ptr,&group};
             }
             evaluate(batch,count,x,out);

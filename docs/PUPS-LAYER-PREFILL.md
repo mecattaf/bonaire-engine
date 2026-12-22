@@ -2,7 +2,7 @@
 
 **On a 16,320-ID prompt, scheduling by layer reduced logical expert reads from 329.31 GB to 10.57 GB with both builds limited to 2,048 slots.** This includes 50 feedback positions. All 654,800 complete router rankings and all 51 output vocabulary hashes matched. The comparison ran with the real [LoyalAI v2 checkpoint](https://huggingface.co/LoyalAI/Pack-of-Pups/tree/0fd0bfd5114e9bb85a1423a2908c6eac22ccdc66) and synthetic admission on Strix. It does not measure PS4 speed, physical reads or long-context reasoning quality.
 
-The [original preview](PUPS-NATIVE.md) remains the first attended path. A separate guarded CPU build implements the new schedule. Its source never changes weights, router choices or the precision of KV and recurrent state. Only the private lab build can experiment with grouping multiple chunks inside one projection.
+The [original preview](PUPS-NATIVE.md) remains the first attended path. A separate guarded CPU build implements the new schedule. Its source never changes weights, router choices or the precision of KV and recurrent state. A subsequent [grouped CPU comparison](PUPS-CPU-CROSSOVER.md) uses a separate guarded binary and manifest. Only the private lab allows varying the group width.
 
 ## What changes in memory
 
@@ -69,7 +69,7 @@ The small cache made feedback over four times as expensive in requests as the la
 
 Holding the packed record avoids a read. Executing a new chunk still decodes its ternary weights. The optional [grouped lab](../engines/loyal/pups/experts.h) keeps chronologically computed routed inputs and probabilities for up to eight chunks. It batches positions by actual selected expert, splits more than 64 uses into consecutive sub-batches, and scatters each output back to the original token and top-eight slot before summation. The shared path and router still use their original chunk shapes. No speculation, pruning or extra quantization is involved.
 
-[Replay](../qualification/evidence/2026-12-21/loyal/layer/projection-counts.json) counts one weight decode for both projection stages per group of up to 64 uses of one expert. At 4,096 IDs, eight chunks have 48,641 group-distinct records, but require 57,811 passes after the cap. A full-prompt gather is a theoretical comparison and has no implementation here. The lab charges a conservative 12 MiB per grouped chunk plus 8 MiB beyond the layer reserve. Its memory allowance differs from the payload-only lower estimate in replay. No grouped binary is distributed.
+[Replay](../qualification/evidence/2026-12-21/loyal/layer/projection-counts.json) counts one weight decode for both projection stages per group of up to 64 uses of one expert. At 4,096 IDs, eight chunks have 48,641 group-distinct records, but require 57,811 passes after the cap. A full-prompt gather is a theoretical comparison and has no implementation here. The lab charges a conservative 12 MiB per grouped chunk plus 8 MiB beyond the layer reserve. Its memory allowance differs from the payload-only lower estimate in replay. The [subsequent preview](PUPS-CPU-CROSSOVER.md) fixes the width at the smaller of eight and the chunk count.
 
 ### Group execution and its price
 

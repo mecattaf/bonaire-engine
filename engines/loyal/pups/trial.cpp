@@ -178,6 +178,22 @@ struct Model {
         }
         position+=n;
         if (!final) return {};
+#ifdef PUPS_VERIFY_LAB
+#if !defined(PUPS_LAYER_LAB) || !defined(PUPS_LAB) || defined(PUPS_LAYER_CANDIDATE)
+#error block verification requires the separate mock executable
+#endif
+        // Only the private greedy verifier requests all rows of an appended
+        // block. Keep prefill readouts on their original last-position path.
+        if (verify_all) {
+            require(n<=9 && !sampler,"verification width");
+            auto begin=bnr_monotonic_ns();
+            Mix mix(w,"hyper_connection_mixer.",x.data(),n,true);
+            Row logits=w.project(w.tensors.at("head"),mix.blend.data(),n*D,n);
+            finite(logits);
+            head_ns+=bnr_monotonic_ns()-begin;
+            return logits;
+        }
+#endif
 #if defined(PUPS_LAB) && defined(PUPS_MIXER_PROBE)
         capture_mixer_input(x.data()+(n-1)*H);
 #endif
@@ -189,6 +205,9 @@ struct Model {
         return scores;
     }
 
+#ifdef PUPS_VERIFY_LAB
+    bool verify_all=false;
+#endif
     int report(const Row &scores,uint64_t started) {
         std::vector<int> ids(V);
         std::iota(ids.begin(),ids.end(),0);
@@ -242,7 +261,11 @@ static int bounded(const char *arg,int lo,int hi) {
 int main(int argc,char **argv) {
 #ifdef PUPS_LAYER_CANDIDATE
     if (argc!=6) {
+#ifdef PUPS_GROUP_CANDIDATE
+        fprintf(stderr,"usage: pups-group-trial SOURCE CACHE EXISTING_LEASE PROMPT.u32 STEPS\n");
+#else
         fprintf(stderr,"usage: pups-layer-trial SOURCE CACHE EXISTING_LEASE PROMPT.u32 STEPS\n");
+#endif
         return 2;
     }
     if (argv[3][0]!='/') return 40;
@@ -269,6 +292,9 @@ int main(int argc,char **argv) {
         require(!lstat(argv[4],&st) && S_ISREG(st.st_mode) && st.st_size>0 &&
                 !(st.st_size%4) && st.st_size/4+steps-1<=LOYAL_INDEX_CONTEXT,"invalid prompt length");
         File prompt(argv[4],st.st_size);
+#ifdef PUPS_GROUP_CANDIDATE
+        require(st.st_size/4+steps<=LOYAL_INDEX_CONTEXT,"reply budget");
+#endif
         static_assert(sizeof(int)==4);
         std::vector<int> tokens(st.st_size/4);
         prompt.read(tokens.data(),st.st_size,0);
@@ -294,9 +320,12 @@ int main(int argc,char **argv) {
 #else
         // Fixed policy. No caller-supplied width, slot override or mock hooks.
         const int width=(int(tokens.size())+B-1)/B;
+#ifdef PUPS_GROUP_CANDIDATE
+        layer_prefill::group_width=std::min(width,8);
+#endif
 #endif
         const uint64_t reserve=(432+3008)*MiB+layer_prefill::extra(width)
-#ifdef PUPS_GROUP_LAB
+#if defined(PUPS_GROUP_LAB) || defined(PUPS_GROUP_CANDIDATE)
             +layer_prefill::allowance()
 #endif
             ;
@@ -306,6 +335,12 @@ int main(int argc,char **argv) {
 #endif
         require(g.available>=reserve+256*LOYAL_SLOT_BYTES,"insufficient available memory");
         int slots=std::min<uint64_t>(4096,(g.available-reserve)/LOYAL_SLOT_BYTES);
+#ifdef PUPS_RECLAIM_LAB
+        require(width==(int(tokens.size())+B-1)/B &&
+                layer_prefill::group_width==std::min(width,8) && !getenv("PUPS_SLOTS"),
+                "growth requires full fixed geometry");
+        const int recovered=std::min<uint64_t>(4096,(g.available-3440*MiB)/LOYAL_SLOT_BYTES);
+#endif
         int chunk=B,depth=4;
         int mode_id=2;
         auto mode=LOYAL_IO_RANDOM;
@@ -344,7 +379,9 @@ int main(int argc,char **argv) {
         }
         const char *scope="Strix lab, synthetic telemetry";
 #else
-#ifdef PUPS_LAYER_CANDIDATE
+#ifdef PUPS_GROUP_CANDIDATE
+        const char *scope="attended grouped prefill, unqualified";
+#elif defined(PUPS_LAYER_CANDIDATE)
         const char *scope="attended layer prefill, unqualified";
 #else
         const char *scope="attended, unqualified";
@@ -375,6 +412,13 @@ int main(int argc,char **argv) {
         fflush(stdout);
         for (int step=0;step<steps;step++) {
             m.prompt=step==0;
+#ifdef PUPS_RECLAIM_LAB
+            // Layer-major states, mixers and gather have all left scope.
+            if (step==1) {
+                if (getenv("PUPS_RECLAIM_TRIP")) pups_test_hot();
+                m.experts.cache.resume(g,recovered);
+            }
+#endif
 #ifdef PUPS_LAB
             if (step==0 && getenv("PUPS_LAB_TRIP")) pups_test_hot();
 #endif

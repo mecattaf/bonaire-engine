@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "gate": "Jaguar-host-ISA",
+  "provenance": "lab-static-audit",
+  "binaries": [
+    {
+      "binary": "test-nested",
+      "decoded_instructions": 100803,
+      "forbidden": [],
+      "passed": true
+    }
+  ],
+  "passed": true
+}

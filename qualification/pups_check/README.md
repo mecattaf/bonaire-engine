@@ -1,8 +1,10 @@
 # Review one saved Pack of Pups preview receipt
 
-Use this offline checker **after** an individually attended trial of the
-[December 21 Jaguar preview](https://github.com/mecattaf/bonaire-engine/releases/tag/pups-linux-jaguar-preview-20261221).
-It never runs a trial or connects to a console. An exit of zero means that
+Use these offline checks **after** an individually attended trial. Begin
+with the [December 21 Jaguar preview](https://github.com/mecattaf/bonaire-engine/releases/tag/pups-linux-jaguar-preview-20261221).
+The [layer](#the-separate-seven-chunk-comparison) and [grouped](#optional-grouped-comparison)
+comparisons each need their own review and extracted preview.
+The checkers never run a trial or connect to a console. An exit of zero means that
 one saved output agrees with the expected format and numbers. It does not
 verify the operator, console, firmware, boot history, model contents, lease,
 thermal admission, hardware safety or readiness for another stage.
@@ -14,8 +16,9 @@ leave `gpu_reset` false. Check for amdgpu timeouts and resets, OOM and
 I/O faults independently. Stop on new faults, lost management, missing
 log coverage or abnormal physical behavior. For an attended preview
 stage plan the [observer and console stamps](#verify-the-recorded-time-window)
-before starting it. The CLI allows review of older partial receipts without
-those stamps. Require `--require-coverage` for the attended measurement.
+before starting it. The original `check.py` allows review of older partial
+receipts without those stamps. Require `--require-coverage` for attended
+measurements with `check.py`. The separate `layer.py` always requires coverage.
 
 ## Bounded idle record
 
@@ -224,8 +227,7 @@ The early one-chunk fixtures cannot demonstrate scheduling gains.
 Use `CANDIDATE` for the separate directory containing `pups-layer-trial`
 and `TRIALS` for the original directory containing `pups-trial`. In the
 example choose one saved stage. Use that stage's original RESULT and
-INTERVALS. Do not mix folders. Both forms of `layer.py` enforce coverage
-unconditionally.
+INTERVALS. Do not mix folders.
 
 ```sh
 # For layer-443 only
@@ -258,3 +260,45 @@ quantities. Preserve unrelated traffic, cache conditions, start temperatures
 and time since boot with each result. A comparison is confounded if only
 one arm got a warm cache or the available memory differed. Never clear
 system caches or restart an interrupted test to produce a cleaner result.
+
+## Optional grouped comparison
+
+Only consider the [fixed group preview](../evidence/2026-12-21/loyal/morning/drop/README.md)
+after reviewing H0–H2, the original storage and CPU stages and a matching
+layer-only comparison. Preserve the same admission, lease, thermal and
+kernel-log checks. Stop on any refusal or gap in observation. Each stage
+requires separate approval, a fresh receipt, an observer window covering
+both stamps and **one prediction**. Review `one` first, then `coding`. The
+seven-chunk `443` comparison comes separately.
+
+Use a third extraction with its own verified archive hash. Check the
+[manifest](../evidence/2026-12-21/loyal/morning/drop/SHA256SUMS) and
+separately check the model root against `MODEL.sha256`. Set `GROUP_TRIALS`
+to the directory containing `pups-group-trial`. Both console stamps must
+name the same stage. Supply only the input key to the offline checker.
+
+| Both stamps | Input key | Group width in chunks | Reserve before slots |
+|---|---|---:|---:|
+| `group-one` | `one` | 1 | 3,466 MiB |
+| `group-coding` | `coding` | 1 | 3,466 MiB |
+| `group-443` | `443` | 7 | 3,550 MiB |
+
+```sh
+python3 -B qualification/pups_check/layer.py "${INPUT:?}" "${RESULT:?}" \
+  --group --trials "${GROUP_TRIALS:?}" --intervals "${INTERVALS:?}"
+```
+
+`--group` selects the exact grouped manifest, scope and counters. It cannot
+be combined with `--control-trials`. A successful grouped comparison sets
+`group_preview_match` true and both older match flags false.
+`derived_group_width` and `derived_reserve_bytes` describe the fixed
+policy for this input. Neither measures available RAM nor proves admission.
+
+At 443 positions the grouped preview combines repeated work before cache
+lookup. Expect 7,689 requests with zero counted hits. The layer preview
+instead reports 25,913 requests and 18,224 hits. Both predict the same
+top five and read 6,540,940,032 logical expert bytes. A match on bytes
+alone could accept the wrong schedule. Check provenance independently.
+The private telemetry test link can emit the same scope as the guarded
+binary. Keep the executable identity, actual invocation and sensor
+evidence with the result. Never execute a predicted action.

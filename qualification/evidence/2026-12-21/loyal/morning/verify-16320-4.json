@@ -1,0 +1,59 @@
+{
+  "scope": "Strix mock greedy verification",
+  "console_qualified": false,
+  "mode": 4,
+  "slots": 1920,
+  "cap": 64,
+  "prefix": 0,
+  "extra": 627048448,
+  "load_ms": 3505.93,
+  "prefix_ms": 0.001,
+  "prefix_expert_bytes": 0,
+  "jobs": [
+    {
+      "job": 0,
+      "prompt": 16320,
+      "prefill": {
+        "ms": 848870.276,
+        "expert_bytes": 7947977984,
+        "page_bytes": 136945664,
+        "blocked_ms": 3972.366,
+        "head_ms": 16.582,
+        "mlp_ms": 459493.508,
+        "delta_ms": 232358.373,
+        "attention_ms": 151710.175
+      },
+      "scores_sha256": "b59c4780f82a6d5cc9762d87baaa62906aba0639b82667a7375687c547644423",
+      "output": 51,
+      "stop": true,
+      "decode": {
+        "ms": 14271.508,
+        "expert_bytes": 2866818560,
+        "page_bytes": 2281472,
+        "blocked_ms": 2751.944,
+        "head_ms": 829.634,
+        "mlp_ms": 9476.572,
+        "delta_ms": 2447.242,
+        "attention_ms": 1217.145
+      },
+      "peak_kib": 4865764,
+      "positions": 16370,
+      "matches": 2,
+      "offered": 4,
+      "rejected_blocks": 1,
+      "rewound": 3,
+      "blocks": 48,
+      "executed": 55,
+      "case": "log",
+      "grade": "pass",
+      "prompt_sha256": "3770b748465a91c7bd45f95ea193927bf81073a2796f473fbc3ce16a4504a677",
+      "ranks_sha256": "218605233a4c633ea1aa0ef9aac2874575faa2b3d85be920eb7bb6c6c69dee96"
+    }
+  ],
+  "prefix_ranks_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "trial_sha256": "bd577b3f3d8cbc0c631a1455d20e743d3da2e1ffe8f4f8e5c71fc235a9b425b6",
+  "raw_ranks_sha256": "0ee30c4e32024a133877cd7fb0ce1820184d598c5284d8527e89964544ff643e",
+  "panel": "log",
+  "reference_sha256": "82580bc022108c48ea7c4f0d09e72966eca9bae7e6edab359b1cfc5b391e4596",
+  "binary": "b9356338114d897374a78721db7805ed48d4a1dadfda623f8c6d6fd4f1516a11"
+}

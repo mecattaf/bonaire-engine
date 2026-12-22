@@ -11,7 +11,7 @@ import numpy as np
 from references.loyal_memory import bridge as b
 from references.loyal_memory.procedure import sha
 from references.loyal_memory.effort import LOOP, BINARY
-from engines.loyal.plan import SLOT
+from engines.loyal.plan import SLOT, TOP_K
 
 
 def compare(raw, bridge):
@@ -45,6 +45,8 @@ def summarize(path, depth):
         rows.append(dict(depth=depth, digest=fingerprint['scores_sha256'], top5=event['top5'],
                          expert_bytes=event['expert_bytes_total'], engram_bytes=event['engram_bytes_total'],
                          unique=event['unique_total'], peak_kib=event['peak_kib']))
+    if rows[1]['unique'] - rows[0]['unique'] != TOP_K * depth:
+        raise ValueError('wrong number of expert dispatches at feedback')
     return rows
 
 

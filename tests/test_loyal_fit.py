@@ -8,6 +8,28 @@ from references.loyal_memory.effort import CASES
 
 
 class FitPilot(unittest.TestCase):
+    def test_reverse_never_used_for_fit(self):
+        self.assertNotIn('reverse', data.design()['splits'])
+        forward = [c for c in data.cases('test') if c.tool]
+        reverse = data.cases('reverse')
+        self.assertEqual(len(reverse), 8)
+        for a,b in zip(forward,reverse,strict=True):
+            self.assertEqual((a.key,a.tool),(b.key,b.tool))
+            key = 'limit' if a.tool == 'read' else 'pattern'
+            x, y = str(dict(a.args)[key]), str(dict(b.args)[key])
+            self.assertNotEqual(x,y)
+            self.assertLess(a.question.index(y),a.question.index(x))
+            self.assertLess(b.question.index(x),b.question.index(y))
+
+    def test_depth_checked_at_every_step(self):
+        from references.loyal_memory.effort import check_depth
+        for name, depth in [('t1',40),('t2',56),('t3',72)]:
+            rows = [dict(unique_total=5300+i*depth*8) for i in range(4)]
+            self.assertEqual(check_depth(rows,name), depth)
+            rows[1]['unique_total'] += 1
+            with self.assertRaises(ValueError):
+                check_depth(rows,name)
+
     def test_splits(self):
         parts = [data.cases(s) for s in ('train','dev','test')]
         self.assertEqual(list(map(len,parts)), [32,16,16])

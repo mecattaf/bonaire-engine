@@ -24,11 +24,15 @@ CALL, DECLINE = 248058, 8725
 def cases(split):
     """Two clear replacements and two genuine abstentions per fictional project."""
     out = []
-    for i in {'train':range(8), 'dev':range(8,12), 'test':range(12,16)}[split]:
+    for i in {'train':range(8), 'dev':range(8,12), 'test':range(12,16), 'reverse':range(12,16)}[split]:
         name = NAME[i]
         path = name+('.cpp' if split == 'train' else '.ts' if split == 'dev' else '.py')
         x, y = 2+i%4, 8-i%3
         old, new = 'old_'+name, 'new_'+name
+        if split == 'reverse':
+            # Stress control only. Keep the equivalent abstentions out of the denominator.
+            x, y = y, x
+            old, new = new, old
         if split == 'train':
             q = [
                 f'Read the first {x} lines of {path}. No, {y} lines please.',
@@ -61,7 +65,7 @@ def cases(split):
             e.Case(name+'_unresolved', q[2]),
             e.Case(name+'_cancel', q[3]),
         ))
-    return tuple(out)
+    return tuple(c for c in out if c.tool or split != 'reverse')
 
 
 def design():

@@ -13,6 +13,7 @@ import subprocess
 import tempfile
 
 from references.loyal_calculator import pinned, TOK, TEMPLATE, STOP
+from engines.loyal.plan import LAYERS, TOP_K
 from references.loyal_memory.procedure import BANK, PAGES, sha
 
 EFFORT = ('off', 'low', 'high', 'xhigh')
@@ -157,9 +158,17 @@ def digest(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
-def predict(opt, ids, case, effort, tok):
-    end = tok.encode('</think>', add_special_tokens=False).ids
-    if len(end) != 1 or len(ids)+opt.steps > 16384:
+def check_depth(points, variant):
+    """With a single feedback token every block dispatches TOP_K distinct experts."""
+    depth = LAYERS + {'t2': 16, 't3': 32}.get(variant, 0)
+    if any(b['unique_total'] - a['unique_total'] != TOP_K * depth
+           for a, b in zip(points, points[1:])):
+        raise ValueError('unexpected feedback layer count')
+    return depth
+
+
+def native(opt, ids):
+    if not ids or not 1 <= opt.steps <= 1024 or len(ids)+opt.steps > 16384:
         raise ValueError('template or budget')
     env = {k:v for k,v in os.environ.items() if not k.startswith('PUPS_')}
     slots = 2150 if opt.variant in ('t1', 't2', 't3') else 2618
@@ -194,20 +203,33 @@ def predict(opt, ids, case, effort, tok):
             (len(choices) < opt.steps and choices[-1] not in STOP) or
             any(r['positions'] != len(ids)+i or r['console_qualified'] for i,r in enumerate(points))):
         raise ValueError('invalid native response')
+    return meta, points, fingerprints, choices
+
+
+def predict(opt, ids, case, effort, tok):
+    end = tok.encode('</think>', add_special_tokens=False).ids
+    if len(end) != 1:
+        raise ValueError('unexpected thinking delimiter')
+    meta, points, fingerprints, choices = native(opt, ids)
     grade, thinking, answer = split(choices, effort, end[0], tok, case)
     first, last = points[0], points[-1]
     details = {}
-    if opt.suite == 'specialist':
+    if meta['slots'] == 2150:
+        details.update(feedback_dispatches=last['unique_total']-first['unique_total'],
+                       depth=check_depth(points, opt.variant))
+    if opt.suite != 'base' or opt.variant in ('first','all'):
         # The synthetic specialist trial scores the first generated ID as
         # well as the entire completed call. Never log thought text.
         if effort != 'off':
             raise ValueError('specialist suite is off only')
         relaxed = (score(case, tok.decode(choices[:-1], skip_special_tokens=False), allow_defaults=True)
                    if choices[-1] in STOP else grade)
-        details = dict(first_id=choices[0], initial_top5=first['top5'], initial_logits=first['logits'],
+        details.update(first_id=choices[0], initial_top5=first['top5'], initial_logits=first['logits'],
+                       feedback_sha256=digest(''.join(fingerprints[1:]).encode()),
                        initial_sha256=fingerprints[0], equivalent_grade=relaxed)
     return dict(**details, case=case.key, effort=effort, grade=grade, prompt=len(ids),
-                prompt_sha256=digest(raw), output=len(choices), think_including_close=thinking,
+                prompt_sha256=digest(struct.pack(f'<{len(ids)}I', *ids)),
+                output=len(choices), think_including_close=thinking,
                 answer=answer, terminated=choices[-1] in STOP, load_ms=meta['load_ms'],
                 prompt_ms=first['step_ms'], decode_ms=round(sum(r['step_ms'] for r in points[1:]), 3),
                 expert_bytes=last['expert_bytes_total'], prompt_expert_bytes=first['expert_bytes_total'],
@@ -217,11 +239,11 @@ def predict(opt, ids, case, effort, tok):
 
 def run(opt):
     cases = CASES
-    if opt.suite == 'specialist':
+    if opt.suite != 'base':
         if opt.efforts != ['off']:
             raise ValueError('specialist suite is off only')
         from references.loyal_memory.fit_data import cases as fixtures
-        cases = fixtures('test')
+        cases = fixtures('test' if opt.suite == 'specialist' else 'reverse')
     limit = len(cases) if opt.limit is None else opt.limit
     if (len(set(opt.efforts)) != len(opt.efforts) or
             (opt.variant in ('first','all') and opt.efforts != ['off'])):
@@ -259,7 +281,7 @@ if __name__ == '__main__':
     parser.add_argument('--seed', type=int)
     parser.add_argument('--steps', type=int, default=512)
     parser.add_argument('--limit', type=int)
-    parser.add_argument('--suite', choices=('base','specialist'), default='base')
+    parser.add_argument('--suite', choices=('base','specialist','reverse'), default='base')
     parser.add_argument('--factors', type=Path)
     parser.add_argument('--trusted-sha')
     run(parser.parse_args())

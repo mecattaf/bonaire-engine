@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 import re
 
-from engines.loyal.plan import CONTEXT, SLOT
+from engines.loyal.plan import CONTEXT, SLOT, TOP_K
 from references.loyal_memory import effort as e, fit_data as data
 
 GRADES = {'pass','missed','format','multiple','unwanted','tool','fields','number','value',
@@ -23,8 +23,8 @@ def read(path):
     head, *rows = map(json.loads,path.read_bytes().splitlines())
     suite = head.get('suite','base')
     variant = head['variant']
-    check(suite in ('base','specialist') and variant in e.BINARY)
-    cases = e.CASES if suite == 'base' else data.cases('test')
+    check(suite in ('base','specialist','reverse') and variant in e.BINARY)
+    cases = e.CASES if suite == 'base' else data.cases('test' if suite == 'specialist' else 'reverse')
     spec = dict(cases=[asdict(c) for c in cases],tools=e.TOOLS,rule=e.RULE)
     check(head['plan_sha256'] == e.digest(json.dumps(spec,sort_keys=True).encode()))
     check(not head['console_qualified'] and head['binary'] == e.BINARY[variant]
@@ -48,9 +48,13 @@ def read(path):
         check(0 < row['prompt_expert_bytes'] <= row['expert_bytes'] and
               row['expert_bytes']%SLOT == row['prompt_expert_bytes']%SLOT == 0)
         check(row['engram_bytes'] > 0 and row['engram_bytes']%4096 == 0)
-        if suite == 'specialist':
+        if variant in ('t1', 't2', 't3'):
+            check(row['depth'] == {'t1':40, 't2':56, 't3':72}[variant])
+            check(row['feedback_dispatches'] == (row['output']-1)*row['depth']*TOP_K)
+        if suite != 'base' or variant in ('first','all'):
             check(level == 'off' and len(row['initial_logits']) == len(row['initial_top5']) == 5)
             check(re.fullmatch('[a-f0-9]{64}', row['initial_sha256']))
+            check(re.fullmatch('[a-f0-9]{64}', row['feedback_sha256']))
             check(head['seed'] is not None or row['first_id'] == row['initial_top5'][0])
             check(row['equivalent_grade'] == row['grade'] or
                   (row['grade'] == 'fields' and row['equivalent_grade']=='pass' and case.tool=='read'))
@@ -84,6 +88,11 @@ def compare(control, candidate):
     second, b = read(candidate)
     check(all(first[k]==second[k] for k in ('cases','steps','efforts','seed','plan_sha256')))
     check(all(x['prompt_sha256']==y['prompt_sha256'] for x,y in zip(a,b,strict=True)))
+    if {first['variant'], second['variant']} == {'stock','first'} and first.get('suite','base') != 'base':
+        for x,y in zip(a,b,strict=True):
+            if x['first_id'] == y['first_id']:
+                check(all(x[k] == y[k] for k in ('feedback_sha256','output','grade','expert_bytes',
+                                                'engram_bytes','equivalent_grade')))
     if {first['variant'], second['variant']} == {'first','all'}:
         check(first['adapter_sha256'] == second['adapter_sha256'])
         check(all((x['initial_sha256'],x['first_id'])==(y['initial_sha256'],y['first_id'])

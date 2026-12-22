@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "gate": "Jaguar-host-ISA",
+  "provenance": "lab-static-audit",
+  "binaries": [
+    {
+      "binary": "jaguar-review",
+      "decoded_instructions": 18586,
+      "forbidden": [],
+      "passed": true
+    },
+    {
+      "binary": "default",
+      "decoded_instructions": 12857,
+      "forbidden": [],
+      "passed": true
+    },
+    {
+      "binary": "enabled",
+      "decoded_instructions": 13501,
+      "forbidden": [],
+      "passed": true
+    },
+    {
+      "binary": "full",
+      "decoded_instructions": 12799,
+      "forbidden": [],
+      "passed": true
+    },
+    {
+      "binary": "metadata",
+      "decoded_instructions": 13236,
+      "forbidden": [],
+      "passed": true
+    },
+    {
+      "binary": "executor",
+      "decoded_instructions": 9314,
+      "forbidden": [],
+      "passed": true
+    },
+    {
+      "binary": "boundary",
+      "decoded_instructions": 18212,
+      "forbidden": [],
+      "passed": true
+    }
+  ],
+  "passed": true
+}

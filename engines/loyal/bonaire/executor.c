@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
 #include "executor.h"
+#include "buffer_ranges.h"
 
 enum { LAYERS = 40, MAX_BOUNDARIES = LAYERS + LAYERS / 4 + 1 };
 
@@ -51,9 +52,12 @@ static bool ready(const struct loyal_execution *r) {
         return false;
     for (unsigned id = LG_SHARED; id <= LG_LAST; id++) {
         const bne_buffer *b = &a->buffers[id - 1];
-        if (b->id != id || b->offset || (!!b->bo == !!b->span) ||
+        if (b->id != id || b->offset || (!!b->bo == !!b->span) || !loyal_buffer_fits(b) ||
             (id != LG_EXPERTS && b->bytes != loyal_graph_bytes(id, 0)))
             return false;
+        for (unsigned j = LG_SHARED; j < id; ++j)
+            if (loyal_buffer_overlap(&a->buffers[j - 1], b))
+                return false;
     }
     size_t first = a->first[LG_EXPERTS - 1], parts = a->parts[LG_EXPERTS - 1];
     if (!parts || parts > LG_PARTS_MAX || !first || first >= a->count - 2 ||

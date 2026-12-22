@@ -32,6 +32,10 @@ struct loyal_cache {
     void *ctx;
     loyal_read_run_fn read_run;
     struct loyal_readers *readers;
+#if defined(LOYAL_AGE_TILE_EXPERIMENT) && LOYAL_AGE_TILE_EXPERIMENT
+    /* Only the private tiled owner assigns stable scratch by expert ID. */
+    unsigned char *tile_written;
+#endif
     unsigned char stage[];
 };
 
@@ -280,6 +284,20 @@ static void protect(struct loyal_cache *c, struct entry *e, unsigned char *ptr) 
     }
 }
 
+static void copy_transient(struct loyal_cache *c, unsigned lane, uint32_t expert,
+                           const unsigned char *src) {
+#if defined(LOYAL_AGE_TILE_EXPERIMENT) && LOYAL_AGE_TILE_EXPERIMENT
+    if (c->tile_written) {
+        if (c->tile_written[expert]) return;
+        c->tile_written[expert] = 1;
+    }
+#else
+    (void)expert;
+#endif
+    memcpy(c->transient[lane], src, LOYAL_SLOT_BYTES);
+    ++c->traffic.gpu_writes;
+}
+
 /* All eight misses were verified before entering this function. GPU hits
  * are touched before any victim selection. Short-lived expert copies live
  * only until the next retired fence, including across host evictions. */
@@ -322,11 +340,11 @@ static void stream(struct loyal_cache *c, uint32_t layer, const uint32_t ids[8],
             }
             e->used = t->routes;
             append(&c->gpu, e, ptr);
+            ++t->gpu_writes;
         } else {
-            memcpy(ptr, e->data, LOYAL_SLOT_BYTES);
+            copy_transient(c, i, ids[i], e->data);
             protect(c, e, e->data);
         }
-        ++t->gpu_writes;
         planes(gpu_offset(c, ptr), ids[i], gate[i], down[i]);
     }
     for (unsigned i = 0; i < 8; ++i) {
@@ -344,10 +362,9 @@ static void stream(struct loyal_cache *c, uint32_t layer, const uint32_t ids[8],
         }
         memcpy(host, verified, LOYAL_SLOT_BYTES);
         append(&c->host, e, host);
-        memcpy(c->transient[i], verified, LOYAL_SLOT_BYTES);
+        copy_transient(c, i, ids[i], verified);
         verified += LOYAL_SLOT_BYTES;
         ++t->file;
-        ++t->gpu_writes;
         planes(gpu_offset(c, c->transient[i]), ids[i], gate[i], down[i]);
     }
 }
@@ -454,3 +471,7 @@ int loyal_cache_prefill(struct loyal_cache *c, uint32_t layer, size_t count,
         offsets(c, layer, ids + t * 8, out[t].gate_up, out[t].down);
     return 0;
 }
+
+#if defined(LOYAL_AGE_TILE_EXPERIMENT) && LOYAL_AGE_TILE_EXPERIMENT
+#include "bonaire/age_tile.inc"
+#endif

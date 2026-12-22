@@ -79,9 +79,42 @@ digest, baseline, interval sequence, common boot, negotiated read size for
 storage, CPU and mount continuity, swapout, OOM kills and NFS read errors
 or timeouts. Its check for a common boot uses the operator-saved boot ID.
 
-**Coverage remains unverified.** Compare the separately captured console
-monotonic start and end against the observer window and flag any missing
-overlap. A trace from the same boot can cover another workload. Mount IDs
+### Verify the recorded time window
+
+For the attended run require both console stamps. A trace from the same
+boot can cover another workload. Wait until the observer has finished
+its baseline, then record the start immediately before the single admitted
+trial. Record the end immediately after saving its exit code. Keep the
+observer running for at least one complete sample after that. Use the same
+verified Linux target and its monotonic clock for all three records.
+
+The following command prints one JSON record only. On the console, set
+`STAGE` to the chosen stage. Use the verified H2 interpreter path. Preserve
+the first stdout as `begin.jsonl` and the second as `end.jsonl` in the
+same private receipt, with any command or SSH errors kept separate.
+
+```sh
+/home/tom/.local/bin/runtime-test -- /nix/store/rgnappqqc5vbq60gza5fflyk84sylwl6-python3-3.14.6/bin/python3 -I -B -S -c '
+import json,sys,time
+from pathlib import Path
+boot = Path("/proc/sys/kernel/random/boot_id").read_text().strip()
+print(json.dumps(dict(stage=sys.argv[1],boot_id=boot,monotonic_ns=time.monotonic_ns())))
+' "${STAGE:?}"
+```
+
+In the trusted offline checkout use the actual planned interval count.
+
+```sh
+python3 -B qualification/pups_check/check.py "${STAGE:?}" "${RESULT:?}" \
+  --trials "${TRIALS:?}" --intervals "${INTERVALS:?}" --require-coverage
+```
+
+The checker matches boot and stage, checks the elapsed time against the
+reported work, and requires the complete trial window between the end of
+baseline collection and the **start** of final collection. Either stamp
+alone fails. Older records with neither stamp still require manual review
+and cannot pass the coverage option. A match cannot establish who recorded
+the stamps, continuous thermal safety or exclusive use of the host. Mount IDs
 are local to each runtime namespace. Network counts include other root
 traffic. Always review idle interrupt storms and the independent thermal log.
 

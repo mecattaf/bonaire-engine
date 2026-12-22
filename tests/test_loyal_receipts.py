@@ -152,6 +152,38 @@ class ReceiptTest(unittest.TestCase):
             with self.subTest(key=key), self.assertRaises(ValueError):
                 self.verify('coding', rows)
 
+    def test_window_required_and_enforced(self):
+        script = 'qualification/pups_probe/observe.py'
+        self.write('observer.sha256', check.digest(check.BASE.parent / script)+'  '+script+'\n')
+        self.write('observer.status','0\n')
+        self.write('observer.stderr','')
+        rows = probe_rows()
+        rows[1].update(monotonic_ns=101*10**9,elapsed_ns=100*10**9)
+        self.write('observer.jsonl',encode(rows))
+        for stage in ('pages','bank','one','coding'):
+            self.write('stdout.jsonl',encode(fixture(stage)))
+            with patch.object(check,'release',return_value=self.hashes):
+                def verify():
+                    return check.review(stage,self.folder,self.folder,1,require_coverage=True)
+                with self.assertRaises((OSError,ValueError)):
+                    verify()
+                begin = dict(boot_id=BOOT,stage=stage,monotonic_ns=10**9)
+                end = dict(begin,monotonic_ns=101*10**9-500)
+                self.write('begin.jsonl',encode([begin]))
+                self.write('end.jsonl',encode([end]))
+                self.assertIn('brackets',verify()['observer'])
+                for bad in [dict(end,monotonic_ns=101*10**9-499),
+                            dict(end,monotonic_ns=10**9+1),dict(end,monotonic_ns=0),
+                            dict(end,monotonic_ns=True),dict(end,stage='invalid'),
+                            dict(end,boot_id='00000000-ffff-0000-1111-222222222222')]:
+                    self.write('end.jsonl',encode([bad]))
+                    with self.assertRaises(ValueError):
+                        verify()
+                self.write('end.jsonl',encode([end]))
+                self.write('begin.jsonl',encode([dict(begin,monotonic_ns=10**9-1)]))
+                with self.assertRaisesRegex(ValueError,'does not bracket'):
+                    verify()
+
     def test_observer_correlation(self):
         with self.assertRaises(OSError):
             self.verify('bank', fixture('bank'), intervals=1)

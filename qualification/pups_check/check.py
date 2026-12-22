@@ -160,8 +160,23 @@ OBS_COUNTS = ('irq nfs_mount_id nfs_rsize mem_available_kib monotonic_ns collect
               'nfs_read_execute_ms nfs_read_errors pgmajfault pswpin pswpout oom_kill')
 
 
-def observer(folder, boot, rsize, intervals):
-    if not any(folder.glob('observer.*')) and intervals is None:
+def timing(folder, stage, boot, required, min_ns):
+    """Optional console CLOCK_MONOTONIC stamps around a single attended command."""
+    names = ('begin.jsonl','end.jsonl')
+    if not required and not any(os.path.lexists(folder/n) for n in names):
+        return None
+    bounds = []
+    for name in names:
+        row, = records(folder/name,1)
+        fields(row,dict(boot_id=boot,stage=stage), 'monotonic_ns')
+        bounds.append(row['monotonic_ns'])
+    require(0 < bounds[0] < bounds[1] and bounds[1]-bounds[0] >= min_ns,
+            'trial stamps out of order or shorter than recorded work')
+    return bounds
+
+
+def observer(folder, boot, rsize, intervals, bounds=None):
+    if not any(folder.glob('observer.*')) and intervals is None and bounds is None:
         return 'absent'
     status(folder, 'observer.status')
     require(not read(folder / 'observer.stderr'), 'observer diagnostics')
@@ -191,16 +206,24 @@ def observer(folder, boot, rsize, intervals):
         identity = row['irq'], row['nfs_mount_id'], row['nfs_rsize'], set(cpus)
         if seq == 0:
             baseline = identity
+            start = row['monotonic_ns']
         else:
             require(identity == baseline and row['monotonic_ns'] - previous == row['elapsed_ns']
                     and row['elapsed_ns'] >= 10**9, 'observer changed or missing interval')
             require(not (row['pswpout'] or row['oom_kill']), 'observer swapout or OOM kill')
             require(not (row['nfs_read_errors'] or row['nfs_read_timeouts']), 'review NFS faults')
+            require(row['collection_ns'] <= row['elapsed_ns'], 'overlapping observer samples')
         previous = row['monotonic_ns']
+    if bounds is not None:
+        # The baseline must have finished, and the final sample must only
+        # start after the entire trial. A collection spans multiple proc reads.
+        require(start <= bounds[0] and bounds[1] <= previous-row['collection_ns'],
+                'observer does not bracket the entire trial')
+        return 'same boot, observer brackets trial stamps'
     return 'same boot, coverage unverified'
 
 
-def review(stage, folder, trials, intervals=None):
+def review(stage, folder, trials, intervals=None, require_coverage=False):
     status(folder, 'status')
     require(not read(folder / 'stderr'), 'trial diagnostics')
     boot = read(folder / 'boot_id', 37).decode('ascii')
@@ -212,10 +235,14 @@ def review(stage, folder, trials, intervals=None):
     rows = list(records(folder / 'stdout.jsonl', 1 if storage_stage else 2))
     if storage_stage:
         rsize = storage(stage, rows[0], trace)
+        min_ns = rows[0]['elapsed_ns']
     else:
         prediction(stage, *rows)
         rsize = None
-    observed = observer(folder, boot[:-1], rsize, intervals)
+        # Both phase times are printed to the nearest microsecond.
+        min_ns = round(1e6*(rows[0]['load_ms'] + rows[1]['step_ms']))-1000
+    bounds = timing(folder,stage,boot[:-1],require_coverage,min_ns)
+    observed = observer(folder, boot[:-1], rsize, intervals, bounds)
     return dict(stage=stage, preview_match=True, observer=observed, binary_sha256=hashes[binary],
                 input_sha256=trace, admission_checked=False, console_qualified=False,
                 inference_supported=False)
@@ -227,9 +254,12 @@ def main(args):
     parser.add_argument('receipt', type=Path)
     parser.add_argument('--trials', required=True, type=Path)
     parser.add_argument('--intervals', type=int)
+    parser.add_argument('--require-coverage', action='store_true',
+                        help='require console start/end stamps enclosed by observer samples')
     options = parser.parse_args(args)
     try:
-        result = review(options.stage, options.receipt, options.trials, options.intervals)
+        result = review(options.stage, options.receipt, options.trials, options.intervals,
+                        options.require_coverage)
     except (ValueError, RecursionError, OSError) as exc:
         print(f'Stop. {exc}', file=sys.stderr)
         return exc.status if isinstance(exc, FailedStatus) else 1

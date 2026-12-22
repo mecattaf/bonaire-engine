@@ -19,6 +19,7 @@ BUTTONS = {304: 'cross', 305: 'circle', 315: 'option', 316: 'ps'}
 HAT = {16: {-1: 'left', 1: 'right'}, 17: {-1: 'up', 1: 'down'}}
 ACTIONS = {*BUTTONS.values(), 'left', 'right', 'up', 'down'}
 FORMAT = 'offline-ds4-menu-v1'
+FRAME_FORMAT = 'offline-ds4-menu-v2'
 
 
 def require(valid, reason):
@@ -77,7 +78,7 @@ def event_stream(fd):
         yield from EVENT.iter_unpack(raw)
 
 
-def collect(events, count):
+def collect(events, count, frames=None):
     """Only a complete neutral -> one button -> neutral frame pair is a gesture."""
     steps = []
     active = None
@@ -89,6 +90,10 @@ def collect(events, count):
         last = now
         if kind == 0:  # EV_SYN
             require(code == 0, 'lost or unexpected input frame')
+            # Retain only the validated digital edge and its SYN_REPORT timing.
+            # Both offsets reset at each press. No analog data, UTC or gaps.
+            if changed and frames is not None:
+                frames.append([*edge, now - start])
             if changed and active is None:
                 elapsed = now - start
                 require(0 < elapsed <= 5000000, 'unusable button duration')
@@ -117,11 +122,13 @@ def collect(events, count):
         else:
             require(active == (kind, code), 'unmatched release')
             active = None
+        if frames is not None:
+            edge = (kind, code, value, now - start)
         changed = True
     raise ValueError('incomplete rehearsal')
 
 
-def capture(device, count):
+def capture(device, count, frames=None):
     require(sys.platform == 'linux' and os.uname().machine == 'x86_64' and EVENT.size == 24,
             'requires Linux x86-64')
     require(re.fullmatch('/dev/input/event[0-9]+', device), 'select a literal evdev path')
@@ -134,15 +141,37 @@ def capture(device, count):
         check_source(node, Path(device).name)
         verify_pad(fd)
         print(f'Ready for {count} menu gestures. Release each fully.', file=sys.stderr)
-        return collect(event_stream(fd), count)
+        return collect(event_stream(fd), count, frames)
     finally:
         os.close(fd)
 
 
-def rehearse(record, unit, observe=None):
-    require(isinstance(record, dict) and set(record) ==
-            {'format', 'unit', 'confirm', 'screens', 'steps'} and
-            record['format'] == FORMAT and record['unit'] == unit, 'wrong unit or format')
+def check_frames(frames, steps):
+    """Recheck each press and release with the capture state machine, entirely in memory."""
+    require(isinstance(frames, list) and len(frames) == 2 * len(steps), 'frame count mismatch')
+    for i, step in enumerate(steps):
+        events = []
+        pair = frames[2*i:2*i+2]
+        for row in pair:
+            require(isinstance(row, list) and len(row) == 5 and all(type(v) is int for v in row),
+                    'invalid input frame')
+            kind, code, value, event_us, sync_us = row
+            require(0 <= event_us <= sync_us <= 5000000, 'invalid frame timing')
+            events.append((*divmod(event_us, 1000000), kind, code, value))
+            events.append((*divmod(sync_us, 1000000), 0, 0, 0))
+        checked = []
+        require(collect(events, 1, checked) == [step] and checked == pair,
+                'gesture or duration disagrees with input frames')
+
+
+def rehearse(record, unit, observe=None, *, expected=None, blind=False):
+    require(isinstance(record, dict) and record.get('format') in (FORMAT, FRAME_FORMAT),
+            'wrong unit or format')
+    recorded = record['format'] == FRAME_FORMAT
+    fields = {'format', 'unit', 'confirm', 'screens', 'steps'}
+    if recorded:
+        fields.add('frames')
+    require(set(record) == fields and record['unit'] == unit, 'wrong unit or format')
     screens, confirm, steps = record['screens'], record['confirm'], record['steps']
     check_plan(unit, confirm, screens)
     require(isinstance(steps, list) and len(steps) == len(screens) - 1, 'step count mismatch')
@@ -151,7 +180,19 @@ def rehearse(record, unit, observe=None):
                 isinstance(step['button'], str) and step['button'] in ACTIONS and
                 type(step['hold_us']) is int and 0 < step['hold_us'] <= 5000000,
                 'invalid gesture')
+    if recorded:
+        check_frames(record['frames'], steps)
+    if expected is not None:
+        require(recorded, 'expected sequence requires a v2 recording with press and release frames')
+        require(expected == [step['button'] for step in steps], 'physical button sequence mismatch')
+    require(not blind or observe is not None, 'blind observation requires typed labels')
     print(f'OFFLINE rehearsal for {unit}. Nothing is sent. No power or boot proof.')
+    if blind:
+        # Compare a separately written observation without disclosing any target or gesture.
+        for i, screen in enumerate(screens, 1):
+            require(observe(f'Observed selection {i} > ') == screen, 'selection mismatch, stop here')
+        print('Typed labels agree with the record. No screen was observed by this program.')
+        return
     print('Separate start check | indicator dark, paired pad or console button, blue then white')
     for i, step in enumerate(steps):
         if observe:
@@ -169,6 +210,12 @@ def rehearse(record, unit, observe=None):
     print('Separate stop check | drain work, clean console shutdown, physically confirm dark')
 
 
+def unique_fields(pairs):
+    fields = dict(pairs)
+    require(len(fields) == len(pairs), 'duplicate recording field')
+    return fields
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     sub = parser.add_subparsers(dest='mode', required=True)
@@ -177,21 +224,34 @@ def main():
     record.add_argument('--device', required=True)
     record.add_argument('--confirm', choices=['cross', 'circle'], required=True)
     record.add_argument('--screens', nargs='+', required=True)
+    record.add_argument('--record-frames', action='store_true',
+                        help='include accepted press and release frames for offline checks')
     show = sub.add_parser('rehearse', allow_abbrev=False)
     show.add_argument('--unit', required=True)
-    show.add_argument('--interactive', action='store_true')
+    mode = show.add_mutually_exclusive_group()
+    mode.add_argument('--interactive', action='store_true')
+    mode.add_argument('--blind', action='store_true', help='check typed labels without showing answers')
+    show.add_argument('--expect', metavar='BUTTONS',
+                      help='require v2 press and release evidence for physical buttons, e.g. up,down')
     show.add_argument('file', type=Path)
     args = parser.parse_args()
     if args.mode == 'capture':
         check_plan(args.unit, args.confirm, args.screens)
-        steps = capture(args.device, len(args.screens) - 1)
-        print(json.dumps(dict(format=FORMAT, unit=args.unit, screens=args.screens,
-                              confirm=args.confirm, steps=steps), indent=2))
+        frames = [] if args.record_frames else None
+        steps = capture(args.device, len(args.screens) - 1, frames)
+        data = dict(format=FORMAT, unit=args.unit, screens=args.screens, confirm=args.confirm, steps=steps)
+        if frames is not None:
+            check_frames(frames, steps)
+            data.update(format=FRAME_FORMAT, frames=frames)
+        print(json.dumps(data, indent=2))
     else:
         with args.file.open('rb') as f:
             data = f.read(16385)
         require(len(data) <= 16384, 'oversize rehearsal')
-        rehearse(json.loads(data), args.unit, input if args.interactive else None)
+        expected = args.expect.split(',') if args.expect is not None else None
+        rehearse(json.loads(data, object_pairs_hook=unique_fields), args.unit,
+                 input if args.interactive or args.blind else None,
+                 expected=expected, blind=args.blind)
 
 
 if __name__ == '__main__':

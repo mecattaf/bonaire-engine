@@ -1,0 +1,49 @@
+PRIVATE OPERATOR COPY   |   One console and one session   |   Keep outside Git
+Use aliases. Never enter identities, addresses, codes, screenshots or keys.
+Write unknown for missing observations and skipped for steps not attempted.
+
+Session alias ______  UTC date ______  Observer ______  Unit ______  Pad ______
+Placement ______  Display/input alias ______  Firmware observed/unknown ______
+Clock and resolution ______  Time source for elapsed readings ______
+Purpose [ ] stock only  [ ] attended Linux  [ ] separate USB rehearsal
+Previous shutdown [ ] stock  [ ] Linux  [ ] unknown   Previous log alias ______
+Start [ ] off, AC maintained  [ ] rest  [ ] running stock  [ ] running Linux
+      [ ] AC restored  [ ] unknown
+Preflight/receipt alias ______   Linux entry [ ] cleared  [ ] blocked  [ ] skipped
+Physical confirm [ ] cross [ ] circle [ ] unknown   Custom assignments ______
+
+UTC including date        Observation or single action                 Evidence
+_____________________     Initial console indicator and display        __________
+_____________________     Start method or already on                   __________
+_____________________     Blue or other transition                     __________
+_____________________     White or other settled state                 __________
+_____________________     First stable usable selection                __________
+
+One line per physical press. Record the expected result BEFORE pressing.
+Elapsed times from the same clock, seconds. Use ? for anything not seen.
+ID | before focus | physical key | expected focus | press | release | stable | actual focus | pass/stop
+__ | ____________ | ____________ | ______________ | _____ | _______ | ______ | ____________ | _________
+__ | ____________ | ____________ | ______________ | _____ | _______ | ______ | ____________ | _________
+__ | ____________ | ____________ | ______________ | _____ | _______ | ______ | ____________ | _________
+Copy rows as needed. Clock zero event ______ UTC ______  Resolution ______
+
+UTC including date        Separate milestones, if reached              Evidence
+_____________________     Menu end / attended Linux handoff            __________
+_____________________     Pinned host, changed boot, root, two logins  __________
+_____________________     H0/H1/H2 receipts or first gate blocked      __________
+_____________________     Work stopped, drained, lease revoked         __________
+_____________________     Stock Turn Off PS4 or Linux poweroff request __________
+_____________________     SSH loss if seen, or other transition        __________
+_____________________     Final physical indicator, including color    __________
+
+First mismatch / reason to stop ______  Local recovery observed ______
+End [ ] confirmed off  [ ] rest  [ ] still on  [ ] shutdown requested  [ ] unknown
+Next permitted step ______  Separate receipt or prior session alias ______
+
+USB reproduction only   Source session + row IDs ______  Capture UTC ______
+Mode [ ] simulated  [ ] real pad on NAS   Device verified ______  Exit ______
+Private JSON alias ______  Format ______  Planned physical buttons ______
+Frame / sequence outcome ______  Independent visual log alias ______
+Typed labels outcome ______  [ ] same sheet only  [ ] separate observation
+First mismatch ______  Recovery pad back at unit ______  Next real check ______
+No controller output, physical wake or unattended startup is proven by this file.

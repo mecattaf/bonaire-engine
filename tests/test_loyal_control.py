@@ -1,6 +1,7 @@
 """Simulated Linux input only. These tests never open an input device."""
 import contextlib
 import io
+import json
 import struct
 from pathlib import Path
 import unittest
@@ -22,6 +23,12 @@ def card():
                 screens=['home', 'functions', 'home'],
                 steps=[dict(button='up', hold_us=120000),
                        dict(button='cross', hold_us=99000)])
+
+
+def framed_card():
+    return dict(card(), format=pad.FRAME_FORMAT, frames=[
+        [3, 17, -1, 0, 10], [3, 17, 0, 119990, 120000],
+        [1, 304, 1, 0, 0], [1, 304, 0, 99000, 99000]])
 
 
 class ControlTest(unittest.TestCase):
@@ -98,6 +105,102 @@ class ControlTest(unittest.TestCase):
                 (1, 305, 1, 'circle'), (1, 315, 1, 'option'), (1, 316, 1, 'ps')]:
             data = frame(0, kind, code, value) + frame(10, kind, code, 0)
             self.assertEqual(pad.collect(data, 1), [{'button': button, 'hold_us': 10}])
+
+    def test_filtered_frames_and_relative_times(self):
+        events = (frame(10, 3, 0, 130) +
+                  [(1, 900000, 3, 17, -1), (1, 900010, 0, 0, 0),
+                   (2, 19990, 3, 17, 0), (2, 20000, 0, 0, 0)] +
+                  frame(0, 1, 304, 1) + frame(99000, 1, 304, 0))
+        events[-4:] = [(90, *row[1:]) for row in events[-4:]]
+        frames = []
+        steps = pad.collect(events, 2, frames)
+        self.assertEqual(steps, framed_card()['steps'])
+        self.assertEqual(frames, framed_card()['frames'])
+        pad.check_frames(frames, steps)
+        for duration in (1, 5000000):
+            pad.check_frames([[3, 16, -1, 0, 0], [3, 16, 0, duration, duration]],
+                             [dict(button='left', hold_us=duration)])
+
+    def test_frame_validation_fails_before_output(self):
+        def malformed():
+            for index, field, value in [
+                    (0, 1, 16), (0, 2, 1), (1, 2, 1), (1, 1, 16), (1, 4, 120001),
+                    (0, 3, 1), (0, 4, 120000), (0, 3, -1), (3, 4, 5000001),
+                    (2, 2, True), (2, 1, 30), (2, 2, 2), (3, 1, 305), (2, 0, 0)]:
+                record = framed_card()
+                record['frames'][index][field] = value
+                yield record
+            for frames in ([], None, framed_card()['frames'][:-1],
+                           framed_card()['frames'] + [[1, 304, 1, 0, 0]],
+                           [[], [], [], []]):
+                yield dict(framed_card(), frames=frames)
+            yield dict(card(), format=pad.FRAME_FORMAT)
+            yield dict(framed_card(), format=pad.FORMAT)
+        for record in malformed():
+            with self.subTest(record=record), contextlib.redirect_stdout(io.StringIO()) as out:
+                with self.assertRaises(ValueError):
+                    pad.rehearse(record, 'original-1', lambda _: self.fail('unexpected prompt'))
+                self.assertEqual(out.getvalue(), '')
+
+    def test_sequence_requires_releases_and_separate_expectation(self):
+        for record, expected in [(card(), ['up', 'cross']), (framed_card(), ['up']),
+                                 (framed_card(), ['up', 'circle']), (framed_card(), ['cross', 'up'])]:
+            with self.subTest(expected=expected), contextlib.redirect_stdout(io.StringIO()) as out:
+                with self.assertRaises(ValueError):
+                    pad.rehearse(record, 'original-1', expected=expected)
+                self.assertEqual(out.getvalue(), '')
+        with self.assertRaises(ValueError):
+            json.loads('{"code":17,"code":16}', object_pairs_hook=pad.unique_fields)
+
+    def test_blind_does_not_prompt_with_targets_or_directions(self):
+        for record in (card(), framed_card()):
+            seen = []
+            def observe(prompt):
+                seen.append(prompt)
+                return record['screens'][len(seen)-1]
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                pad.rehearse(record, 'original-1', observe, blind=True)
+            self.assertEqual(len(seen), 3)
+            for hint in ('home', 'functions', 'cross', '120.0 ms'):
+                self.assertNotIn(hint, out.getvalue() + ' '.join(seen))
+            with self.assertRaises(ValueError):
+                pad.rehearse(record, 'original-1', blind=True)
+            for labels in (['home', 'wrong'], ['home', 'functions', 'wrong']):
+                with contextlib.redirect_stdout(io.StringIO()) as out, self.assertRaises(ValueError):
+                    replies = iter(labels)
+                    pad.rehearse(record, 'original-1', lambda _: next(replies), blind=True)
+                self.assertNotIn('agree', out.getvalue())
+
+    def test_frame_example_and_legacy_cli(self):
+        directory = Path(pad.__file__).parent
+        argv = ['pad.py', 'rehearse', '--unit', 'example']
+        with contextlib.redirect_stdout(io.StringIO()) as out, \
+                patch.object(pad.sys, 'argv', [*argv, str(directory/'example.json')]):
+            pad.main()
+        self.assertIn('expect functions', out.getvalue())
+        argv += ['--blind', '--expect', 'up,down', str(directory/'example-frames.json')]
+        with contextlib.redirect_stdout(io.StringIO()) as out, \
+                patch.object(pad.sys, 'argv', argv), \
+                patch('builtins.input', side_effect=['home', 'functions', 'home']), \
+                patch.object(pad.os, 'open') as op:
+            pad.main()
+        op.assert_not_called()
+        self.assertIn('Typed labels agree', out.getvalue())
+
+    def test_capture_cli_uses_only_simulated_frames(self):
+        def simulated(device, count, frames=None):
+            self.assertEqual((device, count), ('/dev/input/event7', 2))
+            if frames is not None:
+                frames.extend(framed_card()['frames'])
+            return card()['steps']
+        argv = ['pad.py', 'capture', '--unit', 'original-1', '--device', '/dev/input/event7',
+                '--confirm', 'circle', '--screens', 'home', 'functions', 'home']
+        for flags, record in [([], card()), (['--record-frames'], framed_card())]:
+            with contextlib.redirect_stdout(io.StringIO()) as out, \
+                    patch.object(pad.sys, 'argv', argv + flags), \
+                    patch.object(pad, 'capture', side_effect=simulated):
+                pad.main()
+            self.assertEqual(json.loads(out.getvalue()), record)
 
     def test_drop_repeat_chord_partial_and_disconnect(self):
         press = frame(10, 1, 304, 1)

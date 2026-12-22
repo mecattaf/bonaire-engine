@@ -1,0 +1,16 @@
+{
+  "format": "offline-ds4-menu-v2",
+  "unit": "example",
+  "confirm": "cross",
+  "screens": ["home", "functions", "home"],
+  "steps": [
+    {"button": "up", "hold_us": 104000},
+    {"button": "down", "hold_us": 93000}
+  ],
+  "frames": [
+    [3, 17, -1, 0, 0],
+    [3, 17, 0, 104000, 104000],
+    [3, 17, 1, 0, 0],
+    [3, 17, 0, 93000, 93000]
+  ]
+}

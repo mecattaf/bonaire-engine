@@ -1,5 +1,22 @@
 # Implementation frontier
 
+## 22 December 2026 — Pups on one original machine
+
+The [field index](docs/PUPS-STUDIES.md) links the engineering studies and
+operator material. Both CPU preview binaries were rebuilt and checked
+against their separate release manifests. Neither has a physical Pups
+result. Keep Linux, the NAS and the original checkpoint. The NAS network
+root was inactive at inspection. Start with [the visible controller
+rehearsal](docs/PUPS-HUMAN-REHEARSAL.md). Review [admission](docs/PUPS-ADMISSION.md)
+before attempting any Linux work.
+
+| Question | Strongest result | What remains |
+|---|---|---|
+| Can prefill avoid repeated reads? | [One read per selected expert](docs/PUPS-LAYER-PREFILL.md) on prompts up to 16,320 IDs, including a separate 15,916-ID code example. | Compare the 443-ID fixture across the two CPU builds after separate approval. Count NFS and compute costs independently. |
+| Should we change the loader? | [Deferring first touch](docs/PUPS-COLD-BUFFERS.md) improved all twelve paired local starts. The biggest memory change was on early interruption. | The guarded path is unchanged. Check startup and sustained pressure on the target. |
+| Which adaptation should ship? | [Stock low effort](docs/PUPS-DECISIONS.md) completed 10/12 short tasks by 64 outputs. The fitted specialist lost on held-out exact calls. | Retain one pass. Keep the host responsible for scope. [Four menu rotations](docs/PUPS-METHOD-AUDIT.md) agreed on one wrong directory. |
+| Is the GPU ready? | [Schedule simulation](docs/PUPS-EXECUTOR.md) reaches position 16,383. Earlier physical 9B evidence applies to a different graph. | Pups needs actual allocations, visibility, calibration, admission, retirement and numerical review. |
+
 ## 21 December 2026 — guarded Pack of Pups trial
 
 [Native results and reproduction](docs/PUPS-NATIVE.md) cover CPU generation,

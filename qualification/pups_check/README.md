@@ -242,8 +242,9 @@ python3 -B qualification/pups_check/layer.py 443 "${RESULT:?}" \
 The candidate must have 18,224 hits in 25,913 grouped requests. The ordinary
 count depends on the startup slot count. The [replay](../evidence/2026-12-21/loyal/layer/baseline443.json)
 covers 256 through 4,096 slots. Four [native cross-checks](../evidence/2026-12-21/loyal/layer/control443.json)
-validate sampled capacities only. The replay uses floating point, so investigate
-any mismatch. A matching first prediction does not establish a completed call.
+cover sampled capacities with inference. A separate [metadata comparison](../evidence/2026-12-21/loyal/layer/metadata443.json)
+matched all 3,841 counts using the original C++ policy and a fixed trace.
+Investigate any mismatch. A matching first prediction does not establish a completed call.
 Never execute the output. A successful control reports `control_replay_match`
 and keeps `layer_preview_match` false.
 

@@ -84,4 +84,26 @@ if [[ ${PUPS_BUILD_LAYER:-0} == 1 ]]; then
             sha256sum "test-$arm"
         done
     fi
+    if [[ ${PUPS_BUILD_ROWS:-0} == 1 ]]; then
+        storage="$src/engines/loyal/storage"
+        for bits in 11 13 15 16; do
+            "$CC" "${flags[@]}" -std=gnu11 -static -s -DPUPS_ROW_CACHE_TEST \
+                -DPUPS_ROW_CACHE_TEST_BITS="$bits" "$storage/test_row_capacity.c" \
+                "$storage/storage.c" "$storage/records.c" "$src/common/hash.c" \
+                "$src/engines/loyal/bank.c" "$src/engines/loyal/readers.c" \
+                -pthread -lm -o "test-rows-$bits"
+        done
+        for unit in storage records; do
+            "$CC" "${flags[@]}" -DPUPS_ROW_CACHE_TEST -DPUPS_ROW_CACHE_TEST_BITS=13 -std=gnu11 \
+                -c "$storage/$unit.c" -o "wide-$unit.o"
+        done
+        # Isolated mock link. The comparison charges two expert slots per
+        # request for the larger verified packet cache.
+        "$CXX" "${flags[@]}" -std=c++17 -static -s "$dir/trial.cpp" \
+            governor.o hash.o bank.o readers.o index.o wide-storage.o wide-records.o cold.o \
+            -pthread -lm -DPUPS_LAB -DPUPS_LAYER_LAB test_inputs.o \
+            -Wl,--wrap=bnr_telemetry_read,--wrap=bnr_lease_read -o test-row-layer
+        python3 "$src/tools/check_jaguar.py" test-row-layer --objdump "$OBJDUMP" --out row-audit.json
+        sha256sum test-row-layer test-rows-*
+    fi
 fi

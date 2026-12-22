@@ -96,6 +96,16 @@ The [alternate cache](../engines/loyal/pups/experts.h) takes ownership of finish
 
 The long run saved 15.6% of feedback misses, about 410 MB. It held all 510 MiB of residual storage through generation. Just 413.75 MiB could hold records. Process peak increased from 4,967,448 to 5,034,844 KiB. A lifetime peak conceals the difference between prefill and generation residency. Compare phase-specific RSS, available memory and NFS counters before considering this for the console. The first build used type casts for FP16 loads from former float storage and compiled with strict aliasing disabled. The follow-up copies scale bits from byte offsets and rejects partial prefill widths before loading weights. It cannot be combined with the grouped build.
 
+The [phase sampler](../engines/loyal/pups/recycle_phase.py) repeated three pairs on Strix with the corrected build. It compared all router rankings and all 51 vocabulary digests with the earlier layer references per pair. All matched. Partial widths were refused. It sampled process RSS asynchronously through smaps_rollup after outputs 1, 11, 26 and 41. The last sample shows the cost of retaining prefill storage during generation.
+
+| Input IDs | Ordinary RSS in KiB | Recycled RSS in KiB | Added MiB |
+|---|---:|---:|---:|
+| 443 | 4,982,620 | 4,996,792 | 13.8 |
+| 4,096 | 4,509,124 | 4,640,440 | 128.2 |
+| 16,320 | [4,509,144](../qualification/evidence/2026-12-21/loyal/layer/layer-16320.json) | [5,032,436](../qualification/evidence/2026-12-21/loyal/layer/recycle-16320.json) | 511.0 |
+
+This is a material cost. The longest pair used about 511 MiB more resident memory to save 410,031,616 requested bytes across 50 feedback steps. On a shared machine these samples exclude the separate cost of buffered file pages and cannot establish console capacity or elapsed time. Leave recycling out of the first comparison.
+
 Three additional trials ended with status 143 on Strix. We kept the partial runs outside the comparison and restarted each from the beginning with separate records. The affected runs were width two at 4,096, width eight at 16,320 and recycling at 16,320. The results here use complete reruns. Interrupted work is a cost of the experiment.
 
 ## Guarded build and independent review
@@ -119,6 +129,12 @@ The [separate checker](../qualification/pups_check/layer.py) requires time cover
 The two shared short fixtures each fit in one chunk. For the later seven-chunk comparison, both binaries can consume the candidate's identical `443.u32`. The [offline profile table](../qualification/pups_check/README.md#the-separate-seven-chunk-comparison) keeps their release checks, stage stamps and result identities separate. The original executable has a different number of cache slots depending on observed free memory. At 2,048 slots its first prediction used 14,054,216,448 logical expert bytes compared with 6,540,940,032 for the candidate. The earlier 443-ID table includes another 50 feedback steps at 2,618 slots.
 
 We rebuilt [the original sources](https://github.com/mecattaf/bonaire-engine/tree/b7eb3d61520e1156c50cd2c50033b9183ab4aafb). Its guarded executable matched the December 21 release digest. Only its synthetic Strix link ran positive cases. [Four original runs](../qualification/evidence/2026-12-21/loyal/layer/control443.json) matched the new reference's entire first-prediction ranking trace, printed top five and [policy replay](../engines/loyal/pups/baseline443.py) at 256, 2,048, 2,618 and 2,701 slots. The 3,841-entry replay is a calculated reference across possible capacities. Four matched examples do not establish numerical identity everywhere. The offline checker stops on any discrepancy.
+
+### Independent policy replay
+
+The [metadata test](../engines/loyal/pups/test_policy443.cpp) compiled against the original December 21 `experts.h`. It replays the 443-position router rankings through the actual admission, hit, retirement and insertion methods. An isolated linker wrapper omits the copy of the placeholder payload. No cached value is consumed. [All 3,841 capacities](../qualification/evidence/2026-12-21/loyal/layer/metadata443.json) returned the same counts as the Python replay. These are policy decisions given a fixed trace. Only the four capacities above were checked by running the original model graph.
+
+To repeat this on compute, use the December 21 build folder with its generated `layout.inc`, the original source include paths, musl C++17 and the Jaguar flags in that revision's build script. Compile the new standalone test file with `-fno-builtin-memcpy -Wl,--wrap=memcpy -static -s`. Never link that file into an engine. Feed the original one-prediction `PUPS_RANKS` stderr as binary stdin after verifying its SHA-256 against the metadata receipt. The program validates every permutation and the number of requests. The output has one decimal slot count and hit count per line. Its digest is also checked in the receipt tests.
 
 ## Reproducing the laboratory comparisons
 

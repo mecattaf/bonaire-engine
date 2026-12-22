@@ -15,7 +15,12 @@ decisions and operator material. [Pack of Pups on one original PS4](docs/PUPS-NA
 CPU trial, a native GPU schedule and a 16K recall result on Strix.
 The [separate layer-major CPU experiment](docs/PUPS-LAYER-PREFILL.md)
 cut long-prompt expert traffic from 329.31 GB to 10.57 GB at equal
-slot counts. These are application reads measured on Strix.
+slot counts. On 15,916 IDs of repository code, the same change reduced
+508.18 GB to 8.64 GB and preserved every observed router ranking and
+vocabulary hash. These are application reads measured on Strix. The
+[loader tests](docs/PUPS-COLD-BUFFERS.md) separately cover interrupted
+starts. The [same-input receipt checks](qualification/pups_check/README.md#the-separate-seven-chunk-comparison)
+distinguish the two guarded previews.
 [The fork audit](docs/PUPS-FORK-AUDIT.md) covers 61 Garlic descendants,
 DarkGarlic and Vampyre. PS4 execution is unverified. The
 [dense Loyal 6GB 27B](docs/LOYAL.md#original-loyal-6gb-on-one-machine)

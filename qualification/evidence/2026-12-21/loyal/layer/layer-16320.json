@@ -1,0 +1,48 @@
+{
+  "arm": "layer",
+  "prompt": 16320,
+  "slots": 2048,
+  "scope": "Strix lab. Synthetic admission. Asynchronous samples.",
+  "console_qualified": false,
+  "binary_sha256": "2f27c4ae7d368a96d506e7162e759b1e14831abf8e2f561292d918f047e74d3d",
+  "check_sha256": "82580bc022108c48ea7c4f0d09e72966eca9bae7e6edab359b1cfc5b391e4596",
+  "scores_sha256": "b59c4780f82a6d5cc9762d87baaa62906aba0639b82667a7375687c547644423",
+  "raw_ranks_sha256": "218605233a4c633ea1aa0ef9aac2874575faa2b3d85be920eb7bb6c6c69dee96",
+  "peak_kib": 4968380,
+  "shape_refused_before_load": false,
+  "expert_bytes": 10568097024,
+  "readings": [
+    {
+      "after_output": 1,
+      "collection_ns": 126465253,
+      "available_kib": 99147748,
+      "Rss": 4440912,
+      "Anonymous": 4440376,
+      "Swap": 0
+    },
+    {
+      "after_output": 11,
+      "collection_ns": 124103160,
+      "available_kib": 98416192,
+      "Rss": 4509144,
+      "Anonymous": 4508608,
+      "Swap": 0
+    },
+    {
+      "after_output": 26,
+      "collection_ns": 123981982,
+      "available_kib": 102610780,
+      "Rss": 4509144,
+      "Anonymous": 4508608,
+      "Swap": 0
+    },
+    {
+      "after_output": 41,
+      "collection_ns": 98400829,
+      "available_kib": 102564440,
+      "Rss": 4509144,
+      "Anonymous": 4508608,
+      "Swap": 0
+    }
+  ]
+}

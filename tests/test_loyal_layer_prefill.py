@@ -7,11 +7,78 @@ import numpy as np
 from engines.loyal.pups import layer_lab as lab
 from engines.loyal.pups import layer_candidate as fixed, layer_memory as memory
 from engines.loyal.pups import group_lab, recycle_lab, layer_code, first_touch
+from engines.loyal.storage import row_layer
 
 ROOT = Path(__file__).resolve().parents[1]/'qualification/evidence/2026-12-21/loyal/layer'
 
 
 class LayerEvidence(unittest.TestCase):
+    def test_retired_chunks_during_generation(self):
+        baseline=json.loads((ROOT/'recycled.json').read_bytes())['results']
+        for n in (443,4096,16320):
+            before,=(r for r in baseline if r['prompt']==n)
+            for arm in ('layer','recycle'):
+                data=json.loads((ROOT/f'{arm}-{n}.json').read_bytes())
+                self.assertFalse(data['console_qualified'])
+                self.assertEqual((data['arm'],data['prompt']),(arm,n))
+                self.assertEqual(data['shape_refused_before_load'],arm=='recycle')
+                for k in ('check_sha256','scores_sha256','raw_ranks_sha256','slots'):
+                    self.assertEqual(data[k],before[k])
+                self.assertEqual(data['expert_bytes'],before['expert_bytes' if arm=='recycle' else 'old_expert_bytes'])
+                self.assertEqual([r['after_output'] for r in data['readings']],[1,11,26,41])
+                for r in data['readings']:
+                    self.assertGreaterEqual(r['Rss'],r['Anonymous'])
+                    self.assertGreater(r['Anonymous'],0)
+                    self.assertGreater(r['collection_ns'],0)
+
+    def test_verified_row_capacity(self):
+        path=ROOT/'row-capacity.jsonl'
+        head,*rows=map(json.loads,path.read_text().splitlines())
+        self.assertFalse(head['console_qualified'])
+        self.assertEqual(len(rows),7)
+        code=json.loads((ROOT/'code.json').read_bytes())['cases']
+        table={}
+        for r in rows:
+            n=r['prompt']
+            if r['kind']=='code':
+                case,=(c for c in code if c['prompt']==n)
+                self.assertEqual(case['prompt_sha256'],r['input_sha256'])
+                ref=case['results'][0]
+                eng=ref['engram_bytes']
+            else:
+                doc=json.loads((ROOT/f'check-{n}.json').read_bytes())
+                self.assertEqual(doc['input_sha256'],r['input_sha256'])
+                ref=doc['results'][0]
+                eng=ref['eng_bytes']
+            self.assertEqual(ref['trial_sha256'],r['trial_sha256'])
+            self.assertEqual(len({x['packets_sha256'] for x in r['results']}),1)
+            for x,sets in zip(r['results'],[0,2048,8192,32768,65536],strict=True):
+                self.assertEqual((x['sets'],x['bytes']),(sets,145*sets))
+                self.assertEqual(x['slot_charge'],(max(0,145*sets-296960)+lab.SLOT-1)//lab.SLOT)
+                self.assertLessEqual(x['feedback_pages'],r['feedback']*16)
+                if sets==2048:
+                    self.assertEqual((x['prompt_pages']+x['feedback_pages'])*4096,eng)
+            table[n]=(r['results'][2],eng)
+        wider=json.loads((ROOT/'row-layer.json').read_bytes())
+        self.assertEqual(wider['capacity_sha256'],lab.sha(path))
+        self.assertFalse(wider['console_qualified'])
+        self.assertEqual(wider['binary'],row_layer.BINARY)
+        for r,n in zip(wider['results'],[443,3306,4096],strict=True):
+            group,original=table[n]
+            self.assertEqual(r['prompt'],n)
+            self.assertEqual(r['slots_before']-r['slots_after'],group['slot_charge'])
+            self.assertEqual(r['engram_bytes'],4096*(group['prompt_pages']+group['feedback_pages']))
+            self.assertEqual(r['saved'],original+r['old_expert_bytes']-r['engram_bytes']-r['expert_bytes'])
+            if n==3306:
+                base=code[0]['results'][1]
+                self.assertEqual(base['raw_rank_sha256'],r['raw_ranks_sha256'])
+            else:
+                doc=json.loads((ROOT/f'check-{n}.json').read_bytes())
+                base,=(z for z in doc['results'] if z['name']=='layer')
+                self.assertEqual(base['raw_ranks_sha256'],r['raw_ranks_sha256'])
+            self.assertEqual(base['expert_bytes'],r['old_expert_bytes'])
+            self.assertEqual(base['scores_sha256'],r['scores_sha256'])
+
     def reference(self, row):
         path = ROOT/f"check-{row['prompt']}.json"
         self.assertEqual(row['check_sha256'],hashlib.sha256(path.read_bytes()).hexdigest())

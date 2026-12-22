@@ -1,0 +1,13 @@
+{
+  "scope": "Strix archive policy replay only, data copies omitted. No model or device.",
+  "console_qualified": false,
+  "cache_header_sha256": "66a3bde3b711889422653203eb389717173583e459f3c93756a3a49e9b416e87",
+  "binary_sha256": "bc156160645785d4fb6aef3c1f56112e476a5f1efcd3baac10ea0f1f8d4292f1",
+  "replay_sha256": "dc3ae6d4769dc95f80dc88cc91553090d856ff1b38da4e0af47ff9d1a35195a3",
+  "counts_sha256": "579be13d169fcf2d0bc416ef93ea34962d09141289097f15c03616b3a60f0354",
+  "input_rank_sha256": "c526ed752b903654ec3d5341db7de61fec611fd632b2992155576f36ccf812b4",
+  "minimum_slots": 256,
+  "maximum_slots": 4096,
+  "comparisons": 3841,
+  "differences": 0
+}

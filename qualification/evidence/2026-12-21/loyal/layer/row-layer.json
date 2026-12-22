@@ -1,0 +1,44 @@
+{
+  "scope": "Strix lab, synthetic admission. Paired layer schedule and larger Engram cache.",
+  "console_qualified": false,
+  "binary": "234e9e2232e26ed687cd378f72fd4bc19220441db078e4776788fae137a42f80",
+  "capacity_sha256": "d6e17ea6b56745e9c15ef793ee7812718fb95af27a447f80d29153b2e85134f8",
+  "results": [
+    {
+      "prompt": 443,
+      "slots_before": 2618,
+      "slots_after": 2616,
+      "raw_ranks_sha256": "cc4d872d1632bd44f775dbb285619e23055651a1d89854ba448dfd3e5511d405",
+      "scores_sha256": "f0b1e8163852fa0c65b8905d117a7cb5d745008249572a19738f4dfb91eb4894",
+      "trial_sha256": "ff625603279d80b8d9f8e84fffffa8f95ce2a221d7ddc0288357e3d92cd231a1",
+      "old_expert_bytes": 8763787776,
+      "expert_bytes": 8764638464,
+      "engram_bytes": 20439040,
+      "saved": -809728
+    },
+    {
+      "prompt": 3306,
+      "slots_before": 2048,
+      "slots_after": 2046,
+      "raw_ranks_sha256": "5f136deb69440ca77724e16ad9c65715b2cb2dbfca11f3c5ce8f3c72ddcaa4b2",
+      "scores_sha256": "2665cdd244633b33c27cfcfd7a455a0762962a484109a6601faf8b124cf5c141",
+      "trial_sha256": "eb84d80f697b8be8cf30ef7cc339335632ca457d35f4364952075c3944eae04b",
+      "old_expert_bytes": 8232958464,
+      "expert_bytes": 8232958464,
+      "engram_bytes": 140689408,
+      "saved": 14319616
+    },
+    {
+      "prompt": 4096,
+      "slots_before": 2048,
+      "slots_after": 2046,
+      "raw_ranks_sha256": "5892c402fd36b7970c9b27ba9f10bf4bf2ff184cc5fac0f0bcb2c3d4ea727216",
+      "scores_sha256": "fb8abe2445affca6177ef8dcc57c5a1a7009afe1a7e65909bb89d8c3f14b06a7",
+      "trial_sha256": "1148434e227cdf31c709f7eeeedc8bdfdce639d9ee1a91985730118d598e1c34",
+      "old_expert_bytes": 10295876864,
+      "expert_bytes": 10295026176,
+      "engram_bytes": 51105792,
+      "saved": 8669952
+    }
+  ]
+}

@@ -63,3 +63,41 @@ Use the prior verified [Loyal and Qwen inputs](PUPS-LEXICAL.md) on compute. The 
 runtime-test -- python3 -B -m references.loyal_width "$PUPS" "$QWEN" "$RECEIPTS"
 runtime-test -- python3 -B -m unittest discover -s tests -p test_loyal_width.py -v
 ```
+
+## More verified rows on real code
+
+The [capacity replay](../engines/loyal/storage/row_capacity.py) feeds actual prompt and feedback IDs back through the [native reader](../engines/loyal/storage/records.c). Each input starts a new process. The test keeps original trits and scale bits, four ways per set, 64-ID chunks followed by single feedback steps, and the same page layout. It counts every verified 4 KiB page requested, including repeats. A page may be served locally. The model's predicted stop never becomes input.
+
+| [Requests](../qualification/evidence/2026-12-21/loyal/layer/row-capacity.jsonl) | No cache | 8,192 rows | 32,768 rows | 131,072 rows | 262,144 rows |
+|---|---:|---:|---:|---:|---:|
+| Log 443 | 6,710 | 5,000 | 4,990 | 4,990 | 4,990 |
+| Log 2,048 | 23,106 | 10,718 | 10,266 | 10,260 | 10,260 |
+| Log 4,096 | 43,290 | 14,386 | 12,477 | 12,452 | 12,452 |
+| Log 16,320 | 160,854 | 33,959 | 17,618 | 17,086 | 17,083 |
+| C++ 3,306 | 49,010 | 37,844 | 34,348 | 33,697 | 33,682 |
+| C++ 8,810 | 126,923 | 94,221 | 83,159 | 78,010 | 77,633 |
+| C++ 15,916 | 226,535 | 168,534 | 146,882 | 132,163 | 129,879 |
+
+All five cache sizes produced identical packet hashes within each input. At the original size, the prompt and total bytes separately matched the full CPU runs. The long source fixture needed 690.32 MB of Engram reads compared with 139.10 MB for the long log. Increasing the cache fourfold saved 88.69 MB on code and 66.93 MB on the log. The relative savings were 12.85% and 48.12%. The apparent gain depends on the text.
+
+A set costs 145 bytes. The step from 2,048 to 8,192 sets adds 890,880 bytes. Conservatively charge two 850,688-byte expert slots, since a single slot is 40,192 bytes short. Even one extra expert miss can dominate small Engram gains. In particular, the short 443-ID fixture saves only ten 4 KiB page requests. The [full evaluation](../engines/loyal/storage/row_layer.py) checks this competition separately.
+
+### When the two caches compete
+
+The [three full CPU runs](../qualification/evidence/2026-12-21/loyal/layer/row-layer.json) exchanged two expert slots for the 32,768-row cache. All router rankings, full vocabulary hashes and printed top five predictions matched the corresponding 8,192-row runs. Positive savings count fewer total requested bytes for experts and Engram combined.
+
+| Input | Engram pages saved | Change in expert misses | Net bytes saved |
+|---|---:|---:|---:|
+| Log 443 | 10 | +1 | −809,728 |
+| C++ 3,306 | 3,496 | 0 | 14,319,616 |
+| Log 4,096 | 1,909 | −1 | 8,669,952 |
+
+These are small changes against more than 8 GB of expert reads in each trial. A smaller expert cache can shift which entries survive the transition to feedback. Do not rely on that one favorable miss at 4,096 IDs. The main reason to revisit the larger row cache on Linux is the possibility of avoiding thousands of small waits. Measure blocked time and NFS calls before changing the default. The two longest inputs above have storage replay only at the larger sizes.
+
+The first standalone reader builds used different compiler flags from the integrated build. Replaying all seven traces with the integrated binaries reproduced every packet digest, page count and capacity field byte for byte. The archived header identifies the integrated builds.
+
+### Reproduce on the compute host
+
+Use [the layer fixtures](PUPS-LAYER-PREFILL.md#reproducing-the-laboratory-comparisons) and an empty build folder next to `stripe` and `code-tests`. On Strix use `PUPS_BUILD_LAYER=1 PUPS_BUILD_ROWS=1` in the [native build](../engines/loyal/pups/build.sh). Run `python3 -B -m engines.loyal.storage.row_capacity` in that folder with the repository on PYTHONPATH. This requires the prepared page bank. The [storage-only executable](../engines/loyal/storage/test_row_capacity.c) receives the already verified prompt followed by actual generated IDs, excluding the last token. The result hashes the 512 bytes of lookup packets per input position in order.
+
+For inference, invoke `test-row-layer` with full layer width and both trace instruments. Use 2,616 slots and 64 predictions for 443, 2,046 slots and 64 predictions for 4,096, and 2,046 slots and 16 predictions for the one-file 3,306-ID C++ request. Preserve each exit status, stdout as `wider-N.jsonl` and stderr as `wider-N.ranks`. Use `python3 -B -m engines.loyal.storage.row_layer` to check every ranking, score digest, printed prediction and page counter. The test link takes a laboratory slot override. Its operator must deduct the two slots explicitly. Both guarded binaries retain the original 8,192-row cache.

@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 """Offline synthetic preview receipts. No binaries, prompts, device or credentials required."""
 import contextlib
+import hashlib
 import io
 import json
 from pathlib import Path
@@ -154,6 +155,13 @@ class ReceiptTest(unittest.TestCase):
         self.assertEqual(original['guarded_sha256'],self.hashes['pups-trial'])
         self.assertEqual(original['ranks_prefix_sha256'],replay['ranks_prefix_sha256'])
         self.assertEqual(len(replay['hits']),4096-256+1)
+        metadata=json.loads((layer.DIRECTORY.parent/'metadata443.json').read_bytes())
+        self.assertFalse(metadata['console_qualified'])
+        self.assertEqual(metadata['replay_sha256'],layer.REPLAY)
+        self.assertEqual(metadata['input_rank_sha256'],original['ranks_prefix_sha256'])
+        self.assertEqual((metadata['comparisons'],metadata['differences']),(3841,0))
+        lines=''.join(f'{n} {h}\n' for n,h in enumerate(replay['hits'],256))
+        self.assertEqual(hashlib.sha256(lines.encode()).hexdigest(),metadata['counts_sha256'])
         for sample in original['results']:
             self.assertEqual(sample['hits'],layer.control_hits(sample['slots'],key))
             self.assertEqual(sample['expert_bytes'],850688*(25913-sample['hits']))

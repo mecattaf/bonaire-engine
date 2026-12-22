@@ -119,6 +119,11 @@ For a fixed rule such as “read the line following this marker,” once an auth
 
 ## The long context check
 
+This table uses the ordinary schedule and 2,618 slots. The subsequent
+[layer experiment](PUPS-LAYER-PREFILL.md) introduces a matched 2,048-slot
+comparison and three real code prompts. A change to scheduling can
+dramatically alter logical traffic without changing the model.
+
 One [fixed tool-history fixture](../qualification/evidence/2026-12-21/loyal/effort/window.jsonl) kept an earlier file and line in a prior tool result, inserted increasing amounts of unrelated log text, and asked for a read. The template costs 44 IDs for the last question alone, 348 with two tools, and 443 with the earlier history. Output included the stop within 51 IDs in all four cases.
 
 | Rendered input | Request bytes | Expert GB | Engram MB | Peak process KiB |

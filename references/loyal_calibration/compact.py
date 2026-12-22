@@ -32,10 +32,10 @@ ARMS=('bare','reference','control')
 NATIVE='native'
 
 
-def prompt(project,job,arm):
+def prompt(project,job,arm,rule=RULE):
     if arm not in ARMS:
         raise ValueError('arm')
-    return '\n'.join(filter(None,[RULE,panel.authority(project),panel.card(project,arm),
+    return '\n'.join(filter(None,[rule,panel.authority(project),panel.card(project,arm),
                                   'Request: '+job.question]))
 
 
@@ -94,7 +94,7 @@ def allowed(project,tool,args):
             isinstance(args['pattern'],str) and bool(re.fullmatch('[a-zA-Z0-9_]{1,64}',args['pattern'])))
 
 
-def inputs(data,source,format,arm):
+def inputs(data,source,format,arm,rule=RULE):
     if format==NATIVE:
         render,tok=e.render(source)
         def tokens(project,job):
@@ -107,7 +107,7 @@ def inputs(data,source,format,arm):
         _,tok=e.render(source)
         template=Environment().from_string(e.pinned(source/'chat_template.jinja',e.TEMPLATE))
         def tokens(project,job):
-            text=template.render(messages=[dict(role='user',content=prompt(project,job,arm))],
+            text=template.render(messages=[dict(role='user',content=prompt(project,job,arm,rule))],
                                  add_generation_prompt=True,reasoning_effort='off')
             check(text.endswith('<think></think>') and 'Reasoning effort is set to off.' in text)
             return tok.encode(text,add_special_tokens=False).ids
@@ -119,28 +119,28 @@ def inputs(data,source,format,arm):
     return ids,prefix,tok
 
 
-def plan(data,source):
+def plan(data,source,rule=RULE):
     from dataclasses import asdict
     inputs_by_arm={}
     for fmt in (NATIVE,'compact'):
         for arm in ARMS:
-            ids,prefix,tok=inputs(data,source,fmt,arm)
+            ids,prefix,tok=inputs(data,source,fmt,arm,rule)
             inputs_by_arm[f'{fmt}-{arm}']=dict(prefix=prefix,lengths=list(map(len,ids)),
                 ordered_sha256=panel.digest([e.digest(split_host.packed(q)) for q in ids]))
-    return dict(rule_sha256=e.digest(RULE.encode()),binary=panel.plan()['binary'],cap=64,
+    return dict(rule_sha256=e.digest(rule.encode()),binary=panel.plan()['binary'],cap=64,
                 cases_sha256=panel.digest([asdict(q) for q in data.CASES]),
                 keys_sha256=panel.digest([asdict(data.KEYS[q.key]) for q in data.CASES]),
                 inputs=inputs_by_arm)
 
 
-def experiment(data,tag,format,arm,part,lock):
+def experiment(data,tag,format,arm,part,lock,rule=RULE):
     source=Path('../source')
     program=Path('../all-rows/test-branches')
     check(platform.node()=='strix-coordinator' and sha(program)==panel.plan()['binary'] and
           sha(Path('../bank/receipt.json'))==e.BANK and sha(Path('../pages/receipt.json'))==e.PAGES)
-    spec=plan(data,source)
+    spec=plan(data,source,rule)
     check(panel.digest(spec)==lock and len(data.CASES) in (18,24))
-    ids,prefix,tok=inputs(data,source,format,arm)
+    ids,prefix,tok=inputs(data,source,format,arm,rule)
     batch=len(ids)//2
     region=slice(part*batch,(part+1)*batch)
     prompts=ids[region]

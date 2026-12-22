@@ -1,0 +1,2154 @@
+{
+  "scope": "Expert bank only. Serialized 4 KiB page LRU. No timing, RPC or device result.",
+  "console_qualified": false,
+  "growth_sha256": "a32b1d3614fc7ab33f9e0225682f3ba4da31f0fc61036817cc205f541e259a3b",
+  "available": 5905580032,
+  "base": 3607101440,
+  "slot_bytes": 850688,
+  "page_bytes": 4096,
+  "shares": [
+    0,
+    25,
+    50,
+    75,
+    100
+  ],
+  "traces": [
+    {
+      "prompt": 443,
+      "feedback": 50,
+      "prefill_slots": 2566,
+      "reserve": 3722444800,
+      "prefill_fills": 7689,
+      "prefill_misses_sha256": "b08ff57dd7fcfd2de0e3d8ea0a5d906ffeec043c2c3ec4b2c1cf7c5da3c92b96",
+      "raw_ranks_sha256": "cc4d872d1632bd44f775dbb285619e23055651a1d89854ba448dfd3e5511d405",
+      "prefill": [
+        {
+          "cache_pages": 0,
+          "page_references": 1604151,
+          "unique_pages": 1598695,
+          "page_hits": 0,
+          "shared_edge_hits": 0,
+          "cached_records": 0,
+          "missed_bytes": 6570602496,
+          "spans_4k": 1604151,
+          "spans_64k": 104796,
+          "spans_1m": 7689,
+          "percent": 0
+        },
+        {
+          "cache_pages": 16,
+          "page_references": 1604151,
+          "unique_pages": 1598695,
+          "page_hits": 5456,
+          "shared_edge_hits": 5456,
+          "cached_records": 0,
+          "missed_bytes": 6548254720,
+          "spans_4k": 1598695,
+          "spans_64k": 101153,
+          "spans_1m": 7689,
+          "percent": 25
+        },
+        {
+          "cache_pages": 32,
+          "page_references": 1604151,
+          "unique_pages": 1598695,
+          "page_hits": 5456,
+          "shared_edge_hits": 5456,
+          "cached_records": 0,
+          "missed_bytes": 6548254720,
+          "spans_4k": 1598695,
+          "spans_64k": 101153,
+          "spans_1m": 7689,
+          "percent": 50
+        },
+        {
+          "cache_pages": 48,
+          "page_references": 1604151,
+          "unique_pages": 1598695,
+          "page_hits": 5456,
+          "shared_edge_hits": 5456,
+          "cached_records": 0,
+          "missed_bytes": 6548254720,
+          "spans_4k": 1598695,
+          "spans_64k": 101153,
+          "spans_1m": 7689,
+          "percent": 75
+        },
+        {
+          "cache_pages": 65,
+          "page_references": 1604151,
+          "unique_pages": 1598695,
+          "page_hits": 5456,
+          "shared_edge_hits": 5456,
+          "cached_records": 0,
+          "missed_bytes": 6548254720,
+          "spans_4k": 1598695,
+          "spans_64k": 101153,
+          "spans_1m": 7689,
+          "percent": 100
+        }
+      ],
+      "unbounded": {
+        "records": 7884,
+        "pages": 1639110
+      },
+      "arms": {
+        "fixed": {
+          "decode_slots": 2566,
+          "decode_fills": 2669,
+          "decode_misses_sha256": "07460c429a243cdbea8898a6234a7c124c80b8e9428cd8494fe4122e08beceaf",
+          "app_slots_bytes": 2182868992,
+          "reserved": [
+            {
+              "percent": 0,
+              "carried_pages": 0,
+              "first_capacity": 0,
+              "final_capacity": 0,
+              "feedback_pages": 556809,
+              "feedback_hits": 0,
+              "shared_edge_hits": 0,
+              "cached_records": 0,
+              "spans_4k": 556809,
+              "spans_1m": 2669,
+              "missed_bytes": 2280689664,
+              "cumulative_misses": {
+                "8": 93895,
+                "16": 203622,
+                "32": 371151,
+                "50": 556809
+              },
+              "total_missed_bytes": 8851292160
+            },
+            {
+              "percent": 25,
+              "carried_pages": 16,
+              "first_capacity": 7056,
+              "final_capacity": 7056,
+              "feedback_pages": 556809,
+              "feedback_hits": 22,
+              "shared_edge_hits": 22,
+              "cached_records": 0,
+              "spans_4k": 556787,
+              "spans_1m": 2669,
+              "missed_bytes": 2280599552,
+              "cumulative_misses": {
+                "8": 93890,
+                "16": 203614,
+                "32": 371134,
+                "50": 556787
+              },
+              "total_missed_bytes": 8828854272
+            },
+            {
+              "percent": 50,
+              "carried_pages": 32,
+              "first_capacity": 14112,
+              "final_capacity": 14112,
+              "feedback_pages": 556809,
+              "feedback_hits": 47,
+              "shared_edge_hits": 47,
+              "cached_records": 0,
+              "spans_4k": 556762,
+              "spans_1m": 2669,
+              "missed_bytes": 2280497152,
+              "cumulative_misses": {
+                "8": 93887,
+                "16": 203608,
+                "32": 371119,
+                "50": 556762
+              },
+              "total_missed_bytes": 8828751872
+            },
+            {
+              "percent": 75,
+              "carried_pages": 48,
+              "first_capacity": 21168,
+              "final_capacity": 21168,
+              "feedback_pages": 556809,
+              "feedback_hits": 61,
+              "shared_edge_hits": 61,
+              "cached_records": 0,
+              "spans_4k": 556748,
+              "spans_1m": 2669,
+              "missed_bytes": 2280439808,
+              "cumulative_misses": {
+                "8": 93885,
+                "16": 203603,
+                "32": 371108,
+                "50": 556748
+              },
+              "total_missed_bytes": 8828694528
+            },
+            {
+              "percent": 100,
+              "carried_pages": 65,
+              "first_capacity": 28225,
+              "final_capacity": 28225,
+              "feedback_pages": 556809,
+              "feedback_hits": 81,
+              "shared_edge_hits": 81,
+              "cached_records": 0,
+              "spans_4k": 556728,
+              "spans_1m": 2669,
+              "missed_bytes": 2280357888,
+              "cumulative_misses": {
+                "8": 93878,
+                "16": 203594,
+                "32": 371097,
+                "50": 556728
+              },
+              "total_missed_bytes": 8828612608
+            }
+          ],
+          "first_touch": [
+            {
+              "percent": 0,
+              "carried_pages": 0,
+              "first_capacity": 0,
+              "final_capacity": 0,
+              "feedback_pages": 556809,
+              "feedback_hits": 0,
+              "shared_edge_hits": 0,
+              "cached_records": 0,
+              "spans_4k": 556809,
+              "spans_1m": 2669,
+              "missed_bytes": 2280689664,
+              "cumulative_misses": {
+                "8": 93895,
+                "16": 203622,
+                "32": 371151,
+                "50": 556809
+              },
+              "total_missed_bytes": 8851292160
+            },
+            {
+              "percent": 25,
+              "carried_pages": 16,
+              "first_capacity": 7056,
+              "final_capacity": 7056,
+              "feedback_pages": 556809,
+              "feedback_hits": 22,
+              "shared_edge_hits": 22,
+              "cached_records": 0,
+              "spans_4k": 556787,
+              "spans_1m": 2669,
+              "missed_bytes": 2280599552,
+              "cumulative_misses": {
+                "8": 93890,
+                "16": 203614,
+                "32": 371134,
+                "50": 556787
+              },
+              "total_missed_bytes": 8828854272
+            },
+            {
+              "percent": 50,
+              "carried_pages": 32,
+              "first_capacity": 14112,
+              "final_capacity": 14112,
+              "feedback_pages": 556809,
+              "feedback_hits": 47,
+              "shared_edge_hits": 47,
+              "cached_records": 0,
+              "spans_4k": 556762,
+              "spans_1m": 2669,
+              "missed_bytes": 2280497152,
+              "cumulative_misses": {
+                "8": 93887,
+                "16": 203608,
+                "32": 371119,
+                "50": 556762
+              },
+              "total_missed_bytes": 8828751872
+            },
+            {
+              "percent": 75,
+              "carried_pages": 48,
+              "first_capacity": 21168,
+              "final_capacity": 21168,
+              "feedback_pages": 556809,
+              "feedback_hits": 61,
+              "shared_edge_hits": 61,
+              "cached_records": 0,
+              "spans_4k": 556748,
+              "spans_1m": 2669,
+              "missed_bytes": 2280439808,
+              "cumulative_misses": {
+                "8": 93885,
+                "16": 203603,
+                "32": 371108,
+                "50": 556748
+              },
+              "total_missed_bytes": 8828694528
+            },
+            {
+              "percent": 100,
+              "carried_pages": 65,
+              "first_capacity": 28225,
+              "final_capacity": 28225,
+              "feedback_pages": 556809,
+              "feedback_hits": 81,
+              "shared_edge_hits": 81,
+              "cached_records": 0,
+              "spans_4k": 556728,
+              "spans_1m": 2669,
+              "missed_bytes": 2280357888,
+              "cumulative_misses": {
+                "8": 93878,
+                "16": 203594,
+                "32": 371097,
+                "50": 556728
+              },
+              "total_missed_bytes": 8828612608
+            }
+          ]
+        },
+        "retain_64_mib": {
+          "decode_slots": 2623,
+          "decode_fills": 2620,
+          "decode_misses_sha256": "11738bdc04ad893044bd0739c98895572ddf7b3cb9c42352c4d2ffc8553fd3c7",
+          "app_slots_bytes": 2231361536,
+          "reserved": [
+            {
+              "percent": 0,
+              "carried_pages": 0,
+              "first_capacity": 0,
+              "final_capacity": 0,
+              "feedback_pages": 546581,
+              "feedback_hits": 0,
+              "shared_edge_hits": 0,
+              "cached_records": 0,
+              "spans_4k": 546581,
+              "spans_1m": 2620,
+              "missed_bytes": 2238795776,
+              "cumulative_misses": {
+                "8": 93477,
+                "16": 200492,
+                "32": 365725,
+                "50": 546581
+              },
+              "total_missed_bytes": 8809398272
+            },
+            {
+              "percent": 25,
+              "carried_pages": 16,
+              "first_capacity": 4096,
+              "final_capacity": 4096,
+              "feedback_pages": 546581,
+              "feedback_hits": 20,
+              "shared_edge_hits": 20,
+              "cached_records": 0,
+              "spans_4k": 546561,
+              "spans_1m": 2620,
+              "missed_bytes": 2238713856,
+              "cumulative_misses": {
+                "8": 93472,
+                "16": 200484,
+                "32": 365708,
+                "50": 546561
+              },
+              "total_missed_bytes": 8786968576
+            },
+            {
+              "percent": 50,
+              "carried_pages": 32,
+              "first_capacity": 8193,
+              "final_capacity": 8193,
+              "feedback_pages": 546581,
+              "feedback_hits": 22,
+              "shared_edge_hits": 22,
+              "cached_records": 0,
+              "spans_4k": 546559,
+              "spans_1m": 2620,
+              "missed_bytes": 2238705664,
+              "cumulative_misses": {
+                "8": 93471,
+                "16": 200483,
+                "32": 365707,
+                "50": 546559
+              },
+              "total_missed_bytes": 8786960384
+            },
+            {
+              "percent": 75,
+              "carried_pages": 48,
+              "first_capacity": 12289,
+              "final_capacity": 12289,
+              "feedback_pages": 546581,
+              "feedback_hits": 37,
+              "shared_edge_hits": 37,
+              "cached_records": 0,
+              "spans_4k": 546544,
+              "spans_1m": 2620,
+              "missed_bytes": 2238644224,
+              "cumulative_misses": {
+                "8": 93470,
+                "16": 200480,
+                "32": 365696,
+                "50": 546544
+              },
+              "total_missed_bytes": 8786898944
+            },
+            {
+              "percent": 100,
+              "carried_pages": 65,
+              "first_capacity": 16386,
+              "final_capacity": 16386,
+              "feedback_pages": 546581,
+              "feedback_hits": 50,
+              "shared_edge_hits": 50,
+              "cached_records": 0,
+              "spans_4k": 546531,
+              "spans_1m": 2620,
+              "missed_bytes": 2238590976,
+              "cumulative_misses": {
+                "8": 93467,
+                "16": 200475,
+                "32": 365690,
+                "50": 546531
+              },
+              "total_missed_bytes": 8786845696
+            }
+          ],
+          "first_touch": [
+            {
+              "percent": 0,
+              "carried_pages": 0,
+              "first_capacity": 0,
+              "final_capacity": 0,
+              "feedback_pages": 546581,
+              "feedback_hits": 0,
+              "shared_edge_hits": 0,
+              "cached_records": 0,
+              "spans_4k": 546581,
+              "spans_1m": 2620,
+              "missed_bytes": 2238795776,
+              "cumulative_misses": {
+                "8": 93477,
+                "16": 200492,
+                "32": 365725,
+                "50": 546581
+              },
+              "total_missed_bytes": 8809398272
+            },
+            {
+              "percent": 25,
+              "carried_pages": 16,
+              "first_capacity": 7056,
+              "final_capacity": 4096,
+              "feedback_pages": 546581,
+              "feedback_hits": 20,
+              "shared_edge_hits": 20,
+              "cached_records": 0,
+              "spans_4k": 546561,
+              "spans_1m": 2620,
+              "missed_bytes": 2238713856,
+              "cumulative_misses": {
+                "8": 93472,
+                "16": 200484,
+                "32": 365708,
+                "50": 546561
+              },
+              "total_missed_bytes": 8786968576
+            },
+            {
+              "percent": 50,
+              "carried_pages": 32,
+              "first_capacity": 14112,
+              "final_capacity": 8193,
+              "feedback_pages": 546581,
+              "feedback_hits": 22,
+              "shared_edge_hits": 22,
+              "cached_records": 0,
+              "spans_4k": 546559,
+              "spans_1m": 2620,
+              "missed_bytes": 2238705664,
+              "cumulative_misses": {
+                "8": 93471,
+                "16": 200483,
+                "32": 365707,
+                "50": 546559
+              },
+              "total_missed_bytes": 8786960384
+            },
+            {
+              "percent": 75,
+              "carried_pages": 48,
+              "first_capacity": 21168,
+              "final_capacity": 12289,
+              "feedback_pages": 546581,
+              "feedback_hits": 40,
+              "shared_edge_hits": 40,
+              "cached_records": 0,
+              "spans_4k": 546541,
+              "spans_1m": 2620,
+              "missed_bytes": 2238631936,
+              "cumulative_misses": {
+                "8": 93467,
+                "16": 200477,
+                "32": 365693,
+                "50": 546541
+              },
+              "total_missed_bytes": 8786886656
+            },
+            {
+              "percent": 100,
+              "carried_pages": 65,
+              "first_capacity": 28225,
+              "final_capacity": 16386,
+              "feedback_pages": 546581,
+              "feedback_hits": 54,
+              "shared_edge_hits": 54,
+              "cached_records": 0,
+              "spans_4k": 546527,
+              "spans_1m": 2620,
+              "missed_bytes": 2238574592,
+              "cumulative_misses": {
+                "8": 93463,
+                "16": 200471,
+                "32": 365686,
+                "50": 546527
+              },
+              "total_missed_bytes": 8786829312
+            }
+          ]
+        },
+        "full": {
+          "decode_slots": 2701,
+          "decode_fills": 2524,
+          "decode_misses_sha256": "2212b1ff6abba31b26dfa0d36028c3172356d6e8c5b2358b2e21f1c8fd4b6653",
+          "app_slots_bytes": 2297712640,
+          "reserved": [
+            {
+              "percent": 0,
+              "carried_pages": 0,
+              "first_capacity": 0,
+              "final_capacity": 0,
+              "feedback_pages": 526548,
+              "feedback_hits": 0,
+              "shared_edge_hits": 0,
+              "cached_records": 0,
+              "spans_4k": 526548,
+              "spans_1m": 2524,
+              "missed_bytes": 2156740608,
+              "cumulative_misses": {
+                "8": 93060,
+                "16": 196525,
+                "32": 353622,
+                "50": 526548
+              },
+              "total_missed_bytes": 8727343104
+            },
+            {
+              "percent": 25,
+              "carried_pages": 16,
+              "first_capacity": 46,
+              "final_capacity": 46,
+              "feedback_pages": 526548,
+              "feedback_hits": 20,
+              "shared_edge_hits": 20,
+              "cached_records": 0,
+              "spans_4k": 526528,
+              "spans_1m": 2524,
+              "missed_bytes": 2156658688,
+              "cumulative_misses": {
+                "8": 93055,
+                "16": 196517,
+                "32": 353605,
+                "50": 526528
+              },
+              "total_missed_bytes": 8704913408
+            },
+            {
+              "percent": 50,
+              "carried_pages": 32,
+              "first_capacity": 93,
+              "final_capacity": 93,
+              "feedback_pages": 526548,
+              "feedback_hits": 20,
+              "shared_edge_hits": 20,
+              "cached_records": 0,
+              "spans_4k": 526528,
+              "spans_1m": 2524,
+              "missed_bytes": 2156658688,
+              "cumulative_misses": {
+                "8": 93055,
+                "16": 196517,
+                "32": 353605,
+                "50": 526528
+              },
+              "total_missed_bytes": 8704913408
+            },
+            {
+              "percent": 75,
+              "carried_pages": 48,
+              "first_capacity": 140,
+              "final_capacity": 140,
+              "feedback_pages": 526548,
+              "feedback_hits": 20,
+              "shared_edge_hits": 20,
+              "cached_records": 0,
+              "spans_4k": 526528,
+              "spans_1m": 2524,
+              "missed_bytes": 2156658688,
+              "cumulative_misses": {
+                "8": 93055,
+                "16": 196517,
+                "32": 353605,
+                "50": 526528
+              },
+              "total_missed_bytes": 8704913408
+            },
+            {
+              "percent": 100,
+              "carried_pages": 65,
+              "first_capacity": 187,
+              "final_capacity": 187,
+              "feedback_pages": 526548,
+              "feedback_hits": 20,
+              "shared_edge_hits": 20,
+              "cached_records": 0,
+              "spans_4k": 526528,
+              "spans_1m": 2524,
+              "missed_bytes": 2156658688,
+              "cumulative_misses": {
+                "8": 93055,
+                "16": 196517,
+                "32": 353605,
+                "50": 526528
+              },
+              "total_missed_bytes": 8704913408
+            }
+          ],
+          "first_touch": [
+            {
+              "percent": 0,
+              "carried_pages": 0,
+              "first_capacity": 0,
+              "final_capacity": 0,
+              "feedback_pages": 526548,
+              "feedback_hits": 0,
+              "shared_edge_hits": 0,
+              "cached_records": 0,
+              "spans_4k": 526548,
+              "spans_1m": 2524,
+              "missed_bytes": 2156740608,
+              "cumulative_misses": {
+                "8": 93060,
+                "16": 196525,
+                "32": 353622,
+                "50": 526548
+              },
+              "total_missed_bytes": 8727343104
+            },
+            {
+              "percent": 25,
+              "carried_pages": 16,
+              "first_capacity": 7056,
+              "final_capacity": 46,
+              "feedback_pages": 526548,
+              "feedback_hits": 20,
+              "shared_edge_hits": 20,
+              "cached_records": 0,
+              "spans_4k": 526528,
+              "spans_1m": 2524,
+              "missed_bytes": 2156658688,
+              "cumulative_misses": {
+                "8": 93055,
+                "16": 196517,
+                "32": 353605,
+                "50": 526528
+              },
+              "total_missed_bytes": 8704913408
+            },
+            {
+              "percent": 50,
+              "carried_pages": 32,
+              "first_capacity": 14112,
+              "final_capacity": 93,
+              "feedback_pages": 526548,
+              "feedback_hits": 21,
+              "shared_edge_hits": 21,
+              "cached_records": 0,
+              "spans_4k": 526527,
+              "spans_1m": 2524,
+              "missed_bytes": 2156654592,
+              "cumulative_misses": {
+                "8": 93054,
+                "16": 196516,
+                "32": 353604,
+                "50": 526527
+              },
+              "total_missed_bytes": 8704909312
+            },
+            {
+              "percent": 75,
+              "carried_pages": 48,
+              "first_capacity": 21168,
+              "final_capacity": 140,
+              "feedback_pages": 526548,
+              "feedback_hits": 24,
+              "shared_edge_hits": 24,
+              "cached_records": 0,
+              "spans_4k": 526524,
+              "spans_1m": 2524,
+              "missed_bytes": 2156642304,
+              "cumulative_misses": {
+                "8": 93051,
+                "16": 196513,
+                "32": 353601,
+                "50": 526524
+              },
+              "total_missed_bytes": 8704897024
+            },
+            {
+              "percent": 100,
+              "carried_pages": 65,
+              "first_capacity": 28225,
+              "final_capacity": 187,
+              "feedback_pages": 526548,
+              "feedback_hits": 28,
+              "shared_edge_hits": 28,
+              "cached_records": 0,
+              "spans_4k": 526520,
+              "spans_1m": 2524,
+              "missed_bytes": 2156625920,
+              "cumulative_misses": {
+                "8": 93047,
+                "16": 196509,
+                "32": 353597,
+                "50": 526520
+              },
+              "total_missed_bytes": 8704880640
+            }
+          ]
+        }
+      }
+    },
+    {
+      "prompt": 4096,
+      "feedback": 50,
+      "prefill_slots": 2411,
+      "reserve": 3854565376,
+      "prefill_fills": 9041,
+      "prefill_misses_sha256": "9196db04dc8b6c5756397ea639eef6ea3646cc60bc93809baf157f29bdd96ecc",
+      "raw_ranks_sha256": "5892c402fd36b7970c9b27ba9f10bf4bf2ff184cc5fac0f0bcb2c3d4ea727216",
+      "prefill": [
+        {
+          "cache_pages": 0,
+          "page_references": 1886196,
+          "unique_pages": 1878670,
+          "page_hits": 0,
+          "shared_edge_hits": 0,
+          "cached_records": 0,
+          "missed_bytes": 7725858816,
+          "spans_4k": 1886196,
+          "spans_64k": 123201,
+          "spans_1m": 9041,
+          "percent": 0
+        },
+        {
+          "cache_pages": 0,
+          "page_references": 1886196,
+          "unique_pages": 1878670,
+          "page_hits": 0,
+          "shared_edge_hits": 0,
+          "cached_records": 0,
+          "missed_bytes": 7725858816,
+          "spans_4k": 1886196,
+          "spans_64k": 123201,
+          "spans_1m": 9041,
+          "percent": 25
+        },
+        {
+          "cache_pages": 0,
+          "page_references": 1886196,
+          "unique_pages": 1878670,
+          "page_hits": 0,
+          "shared_edge_hits": 0,
+          "cached_records": 0,
+          "missed_bytes": 7725858816,
+          "spans_4k": 1886196,
+          "spans_64k": 123201,
+          "spans_1m": 9041,
+          "percent": 50
+        },
+        {
+          "cache_pages": 0,
+          "page_references": 1886196,
+          "unique_pages": 1878670,
+          "page_hits": 0,
+          "shared_edge_hits": 0,
+          "cached_records": 0,
+          "missed_bytes": 7725858816,
+          "spans_4k": 1886196,
+          "spans_64k": 123201,
+          "spans_1m": 9041,
+          "percent": 75
+        },
+        {
+          "cache_pages": 1,
+          "page_references": 1886196,
+          "unique_pages": 1878670,
+          "page_hits": 5897,
+          "shared_edge_hits": 5897,
+          "cached_records": 0,
+          "missed_bytes": 7701704704,
+          "spans_4k": 1880299,
+          "spans_64k": 119270,
+          "spans_1m": 9041,
+          "percent": 100
+        }
+      ],
+      "unbounded": {
+        "records": 9078,
+        "pages": 1886322
+      },
+      "arms": {
+        "fixed": {
+          "decode_slots": 2411,
+          "decode_fills": 2621,
+          "decode_misses_sha256": "05f73f98541834f4a5311ebef3b630d7640579246af2233c90c356537dc00e65",
+          "app_slots_bytes": 2051010560,
+          "reserved": [
+            {
+              "percent": 0,
+              "carried_pages": 0,
+              "first_capacity": 0,
+              "final_capacity": 0,
+              "feedback_pages": 546818,
+              "feedback_hits": 0,
+              "shared_edge_hits": 0,
+              "cached_records": 0,
+              "spans_4k": 546818,
+              "spans_1m": 2621,
+              "missed_bytes": 2239766528,
+              "cumulative_misses": {
+                "8": 109333,
+                "16": 215110,
+                "32": 378461,
+                "50": 546818
+              },
+              "total_missed_bytes": 9965625344
+            },
+            {
+              "percent": 25,
+              "carried_pages": 0,
+              "first_capacity": 15104,
+              "final_capacity": 15104,
+              "feedback_pages": 546818,
+              "feedback_hits": 45,
+              "shared_edge_hits": 45,
+              "cached_records": 0,
+              "spans_4k": 546773,
+              "spans_1m": 2621,
+              "missed_bytes": 2239582208,
+              "cumulative_misses": {
+                "8": 109323,
+                "16": 215091,
+                "32": 378427,
+                "50": 546773
+              },
+              "total_missed_bytes": 9965441024
+            },
+            {
+              "percent": 50,
+              "carried_pages": 0,
+              "first_capacity": 30208,
+              "final_capacity": 30208,
+              "feedback_pages": 546818,
+              "feedback_hits": 80,
+              "shared_edge_hits": 80,
+              "cached_records": 0,
+              "spans_4k": 546738,
+              "spans_1m": 2621,
+              "missed_bytes": 2239438848,
+              "cumulative_misses": {
+                "8": 109320,
+                "16": 215083,
+                "32": 378407,
+                "50": 546738
+              },
+              "total_missed_bytes": 9965297664
+            },
+            {
+              "percent": 75,
+              "carried_pages": 0,
+              "first_capacity": 45312,
+              "final_capacity": 45312,
+              "feedback_pages": 546818,
+              "feedback_hits": 119,
+              "shared_edge_hits": 119,
+              "cached_records": 0,
+              "spans_4k": 546699,
+              "spans_1m": 2621,
+              "missed_bytes": 2239279104,
+              "cumulative_misses": {
+                "8": 109315,
+                "16": 215072,
+                "32": 378382,
+                "50": 546699
+              },
+              "total_missed_bytes": 9965137920
+            },
+            {
+              "percent": 100,
+              "carried_pages": 1,
+              "first_capacity": 60417,
+              "final_capacity": 60417,
+              "feedback_pages": 546818,
+              "feedback_hits": 155,
+              "shared_edge_hits": 155,
+              "cached_records": 0,
+              "spans_4k": 546663,
+              "spans_1m": 2621,
+              "missed_bytes": 2239131648,
+              "cumulative_misses": {
+                "8": 109313,
+                "16": 215055,
+                "32": 378357,
+                "50": 546663
+              },
+              "total_missed_bytes": 9940836352
+            }
+          ],
+          "first_touch": [
+            {
+              "percent": 0,
+              "carried_pages": 0,
+              "first_capacity": 0,
+              "final_capacity": 0,
+              "feedback_pages": 546818,
+              "feedback_hits": 0,
+              "shared_edge_hits": 0,
+              "cached_records": 0,
+              "spans_4k": 546818,
+              "spans_1m": 2621,
+              "missed_bytes": 2239766528,
+              "cumulative_misses": {
+                "8": 109333,
+                "16": 215110,
+                "32": 378461,
+                "50": 546818
+              },
+              "total_missed_bytes": 9965625344
+            },
+            {
+              "percent": 25,
+              "carried_pages": 0,
+              "first_capacity": 15104,
+              "final_capacity": 15104,
+              "feedback_pages": 546818,
+              "feedback_hits": 45,
+              "shared_edge_hits": 45,
+              "cached_records": 0,
+              "spans_4k": 546773,
+              "spans_1m": 2621,
+              "missed_bytes": 2239582208,
+              "cumulative_misses": {
+                "8": 109323,
+                "16": 215091,
+                "32": 378427,
+                "50": 546773
+              },
+              "total_missed_bytes": 9965441024
+            },
+            {
+              "percent": 50,
+              "carried_pages": 0,
+              "first_capacity": 30208,
+              "final_capacity": 30208,
+              "feedback_pages": 546818,
+              "feedback_hits": 80,
+              "shared_edge_hits": 80,
+              "cached_records": 0,
+              "spans_4k": 546738,
+              "spans_1m": 2621,
+              "missed_bytes": 2239438848,
+              "cumulative_misses": {
+                "8": 109320,
+                "16": 215083,
+                "32": 378407,
+                "50": 546738
+              },
+              "total_missed_bytes": 9965297664
+            },
+            {
+              "percent": 75,
+              "carried_pages": 0,
+              "first_capacity": 45312,
+              "final_capacity": 45312,
+              "feedback_pages": 546818,
+              "feedback_hits": 119,
+              "shared_edge_hits": 119,
+              "cached_records": 0,
+              "spans_4k": 546699,
+              "spans_1m": 2621,
+              "missed_bytes": 2239279104,
+              "cumulative_misses": {
+                "8": 109315,
+                "16": 215072,
+                "32": 378382,
+                "50": 546699
+              },
+              "total_missed_bytes": 9965137920
+            },
+            {
+              "percent": 100,
+              "carried_pages": 1,
+              "first_capacity": 60417,
+              "final_capacity": 60417,
+              "feedback_pages": 546818,
+              "feedback_hits": 155,
+              "shared_edge_hits": 155,
+              "cached_records": 0,
+              "spans_4k": 546663,
+              "spans_1m": 2621,
+              "missed_bytes": 2239131648,
+              "cumulative_misses": {
+                "8": 109313,
+                "16": 215055,
+                "32": 378357,
+                "50": 546663
+              },
+              "total_missed_bytes": 9940836352
+            }
+          ]
+        },
+        "retain_64_mib": {
+          "decode_slots": 2623,
+          "decode_fills": 2460,
+          "decode_misses_sha256": "871d573bf902809fe437a6a449cd9508e177c0db2e03652dd2bdf0291b5202d6",
+          "app_slots_bytes": 2231357440,
+          "reserved": [
+            {
+              "percent": 0,
+              "carried_pages": 0,
+              "first_capacity": 0,
+              "final_capacity": 0,
+              "feedback_pages": 513225,
+              "feedback_hits": 0,
+              "shared_edge_hits": 0,
+              "cached_records": 0,
+              "spans_4k": 513225,
+              "spans_1m": 2460,
+              "missed_bytes": 2102169600,
+              "cumulative_misses": {
+                "8": 108080,
+                "16": 208434,
+                "32": 361774,
+                "50": 513225
+              },
+              "total_missed_bytes": 9828028416
+            },
+            {
+              "percent": 25,
+              "carried_pages": 0,
+              "first_capacity": 4096,
+              "final_capacity": 4096,
+              "feedback_pages": 513225,
+              "feedback_hits": 17,
+              "shared_edge_hits": 17,
+              "cached_records": 0,
+              "spans_4k": 513208,
+              "spans_1m": 2460,
+              "missed_bytes": 2102099968,
+              "cumulative_misses": {
+                "8": 108075,
+                "16": 208426,
+                "32": 361759,
+                "50": 513208
+              },
+              "total_missed_bytes": 9827958784
+            },
+            {
+              "percent": 50,
+              "carried_pages": 0,
+              "first_capacity": 8193,
+              "final_capacity": 8193,
+              "feedback_pages": 513225,
+              "feedback_hits": 22,
+              "shared_edge_hits": 22,
+              "cached_records": 0,
+              "spans_4k": 513203,
+              "spans_1m": 2460,
+              "missed_bytes": 2102079488,
+              "cumulative_misses": {
+                "8": 108075,
+                "16": 208425,
+                "32": 361758,
+                "50": 513203
+              },
+              "total_missed_bytes": 9827938304
+            },
+            {
+              "percent": 75,
+              "carried_pages": 0,
+              "first_capacity": 12290,
+              "final_capacity": 12290,
+              "feedback_pages": 513225,
+              "feedback_hits": 36,
+              "shared_edge_hits": 36,
+              "cached_records": 0,
+              "spans_4k": 513189,
+              "spans_1m": 2460,
+              "missed_bytes": 2102022144,
+              "cumulative_misses": {
+                "8": 108073,
+                "16": 208420,
+                "32": 361748,
+                "50": 513189
+              },
+              "total_missed_bytes": 9827880960
+            },
+            {
+              "percent": 100,
+              "carried_pages": 1,
+              "first_capacity": 16387,
+              "final_capacity": 16387,
+              "feedback_pages": 513225,
+              "feedback_hits": 46,
+              "shared_edge_hits": 46,
+              "cached_records": 0,
+              "spans_4k": 513179,
+              "spans_1m": 2460,
+              "missed_bytes": 2101981184,
+              "cumulative_misses": {
+                "8": 108070,
+                "16": 208416,
+                "32": 361741,
+                "50": 513179
+              },
+              "total_missed_bytes": 9803685888
+            }
+          ],
+          "first_touch": [
+            {
+              "percent": 0,
+              "carried_pages": 0,
+              "first_capacity": 0,
+              "final_capacity": 0,
+              "feedback_pages": 513225,
+              "feedback_hits": 0,
+              "shared_edge_hits": 0,
+              "cached_records": 0,
+              "spans_4k": 513225,
+              "spans_1m": 2460,
+              "missed_bytes": 2102169600,
+              "cumulative_misses": {
+                "8": 108080,
+                "16": 208434,
+                "32": 361774,
+                "50": 513225
+              },
+              "total_missed_bytes": 9828028416
+            },
+            {
+              "percent": 25,
+              "carried_pages": 0,
+              "first_capacity": 15104,
+              "final_capacity": 4096,
+              "feedback_pages": 513225,
+              "feedback_hits": 21,
+              "shared_edge_hits": 21,
+              "cached_records": 0,
+              "spans_4k": 513204,
+              "spans_1m": 2460,
+              "missed_bytes": 2102083584,
+              "cumulative_misses": {
+                "8": 108071,
+                "16": 208422,
+                "32": 361755,
+                "50": 513204
+              },
+              "total_missed_bytes": 9827942400
+            },
+            {
+              "percent": 50,
+              "carried_pages": 0,
+              "first_capacity": 30208,
+              "final_capacity": 8193,
+              "feedback_pages": 513225,
+              "feedback_hits": 29,
+              "shared_edge_hits": 29,
+              "cached_records": 0,
+              "spans_4k": 513196,
+              "spans_1m": 2460,
+              "missed_bytes": 2102050816,
+              "cumulative_misses": {
+                "8": 108068,
+                "16": 208418,
+                "32": 361751,
+                "50": 513196
+              },
+              "total_missed_bytes": 9827909632
+            },
+            {
+              "percent": 75,
+              "carried_pages": 0,
+              "first_capacity": 45312,
+              "final_capacity": 12290,
+              "feedback_pages": 513225,
+              "feedback_hits": 42,
+              "shared_edge_hits": 42,
+              "cached_records": 0,
+              "spans_4k": 513183,
+              "spans_1m": 2460,
+              "missed_bytes": 2101997568,
+              "cumulative_misses": {
+                "8": 108067,
+                "16": 208414,
+                "32": 361742,
+                "50": 513183
+              },
+              "total_missed_bytes": 9827856384
+            },
+            {
+              "percent": 100,
+              "carried_pages": 1,
+              "first_capacity": 60417,
+              "final_capacity": 16387,
+              "feedback_pages": 513225,
+              "feedback_hits": 50,
+              "shared_edge_hits": 50,
+              "cached_records": 0,
+              "spans_4k": 513175,
+              "spans_1m": 2460,
+              "missed_bytes": 2101964800,
+              "cumulative_misses": {
+                "8": 108066,
+                "16": 208412,
+                "32": 361737,
+                "50": 513175
+              },
+              "total_missed_bytes": 9803669504
+            }
+          ]
+        },
+        "full": {
+          "decode_slots": 2701,
+          "decode_fills": 2408,
+          "decode_misses_sha256": "821a768ee96115af2fc4849f1e2c29387b127858e43abd15e932b17b6619cc7e",
+          "app_slots_bytes": 2297712640,
+          "reserved": [
+            {
+              "percent": 0,
+              "carried_pages": 0,
+              "first_capacity": 0,
+              "final_capacity": 0,
+              "feedback_pages": 502377,
+              "feedback_hits": 0,
+              "shared_edge_hits": 0,
+              "cached_records": 0,
+              "spans_4k": 502377,
+              "spans_1m": 2408,
+              "missed_bytes": 2057736192,
+              "cumulative_misses": {
+                "8": 108080,
+                "16": 206973,
+                "32": 356556,
+                "50": 502377
+              },
+              "total_missed_bytes": 9783595008
+            },
+            {
+              "percent": 25,
+              "carried_pages": 0,
+              "first_capacity": 46,
+              "final_capacity": 46,
+              "feedback_pages": 502377,
+              "feedback_hits": 15,
+              "shared_edge_hits": 15,
+              "cached_records": 0,
+              "spans_4k": 502362,
+              "spans_1m": 2408,
+              "missed_bytes": 2057674752,
+              "cumulative_misses": {
+                "8": 108075,
+                "16": 206965,
+                "32": 356542,
+                "50": 502362
+              },
+              "total_missed_bytes": 9783533568
+            },
+            {
+              "percent": 50,
+              "carried_pages": 0,
+              "first_capacity": 93,
+              "final_capacity": 93,
+              "feedback_pages": 502377,
+              "feedback_hits": 15,
+              "shared_edge_hits": 15,
+              "cached_records": 0,
+              "spans_4k": 502362,
+              "spans_1m": 2408,
+              "missed_bytes": 2057674752,
+              "cumulative_misses": {
+                "8": 108075,
+                "16": 206965,
+                "32": 356542,
+                "50": 502362
+              },
+              "total_missed_bytes": 9783533568
+            },
+            {
+              "percent": 75,
+              "carried_pages": 0,
+              "first_capacity": 140,
+              "final_capacity": 140,
+              "feedback_pages": 502377,
+              "feedback_hits": 15,
+              "shared_edge_hits": 15,
+              "cached_records": 0,
+              "spans_4k": 502362,
+              "spans_1m": 2408,
+              "missed_bytes": 2057674752,
+              "cumulative_misses": {
+                "8": 108075,
+                "16": 206965,
+                "32": 356542,
+                "50": 502362
+              },
+              "total_missed_bytes": 9783533568
+            },
+            {
+              "percent": 100,
+              "carried_pages": 1,
+              "first_capacity": 187,
+              "final_capacity": 187,
+              "feedback_pages": 502377,
+              "feedback_hits": 15,
+              "shared_edge_hits": 15,
+              "cached_records": 0,
+              "spans_4k": 502362,
+              "spans_1m": 2408,
+              "missed_bytes": 2057674752,
+              "cumulative_misses": {
+                "8": 108075,
+                "16": 206965,
+                "32": 356542,
+                "50": 502362
+              },
+              "total_missed_bytes": 9759379456
+            }
+          ],
+          "first_touch": [
+            {
+              "percent": 0,
+              "carried_pages": 0,
+              "first_capacity": 0,
+              "final_capacity": 0,
+              "feedback_pages": 502377,
+              "feedback_hits": 0,
+              "shared_edge_hits": 0,
+              "cached_records": 0,
+              "spans_4k": 502377,
+              "spans_1m": 2408,
+              "missed_bytes": 2057736192,
+              "cumulative_misses": {
+                "8": 108080,
+                "16": 206973,
+                "32": 356556,
+                "50": 502377
+              },
+              "total_missed_bytes": 9783595008
+            },
+            {
+              "percent": 25,
+              "carried_pages": 0,
+              "first_capacity": 15104,
+              "final_capacity": 46,
+              "feedback_pages": 502377,
+              "feedback_hits": 19,
+              "shared_edge_hits": 19,
+              "cached_records": 0,
+              "spans_4k": 502358,
+              "spans_1m": 2408,
+              "missed_bytes": 2057658368,
+              "cumulative_misses": {
+                "8": 108071,
+                "16": 206961,
+                "32": 356538,
+                "50": 502358
+              },
+              "total_missed_bytes": 9783517184
+            },
+            {
+              "percent": 50,
+              "carried_pages": 0,
+              "first_capacity": 30208,
+              "final_capacity": 93,
+              "feedback_pages": 502377,
+              "feedback_hits": 22,
+              "shared_edge_hits": 22,
+              "cached_records": 0,
+              "spans_4k": 502355,
+              "spans_1m": 2408,
+              "missed_bytes": 2057646080,
+              "cumulative_misses": {
+                "8": 108068,
+                "16": 206958,
+                "32": 356535,
+                "50": 502355
+              },
+              "total_missed_bytes": 9783504896
+            },
+            {
+              "percent": 75,
+              "carried_pages": 0,
+              "first_capacity": 45312,
+              "final_capacity": 140,
+              "feedback_pages": 502377,
+              "feedback_hits": 23,
+              "shared_edge_hits": 23,
+              "cached_records": 0,
+              "spans_4k": 502354,
+              "spans_1m": 2408,
+              "missed_bytes": 2057641984,
+              "cumulative_misses": {
+                "8": 108067,
+                "16": 206957,
+                "32": 356534,
+                "50": 502354
+              },
+              "total_missed_bytes": 9783500800
+            },
+            {
+              "percent": 100,
+              "carried_pages": 1,
+              "first_capacity": 60417,
+              "final_capacity": 187,
+              "feedback_pages": 502377,
+              "feedback_hits": 24,
+              "shared_edge_hits": 24,
+              "cached_records": 0,
+              "spans_4k": 502353,
+              "spans_1m": 2408,
+              "missed_bytes": 2057637888,
+              "cumulative_misses": {
+                "8": 108066,
+                "16": 206956,
+                "32": 356533,
+                "50": 502353
+              },
+              "total_missed_bytes": 9759342592
+            }
+          ]
+        }
+      }
+    },
+    {
+      "prompt": 16320,
+      "feedback": 50,
+      "prefill_slots": 1940,
+      "reserve": 4255121408,
+      "prefill_fills": 9343,
+      "prefill_misses_sha256": "496f2f8e443521270ba85f33b539442fc93f95eb7c70b481716b96f00ddfd411",
+      "raw_ranks_sha256": "218605233a4c633ea1aa0ef9aac2874575faa2b3d85be920eb7bb6c6c69dee96",
+      "prefill": [
+        {
+          "cache_pages": 0,
+          "page_references": 1949182,
+          "unique_pages": 1941165,
+          "page_hits": 0,
+          "shared_edge_hits": 0,
+          "cached_records": 0,
+          "missed_bytes": 7983849472,
+          "spans_4k": 1949182,
+          "spans_64k": 127297,
+          "spans_1m": 9343,
+          "percent": 0
+        },
+        {
+          "cache_pages": 7,
+          "page_references": 1949182,
+          "unique_pages": 1941165,
+          "page_hits": 5897,
+          "shared_edge_hits": 5897,
+          "cached_records": 0,
+          "missed_bytes": 7959695360,
+          "spans_4k": 1943285,
+          "spans_64k": 123365,
+          "spans_1m": 9343,
+          "percent": 25
+        },
+        {
+          "cache_pages": 15,
+          "page_references": 1949182,
+          "unique_pages": 1941165,
+          "page_hits": 5897,
+          "shared_edge_hits": 5897,
+          "cached_records": 0,
+          "missed_bytes": 7959695360,
+          "spans_4k": 1943285,
+          "spans_64k": 123365,
+          "spans_1m": 9343,
+          "percent": 50
+        },
+        {
+          "cache_pages": 22,
+          "page_references": 1949182,
+          "unique_pages": 1941165,
+          "page_hits": 5897,
+          "shared_edge_hits": 5897,
+          "cached_records": 0,
+          "missed_bytes": 7959695360,
+          "spans_4k": 1943285,
+          "spans_64k": 123365,
+          "spans_1m": 9343,
+          "percent": 75
+        },
+        {
+          "cache_pages": 30,
+          "page_references": 1949182,
+          "unique_pages": 1941165,
+          "page_hits": 5897,
+          "shared_edge_hits": 5897,
+          "cached_records": 0,
+          "missed_bytes": 7959695360,
+          "spans_4k": 1943285,
+          "spans_64k": 123365,
+          "spans_1m": 9343,
+          "percent": 100
+        }
+      ],
+      "unbounded": {
+        "records": 9370,
+        "pages": 1946747
+      },
+      "arms": {
+        "fixed": {
+          "decode_slots": 1940,
+          "decode_fills": 3200,
+          "decode_misses_sha256": "a0a8dd6abbeb866eabb665b11b991c5f112e962cd2a20342ab979e98a4f85345",
+          "app_slots_bytes": 1650335744,
+          "reserved": [
+            {
+              "percent": 0,
+              "carried_pages": 0,
+              "first_capacity": 0,
+              "final_capacity": 0,
+              "feedback_pages": 667619,
+              "feedback_hits": 0,
+              "shared_edge_hits": 0,
+              "cached_records": 0,
+              "spans_4k": 667619,
+              "spans_1m": 3200,
+              "missed_bytes": 2734567424,
+              "cumulative_misses": {
+                "8": 122475,
+                "16": 238057,
+                "32": 448356,
+                "50": 667619
+              },
+              "total_missed_bytes": 10718416896
+            },
+            {
+              "percent": 25,
+              "carried_pages": 7,
+              "first_capacity": 39559,
+              "final_capacity": 39559,
+              "feedback_pages": 667619,
+              "feedback_hits": 111,
+              "shared_edge_hits": 111,
+              "cached_records": 0,
+              "spans_4k": 667508,
+              "spans_1m": 3200,
+              "missed_bytes": 2734112768,
+              "cumulative_misses": {
+                "8": 122455,
+                "16": 238023,
+                "32": 448278,
+                "50": 667508
+              },
+              "total_missed_bytes": 10693808128
+            },
+            {
+              "percent": 50,
+              "carried_pages": 15,
+              "first_capacity": 79119,
+              "final_capacity": 79119,
+              "feedback_pages": 667619,
+              "feedback_hits": 217,
+              "shared_edge_hits": 217,
+              "cached_records": 0,
+              "spans_4k": 667402,
+              "spans_1m": 3200,
+              "missed_bytes": 2733678592,
+              "cumulative_misses": {
+                "8": 122446,
+                "16": 237992,
+                "32": 448210,
+                "50": 667402
+              },
+              "total_missed_bytes": 10693373952
+            },
+            {
+              "percent": 75,
+              "carried_pages": 22,
+              "first_capacity": 118678,
+              "final_capacity": 118678,
+              "feedback_pages": 667619,
+              "feedback_hits": 319,
+              "shared_edge_hits": 319,
+              "cached_records": 0,
+              "spans_4k": 667300,
+              "spans_1m": 3200,
+              "missed_bytes": 2733260800,
+              "cumulative_misses": {
+                "8": 122439,
+                "16": 237962,
+                "32": 448149,
+                "50": 667300
+              },
+              "total_missed_bytes": 10692956160
+            },
+            {
+              "percent": 100,
+              "carried_pages": 30,
+              "first_capacity": 158238,
+              "final_capacity": 158238,
+              "feedback_pages": 667619,
+              "feedback_hits": 429,
+              "shared_edge_hits": 429,
+              "cached_records": 0,
+              "spans_4k": 667190,
+              "spans_1m": 3200,
+              "missed_bytes": 2732810240,
+              "cumulative_misses": {
+                "8": 122439,
+                "16": 237935,
+                "32": 448086,
+                "50": 667190
+              },
+              "total_missed_bytes": 10692505600
+            }
+          ],
+          "first_touch": [
+            {
+              "percent": 0,
+              "carried_pages": 0,
+              "first_capacity": 0,
+              "final_capacity": 0,
+              "feedback_pages": 667619,
+              "feedback_hits": 0,
+              "shared_edge_hits": 0,
+              "cached_records": 0,
+              "spans_4k": 667619,
+              "spans_1m": 3200,
+              "missed_bytes": 2734567424,
+              "cumulative_misses": {
+                "8": 122475,
+                "16": 238057,
+                "32": 448356,
+                "50": 667619
+              },
+              "total_missed_bytes": 10718416896
+            },
+            {
+              "percent": 25,
+              "carried_pages": 7,
+              "first_capacity": 39559,
+              "final_capacity": 39559,
+              "feedback_pages": 667619,
+              "feedback_hits": 111,
+              "shared_edge_hits": 111,
+              "cached_records": 0,
+              "spans_4k": 667508,
+              "spans_1m": 3200,
+              "missed_bytes": 2734112768,
+              "cumulative_misses": {
+                "8": 122455,
+                "16": 238023,
+                "32": 448278,
+                "50": 667508
+              },
+              "total_missed_bytes": 10693808128
+            },
+            {
+              "percent": 50,
+              "carried_pages": 15,
+              "first_capacity": 79119,
+              "final_capacity": 79119,
+              "feedback_pages": 667619,
+              "feedback_hits": 217,
+              "shared_edge_hits": 217,
+              "cached_records": 0,
+              "spans_4k": 667402,
+              "spans_1m": 3200,
+              "missed_bytes": 2733678592,
+              "cumulative_misses": {
+                "8": 122446,
+                "16": 237992,
+                "32": 448210,
+                "50": 667402
+              },
+              "total_missed_bytes": 10693373952
+            },
+            {
+              "percent": 75,
+              "carried_pages": 22,
+              "first_capacity": 118678,
+              "final_capacity": 118678,
+              "feedback_pages": 667619,
+              "feedback_hits": 319,
+              "shared_edge_hits": 319,
+              "cached_records": 0,
+              "spans_4k": 667300,
+              "spans_1m": 3200,
+              "missed_bytes": 2733260800,
+              "cumulative_misses": {
+                "8": 122439,
+                "16": 237962,
+                "32": 448149,
+                "50": 667300
+              },
+              "total_missed_bytes": 10692956160
+            },
+            {
+              "percent": 100,
+              "carried_pages": 30,
+              "first_capacity": 158238,
+              "final_capacity": 158238,
+              "feedback_pages": 667619,
+              "feedback_hits": 429,
+              "shared_edge_hits": 429,
+              "cached_records": 0,
+              "spans_4k": 667190,
+              "spans_1m": 3200,
+              "missed_bytes": 2732810240,
+              "cumulative_misses": {
+                "8": 122439,
+                "16": 237935,
+                "32": 448086,
+                "50": 667190
+              },
+              "total_missed_bytes": 10692505600
+            }
+          ]
+        },
+        "retain_64_mib": {
+          "decode_slots": 2623,
+          "decode_fills": 2594,
+          "decode_misses_sha256": "d3c9e025ea76100029de0f03ca73754b76de31454bfcf0739189335181e98769",
+          "app_slots_bytes": 2231357440,
+          "reserved": [
+            {
+              "percent": 0,
+              "carried_pages": 0,
+              "first_capacity": 0,
+              "final_capacity": 0,
+              "feedback_pages": 541168,
+              "feedback_hits": 0,
+              "shared_edge_hits": 0,
+              "cached_records": 0,
+              "spans_4k": 541168,
+              "spans_1m": 2594,
+              "missed_bytes": 2216624128,
+              "cumulative_misses": {
+                "8": 119139,
+                "16": 223241,
+                "32": 381168,
+                "50": 541168
+              },
+              "total_missed_bytes": 10200473600
+            },
+            {
+              "percent": 25,
+              "carried_pages": 7,
+              "first_capacity": 4096,
+              "final_capacity": 4096,
+              "feedback_pages": 541168,
+              "feedback_hits": 16,
+              "shared_edge_hits": 16,
+              "cached_records": 0,
+              "spans_4k": 541152,
+              "spans_1m": 2594,
+              "missed_bytes": 2216558592,
+              "cumulative_misses": {
+                "8": 119134,
+                "16": 223234,
+                "32": 381155,
+                "50": 541152
+              },
+              "total_missed_bytes": 10176253952
+            },
+            {
+              "percent": 50,
+              "carried_pages": 15,
+              "first_capacity": 8193,
+              "final_capacity": 8193,
+              "feedback_pages": 541168,
+              "feedback_hits": 19,
+              "shared_edge_hits": 19,
+              "cached_records": 0,
+              "spans_4k": 541149,
+              "spans_1m": 2594,
+              "missed_bytes": 2216546304,
+              "cumulative_misses": {
+                "8": 119134,
+                "16": 223234,
+                "32": 381153,
+                "50": 541149
+              },
+              "total_missed_bytes": 10176241664
+            },
+            {
+              "percent": 75,
+              "carried_pages": 22,
+              "first_capacity": 12290,
+              "final_capacity": 12290,
+              "feedback_pages": 541168,
+              "feedback_hits": 31,
+              "shared_edge_hits": 31,
+              "cached_records": 0,
+              "spans_4k": 541137,
+              "spans_1m": 2594,
+              "missed_bytes": 2216497152,
+              "cumulative_misses": {
+                "8": 119133,
+                "16": 223229,
+                "32": 381144,
+                "50": 541137
+              },
+              "total_missed_bytes": 10176192512
+            },
+            {
+              "percent": 100,
+              "carried_pages": 30,
+              "first_capacity": 16387,
+              "final_capacity": 16387,
+              "feedback_pages": 541168,
+              "feedback_hits": 40,
+              "shared_edge_hits": 40,
+              "cached_records": 0,
+              "spans_4k": 541128,
+              "spans_1m": 2594,
+              "missed_bytes": 2216460288,
+              "cumulative_misses": {
+                "8": 119129,
+                "16": 223225,
+                "32": 381138,
+                "50": 541128
+              },
+              "total_missed_bytes": 10176155648
+            }
+          ],
+          "first_touch": [
+            {
+              "percent": 0,
+              "carried_pages": 0,
+              "first_capacity": 0,
+              "final_capacity": 0,
+              "feedback_pages": 541168,
+              "feedback_hits": 0,
+              "shared_edge_hits": 0,
+              "cached_records": 0,
+              "spans_4k": 541168,
+              "spans_1m": 2594,
+              "missed_bytes": 2216624128,
+              "cumulative_misses": {
+                "8": 119139,
+                "16": 223241,
+                "32": 381168,
+                "50": 541168
+              },
+              "total_missed_bytes": 10200473600
+            },
+            {
+              "percent": 25,
+              "carried_pages": 7,
+              "first_capacity": 39559,
+              "final_capacity": 4096,
+              "feedback_pages": 541168,
+              "feedback_hits": 33,
+              "shared_edge_hits": 33,
+              "cached_records": 0,
+              "spans_4k": 541135,
+              "spans_1m": 2594,
+              "missed_bytes": 2216488960,
+              "cumulative_misses": {
+                "8": 119120,
+                "16": 223217,
+                "32": 381138,
+                "50": 541135
+              },
+              "total_missed_bytes": 10176184320
+            },
+            {
+              "percent": 50,
+              "carried_pages": 15,
+              "first_capacity": 79119,
+              "final_capacity": 8193,
+              "feedback_pages": 541168,
+              "feedback_hits": 47,
+              "shared_edge_hits": 47,
+              "cached_records": 0,
+              "spans_4k": 541121,
+              "spans_1m": 2594,
+              "missed_bytes": 2216431616,
+              "cumulative_misses": {
+                "8": 119114,
+                "16": 223206,
+                "32": 381125,
+                "50": 541121
+              },
+              "total_missed_bytes": 10176126976
+            },
+            {
+              "percent": 75,
+              "carried_pages": 22,
+              "first_capacity": 118678,
+              "final_capacity": 12290,
+              "feedback_pages": 541168,
+              "feedback_hits": 68,
+              "shared_edge_hits": 68,
+              "cached_records": 0,
+              "spans_4k": 541100,
+              "spans_1m": 2594,
+              "missed_bytes": 2216345600,
+              "cumulative_misses": {
+                "8": 119108,
+                "16": 223192,
+                "32": 381107,
+                "50": 541100
+              },
+              "total_missed_bytes": 10176040960
+            },
+            {
+              "percent": 100,
+              "carried_pages": 30,
+              "first_capacity": 158238,
+              "final_capacity": 16387,
+              "feedback_pages": 541168,
+              "feedback_hits": 82,
+              "shared_edge_hits": 82,
+              "cached_records": 0,
+              "spans_4k": 541086,
+              "spans_1m": 2594,
+              "missed_bytes": 2216288256,
+              "cumulative_misses": {
+                "8": 119104,
+                "16": 223183,
+                "32": 381096,
+                "50": 541086
+              },
+              "total_missed_bytes": 10175983616
+            }
+          ]
+        },
+        "full": {
+          "decode_slots": 2701,
+          "decode_fills": 2551,
+          "decode_misses_sha256": "0a9f93b912c073e3cfbf7fc72cb122b0939b57c4f65d8d5d3328f4ea54721e74",
+          "app_slots_bytes": 2297712640,
+          "reserved": [
+            {
+              "percent": 0,
+              "carried_pages": 0,
+              "first_capacity": 0,
+              "final_capacity": 0,
+              "feedback_pages": 532199,
+              "feedback_hits": 0,
+              "shared_edge_hits": 0,
+              "cached_records": 0,
+              "spans_4k": 532199,
+              "spans_1m": 2551,
+              "missed_bytes": 2179887104,
+              "cumulative_misses": {
+                "8": 119139,
+                "16": 223241,
+                "32": 377832,
+                "50": 532199
+              },
+              "total_missed_bytes": 10163736576
+            },
+            {
+              "percent": 25,
+              "carried_pages": 7,
+              "first_capacity": 46,
+              "final_capacity": 46,
+              "feedback_pages": 532199,
+              "feedback_hits": 15,
+              "shared_edge_hits": 15,
+              "cached_records": 0,
+              "spans_4k": 532184,
+              "spans_1m": 2551,
+              "missed_bytes": 2179825664,
+              "cumulative_misses": {
+                "8": 119134,
+                "16": 223234,
+                "32": 377820,
+                "50": 532184
+              },
+              "total_missed_bytes": 10139521024
+            },
+            {
+              "percent": 50,
+              "carried_pages": 15,
+              "first_capacity": 93,
+              "final_capacity": 93,
+              "feedback_pages": 532199,
+              "feedback_hits": 15,
+              "shared_edge_hits": 15,
+              "cached_records": 0,
+              "spans_4k": 532184,
+              "spans_1m": 2551,
+              "missed_bytes": 2179825664,
+              "cumulative_misses": {
+                "8": 119134,
+                "16": 223234,
+                "32": 377820,
+                "50": 532184
+              },
+              "total_missed_bytes": 10139521024
+            },
+            {
+              "percent": 75,
+              "carried_pages": 22,
+              "first_capacity": 140,
+              "final_capacity": 140,
+              "feedback_pages": 532199,
+              "feedback_hits": 15,
+              "shared_edge_hits": 15,
+              "cached_records": 0,
+              "spans_4k": 532184,
+              "spans_1m": 2551,
+              "missed_bytes": 2179825664,
+              "cumulative_misses": {
+                "8": 119134,
+                "16": 223234,
+                "32": 377820,
+                "50": 532184
+              },
+              "total_missed_bytes": 10139521024
+            },
+            {
+              "percent": 100,
+              "carried_pages": 30,
+              "first_capacity": 187,
+              "final_capacity": 187,
+              "feedback_pages": 532199,
+              "feedback_hits": 15,
+              "shared_edge_hits": 15,
+              "cached_records": 0,
+              "spans_4k": 532184,
+              "spans_1m": 2551,
+              "missed_bytes": 2179825664,
+              "cumulative_misses": {
+                "8": 119134,
+                "16": 223234,
+                "32": 377820,
+                "50": 532184
+              },
+              "total_missed_bytes": 10139521024
+            }
+          ],
+          "first_touch": [
+            {
+              "percent": 0,
+              "carried_pages": 0,
+              "first_capacity": 0,
+              "final_capacity": 0,
+              "feedback_pages": 532199,
+              "feedback_hits": 0,
+              "shared_edge_hits": 0,
+              "cached_records": 0,
+              "spans_4k": 532199,
+              "spans_1m": 2551,
+              "missed_bytes": 2179887104,
+              "cumulative_misses": {
+                "8": 119139,
+                "16": 223241,
+                "32": 377832,
+                "50": 532199
+              },
+              "total_missed_bytes": 10163736576
+            },
+            {
+              "percent": 25,
+              "carried_pages": 7,
+              "first_capacity": 39559,
+              "final_capacity": 46,
+              "feedback_pages": 532199,
+              "feedback_hits": 32,
+              "shared_edge_hits": 32,
+              "cached_records": 0,
+              "spans_4k": 532167,
+              "spans_1m": 2551,
+              "missed_bytes": 2179756032,
+              "cumulative_misses": {
+                "8": 119120,
+                "16": 223217,
+                "32": 377803,
+                "50": 532167
+              },
+              "total_missed_bytes": 10139451392
+            },
+            {
+              "percent": 50,
+              "carried_pages": 15,
+              "first_capacity": 79119,
+              "final_capacity": 93,
+              "feedback_pages": 532199,
+              "feedback_hits": 43,
+              "shared_edge_hits": 43,
+              "cached_records": 0,
+              "spans_4k": 532156,
+              "spans_1m": 2551,
+              "missed_bytes": 2179710976,
+              "cumulative_misses": {
+                "8": 119114,
+                "16": 223206,
+                "32": 377792,
+                "50": 532156
+              },
+              "total_missed_bytes": 10139406336
+            },
+            {
+              "percent": 75,
+              "carried_pages": 22,
+              "first_capacity": 118678,
+              "final_capacity": 140,
+              "feedback_pages": 532199,
+              "feedback_hits": 56,
+              "shared_edge_hits": 56,
+              "cached_records": 0,
+              "spans_4k": 532143,
+              "spans_1m": 2551,
+              "missed_bytes": 2179657728,
+              "cumulative_misses": {
+                "8": 119108,
+                "16": 223193,
+                "32": 377779,
+                "50": 532143
+              },
+              "total_missed_bytes": 10139353088
+            },
+            {
+              "percent": 100,
+              "carried_pages": 30,
+              "first_capacity": 158238,
+              "final_capacity": 187,
+              "feedback_pages": 532199,
+              "feedback_hits": 65,
+              "shared_edge_hits": 65,
+              "cached_records": 0,
+              "spans_4k": 532134,
+              "spans_1m": 2551,
+              "missed_bytes": 2179620864,
+              "cumulative_misses": {
+                "8": 119104,
+                "16": 223184,
+                "32": 377770,
+                "50": 532134
+              },
+              "total_missed_bytes": 10139316224
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

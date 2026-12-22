@@ -3,6 +3,25 @@
 #include "weights.h"
 #include "simd/project.h"
 #include <list>
+#ifdef PUPS_GROUP_LAB
+#if !defined(PUPS_LAYER_LAB) || !defined(PUPS_LAB) || defined(PUPS_LAYER_CANDIDATE)
+#error grouped expert trial needs the isolated layer lab
+#endif
+// Stage only the routed sublayer. All recurrent operations, dense products
+// and routing decisions remain chronological and at most B positions each.
+struct RoutedGroup {
+    Row input,prob,shared;
+    std::vector<int> ids;
+    void append(const Row &x,const std::vector<int> &id,const Row &p,const Row &y) {
+        require(x.size()==y.size() && id.size()==p.size() && id.size()*D==x.size()*8 &&
+                input.size()+x.size()<=8*B*D,"routed group shape");
+        input.insert(input.end(),x.begin(),x.end());
+        ids.insert(ids.end(),id.begin(),id.end());
+        prob.insert(prob.end(),p.begin(),p.end());
+        shared.insert(shared.end(),y.begin(),y.end());
+    }
+};
+#endif
 
 // Host-only. One cache slot owns a complete verified expert. Observe the
 // multiplicity of each batched request before admitting it. Keep up to 75%
@@ -21,6 +40,20 @@ class ExpertCache {
     bool admitting;
     std::vector<Entry> index;
     std::unique_ptr<uint8_t[]> data;
+#ifdef PUPS_RECYCLE_LAB
+#if !defined(PUPS_LAYER_LAB) || !defined(PUPS_LAB) || defined(PUPS_GROUP_LAB) || defined(PUPS_LAYER_CANDIDATE)
+#error recycling experiment requires the private ungrouped layer build
+#endif
+    // After prefill, these residuals have no surviving FP32 readers.
+    // Raw byte access only. The owner is moved once and held to model teardown.
+    std::vector<Row> retired;
+    std::array<uint8_t*,512> extra{};
+    int initial=0;
+    uint8_t *address(int slot) {
+        require(slot>=0 && slot<limit,"recycled slot range");
+        return initial && slot>=initial ? extra.at(slot-initial) : data.get()+size_t(slot)*LOYAL_SLOT_BYTES;
+    }
+#endif
 
     void touch(int key,bool reused) {
         Entry &e=index[key];
@@ -34,6 +67,32 @@ class ExpertCache {
         }
     }
 public:
+#ifdef PUPS_RECYCLE_LAB
+    void recycle(std::vector<Row> &states) {
+        require(admitting && !hold_layer && !initial && !states.empty() &&
+                states.size()<=256 && limit<=4096,"recycle once after layer prefill");
+        initial=limit;
+        retired.swap(states);
+        for (Row &x:retired) {
+            size_t bytes=x.size()*sizeof(float);
+            require(bytes>0 && bytes<=B*H*sizeof(float),"retired residual size");
+            auto *base=reinterpret_cast<uint8_t*>(x.data());
+            for (size_t off=0;limit<4096 && off+LOYAL_SLOT_BYTES<=bytes;off+=LOYAL_SLOT_BYTES) {
+                extra.at(limit-initial)=base+off;
+                ++limit;
+            }
+        }
+        printf("{\"retired_chunks\":%zu,\"decode_slots\":%d}\n",retired.size(),limit);
+    }
+#endif
+#if defined(PUPS_LAYER_LAB) || defined(PUPS_LAYER_CANDIDATE)
+#if defined(PUPS_LAYER_LAB) != defined(PUPS_LAB) || (defined(PUPS_LAYER_CANDIDATE) && defined(PUPS_LAB))
+#error keep mock and guarded layer builds separate
+#endif
+    // Keep active-layer records until the last chronological chunk. Its
+    // normal score trim must run before the next layer uses the same slack.
+    bool hold_layer=false;
+#endif
     ExpertCache(int slots,int mode):limit(slots),protected_limit(mode==1?slots*3/4:0),admitting(mode==2),
         index(40*256),data(new uint8_t[size_t(slots)*LOYAL_SLOT_BYTES]) {}
 #ifdef PUPS_PROFILE_LAB
@@ -74,6 +133,24 @@ public:
         double half=std::min(32.,std::max(4.,1.5*limit/320.));
         double decay=std::pow(.5,1./half);
         std::vector<int> eligible;
+#ifdef PUPS_GROUP_LAB
+        // Preserve the per-chunk powers and update order. All records from
+        // preceding subchunks would be held until the final trim.
+        for (int k=first;k<first+256;k++) keep[k]=index[k].slot>=0;
+        int total=count;
+        for (int begin=0;begin<total;begin+=B) {
+            count=std::min(total-begin,B);
+            for (int k=first;k<first+256;k++) scores[k]*=std::pow(decay,count);
+            for (int t=0;t<count;t++) {
+                double weight=std::pow(decay,count-1-t);
+                for (int j=0;j<8;j++) {
+                    int k=first+ids[(begin+t)*8+j];
+                    scores[k]+=weight;
+                    keep[k]=true;
+                }
+            }
+        }
+#else
         for (int k=first;k<first+256;k++) {
             scores[k]*=std::pow(decay,count);
             keep[k]=index[k].slot>=0;
@@ -86,9 +163,15 @@ public:
                 keep[k]=true;
             }
         }
+#endif
         for (int k=first;k<first+256;k++) if (keep[k]) eligible.push_back(k);
         std::stable_sort(eligible.begin(),eligible.end(),[&](int a,int b){return scores[a]>scores[b];});
         int cap=limit/40+(layer<limit%40);
+#if defined(PUPS_LAYER_LAB) || defined(PUPS_LAYER_CANDIDATE)
+        require(limit>=512,"active-layer reserve");
+        int base=limit-256;
+        cap=hold_layer?256:base/40+(layer<base%40);
+#endif
         for (int i=cap;i<int(eligible.size());i++) keep[eligible[i]]=false;
     }
     void retire(int layer) {
@@ -102,7 +185,11 @@ public:
         Entry &e=index[key];
         if (e.slot<0) return nullptr;
         if (!admitting) touch(key,true);
+#ifdef PUPS_RECYCLE_LAB
+        return address(e.slot);
+#else
         return data.get()+size_t(e.slot)*LOYAL_SLOT_BYTES;
+#endif
     }
     const uint8_t *put(int key,int count,const uint8_t *verified) {
         Entry &e=index[key];
@@ -118,7 +205,11 @@ public:
             victim.slot=-1;
             recent.pop_front();
         } else e.slot=used++;
+#ifdef PUPS_RECYCLE_LAB
+        uint8_t *dst=address(e.slot);
+#else
         uint8_t *dst=data.get()+size_t(e.slot)*LOYAL_SLOT_BYTES;
+#endif
         memcpy(dst,verified,LOYAL_SLOT_BYTES);
         if (admitting) return dst;
         recent.push_back(key);
@@ -140,6 +231,10 @@ struct Experts {
     FetchLane lane;
 #endif
     uint64_t hits=0, unique=0, exposed=0;
+#ifdef PUPS_GROUP_LAB
+    RoutedGroup *gather=nullptr;
+    uint64_t batches=0,fragments=0;
+#endif
 
     Experts(Workers &p,const string &dir,int slots,int policy,int depth,loyal_io_mode mode,
             loyal_io_backend backend):
@@ -166,6 +261,14 @@ struct Experts {
         if (!ng) return;
         int offset[9]{};
         for (int j=0;j<ng;j++) offset[j+1]=offset[j]+groups[j].uses->size();
+#ifdef PUPS_GROUP_LAB
+        for (int j=0;j<ng;j++) {
+            auto n=groups[j].uses->size();
+            require(n>0 && n<=8*B,"group projection shape");
+            batches+=(n+B-1)/B;
+            fragments+=n>B;
+        }
+#endif
         Row middle(offset[ng]*1024);
         auto multiply=[&](auto width) {
             constexpr bool down=decltype(width)::value==512;
@@ -175,6 +278,20 @@ struct Experts {
                 int g=a/rows;
                 const Group &group=groups[g];
                 const float *src[B]; float *dst[B];
+#ifdef PUPS_GROUP_LAB
+                for (int start=0;start<int(group.uses->size());start+=B) {
+                    if (pool.gate.revoked()) return;
+                    int n=std::min(B,int(group.uses->size())-start);
+                    for (int i=0;i<n;++i) {
+                        int idx=(*group.uses)[start+i];
+                        float *buf=middle.data()+(offset[g]+start+i)*1024;
+                        src[i]=down?buf:rot.data()+(idx/8)*D;
+                        dst[i]=down?out.data()+idx*D:buf;
+                    }
+                    pups_simd::project<decltype(width)::value>(group.base,group.key,a-g*rows,b-g*rows,
+                                                                src,dst,n,parts,(const float*)lut.data());
+                }
+#else
                 int n=group.uses->size();
                 for (int i=0;i<n;++i) {
                     int idx=(*group.uses)[i];
@@ -184,6 +301,7 @@ struct Experts {
                 }
                 pups_simd::project<decltype(width)::value>(group.base,group.key,a-g*rows,b-g*rows,
                                                             src,dst,n,parts,(const float*)lut.data());
+#endif
             });
         };
         multiply(std::integral_constant<int,2048>{});
@@ -199,6 +317,13 @@ struct Experts {
 
     template<class Shared>
     Row run(int layer,Row &x,const std::vector<int> &ids,const Row &prob,bool prompt,Shared shared) {
+#ifdef PUPS_GROUP_LAB
+        if (gather) {
+            require(prompt,"grouped decode");
+            gather->append(x,ids,prob,shared());
+            return {};
+        }
+#endif
         int n=x.size()/D;
         std::array<std::vector<int>,256> by_id;
         for (int i=0;i<8*n;i++) by_id[ids[i]].push_back(i);

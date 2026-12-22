@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from qualification.pups_check import check
+from qualification.pups_check import check, layer
 from qualification.pups_probe import observe
 
 
@@ -95,6 +95,53 @@ class ReceiptTest(unittest.TestCase):
             self.assertEqual(result['observer'], 'absent')
             for key in ['console_qualified', 'inference_supported', 'admission_checked']:
                 self.assertIs(result[key], False)
+
+    def test_layer_distinct_release(self):
+        manifest = layer.DIRECTORY/'SHA256SUMS'
+        self.assertEqual(check.digest(manifest),layer.MANIFEST)
+        self.write('SHA256SUMS',manifest.read_text())
+        self.write('pups-layer-trial','wrong binary')
+        with self.assertRaisesRegex(ValueError,'artifact mismatch'):
+            layer.release(self.folder)
+        self.write('SHA256SUMS',(check.NATIVE/'SHA256SUMS').read_text())
+        with self.assertRaisesRegex(ValueError,'wrong layer preview'):
+            layer.release(self.folder)
+
+    def test_layer_must_match_profile_and_stamps(self):
+        script = 'qualification/pups_probe/observe.py'
+        self.write('observer.sha256',check.digest(check.BASE.parent/script)+'  '+script+'\n')
+        self.write('observer.status','0\n')
+        self.write('observer.stderr','')
+        rows = probe_rows()
+        rows[1].update(monotonic_ns=101*10**9,elapsed_ns=100*10**9)
+        self.write('observer.jsonl',encode(rows))
+        hashes = {k:v for v,k in (l.split() for l in (layer.DIRECTORY/'SHA256SUMS').read_text().splitlines())}
+        with patch.object(layer,'release',return_value=hashes):
+            for stage in ('one','coding','443'):
+                header,row = fixture('coding' if stage=='443' else stage)
+                header.update(scope=layer.SCOPE)
+                if stage=='443':
+                    row.update(positions=443,input_reads=174,unique_total=25913,hits_total=18224,
+                               expert_bytes_total=6540940032,engram_bytes_total=19378176,
+                               top5=[248058,760,40,9764,2380],
+                               logits=[22.44838,14.653084,14.432283,14.320923,14.073421])
+                with self.assertRaises(ValueError):
+                    self.verify('coding' if stage=='443' else stage,[header,row])
+                def verify():
+                    return layer.review(stage,self.folder,self.folder,1)
+                with self.assertRaises((ValueError,OSError)):
+                    verify()
+                begin = dict(boot_id=BOOT,stage='layer-'+stage,monotonic_ns=10**9)
+                self.write('begin.jsonl',encode([begin]))
+                self.write('end.jsonl',encode([dict(begin,monotonic_ns=101*10**9-500)]))
+                self.assertTrue(verify()['layer_preview_match'])
+                for bad in [dict(header,scope='attended, unqualified'),dict(header,slots=511)]:
+                    self.write('stdout.jsonl',encode([bad,row]))
+                    with self.assertRaises(ValueError):
+                        verify()
+                self.write('stdout.jsonl',encode([header,dict(row,hits_total=row['hits_total']+1)]))
+                with self.assertRaises(ValueError):
+                    verify()
 
     def test_model_and_storage_rejections_preserve_status(self):
         model = json.loads((check.NATIVE / 'negative.json').read_text())

@@ -36,3 +36,41 @@ sha256sum test-branches
     -Wl,--wrap=bnr_telemetry_read,--wrap=bnr_lease_read -o test-profile
 python3 "$src/tools/check_jaguar.py" test-profile --objdump "$OBJDUMP" --out profile-audit.json
 sha256sum test-profile
+
+if [[ ${PUPS_BUILD_LAYER:-0} == 1 ]]; then
+    # One candidate object. Only the private test link includes fake inputs.
+    "$CXX" "${flags[@]}" -std=c++17 -DPUPS_LAYER_CANDIDATE -c "$dir/trial.cpp" -o layer.o
+    "$CXX" -static -s layer.o "${objs[@]}" -pthread -lm -o pups-layer-trial
+    "$CC" "${flags[@]}" -std=gnu11 -DPUPS_TEST_LAYER_ONLY -c \
+        "$src/engines/loyal/jaguar/test_inputs.c" -o layer-inputs.o
+    "$CXX" -static -s layer.o "${objs[@]}" layer-inputs.o -pthread -lm \
+        -Wl,--wrap=bnr_telemetry_read,--wrap=bnr_lease_read -o test-layer-fixed
+    "$CC" "${flags[@]}" -std=gnu11 -DPUPS_TEST_LAYER_ONLY -DPUPS_TEST_AVAILABLE -c \
+        "$src/engines/loyal/jaguar/test_inputs.c" -o memory-inputs.o
+    "$CXX" -static -s layer.o "${objs[@]}" memory-inputs.o -pthread -lm \
+        -Wl,--wrap=bnr_telemetry_read,--wrap=bnr_lease_read -o test-layer-memory
+    "$CXX" "${link[@]}" -DPUPS_LAB -DPUPS_LAYER_LAB test_inputs.o \
+        -Wl,--wrap=bnr_telemetry_read,--wrap=bnr_lease_read -o test-layer
+    "$CXX" "${flags[@]}" -std=c++17 -static -s "$dir/branches.cpp" "${objs[@]}" \
+        -pthread -lm -DPUPS_LAB -DPUPS_LAYER_LAB test_inputs.o \
+        -Wl,--wrap=bnr_telemetry_read,--wrap=bnr_lease_read -o test-layer-branches
+    for target in pups-layer-trial test-layer-fixed test-layer test-layer-branches; do
+        python3 "$src/tools/check_jaguar.py" "$target" --objdump "$OBJDUMP" --out "$target-audit.json"
+    done
+    sha256sum layer.o pups-layer-trial test-layer-fixed test-layer test-layer-branches
+    ./pups-layer-trial missing missing mock missing 1 && exit 1 || test "$?" = 40
+    ./pups-layer-trial missing missing /mock/layer-fixture missing 1 && exit 1 || test "$?" = 40
+    TEST_HOT=1 ./test-layer-fixed missing missing /mock/layer-fixture missing 1 && exit 1 || test "$?" = 40
+    if [[ ${PUPS_BUILD_GROUP:-0} == 1 ]]; then
+        "$CXX" "${link[@]}" -DPUPS_LAB -DPUPS_LAYER_LAB -DPUPS_GROUP_LAB test_inputs.o \
+            -Wl,--wrap=bnr_telemetry_read,--wrap=bnr_lease_read -o test-group
+        python3 "$src/tools/check_jaguar.py" test-group --objdump "$OBJDUMP" --out test-group-audit.json
+        sha256sum test-group
+    fi
+    if [[ ${PUPS_BUILD_RECYCLE:-0} == 1 ]]; then
+        "$CXX" "${link[@]}" -DPUPS_LAB -DPUPS_LAYER_LAB -DPUPS_RECYCLE_LAB test_inputs.o \
+            -Wl,--wrap=bnr_telemetry_read,--wrap=bnr_lease_read -o test-recycle
+        python3 "$src/tools/check_jaguar.py" test-recycle --objdump "$OBJDUMP" --out test-recycle-audit.json
+        sha256sum test-recycle
+    fi
+fi

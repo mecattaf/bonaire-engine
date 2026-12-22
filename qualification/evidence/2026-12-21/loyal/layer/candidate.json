@@ -1,0 +1,130 @@
+{
+  "scope": "Strix only. Fixed object with private synthetic test link for positive cases.",
+  "console_qualified": false,
+  "binaries_and_inputs": {
+    "pups-layer-trial": "e419b2febb3bc5183cfab2a74216c599f560a8f1e2d10462a15dd6fad2e0efac",
+    "layer.o": "93bbed4bda5a8f7f6fbde16817a03f0997cbcbf202f155c284cbadc5479d2ff6",
+    "test-layer-fixed": "df087cb3fc928a1e9ee7545889328e58273d17fbafdb60f58c4e08b328b767c4",
+    "test-layer": "2f27c4ae7d368a96d506e7162e759b1e14831abf8e2f561292d918f047e74d3d",
+    "one.u32": "110a3fffafc92b01e8c967241e5bdf4651c93128160ae079e6b0a34a2a78f0f4",
+    "coding.u32": "40f5dd18dc870a2df6182b88b532754a80798aee260982e9bb3c4ca9257dcc58"
+  },
+  "refusals": [
+    {
+      "binary": "pups-layer-trial",
+      "case": "relative",
+      "exit": 40,
+      "no_prediction": true
+    },
+    {
+      "binary": "pups-layer-trial",
+      "case": "no_lease",
+      "exit": 40,
+      "no_prediction": true
+    },
+    {
+      "binary": "pups-layer-trial",
+      "case": "option",
+      "exit": 2,
+      "no_prediction": true
+    },
+    {
+      "binary": "test-layer-fixed",
+      "case": "hot",
+      "exit": 40,
+      "no_prediction": true
+    },
+    {
+      "binary": "test-layer-fixed",
+      "case": "too_many",
+      "exit": 3,
+      "no_prediction": true
+    },
+    {
+      "binary": "test-layer",
+      "case": "withdrawn",
+      "exit": 40,
+      "no_prediction": true
+    },
+    {
+      "binary": "test-layer-fixed",
+      "case": "short",
+      "exit": 3,
+      "no_prediction": true
+    },
+    {
+      "binary": "test-layer-fixed",
+      "case": "invalid",
+      "exit": 3,
+      "no_prediction": true
+    },
+    {
+      "binary": "test-layer-fixed",
+      "case": "overflow",
+      "exit": 3,
+      "no_prediction": true
+    }
+  ],
+  "comparisons": [
+    {
+      "case": "one",
+      "prompt": 1,
+      "predictions": 1,
+      "input_sha256": "110a3fffafc92b01e8c967241e5bdf4651c93128160ae079e6b0a34a2a78f0f4",
+      "trial_sha256": "03c207e0b0a6eb8a30e0e3d2b05661143ea57b0a9af0c89c2ad0caf5e73bd015",
+      "slots": 2694,
+      "extra_bytes": 6291456,
+      "peak_kib": 3072044,
+      "printed_top5_match": true,
+      "prefill_fills": 320,
+      "decode_fills": 0,
+      "expert_bytes": 272220160,
+      "engram_bytes": 65536
+    },
+    {
+      "case": "coding",
+      "prompt": 54,
+      "predictions": 1,
+      "input_sha256": "40f5dd18dc870a2df6182b88b532754a80798aee260982e9bb3c4ca9257dcc58",
+      "trial_sha256": "2744a80686acdcff789a9c4e268e8ff00c9b746a10dc468f3145d20c758f02f2",
+      "slots": 2694,
+      "extra_bytes": 6291456,
+      "peak_kib": 4809764,
+      "printed_top5_match": true,
+      "prefill_fills": 2919,
+      "decode_fills": 0,
+      "expert_bytes": 2483158272,
+      "engram_bytes": 1867776
+    },
+    {
+      "case": "443",
+      "prompt": 443,
+      "predictions": 51,
+      "input_sha256": "f0279f4f698347d6363054d8ca5e8bf67061e5e5badc057721fa782d159d706d",
+      "trial_sha256": "751c2b0a521aee466d4b65e2bbafa9e8d1a2668ce8b07e7feda850a54e190356",
+      "slots": 2679,
+      "extra_bytes": 18874368,
+      "peak_kib": 5035564,
+      "printed_top5_match": true,
+      "prefill_fills": 7689,
+      "decode_fills": 2514,
+      "expert_bytes": 8679569664,
+      "engram_bytes": 20480000
+    },
+    {
+      "case": "16320",
+      "prompt": 16320,
+      "predictions": 51,
+      "input_sha256": "3770b748465a91c7bd45f95ea193927bf81073a2796f473fbc3ce16a4504a677",
+      "trial_sha256": "62665e165191f273e0e8c83900c62f6b6a9c91bd392b1b40360cdaf05198c9f5",
+      "slots": 2068,
+      "extra_bytes": 538968064,
+      "peak_kib": 4983608,
+      "printed_top5_match": true,
+      "prefill_fills": 9343,
+      "decode_fills": 3057,
+      "expert_bytes": 10548531200,
+      "engram_bytes": 139096064
+    }
+  ]
+}

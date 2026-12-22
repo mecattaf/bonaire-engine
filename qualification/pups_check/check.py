@@ -131,16 +131,20 @@ def storage(stage, row, trace):
 
 
 def prediction(stage, header, row):
-    length, count, size, reads, ids, logits = PREDICTIONS[stage]
-    fields(header, dict(scope='attended, unqualified', context=16384, chunk=64, policy=2,
+    compare_prediction(header, row, PREDICTIONS[stage], 'attended, unqualified', 256, 0)
+
+
+def compare_prediction(header, row, expected, scope, min_slots, hits):
+    length, count, size, reads, ids, logits = expected
+    fields(header, dict(scope=scope, context=16384, chunk=64, policy=2,
                         depth=4, direct=False, aio_overlap=False, excluded=False),
            'slots', 'load_ms softirq_pct', 'softirq_cpu')
     cpu = header['softirq_cpu']
-    require(256 <= header['slots'] <= 4096 and header['load_ms'] > 0 and
+    require(min_slots <= header['slots'] <= 4096 and header['load_ms'] > 0 and
             type(cpu) is int and -1 <= cpu < 8 and header['softirq_pct'] <= 100 and
             (cpu != -1 or header['softirq_pct'] == 0), 'invalid Jaguar startup metrics')
-    fields(row, dict(positions=length, input_reads=reads, unique_total=count, hits_total=0,
-                     expert_bytes_total=count * 850688, engram_bytes_total=size, console_qualified=False),
+    fields(row, dict(positions=length, input_reads=reads, unique_total=count, hits_total=hits,
+                     expert_bytes_total=(count-hits)*850688, engram_bytes_total=size, console_qualified=False),
            'peak_kib major_faults minor_faults voluntary involuntary',
            'step_ms blocked_ms_total delta_ms_total attention_ms_total mlp_ms_total head_ms_total',
            'top5 logits')

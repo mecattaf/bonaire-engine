@@ -16,6 +16,30 @@ def lines(name):
 
 
 class PreservedEffort(unittest.TestCase):
+    def test_exact_reuse(self):
+        from references.loyal_memory import effort_reuse as reuse
+        path=ROOT/'stock.jsonl'
+        _,base=ec.read(path)
+        for effort in ('low','off'):
+            cold=[r for r in base if r['effort']==effort]
+            for mode in ('zero','aligned','full','one','six'):
+                data=json.loads((ROOT/f'reuse-{effort}-{mode}.json').read_bytes())
+                width = {'one':1,'six':6}.get(mode)
+                self.assertEqual(data['cold_sha256'],hc.e.sha(path))
+                self.assertFalse(data['console_qualified'])
+                self.assertEqual(data.get('layer_chunks'),width)
+                self.assertEqual(data['binary'],reuse.LAYER_BRANCH if width else reuse.w.BINARY)
+                self.assertEqual(data['slots'],2598 if width else 2618)
+                self.assertEqual(data['prefix'],{'zero':0,'aligned':320}.get(mode,374))
+                self.assertEqual(data['reused_positions'],11*data['prefix'])
+                total=data['prefix_expert_bytes']
+                for a,b in zip(cold,data['queries'],strict=True):
+                    for k in ('prompt_sha256','scores_sha256','grade','output','case'):
+                        self.assertEqual(a[k],b[k])
+                    self.assertNotIn('ids',b)
+                    total+=b['prompt_bytes']+b['decode_bytes']
+                self.assertEqual(data['expert_bytes'],total)
+
     def test_compare_receipts(self):
         for name,a,b in [('donor','stock','real'),('two','t1','t2'),('three','t1','t3'),
                          ('held-donor','held-stock','held-real'),('first-only','held-stock','held-first'),

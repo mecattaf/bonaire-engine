@@ -34,7 +34,16 @@ int main(int argc,char **argv) {
         }
         g.budget();
         // Keep the entire ordinary allowance. Add 68 MiB for snapshot, prompts and metadata.
+#ifdef PUPS_LAYER_LAB
+        // Fixed reserve for both measurements. Charge the six-chunk pool
+        // even in the control, in addition to the rewind checkpoint.
+        require(n>0 && n<=6*B,"layer prefix length");
+        int width=getenv("PUPS_BATCH_LAYER")?6:1;
+        const uint64_t reserve=(432+3008+68)*MiB+layer_prefill::extra(6);
+        require(g.available>=reserve+512*LOYAL_SLOT_BYTES,"layer branch memory");
+#else
         constexpr uint64_t reserve=(432+3008+68)*MiB;
+#endif
         require(g.available>=reserve+256*LOYAL_SLOT_BYTES,"branch free memory");
         int slots=std::min<uint64_t>(4096,(g.available-reserve)/LOYAL_SLOT_BYTES);
         // Preserve the prompt admission policy throughout short repeated
@@ -47,13 +56,24 @@ int main(int argc,char **argv) {
         auto start=bnr_monotonic_ns();
         Model m(g,argv[1],argv[2],slots,2,4,LOYAL_IO_RANDOM,LOYAL_IO_POSIX);
         auto loaded=bnr_monotonic_ns();
+#ifdef PUPS_LAYER_LAB
+        // Both arms pay for one unused prefix readout. It does not feed back.
+        layer_prefill::run(m,{jobs[0].begin(),jobs[0].begin()+n},width);
+        require(m.position==n && !m.experts.cache.hold_layer,"layer prefix boundary");
+#else
         for (int i=0;i<n;i+=B) {
             auto p=jobs[0].begin();
             m.append({p+i,p+std::min(n,i+B)},false);
         }
+#endif
         BranchPoint point(m);
         g.budget();
+#ifdef PUPS_LAYER_LAB
+        printf("{\"layer_chunks\":%d,",width);
+        printf("\"console_qualified\":false,\"slots\":%d,\"state_bytes\":%zu,\"load_ms\":%.3f,"
+#else
         printf("{\"console_qualified\":false,\"slots\":%d,\"state_bytes\":%zu,\"load_ms\":%.3f,"
+#endif
                "\"prefix_ms\":%.3f,\"prefix_expert_bytes\":%llu}\n",slots,point.bytes,
                (loaded-start)/1.e6,(bnr_monotonic_ns()-loaded)/1.e6,
                (unsigned long long)m.experts.storage.bytes());

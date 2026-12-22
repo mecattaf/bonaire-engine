@@ -12,12 +12,17 @@ from references.loyal_memory.directory import baseline
 from references.loyal_facts import render
 
 
-def trial(files,n,cap,expected,score=False,profile=None):
+def trial(files,n,cap,expected,score=False,profile=None,layer_width=None):
     env={k:v for k,v in os.environ.items() if not k.startswith("PUPS_")}
     env["PUPS_RANKS"]="1"
     if score:
         env["PUPS_BRANCH_SCORE"]="1"
-    binary="./test-branches"
+    if layer_width is not None:
+        if layer_width not in (1,6) or profile is not None or not score:
+            raise ValueError("isolated layer comparison")
+        if layer_width==6:
+            env["PUPS_BATCH_LAYER"]="1"
+    binary="./test-layer-branches" if layer_width is not None else "./test-branches"
     if profile is not None:
         if profile not in (0,1) or score:
             raise ValueError("one cache policy")
@@ -28,7 +33,8 @@ def trial(files,n,cap,expected,score=False,profile=None):
     if result.returncode:
         raise RuntimeError(result.returncode,result.stderr[-140:])
     header,*body=map(json.loads,result.stdout.splitlines())
-    if header["console_qualified"] or len(body)%2 or len(expected)!=len(files):
+    if (header["console_qualified"] or len(body)%2 or len(expected)!=len(files)
+            or header.get("layer_chunks")!=layer_width):
         raise ValueError("unexpected lab output")
     cursor=n*40*256
     previous=header["prefix_expert_bytes"]

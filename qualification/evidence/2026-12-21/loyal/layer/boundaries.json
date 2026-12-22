@@ -1,0 +1,102 @@
+{
+  "scope": "Strix synthetic available bytes. No physical memory limit.",
+  "console_qualified": false,
+  "private_link": "98d21e2e7ba3957b01668ca7bbf1776acbee755335258dd6a1eecb8272f06c37",
+  "layer_object": "93bbed4bda5a8f7f6fbde16817a03f0997cbcbf202f155c284cbadc5479d2ff6",
+  "comparisons": [
+    {
+      "key": "one",
+      "n": 1,
+      "available": 4048945151,
+      "delta": -1,
+      "exit": 3
+    },
+    {
+      "key": "one",
+      "n": 1,
+      "available": 4048945152,
+      "delta": 0,
+      "exit": 0,
+      "slots": 512,
+      "printed_top5_match": true,
+      "peak_kib": 3018540,
+      "margin_after_reserve": 504975360
+    },
+    {
+      "key": "one",
+      "n": 1,
+      "available": 4049795839,
+      "delta": 850687,
+      "exit": 0,
+      "slots": 512,
+      "printed_top5_match": true,
+      "peak_kib": 3019820,
+      "margin_after_reserve": 504515327
+    },
+    {
+      "key": "one",
+      "n": 1,
+      "available": 4049795840,
+      "delta": 850688,
+      "exit": 0,
+      "slots": 513,
+      "printed_top5_match": true,
+      "peak_kib": 3019820,
+      "margin_after_reserve": 504515328
+    },
+    {
+      "key": "one",
+      "n": 1,
+      "available": 7533363200,
+      "delta": 3484418048,
+      "exit": 0,
+      "slots": 4096,
+      "printed_top5_match": true,
+      "peak_kib": 3072556,
+      "margin_after_reserve": 3934081024
+    },
+    {
+      "key": "coding",
+      "n": 54,
+      "available": 4048945151,
+      "delta": -1,
+      "exit": 3
+    },
+    {
+      "key": "coding",
+      "n": 54,
+      "available": 4048945152,
+      "delta": 0,
+      "exit": 0,
+      "slots": 512,
+      "printed_top5_match": true,
+      "peak_kib": 3025024,
+      "margin_after_reserve": 498335744
+    },
+    {
+      "key": "443",
+      "n": 443,
+      "available": 4061528063,
+      "delta": -1,
+      "exit": 3
+    },
+    {
+      "key": "443",
+      "n": 443,
+      "available": 4061528064,
+      "delta": 0,
+      "exit": 0,
+      "slots": 512,
+      "printed_top5_match": true,
+      "peak_kib": 3179660,
+      "margin_after_reserve": 352571392
+    },
+    {
+      "key": "16320",
+      "n": 16320,
+      "available": 4581621759,
+      "delta": -1,
+      "exit": 3
+    }
+  ]
+}

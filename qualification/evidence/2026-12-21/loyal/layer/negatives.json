@@ -1,0 +1,38 @@
+{
+  "no_width": {
+    "exit": 3,
+    "diagnostic": "stopped: isolated layer probe"
+  },
+  "too_wide": {
+    "exit": 3,
+    "diagnostic": "stopped: invalid run limit"
+  },
+  "too_small": {
+    "exit": 3,
+    "diagnostic": "stopped: invalid run limit"
+  },
+  "hot": {
+    "exit": 40,
+    "diagnostic": "refused: need a fresh level-0 lease, cold sensors, 80 C target and free memory"
+  },
+  "no_space": {
+    "exit": 3,
+    "diagnostic": "stopped: invalid run limit"
+  },
+  "policy": {
+    "exit": 3,
+    "diagnostic": "stopped: isolated layer probe"
+  },
+  "checkpoint": {
+    "exit": 3,
+    "diagnostic": "stopped: isolated layer probe"
+  },
+  "short": {
+    "exit": 3,
+    "diagnostic": "stopped: layer slot budget"
+  },
+  "withdrawn": {
+    "exit": 40,
+    "diagnostic": "stopped: admission withdrawn"
+  }
+}

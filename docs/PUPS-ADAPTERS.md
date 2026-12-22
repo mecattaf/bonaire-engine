@@ -1,5 +1,9 @@
 # A first fine-tuning experiment for Pack of Pups
 
+**Outcome.** The [completed held-out experiment](PUPS-DECISIONS.md) dropped from
+11/16 to 10/16 exact responses and introduced an unwanted call. Do not deploy
+that adjustment. The original design and rationale follow.
+
 **Train a separate low-rank adjustment to the final mixer on Strix.** Freeze all 40 blocks and collect their outputs once on verified examples. A rank-8 adjustment to both mixer projections has 135,168 trainable parameters and occupies 528 KiB in FP32. It can change which of the four existing streams contributes to each output coordinate. Whether it helps the model write a correct patch or follow a tool contract is an open experiment.
 
 The [native Strix probe](PUPS-MIXER.md) now reproduces all 248,320 logits bit-for-bit from one terminal feature vector with zero residuals. Synthetic rank-eight factors at either projection change the logits. This checks the arithmetic and extraction point on one example. The [separate lab loader](PUPS-MIXER-LAB.md) checks fixed-size factors. No deployment or speedup is claimed. A [separate Strix experiment](PUPS-DSH-ADAPTER.md) runs one published rank-32 adapter on the attention projections. The [PS4 runtime gates](PUPS-NATIVE.md) still apply.

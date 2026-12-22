@@ -2,7 +2,7 @@
 
 **Keep the unmodified v2 checkpoint.** For short tool requests, start with thinking off and compare low effort when the task needs a correction. For now the installed preview supports a storage test and individual CPU predictions. The following comparisons ran offline on Strix. None of the adapted or looping workers is in the preview.
 
-A model that solves more tasks at 512 generated tokens can lose at 64. That happened here. A second reason to measure completed work is that the right first token often led to a wrong tool or argument.
+Repeating the middle layers twice at xhigh improved the 512-token result from six to eight correct. At 64 it lost the one case the ordinary model solved. The right first token could still lead to a wrong tool or argument.
 
 ## A decision under a short output limit
 
@@ -24,6 +24,51 @@ Twelve [inert requests](../references/loyal_memory/effort.py) ask for a read, a 
 * Low effort fixed the revised glob that stock missed with thinking off. It spent an additional 192 tokens and 3.80 GB of logical expert reads across the panel. The improvement is a single case. Use ordinary code for known transformations and evidence checks.
 * The [published adapter](PUPS-DSH-ADAPTER.md) won three xhigh cases and lost none at 512. Its total generated count fell 44.1% and expert traffic fell 21.1%. Across the six cases both solved, output fell from 711 to 536. The adapter lost the glob correction at low effort. Its high-effort range gain was offset by a path correction loss.
 * [The public comparison](PUPS-HARNESS-EVIDENCE.md) concerns Qwen4 and a substantially different context, harness release, decoding procedure and sample of tasks. These twelve cases do not establish benchmark gains or a general optimal effort. No repeated identical greedy completions are counted as independent evidence.
+
+## Reuse the common instructions once
+
+The same twelve prompts at each effort begin with 374 identical token IDs.
+The [serial replay](../references/loyal_memory/effort_reuse.py) uses a single
+private checkpoint in one process with continuous expert scoring. It
+really stops at 64 generated tokens. All 302 off and 494 low predictions
+matched the cold full-vocabulary hashes in each configuration.
+
+| Expert GB for twelve requests | Off | Low | Slots |
+|---|---:|---:|---:|
+| Fresh process each time | 147.02 | 150.83 | 2,618 |
+| One process, no shared state | 135.32 | 140.08 | 2,618 |
+| Rewind to 320, a complete chunk boundary | 48.77 | 56.07 | 2,618 |
+| [Rewind to 374](../qualification/evidence/2026-12-21/loyal/effort/reuse-low-full.json) | 33.06 | 41.09 | 2,618 |
+| Rewind to 374, active-layer reserve, one chunk at a time | 36.38 | 45.45 | 2,598 |
+| [Same reserve, process six prefix chunks per layer](../qualification/evidence/2026-12-21/loyal/effort/reuse-low-six.json) | 31.35 | 40.57 | 2,598 |
+
+At low effort, 4,750 prompt positions became 636. Keeping all 374
+shared IDs saved 70.7% relative to one warm process with no shared state.
+The additional scheduling optimization saved 10.7% against its matched
+one-chunk control, and just 1.3% against the regular full-prefix path.
+The latter comparison includes a smaller cache. Adding the two percentages
+would count the same avoided work twice. Both experimental arms charge
+an additional 16 MiB and compute an unused prefix readout. Of the 2,598 allocated
+slots, 256 are held for the active layer. Completed layers share 2,342 during
+continuous scoring, including the suffix. This differs from a single prompt
+whose feedback switches to global LRU.
+
+The breakdown matters. Stock passed all five reads and four abstentions at
+both settings. It solved **zero of three searches off and one at low**.
+These observations support a narrow read pilot. Treat search arguments
+as untrusted and verify the requested scope independently. With a warm
+374-ID prefix, off used 3.67 expert GB per correct response against 4.11
+at low. The order reverses in fresh processes. These figures count expert
+records only and use one fixed order. The [driver](../references/loyal_memory/effort_reuse.py)
+selects the branch binary by digest. The layer binary was staged as
+`test-branches` in a separate directory for the original runs. The current
+driver uses the build's native `test-layer-branches` name for the same bytes.
+
+Reusing 374 positions changes how the next chunk is grouped. The exact
+match here is specific to these requests, this build and this arithmetic.
+For other prompts test against the cold reference first. Keep separate
+state per model revision, adapter, token prefix, numerical setup and trust
+boundary. [State contents and validation](PUPS-BRANCHES.md) explain why KV alone is insufficient.
 
 ## Repeating layers 12 through 27
 
@@ -59,7 +104,7 @@ The [separate stress control](../qualification/evidence/2026-12-21/loyal/effort/
 
 ## Does the model actually read the answer?
 
-The [six synthetic workflows](../references/loyal_memory/harness_chain.py) include three unique matches, an absence, an ambiguity and a write request. Exact tool requests are checked against in-memory fixtures. For a unique match, the answer is hidden on the line after the matching marker. Only a read covering it returns the value. The final answer must cite that line. Two projects share every prompt and response through the read call, then return different codes. Both arms changed the final answer correctly. These twins test stale state, and their shared construction limits independence.
+The [six synthetic workflows](../references/loyal_memory/harness_chain.py) include three unique matches, an absence, an ambiguity and a write request. Exact tool requests are checked against in-memory fixtures. For a unique match, the answer is hidden on the line after the matching marker. Only a read covering it returns the value. The final answer must cite that line. Two projects share every prompt and response through the read call, then return different codes. Both arms changed the final answer correctly. They used fresh processes. They are useful future tests for stale state, and their shared construction limits independence.
 
 | Result | Verified tasks | Model calls | Prefill | Generated | Logical expert GB |
 |---|---:|---:|---:|---:|---:|
@@ -67,6 +112,8 @@ The [six synthetic workflows](../references/loyal_memory/harness_chain.py) inclu
 | [DSH](../qualification/evidence/2026-12-21/loyal/effort/chain-real.jsonl) | 5/6 | 14 | 6,309 | 393 | 193.94 |
 
 Both used thinking off. The DSH arm failed the final answer on a moved marker after the correct lookup. Its three-token saving did not justify the lost answer. The largest rendered prompt was 552 IDs. All fourteen stock socket-pair exchanges together accounted for 27,436 bytes including frame headers. Each model call was a fresh process. Real deployment would also include host protocol, operating system and storage traffic. These small fixtures have no unrestricted filesystem access or live provider.
+
+The [loader](../engines/loyal/pups/weights.h) also verifies at least 2,389,986,856 bytes per fresh process for shared weights, small tensors, the output head and the input-row hash table. Those files alone add 33.46 logical GB to fourteen model calls before experts, input and Engram. Some data can already be in the filesystem cache. The operator should include cold startup even for one prediction.
 
 For a fixed rule such as “read the line following this marker,” once an authorized exact search has returned the location, deterministic code can check the count, bounds and line citation. The stronger alternative for structured requests is to do the entire operation directly. For prose instructions, compare one bounded intent decision plus a deterministic check before paying for three predictions.
 
@@ -81,7 +128,7 @@ One [fixed tool-history fixture](../qualification/evidence/2026-12-21/loyal/effo
 | 4,096 | 16,416 | 77.15 | 58.93 | 4,990,804 |
 | 16,320 | 65,312 | 251.54 | 139.10 | 4,991,200 |
 
-The preview allocates its history in advance. Flat peak process memory therefore coexists with a 17.24-fold increase in logical expert reads. The largest input leaves 64 positions reserved at a 16,384-token limit. The result establishes one successful synthetic retrieval at that length. It establishes neither long-context accuracy across tasks nor physical RAM admission, storage throughput or useful console latency. A one-gigabit link would need about 33.5 minutes for the expert bytes **if every logical byte crossed the wire once**. Cache hits, readahead and retransmissions change that comparison.
+The preview allocates its history in advance. Flat peak process memory therefore coexists with a 17.24-fold increase in logical expert reads. The largest input leaves 64 positions reserved at a 16,384-token limit. The result establishes one successful synthetic retrieval at that length. It establishes neither long-context accuracy across tasks nor physical RAM admission, storage throughput or useful console latency. Compare those logical bytes to the actual NFS payload. Cache hits, readahead and retransmissions can change that comparison.
 
 ## Reproduction and limits
 

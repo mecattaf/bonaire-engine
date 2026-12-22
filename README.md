@@ -10,8 +10,12 @@ Orbis. The [extension catalogue](docs/EXTENSIONS.md) follows Gufo's pinned
 source, component and contribution contracts while retaining Bonaire's own
 constrained runtime. Gufo and FastFlowLM are references, not required hosts.
 
-[Pack of Pups on one original PS4](docs/PUPS-NATIVE.md) now has a guarded
+The [Pack of Pups field index](docs/PUPS-STUDIES.md) links the studies,
+decisions and operator material. [Pack of Pups on one original PS4](docs/PUPS-NATIVE.md) now has a guarded
 CPU trial, a native GPU schedule and a 16K recall result on Strix.
+The [separate layer-major CPU experiment](docs/PUPS-LAYER-PREFILL.md)
+cut long-prompt expert traffic from 329.31 GB to 10.57 GB at equal
+slot counts. These are application reads measured on Strix.
 [The fork audit](docs/PUPS-FORK-AUDIT.md) covers 61 Garlic descendants,
 DarkGarlic and Vampyre. PS4 execution is unverified. The
 [dense Loyal 6GB 27B](docs/LOYAL.md#original-loyal-6gb-on-one-machine)

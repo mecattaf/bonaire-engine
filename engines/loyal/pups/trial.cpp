@@ -235,11 +235,23 @@ static int bounded(const char *arg,int lo,int hi) {
     return n;
 }
 
+#if defined(PUPS_LAYER_LAB) || defined(PUPS_LAYER_CANDIDATE)
+#include "layer_prefill.h"
+#endif
+
 int main(int argc,char **argv) {
+#ifdef PUPS_LAYER_CANDIDATE
+    if (argc!=6) {
+        fprintf(stderr,"usage: pups-layer-trial SOURCE CACHE EXISTING_LEASE PROMPT.u32 STEPS\n");
+        return 2;
+    }
+    if (argv[3][0]!='/') return 40;
+#else
     if (argc<6 || argc>8) {
         fprintf(stderr,"usage: pups-trial SOURCE CACHE EXISTING_LEASE PROMPT.u32 STEPS [avoid-softirq] [aio-overlap]\n");
         return 2;
     }
+#endif
     Gate g(argv[3]);
     try {
         if (!g.start()) {
@@ -264,7 +276,31 @@ int main(int argc,char **argv) {
         for (int id:tokens) require(id>=0 && id<V,"invalid token");
         // Reserve OS headroom, fixed assets, auxiliary tables, full sequence
         // state, both read buffers and maximum prompt workspace before slots.
+#if defined(PUPS_LAYER_LAB) || defined(PUPS_LAYER_CANDIDATE)
+#ifdef PUPS_LAYER_LAB
+        require(argc==6 && !strcmp(argv[3],"mock") && getenv("PUPS_LAYER_CHUNKS") &&
+                !getenv("PUPS_PREFIX") && !getenv("PUPS_SAVE") && !getenv("PUPS_RESTORE") &&
+                !getenv("PUPS_SAVE_TURN") && !getenv("PUPS_CHUNK") && !getenv("PUPS_POLICY") &&
+                !getenv("PUPS_SEED") && !getenv("PUPS_AHEAD"),"isolated layer probe");
+        int width=bounded(getenv("PUPS_LAYER_CHUNKS"),1,LOYAL_INDEX_CONTEXT/B);
+#ifdef PUPS_GROUP_LAB
+        require(getenv("PUPS_GROUP") && !getenv("PUPS_DIRECT") && !getenv("PUPS_DEPTH")
+                && !getenv("PUPS_FUSED"),"isolated group probe");
+        layer_prefill::group_width=bounded(getenv("PUPS_GROUP"),1,8);
+#endif
+#else
+        // Fixed policy. No caller-supplied width, slot override or mock hooks.
+        const int width=(int(tokens.size())+B-1)/B;
+#endif
+        const uint64_t reserve=(432+3008)*MiB+layer_prefill::extra(width)
+#ifdef PUPS_GROUP_LAB
+            +layer_prefill::allowance()
+#endif
+            ;
+        require(g.available>=reserve+512*LOYAL_SLOT_BYTES,"layer free memory");
+#else
         constexpr uint64_t reserve=(432+3008)*MiB;
+#endif
         require(g.available>=reserve+256*LOYAL_SLOT_BYTES,"insufficient available memory");
         int slots=std::min<uint64_t>(4096,(g.available-reserve)/LOYAL_SLOT_BYTES);
         int chunk=B,depth=4;
@@ -282,6 +318,15 @@ int main(int argc,char **argv) {
 #ifdef PUPS_LAB
         if (auto v=getenv("PUPS_CHUNK")) chunk=bounded(v,1,B);
         if (auto v=getenv("PUPS_SLOTS")) slots=bounded(v,256,slots);
+#ifdef PUPS_LAYER_LAB
+        require(slots>=512,"layer slot budget");
+#ifdef PUPS_GROUP_LAB
+        printf("{\"group\":%d,\"group_bytes\":%llu}\n",layer_prefill::group_width,
+               (unsigned long long)layer_prefill::allowance());
+#endif
+        printf("{\"layer_chunks\":%d,\"extra_bytes\":%llu,\"console_qualified\":false}\n",
+               width,(unsigned long long)layer_prefill::extra(width));
+#endif
         if (auto v=getenv("PUPS_DEPTH")) depth=bounded(v,1,4);
         if (auto v=getenv("PUPS_POLICY")) mode_id=bounded(v,0,2);
         if (getenv("PUPS_DIRECT")) mode=LOYAL_IO_DIRECT;
@@ -296,7 +341,11 @@ int main(int argc,char **argv) {
         }
         const char *scope="Strix lab, synthetic telemetry";
 #else
+#ifdef PUPS_LAYER_CANDIDATE
+        const char *scope="attended layer prefill, unqualified";
+#else
         const char *scope="attended, unqualified";
+#endif
 #endif
         uint64_t start=bnr_monotonic_ns();
         CpuSample before;
@@ -352,6 +401,10 @@ int main(int argc,char **argv) {
 #ifdef PUPS_LAB
             stage=getenv("PUPS_AHEAD")!=nullptr;
 #endif
+#if defined(PUPS_LAYER_LAB) || defined(PUPS_LAYER_CANDIDATE)
+            if (!step) scores=layer_prefill::run(m,tokens,width);
+            else
+#endif
             for (int i=from;i<len;i+=chunk) {
                 int end=std::min(i+chunk,len);
                 int tail=stage?std::min(end+chunk,len):end;
@@ -384,6 +437,10 @@ int main(int argc,char **argv) {
             }
 #endif
             int next=m.report(scores,start);
+#ifdef PUPS_GROUP_LAB
+            if (!step) printf("{\"batches\":%llu,\"split_records\":%llu}\n",
+                (unsigned long long)m.experts.batches,(unsigned long long)m.experts.fragments);
+#endif
             bool stop=next==Engram::eos || next==248046;
 #ifdef PUPS_LAB
             if (turn) {

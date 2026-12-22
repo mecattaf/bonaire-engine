@@ -292,7 +292,7 @@ int main(int argc,char **argv) {
         require(!lstat(argv[4],&st) && S_ISREG(st.st_mode) && st.st_size>0 &&
                 !(st.st_size%4) && st.st_size/4+steps-1<=LOYAL_INDEX_CONTEXT,"invalid prompt length");
         File prompt(argv[4],st.st_size);
-#ifdef PUPS_GROUP_CANDIDATE
+#if defined(PUPS_GROUP_CANDIDATE) || defined(PUPS_RECLAIM_LAB) || defined(PUPS_SWEEP_LAB)
         require(st.st_size/4+steps<=LOYAL_INDEX_CONTEXT,"reply budget");
 #endif
         static_assert(sizeof(int)==4);

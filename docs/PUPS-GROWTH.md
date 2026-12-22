@@ -1,12 +1,13 @@
 # Expert cache growth after prefill
 
 On a 16,320-ID prompt, restoring the prefill allowance to the feedback cache
-predicts **649 fewer expert record reads over 50 feedback positions**.
+saved **649 expert record reads over 50 feedback positions** in a private Strix run.
 That saves 552,096,512 logical bytes, 20.28% of feedback and 5.17% of the
-whole request. A single-prediction run gains nothing. These are
-[trace predictions](../qualification/evidence/2026-12-21/loyal/residency/growth.json).
-They establish no elapsed time, physical disk or network traffic, actual
-allocation success or PS4 admission. The operator binaries are unchanged.
+whole request. A single-prediction run gains nothing. The
+[trace predictions](../qualification/evidence/2026-12-21/loyal/residency/growth.json)
+matched the original and expanded cache counts at all three lengths.
+Elapsed PS4 time, disk and network traffic and device admission remain
+unknown. The operator binaries are unchanged.
 
 ## Comparison
 
@@ -43,6 +44,43 @@ I/O. The three lengths use the same style of task, each with a single
 greedy continuation. They cannot establish a typical workload or which
 length merits enabling growth in production.
 
+## Check on the complete graph
+
+The [instrumented trial](../engines/loyal/pups/reclaim_lab.py) used a second byte
+allocation after all prompt-only work left scope. It retains each original
+slot address, tracks the two allocations separately and issues no downloads
+during the transition. A guard checks the lowest sampled available memory
+before allocation and again before publishing the slots. The second check
+still charges the entire new slab because its pages can be lazy. The guard
+can refuse a previous dip even if memory later recovers.
+
+| Input | Original fixed build | Instrumented growth | Peak before growth, KiB | Process peak, KiB |
+|---:|---|---|---:|---:|
+| 443 | [2,669](../qualification/evidence/2026-12-21/loyal/morning/fixed-group-443.json) | [2,524](../qualification/evidence/2026-12-21/loyal/morning/reclaim-443.json) | 4,780,516 | 5,053,748 |
+| 4,096 | [2,621](../qualification/evidence/2026-12-21/loyal/morning/fixed-group-4096.json) | [2,408](../qualification/evidence/2026-12-21/loyal/morning/reclaim-4096.json) | 4,907,224 | 5,053,584 |
+| 16,320 | [3,200](../qualification/evidence/2026-12-21/loyal/morning/fixed-group-16320.json) | [2,551](../qualification/evidence/2026-12-21/loyal/morning/reclaim-16320.json) | 4,923,132 | 5,053,900 |
+
+The fixed object used private telemetry links. Its printed top-five rows
+and byte counters matched the expected control. The instrumented trials
+matched the complete 51-score digest and router rankings for each length
+against the locked graph. The 16,320 trace alone covers 654,800 layer
+rankings. Both used the same Engram byte volume. The aggregate
+feedback fill counts agree with the trace replay. Time inside the
+transition occurs before the feedback step timer. Only process wall time
+includes the entire transition and the trials were not paired for speed.
+
+[Negative controls](../qualification/evidence/2026-12-21/loyal/morning/reclaim-0.json)
+include both one-ID overruns of the shared 16,384 input-plus-output limit,
+a slot override, incompatible width, thermal withdrawal and one byte short
+after allocation. Both transition refusals exit 40 after the initial
+prediction, before reporting capacity or consuming another token. The
+overrun and post-allocation tests were added after code review. All three
+lengths were repeated on the stricter binary.
+
+See the [shared file-page calculation](PUPS-PAGE-GROWTH.md) before choosing
+a real memory split. In particular leaving 64 MiB more unassigned is worth
+testing on the long case before attempting full growth.
+
 ## What else could use the released space?
 
 * Leaving 64 MiB more unassigned as a sensitivity check gives 2,623
@@ -76,6 +114,11 @@ and [4,096](../qualification/evidence/2026-12-21/loyal/morning/fixed-group-4096.
 summaries. The optional private trace test regenerates the predictions
 and verifies every one of 300 feedback deltas against earlier layer and
 recycle runs. All five tests passed in the isolated Strix session.
+
+For a full repeat use the [CPU setup](PUPS-CPU-CROSSOVER.md) and its
+private `test-reclaim` binary in a new directory. Invoke
+`python3 -B -m engines.loyal.pups.reclaim_lab N --run` for N equal to
+0 (refusals), 443, 4096 and 16320. These are simulated admissions only.
 
 The only private inputs needed for the prediction are the three
 `layer-N.ranks` streams in `STRIPE`. The optional test also uses

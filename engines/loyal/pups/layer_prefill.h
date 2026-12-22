@@ -33,7 +33,13 @@ static void finish_group(Model &m,int layer,int end,std::vector<Row> &states,
 #endif
 static uint64_t extra(int groups) {
     // Includes even the first chunk, its descriptor and an extra margin.
-    return uint64_t(groups)*B*H*sizeof(float)+4*MiB;
+    return uint64_t(groups)*B*H*sizeof(float)+4*MiB
+#ifdef PUPS_SWEEP_LAB
+        // At most 512 packet + 192 sorting + 4 token bytes per ID.
+        // Leave room for bookkeeping and round up to a whole MiB.
+        + ((uint64_t(groups)*B*708+MiB-1)/MiB+1)*MiB
+#endif
+        ;
 }
 
 static Row run(Model &m,const std::vector<int> &ids,int width) {
@@ -53,6 +59,10 @@ static Row run(Model &m,const std::vector<int> &ids,int width) {
         for (int l=0;l<40;l++) {
             g.budget();
             string p="layers."+std::to_string(l)+".";
+#ifdef PUPS_SWEEP_LAB
+            Bytes packets;
+            if (l==1) packets=m.ple.gather(ids.data()+first,stop-first);
+#endif
 #if defined(PUPS_GROUP_LAB) || defined(PUPS_GROUP_CANDIDATE)
             RoutedGroup group;
             std::vector<Mix> mixes;
@@ -64,7 +74,13 @@ static Row run(Model &m,const std::vector<int> &ids,int width) {
                 m.position=pos;
                 Row &x=states[j];
                 if (l==1) {
+#ifdef PUPS_SWEEP_LAB
+                    const size_t offset=size_t(pos-first)*LOYAL_PACKET_BYTES;
+                    require(offset+n*LOYAL_PACKET_BYTES<=packets.size(),"sweep packet range");
+                    auto rows=Engram::unpack(packets.data()+offset,n);
+#else
                     auto rows=m.ple.fetch({ids.begin()+pos,ids.begin()+pos+n});
+#endif
                     g.check();
                     m.ple.add(m.w,x,rows,n);
                 }

@@ -141,9 +141,15 @@ public:
         g.budget();
         const uint64_t bytes=uint64_t(target-limit)*LOYAL_SLOT_BYTES;
         require(g.available>=432*MiB+bytes,"growth budget");
-        prompt_limit=limit;
-        if (bytes) supplemental.reset(new uint8_t[bytes]);
+        std::unique_ptr<uint8_t[]> next(bytes ? new uint8_t[bytes] : nullptr);
         g.budget();
+        // The separate slab is lazy. Reserve its untouched pages again
+        // against the lowest observed budget before exposing any slot.
+        if (getenv("PUPS_RECLAIM_PRESSURE")) g.available=432*MiB+bytes-1;
+        if (g.available<432*MiB+bytes) g.stop=true;
+        g.check();
+        supplemental=std::move(next);
+        prompt_limit=limit;
         limit=target;
         printf("{\"prefill_slots\":%d,\"feedback_slots\":%d,\"new_bytes\":%llu}\n",
                prompt_limit,limit,(unsigned long long)bytes);

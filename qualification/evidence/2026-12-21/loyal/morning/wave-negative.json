@@ -1,0 +1,38 @@
+{
+  "scope": "Strix lab. Synthetic refusals.",
+  "console_qualified": false,
+  "tests": [
+    {
+      "case": "over_64",
+      "binary": "test-wave",
+      "exit": 3,
+      "no_prediction": true
+    },
+    {
+      "case": "memory",
+      "binary": "test-wave",
+      "exit": 3,
+      "no_prediction": true
+    },
+    {
+      "case": "short_group",
+      "binary": "test-nested",
+      "exit": 3,
+      "no_prediction": true
+    },
+    {
+      "case": "different_projects",
+      "binary": "test-nested",
+      "exit": 3,
+      "no_prediction": true
+    },
+    {
+      "case": "withdraw",
+      "binary": "test-wave",
+      "exit": 40,
+      "no_prediction": true
+    }
+  ],
+  "wave": "faf0f29e2045a53d3a6911d62ec6962243f753bc4c4ddc18a1994dd5ea3cd316",
+  "nested": "1fe064420ad05c42358daba7f875e1d128033a4c9f11cf015720effe5bf0c830"
+}

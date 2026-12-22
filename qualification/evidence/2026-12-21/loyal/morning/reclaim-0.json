@@ -14,9 +14,24 @@
       "case": "withdraw at transition",
       "exit": 40,
       "predictions": 1
+    },
+    {
+      "case": "one byte short after growth allocation",
+      "exit": 40,
+      "predictions": 1
+    },
+    {
+      "case": "16321+64",
+      "exit": 3,
+      "predictions": 0
+    },
+    {
+      "case": "16384+1",
+      "exit": 3,
+      "predictions": 0
     }
   ],
   "scope": "Strix lab, synthetic availability, distinct feedback slab",
-  "binary": "b90f458ee6363bd03986194d17d5f7a4a28ab45e0c2670d8c7d6f8407d865c30",
+  "binary": "0385504f197fbfb2b9ff34decf0575ae3743a3178cdb03600fe291fc9dbb8f23",
   "console_qualified": false
 }

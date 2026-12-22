@@ -28,11 +28,22 @@ def unpack(stream,sizes):
 
 
 def check_doc(doc,ref):
+    check_equivalence(doc,ref)
+    replay=json.loads((v.ARCHIVE/'seek_lab/replay.json').read_bytes())
+    key=f"{ref['panel']}-{ref['mode']}"
+    expected,=(p['four_suffixes'] for p in replay['panels'] if p['name']==key)
+    cohorts=expected['cohorts']
+    check(doc['misses_sha256']==expected['u32_misses_sha256'] and
+          counts(doc)==[expected['prefix'],[g['suffix'] for g in cohorts],
+                        [f for g in cohorts for f in g['feedback']]])
+
+
+def check_equivalence(doc,ref):
     check(doc['binary']==PIN and doc['prefix']==ref['prefix'] and doc['mode']==ref['mode'] and
           doc['prefix_ranks_sha256']==ref['prefix_ranks_sha256'] and
           doc['prefix_expert_bytes']==ref['prefix_expert_bytes'] and
           doc['prefix_expert_bytes']%SLOT==0 and not doc['console_qualified'] and
-          doc['slots']==ref['slots'] and doc['cap']==ref['cap']==64)
+          doc['slots']==ref['slots'] and 1<=doc['cap']==ref['cap']<=64)
     group=max(4,min(8,(doc['prefix']+63)//64))
     check(doc['extra']==ref['extra']+(12*group+8+228)*MIB and
           doc['extra']+3440*MIB+doc['slots']*SLOT<=AVAILABLE)
@@ -47,13 +58,6 @@ def check_doc(doc,ref):
                                            'output','scores_sha256','ranks_sha256','blocks',
                                            'matches','offered','executed','rejected_blocks','rewound')))
         check(r['peak_kib']*1024+432*MIB<=AVAILABLE and r['decode']['expert_bytes']%SLOT==0)
-    replay=json.loads((v.ARCHIVE/'seek_lab/replay.json').read_bytes())
-    key=f"{ref['panel']}-{ref['mode']}"
-    expected,=(p['four_suffixes'] for p in replay['panels'] if p['name']==key)
-    cohorts=expected['cohorts']
-    check(doc['misses_sha256']==expected['u32_misses_sha256'] and
-          counts(doc)==[expected['prefix'],[g['suffix'] for g in cohorts],
-                        [f for g in cohorts for f in g['feedback']]])
 
 
 def inspect(path,ref):
@@ -75,7 +79,7 @@ def inspect(path,ref):
             for prior,prompt in zip(refs,prompts,strict=True):
                 row=next(records)
                 check(row['job']==len(jobs) and len(prompt)==(row['prompt']-n)*v.STEP)
-                feedback,stats=v.checked_blocks(stream,row.pop('blocks'),row['output'],header['mode'])
+                feedback,stats=v.checked_blocks(stream,row.pop('blocks'),row['output'],header['mode'],ref['cap'])
                 check(row.pop('proposed_matches')==stats['matches'] and
                       row.pop('rejections')==stats['rejected_blocks'])
                 jobs.append(dict(**row,**stats,case=prior['case'],prompt_sha256=prior['prompt_sha256'],
@@ -84,7 +88,7 @@ def inspect(path,ref):
     doc=dict(**header,binary=PIN,panel=ref['panel'],trial_sha256=sha(path),groups=groups,jobs=jobs,
              prefix_ranks_sha256=hashlib.sha256(prefix).hexdigest(),misses_sha256=last['misses_sha256'],
              raw_ranks_sha256=sha(path.with_suffix('.ranks')))
-    check_doc(doc,ref)
+    check_equivalence(doc,ref)
     return doc
 
 
@@ -108,6 +112,7 @@ def run(name,mode,execute):
                 subprocess.run(['./test-wave','../source','..','mock',str(n),'64','2048',str(mode),*files],
                                env={'PUPS_RANKS':'1'},stdout=out,stderr=ranks,check=True)
     doc=inspect(path,ref)
+    check_doc(doc,ref)
     with path.with_suffix('.json').open('x') as out:
         print(json.dumps(doc,indent=2,allow_nan=False),file=out)
     print(name,mode,counts(doc),doc['misses_sha256'])

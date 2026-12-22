@@ -91,11 +91,19 @@ static void scatter(const unsigned char *page, const struct job *job, unsigned c
     memcpy(record + 28, page + SCALES + 2 * local, 2);
 }
 
+#ifdef PUPS_SWEEP_LAB
+static int gather(struct loyal_storage *pages, struct loyal_history *history,
+                  const uint32_t *tokens, size_t count, unsigned char *dst, struct job *jobs) {
+    if (!loyal_storage_is_pages(pages) || !history || !tokens || !dst || !count ||
+        count > 16384 || !jobs)
+        return -1;
+#else
 int loyal_records(struct loyal_storage *pages, struct loyal_history *history,
                   const uint32_t *tokens, size_t count, unsigned char *dst) {
     if (!loyal_storage_is_pages(pages) || !history || !tokens || !dst || !count ||
         count > LOYAL_RECORD_TOKENS)
         return -1;
+#endif
     for (size_t t = 0; t < count; ++t)
         if (tokens[t] >= VOCAB)
             return -1;
@@ -103,7 +111,9 @@ int loyal_records(struct loyal_storage *pages, struct loyal_history *history,
     if (loyal_storage_rows(pages, &cache))
         return -1;
     struct loyal_history next = *history;
+#ifndef PUPS_SWEEP_LAB
     struct job jobs[LOYAL_RECORD_TOKENS * HEADS];
+#endif
     unsigned total = 0;
     for (size_t t = 0; t < count; ++t) {
         uint32_t rows[HEADS];
@@ -155,3 +165,27 @@ int loyal_records(struct loyal_storage *pages, struct loyal_history *history,
     *history = next;
     return 0;
 }
+
+#ifdef PUPS_SWEEP_LAB
+/* Private link only. The normal interface keeps the same stack and limit. */
+int loyal_records(struct loyal_storage *pages, struct loyal_history *history,
+                  const uint32_t *tokens, size_t count, unsigned char *dst) {
+    struct job jobs[LOYAL_RECORD_TOKENS * HEADS];
+    if (count > LOYAL_RECORD_TOKENS)
+        return -1;
+    return gather(pages,history,tokens,count,dst,jobs);
+}
+
+int loyal_sweep(struct loyal_storage *pages, struct loyal_history *history,
+                const uint32_t *tokens, size_t count, unsigned char *dst) {
+    if (!count || count > 16384)
+        return -1;
+    _Static_assert(sizeof(struct job) == 12, "packet planning allowance");
+    struct job *jobs = malloc(count * HEADS * sizeof(*jobs));
+    if (!jobs)
+        return -1;
+    int status = gather(pages,history,tokens,count,dst,jobs);
+    free(jobs);
+    return status;
+}
+#endif

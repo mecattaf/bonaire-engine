@@ -6,11 +6,12 @@ import json
 from pathlib import Path
 import platform
 import subprocess
+import tempfile
 import time
 
 from .fixed_group import AVAILABLE, ARCHIVE, MIB, SLOT, check, sha, reserve
 
-PIN='b90f458ee6363bd03986194d17d5f7a4a28ab45e0c2670d8c7d6f8407d865c30'
+PIN='0385504f197fbfb2b9ff34decf0575ae3743a3178cdb03600fe291fc9dbb8f23'
 
 
 def command(n,steps):
@@ -26,16 +27,29 @@ def command(n,steps):
 def fail():
     argv,env=command(443,2)
     del env['PUPS_RANKS']
-    def probe(key,code,msg,**args):
-        p=subprocess.run(argv,env={**env,**args},capture_output=True)
+    def probe(key,code,msg,command=argv,**args):
+        p=subprocess.run(command,env={**env,**args},capture_output=True)
         check(p.returncode==code and msg.encode() in p.stderr)
         check(b'feedback_slots' not in p.stdout)
         outputs=p.stdout.count(b'top5')
         check(outputs==(1 if code==40 else 0))
         return dict(case=key,exit=code,predictions=outputs)
-    return dict(cases=[probe('fixed geometry',3,'growth requires',PUPS_LAYER_CHUNKS='1'),
-                       probe('slot override',3,'growth requires',PUPS_SLOTS='512'),
-                       probe('withdraw at transition',40,'admission withdrawn',PUPS_RECLAIM_TRIP='1')])
+    cases=[probe('fixed geometry',3,'growth requires',PUPS_LAYER_CHUNKS='1'),
+           probe('slot override',3,'growth requires',PUPS_SLOTS='512'),
+           probe('withdraw at transition',40,'admission withdrawn',PUPS_RECLAIM_TRIP='1')]
+    with tempfile.TemporaryDirectory(dir='.') as folder:
+        tiny=Path(folder)/'one.u32'
+        tiny.write_bytes(Path(argv[4]).read_bytes()[:4])
+        cases.append(probe('one byte short after growth allocation',40,'admission withdrawn',
+                           argv[:4]+[tiny,'2'],PUPS_LAYER_CHUNKS='1',PUPS_GROUP='1',
+                           PUPS_RECLAIM_PRESSURE='1'))
+        for steps in (64,1):
+            size=16385-steps
+            path=Path(folder)/'one-too-many.u32'
+            path.write_bytes(bytes(4*size))
+            cases.append(probe(f'{size}+{steps}',3,'reply budget',argv[:4]+[path,str(steps)],
+                               PUPS_LAYER_CHUNKS='256',PUPS_GROUP='8'))
+    return dict(cases=cases)
 
 
 def experiment(n,run):

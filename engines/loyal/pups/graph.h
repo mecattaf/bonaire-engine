@@ -41,14 +41,38 @@ struct Engram {
         require(!loyal_storage_enable_row_cache(pages.ptr.get()),"Engram row cache");
     }
 
+#ifdef PUPS_SWEEP_LAB
+#if !defined(PUPS_LAYER_LAB) || !defined(PUPS_LAB) || !defined(PUPS_TILE_LAB) || \
+    !defined(PUPS_GROUP_LAB) || defined(PUPS_VERIFY_LAB)
+#error known-prompt sweep requires its own CPU test link
+#endif
+    Bytes gather(const int *ids,int count) {
+        require(count>0 && count<=LOYAL_INDEX_CONTEXT,"known prompt sweep");
+        std::vector<uint32_t> input(ids,ids+count);
+        Bytes packets(input.size()*LOYAL_PACKET_BYTES);
+        require(!loyal_sweep(pages.ptr.get(),&history,input.data(),input.size(),packets.data()),
+                "prompt packet sweep");
+        return packets;
+    }
+#endif
     Row fetch(const std::vector<int> &tokens) {
         std::vector<uint32_t> ids(tokens.begin(),tokens.end());
         Bytes packets(ids.size()*LOYAL_PACKET_BYTES);
         require(!loyal_records(pages.ptr.get(),&history,ids.data(),ids.size(),packets.data()),
                 "engram history or page read");
+#ifdef PUPS_SWEEP_LAB
+        return unpack(packets.data(),tokens.size());
+    }
+    static Row unpack(const uint8_t *packets,size_t count) {
+        require(count && count<=B,"sweep packet count");
+        Row out(count*D);
+        for (size_t i=0;i<count*16;i++) {
+            auto p=packets+32*i;
+#else
         Row out(tokens.size()*D);
         for (size_t i=0;i<tokens.size()*16;i++) {
             auto p=packets.data()+32*i;
+#endif
             float scale=std::max(_cvtsh_ss(((const uint16_t*)p)[14]),1e-8f);
             constexpr int div[5]={1,3,9,27,81};
             for (int j=0;j<128;j++) {

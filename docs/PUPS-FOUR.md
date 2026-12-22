@@ -15,7 +15,35 @@ The [file order study](PUPS-SEEK.md) then predicted which requests could share e
 | [Specialist](../qualification/evidence/2026-12-21/loyal/morning/wave-specialist-1.json) | 52,805 | 48,508 | 47,619 | 35,381 | 25.70% |
 | All | 156,213 | 142,842 | 140,107 | 115,233 | 17.75% |
 
-For each group, [the checker](../engines/loyal/pups/wave_lab.py) verifies the prefix, combined suffix and individual decode counters. The C++ submission path hashes the ordered expert IDs, including reads for discarded proposals. All three native sequences match the independently predicted hashes. The program also compares each job's accepted router sequence and full vocabulary hashes to the original serial run. Hashes of speculative ranking files need not match between schedules because row order and discarded work differ.
+For each group, [the checker](../engines/loyal/pups/wave_lab.py) verifies the prefix, combined suffix and individual decode counters. The C++ submission path hashes the ordered expert IDs, including reads for discarded proposals. All three native tag sequences match the independently predicted hashes. The program also compares each job's accepted router sequence and full vocabulary hashes to the original serial run. Hashes of speculative ranking files need not match between schedules because row order and discarded work differ.
+
+The no-proposal counterpart was also run for all three panels.
+[Off](../qualification/evidence/2026-12-21/loyal/morning/wave-off-0.json),
+[low](../qualification/evidence/2026-12-21/loyal/morning/wave-low-0.json) and
+[specialist](../qualification/evidence/2026-12-21/loyal/morning/wave-specialist-0.json)
+requested 34,147, 47,559 and 36,407 records respectively. All three
+reproduced the separate miss-order predictions. With the released slots,
+grouping alone saved 24,729 of 142,842 reads. The tags then removed
+another 2,880 of 118,113. The two optimizations interact.
+
+### Sparse transition and partial groups
+
+A separate [edge case](../qualification/evidence/2026-12-21/loyal/morning/wave-seam.json)
+starts from 2,049 common IDs. Five tails have lengths 1, 2, 63, 64 and 1.
+The fifth repeats the first after the other states, exercising a group
+of four followed by a single active lane. Compare serial, a forced failed
+proposal per job, and grouped execution with the same failures. All
+accepted router ranks and full score digests agree for eight predictions
+per job across the transition into sparse history. The shortened cap also
+applies to discarded guesses. This fixture checks state separation and
+rollback, with no task grade.
+
+[Five refusals](../qualification/evidence/2026-12-21/loyal/morning/wave-negative.json)
+cover an oversized tail, insufficient memory, an incomplete project group,
+incompatible project boundaries and admission withdrawal. All stopped before
+a prediction. Reproduce in the private test directory with
+`python3 -B -m engines.loyal.pups.wave_seam --run` and separately
+`python3 -B -m engines.loyal.pups.wave_seam --negative`.
 
 ## Why this works
 

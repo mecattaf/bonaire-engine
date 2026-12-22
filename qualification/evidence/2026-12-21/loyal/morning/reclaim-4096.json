@@ -1,0 +1,20 @@
+{
+  "prompt": 4096,
+  "trial_sha256": "8795612e7239774fa9d7c20fde1c6a542a64db1489809c595b8ca53fe51ffc5f",
+  "raw_ranks_sha256": "5892c402fd36b7970c9b27ba9f10bf4bf2ff184cc5fac0f0bcb2c3d4ea727216",
+  "scores_sha256": "fb8abe2445affca6177ef8dcc57c5a1a7009afe1a7e65909bb89d8c3f14b06a7",
+  "predictions": 51,
+  "prefill_slots": 2411,
+  "feedback_slots": 2701,
+  "new_bytes": 246699520,
+  "prefill_fills": 9041,
+  "prefill_peak_kib": 4907224,
+  "peak_kib": 5053584,
+  "feedback_fills": 2408,
+  "wall_ns": 483100759615,
+  "expert_bytes": 9739526912,
+  "engram_bytes": 58925056,
+  "scope": "Strix lab, synthetic availability, distinct feedback slab",
+  "binary": "0385504f197fbfb2b9ff34decf0575ae3743a3178cdb03600fe291fc9dbb8f23",
+  "console_qualified": false
+}

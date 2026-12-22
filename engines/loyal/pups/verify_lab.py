@@ -69,15 +69,16 @@ def rank_order(stream,n):
                     for p in [(layer*n+t)*256])
 
 
-def checked_blocks(stream,blocks,output,mode):
+def checked_blocks(stream,blocks,output,mode,cap=64):
     """Discard unconsumed proposals and require exact replay of all consumed positions."""
+    check(1<=output<=cap<=64)
     actual=bytearray()
     rewind=matches=guessed=failed=0
     for width,advance,replay in blocks:
         check(1<=advance<=width<=9 and
               replay==(advance if advance<width else 0))
         check(mode!=0 or width==1)
-        check(len(actual)//STEP+width<=63)
+        check(len(actual)//STEP+width<cap)
         chunk=rank_order(stream,width)[:advance*STEP]
         if replay:
             check(rank_order(stream,replay)==chunk)
@@ -91,9 +92,9 @@ def checked_blocks(stream,blocks,output,mode):
                               rewound=rewind,blocks=len(blocks),executed=len(blocks)+guessed+rewind)
 
 
-def read_run(path,refs,n,mode,slots=2048,grouped=False):
+def read_run(path,refs,n,mode,slots=2048,grouped=False,cap=64):
     head,*jobs=map(json.loads,path.read_bytes().splitlines())
-    check(not head['console_qualified'] and head['prefix']==n and head['cap']==64 and
+    check(not head['console_qualified'] and head['prefix']==n and head['cap']==cap and 1<=cap<=64 and
           head['slots']==slots and head['mode']==mode and len(jobs)==len(refs))
     chunks=((n or refs[0]['prompt'])+63)//64
     workspace=(12*min(8,chunks)+8) if grouped else 0
@@ -106,11 +107,11 @@ def read_run(path,refs,n,mode,slots=2048,grouped=False):
         for i,(r,ref) in enumerate(zip(jobs,refs,strict=True)):
             check(r['job']==i and r['prompt']==ref['prompt'] and
                   r['positions']==r['prompt']+r['output']-1 and
-                  r['output']==ref['output'] and r['stop']==ref['terminated'] and
+                  1<=r['output']==ref['output']<=cap and r['stop']==ref['terminated'] and
                   r['scores_sha256']==ref['scores_sha256'])
             prompt=stream.read((r['prompt']-n)*STEP)
             check(len(prompt)==(r['prompt']-n)*STEP)
-            tail,stats=checked_blocks(stream,r.pop('blocks'),r['output'],mode)
+            tail,stats=checked_blocks(stream,r.pop('blocks'),r['output'],mode,cap)
             check(stats['matches']==r.pop('proposed_matches') and
                   stats['rejected_blocks']==r.pop('rejections'))
             for part in ('prefill','decode'):

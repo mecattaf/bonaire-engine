@@ -7,7 +7,7 @@ from pathlib import Path
 import unittest
 
 from engines.loyal.pups import crossover as c, fixed_group as fg, verify_lab as v, wave_lab as w
-from engines.loyal.pups import release_check
+from engines.loyal.pups import release_check, reclaim_lab, wave_seam
 from engines.loyal.pups.layer_lab import AVAILABLE, MIB, SLOT, sha
 
 
@@ -49,7 +49,7 @@ class Experiments(unittest.TestCase):
             self.assertEqual((r['samples'],r['trials'],len(r['us'])),(16,8,4))
             self.assertTrue(all(len(t)==8 and all(0<u<math.inf for u in t) for t in r['us']))
         for key in ('both','exchange','joint','nested','stage','verify','release','wave','tile',
-                    'tiled','pups-group-trial','test-group-layer','test-group-memory'):
+                    'tiled','pups-group-trial','test-group-layer','test-group-memory','reclaim'):
             doc=read(key+'-audit')
             self.assertTrue(doc['passed'])
             binary,=doc['binaries']
@@ -62,7 +62,7 @@ class Experiments(unittest.TestCase):
         self.assertEqual(fg.reserve(64),3466*MIB)
         self.assertEqual(fg.reserve(65),3480*MIB)
         self.assertEqual(fg.reserve(16320),4058*MIB)
-        for key in ('one','coding','443','4096'):
+        for key in ('one','coding','443','4096','16320'):
             doc=read('fixed-group-'+key)
             self.assertFalse(doc['console_qualified'])
             self.assertTrue(doc['printed_top5_match'])
@@ -82,6 +82,71 @@ class Experiments(unittest.TestCase):
         self.assertTrue(trip['no_prediction'])
         self.assertEqual((trip['exit'],trip['after_verified_batches']),(40,3))
 
+    def test_growth(self):
+        guard=read('reclaim-0')
+        self.assertEqual(guard['binary'],reclaim_lab.PIN)
+        self.assertFalse(guard['console_qualified'])
+        self.assertEqual([(r['exit'],r['predictions']) for r in guard['cases']],
+                         [(3,0),(3,0),(40,1),(40,1),(3,0),(3,0)])
+        self.assertEqual([r['case'] for r in guard['cases'][-2:]],['16321+64','16384+1'])
+        traces=json.loads((v.ARCHIVE/'residency/growth.json').read_bytes())['traces']
+        self.assertEqual([t['prompt'] for t in traces],[443,4096,16320])
+        for t in traces:
+            doc=read('reclaim-'+str(t['prompt']))
+            self.assertEqual(doc['binary'],reclaim_lab.PIN)
+            self.assertFalse(doc['console_qualified'])
+            self.assertEqual(doc['predictions'],t['feedback']+1)
+            self.assertTrue(doc['wall_ns']>0)
+            for k in ('prefill_slots','prefill_fills','scores_sha256','raw_ranks_sha256'):
+                self.assertEqual(doc[k],t[k])
+            self.assertLessEqual(432*MIB+1024*doc['peak_kib'],AVAILABLE)
+            self.assertLessEqual(doc['prefill_peak_kib'],doc['peak_kib'])
+            self.assertEqual(doc['new_bytes'],(doc['feedback_slots']-doc['prefill_slots'])*SLOT)
+            fixed=read('fixed-group-'+str(t['prompt']))
+            for r,key in [(doc,'full'),(fixed,'fixed')]:
+                prediction=t['results'][key]
+                self.assertEqual(r.get('feedback_slots',r.get('slots')),prediction['decode_slots'])
+                self.assertEqual(r.get('feedback_fills',r.get('decode_fills')),prediction['decode_fills'])
+                self.assertEqual(r['expert_bytes'],SLOT*(prediction['decode_fills']+t['prefill_fills']))
+                self.assertEqual(r['engram_bytes'],doc['engram_bytes'])
+
+    def test_long_tile(self):
+        for n,arm in [(4096,'C'),(4096,'T'),(4096,'Z'),(16320,'T')]:
+            doc=read(f'long-{n}-{arm}')
+            path=v.ARCHIVE/f'layer/checked-{n}.json'
+            ref=json.loads(path.read_bytes())
+            group,=(r for r in ref['results'] if r['group']==8)
+            self.assertEqual(doc['source_sha256'],sha(path))
+            self.assertEqual(doc['binary'],c.PINS[arm])
+            self.assertFalse(doc['console_qualified'])
+            self.assertEqual(doc['predictions'],ref['feedback']+1)
+            self.assertEqual(doc['charge_bytes'],fg.reserve(n)+SLOT*doc['slots'])
+            self.assertLessEqual(max(doc['charge_bytes'],432*MIB+doc['peak_kib']*1024),AVAILABLE)
+            for k in ('scores_sha256','raw_ranks_sha256','prompt'):
+                self.assertEqual(doc[k],ref[k])
+            for k in ('batches','slots','split_records','expert_bytes'):
+                self.assertEqual(doc[k],group[k])
+
+    def test_seam(self):
+        failures=read('wave-negative')
+        self.assertEqual((failures['wave'],failures['nested']),(w.PIN,wave_seam.nested_pin()))
+        self.assertEqual([r['exit'] for r in failures['tests']],[3,3,3,3,40])
+        self.assertTrue(all(r['no_prediction'] for r in failures['tests']))
+        doc=read('wave-seam')
+        serial,forced,wave=(doc[k] for k in ('serial','forced','wave'))
+        self.assertFalse(doc['console_qualified'])
+        w.check_equivalence(wave,forced)
+        self.assertEqual([g['count'] for g in wave['groups']],[4,1])
+        self.assertEqual(wave['prefix_ranks_sha256'],serial['prefix_ranks_sha256'])
+        self.assertEqual([r['prompt']-wave['prefix'] for r in wave['jobs']],list(wave_seam.TAILS))
+        for r,q in zip(serial['jobs'],wave['jobs'],strict=True):
+            for k in ('scores_sha256','ranks_sha256','prompt_sha256','positions','stop','output'):
+                self.assertEqual(r[k],q[k])
+            self.assertEqual(q['rejected_blocks'],1)
+            self.assertGreater(q['rewound'],0)
+        wave['jobs'][0]['ranks_sha256']='0'*64
+        self.assertRaises(ValueError,w.check_equivalence,wave,forced)
+
     def test_release(self):
         release=read('release')
         path=v.ARCHIVE/'residency/replay.json'
@@ -99,9 +164,9 @@ class Experiments(unittest.TestCase):
         self.assertEqual(sum(r['improved'] for r in release['summaries']),154)
 
     def test_wave_replay(self):
-        for name in v.SOURCES:
-            doc=read(f'wave-{name}-1')
-            ref=read(name)[1]
+        for name,mode in itertools.product(v.SOURCES,(0,1)):
+            doc=read(f'wave-{name}-{mode}')
+            ref=read(name)[mode]
             w.check_doc(doc,ref)
             doc['jobs'][0]['decode']['expert_bytes']+=SLOT
             self.assertRaises(ValueError,w.check_doc,doc,ref)
@@ -119,6 +184,10 @@ class Experiments(unittest.TestCase):
                            (block+bytes(len(replay)),(4,2,2)),(block,(10,1,1))]:
             self.assertRaises(ValueError,v.checked_blocks,BytesIO(raw),[record],3,1)
         self.assertRaises(ValueError,v.checked_blocks,BytesIO(block),[(4,4,0)],5,0)
+        blocks=[(1,1,0)]*3+[(5,1,1)]+[(1,1,0)]*3
+        data=bytes(12*v.STEP)
+        self.assertRaises(ValueError,v.checked_blocks,BytesIO(data),blocks,8,3,8)
+        self.assertEqual(len(v.checked_blocks(BytesIO(data),blocks,8,3,9)[0]),7*v.STEP)
 
     def test_wave_layout(self):
         sizes=[1,64,3,7]

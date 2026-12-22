@@ -26,6 +26,12 @@ int loyal_ngram_ids(struct loyal_history *history, uint32_t token, uint32_t ids[
 int loyal_records(struct loyal_storage *pages, struct loyal_history *history,
                   const uint32_t *tokens, size_t count, unsigned char *dst);
 
+#ifdef PUPS_SWEEP_LAB
+/* Known IDs only. 1..16384, 192 temporary bytes plus 512 output bytes per ID. */
+int loyal_sweep(struct loyal_storage *pages, struct loyal_history *history,
+                const uint32_t *tokens, size_t count, unsigned char *dst);
+#endif
+
 #ifdef __cplusplus
 }
 #endif

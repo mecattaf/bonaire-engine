@@ -1,5 +1,7 @@
 # First attended Pups session on the original CUH-1003A
 
+**Before any power-on**, verify this unit’s [network isolation](operations/original-2013-arrival.md#a3-establish-the-be550-path-without-exposing-orbis-to-updates). Cover the saved Wi-Fi identity and Ethernet, including IPv6 if present. For Linux keep local NAS access. An unplugged cable, failed DNS or automatic-update setting alone cannot establish isolation. If uncertain, keep the unit off and rehearse on paper.
+
 **The prepared NAS files alone cannot start this session.** The December 21 offline review found no PS4 entry in the generated NAS exports and no installed boot-page unit. The [NAS module](https://github.com/mecattaf/dotfiles/blob/58ac809f5e2ac332eca035284e9f32408e009684/hosts/nas/ps4-netroot.nix) groups those resources and the scoped firewall rules behind `myNas.ps4NetRoot.enable`, which defaults off. No enabled assignment was found. These are configuration observations. No live connectivity test, deployment, console contact or device change occurred.
 
 ## What must be established in order

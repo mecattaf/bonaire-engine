@@ -1,0 +1,327 @@
+{
+  "scope": "Authenticated Strix storage replay. Cold handles, uncontrolled file cache.",
+  "console_qualified": false,
+  "reference_sha256": "d6e17ea6b56745e9c15ef793ee7812718fb95af27a447f80d29153b2e85134f8",
+  "binary": "e5ce962ba29a1de4385da231255b20131a9af1036d1781fca4acaaf1edeccb15",
+  "refusals": {
+    "unchanged_history": true,
+    "zeroed": true,
+    "poisoned": true,
+    "reads": 8
+  },
+  "boundaries": [
+    {
+      "n": 1,
+      "width": 128,
+      "feedback": 1,
+      "packets_sha256": "e623cbfef19ce3cce7d0b657bbbb652f7a0a88f473d6bb260b4ed26f35b13a9e"
+    },
+    {
+      "n": 65,
+      "width": 128,
+      "feedback": 1,
+      "packets_sha256": "eaee22c54c2badcf004b32593ab0a1ec01bae4c9c9f4bba7601d1592f4d40ad0"
+    },
+    {
+      "n": 129,
+      "width": 128,
+      "feedback": 1,
+      "packets_sha256": "34daeaf15a55d2ea158728a2088599c875d49748d9b1a023e393535927021747"
+    },
+    {
+      "n": 16384,
+      "width": 16384,
+      "feedback": 0,
+      "packets_sha256": "df79dc2837d7b52f642f213a6617d04dc4dd407f0588e51346ced07cf8ceddfa"
+    }
+  ],
+  "traces": [
+    {
+      "kind": "log",
+      "prompt": 443,
+      "feedback": 50,
+      "input_sha256": "f0279f4f698347d6363054d8ca5e8bf67061e5e5badc057721fa782d159d706d",
+      "trial_sha256": "1fdd5d8f1159ac44ab8b9a3278be4fafe1c30cd530695853754cad555cbfea5f",
+      "results": [
+        {
+          "width": 64,
+          "prompt_pages": 4731,
+          "feedback_pages": 269,
+          "packets_sha256": "f51cccbadc393b36547a1be029204eee00f6b05cffc14aaba250c4d2abaa590f",
+          "transient_payload": 0,
+          "slot_equivalent": 0
+        },
+        {
+          "width": 443,
+          "prompt_pages": 4719,
+          "feedback_pages": 281,
+          "packets_sha256": "f51cccbadc393b36547a1be029204eee00f6b05cffc14aaba250c4d2abaa590f",
+          "transient_payload": 313644,
+          "slot_equivalent": 1
+        }
+      ]
+    },
+    {
+      "kind": "log",
+      "prompt": 2048,
+      "feedback": 50,
+      "input_sha256": "2f9b0667bd0d8aee227d01166b5be501dfe7437e20291dac3f033a2872b00b2f",
+      "trial_sha256": "965ed16f92227baf2b01a4c9ecbf0a5d5c6205112a875994cb2bfd84b5e89862",
+      "results": [
+        {
+          "width": 64,
+          "prompt_pages": 10313,
+          "feedback_pages": 405,
+          "packets_sha256": "fed6d8d139532c17b63b7461ac9b720b37cc5f6e44309b81a2786a8733e9c2f0",
+          "transient_payload": 0,
+          "slot_equivalent": 0
+        },
+        {
+          "width": 512,
+          "prompt_pages": 10327,
+          "feedback_pages": 418,
+          "packets_sha256": "fed6d8d139532c17b63b7461ac9b720b37cc5f6e44309b81a2786a8733e9c2f0",
+          "transient_payload": 362496,
+          "slot_equivalent": 1
+        },
+        {
+          "width": 2048,
+          "prompt_pages": 9944,
+          "feedback_pages": 377,
+          "packets_sha256": "fed6d8d139532c17b63b7461ac9b720b37cc5f6e44309b81a2786a8733e9c2f0",
+          "transient_payload": 1449984,
+          "slot_equivalent": 2
+        }
+      ]
+    },
+    {
+      "kind": "log",
+      "prompt": 4096,
+      "feedback": 50,
+      "input_sha256": "c52cb0817ea58838fa6a3c50d6cec63e0609e6f3f3b29e2c399925c8c734fc17",
+      "trial_sha256": "9a879ad9403e806ede28046074e6f1f3c560e52968ca8cd641b86d9016843e41",
+      "results": [
+        {
+          "width": 64,
+          "prompt_pages": 13927,
+          "feedback_pages": 459,
+          "packets_sha256": "91c89e0986bc6439b40a6fd7d299647de9e4f7a3b3b10883fa04be5dd00f12c5",
+          "transient_payload": 0,
+          "slot_equivalent": 0
+        },
+        {
+          "width": 512,
+          "prompt_pages": 13642,
+          "feedback_pages": 473,
+          "packets_sha256": "91c89e0986bc6439b40a6fd7d299647de9e4f7a3b3b10883fa04be5dd00f12c5",
+          "transient_payload": 362496,
+          "slot_equivalent": 1
+        },
+        {
+          "width": 2048,
+          "prompt_pages": 13093,
+          "feedback_pages": 448,
+          "packets_sha256": "91c89e0986bc6439b40a6fd7d299647de9e4f7a3b3b10883fa04be5dd00f12c5",
+          "transient_payload": 1449984,
+          "slot_equivalent": 2
+        },
+        {
+          "width": 4096,
+          "prompt_pages": 12099,
+          "feedback_pages": 412,
+          "packets_sha256": "91c89e0986bc6439b40a6fd7d299647de9e4f7a3b3b10883fa04be5dd00f12c5",
+          "transient_payload": 2899968,
+          "slot_equivalent": 4
+        }
+      ]
+    },
+    {
+      "kind": "log",
+      "prompt": 16320,
+      "feedback": 50,
+      "input_sha256": "3770b748465a91c7bd45f95ea193927bf81073a2796f473fbc3ce16a4504a677",
+      "trial_sha256": "3e8558532d1ad5fbc28f6e406011f040057fea11dbeada8a3024efb86e708230",
+      "results": [
+        {
+          "width": 64,
+          "prompt_pages": 33434,
+          "feedback_pages": 525,
+          "packets_sha256": "1165e16c458348bc9776716705e5eea3867e63d863b5e8e15b014feb37c16bb8",
+          "transient_payload": 0,
+          "slot_equivalent": 0
+        },
+        {
+          "width": 512,
+          "prompt_pages": 31167,
+          "feedback_pages": 532,
+          "packets_sha256": "1165e16c458348bc9776716705e5eea3867e63d863b5e8e15b014feb37c16bb8",
+          "transient_payload": 362496,
+          "slot_equivalent": 1
+        },
+        {
+          "width": 2048,
+          "prompt_pages": 26824,
+          "feedback_pages": 532,
+          "packets_sha256": "1165e16c458348bc9776716705e5eea3867e63d863b5e8e15b014feb37c16bb8",
+          "transient_payload": 1449984,
+          "slot_equivalent": 2
+        },
+        {
+          "width": 8192,
+          "prompt_pages": 20309,
+          "feedback_pages": 512,
+          "packets_sha256": "1165e16c458348bc9776716705e5eea3867e63d863b5e8e15b014feb37c16bb8",
+          "transient_payload": 5799936,
+          "slot_equivalent": 7
+        },
+        {
+          "width": 16320,
+          "prompt_pages": 16629,
+          "feedback_pages": 465,
+          "packets_sha256": "1165e16c458348bc9776716705e5eea3867e63d863b5e8e15b014feb37c16bb8",
+          "transient_payload": 11554560,
+          "slot_equivalent": 14
+        }
+      ]
+    },
+    {
+      "kind": "code",
+      "prompt": 3306,
+      "feedback": 3,
+      "input_sha256": "4af684a5b3275ecb8bae1cfa22a0de85886c3ea32aa1f135a600887ab9d9bfae",
+      "trial_sha256": "373b2099219af36a7f9c9007ad5cd1f0a0e4933c2bfdf62e1d08c25d7449d399",
+      "results": [
+        {
+          "width": 64,
+          "prompt_pages": 37796,
+          "feedback_pages": 48,
+          "packets_sha256": "24d1f77b273ae2d072de03d11936d95610a663a179780d49a0427ec514e582ce",
+          "transient_payload": 0,
+          "slot_equivalent": 0
+        },
+        {
+          "width": 512,
+          "prompt_pages": 36818,
+          "feedback_pages": 48,
+          "packets_sha256": "24d1f77b273ae2d072de03d11936d95610a663a179780d49a0427ec514e582ce",
+          "transient_payload": 362496,
+          "slot_equivalent": 1
+        },
+        {
+          "width": 2048,
+          "prompt_pages": 34868,
+          "feedback_pages": 48,
+          "packets_sha256": "24d1f77b273ae2d072de03d11936d95610a663a179780d49a0427ec514e582ce",
+          "transient_payload": 1449984,
+          "slot_equivalent": 2
+        },
+        {
+          "width": 3306,
+          "prompt_pages": 33151,
+          "feedback_pages": 45,
+          "packets_sha256": "24d1f77b273ae2d072de03d11936d95610a663a179780d49a0427ec514e582ce",
+          "transient_payload": 2340648,
+          "slot_equivalent": 3
+        }
+      ]
+    },
+    {
+      "kind": "code",
+      "prompt": 8810,
+      "feedback": 3,
+      "input_sha256": "2853ba7ab06e9069fe865603b5b1db278a33a543b34ac3a92898398cc4cb689a",
+      "trial_sha256": "98a55d5e4985c54bd52c8d56d1567522644ca296615087f6440845513ddab7f0",
+      "results": [
+        {
+          "width": 64,
+          "prompt_pages": 94173,
+          "feedback_pages": 48,
+          "packets_sha256": "d1959a4be0078aec11ef7a8011264635ae57f72419b3060702bd084ef8b6ac4f",
+          "transient_payload": 0,
+          "slot_equivalent": 0
+        },
+        {
+          "width": 512,
+          "prompt_pages": 91681,
+          "feedback_pages": 48,
+          "packets_sha256": "d1959a4be0078aec11ef7a8011264635ae57f72419b3060702bd084ef8b6ac4f",
+          "transient_payload": 362496,
+          "slot_equivalent": 1
+        },
+        {
+          "width": 2048,
+          "prompt_pages": 86571,
+          "feedback_pages": 48,
+          "packets_sha256": "d1959a4be0078aec11ef7a8011264635ae57f72419b3060702bd084ef8b6ac4f",
+          "transient_payload": 1449984,
+          "slot_equivalent": 2
+        },
+        {
+          "width": 8192,
+          "prompt_pages": 76861,
+          "feedback_pages": 47,
+          "packets_sha256": "d1959a4be0078aec11ef7a8011264635ae57f72419b3060702bd084ef8b6ac4f",
+          "transient_payload": 5799936,
+          "slot_equivalent": 7
+        },
+        {
+          "width": 8810,
+          "prompt_pages": 74779,
+          "feedback_pages": 46,
+          "packets_sha256": "d1959a4be0078aec11ef7a8011264635ae57f72419b3060702bd084ef8b6ac4f",
+          "transient_payload": 6237480,
+          "slot_equivalent": 8
+        }
+      ]
+    },
+    {
+      "kind": "code",
+      "prompt": 15916,
+      "feedback": 3,
+      "input_sha256": "77d466a5df3c8567af93e0f1b708489ca603f62ba0bad5fc64fcec0030216f0d",
+      "trial_sha256": "3baf6efa9b9f1f07a6fd9b7a9111a2e93f487154a0aa6366c09b384a607f6f01",
+      "results": [
+        {
+          "width": 64,
+          "prompt_pages": 168486,
+          "feedback_pages": 48,
+          "packets_sha256": "6110407ac987e2f101a656994a52a14c53979263fdf8ae4522f6d4b5c13ff735",
+          "transient_payload": 0,
+          "slot_equivalent": 0
+        },
+        {
+          "width": 512,
+          "prompt_pages": 164174,
+          "feedback_pages": 48,
+          "packets_sha256": "6110407ac987e2f101a656994a52a14c53979263fdf8ae4522f6d4b5c13ff735",
+          "transient_payload": 362496,
+          "slot_equivalent": 1
+        },
+        {
+          "width": 2048,
+          "prompt_pages": 154219,
+          "feedback_pages": 48,
+          "packets_sha256": "6110407ac987e2f101a656994a52a14c53979263fdf8ae4522f6d4b5c13ff735",
+          "transient_payload": 1449984,
+          "slot_equivalent": 2
+        },
+        {
+          "width": 8192,
+          "prompt_pages": 134752,
+          "feedback_pages": 48,
+          "packets_sha256": "6110407ac987e2f101a656994a52a14c53979263fdf8ae4522f6d4b5c13ff735",
+          "transient_payload": 5799936,
+          "slot_equivalent": 7
+        },
+        {
+          "width": 15916,
+          "prompt_pages": 121908,
+          "feedback_pages": 47,
+          "packets_sha256": "6110407ac987e2f101a656994a52a14c53979263fdf8ae4522f6d4b5c13ff735",
+          "transient_payload": 11268528,
+          "slot_equivalent": 14
+        }
+      ]
+    }
+  ]
+}

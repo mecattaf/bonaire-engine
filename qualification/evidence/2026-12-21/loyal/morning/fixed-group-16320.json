@@ -1,0 +1,25 @@
+{
+  "case": "16320",
+  "prompt": 16320,
+  "predictions": 51,
+  "input_sha256": "3770b748465a91c7bd45f95ea193927bf81073a2796f473fbc3ce16a4504a677",
+  "trial_sha256": "7ef98487868861cc3456e5ee7d6163a7dd6dc693185db6184116b746afb53780",
+  "reserve": 4255121408,
+  "slots": 1940,
+  "peak_kib": 4923472,
+  "printed_top5_match": true,
+  "prefill_fills": 9343,
+  "decode_fills": 3200,
+  "expert_bytes": 10670179584,
+  "engram_bytes": 139096064,
+  "prefill_ms": 1920466.635,
+  "decode_ms": 39630.606,
+  "scope": "Strix. Private telemetry links of guarded object. Synthetic availability.",
+  "console_qualified": false,
+  "binaries": {
+    "grouped.o": "985567fb528b2456588ef99ad55ca5a6aefab8a4966e2e8fc38b7487dda8038e",
+    "pups-group-trial": "4a07859344186226c98dd319b0329d687013ac2ea71732166976cfcfc23991ec",
+    "test-group-layer": "6e17c425ca408d829b6d87c7c3d67f61877518bf0ee8870036200b3336615275",
+    "test-group-memory": "2d22cc1bbae9442527c1c6a7591011f8e43f64fae383c95005f0de8f1f4e588f"
+  }
+}

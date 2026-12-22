@@ -1,5 +1,7 @@
 # First attended PS4 controller rehearsal
 
+**Before any power-on**, verify this unit’s [network isolation](operations/original-2013-arrival.md#a3-establish-the-be550-path-without-exposing-orbis-to-updates). Cover the saved Wi-Fi identity and Ethernet, including IPv6 if present. For Linux keep local NAS access. An unplugged cable, failed DNS or automatic-update setting alone cannot establish isolation. If uncertain, keep the unit off and rehearse on paper.
+
 **Use one CUH-1003A, its paired DualShock 4 and a visible display.** The first physical objective is a controlled start, one reversible change of selection and a clean return to fully off. A second person can log what happens while the operator holds the pad. Working alone, keep the sheet beside the screen and pause after each change. No model run, radio setup or new hardware is necessary to learn the menu.
 
 The [Linux preflight](PUPS-ADMISSION.md) recorded a disabled NAS network root. Keep the Linux trial blocked until its prerequisites have been separately established **before power-on**. An independent stock-menu observation ends in the stock OS. The offline practice below needs no console.

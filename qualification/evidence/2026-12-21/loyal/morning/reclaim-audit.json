@@ -5,7 +5,7 @@
   "binaries": [
     {
       "binary": "test-reclaim",
-      "decoded_instructions": 91900,
+      "decoded_instructions": 91967,
       "forbidden": [],
       "passed": true
     }

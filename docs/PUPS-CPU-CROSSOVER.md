@@ -37,6 +37,13 @@ The [memory tests](../qualification/evidence/2026-12-21/loyal/morning/fixed-grou
 
 Follow [admission](PUPS-ADMISSION.md), the [drop instructions](../qualification/evidence/2026-12-21/loyal/morning/drop/README.md) and [receipt checker](../qualification/pups_check/README.md). Use one prediction per reviewed stage. The first 443 prediction is expected to have **zero** cache hits in the grouped build. Seeing 18,224 hits would identify the earlier layer-only schedule. Both make the same number of logical cold reads. Preserve the observed NFS read size, server bytes, peak memory, faults and thermal coverage. Compare matched request order, admission and ever-warm versus first access separately. Stop on any refusal or missing observation.
 
+## Longer fixtures
+
+The same [fixed object](../qualification/evidence/2026-12-21/loyal/morning/fixed-group-16320.json)
+completed the maximum 16,320 input IDs with a reserved 64-ID reply and the expected 51 predictions on synthetic telemetry. It admitted 1,940 expert slots, used 9,343 prompt fills and 3,200 feedback fills. The printed top-five rows matched the earlier reference. A separate [instrumented four-row run](../qualification/evidence/2026-12-21/loyal/morning/long-16320-T.json) matched all 654,800 raw layer rankings and the full score digests with 1,920 slots.
+
+At 4,096 IDs the [grouped control](../qualification/evidence/2026-12-21/loyal/morning/long-4096-C.json), [four rows](../qualification/evidence/2026-12-21/loyal/morning/long-4096-T.json) and [four rows plus staged exchange](../qualification/evidence/2026-12-21/loyal/morning/long-4096-Z.json) preserved all scores, ranks and expert counters. There is only one measurement of each, interleaved with other heavy work. In particular the combined variant took **more** prompt time than the grouped control in this observation, 403.50 versus 400.85 seconds. Keep the six-round result confined to its own prompt. [Growth](PUPS-GROWTH.md) and [Engram](PUPS-SWEEP.md) have their own memory and traffic studies.
+
 ## Reproduce in a separate compute workspace
 
 Use the [Jaguar build environment](PUPS-NATIVE.md), verified Loyal v2 files and [layer fixtures](PUPS-LAYER-PREFILL.md). The [script](../engines/loyal/pups/build.sh) accepts `PUPS_BUILD_LAYER=1 PUPS_BUILD_GROUP=1 PUPS_BUILD_EXPERIMENTS=1 PUPS_BUILD_FIXED_GROUP=1`. Build in an empty directory inside the isolated runtime, outside the source tree. Use GCC 16.2 targeting static musl, `-march=btver2` and the script's exact flags. Only `pups-group-trial` belongs in the candidate drop. Never deploy a test link.

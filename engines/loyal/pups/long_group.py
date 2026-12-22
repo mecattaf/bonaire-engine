@@ -11,6 +11,13 @@ import subprocess
 from .crossover import NAMES, PINS
 from .verify_lab import ARCHIVE, MIB, SLOT, AVAILABLE, check, sha
 
+GATHER='27f49c7d58a5d735c28fadae97709ea77365363359cfd511543fce5e9aca6732'
+
+
+def gather_charge(n):
+    chunks=(n+63)//64
+    return ((chunks*64*708+MIB-1)//MIB+1)*MIB
+
 
 def run_trial(n,arm,cpus,run):
     check(platform.node()=='strix-coordinator')
@@ -26,9 +33,15 @@ def run_trial(n,arm,cpus,run):
     check(sha(prompt)==d['input_sha256'] and prompt.stat().st_size==4*n)
     slots=1920 if n==16320 else 2048
     check(ref['slots']==slots)
-    binary=Path('..','all-rows',NAMES[arm]) if arm=='C' else Path(NAMES[arm])
-    check(sha(binary)==PINS[arm])
-    filename=Path(f'long-{n}-{arm}.jsonl')
+    if arm=='E':
+        binary=Path('test-gather')
+        pin=GATHER
+        filename=Path(f'gather-{n}.jsonl')
+    else:
+        binary=Path('..','all-rows',NAMES[arm]) if arm=='C' else Path(NAMES[arm])
+        pin=PINS[arm]
+        filename=Path(f'long-{n}-{arm}.jsonl')
+    check(sha(binary)==pin)
     ranks=filename.with_suffix('.ranks')
     if run:
         env=dict(PUPS_RANKS='1',PUPS_SCORES='1',PUPS_SLOTS=str(slots),
@@ -39,6 +52,13 @@ def run_trial(n,arm,cpus,run):
     check(sha(ranks)==locked['raw_ranks_sha256'])
     plan,width,h,*events=map(json.loads,filename.read_bytes().splitlines())
     p0,w0,h0,*baseline=map(json.loads,original.read_bytes().splitlines())
+    if arm=='E':
+        w0['extra_bytes']+=gather_charge(n)
+        sweep=ARCHIVE/'morning/sweep.json'
+        trace,=(r for r in json.loads(sweep.read_bytes())['traces'] if r['prompt']==n)
+        check(trace['input_sha256']==sha(prompt))
+        first_read,final_read=trace['results'][0],trace['results'][-1]
+        check(first_read['width']==64 and final_read['width']==n)
     check(plan==p0 and width==w0 and h['scope']=='Strix lab, synthetic telemetry' and
           h['slots']==slots and h['context']==16384 and h['policy']==2 and
           h['chunk']==64 and h['depth']==4 and not any(h[k] for k in ('direct','aio_overlap','excluded')))
@@ -52,14 +72,26 @@ def run_trial(n,arm,cpus,run):
             continue
         check(r['positions']==n+i//2 and not r['console_qualified'] and
               r['expert_bytes_total']==SLOT*(r['unique_total']-r['hits_total']))
-        for key in ('top5','logits','expert_bytes_total','engram_bytes_total','unique_total','hits_total'):
+        if arm=='E':
+            if i==1 or i==len(events)-1:
+                feedback=i>1
+                for event,study in [(r,final_read),(b,first_read)]:
+                    pages=study['prompt_pages']+feedback*study['feedback_pages']
+                    check(event['engram_bytes_total']==4096*pages)
+            check(r['engram_bytes_total']%4096==0)
+        else:
+            check(r['engram_bytes_total']==b['engram_bytes_total'])
+        for key in ('top5','logits','expert_bytes_total','unique_total','hits_total'):
             check(r[key]==b[key])
     chain=''.join(r['scores_sha256'] for r in events[::2])
     check(hashlib.sha256(chain.encode()).hexdigest()==locked['scores_sha256'])
     first,last=events[1],events[-1]
-    check(last['expert_bytes_total']==ref['expert_bytes'])
+    check(last['expert_bytes_total']==ref['expert_bytes'] and last['peak_kib']*1024+432*MIB<=AVAILABLE)
+    if arm=='E':
+        stats.update(storage_sha256=sha(sweep),sweep_extra_bytes=gather_charge(n),
+                     prompt_pages=first['engram_bytes_total']//4096)
     return dict(scope='Shared Strix. Synthetic admission. CPU grouped projection.',
-                console_qualified=False,arm=arm,binary=PINS[arm],trial_sha256=sha(filename),
+                console_qualified=False,arm=arm,binary=pin,trial_sha256=sha(filename),
                 source_sha256=sha(reference),prompt=n,predictions=len(events)//2,slots=slots,
                 charge_bytes=charge,peak_kib=last['peak_kib'],prefill_ms=first['step_ms'],
                 load_ms=h['load_ms'],mlp_ms=first['mlp_ms_total'],blocked_ms=first['blocked_ms_total'],
@@ -70,12 +102,13 @@ def run_trial(n,arm,cpus,run):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('n',type=int,choices=(4096,16320))
-    p.add_argument('arm',choices=('C','T','Z'))
+    p.add_argument('n',type=int,choices=(443,4096,16320))
+    p.add_argument('arm',choices=('C','T','Z','E'))
     p.add_argument('--cpus',default='16-23')
     p.add_argument('--run',action='store_true')
     a=p.parse_args()
     result=run_trial(a.n,a.arm,a.cpus,a.run)
-    with Path(f'long-{a.n}-{a.arm}.json').open('x') as out:
+    name=f'gather-{a.n}' if a.arm=='E' else f'long-{a.n}-{a.arm}'
+    with Path(name+'.json').open('x') as out:
         print(json.dumps(result,indent=2,allow_nan=False),file=out)
     print(a.n,a.arm,result['prefill_ms'],result['mlp_ms'],result['peak_kib'])

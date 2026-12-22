@@ -7,6 +7,32 @@ one saved output agrees with the expected format and numbers. It does not
 verify the operator, console, firmware, boot history, model contents, lease,
 thermal admission, hardware safety or readiness for another stage.
 
+## Bounded idle record
+
+After the [H1 observations](../run-cards/original-2013-headless.md#h1-sensor-and-physical-fan-observations)
+and complete exit of the bounded governor, keep its original files intact.
+Copy the final revoked lease as `lease`, the unmodified CSV as `telemetry.csv`
+and the governor's `status`, `stderr` and `boot_id` as described below
+into a separate private receipt directory. Run on a trusted offline copy.
+
+```sh
+python3 -B qualification/pups_check/idle.py "${IDLE_RECEIPT:?}"
+```
+
+This checks the recorded status, exact field layout, 301 samples, spacing,
+span, observed 80 °C target, initial cooldown below 72 °C, both sensors below
+82 °C, level zero, and a final level-four revocation on the recorded boot.
+It reports the longest gap, last 60 intervals, sensor offset, change,
+constant channels and minimum available memory. **Review them by eye.**
+Long gaps, unexplained readings, ongoing rise, loss of management or airflow
+and new faults require investigation even with a zero exit. Keep the inlet
+and physical observations with the raw trace. The checker cannot establish
+sensor refresh, lease authenticity, continuous coverage or thermal admission.
+Never reuse the H1 lease for H2.
+
+The [five-minute rehearsal](../evidence/2026-12-21/loyal/idle/README.md)
+used fixed synthetic readings on Strix.
+
 ## Inputs
 
 Use a fresh private directory for each run. Keep the trial's own output

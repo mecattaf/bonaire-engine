@@ -1,0 +1,35 @@
+{
+  "scope": "Saved idle CSV and revoked lease only. Physical review required.",
+  "console_qualified": false,
+  "admission_checked": false,
+  "starts_work": false,
+  "telemetry_sha256": "68a0b91fa9680fd1e25772b102c51a033f9596b310899b81239ad88e98fe5587",
+  "samples": 301,
+  "span_ns": 301269384588,
+  "max_gap_ns": 1255303056,
+  "min_mem_available_bytes": 5905580032,
+  "fan_target_c": 80,
+  "revoked": true,
+  "first_c": [
+    65.0,
+    67.0
+  ],
+  "last_c": [
+    65.0,
+    67.0
+  ],
+  "peak_c": [
+    65.0,
+    67.0
+  ],
+  "constant_sensors": [
+    true,
+    true
+  ],
+  "largest_disagreement_c": 2.0,
+  "last_minute_change_c": [
+    0.0,
+    0.0
+  ],
+  "last_60_intervals_ns": 60219279522
+}

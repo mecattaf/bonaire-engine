@@ -13,7 +13,7 @@
 | H2 | Review the C7 fixtures and policy tests. H1 revokes on exit. Only after a successful H1 review, start one continuous governor on the same boot with its own new telemetry file and stable absolute lease path. Preserve the lock inode and require level zero. Never replace a stopped governor to bypass a latch. |
 | Guarded trials | Verify the signed preview, model receipts and input IDs. Capture each new window independently. Run [Engram pages, then the expert bank](PUPS-STORAGE.md), then [one CPU prediction](PUPS-NATIVE.md#attended-trial), with review between stages. Use the installed runtime wrapper for every trial. No GPU submission, chat server, cluster or unattended replay. |
 
-Review each saved output with the [offline checker](../qualification/pups_check/README.md). Preserve the real exit status. A match does not establish device admission. The [thermal replay](PUPS-THERMAL.md) explains why the continuous governor matters even below 82 °C. See the [screen feedback comparison](PUPS-FEEDBACK.md) before considering any menu automation.
+Review the [bounded idle record](../qualification/pups_check/README.md#bounded-idle-record) and each saved preview output with the [offline checker](../qualification/pups_check/README.md). Preserve the real exit status. A match does not establish device admission. The [thermal replay](PUPS-THERMAL.md) explains why the continuous governor matters even below 82 °C. See the [screen feedback comparison](PUPS-FEEDBACK.md) before considering any menu automation.
 
 ## Three differences from the USB instructions
 

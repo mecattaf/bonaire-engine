@@ -1,0 +1,1421 @@
+{
+  "client_page_cache": 33554432,
+  "console_qualified": false,
+  "inputs": {
+    "morning/release.json": "033e58c569af5744b2b84bf34f797eb8ea27cdd2b9e07756dc60aac68a945df9",
+    "morning/wave-low-1.json": "1babf85f292acc4e75a90c7a5d9ed1152375c38dc2ad81290d16866f4a944117",
+    "morning/wave-off-1.json": "72f274250af0c39593bf09312a0f39b86332eeecfd62caa05c2fa522aa32f31c",
+    "morning/wave-specialist-1.json": "0a0067829d77f1b89a032ebbcb3936c01ba57f5c3e9b0c540dd9c4d66cf88b7e",
+    "page_lab/replay.json": "2c3b5e04228c33d6d21fc6a40b1a69e72aeab53a34501c4e1af442849d4a608a",
+    "residency/replay.json": "38c228954c7eee901679f253443e656b8a85a28bb760659f184bd21be057b834",
+    "seek_lab/replay.json": "6ef369cd68ebc0aced2c68d77163f1d592e1145c97c1d1f8b783341d7e104ad3"
+  },
+  "panels": [
+    {
+      "accepted_chain_sha256": "343134e94102b2db2a162c4446d04cc30d6bc3544dcc6fa09804b3156759e8c6",
+      "first_four": {
+        "correct_declines": 1,
+        "exact": 3,
+        "executed_feedback": 143,
+        "jobs": 4,
+        "minima": {
+          "logical": [
+            {
+              "from_mbps": 1,
+              "route": "four_serial"
+            },
+            {
+              "from_mbps": 429,
+              "route": "wave"
+            }
+          ],
+          "page_lru": [
+            {
+              "from_mbps": 1,
+              "route": "four_serial"
+            },
+            {
+              "from_mbps": 428,
+              "route": "wave"
+            }
+          ]
+        },
+        "predictions": 147,
+        "rendered": 1593,
+        "routes": {
+          "four_serial": {
+            "grouped": false,
+            "lanes": [
+              {
+                "compulsory": 6550740992,
+                "jobs": 1,
+                "logical": 9913067264,
+                "order_sha256": "031138e191a123e833d8a8b8cbf3215cbc4b0e106c1c4249c124c463164a2dbb",
+                "page_cold": 9957842944,
+                "page_lru": 9948323840,
+                "prefix": 5906326784,
+                "start": 0
+              },
+              {
+                "compulsory": 6296813568,
+                "jobs": 1,
+                "logical": 7490307840,
+                "order_sha256": "1c088f13493494b8ba82283ad63903f531afe94ef4880bac4fc2c2e4a6736d98",
+                "page_cold": 7524147200,
+                "page_lru": 7515017216,
+                "prefix": 5906326784,
+                "start": 1
+              },
+              {
+                "compulsory": 6451363840,
+                "jobs": 1,
+                "logical": 9359269376,
+                "order_sha256": "5743f7a57061db17afd60c0ebec5837d68dea1158615dfc6e1f0dccba47d2733",
+                "page_cold": 9401638912,
+                "page_lru": 9392279552,
+                "prefix": 5906326784,
+                "start": 2
+              },
+              {
+                "compulsory": 6503161856,
+                "jobs": 1,
+                "logical": 9585552384,
+                "order_sha256": "0aac7a8f2bdcf5e74b0325f7a4c56e4f2609ed12d94308a1bf361d014ae16b42",
+                "page_cold": 9628925952,
+                "page_lru": 9619738624,
+                "prefix": 5906326784,
+                "start": 3
+              }
+            ],
+            "model": {
+              "logical": {
+                "first_nonwinning_mbps": 429,
+                "independent_ratio": 0.628262,
+                "peak": 9913067264,
+                "shared_ratios": [
+                  0.628262,
+                  0.628262,
+                  1.162201,
+                  2.303645
+                ],
+                "total": 36348196864
+              },
+              "page_lru": {
+                "first_nonwinning_mbps": 428,
+                "independent_ratio": 0.628589,
+                "peak": 9948323840,
+                "shared_ratios": [
+                  0.628589,
+                  0.628589,
+                  1.162736,
+                  2.30471
+                ],
+                "total": 36475359232
+              }
+            }
+          },
+          "serial": {
+            "grouped": false,
+            "lanes": [
+              {
+                "compulsory": 7028502528,
+                "jobs": 4,
+                "logical": 18140070912,
+                "order_sha256": "71a209b08d0abe1666fe022c1ff055e95863ce30d6ecb63ababe2fe0363e007f",
+                "page_cold": 18222112768,
+                "page_lru": 18209333248,
+                "prefix": 5906326784,
+                "start": 0
+              }
+            ],
+            "model": {
+              "logical": {
+                "first_nonwinning_mbps": 1,
+                "independent_ratio": 1.149666,
+                "peak": 18140070912,
+                "shared_ratios": [
+                  1.149666,
+                  1.149666,
+                  1.149666,
+                  1.149666
+                ],
+                "total": 18140070912
+              },
+              "page_lru": {
+                "first_nonwinning_mbps": 1,
+                "independent_ratio": 1.150564,
+                "peak": 18209333248,
+                "shared_ratios": [
+                  1.150564,
+                  1.150564,
+                  1.150564,
+                  1.150564
+                ],
+                "total": 18209333248
+              }
+            }
+          },
+          "wave": {
+            "grouped": true,
+            "lanes": [
+              {
+                "compulsory": 7028502528,
+                "jobs": 4,
+                "logical": 15778561024,
+                "order_sha256": "98bc58c4ff669a4774e5d01f602684b02301e762d27507d00d4ea50ca441634e",
+                "page_cold": 15849963520,
+                "page_lru": 15826444288,
+                "prefix": 5906326784,
+                "start": 0
+              }
+            ],
+            "model": {
+              "logical": {
+                "first_nonwinning_mbps": 1,
+                "independent_ratio": 1.0,
+                "peak": 15778561024,
+                "shared_ratios": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "total": 15778561024
+              },
+              "page_lru": {
+                "first_nonwinning_mbps": 1,
+                "independent_ratio": 1.0,
+                "peak": 15826444288,
+                "shared_ratios": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "total": 15826444288
+              }
+            }
+          }
+        }
+      },
+      "full": {
+        "correct_declines": 4,
+        "exact": 9,
+        "executed_feedback": 290,
+        "jobs": 12,
+        "minima": {
+          "logical": [
+            {
+              "from_mbps": 1,
+              "route": "four_serial"
+            },
+            {
+              "from_mbps": 265,
+              "route": "one_wave_each"
+            },
+            {
+              "from_mbps": 685,
+              "route": "wave"
+            }
+          ],
+          "page_lru": [
+            {
+              "from_mbps": 1,
+              "route": "four_serial"
+            },
+            {
+              "from_mbps": 265,
+              "route": "one_wave_each"
+            },
+            {
+              "from_mbps": 685,
+              "route": "wave"
+            }
+          ]
+        },
+        "predictions": 302,
+        "rendered": 4762,
+        "routes": {
+          "four_serial": {
+            "grouped": false,
+            "lanes": [
+              {
+                "compulsory": 6948745216,
+                "jobs": 3,
+                "logical": 14766242304,
+                "order_sha256": "82fee3d894655f40db7830f15ac7b8ab3d74a6c0700ad3f2c5656cc70f8c06de",
+                "page_cold": 14832992256,
+                "page_lru": 14821167104,
+                "prefix": 5906326784,
+                "start": 0
+              },
+              {
+                "compulsory": 6795194368,
+                "jobs": 3,
+                "logical": 15104816128,
+                "order_sha256": "bdf4f6fac282c7bf3fabecf284a4b6c071b68ee50f6ba6d7f43dc43492c8b1ec",
+                "page_cold": 15173455872,
+                "page_lru": 15161688064,
+                "prefix": 5906326784,
+                "start": 3
+              },
+              {
+                "compulsory": 6722936832,
+                "jobs": 3,
+                "logical": 12012565248,
+                "order_sha256": "52d68de242cc5e0e49e4bef80616e99c29af794d77350b67a1c7ea081ddd2852",
+                "page_cold": 12066893824,
+                "page_lru": 12055859200,
+                "prefix": 5906326784,
+                "start": 6
+              },
+              {
+                "compulsory": 6603362304,
+                "jobs": 3,
+                "logical": 11354132736,
+                "order_sha256": "0d3082fb7fc704b0d166f229f899c56892aa9e6abe648ca5fb7a0e7bc8e415fa",
+                "page_cold": 11405758464,
+                "page_lru": 11395837952,
+                "prefix": 5906326784,
+                "start": 9
+              }
+            ],
+            "model": {
+              "logical": {
+                "first_nonwinning_mbps": 529,
+                "independent_ratio": 0.533518,
+                "peak": 15104816128,
+                "shared_ratios": [
+                  0.533518,
+                  0.533518,
+                  0.946186,
+                  1.880412
+                ],
+                "total": 53237756416
+              },
+              "page_lru": {
+                "first_nonwinning_mbps": 529,
+                "independent_ratio": 0.533693,
+                "peak": 15161688064,
+                "shared_ratios": [
+                  0.533693,
+                  0.533693,
+                  0.946444,
+                  1.880902
+                ],
+                "total": 53434552320
+              }
+            }
+          },
+          "one_wave_each": {
+            "grouped": true,
+            "lanes": [
+              {
+                "compulsory": 7028502528,
+                "jobs": 4,
+                "logical": 15778561024,
+                "order_sha256": "98bc58c4ff669a4774e5d01f602684b02301e762d27507d00d4ea50ca441634e",
+                "page_cold": 15849963520,
+                "page_lru": 15826444288,
+                "prefix": 5906326784,
+                "start": 0
+              },
+              {
+                "compulsory": 6900387840,
+                "jobs": 4,
+                "logical": 13517432320,
+                "order_sha256": "73bff5bc94bbdf6e23cec8784335f56effd1d725c8903ffc8a88437b1a772805",
+                "page_cold": 13578534912,
+                "page_lru": 13555728384,
+                "prefix": 5906326784,
+                "start": 4
+              },
+              {
+                "compulsory": 6728101888,
+                "jobs": 4,
+                "logical": 11042780928,
+                "order_sha256": "2d9120cb741f14a067219cb6f6a1004f495cbaf74315f515e680daccbc236c50",
+                "page_cold": 11092791296,
+                "page_lru": 11070779392,
+                "prefix": 5906326784,
+                "start": 8
+              }
+            ],
+            "model": {
+              "logical": {
+                "first_nonwinning_mbps": 685,
+                "independent_ratio": 0.557315,
+                "peak": 15778561024,
+                "shared_ratios": [
+                  0.557315,
+                  0.557315,
+                  0.752336,
+                  1.424807
+                ],
+                "total": 40338774272
+              },
+              "page_lru": {
+                "first_nonwinning_mbps": 685,
+                "independent_ratio": 0.557092,
+                "peak": 15826444288,
+                "shared_ratios": [
+                  0.557092,
+                  0.557092,
+                  0.751939,
+                  1.423948
+                ],
+                "total": 40452952064
+              }
+            }
+          },
+          "serial": {
+            "grouped": false,
+            "lanes": [
+              {
+                "compulsory": 7260057600,
+                "jobs": 12,
+                "logical": 34227431680,
+                "order_sha256": "7610bffe711cf8f0333f9b93a4ae14a63797c3b9d91677ed781435522a4dcaa8",
+                "page_cold": 34382856192,
+                "page_lru": 34363539456,
+                "prefix": 5906326784,
+                "start": 0
+              }
+            ],
+            "model": {
+              "logical": {
+                "first_nonwinning_mbps": 1,
+                "independent_ratio": 1.208948,
+                "peak": 34227431680,
+                "shared_ratios": [
+                  1.208948,
+                  1.208948,
+                  1.208948,
+                  1.208948
+                ],
+                "total": 34227431680
+              },
+              "page_lru": {
+                "first_nonwinning_mbps": 1,
+                "independent_ratio": 1.2096,
+                "peak": 34363539456,
+                "shared_ratios": [
+                  1.2096,
+                  1.2096,
+                  1.2096,
+                  1.2096
+                ],
+                "total": 34363539456
+              }
+            }
+          },
+          "wave": {
+            "grouped": true,
+            "lanes": [
+              {
+                "compulsory": 7260057600,
+                "jobs": 12,
+                "logical": 28311747328,
+                "order_sha256": "bc7ee37e1d8762a8647681aebc78e2d4150827d0968400ec435dc365e86d25d1",
+                "page_cold": 28440084480,
+                "page_lru": 28409008128,
+                "prefix": 5906326784,
+                "start": 0
+              }
+            ],
+            "model": {
+              "logical": {
+                "first_nonwinning_mbps": 1,
+                "independent_ratio": 1.0,
+                "peak": 28311747328,
+                "shared_ratios": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "total": 28311747328
+              },
+              "page_lru": {
+                "first_nonwinning_mbps": 1,
+                "independent_ratio": 1.0,
+                "peak": 28409008128,
+                "shared_ratios": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "total": 28409008128
+              }
+            }
+          }
+        }
+      },
+      "name": "off-1"
+    },
+    {
+      "accepted_chain_sha256": "4f61b17a3d02753e360a2df8a790823a080c7581c41a01bb5e7b6ba53a044540",
+      "first_four": {
+        "correct_declines": 1,
+        "exact": 3,
+        "executed_feedback": 160,
+        "jobs": 4,
+        "minima": {
+          "logical": [
+            {
+              "from_mbps": 1,
+              "route": "four_serial"
+            },
+            {
+              "from_mbps": 459,
+              "route": "wave"
+            }
+          ],
+          "page_lru": [
+            {
+              "from_mbps": 1,
+              "route": "four_serial"
+            },
+            {
+              "from_mbps": 459,
+              "route": "wave"
+            }
+          ]
+        },
+        "predictions": 164,
+        "rendered": 1589,
+        "routes": {
+          "four_serial": {
+            "grouped": false,
+            "lanes": [
+              {
+                "compulsory": 6480265216,
+                "jobs": 1,
+                "logical": 9854369792,
+                "order_sha256": "280890f6a9916a6f27da3159661ada714e448ef9f1ef5b68cad146377502ad25",
+                "page_cold": 9898835968,
+                "page_lru": 9889382400,
+                "prefix": 5828063488,
+                "start": 0
+              },
+              {
+                "compulsory": 6380179456,
+                "jobs": 1,
+                "logical": 8062820864,
+                "order_sha256": "38826768434cde33736640c5f8b855963733e306d5b36b4ed9bfbcd5b9078dd2",
+                "page_cold": 8099287040,
+                "page_lru": 8090144768,
+                "prefix": 5828063488,
+                "start": 1
+              },
+              {
+                "compulsory": 6376562688,
+                "jobs": 1,
+                "logical": 9301422592,
+                "order_sha256": "4c897c19de53ebb1691b1c65cf708d374a4dd460e67e3ed3d058ce1d207b0c81",
+                "page_cold": 9343516672,
+                "page_lru": 9334177792,
+                "prefix": 5828063488,
+                "start": 2
+              },
+              {
+                "compulsory": 6439493632,
+                "jobs": 1,
+                "logical": 9584701696,
+                "order_sha256": "1593f114b9f3343d658083359777470ade13c780c151d7ffbf04eb32e8907690",
+                "page_cold": 9628114944,
+                "page_lru": 9618952192,
+                "prefix": 5828063488,
+                "start": 3
+              }
+            ],
+            "model": {
+              "logical": {
+                "first_nonwinning_mbps": 459,
+                "independent_ratio": 0.578564,
+                "peak": 9854369792,
+                "shared_ratios": [
+                  0.578564,
+                  0.578564,
+                  1.088303,
+                  2.160773
+                ],
+                "total": 36803314944
+              },
+              "page_lru": {
+                "first_nonwinning_mbps": 459,
+                "independent_ratio": 0.578774,
+                "peak": 9889382400,
+                "shared_ratios": [
+                  0.578774,
+                  0.578774,
+                  1.088652,
+                  2.161476
+                ],
+                "total": 36932657152
+              }
+            }
+          },
+          "serial": {
+            "grouped": false,
+            "lanes": [
+              {
+                "compulsory": 7047196672,
+                "jobs": 4,
+                "logical": 19002668544,
+                "order_sha256": "16ce7bcf8c5e3d7c1dd7728df3aa5a47d4a6683343051f14171c3a8246e4e701",
+                "page_cold": 19088809984,
+                "page_lru": 19075891200,
+                "prefix": 5828063488,
+                "start": 0
+              }
+            ],
+            "model": {
+              "logical": {
+                "first_nonwinning_mbps": 1,
+                "independent_ratio": 1.115673,
+                "peak": 19002668544,
+                "shared_ratios": [
+                  1.115673,
+                  1.115673,
+                  1.115673,
+                  1.115673
+                ],
+                "total": 19002668544
+              },
+              "page_lru": {
+                "first_nonwinning_mbps": 1,
+                "independent_ratio": 1.116413,
+                "peak": 19075891200,
+                "shared_ratios": [
+                  1.116413,
+                  1.116413,
+                  1.116413,
+                  1.116413
+                ],
+                "total": 19075891200
+              }
+            }
+          },
+          "wave": {
+            "grouped": true,
+            "lanes": [
+              {
+                "compulsory": 7047196672,
+                "jobs": 4,
+                "logical": 17032475136,
+                "order_sha256": "b3cf9ff3532ac67c81a2263412d7a949e531224d6bffc22b8505217506eb5be4",
+                "page_cold": 17109745664,
+                "page_lru": 17086775296,
+                "prefix": 5828063488,
+                "start": 0
+              }
+            ],
+            "model": {
+              "logical": {
+                "first_nonwinning_mbps": 1,
+                "independent_ratio": 1.0,
+                "peak": 17032475136,
+                "shared_ratios": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "total": 17032475136
+              },
+              "page_lru": {
+                "first_nonwinning_mbps": 1,
+                "independent_ratio": 1.0,
+                "peak": 17086775296,
+                "shared_ratios": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "total": 17086775296
+              }
+            }
+          }
+        }
+      },
+      "full": {
+        "correct_declines": 4,
+        "exact": 10,
+        "executed_feedback": 485,
+        "jobs": 12,
+        "minima": {
+          "logical": [
+            {
+              "from_mbps": 1,
+              "route": "four_serial"
+            },
+            {
+              "from_mbps": 274,
+              "route": "one_wave_each"
+            },
+            {
+              "from_mbps": 768,
+              "route": "wave"
+            }
+          ],
+          "page_lru": [
+            {
+              "from_mbps": 1,
+              "route": "four_serial"
+            },
+            {
+              "from_mbps": 273,
+              "route": "one_wave_each"
+            },
+            {
+              "from_mbps": 768,
+              "route": "wave"
+            }
+          ]
+        },
+        "predictions": 494,
+        "rendered": 4750,
+        "routes": {
+          "four_serial": {
+            "grouped": false,
+            "lanes": [
+              {
+                "compulsory": 6975942656,
+                "jobs": 3,
+                "logical": 15532712192,
+                "order_sha256": "e67483cc036876447e195088bff77a8e4be71eb87a0beef100a32455d256dc3a",
+                "page_cold": 15603027968,
+                "page_lru": 15591059456,
+                "prefix": 5828063488,
+                "start": 0
+              },
+              {
+                "compulsory": 6839324672,
+                "jobs": 3,
+                "logical": 15805783040,
+                "order_sha256": "682b01e675c74ec6d35419cca4ae52f33ab15b8959912b58857b3642fcea185b",
+                "page_cold": 15877591040,
+                "page_lru": 15865954304,
+                "prefix": 5828063488,
+                "start": 3
+              },
+              {
+                "compulsory": 6937681920,
+                "jobs": 3,
+                "logical": 16370639872,
+                "order_sha256": "b5dbff320259f5cace6a1f60ed309c43d124e5c10357855ba5a95bf3f1774fa3",
+                "page_cold": 16444764160,
+                "page_lru": 16432959488,
+                "prefix": 5828063488,
+                "start": 6
+              },
+              {
+                "compulsory": 6794387456,
+                "jobs": 3,
+                "logical": 14827491840,
+                "order_sha256": "cf2b3a37c9f2390a6182e197c1129eaaf9f9eb101d5ea709a0452dc95263ac39",
+                "page_cold": 14894927872,
+                "page_lru": 14884777984,
+                "prefix": 5828063488,
+                "start": 9
+              }
+            ],
+            "model": {
+              "logical": {
+                "first_nonwinning_mbps": 631,
+                "independent_ratio": 0.413219,
+                "peak": 16370639872,
+                "shared_ratios": [
+                  0.413219,
+                  0.413219,
+                  0.796386,
+                  1.578515
+                ],
+                "total": 62536626944
+              },
+              "page_lru": {
+                "first_nonwinning_mbps": 631,
+                "independent_ratio": 0.413237,
+                "peak": 16432959488,
+                "shared_ratios": [
+                  0.413237,
+                  0.413237,
+                  0.796423,
+                  1.578588
+                ],
+                "total": 62774751232
+              }
+            }
+          },
+          "one_wave_each": {
+            "grouped": true,
+            "lanes": [
+              {
+                "compulsory": 7047196672,
+                "jobs": 4,
+                "logical": 17032475136,
+                "order_sha256": "b3cf9ff3532ac67c81a2263412d7a949e531224d6bffc22b8505217506eb5be4",
+                "page_cold": 17109745664,
+                "page_lru": 17086775296,
+                "prefix": 5828063488,
+                "start": 0
+              },
+              {
+                "compulsory": 6981881856,
+                "jobs": 4,
+                "logical": 16649665536,
+                "order_sha256": "e5c1fdb044df7b7f1c0581a47e93d8b262eafb1fffabf570968d8464533b3d0b",
+                "page_cold": 16725118976,
+                "page_lru": 16702750720,
+                "prefix": 5828063488,
+                "start": 4
+              },
+              {
+                "compulsory": 7013310464,
+                "jobs": 4,
+                "logical": 17742799616,
+                "order_sha256": "2cdab5fb44696024d7bc4c3352974fd2c997667626ede755f127831eb6822159",
+                "page_cold": 17823461376,
+                "page_lru": 17801568256,
+                "prefix": 5828063488,
+                "start": 8
+              }
+            ],
+            "model": {
+              "logical": {
+                "first_nonwinning_mbps": 768,
+                "independent_ratio": 0.447854,
+                "peak": 17742799616,
+                "shared_ratios": [
+                  0.447854,
+                  0.447854,
+                  0.657985,
+                  1.29804
+                ],
+                "total": 51424940288
+              },
+              "page_lru": {
+                "first_nonwinning_mbps": 768,
+                "independent_ratio": 0.447654,
+                "peak": 17801568256,
+                "shared_ratios": [
+                  0.447654,
+                  0.447654,
+                  0.657664,
+                  1.297354
+                ],
+                "total": 51591094272
+              }
+            }
+          },
+          "serial": {
+            "grouped": false,
+            "lanes": [
+              {
+                "compulsory": 7381397504,
+                "jobs": 12,
+                "logical": 44451000064,
+                "order_sha256": "34ee030c213cb27dfed917e1ff94fab88790043db1d2130583f6a13ba5a101c6",
+                "page_cold": 44653105152,
+                "page_lru": 44632223744,
+                "prefix": 5828063488,
+                "start": 0
+              }
+            ],
+            "model": {
+              "logical": {
+                "first_nonwinning_mbps": 1,
+                "independent_ratio": 1.122007,
+                "peak": 44451000064,
+                "shared_ratios": [
+                  1.122007,
+                  1.122007,
+                  1.122007,
+                  1.122007
+                ],
+                "total": 44451000064
+              },
+              "page_lru": {
+                "first_nonwinning_mbps": 1,
+                "independent_ratio": 1.12236,
+                "peak": 44632223744,
+                "shared_ratios": [
+                  1.12236,
+                  1.12236,
+                  1.12236,
+                  1.12236
+                ],
+                "total": 44632223744
+              }
+            }
+          },
+          "wave": {
+            "grouped": true,
+            "lanes": [
+              {
+                "compulsory": 7381397504,
+                "jobs": 12,
+                "logical": 39617390848,
+                "order_sha256": "a824bbb987d45f1685123d676088549dd11c7a35dfcaceabb6605f4225086957",
+                "page_cold": 39797448704,
+                "page_lru": 39766392832,
+                "prefix": 5828063488,
+                "start": 0
+              }
+            ],
+            "model": {
+              "logical": {
+                "first_nonwinning_mbps": 1,
+                "independent_ratio": 1.0,
+                "peak": 39617390848,
+                "shared_ratios": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "total": 39617390848
+              },
+              "page_lru": {
+                "first_nonwinning_mbps": 1,
+                "independent_ratio": 1.0,
+                "peak": 39766392832,
+                "shared_ratios": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "total": 39766392832
+              }
+            }
+          }
+        }
+      },
+      "name": "low-1"
+    },
+    {
+      "accepted_chain_sha256": "df312b709fe6f23205c1cdcd0360827b1b59909af480b876139487897701e739",
+      "first_four": {
+        "correct_declines": 2,
+        "exact": 2,
+        "executed_feedback": 31,
+        "jobs": 4,
+        "minima": {
+          "logical": [
+            {
+              "from_mbps": 1,
+              "route": "four_serial"
+            },
+            {
+              "from_mbps": 299,
+              "route": "wave"
+            }
+          ],
+          "page_lru": [
+            {
+              "from_mbps": 1,
+              "route": "four_serial"
+            },
+            {
+              "from_mbps": 299,
+              "route": "wave"
+            }
+          ]
+        },
+        "predictions": 35,
+        "rendered": 1596,
+        "routes": {
+          "four_serial": {
+            "grouped": false,
+            "lanes": [
+              {
+                "compulsory": 6245019648,
+                "jobs": 1,
+                "logical": 7505620224,
+                "order_sha256": "c58a171bd2832276f173f7bb12807155b3b0c6042fc1f7c2acd93fb5e58de007",
+                "page_cold": 7539691520,
+                "page_lru": 7530491904,
+                "prefix": 5906326784,
+                "start": 0
+              },
+              {
+                "compulsory": 6414049280,
+                "jobs": 1,
+                "logical": 8598754304,
+                "order_sha256": "edc7363c966bfd34f8647fcd179e3df32e0eeba9ee4097eeb73304aee3852343",
+                "page_cold": 8637652992,
+                "page_lru": 8628465664,
+                "prefix": 5906326784,
+                "start": 1
+              },
+              {
+                "compulsory": 6228062208,
+                "jobs": 1,
+                "logical": 7492009216,
+                "order_sha256": "77170c98491d224e3633e3c47183b84c42a85876d03dba7f363a9ccaa4d3a8d0",
+                "page_cold": 7525994496,
+                "page_lru": 7516798976,
+                "prefix": 5906326784,
+                "start": 2
+              },
+              {
+                "compulsory": 6265430016,
+                "jobs": 1,
+                "logical": 7402686976,
+                "order_sha256": "1830f552fcc3f821a1df4061fb6d092a5fb9558077be09fac6cd26baa00a5498",
+                "page_cold": 7436201984,
+                "page_lru": 7427223552,
+                "prefix": 5906326784,
+                "start": 3
+              }
+            ],
+            "model": {
+              "logical": {
+                "first_nonwinning_mbps": 299,
+                "independent_ratio": 0.85603,
+                "peak": 8598754304,
+                "shared_ratios": [
+                  0.85603,
+                  0.85603,
+                  1.597434,
+                  3.086043
+                ],
+                "total": 30999070720
+              },
+              "page_lru": {
+                "first_nonwinning_mbps": 299,
+                "independent_ratio": 0.856977,
+                "peak": 8628465664,
+                "shared_ratios": [
+                  0.856977,
+                  0.856977,
+                  1.599095,
+                  3.08914
+                ],
+                "total": 31102980096
+              }
+            }
+          },
+          "serial": {
+            "grouped": false,
+            "lanes": [
+              {
+                "compulsory": 6684016640,
+                "jobs": 4,
+                "logical": 12665893632,
+                "order_sha256": "a9a837a8d6d87b2fd58cc6d7c35880da6728d61f7a80fc364164f28b6f33ccaf",
+                "page_cold": 12723294208,
+                "page_lru": 12711493632,
+                "prefix": 5906326784,
+                "start": 0
+              }
+            ],
+            "model": {
+              "logical": {
+                "first_nonwinning_mbps": 1,
+                "independent_ratio": 1.260925,
+                "peak": 12665893632,
+                "shared_ratios": [
+                  1.260925,
+                  1.260925,
+                  1.260925,
+                  1.260925
+                ],
+                "total": 12665893632
+              },
+              "page_lru": {
+                "first_nonwinning_mbps": 1,
+                "independent_ratio": 1.262502,
+                "peak": 12711493632,
+                "shared_ratios": [
+                  1.262502,
+                  1.262502,
+                  1.262502,
+                  1.262502
+                ],
+                "total": 12711493632
+              }
+            }
+          },
+          "wave": {
+            "grouped": true,
+            "lanes": [
+              {
+                "compulsory": 6684016640,
+                "jobs": 4,
+                "logical": 10044923904,
+                "order_sha256": "b4d4ca3de0a5cb6ad29a8db86dfcd92b1f50f16dbf57214c673dca212dea3733",
+                "page_cold": 10090381312,
+                "page_lru": 10068492288,
+                "prefix": 5906326784,
+                "start": 0
+              }
+            ],
+            "model": {
+              "logical": {
+                "first_nonwinning_mbps": 1,
+                "independent_ratio": 1.0,
+                "peak": 10044923904,
+                "shared_ratios": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "total": 10044923904
+              },
+              "page_lru": {
+                "first_nonwinning_mbps": 1,
+                "independent_ratio": 1.0,
+                "peak": 10068492288,
+                "shared_ratios": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "total": 10068492288
+              }
+            }
+          }
+        }
+      },
+      "full": {
+        "correct_declines": 8,
+        "exact": 11,
+        "executed_feedback": 278,
+        "jobs": 16,
+        "minima": {
+          "logical": [
+            {
+              "from_mbps": 1,
+              "route": "one_wave_each"
+            },
+            {
+              "from_mbps": 392,
+              "route": "two_waves"
+            },
+            {
+              "from_mbps": 825,
+              "route": "wave"
+            }
+          ],
+          "page_lru": [
+            {
+              "from_mbps": 1,
+              "route": "one_wave_each"
+            },
+            {
+              "from_mbps": 392,
+              "route": "two_waves"
+            },
+            {
+              "from_mbps": 826,
+              "route": "wave"
+            }
+          ]
+        },
+        "predictions": 288,
+        "rendered": 6391,
+        "routes": {
+          "four_serial": {
+            "grouped": false,
+            "lanes": [
+              {
+                "compulsory": 6684016640,
+                "jobs": 4,
+                "logical": 12665893632,
+                "order_sha256": "a9a837a8d6d87b2fd58cc6d7c35880da6728d61f7a80fc364164f28b6f33ccaf",
+                "page_cold": 12723294208,
+                "page_lru": 12711493632,
+                "prefix": 5906326784,
+                "start": 0
+              },
+              {
+                "compulsory": 6846885888,
+                "jobs": 4,
+                "logical": 16015902976,
+                "order_sha256": "5dc9ee23f5fbb840cc22f4fff154626601b90d689b5293a45c7a6208215eec10",
+                "page_cold": 16088649728,
+                "page_lru": 16075714560,
+                "prefix": 5906326784,
+                "start": 4
+              },
+              {
+                "compulsory": 6826606592,
+                "jobs": 4,
+                "logical": 15890851840,
+                "order_sha256": "28f895b8c6dab33904ab9530f14579e65a5a2776e8ceaa972c9c21441ac03d1b",
+                "page_cold": 15962943488,
+                "page_lru": 15950393344,
+                "prefix": 5906326784,
+                "start": 8
+              },
+              {
+                "compulsory": 6810537984,
+                "jobs": 4,
+                "logical": 14693933824,
+                "order_sha256": "d9ae06ee1daf1d7f112ed9ad45cb902e1561b9a8378b075fe2de5246548988f2",
+                "page_cold": 14760570880,
+                "page_lru": 14748282880,
+                "prefix": 5906326784,
+                "start": 12
+              }
+            ],
+            "model": {
+              "logical": {
+                "first_nonwinning_mbps": 507,
+                "independent_ratio": 0.532122,
+                "peak": 16015902976,
+                "shared_ratios": [
+                  0.532122,
+                  0.532122,
+                  0.986631,
+                  1.969108
+                ],
+                "total": 59266582272
+              },
+              "page_lru": {
+                "first_nonwinning_mbps": 507,
+                "independent_ratio": 0.532276,
+                "peak": 16075714560,
+                "shared_ratios": [
+                  0.532276,
+                  0.532276,
+                  0.986881,
+                  1.969612
+                ],
+                "total": 59485884416
+              }
+            }
+          },
+          "one_wave_each": {
+            "grouped": true,
+            "lanes": [
+              {
+                "compulsory": 6684016640,
+                "jobs": 4,
+                "logical": 10044923904,
+                "order_sha256": "b4d4ca3de0a5cb6ad29a8db86dfcd92b1f50f16dbf57214c673dca212dea3733",
+                "page_cold": 10090381312,
+                "page_lru": 10068492288,
+                "prefix": 5906326784,
+                "start": 0
+              },
+              {
+                "compulsory": 6846885888,
+                "jobs": 4,
+                "logical": 12991707136,
+                "order_sha256": "462b05d41fe9da6322a4a49a8144fd18d240745c8a66795a85eb58e6ad1f2dd4",
+                "page_cold": 13050687488,
+                "page_lru": 13028388864,
+                "prefix": 5906326784,
+                "start": 4
+              },
+              {
+                "compulsory": 6826606592,
+                "jobs": 4,
+                "logical": 13037644288,
+                "order_sha256": "ad2a54a15fc97d9d961dcd6458023831bab2a623a0ed5897bdd03dd3bf8150ba",
+                "page_cold": 13096636416,
+                "page_lru": 13074571264,
+                "prefix": 5906326784,
+                "start": 8
+              },
+              {
+                "compulsory": 6810537984,
+                "jobs": 4,
+                "logical": 11941958144,
+                "order_sha256": "801657904ada2eca1fb595e9352c2f94d887f33152fe2ba6c4aa306513cded75",
+                "page_cold": 11996110848,
+                "page_lru": 11973890048,
+                "prefix": 5906326784,
+                "start": 12
+              }
+            ],
+            "model": {
+              "logical": {
+                "first_nonwinning_mbps": 627,
+                "independent_ratio": 0.43317,
+                "peak": 13037644288,
+                "shared_ratios": [
+                  0.43317,
+                  0.43317,
+                  0.798423,
+                  1.59532
+                ],
+                "total": 48016233472
+              },
+              "page_lru": {
+                "first_nonwinning_mbps": 627,
+                "independent_ratio": 0.432907,
+                "peak": 13074571264,
+                "shared_ratios": [
+                  0.432907,
+                  0.432907,
+                  0.797825,
+                  1.59412
+                ],
+                "total": 48145342464
+              }
+            }
+          },
+          "serial": {
+            "grouped": false,
+            "lanes": [
+              {
+                "compulsory": 7092183040,
+                "jobs": 16,
+                "logical": 40508911872,
+                "order_sha256": "6270a2ab0af32147d5ba76b2099bfdd20dfe39fa5349f3882bbbf513815a647a",
+                "page_cold": 40692826112,
+                "page_lru": 40668573696,
+                "prefix": 5906326784,
+                "start": 0
+              }
+            ],
+            "model": {
+              "logical": {
+                "first_nonwinning_mbps": 1,
+                "independent_ratio": 1.345892,
+                "peak": 40508911872,
+                "shared_ratios": [
+                  1.345892,
+                  1.345892,
+                  1.345892,
+                  1.345892
+                ],
+                "total": 40508911872
+              },
+              "page_lru": {
+                "first_nonwinning_mbps": 1,
+                "independent_ratio": 1.34656,
+                "peak": 40668573696,
+                "shared_ratios": [
+                  1.34656,
+                  1.34656,
+                  1.34656,
+                  1.34656
+                ],
+                "total": 40668573696
+              }
+            }
+          },
+          "two_waves": {
+            "grouped": true,
+            "lanes": [
+              {
+                "compulsory": 6953848832,
+                "jobs": 8,
+                "logical": 17017162752,
+                "order_sha256": "96b47bf234c39eebf2109f77a620cc4ee59d2d747a25cb827717f76670d5b4ac",
+                "page_cold": 17094348800,
+                "page_lru": 17068789760,
+                "prefix": 5906326784,
+                "start": 0
+              },
+              {
+                "compulsory": 6972559360,
+                "jobs": 8,
+                "logical": 19040949504,
+                "order_sha256": "8a182d8ee87f16a4e2a710a320308e8edc89c623d7dd61e07a771ff198848fe9",
+                "page_cold": 19127259136,
+                "page_lru": 19101433856,
+                "prefix": 5906326784,
+                "start": 8
+              }
+            ],
+            "model": {
+              "logical": {
+                "first_nonwinning_mbps": 825,
+                "independent_ratio": 0.632628,
+                "peak": 19040949504,
+                "shared_ratios": [
+                  0.632628,
+                  0.632628,
+                  0.632628,
+                  1.198016
+                ],
+                "total": 36058112256
+              },
+              "page_lru": {
+                "first_nonwinning_mbps": 826,
+                "independent_ratio": 0.63246,
+                "peak": 19101433856,
+                "shared_ratios": [
+                  0.63246,
+                  0.63246,
+                  0.63246,
+                  1.197617
+                ],
+                "total": 36170223616
+              }
+            }
+          },
+          "wave": {
+            "grouped": true,
+            "lanes": [
+              {
+                "compulsory": 7092183040,
+                "jobs": 16,
+                "logical": 30098192128,
+                "order_sha256": "6803a1efaf6a2f17f0d7bd59fae4b073ca9e48c51df24a430335b1995840c6bf",
+                "page_cold": 30234710016,
+                "page_lru": 30201823232,
+                "prefix": 5906326784,
+                "start": 0
+              }
+            ],
+            "model": {
+              "logical": {
+                "first_nonwinning_mbps": 1,
+                "independent_ratio": 1.0,
+                "peak": 30098192128,
+                "shared_ratios": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "total": 30098192128
+              },
+              "page_lru": {
+                "first_nonwinning_mbps": 1,
+                "independent_ratio": 1.0,
+                "peak": 30201823232,
+                "shared_ratios": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "total": 30201823232
+              }
+            }
+          }
+        }
+      },
+      "name": "specialist-1"
+    }
+  ],
+  "port_mbps": 1000,
+  "rates_mbps": [
+    100,
+    250,
+    500,
+    1000
+  ],
+  "raw_receipts": {
+    "low-1": "17c7a82d2b70c965fb8f2f157bd1be0c3af94fbe8c24f44b5c0d3a434be757f6",
+    "off-1": "336b7b28e7ad56a9d4d054fd697f5f9833c8918b899ec27f3b2b54d6e149be86",
+    "specialist-1": "6caa591a7357bdeb0bfcd4a2431f206cd6398b58425030511121888aa2271ee9"
+  },
+  "scope": "Conditional equal-share byte ratios on Strix trace replays. No network measurements.",
+  "shared_prefix": 374,
+  "slot_bytes": 850688,
+  "slots": 2048
+}

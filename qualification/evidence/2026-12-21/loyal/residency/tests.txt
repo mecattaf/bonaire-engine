@@ -1,0 +1,13 @@
+test_bonus_affects_only_existing_eligibility (test_loyal_residency.Residency.test_bonus_affects_only_existing_eligibility) ... ok
+test_budget_and_order (test_loyal_residency.Residency.test_budget_and_order) ... ok
+test_invalid_source_binding (test_loyal_residency.Residency.test_invalid_source_binding) ... ok
+test_position_history_is_strictly_prior (test_loyal_residency.Residency.test_position_history_is_strictly_prior) ... ok
+test_prefix_order_and_partial_chunk (test_loyal_residency.Residency.test_prefix_order_and_partial_chunk) ... ok
+test_recorded_panels (test_loyal_residency.Residency.test_recorded_panels) ... ok
+test_rejected_proposal_and_replay_both_count (test_loyal_residency.Residency.test_rejected_proposal_and_replay_both_count) ... ok
+test_release_only_after_last_active_chunk (test_loyal_residency.Residency.test_release_only_after_last_active_chunk) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.076s
+
+OK

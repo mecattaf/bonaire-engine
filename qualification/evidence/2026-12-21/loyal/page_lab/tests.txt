@@ -1,0 +1,10 @@
+test_bounds (test_loyal_page_lab.PageReplay.test_bounds) ... ok
+test_literal_page_stack (test_loyal_page_lab.PageReplay.test_literal_page_stack) ... ok
+test_memory (test_loyal_page_lab.PageReplay.test_memory) ... ok
+test_reference_orders_and_counts (test_loyal_page_lab.PageReplay.test_reference_orders_and_counts) ... ok
+test_sequential_crossing_and_reload (test_loyal_page_lab.PageReplay.test_sequential_crossing_and_reload) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.177s
+
+OK

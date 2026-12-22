@@ -1,0 +1,12 @@
+test_bound_receipts_and_physical_conservation (test_loyal_seek_lab.SeekReplay.test_bound_receipts_and_physical_conservation) ... ok
+test_causal_schedule_and_optional_rewind (test_loyal_seek_lab.SeekReplay.test_causal_schedule_and_optional_rewind) ... ok
+test_group_sum_and_boundary (test_loyal_seek_lab.SeekReplay.test_group_sum_and_boundary) ... ok
+test_layer_union_recovers_evicted_hits (test_loyal_seek_lab.SeekReplay.test_layer_union_recovers_evicted_hits) ... ok
+test_local_reorder_preserves_forward_runs (test_loyal_seek_lab.SeekReplay.test_local_reorder_preserves_forward_runs) ... ok
+test_memory_sensitivity (test_loyal_seek_lab.SeekReplay.test_memory_sensitivity) ... ok
+test_runs_and_recut (test_loyal_seek_lab.SeekReplay.test_runs_and_recut) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.002s
+
+OK

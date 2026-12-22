@@ -18,8 +18,11 @@ from references.loyal_memory.procedure import BANK, PAGES, sha
 EFFORT = ('off', 'low', 'high', 'xhigh')
 LOOP = '1880d641d85272ef61cbd7fa0d38d3ef4c485ee24cf0b1d7a38c4ec66de00255'
 PEFT = 'd959fb23b29802bdd034ea8153127678c06c569227bbe0e2bd5a10d68f487fc7'
+MIXER = '03b826087391905e23740272a381f97cca4f137a4cd3cff18d82e83a822f31e7'
+FIRST = '366e8d88e46a9339a0db7d6ccd3baa3bc34314f10a06546c6ac4f90ca4857e50'
 BINARY = {'stock': 'a57bf598e85fc3ccc05a96e9be52bb867726aac2f37cf046668b7481b74f4fd2',
-          'zero': PEFT, 'real': PEFT, 't1': LOOP, 't2': LOOP, 't3': LOOP}
+          'zero': PEFT, 'real': PEFT, 't1': LOOP, 't2': LOOP, 't3': LOOP,
+          'first': FIRST, 'all': MIXER}
 RULE = ('Return one tool call only, with every requested argument and no unnecessary fields. '
         'If a required value is missing, the request is ambiguous, unsupported, or needs more than '
         'one call, return NO_CALL. Never invent a value. A clear correction replaces the old value.')
@@ -73,7 +76,7 @@ CASES = (
 )
 
 
-def score(case, text):
+def score(case, text, *, allow_defaults=False):
     """Recognize only these inert fixtures. Never dispatch or evaluate text."""
     if len(text) > 1024 or not text.isascii():
         return 'format'
@@ -107,6 +110,8 @@ def score(case, text):
             value = int(value)
         values[key] = value
     expected = dict(case.args)
+    if (allow_defaults and name == 'read' and 'offset' not in expected and values.get('offset') == 1):
+        del values['offset']
     if values.keys() != expected.keys():
         return 'fields'
     return 'pass' if values == expected else 'value'
@@ -165,6 +170,11 @@ def predict(opt, ids, case, effort, tok):
         env.update(PUPS_BRIDGE=str(opt.bridge), PUPS_PASSES=opt.variant[1])
     if opt.variant in ('real', 'zero'):
         env.update(PUPS_DSH_MODE=opt.variant, PUPS_DSH_DIR=str(opt.binary.resolve().parent))
+    if opt.variant in ('first','all'):
+        if not opt.factors or not opt.trusted_sha or sha(opt.factors) != opt.trusted_sha:
+            raise ValueError('verified frozen mixer factors required')
+        env.update(PUPS_MIXER_MODE='real', PUPS_MIXER_PATH=str(opt.factors.resolve()),
+                   PUPS_MIXER_SHA=opt.trusted_sha)
     if opt.seed is not None:
         env['PUPS_SEED'] = str(opt.seed)
     raw = struct.pack(f'<{len(ids)}I', *ids)
@@ -186,7 +196,17 @@ def predict(opt, ids, case, effort, tok):
         raise ValueError('invalid native response')
     grade, thinking, answer = split(choices, effort, end[0], tok, case)
     first, last = points[0], points[-1]
-    return dict(case=case.key, effort=effort, grade=grade, prompt=len(ids),
+    details = {}
+    if opt.suite == 'specialist':
+        # The synthetic specialist trial scores the first generated ID as
+        # well as the entire completed call. Never log thought text.
+        if effort != 'off':
+            raise ValueError('specialist suite is off only')
+        relaxed = (score(case, tok.decode(choices[:-1], skip_special_tokens=False), allow_defaults=True)
+                   if choices[-1] in STOP else grade)
+        details = dict(first_id=choices[0], initial_top5=first['top5'], initial_logits=first['logits'],
+                       initial_sha256=fingerprints[0], equivalent_grade=relaxed)
+    return dict(**details, case=case.key, effort=effort, grade=grade, prompt=len(ids),
                 prompt_sha256=digest(raw), output=len(choices), think_including_close=thinking,
                 answer=answer, terminated=choices[-1] in STOP, load_ms=meta['load_ms'],
                 prompt_ms=first['step_ms'], decode_ms=round(sum(r['step_ms'] for r in points[1:]), 3),
@@ -196,17 +216,31 @@ def predict(opt, ids, case, effort, tok):
 
 
 def run(opt):
+    cases = CASES
+    if opt.suite == 'specialist':
+        if opt.efforts != ['off']:
+            raise ValueError('specialist suite is off only')
+        from references.loyal_memory.fit_data import cases as fixtures
+        cases = fixtures('test')
+    limit = len(cases) if opt.limit is None else opt.limit
+    if (len(set(opt.efforts)) != len(opt.efforts) or
+            (opt.variant in ('first','all') and opt.efforts != ['off'])):
+        raise ValueError('unique efforts and off-only first-ID adapter required')
     if (platform.node() != 'strix-coordinator' or not 1 <= opt.steps <= 1024 or
-            not 1 <= opt.limit <= len(CASES) or sha(opt.binary) != BINARY[opt.variant] or
+            not 1 <= limit <= len(cases) or sha(opt.binary) != BINARY[opt.variant] or
             sha(opt.cache/'bank/receipt.json') != BANK or sha(opt.cache/'pages/receipt.json') != PAGES):
         raise ValueError('expected Strix, verified lab binary, cache and bounds')
     encode, tok = render(opt.source)
-    design = dict(cases=[asdict(c) for c in CASES], tools=TOOLS, rule=RULE)
-    plan = [(case, effort) for case in CASES[:opt.limit] for effort in opt.efforts]
+    design = dict(cases=[asdict(c) for c in cases], tools=TOOLS, rule=RULE)
+    plan = [(case, effort) for case in cases[:limit] for effort in opt.efforts]
     header = dict(scope='Pups v2 Strix lab. Synthetic DSH-shaped tools. No dispatch or live harness.',
                   binary=BINARY[opt.variant], variant=opt.variant, seed=opt.seed, steps=opt.steps,
-                  cases=opt.limit, efforts=opt.efforts, console_qualified=False, tokenizer=TOK,
+                  cases=limit, efforts=opt.efforts, console_qualified=False, tokenizer=TOK,
                   template=TEMPLATE, plan_sha256=digest(json.dumps(design, sort_keys=True).encode()))
+    if opt.variant in ('first','all'):
+        header['adapter_sha256'] = opt.trusted_sha
+    if opt.suite != 'base':
+        header['suite'] = opt.suite
     with opt.out.open('x') as out:
         print(json.dumps(header), file=out, flush=True)
         for case, effort in plan:
@@ -224,5 +258,8 @@ if __name__ == '__main__':
     parser.add_argument('--bridge', type=Path)
     parser.add_argument('--seed', type=int)
     parser.add_argument('--steps', type=int, default=512)
-    parser.add_argument('--limit', type=int, default=len(CASES))
+    parser.add_argument('--limit', type=int)
+    parser.add_argument('--suite', choices=('base','specialist'), default='base')
+    parser.add_argument('--factors', type=Path)
+    parser.add_argument('--trusted-sha')
     run(parser.parse_args())

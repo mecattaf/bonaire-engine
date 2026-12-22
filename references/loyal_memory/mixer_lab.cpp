@@ -16,6 +16,12 @@ bool capture=false;
 // FP32 row-major A_down, B_down, A_up, B_up. Each pair adds B(Ax).
 void project(bool down,const Row &x,Row &y) {
     if (capture) return;
+#ifdef PUPS_MIXER_DECISION
+    // First assistant decision only. A single isolated, unpadded request.
+    static bool done=false;
+    if (done) return;
+    if (!down) done=true;
+#endif
     require(factors.size()==count && x.size()==size_t(down?H:middle) &&
             y.size()==size_t(down?middle:H),"final mixer shape");
     const float *f=factors.data()+(down?0:half);

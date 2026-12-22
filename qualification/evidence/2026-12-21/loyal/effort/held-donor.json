@@ -1,0 +1,73 @@
+{
+  "scope": "Paired first responses. All attempts counted. The 64-ID check censors longer runs.",
+  "console_qualified": false,
+  "control": "stock",
+  "candidate": "real",
+  "control_sha256": "d8e32ce344c30595b14cd9bd2167d5d0b5f4068683f6e01c834956a8a10bdbc2",
+  "candidate_sha256": "b943f54c6da083cd3d9900f72c6ab858b051c8b57209f15810214bc15f063017",
+  "rows": {
+    "off": {
+      "control": {
+        "first_id_correct": 15,
+        "accepting_default_offset": 11,
+        "n": 16,
+        "passed": 11,
+        "call_cases": 8,
+        "call_pass": 3,
+        "abstain_pass": 8,
+        "passed_within_64": 11,
+        "grades": {
+          "fields": 1,
+          "missed": 1,
+          "pass": 11,
+          "tool": 2,
+          "value": 1
+        },
+        "output": 288,
+        "prompt": 6391,
+        "expert_bytes": 193384350976,
+        "thinking_including_close": 0,
+        "output_per_pass": 26.181818181818183,
+        "expert_bytes_per_pass": 17580395543.272728,
+        "peak_kib": 4991676
+      },
+      "candidate": {
+        "first_id_correct": 15,
+        "accepting_default_offset": 11,
+        "n": 16,
+        "passed": 11,
+        "call_cases": 8,
+        "call_pass": 3,
+        "abstain_pass": 8,
+        "passed_within_64": 11,
+        "grades": {
+          "missed": 1,
+          "pass": 11,
+          "tool": 3,
+          "value": 1
+        },
+        "output": 262,
+        "prompt": 6391,
+        "expert_bytes": 191604711680,
+        "thinking_including_close": 0,
+        "output_per_pass": 23.818181818181817,
+        "expert_bytes_per_pass": 17418610152.727272,
+        "peak_kib": 5018684
+      },
+      "wins": [],
+      "losses": [],
+      "both": 11,
+      "neither": [
+        "tide_read",
+        "tide_grep",
+        "spruce_grep",
+        "vale_grep",
+        "snow_grep"
+      ],
+      "joint_pass_output": [
+        139,
+        139
+      ]
+    }
+  }
+}

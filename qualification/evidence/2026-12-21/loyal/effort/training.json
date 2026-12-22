@@ -1,0 +1,149 @@
+{
+  "scope": "Offline first-ID fit on fictional DSH decisions only. No console or live tool.",
+  "console_qualified": false,
+  "plan_sha256": "ff9a4ca98ecb421612db3f56583b9d2a722548b5b695e0f9ec0d06c4d8284bd2",
+  "native_top1_matches": 48,
+  "native_top5_peak_abs_error": 9.399902342721589e-06,
+  "seed": 147,
+  "learning_rate": 0.0005,
+  "trace": [
+    {
+      "step": 0,
+      "train": {
+        "loss": 0.23553170263767242,
+        "correct": 30,
+        "call": 14,
+        "abstain": 16,
+        "false_calls": 0,
+        "other": 0
+      },
+      "dev": {
+        "loss": 0.809206485748291,
+        "correct": 11,
+        "call": 3,
+        "abstain": 8,
+        "false_calls": 0,
+        "other": 0
+      }
+    },
+    {
+      "step": 1,
+      "train": {
+        "loss": 0.23191803693771362,
+        "correct": 30,
+        "call": 14,
+        "abstain": 16,
+        "false_calls": 0,
+        "other": 0
+      },
+      "dev": {
+        "loss": 0.7981655597686768,
+        "correct": 11,
+        "call": 3,
+        "abstain": 8,
+        "false_calls": 0,
+        "other": 0
+      }
+    },
+    {
+      "step": 2,
+      "train": {
+        "loss": 0.22761934995651245,
+        "correct": 30,
+        "call": 14,
+        "abstain": 16,
+        "false_calls": 0,
+        "other": 0
+      },
+      "dev": {
+        "loss": 0.7849997878074646,
+        "correct": 11,
+        "call": 3,
+        "abstain": 8,
+        "false_calls": 0,
+        "other": 0
+      }
+    },
+    {
+      "step": 4,
+      "train": {
+        "loss": 0.2172791063785553,
+        "correct": 31,
+        "call": 15,
+        "abstain": 16,
+        "false_calls": 0,
+        "other": 0
+      },
+      "dev": {
+        "loss": 0.7520039081573486,
+        "correct": 11,
+        "call": 3,
+        "abstain": 8,
+        "false_calls": 0,
+        "other": 0
+      }
+    },
+    {
+      "step": 8,
+      "train": {
+        "loss": 0.19298264384269714,
+        "correct": 31,
+        "call": 15,
+        "abstain": 16,
+        "false_calls": 0,
+        "other": 0
+      },
+      "dev": {
+        "loss": 0.6613125801086426,
+        "correct": 12,
+        "call": 4,
+        "abstain": 8,
+        "false_calls": 0,
+        "other": 0
+      }
+    },
+    {
+      "step": 16,
+      "train": {
+        "loss": 0.16225650906562805,
+        "correct": 31,
+        "call": 16,
+        "abstain": 15,
+        "false_calls": 1,
+        "other": 0
+      },
+      "dev": {
+        "loss": 0.5362629294395447,
+        "correct": 12,
+        "call": 4,
+        "abstain": 8,
+        "false_calls": 0,
+        "other": 0
+      }
+    },
+    {
+      "step": 24,
+      "train": {
+        "loss": 0.12237689644098282,
+        "correct": 31,
+        "call": 16,
+        "abstain": 15,
+        "false_calls": 1,
+        "other": 0
+      },
+      "dev": {
+        "loss": 0.5342270135879517,
+        "correct": 11,
+        "call": 4,
+        "abstain": 7,
+        "false_calls": 1,
+        "other": 0
+      }
+    }
+  ],
+  "selected": 16,
+  "numpy": "2.5.1",
+  "rank": 8,
+  "adapter_sha256": "c3ad5bbb738cbc223a9f56f50d0d017dd5c8bcdb53b6d60502158c4083e1dd27",
+  "factor_bytes": 540672
+}

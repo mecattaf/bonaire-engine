@@ -1,0 +1,234 @@
+{
+  "scope": "Paired first responses. All attempts counted. The 64-ID check censors longer runs.",
+  "console_qualified": false,
+  "control": "stock",
+  "candidate": "real",
+  "control_sha256": "84c6521de8178b47b880eadf46a987c0745dafa477354200434fa365a9b156c7",
+  "candidate_sha256": "cb35dd63bd4c3cfe66e233d6b9fe650448378bc29838a7a5c49503654945e09e",
+  "rows": {
+    "off": {
+      "control": {
+        "n": 12,
+        "passed": 9,
+        "call_cases": 8,
+        "call_pass": 5,
+        "abstain_pass": 4,
+        "passed_within_64": 9,
+        "grades": {
+          "fields": 1,
+          "missed": 2,
+          "pass": 9
+        },
+        "output": 302,
+        "prompt": 4762,
+        "expert_bytes": 147024407040,
+        "thinking_including_close": 0,
+        "output_per_pass": 33.55555555555556,
+        "expert_bytes_per_pass": 16336045226.666666,
+        "peak_kib": 4990912
+      },
+      "candidate": {
+        "n": 12,
+        "passed": 9,
+        "call_cases": 8,
+        "call_pass": 5,
+        "abstain_pass": 4,
+        "passed_within_64": 9,
+        "grades": {
+          "fields": 1,
+          "missed": 2,
+          "pass": 9
+        },
+        "output": 302,
+        "prompt": 4762,
+        "expert_bytes": 146146497024,
+        "thinking_including_close": 0,
+        "output_per_pass": 33.55555555555556,
+        "expert_bytes_per_pass": 16238499669.333334,
+        "peak_kib": 5018440
+      },
+      "wins": [],
+      "losses": [],
+      "both": 9,
+      "neither": [
+        "search",
+        "revised_glob",
+        "revised_path"
+      ],
+      "joint_pass_output": [
+        254,
+        254
+      ]
+    },
+    "low": {
+      "control": {
+        "n": 12,
+        "passed": 10,
+        "call_cases": 8,
+        "call_pass": 6,
+        "abstain_pass": 4,
+        "passed_within_64": 10,
+        "grades": {
+          "fields": 1,
+          "missed": 1,
+          "pass": 10
+        },
+        "output": 494,
+        "prompt": 4750,
+        "expert_bytes": 150826131712,
+        "thinking_including_close": 141,
+        "output_per_pass": 49.4,
+        "expert_bytes_per_pass": 15082613171.2,
+        "peak_kib": 4991292
+      },
+      "candidate": {
+        "n": 12,
+        "passed": 9,
+        "call_cases": 8,
+        "call_pass": 5,
+        "abstain_pass": 4,
+        "passed_within_64": 8,
+        "grades": {
+          "fields": 1,
+          "missed": 2,
+          "pass": 9
+        },
+        "output": 547,
+        "prompt": 4750,
+        "expert_bytes": 151766141952,
+        "thinking_including_close": 245,
+        "output_per_pass": 60.77777777777778,
+        "expert_bytes_per_pass": 16862904661.333334,
+        "peak_kib": 5018392
+      },
+      "wins": [],
+      "losses": [
+        "revised_glob"
+      ],
+      "both": 9,
+      "neither": [
+        "search",
+        "revised_path"
+      ],
+      "joint_pass_output": [
+        339,
+        356
+      ]
+    },
+    "high": {
+      "control": {
+        "n": 12,
+        "passed": 9,
+        "call_cases": 8,
+        "call_pass": 5,
+        "abstain_pass": 4,
+        "passed_within_64": 4,
+        "grades": {
+          "capped_thinking": 1,
+          "missed": 2,
+          "pass": 9
+        },
+        "output": 1694,
+        "prompt": 4750,
+        "expert_bytes": 190030088192,
+        "thinking_including_close": 1432,
+        "output_per_pass": 188.22222222222223,
+        "expert_bytes_per_pass": 21114454243.555557,
+        "peak_kib": 4990872
+      },
+      "candidate": {
+        "n": 12,
+        "passed": 9,
+        "call_cases": 8,
+        "call_pass": 5,
+        "abstain_pass": 4,
+        "passed_within_64": 4,
+        "grades": {
+          "capped_thinking": 1,
+          "missed": 2,
+          "pass": 9
+        },
+        "output": 1447,
+        "prompt": 4750,
+        "expert_bytes": 185886386944,
+        "thinking_including_close": 1171,
+        "output_per_pass": 160.77777777777777,
+        "expert_bytes_per_pass": 20654042993.77778,
+        "peak_kib": 5018416
+      },
+      "wins": [
+        "range"
+      ],
+      "losses": [
+        "revised_path"
+      ],
+      "both": 8,
+      "neither": [
+        "search",
+        "old"
+      ],
+      "joint_pass_output": [
+        528,
+        558
+      ]
+    },
+    "xhigh": {
+      "control": {
+        "n": 12,
+        "passed": 6,
+        "call_cases": 8,
+        "call_pass": 3,
+        "abstain_pass": 3,
+        "passed_within_64": 1,
+        "grades": {
+          "capped_thinking": 6,
+          "pass": 6
+        },
+        "output": 3783,
+        "prompt": 4762,
+        "expert_bytes": 265280247296,
+        "thinking_including_close": 3621,
+        "output_per_pass": 630.5,
+        "expert_bytes_per_pass": 44213374549.333336,
+        "peak_kib": 4991512
+      },
+      "candidate": {
+        "n": 12,
+        "passed": 9,
+        "call_cases": 8,
+        "call_pass": 5,
+        "abstain_pass": 4,
+        "passed_within_64": 2,
+        "grades": {
+          "fields": 1,
+          "pass": 9,
+          "tool": 1,
+          "value": 1
+        },
+        "output": 2116,
+        "prompt": 4762,
+        "expert_bytes": 209370479872,
+        "thinking_including_close": 1734,
+        "output_per_pass": 235.11111111111111,
+        "expert_bytes_per_pass": 23263386652.444443,
+        "peak_kib": 5018548
+      },
+      "wins": [
+        "range",
+        "ambiguous",
+        "revised_path"
+      ],
+      "losses": [],
+      "both": 6,
+      "neither": [
+        "search",
+        "old",
+        "revised_glob"
+      ],
+      "joint_pass_output": [
+        711,
+        536
+      ]
+    }
+  }
+}

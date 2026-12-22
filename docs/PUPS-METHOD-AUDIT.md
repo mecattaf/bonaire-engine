@@ -1,10 +1,10 @@
 # Which preparation actually helps a Pups worker?
 
-**The first experiment to run is a smaller agent loop.** Have one worker
-interpret a request, let host code follow any fully specified evidence
-steps, and compare the verified result with an end-to-end worker. Also
-try the entire request without a model when the inputs are structured.
-Keep the unmodified checkpoint and one-worker baseline through every test.
+**Use a deterministic lookup when the request is already structured.**
+When the model interpreted eight natural requests, a smaller loop cut
+expert traffic substantially and solved one extra case. It also missed
+two ordinary lookups the full procedure handled. Every model arm attempted
+an unwanted lookup for a write request. Keep permissions independent.
 
 This audit covers public and synthetic fixtures in this repository. It
 distinguishes Strix measurements, arithmetic on their receipts and proposed
@@ -50,7 +50,45 @@ and answers differ. Keep them together when splitting data. Reversing
 their order and changing only the returned line is a good test for a
 stale answer surviving a worker reset.
 
-### First paired comparison
+### First paired comparison on eight goals
+
+The [frozen driver](../references/loyal_memory/intent_trial.py) presents four
+unique lookups including two corrections, an absent marker, a duplicate, a
+withdrawal and an unsupported write. It uses a single fictional inventory.
+Only the structured control sees the intended operation directly. The
+others use stock Pups, thinking off, up to 64 generated tokens per call,
+fresh processes and 2,618 slots. The three model arms rotate order.
+The [receipts](../qualification/evidence/2026-12-21/loyal/effort/intent.jsonl)
+keep traffic and score digests without response text. The model never
+contacts a live tool or repository.
+
+| Workflow | Exact / 8 | Model calls | Prompt IDs | Generated IDs | Expert GB |
+|---|---:|---:|---:|---:|---:|
+| Host given the correct intent | 8 | 0 | 0 | 0 | 0 |
+| Model uses tools with the base contract | 3 | 16 | 6,878 | 404 | 210.84 |
+| Same plus step-by-step instructions | 3 | 16 | 7,598 | 404 | 231.15 |
+| Model gives two words or declines, host resolves | 4 | 8 | 822 | 34 | 40.79 |
+
+The base contract specifies exact search, how to handle result counts and
+the citation grammar. It supplies more guidance than a raw user request.
+Both full agents passed absence, duplication and withdrawal. Both gave
+incorrect final answers for the two simple searches and provided no
+evidence on either correction. Both attempted a lookup for the unsupported
+write. None completed a unique lookup exactly.
+
+The compact arm solved both corrections, the moved marker and withdrawal.
+It failed to provide evidence for the simplest lookup, absence and
+duplication. It also caused an unwanted simulated search and read on the
+write request. No write operation existed. Its 80.7% smaller expert volume
+relative to the base contract includes fewer calls, shorter prompts and
+fewer outputs. There is no isolated gain for any one of these changes.
+The four successes include three of four unique lookups. The structured
+control demonstrates only that the resolver works when given correct
+input. Never infer authorization from a well-formed intent. Check scope
+and allowed operation before any real retrieval. Distinguish lack of
+access from an empty result.
+
+### Confirmation plan
 
 Create fresh public miniature projects with an independently generated
 inventory of files, symbols, allowed ranges and expected observations.

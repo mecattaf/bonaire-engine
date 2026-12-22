@@ -133,8 +133,9 @@ restoring all mutable state. Discard it on cancellation or ambiguity.
 
 The [local gate](../engines/loyal/pups/runtime.h) is authoritative.
 It requires a fresh same-boot level-zero lease, a maximum age of five
-seconds, two valid sensors below 82 °C, the 80 °C fan target, no reset
-and sufficient memory. The native CPU budget reserves 3,008 MiB plus
+seconds, two valid sensors below 82 °C, the 80 °C fan target, a clear reset
+flag and sufficient memory. The [live reader](PUPS-ADMISSION.md) leaves that
+flag at zero. Independent kernel log review is essential. The native CPU budget reserves 3,008 MiB plus
 432 MiB of system headroom before allocating 256–4,096 expert slots.
 An added worker needs its own measured memory allowance. Do not spend
 system headroom on transport or a second sequence.

@@ -92,3 +92,12 @@ The lab uses ggml-org/llama.cpp 1f1e6cb26a478c772d8d1c1d456f62ecd1a3be6c
 (MIT). See references/loyal_dense, references/loyal_dense_io and
 kernels/loyal-dense for build, codec and test provenance. No model payloads
 or third-party llama.cpp binaries are included in this source tree.
+
+Qwen4Exp and local MoE research (2026-12-28):
+ggml-org/llama.cpp e07f2c6cb5a89f7a6439f39656fc24d2ad80455e
+https://github.com/ggml-org/llama.cpp
+MIT, see LICENSES/llama-cpp-e07f2c6c.txt. Reference for Qwen4Exp graph
+semantics, sparse selection, tokenizer adapter and comparison diagnostics.
+No linked binary, model or tokenizer data is distributed here.
+Garlic 6b7dee70698a2dd21d0e9509316a23bff6e1557c (GPL-3.0) is an
+additional prompt reuse and lifetime reference. See engines/qwen4/README.md.

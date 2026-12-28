@@ -1,0 +1,32 @@
+--- a/engines/engram/lookup.c
++++ b/engines/engram/lookup.c
+@@ -10,10 +10,9 @@
+     ROWS = 1250028,
+     GROUP = 148,
+     PAGES = 8447,
+-    MAX_TOKENS = 64,
++    MAX_TOKENS = 16384,
+     PAGE = 4096,
+-    DEPTH = 8,
+-    BOUNDARY = 248044
++    DEPTH = 8
+ };
+ /* The authenticated, canonical main.bq4 first tensor is offset by the
+  * 16-byte package prefix relative to the authenticated GGUF. */
+@@ -32,6 +31,7 @@
+     uint64_t tags[SETS * WAYS];
+     uint8_t next[SETS];
+     struct engram_stats stats;
++    uint64_t keys[2 * MAX_TOKENS];
+     struct fragment jobs[2 * MAX_TOKENS * HEADS];
+     unsigned char *pages, *cache;
+ };
+@@ -135,7 +135,7 @@
+     memset(dst, 0, size);
+     struct loyal_history h = *history;
+     struct engram_stats delta = {0};
+-    uint64_t keys[2 * MAX_TOKENS];
++    uint64_t *keys = e->keys;
+     size_t n = 0;
+     for (unsigned i = 0; i < count; ++i) {
+         struct loyal_history before = h;

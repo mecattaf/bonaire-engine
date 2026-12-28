@@ -17,3 +17,7 @@ slots.sha256
 signs-*.f32
 steps.f32
 *.tern
+
+# Local Qwen4 weight packages
+*.bq4
+*.bq4.index

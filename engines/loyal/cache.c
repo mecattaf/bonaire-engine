@@ -396,7 +396,8 @@ static unsigned char *replace_clean(struct loyal_cache *c, unsigned char *host) 
  * only until the next retired fence, including across host evictions. */
 static void stream(struct loyal_cache *c, uint32_t layer, const uint32_t *ids,
                    unsigned n, unsigned rows, unsigned char *verified, int in_host,
-                   uint32_t gate[][4], uint32_t down[][4]) {
+                   uint32_t gate[][4], uint32_t down[][4],
+                   const unsigned char *admit) {
     struct loyal_transfers *t = &c->traffic;
     t->routes += rows;
     t->gpu_hit += rows * 8 - n;
@@ -466,11 +467,22 @@ static void stream(struct loyal_cache *c, uint32_t layer, const uint32_t *ids,
             detach(old);
         }
         if (!in_host) memcpy(host, verified, LOYAL_SLOT_BYTES);
-        append(&c->host, e, host);
-        copy_transient(c, i, ids[i], verified);
+        unsigned char *dst = transient(c, i);
+        if (admit && admit[i] == 2 && c->gpu.available) {
+            /* The verified group already includes a second consumer. Use
+             * a free permanent slot directly, keeping the normal shadow. */
+            dst = replace_clean(c, host);
+            e->used = t->routes;
+            append(&c->gpu, e, dst);
+            ++t->gpu_writes;
+        } else {
+            if (admit && admit[i]) protect(c, e, host);
+            else append(&c->host, e, host);
+            copy_transient(c, i, ids[i], verified);
+        }
         verified += LOYAL_SLOT_BYTES;
         ++t->file;
-        planes(gpu_offset(c, transient(c, i)), ids[i], gate[i], down[i]);
+        planes(gpu_offset(c, dst), ids[i], gate[i], down[i]);
     }
 }
 
@@ -513,7 +525,7 @@ int loyal_cache_route(struct loyal_cache *c, uint32_t layer, const uint32_t expe
                 c->host.available -= count;
             }
             if (hole) --c->empty;
-            stream(c, layer, experts, 8, 1, verified, unused || hole, gate_up, down);
+            stream(c, layer, experts, 8, 1, verified, unused || hole, gate_up, down, NULL);
             return 0;
         }
         for (unsigned pass = 0; pass < 2; ++pass) {
@@ -538,6 +550,27 @@ int loyal_cache_route(struct loyal_cache *c, uint32_t layer, const uint32_t expe
     return 0;
 }
 
+/* Up to sixteen unique requests. Confirm the whole group before mutations. */
+static int verified_group(struct loyal_cache *c, uint32_t layer, const uint32_t *unique,
+                          unsigned n, unsigned rows, const uint32_t *missing, unsigned count,
+                          uint32_t gate[16][4], uint32_t down[16][4],
+                          const unsigned char *admit) {
+    int unused = count && count <= c->host.available;
+    unsigned char *verified = unused ? c->host.unused : c->stage + LOYAL_SLOT_BYTES;
+    if (count && c->many(c->ctx, missing, count > 8 ? 8 : count, verified))
+        return -1;
+    if (count > 8 && c->many(c->ctx, missing + 8, count - 8,
+                             unused ? verified + 8 * LOYAL_SLOT_BYTES : c->write->second))
+        return -1;
+    if (unused) {
+        c->host.unused += count * LOYAL_SLOT_BYTES;
+        c->host.available -= count;
+    }
+    memset(gate, 0xff, 16 * sizeof(gate[0]));
+    stream(c, layer, unique, n, rows, verified, unused, gate, down, admit);
+    return 0;
+}
+
 int loyal_cache_route_pair(struct loyal_cache *c, uint32_t layer, const uint32_t ids[16],
                            struct loyal_offsets out[2]) {
     if (!out) return -1;
@@ -559,19 +592,7 @@ int loyal_cache_route_pair(struct loyal_cache *c, uint32_t layer, const uint32_t
         if (!c->entries[key].owner) missing[count++] = key;
     }
 
-    int unused = count && count <= c->host.available;
-    unsigned char *verified = unused ? c->host.unused : c->stage + LOYAL_SLOT_BYTES;
-    if (count && c->many(c->ctx, missing, count > 8 ? 8 : count, verified))
-        return -1;
-    if (count > 8 && c->many(c->ctx, missing + 8, count - 8,
-                             unused ? verified + 8 * LOYAL_SLOT_BYTES : c->write->second))
-        return -1;
-    if (unused) {
-        c->host.unused += count * LOYAL_SLOT_BYTES;
-        c->host.available -= count;
-    }
-    memset(gate, 0xff, sizeof(gate));
-    stream(c, layer, unique, n, 2, verified, unused, gate, down);
+    if (verified_group(c, layer, unique, n, 2, missing, count, gate, down, NULL)) return -1;
     for (unsigned i = 0; i < 16; ++i) {
         memcpy(out[i / 8].gate_up[i % 8], gate[index[i]], sizeof(gate[0]));
         memcpy(out[i / 8].down[i % 8], down[index[i]], sizeof(down[0]));
@@ -633,4 +654,8 @@ int loyal_cache_prefill(struct loyal_cache *c, uint32_t layer, size_t count,
 
 #if defined(LOYAL_AGE_TILE_EXPERIMENT) && LOYAL_AGE_TILE_EXPERIMENT
 #include "bonaire/age_tile.inc"
+#endif
+
+#if defined(LOYAL_STRIP_EXPERIMENT) && LOYAL_STRIP_EXPERIMENT
+#include "strip.inc"
 #endif

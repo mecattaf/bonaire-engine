@@ -1,0 +1,16 @@
+{
+  "source": "Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf",
+  "revision": "81a0b3d826fcfb27cdc3a04ee91df94218a451d7",
+  "reconstructed_sha256": "15de1f950864ffa55ab2dcfe1da06addb69cff87e83538afed2165024d329e05",
+  "file_bytes": 36007915520,
+  "records": 10240,
+  "expert_bytes": 19503513600,
+  "strides": [
+    1769472,
+    2039808
+  ],
+  "bank_offset": 16504401920,
+  "contains_weights": true,
+  "console_qualified": false,
+  "inference_supported": false
+}

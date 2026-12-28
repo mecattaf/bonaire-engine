@@ -1,0 +1,18 @@
+[
+  {
+    "kind": "main",
+    "lookups": 10,
+    "records": 120,
+    "injected_failures_rejected": 4,
+    "bytes_read": 228703040,
+    "calls": 132
+  },
+  {
+    "kind": "draft",
+    "lookups": 5,
+    "records": 3,
+    "injected_failures_rejected": 3,
+    "bytes_read": 6174368,
+    "calls": 9
+  }
+]

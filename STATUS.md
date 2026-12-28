@@ -1,5 +1,14 @@
 # Implementation frontier
 
+## 28 December 2026 — Internal storage and model experiments
+
+[Local model labs](docs/LOCAL-MODEL-LABS.md) cover Pups, Qwen4Exp and
+[the two Granite image decoders](docs/IMAGE-LABS.md). The target is a single
+original console using its internal drive for the OS and all inference data.
+Earlier network-root measurements are historical. The new experiments run
+on isolated compute. Physical local boot, disk service and execution of the
+new graphs remain unverified. Keep the deployment and thermal gates intact.
+
 ## 22 December 2026 — Pups on one original machine
 
 [PS4 paired inference measurements](docs/PUPS-PAIR-RESULTS.md) cover the
@@ -187,7 +196,7 @@ Primary reference: Garlic upstream e8263d9cea086297d826092b668d5c86a89a793a. Orb
 
 Console gates A1-A5, STAGE 0, M1 and STAGES 1-3 remain open. The first console artifact is a preview, with abort conditions and prerequisites in qualification/run-cards/linux-preview.md. It does not qualify the full C1 drop or any throughput comparison.
 
-Preserved Linux preview: `/home/tom/today/ps4/drops/linux-fe7dd9d9be5e/bonaire-console-fe7dd9d9be5e.tar.zst`, source `fe7dd9d9be5ee8cb642c9e82569d384546887b24`, SHA256 `1cd8ebacb31d61ff3de3030b890d768e710df5cba595120a73e374a2ae3a8b7c`. Static build passes 12 host tests, Jaguar ISA audit and four restricted-QEMU integration tests. All 27 archive manifest entries, embedded source revision, binary revision/hash, static linkage and dependency notices verify after extraction. The unchanged offline fixture snapshot at `102bb08` passes 67 tests. See qualification/evidence/linux-preview/ for raw logs and receipts.
+Preserved Linux preview: `bonaire-console-fe7dd9d9be5e.tar.zst`, source `fe7dd9d9be5ee8cb642c9e82569d384546887b24`, SHA256 `1cd8ebacb31d61ff3de3030b890d768e710df5cba595120a73e374a2ae3a8b7c`. Static build passes 12 host tests, Jaguar ISA audit and four restricted-QEMU integration tests. All 27 archive manifest entries, embedded source revision, binary revision/hash, static linkage and dependency notices verify after extraction. The unchanged offline fixture snapshot at `102bb08` passes 67 tests. See qualification/evidence/linux-preview/ for raw logs and receipts.
 
 Preserved Orbis instrumentation: default package SHA256 `d6c75514afaf2520c6c313048d27cb33866450add3b7bdaa67dc5360ebd8970c` under `ps4/drops/orbis-d6c75514afaf/`; optional raw-clock candidate SHA256 `614bdbeff135ad5c808030108e84e3147009991c0e2c5ec0ec049d223eccbda0` under `ps4/drops/orbis-clocks-614bdbeff135/`. Each builds and passes 29 file/package checks; hardware behavior remains unverified. Both preserve the canonical control bundle. Their full corresponding source archive is beside the drops. Control weights are hash/index-verified on Strix only, and are transferred separately by the operator.
 

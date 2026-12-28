@@ -101,3 +101,12 @@ semantics, sparse selection, tokenizer adapter and comparison diagnostics.
 No linked binary, model or tokenizer data is distributed here.
 Garlic 6b7dee70698a2dd21d0e9509316a23bff6e1557c (GPL-3.0) is an
 additional prompt reuse and lifetime reference. See engines/qwen4/README.md.
+
+IBM Granite Vision 5.0 4B GGUF ece35908dd121d0c881e24aab3808aac13653b67
+and Granite Docling V2 2B MLX 893a0b601f59a2d0415f683236c02b69f99fd8c5
+(Apache-2.0) provide formats and test inputs. See docs/IMAGE-LABS.md.
+The CPU frontends use external llama.cpp mtmd at the MIT revision above
+and Transformers 5.23.0 (Apache-2.0). The Vision decoder uses our direct
+ggml format readers. Qwen4-35B-A3B c93e56b88723044caa5fb44d752795e41f7a0cc8
+provides comparison rows for the Engram precision experiment. No model
+data, frontend dependencies or generated GPU binaries are added here.

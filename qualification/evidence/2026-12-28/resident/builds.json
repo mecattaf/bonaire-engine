@@ -1,0 +1,68 @@
+{
+  "vision": {
+    "offline": {
+      "status": "pass",
+      "target": "gfx704-bonaire",
+      "bundle_sha256": "37b9b58d516d9eb6a69e2496ab8e0a8cf04a973da202cbefaa2fa067d3cf80be",
+      "contains_gpu_execution": false,
+      "console_qualified": false,
+      "kernel_count": 11,
+      "covered_bytes": 33344,
+      "text_bytes": 33344,
+      "text_sha256": "8b2dd77c4eebd01382d20c53aeb928e7028e8d7923cecd20292107298b3310f8",
+      "disassembly_sha256": "1af23afa1fe1eaf5a21f59a78ff67463c9b6516c9cdee03ed64cac96d0a4a701",
+      "instruction_policy_pass": true,
+      "roundtrip_byte_exact": true
+    },
+    "lab": {
+      "target": "gfx1151",
+      "wavefront_size": 64,
+      "source_sha256": "9f6b9430064c330b3827a65b86dfb5c8f47edc817b10358c4f8a72fe13546939",
+      "module_sha256": "c7e3015bb7ea6346ec4cc40fd2f920f3367e98baf68426ec20ebc89bb4bc7276"
+    }
+  },
+  "docling": {
+    "offline": {
+      "status": "pass",
+      "target": "gfx704-bonaire",
+      "bundle_sha256": "356328bd8609534e32874624b8508ec275d346b925d420729f27c94c5c16235e",
+      "contains_gpu_execution": false,
+      "console_qualified": false,
+      "kernel_count": 10,
+      "covered_bytes": 12844,
+      "text_bytes": 12844,
+      "text_sha256": "0a2351761894d3cd8abd6304f2f67169570873c233c20751f3ae60a2179f3294",
+      "disassembly_sha256": "9a1909b7ea262fd71411c6bb32fa77fbb8d909733deb375c481b74ff90db3435",
+      "instruction_policy_pass": true,
+      "roundtrip_byte_exact": true
+    },
+    "lab": {
+      "target": "gfx1151",
+      "wavefront_size": 64,
+      "source_sha256": "71cf76aafb7eaef3af143fd4f4a038c91dce3990df998a78ac3305d4e3ef5b5f",
+      "module_sha256": "329f2c282864a01c9626835033d1926cf9cefe85ee84cfad4d7a11b8e37bf60c"
+    }
+  },
+  "engram": {
+    "offline": {
+      "status": "pass",
+      "target": "gfx704-bonaire",
+      "bundle_sha256": "3f26fdaacf372a306dce38aff9da68f27f1bf402bcfcae536455f34ff0a508c9",
+      "contains_gpu_execution": false,
+      "console_qualified": false,
+      "kernel_count": 2,
+      "covered_bytes": 600,
+      "text_bytes": 600,
+      "text_sha256": "4e4b5d788c850b0233a42196ddfa4f3f1289394046b7bc6850d0725a5d85ccb2",
+      "disassembly_sha256": "5e133ed6a5842fe9b89448b38dbd263730103e9c9df7fa933b873730abb0cdb8",
+      "instruction_policy_pass": true,
+      "roundtrip_byte_exact": true
+    },
+    "lab": {
+      "target": "gfx1151",
+      "wavefront_size": 64,
+      "source_sha256": "d2aecdf25b7aba072a11438849c37e57ae65b7195fe8faf9db99342fcef2cb9d",
+      "module_sha256": "469350d3c9a8fe0d31899741e61fe506d40aebc179240f112456bbc852fba50e"
+    }
+  }
+}

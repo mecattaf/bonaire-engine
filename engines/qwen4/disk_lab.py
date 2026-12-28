@@ -14,6 +14,7 @@ import json
 from pathlib import Path
 import socket
 
+from engines.common.local_files import check_local_tree, require_regular_local
 from engines.qwen4 import integrity
 from engines.qwen4.graph import MODULES, CONTEXT, EMBED, PLE
 from engines.qwen4.residency import Exclusive
@@ -101,11 +102,27 @@ def generate(g, tokens, length):
 
 
 def trial(
-    folder, modules, vocab_tool, case, length, slots=256, host=552, promote=False, mixed=False
+    folder,
+    modules,
+    vocab_tool,
+    case,
+    length,
+    slots=256,
+    host=552,
+    promote=False,
+    mixed=False,
+    predict=False,
 ):
+    if predict and (mixed or promote):
+        raise ValueError("predict includes its own admission policy")
     devices = [name for _, name in socket.if_nameindex()]
     if devices != ["lo"]:
         raise ValueError("require an isolated network namespace")
+    with vocab_tool.open("rb") as tool:
+        require_regular_local(tool.fileno())
+    sources = MODULES + [("qwen-twin", "twin.cl")]
+    for mod, _ in sources:
+        check_local_tree(modules / mod)
     with ExitStack() as stack:
         f = stack.enter_context((folder / "main.bq4").open("rb"))
         cat = stack.enter_context((folder / "main.bq4.index").open("rb"))
@@ -117,17 +134,22 @@ def trial(
             raise ValueError("prompt roundtrip")
         d = Device(modules, None)
         stack.callback(d.close)
-        for mod in MODULES + [("qwen-twin", "twin.cl")]:
+        for mod in sources:
             d.load(*mod)
-        g = PairGraph(
-            d,
-            f,
-            layout,
-            slots,
-            pool=partial(
-                Mixed if mixed else Promote if promote else Exclusive, host=host, half_life=8
-            ),
-        )
+        if predict:
+            from engines.qwen4.predict import PredictGraph
+
+            g = PredictGraph(d, f, layout, slots, host=host)
+        else:
+            g = PairGraph(
+                d,
+                f,
+                layout,
+                slots,
+                pool=partial(
+                    Mixed if mixed else Promote if promote else Exclusive, host=host, half_life=8
+                ),
+            )
         result = generate(g, tokens, length)
         answer = vocab.decode(result["output"])
         return dict(
@@ -136,7 +158,8 @@ def trial(
             interfaces=devices,
             console_qualified=False,
             slots=slots,
-            promote=promote or mixed,
+            promote=promote or mixed or predict,
+            predict=predict,
             mixed=mixed,
             host=host,
             host_capacity_bytes=host * sum(g.pool),
@@ -160,11 +183,21 @@ if __name__ == "__main__":
     ap.add_argument("--host", type=int, default=552)
     ap.add_argument("--promote", action="store_true")
     ap.add_argument("--mixed", action="store_true", help="Promotion with dual-timescale eviction")
+    ap.add_argument("--predict", action="store_true", help="Single-read route score retention")
     a = ap.parse_args()
     print(
         json.dumps(
             trial(
-                a.models, a.modules, a.vocab, a.case, a.steps, a.slots, a.host, a.promote, a.mixed
+                a.models,
+                a.modules,
+                a.vocab,
+                a.case,
+                a.steps,
+                a.slots,
+                a.host,
+                a.promote,
+                a.mixed,
+                a.predict,
             ),
             indent=2,
         )

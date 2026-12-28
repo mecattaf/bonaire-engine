@@ -13,3 +13,18 @@ int strip_read_many(void *bank, const uint32_t *ids, size_t count, void *dst) {
             return -1;
     return 0;
 }
+
+/* Use existing verified reads for adjacent requested IDs only. Never fetch
+ * gaps and never reorder the destination slots of a verified group. */
+int strip_read_runs(void *bank, const uint32_t *ids, size_t count, void *dst) {
+    if (!ids || !dst || count < 1 || count > 8) return -1;
+    for (size_t j = 0; j < count;) {
+        uint32_t run = 1;
+        while (run < LOYAL_MAX_RUN && j + run < count && ids[j + run] == ids[j] + run)
+            ++run;
+        if (loyal_bank_read_run(bank, ids[j], run, (unsigned char *)dst + j * LOYAL_SLOT_BYTES))
+            return -1;
+        j += run;
+    }
+    return 0;
+}

@@ -1,0 +1,194 @@
+{
+  "review": {
+    "model": "0fd0bfd5114e9bb85a1423a2908c6eac22ccdc66",
+    "device": "AMD Radeon 8060S Graphics",
+    "console_qualified": false,
+    "timed": false,
+    "source_sha256": "f872addd0605d738b86df4300ec21dccd961b60565c6a43001b7c4699ace8081",
+    "owner_sha256": "3134313dcbd10f4af6675be6a8b4423bf69c2ede821c27d7e0c85f33e2f9dd98",
+    "input_sha256": "4adb378af2fa853b34f24d7f4ae2fa90a9d694249f0506daeb81c251feb460db",
+    "tiles": [
+      164
+    ],
+    "width": 8,
+    "feedback": 63,
+    "bitwise_equal": true,
+    "prompt_policy": {
+      "tail": true,
+      "slots": 1941
+    },
+    "strip_cache_sha256": "4b014785325b54241a8f589a4db4409ba2bb51c3f2b2c5930fc0a89962178356",
+    "control": {
+      "prompt": {
+        "routes": 6560,
+        "file": 6013,
+        "gpu_hit": 46467,
+        "host_hit": 0,
+        "gpu_writes": 6013,
+        "gpu_reads": 0,
+        "preads": 6013,
+        "bundles_8": 4346,
+        "bundles_4": 2129,
+        "bundles_2": 2900,
+        "bundles_1": 3396,
+        "stages": 394,
+        "consumers": 52480,
+        "unique": 6013
+      },
+      "total": {
+        "routes": 9080,
+        "file": 8447,
+        "gpu_hit": 57871,
+        "host_hit": 6322,
+        "gpu_writes": 14769,
+        "gpu_reads": 0,
+        "preads": 8447,
+        "bundles_8": 4346,
+        "bundles_4": 2129,
+        "bundles_2": 2900,
+        "bundles_1": 23556,
+        "stages": 2914,
+        "consumers": 72640,
+        "unique": 26173
+      }
+    },
+    "tail": {
+      "prompt": {
+        "routes": 6560,
+        "file": 6013,
+        "gpu_hit": 46467,
+        "host_hit": 0,
+        "gpu_writes": 6013,
+        "gpu_reads": 0,
+        "preads": 3079,
+        "bundles_8": 4346,
+        "bundles_4": 2129,
+        "bundles_2": 2900,
+        "bundles_1": 3396,
+        "stages": 394,
+        "consumers": 52480,
+        "unique": 6013
+      },
+      "total": {
+        "routes": 9080,
+        "file": 7776,
+        "gpu_hit": 58151,
+        "host_hit": 6713,
+        "gpu_writes": 14489,
+        "gpu_reads": 0,
+        "preads": 4840,
+        "bundles_8": 4346,
+        "bundles_4": 2129,
+        "bundles_2": 2900,
+        "bundles_1": 23556,
+        "stages": 2914,
+        "consumers": 72640,
+        "unique": 26173
+      }
+    },
+    "packets": {
+      "count": 227,
+      "sha256": "46efa37763e8b80d1915142f648af281e31fe7166d7cdacc304ac0c4a20b2b2a"
+    },
+    "frontiers": {
+      "count": 64,
+      "sha256": "3ffad2c0c0022ab8e54a0a22fe3dc3159dc9186232a2b2b09c682a46537adae9"
+    }
+  },
+  "indexed": {
+    "model": "0fd0bfd5114e9bb85a1423a2908c6eac22ccdc66",
+    "device": "AMD Radeon 8060S Graphics",
+    "console_qualified": false,
+    "timed": false,
+    "source_sha256": "f872addd0605d738b86df4300ec21dccd961b60565c6a43001b7c4699ace8081",
+    "owner_sha256": "3134313dcbd10f4af6675be6a8b4423bf69c2ede821c27d7e0c85f33e2f9dd98",
+    "input_sha256": "bc528c647ea4526b5ec8b4a87dbea63378ea4ea836fd4a954b0eb7431d20ec39",
+    "tiles": [
+      148
+    ],
+    "width": 8,
+    "feedback": 63,
+    "bitwise_equal": true,
+    "prompt_policy": {
+      "tail": true,
+      "slots": 1944
+    },
+    "strip_cache_sha256": "4b014785325b54241a8f589a4db4409ba2bb51c3f2b2c5930fc0a89962178356",
+    "control": {
+      "prompt": {
+        "routes": 5920,
+        "file": 5743,
+        "gpu_hit": 41617,
+        "host_hit": 0,
+        "gpu_writes": 5743,
+        "gpu_reads": 0,
+        "preads": 5743,
+        "bundles_8": 3860,
+        "bundles_4": 1971,
+        "bundles_2": 2676,
+        "bundles_1": 3244,
+        "stages": 377,
+        "consumers": 47360,
+        "unique": 5743
+      },
+      "total": {
+        "routes": 8440,
+        "file": 8313,
+        "gpu_hit": 53064,
+        "host_hit": 6143,
+        "gpu_writes": 14456,
+        "gpu_reads": 0,
+        "preads": 8313,
+        "bundles_8": 3860,
+        "bundles_4": 1971,
+        "bundles_2": 2676,
+        "bundles_1": 23404,
+        "stages": 2897,
+        "consumers": 67520,
+        "unique": 25903
+      }
+    },
+    "tail": {
+      "prompt": {
+        "routes": 5920,
+        "file": 5743,
+        "gpu_hit": 41617,
+        "host_hit": 0,
+        "gpu_writes": 5743,
+        "gpu_reads": 0,
+        "preads": 3066,
+        "bundles_8": 3860,
+        "bundles_4": 1971,
+        "bundles_2": 2676,
+        "bundles_1": 3244,
+        "stages": 377,
+        "consumers": 47360,
+        "unique": 5743
+      },
+      "total": {
+        "routes": 8440,
+        "file": 7765,
+        "gpu_hit": 52801,
+        "host_hit": 6954,
+        "gpu_writes": 14719,
+        "gpu_reads": 0,
+        "preads": 5082,
+        "bundles_8": 3860,
+        "bundles_4": 1971,
+        "bundles_2": 2676,
+        "bundles_1": 23404,
+        "stages": 2897,
+        "consumers": 67520,
+        "unique": 25903
+      }
+    },
+    "packets": {
+      "count": 211,
+      "sha256": "11b7094fdfe6d4a348765bc0958d3d01677a5179bf63d7bd97c735249f08483e"
+    },
+    "frontiers": {
+      "count": 64,
+      "sha256": "824600ed0ba0adeff6af2a28b5668144e1a7020cba50241100aa348b28fa4cbe"
+    }
+  }
+}

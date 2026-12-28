@@ -71,10 +71,13 @@ def library():
     lib.loyal_bank_open.restype = p
     lib.loyal_bank_close.argtypes = [p]
     lib.loyal_bank_close.restype = None
+    lib.loyal_bank_reads.argtypes = [p]
+    lib.loyal_bank_reads.restype = c.c_uint64
     lib.loyal_bank_verified_slots.argtypes = [p]
     lib.loyal_bank_verified_slots.restype = c.c_uint64
     lib.loyal_strip_create.argtypes = [p, size, p, size, p, p, p]
     lib.loyal_strip_create.restype = p
+    lib.loyal_strip_enable_tail.argtypes = [p]
     lib.loyal_strip_describe.argtypes = [p, p, c.c_uint, c.c_uint, c.c_uint, p, p, p, p]
     lib.loyal_strip_begin.argtypes = [p, c.c_uint, c.c_uint, p]
     lib.loyal_strip_next.argtypes = [p, c.POINTER(Work)]
@@ -146,7 +149,7 @@ def jobs(work, ids, slots, seen, covered, width):
 class Owner:
     """No mutation between ticket issue and the final dispatch fence."""
 
-    def __init__(self, dev, bank, rows, slots=1958, hosts=2048):
+    def __init__(self, dev, bank, rows, slots=1958, hosts=2048, *, tail=False):
         if not (1 <= rows <= 256 and 24 <= slots <= 1958 and 8 <= hosts <= 3625):
             raise ValueError("invalid owner bounds")
         self.d, self.rows, self.slots = dev, rows, slots
@@ -180,11 +183,13 @@ class Owner:
                 self.host.ctypes.data,
                 self.host.nbytes,
                 self.lib.loyal_bank_read,
-                self.lib.strip_read_many,
+                self.lib.strip_read_runs if tail else self.lib.strip_read_many,
                 self.bank,
             )
             if not self.owner:
                 raise ValueError("cache initialization failed")
+            if tail and self.lib.loyal_strip_enable_tail(self.owner):
+                raise ValueError("tail admission failed")
         except Exception:
             self.close()
             raise
@@ -206,6 +211,7 @@ class Owner:
         )
         if result["file"] != self.lib.loyal_bank_verified_slots(self.bank) or result["gpu_reads"]:
             raise ValueError("cache integrity")
+        result["preads"] = self.lib.loyal_bank_reads(self.bank)
         return dict(**result, **self.stats)
 
     def _buf(self, name, size):

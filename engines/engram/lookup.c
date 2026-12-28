@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
-#include "lookup.h"
+#include "groups.h"
+#define GROUP_PAGE UINT32_C(0x80000000)
 #include <stdlib.h>
 #include <string.h>
 
@@ -25,6 +26,7 @@ struct fragment {
 };
 struct engram {
     enum engram_format format;
+    struct engram_groups *groups;
     size_t packet;
     void *ctx;
     int (*guard)(void *);
@@ -60,13 +62,26 @@ struct engram *engram_create(enum engram_format format, void *ctx, int (*guard)(
 }
 void engram_destroy(struct engram *e) {
     if (e) {
+        groups_destroy(e->groups);
         free(e->cache);
         free(e->pages);
         free(e);
     }
 }
 size_t engram_bytes(const struct engram *e) {
-    return e ? sizeof *e + DEPTH * PAGE + (e->cache ? SETS * WAYS * (e->packet / 2) : 0) : 0;
+    return e ? sizeof *e + groups_bytes(e->groups) + DEPTH * PAGE +
+                   (e->cache ? SETS * WAYS * (e->packet / 2) : 0)
+             : 0;
+}
+int engram_attach_groups(struct engram *e, const void *index, size_t index_bytes, uint32_t count,
+                         size_t bank_bytes, const unsigned char root[32], void *ctx,
+                         int (*guard)(void *),
+                         int (*read_pages)(void *, const uint32_t *, size_t, void *)) {
+    if (!e || e->groups || e->stats.tokens || e->guard(e->ctx))
+        return -1;
+    e->groups = groups_create(e->format, index, index_bytes, count, bank_bytes, root, ctx, guard,
+                              read_pages);
+    return e->groups ? 0 : -1;
 }
 int engram_stats(const struct engram *e, struct engram_stats *dst) {
     if (!e || !dst)
@@ -129,7 +144,7 @@ static unsigned qwen(struct fragment *j, uint32_t row, uint32_t off) {
 int engram_fetch(struct engram *e, struct loyal_history *history, const uint32_t *tokens,
                  size_t count, unsigned char *dst, size_t capacity) {
     if (!e || !history || !tokens || !dst || !count || count > MAX_TOKENS ||
-        capacity < count * e->packet || e->guard(e->ctx))
+        capacity < count * e->packet || e->guard(e->ctx) || groups_guard(e->groups))
         return -1;
     const size_t size = count * e->packet;
     memset(dst, 0, size);
@@ -155,6 +170,14 @@ int engram_fetch(struct engram *e, struct loyal_history *history, const uint32_t
                     ++delta.pair_hits;
                 continue;
             }
+            uint32_t page;
+            uint16_t at;
+            if (groups_lookup(e->groups, before, tokens[i], half, &page, &at)) {
+                e->jobs[n++] =
+                    (struct fragment){GROUP_PAGE | page, base, at, (uint16_t)(e->packet / 2)};
+                ++delta.spans;
+                continue;
+            }
             for (unsigned k = 0; k < 8; ++k) {
                 const uint32_t row = ids[8 * half + k];
                 if (row >= 128u * ROWS)
@@ -175,13 +198,22 @@ int engram_fetch(struct engram *e, struct loyal_history *history, const uint32_t
     for (size_t pos = 0; pos < n;) {
         uint32_t pages[DEPTH];
         size_t first = pos, len = 0;
-        while (pos < n && len < DEPTH) {
+        uint32_t group = e->jobs[pos].page & GROUP_PAGE;
+        while (pos < n && len < DEPTH && (e->jobs[pos].page & GROUP_PAGE) == group) {
             uint32_t page = pages[len++] = e->jobs[pos].page;
             do {
                 ++pos;
             } while (pos < n && e->jobs[pos].page == page);
         }
-        if (e->guard(e->ctx) || e->read_pages(e->ctx, pages, len, e->pages))
+        if (e->guard(e->ctx) || groups_guard(e->groups))
+            goto fail;
+        if (group) {
+            uint32_t local[DEPTH];
+            for (size_t j = 0; j < len; ++j)
+                local[j] = pages[j] & ~GROUP_PAGE;
+            if (groups_read(e->groups, local, len, e->pages))
+                goto fail;
+        } else if (e->read_pages(e->ctx, pages, len, e->pages))
             goto fail;
         ++delta.batches;
         delta.pages += len;
@@ -193,7 +225,7 @@ int engram_fetch(struct engram *e, struct loyal_history *history, const uint32_t
             memcpy(dst + j.dst, e->pages + lane * PAGE + j.at, j.count);
         }
     }
-    if (e->guard(e->ctx))
+    if (e->guard(e->ctx) || groups_guard(e->groups))
         goto fail;
     for (size_t i = 0; i < count * 2; ++i)
         store(e, keys[i], dst + i * (e->packet / 2));

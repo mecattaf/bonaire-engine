@@ -3,15 +3,16 @@
 
 import argparse
 import hashlib
+import socket
 import json
 from pathlib import Path
 
 import numpy as np
 
 from engines.loyal.bonaire.test_tentative_hip import recurrent
-from engines.loyal.plan import REVISION
+from engines.loyal.plan import REVISION, SLOT
 from engines.loyal.prepare import verify
-from engines.common.local_files import check_pups, require_regular_local
+from engines.common.local_files import check_local_tree, check_pups, require_regular_local
 from references.loyal_gpu.device import Device, ROOT, digest
 from references.loyal_gpu.index import CONTEXT, Index
 from references.loyal_gpu.step import ENGRAM, Graph, MODULES, records
@@ -20,7 +21,7 @@ from references.loyal_trace import BASE, Dense
 
 
 class Prompt(Graph):
-    def __init__(self, d, root, rows):
+    def __init__(self, d, root, rows, **policy):
         self.dev = d
         self.pos, self.limit = 0, CONTEXT
         self.history = []
@@ -32,7 +33,7 @@ class Prompt(Graph):
         d.load("loyal-graph-index", "index.cl")
         self.index = Index(d)
         self.x, self.h = d.buffer("x", 8192 * 4), d.buffer("blend", 2048 * 4)
-        self.experts = Owner(d, root / "bank", rows)
+        self.experts = Owner(d, root / "bank", rows, **policy)
         self.pages = pages.open("rb")
 
     def gather(self, prefix):
@@ -148,12 +149,12 @@ def state(g):
     return dict(pos=g.pos, recurrent=recurrent(d), kv_index=h.hexdigest(), history=g.history)
 
 
-def trial(root, lab, tokens, chunks, feedback, strip, width):
+def trial(root, lab, tokens, chunks, feedback, strip, width, **policy):
     d = Device(lab, Dense(root / "source"))
     g = None
     try:
         g = (
-            Prompt(d, root, max(chunks))
+            Prompt(d, root, max(chunks), **policy)
             if strip
             else Graph(d, root / "bank", root / "pages", 1958, 2048, indexed=True)
         )
@@ -189,7 +190,29 @@ def trial(root, lab, tokens, chunks, feedback, strip, width):
         d.close()
 
 
+def prompt_policy(tiles, *, tail=False, charge_scratch=False):
+    """16 transient slots are already part of the 1,958 mapped slots."""
+    if not tiles or not all(type(n) is int and 1 <= n <= 256 for n in tiles):
+        raise ValueError("invalid prompt tile size")
+    policy = {}
+    if tail:
+        if len(tiles) != 1 or tiles[0] <= 2:
+            raise ValueError("tail admission expects one grouped prompt")
+        policy["tail"] = True
+    if charge_scratch:
+        # Keep the 64-row control's mapped plus strip allocation budget.
+        extra = max(0, max(tiles) - 64) * 140320
+        policy["slots"] = 1958 - (extra + SLOT - 1) // SLOT
+    return policy
+
+
 def run(args):
+    charge = getattr(args, "charge_scratch", False)
+    policy = prompt_policy(args.tiles, tail=getattr(args, "tail", False), charge_scratch=charge)
+    if [name for _, name in socket.if_nameindex()] != ["lo"]:
+        raise ValueError("require an isolated network namespace")
+    for module in (*MODULES, "loyal-strip", "loyal-graph-index"):
+        check_local_tree(args.lab / module)
     check_pups(args.root)
     verify(args.root / "source")
     with args.tokens.open("rb") as f:
@@ -207,7 +230,9 @@ def run(args):
     tokens = tokens[:count]
     base = (args.root, args.lab, tokens, args.tiles, args.feedback)
     ref, info = trial(*base, False, 1)
-    actual, profile = trial(*base, True, args.width)
+    actual, profile = trial(*base, True, args.width, **policy)
+    if charge and profile["expert_scratch"] + policy["slots"] * SLOT > 64 * 140320 + 1958 * SLOT:
+        raise ValueError("strip scratch exceeds control budget")
     if info["device"] != profile["device"]:
         raise ValueError("device changed")
     if ref != actual:
@@ -233,6 +258,8 @@ def run(args):
         width=args.width,
         feedback=args.feedback,
         bitwise_equal=True,
+        prompt_policy=policy,
+        strip_cache_sha256=digest(ROOT / "engines/loyal/strip.inc"),
         scalar=info,
         strip=profile,
         **ref,
@@ -247,4 +274,10 @@ if __name__ == "__main__":
     p.add_argument("--tiles", type=int, nargs="+", required=True)
     p.add_argument("--feedback", type=int, default=1)
     p.add_argument("--width", type=int, choices=[1, 2, 4, 8], default=8)
+    p.add_argument("--tail", action="store_true", help="Rank admissions by the last prompt rows")
+    p.add_argument(
+        "--charge-scratch",
+        action="store_true",
+        help="Charge extra strip scratch against mapped slots",
+    )
     print(json.dumps(run(p.parse_args()), indent=2))

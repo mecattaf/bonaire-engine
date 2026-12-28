@@ -1,0 +1,85 @@
+{
+  "console_qualified": false,
+  "summary": {
+    "primary": {
+      "cases": 6,
+      "prompt": 262,
+      "feedback": 728,
+      "generated": 734,
+      "layer_routes": 39600,
+      "routed_experts": 316800,
+      "readback_payload_bytes": 41976000,
+      "fewer_synchronous_reads_vs_prior_predict": 79200,
+      "prompt_expert_bytes": {
+        "mixed": 45409148928,
+        "predict": 44821241856,
+        "saving_pct": 1.29469
+      },
+      "feedback_expert_bytes": {
+        "mixed": 79754231808,
+        "predict": 74487865344,
+        "saving_pct": 6.60324
+      }
+    },
+    "stress": {
+      "cases": 1,
+      "prompt": 550,
+      "feedback": 127,
+      "generated": 128,
+      "layer_routes": 27080,
+      "routed_experts": 216640,
+      "readback_payload_bytes": 28704800,
+      "fewer_synchronous_reads_vs_prior_predict": 54160,
+      "prompt_expert_bytes": {
+        "mixed": 79716851712,
+        "predict": 71191855104,
+        "saving_pct": 10.6941
+      },
+      "feedback_expert_bytes": {
+        "mixed": 18199584768,
+        "predict": 16745742336,
+        "saving_pct": 7.98833
+      }
+    },
+    "development": {
+      "cases": 2,
+      "prompt": 56,
+      "feedback": 510,
+      "generated": 512,
+      "layer_routes": 22640,
+      "routed_experts": 181120,
+      "readback_payload_bytes": 23998400,
+      "fewer_synchronous_reads_vs_prior_predict": 45280,
+      "prompt_expert_bytes": {
+        "mixed": 12243148800,
+        "predict": 12113903616,
+        "saving_pct": 1.05565
+      },
+      "feedback_expert_bytes": {
+        "mixed": 49136050176,
+        "predict": 44964937728,
+        "saving_pct": 8.4889
+      }
+    },
+    "all_checks": {
+      "cases": 9,
+      "prompt": 868,
+      "feedback": 1365,
+      "generated": 1374,
+      "layer_routes": 89320,
+      "routed_experts": 714560,
+      "readback_payload_bytes": 94679200,
+      "fewer_synchronous_reads_vs_prior_predict": 178640,
+      "prompt_expert_bytes": {
+        "mixed": 137369149440,
+        "predict": 128127000576,
+        "saving_pct": 6.72797
+      },
+      "feedback_expert_bytes": {
+        "mixed": 147089866752,
+        "predict": 136198545408,
+        "saving_pct": 7.40454
+      }
+    }
+  }
+}

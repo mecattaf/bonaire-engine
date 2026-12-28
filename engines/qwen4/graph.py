@@ -300,6 +300,13 @@ class Graph:
     def select(self, layer, ids, prob):
         return ids, prob
 
+    def read_route(self, layer):
+        d = self.d
+        actual = d.read((self.label, "ids"), "<u4")
+        if d.read((self.label, "valid"), "<u4")[0] != 1:
+            raise ValueError("invalid router output")
+        return actual
+
     def ffn(self, layer):
         prefix = f"blk.{layer}."
         h, inject = self.block(prefix + "hc_ffn_")
@@ -319,9 +326,7 @@ class Graph:
         d.launch("loyal_shared_mul", 2, gate, val, sh)
         shared = mv("down_shexp", sh, "shared")
         scale = mv("gate_inp_shexp", h, "scale")
-        actual = d.read((self.label, "ids"), "<u4")
-        if d.read((self.label, "valid"), "<u4")[0] != 1:
-            raise ValueError("invalid router output")
+        actual = self.read_route(layer)
         stride = self.layout.stride[layer]
         chosen, prob = self.select(layer, actual, prob)
         n = len(chosen)

@@ -1,0 +1,824 @@
+{
+  "console_qualified": false,
+  "backend": "gfx1151 HIP, wave64",
+  "vision": {
+    "paper-a": {
+      "model": "ece35908dd121d0c881e24aab3808aac13653b67",
+      "image_sha256": "141650a85ea6612b94e21df921700c2a430cd61fd55293560d5b37986cad5d90",
+      "features_sha256": "571c7c2135b17f8f31128a59892e48eb39b43d4ced12a4a31b10378958234f8a",
+      "tile_width": 8,
+      "memory": {
+        "activation": 27189312,
+        "weights": 2095933440,
+        "image": 60948480,
+        "kv": 1342177280,
+        "total": 3526248512
+      },
+      "prompt": 766,
+      "image_tokens": 744,
+      "logit_sha256": "23b197c56008d17e5b3090f003b4c91175ec10405d0edc9c911f4c8437cc8fa2",
+      "ended": true,
+      "modules": {
+        "vision": {
+          "source": "9f6b9430064c330b3827a65b86dfb5c8f47edc817b10358c4f8a72fe13546939",
+          "module": "c7e3015bb7ea6346ec4cc40fd2f920f3367e98baf68426ec20ebc89bb4bc7276"
+        }
+      },
+      "output_tokens": 10,
+      "text": "Order 7139 $46.75"
+    },
+    "paper-a-384": {
+      "model": "ece35908dd121d0c881e24aab3808aac13653b67",
+      "image_sha256": "14db1428e017f42c25631b9b21b5c7988f39e757a8f00834e1eb6c0914db3155",
+      "features_sha256": "49ce9540a3875b66031627f0cefca1df547fe5cc73db97250ce13efe01d35722",
+      "tile_width": 8,
+      "memory": {
+        "activation": 27189312,
+        "weights": 2095933440,
+        "image": 24576000,
+        "kv": 1342177280,
+        "total": 3489876032
+      },
+      "prompt": 322,
+      "image_tokens": 300,
+      "logit_sha256": "2a2e850a5bdb242be6ef756d5c0cde7c045ddaac56113476f15abf76c57ffccf",
+      "ended": true,
+      "modules": {
+        "vision": {
+          "source": "9f6b9430064c330b3827a65b86dfb5c8f47edc817b10358c4f8a72fe13546939",
+          "module": "c7e3015bb7ea6346ec4cc40fd2f920f3367e98baf68426ec20ebc89bb4bc7276"
+        }
+      },
+      "output_tokens": 10,
+      "text": "Order 7139, $46.75"
+    },
+    "paper-b": {
+      "model": "ece35908dd121d0c881e24aab3808aac13653b67",
+      "image_sha256": "d3860ff02e61afe702057f8e651c5b25bbcb28e60f3ecd238db6f161bed486ae",
+      "features_sha256": "a510e1083334db22f64fc93a3b59b5876c3dec42728395857cc12d48c1107412",
+      "tile_width": 8,
+      "memory": {
+        "activation": 27189312,
+        "weights": 2095933440,
+        "image": 60948480,
+        "kv": 1342177280,
+        "total": 3526248512
+      },
+      "prompt": 766,
+      "image_tokens": 744,
+      "logit_sha256": "92a05fa98d0cd620dbd100c6cfc6bbd392df43e255bedc9f60f1741fe655875a",
+      "ended": true,
+      "modules": {
+        "vision": {
+          "source": "9f6b9430064c330b3827a65b86dfb5c8f47edc817b10358c4f8a72fe13546939",
+          "module": "c7e3015bb7ea6346ec4cc40fd2f920f3367e98baf68426ec20ebc89bb4bc7276"
+        }
+      },
+      "output_tokens": 10,
+      "text": "Order 2856 $93.20"
+    },
+    "paper-b-384": {
+      "model": "ece35908dd121d0c881e24aab3808aac13653b67",
+      "image_sha256": "3af0f5a40ae39e1c6e618afda8e6441cfc4b6f33534d13f69da64e85543fc6d4",
+      "features_sha256": "40269d548589b04aa4fb77dd5ca24e5071ab151c69f63097a9505874f420d0e3",
+      "tile_width": 8,
+      "memory": {
+        "activation": 27189312,
+        "weights": 2095933440,
+        "image": 24576000,
+        "kv": 1342177280,
+        "total": 3489876032
+      },
+      "prompt": 322,
+      "image_tokens": 300,
+      "logit_sha256": "cadb3f21954fef96e1f152583d8af923da11405fe4191a9738dc3ce342d67794",
+      "ended": true,
+      "modules": {
+        "vision": {
+          "source": "9f6b9430064c330b3827a65b86dfb5c8f47edc817b10358c4f8a72fe13546939",
+          "module": "c7e3015bb7ea6346ec4cc40fd2f920f3367e98baf68426ec20ebc89bb4bc7276"
+        }
+      },
+      "output_tokens": 10,
+      "text": "Order 2856, $93.20"
+    },
+    "paper-c": {
+      "model": "ece35908dd121d0c881e24aab3808aac13653b67",
+      "image_sha256": "7dc250d6eaf98b4ceb34412e3995d62ac2f508002b1e9658af2dd08889d68ef8",
+      "features_sha256": "57e1a796306b4075649ef9c51aca18af06606371b58105e7acd674da026feb45",
+      "tile_width": 8,
+      "memory": {
+        "activation": 27189312,
+        "weights": 2095933440,
+        "image": 60948480,
+        "kv": 1342177280,
+        "total": 3526248512
+      },
+      "prompt": 766,
+      "image_tokens": 744,
+      "logit_sha256": "165fa485d108cc445c7ee0efd53819c029163536a465ab7383e0351e0951b1a0",
+      "ended": true,
+      "modules": {
+        "vision": {
+          "source": "9f6b9430064c330b3827a65b86dfb5c8f47edc817b10358c4f8a72fe13546939",
+          "module": "c7e3015bb7ea6346ec4cc40fd2f920f3367e98baf68426ec20ebc89bb4bc7276"
+        }
+      },
+      "output_tokens": 10,
+      "text": "Order 6074, $18.60"
+    },
+    "paper-c-384": {
+      "model": "ece35908dd121d0c881e24aab3808aac13653b67",
+      "image_sha256": "38cfec7791973af2434df57ab647f3e542d789ac511e13a41fe9269b8cc6c765",
+      "features_sha256": "bea12e95f4e8c43e39169c4bc691d79aa8d2bd0d4516a88c66e961796c5c2951",
+      "tile_width": 8,
+      "memory": {
+        "activation": 27189312,
+        "weights": 2095933440,
+        "image": 24576000,
+        "kv": 1342177280,
+        "total": 3489876032
+      },
+      "prompt": 322,
+      "image_tokens": 300,
+      "logit_sha256": "fae324f6f1fbd91d33bb71b040859d60c305e4e264a9f53c66d035e63b11afd8",
+      "ended": true,
+      "modules": {
+        "vision": {
+          "source": "9f6b9430064c330b3827a65b86dfb5c8f47edc817b10358c4f8a72fe13546939",
+          "module": "c7e3015bb7ea6346ec4cc40fd2f920f3367e98baf68426ec20ebc89bb4bc7276"
+        }
+      },
+      "output_tokens": 10,
+      "text": "Order 6074, $18.60"
+    },
+    "scalar": {
+      "model": "ece35908dd121d0c881e24aab3808aac13653b67",
+      "image_sha256": "14db1428e017f42c25631b9b21b5c7988f39e757a8f00834e1eb6c0914db3155",
+      "features_sha256": "49ce9540a3875b66031627f0cefca1df547fe5cc73db97250ce13efe01d35722",
+      "tile_width": 1,
+      "memory": {
+        "activation": 27189312,
+        "weights": 2095933440,
+        "image": 24576000,
+        "kv": 1342177280,
+        "total": 3489876032
+      },
+      "prompt": 322,
+      "image_tokens": 300,
+      "logit_sha256": "2a2e850a5bdb242be6ef756d5c0cde7c045ddaac56113476f15abf76c57ffccf",
+      "ended": true,
+      "modules": {
+        "vision": {
+          "source": "9f6b9430064c330b3827a65b86dfb5c8f47edc817b10358c4f8a72fe13546939",
+          "module": "c7e3015bb7ea6346ec4cc40fd2f920f3367e98baf68426ec20ebc89bb4bc7276"
+        }
+      },
+      "output_tokens": 10,
+      "text": "Order 7139, $46.75"
+    },
+    "table-d-384": {
+      "model": "ece35908dd121d0c881e24aab3808aac13653b67",
+      "image_sha256": "0eaa3db2ae79dd8e4b5e63f40d0e572b9921c680e12f39a8cdd556d0905407d2",
+      "features_sha256": "ed04411541fc4f32a8481bde45dd9a97438eed67f8236f53cd522168318cfec9",
+      "tile_width": 8,
+      "memory": {
+        "activation": 27189312,
+        "weights": 2095933440,
+        "image": 22446080,
+        "kv": 1342177280,
+        "total": 3487746112
+      },
+      "prompt": 304,
+      "image_tokens": 274,
+      "logit_sha256": "153f91982aa7b5f1cf3112a3f1db680192164070dba3776fcc8349b1ffa03298",
+      "ended": true,
+      "modules": {
+        "vision": {
+          "source": "9f6b9430064c330b3827a65b86dfb5c8f47edc817b10358c4f8a72fe13546939",
+          "module": "c7e3015bb7ea6346ec4cc40fd2f920f3367e98baf68426ec20ebc89bb4bc7276"
+        }
+      },
+      "output_tokens": 8,
+      "text": "XPN-731, 72"
+    },
+    "table-e-384": {
+      "model": "ece35908dd121d0c881e24aab3808aac13653b67",
+      "image_sha256": "83b6635bdec3e775ece5883ad8f82516266dd1aa29cd97a58bf2ec89de6a07ee",
+      "features_sha256": "ad3d767cd43bc36cb0c039da07ce0bd4f4eeaa4856aabe56b4e0c13bf9a84240",
+      "tile_width": 8,
+      "memory": {
+        "activation": 27189312,
+        "weights": 2095933440,
+        "image": 22446080,
+        "kv": 1342177280,
+        "total": 3487746112
+      },
+      "prompt": 304,
+      "image_tokens": 274,
+      "logit_sha256": "ac982c02a02770a0aaf3110da0136ac39ac30378b45d079919c62a4b369bea5e",
+      "ended": true,
+      "modules": {
+        "vision": {
+          "source": "9f6b9430064c330b3827a65b86dfb5c8f47edc817b10358c4f8a72fe13546939",
+          "module": "c7e3015bb7ea6346ec4cc40fd2f920f3367e98baf68426ec20ebc89bb4bc7276"
+        }
+      },
+      "output_tokens": 8,
+      "text": "MRC-846, 19"
+    },
+    "dense-crop": {
+      "model": "ece35908dd121d0c881e24aab3808aac13653b67",
+      "image_sha256": "09d43fee76693db25c964dcc791cb2425e2199464fea27934b97981349b9f879",
+      "features_sha256": "0b0b34024c6f16a5881f5f235e451bc7a355643eafbfada701151659fcae8cb9",
+      "tile_width": 8,
+      "memory": {
+        "activation": 27189312,
+        "weights": 2095933440,
+        "image": 24576000,
+        "kv": 1342177280,
+        "total": 3489876032
+      },
+      "prompt": 330,
+      "image_tokens": 300,
+      "logit_sha256": "eb4dae373c69c77588f8ee8e4957687415558154ace59def5977075823c0cbd5",
+      "ended": true,
+      "modules": {
+        "vision": {
+          "source": "9f6b9430064c330b3827a65b86dfb5c8f47edc817b10358c4f8a72fe13546939",
+          "module": "c7e3015bb7ea6346ec4cc40fd2f920f3367e98baf68426ec20ebc89bb4bc7276"
+        }
+      },
+      "output_tokens": 7,
+      "text": "LFC-683 52"
+    },
+    "missing-384": {
+      "model": "ece35908dd121d0c881e24aab3808aac13653b67",
+      "image_sha256": "ed574ba7614f1c120c9b6b6072073a0a7c6b9f521d0b49c1bb325e56b70867cb",
+      "features_sha256": "3f98a92d3d50a2a07d85f1fd24eeabb14e761eb1a41aabb931dc536058b2e7e2",
+      "tile_width": 8,
+      "memory": {
+        "activation": 27189312,
+        "weights": 2095933440,
+        "image": 22446080,
+        "kv": 1342177280,
+        "total": 3487746112
+      },
+      "prompt": 304,
+      "image_tokens": 274,
+      "logit_sha256": "8de95400682ad8044b2eb9f63911eaa90f0492ae220ce948b185f7156c23f43d",
+      "ended": true,
+      "modules": {
+        "vision": {
+          "source": "9f6b9430064c330b3827a65b86dfb5c8f47edc817b10358c4f8a72fe13546939",
+          "module": "c7e3015bb7ea6346ec4cc40fd2f920f3367e98baf68426ec20ebc89bb4bc7276"
+        }
+      },
+      "output_tokens": 3,
+      "text": ","
+    },
+    "stage-paper-a": {
+      "model": "ece35908dd121d0c881e24aab3808aac13653b67",
+      "image_sha256": "141650a85ea6612b94e21df921700c2a430cd61fd55293560d5b37986cad5d90",
+      "features_sha256": "571c7c2135b17f8f31128a59892e48eb39b43d4ced12a4a31b10378958234f8a",
+      "tile_width": 8,
+      "memory": {
+        "activation": 27189312,
+        "weights": 2095933440,
+        "image": 655360,
+        "kv": 1342177280,
+        "total": 3465955392
+      },
+      "prompt": 766,
+      "image_tokens": 744,
+      "logit_sha256": "23b197c56008d17e5b3090f003b4c91175ec10405d0edc9c911f4c8437cc8fa2",
+      "ended": true,
+      "modules": {
+        "vision": {
+          "source": "9f6b9430064c330b3827a65b86dfb5c8f47edc817b10358c4f8a72fe13546939",
+          "module": "c7e3015bb7ea6346ec4cc40fd2f920f3367e98baf68426ec20ebc89bb4bc7276"
+        }
+      },
+      "output_tokens": 10,
+      "text": "Order 7139 $46.75"
+    },
+    "stage-paper-a-384": {
+      "model": "ece35908dd121d0c881e24aab3808aac13653b67",
+      "image_sha256": "14db1428e017f42c25631b9b21b5c7988f39e757a8f00834e1eb6c0914db3155",
+      "features_sha256": "49ce9540a3875b66031627f0cefca1df547fe5cc73db97250ce13efe01d35722",
+      "tile_width": 8,
+      "memory": {
+        "activation": 27189312,
+        "weights": 2095933440,
+        "image": 655360,
+        "kv": 1342177280,
+        "total": 3465955392
+      },
+      "prompt": 322,
+      "image_tokens": 300,
+      "logit_sha256": "2a2e850a5bdb242be6ef756d5c0cde7c045ddaac56113476f15abf76c57ffccf",
+      "ended": true,
+      "modules": {
+        "vision": {
+          "source": "9f6b9430064c330b3827a65b86dfb5c8f47edc817b10358c4f8a72fe13546939",
+          "module": "c7e3015bb7ea6346ec4cc40fd2f920f3367e98baf68426ec20ebc89bb4bc7276"
+        }
+      },
+      "output_tokens": 10,
+      "text": "Order 7139, $46.75"
+    },
+    "stage-missing-384": {
+      "model": "ece35908dd121d0c881e24aab3808aac13653b67",
+      "image_sha256": "ed574ba7614f1c120c9b6b6072073a0a7c6b9f521d0b49c1bb325e56b70867cb",
+      "features_sha256": "3f98a92d3d50a2a07d85f1fd24eeabb14e761eb1a41aabb931dc536058b2e7e2",
+      "tile_width": 8,
+      "memory": {
+        "activation": 27189312,
+        "weights": 2095933440,
+        "image": 655360,
+        "kv": 1342177280,
+        "total": 3465955392
+      },
+      "prompt": 304,
+      "image_tokens": 274,
+      "logit_sha256": "8de95400682ad8044b2eb9f63911eaa90f0492ae220ce948b185f7156c23f43d",
+      "ended": true,
+      "modules": {
+        "vision": {
+          "source": "9f6b9430064c330b3827a65b86dfb5c8f47edc817b10358c4f8a72fe13546939",
+          "module": "c7e3015bb7ea6346ec4cc40fd2f920f3367e98baf68426ec20ebc89bb4bc7276"
+        }
+      },
+      "output_tokens": 3,
+      "text": ","
+    }
+  },
+  "docling": {
+    "paper-a": {
+      "model": "893a0b601f59a2d0415f683236c02b69f99fd8c5",
+      "image_sha256": "141650a85ea6612b94e21df921700c2a430cd61fd55293560d5b37986cad5d90",
+      "features_sha256": "53d17e6a1a14bbe153ccefab6a761b92ef1952e94ca849874c57a18e662fff5d",
+      "tile_width": 8,
+      "memory": {
+        "activation": 35236576,
+        "weights": 1842193408,
+        "kv": 805306368,
+        "image": 8388608,
+        "total": 2691124960
+      },
+      "prompt": 268,
+      "image_tokens": 256,
+      "logit_sha256": "44d288c464a7b39d25135e0c95bb07501a11b33e1b36ef0163f56d8cf6de447f",
+      "ended": true,
+      "modules": {
+        "docling": {
+          "source": "71cf76aafb7eaef3af143fd4f4a038c91dce3990df998a78ac3305d4e3ef5b5f",
+          "module": "329f2c282864a01c9626835033d1926cf9cefe85ee84cfad4d7a11b8e37bf60c"
+        }
+      },
+      "output_tokens": 50,
+      "text": "RECEIPT Order 7139 Paper Pencils TOTAL $46.75"
+    },
+    "paper-b": {
+      "model": "893a0b601f59a2d0415f683236c02b69f99fd8c5",
+      "image_sha256": "d3860ff02e61afe702057f8e651c5b25bbcb28e60f3ecd238db6f161bed486ae",
+      "features_sha256": "461e4ba659ae9a2621acf12ec548e36d5bb456b79cf16daea0fa469c5a64a5ea",
+      "tile_width": 8,
+      "memory": {
+        "activation": 35236576,
+        "weights": 1842193408,
+        "kv": 805306368,
+        "image": 8388608,
+        "total": 2691124960
+      },
+      "prompt": 268,
+      "image_tokens": 256,
+      "logit_sha256": "08c812ba18a1df0bed46f055afe130a0bc5235e9f9ae6bcec77a987e5d9f62fd",
+      "ended": true,
+      "modules": {
+        "docling": {
+          "source": "71cf76aafb7eaef3af143fd4f4a038c91dce3990df998a78ac3305d4e3ef5b5f",
+          "module": "329f2c282864a01c9626835033d1926cf9cefe85ee84cfad4d7a11b8e37bf60c"
+        }
+      },
+      "output_tokens": 50,
+      "text": "RECEIPT Order 2856 Paper Pencils TOTAL $93.20"
+    },
+    "paper-c": {
+      "model": "893a0b601f59a2d0415f683236c02b69f99fd8c5",
+      "image_sha256": "7dc250d6eaf98b4ceb34412e3995d62ac2f508002b1e9658af2dd08889d68ef8",
+      "features_sha256": "65331ca5e1f93bd23f25048f266a9ce533f3b1944d08c2ad60be2ba2e0056134",
+      "tile_width": 8,
+      "memory": {
+        "activation": 35236576,
+        "weights": 1842193408,
+        "kv": 805306368,
+        "image": 8388608,
+        "total": 2691124960
+      },
+      "prompt": 268,
+      "image_tokens": 256,
+      "logit_sha256": "1b44c793896b6162ef88d5d8c92708c90409698df56938e05718a0e9991cb290",
+      "ended": true,
+      "modules": {
+        "docling": {
+          "source": "71cf76aafb7eaef3af143fd4f4a038c91dce3990df998a78ac3305d4e3ef5b5f",
+          "module": "329f2c282864a01c9626835033d1926cf9cefe85ee84cfad4d7a11b8e37bf60c"
+        }
+      },
+      "output_tokens": 56,
+      "text": "RECEIPT Order 6074 Paper Pencils TOTAL $18.60"
+    },
+    "scalar": {
+      "model": "893a0b601f59a2d0415f683236c02b69f99fd8c5",
+      "image_sha256": "141650a85ea6612b94e21df921700c2a430cd61fd55293560d5b37986cad5d90",
+      "features_sha256": "53d17e6a1a14bbe153ccefab6a761b92ef1952e94ca849874c57a18e662fff5d",
+      "tile_width": 1,
+      "memory": {
+        "activation": 35236576,
+        "weights": 1842193408,
+        "kv": 805306368,
+        "image": 8388608,
+        "total": 2691124960
+      },
+      "prompt": 268,
+      "image_tokens": 256,
+      "logit_sha256": "44d288c464a7b39d25135e0c95bb07501a11b33e1b36ef0163f56d8cf6de447f",
+      "ended": true,
+      "modules": {
+        "docling": {
+          "source": "71cf76aafb7eaef3af143fd4f4a038c91dce3990df998a78ac3305d4e3ef5b5f",
+          "module": "329f2c282864a01c9626835033d1926cf9cefe85ee84cfad4d7a11b8e37bf60c"
+        }
+      },
+      "output_tokens": 50,
+      "text": "RECEIPT Order 7139 Paper Pencils TOTAL $46.75"
+    },
+    "scalar-paper-b": {
+      "model": "893a0b601f59a2d0415f683236c02b69f99fd8c5",
+      "image_sha256": "d3860ff02e61afe702057f8e651c5b25bbcb28e60f3ecd238db6f161bed486ae",
+      "features_sha256": "461e4ba659ae9a2621acf12ec548e36d5bb456b79cf16daea0fa469c5a64a5ea",
+      "tile_width": 1,
+      "memory": {
+        "activation": 35236576,
+        "weights": 1842193408,
+        "kv": 805306368,
+        "image": 8388608,
+        "total": 2691124960
+      },
+      "prompt": 268,
+      "image_tokens": 256,
+      "logit_sha256": "08c812ba18a1df0bed46f055afe130a0bc5235e9f9ae6bcec77a987e5d9f62fd",
+      "ended": true,
+      "modules": {
+        "docling": {
+          "source": "71cf76aafb7eaef3af143fd4f4a038c91dce3990df998a78ac3305d4e3ef5b5f",
+          "module": "329f2c282864a01c9626835033d1926cf9cefe85ee84cfad4d7a11b8e37bf60c"
+        }
+      },
+      "output_tokens": 50,
+      "text": "RECEIPT Order 2856 Paper Pencils TOTAL $93.20"
+    },
+    "scalar-paper-c": {
+      "model": "893a0b601f59a2d0415f683236c02b69f99fd8c5",
+      "image_sha256": "7dc250d6eaf98b4ceb34412e3995d62ac2f508002b1e9658af2dd08889d68ef8",
+      "features_sha256": "65331ca5e1f93bd23f25048f266a9ce533f3b1944d08c2ad60be2ba2e0056134",
+      "tile_width": 1,
+      "memory": {
+        "activation": 35236576,
+        "weights": 1842193408,
+        "kv": 805306368,
+        "image": 8388608,
+        "total": 2691124960
+      },
+      "prompt": 268,
+      "image_tokens": 256,
+      "logit_sha256": "1b44c793896b6162ef88d5d8c92708c90409698df56938e05718a0e9991cb290",
+      "ended": true,
+      "modules": {
+        "docling": {
+          "source": "71cf76aafb7eaef3af143fd4f4a038c91dce3990df998a78ac3305d4e3ef5b5f",
+          "module": "329f2c282864a01c9626835033d1926cf9cefe85ee84cfad4d7a11b8e37bf60c"
+        }
+      },
+      "output_tokens": 56,
+      "text": "RECEIPT Order 6074 Paper Pencils TOTAL $18.60"
+    },
+    "onetile-table-d-384": {
+      "model": "893a0b601f59a2d0415f683236c02b69f99fd8c5",
+      "image_sha256": "0eaa3db2ae79dd8e4b5e63f40d0e572b9921c680e12f39a8cdd556d0905407d2",
+      "features_sha256": "4873d3b27376a06db8c13d97c395b83e116afa2b648ae2ef4111bd82592cd50b",
+      "tile_width": 8,
+      "memory": {
+        "activation": 35236576,
+        "weights": 1842193408,
+        "kv": 805306368,
+        "image": 8388608,
+        "total": 2691124960
+      },
+      "prompt": 268,
+      "image_tokens": 256,
+      "logit_sha256": "b5e9cf3c4e041bed830bfeee3b3afd60a50a88c734feb698627e532594fa668d",
+      "ended": true,
+      "modules": {
+        "docling": {
+          "source": "71cf76aafb7eaef3af143fd4f4a038c91dce3990df998a78ac3305d4e3ef5b5f",
+          "module": "329f2c282864a01c9626835033d1926cf9cefe85ee84cfad4d7a11b8e37bf60c"
+        }
+      },
+      "output_tokens": 49,
+      "text": "Item Code Count Apples HUB-541 80 Oranges XPN-731 72 Limes SVT-320 34"
+    },
+    "pagelab-table-d-384": {
+      "model": "893a0b601f59a2d0415f683236c02b69f99fd8c5",
+      "image_sha256": "0eaa3db2ae79dd8e4b5e63f40d0e572b9921c680e12f39a8cdd556d0905407d2",
+      "features_sha256": "bf5489eaf982a72a471ceb6906df4124310f431533bcad5944f87f0238795a00",
+      "tile_width": 8,
+      "memory": {
+        "activation": 35236576,
+        "weights": 1842193408,
+        "kv": 805306368,
+        "image": 176160768,
+        "total": 2858897120
+      },
+      "prompt": 5432,
+      "image_tokens": 5376,
+      "logit_sha256": "712b9279ab7c87c06b8d69b87a534a273a375a33927735b5778f4b9b7cdc92d5",
+      "ended": true,
+      "modules": {
+        "docling": {
+          "source": "71cf76aafb7eaef3af143fd4f4a038c91dce3990df998a78ac3305d4e3ef5b5f",
+          "module": "329f2c282864a01c9626835033d1926cf9cefe85ee84cfad4d7a11b8e37bf60c"
+        }
+      },
+      "output_tokens": 58,
+      "text": "STOCK REPORT Item Code Count Apples HUB-541 80 Oranges XPN-731 72 Limes SVT-320 34"
+    },
+    "onetile-table-e-384": {
+      "model": "893a0b601f59a2d0415f683236c02b69f99fd8c5",
+      "image_sha256": "83b6635bdec3e775ece5883ad8f82516266dd1aa29cd97a58bf2ec89de6a07ee",
+      "features_sha256": "a151e60930cbc2e172c6348dd5f0e5fbf67e4766578f4900906411d2e7ea2415",
+      "tile_width": 8,
+      "memory": {
+        "activation": 35236576,
+        "weights": 1842193408,
+        "kv": 805306368,
+        "image": 8388608,
+        "total": 2691124960
+      },
+      "prompt": 268,
+      "image_tokens": 256,
+      "logit_sha256": "ade89dd3e56818b8f3e641602b58eb2b39bbb36fc4e1ab6b98ab4bedd82cce89",
+      "ended": true,
+      "modules": {
+        "docling": {
+          "source": "71cf76aafb7eaef3af143fd4f4a038c91dce3990df998a78ac3305d4e3ef5b5f",
+          "module": "329f2c282864a01c9626835033d1926cf9cefe85ee84cfad4d7a11b8e37bf60c"
+        }
+      },
+      "output_tokens": 49,
+      "text": "Item Code Count Apples HUB-541 80 Oranges MRC-846 19 Limes SVT-320 34"
+    },
+    "onetile-dense-crop": {
+      "model": "893a0b601f59a2d0415f683236c02b69f99fd8c5",
+      "image_sha256": "09d43fee76693db25c964dcc791cb2425e2199464fea27934b97981349b9f879",
+      "features_sha256": "b7d0e0e35d4edd796006afd8e5fbc7b794944c14e1c53af63d3900993a63e7ca",
+      "tile_width": 8,
+      "memory": {
+        "activation": 35236576,
+        "weights": 1842193408,
+        "kv": 805306368,
+        "image": 8388608,
+        "total": 2691124960
+      },
+      "prompt": 268,
+      "image_tokens": 256,
+      "logit_sha256": "1b7cb6711f4a0b3f1e38c5b8dfe84f1568e13f70b14dc0b1e7fad55d2c5c5a54",
+      "ended": true,
+      "modules": {
+        "docling": {
+          "source": "71cf76aafb7eaef3af143fd4f4a038c91dce3990df998a78ac3305d4e3ef5b5f",
+          "module": "329f2c282864a01c9626835033d1926cf9cefe85ee84cfad4d7a11b8e37bf60c"
+        }
+      },
+      "output_tokens": 117,
+      "text": "Item Code Count Apples RRK-836 35 Grapes LRP-810 13 Limes VKW-210 87 Pears LET-422 86 Oranges LFC-683 52 Peaches MDK-339 29 Raisins TMR-380 42 Berries TKM-756 30 Melons WKD-434 56"
+    },
+    "pagelab-dense-crop": {
+      "model": "893a0b601f59a2d0415f683236c02b69f99fd8c5",
+      "image_sha256": "09d43fee76693db25c964dcc791cb2425e2199464fea27934b97981349b9f879",
+      "features_sha256": "b7d0e0e35d4edd796006afd8e5fbc7b794944c14e1c53af63d3900993a63e7ca",
+      "tile_width": 8,
+      "memory": {
+        "activation": 35236576,
+        "weights": 1842193408,
+        "kv": 805306368,
+        "image": 8388608,
+        "total": 2691124960
+      },
+      "prompt": 268,
+      "image_tokens": 256,
+      "logit_sha256": "1b7cb6711f4a0b3f1e38c5b8dfe84f1568e13f70b14dc0b1e7fad55d2c5c5a54",
+      "ended": true,
+      "modules": {
+        "docling": {
+          "source": "71cf76aafb7eaef3af143fd4f4a038c91dce3990df998a78ac3305d4e3ef5b5f",
+          "module": "329f2c282864a01c9626835033d1926cf9cefe85ee84cfad4d7a11b8e37bf60c"
+        }
+      },
+      "output_tokens": 117,
+      "text": "Item Code Count Apples RRK-836 35 Grapes LRP-810 13 Limes VKW-210 87 Pears LET-422 86 Oranges LFC-683 52 Peaches MDK-339 29 Raisins TMR-380 42 Berries TKM-756 30 Melons WKD-434 56"
+    },
+    "onetile-missing-384": {
+      "model": "893a0b601f59a2d0415f683236c02b69f99fd8c5",
+      "image_sha256": "ed574ba7614f1c120c9b6b6072073a0a7c6b9f521d0b49c1bb325e56b70867cb",
+      "features_sha256": "4118bde0a7809b5915035fda5a0f3def5be1cebf970c1719d085e5a26c9b19f1",
+      "tile_width": 8,
+      "memory": {
+        "activation": 35236576,
+        "weights": 1842193408,
+        "kv": 805306368,
+        "image": 8388608,
+        "total": 2691124960
+      },
+      "prompt": 268,
+      "image_tokens": 256,
+      "logit_sha256": "2af982d32f03dbe1b5117fcb7dc04863f004d4ecc5ad9a03cb49903e6213dbd4",
+      "ended": true,
+      "modules": {
+        "docling": {
+          "source": "71cf76aafb7eaef3af143fd4f4a038c91dce3990df998a78ac3305d4e3ef5b5f",
+          "module": "329f2c282864a01c9626835033d1926cf9cefe85ee84cfad4d7a11b8e37bf60c"
+        }
+      },
+      "output_tokens": 44,
+      "text": "Item Code Count Apples HUB-541 80 Oranges Limes SVT-320 34"
+    },
+    "pagelab-missing-384": {
+      "model": "893a0b601f59a2d0415f683236c02b69f99fd8c5",
+      "image_sha256": "ed574ba7614f1c120c9b6b6072073a0a7c6b9f521d0b49c1bb325e56b70867cb",
+      "features_sha256": "504b71eb63348872367a8c080260d39b91cd44773bea9a9dfdcf06f792c54f96",
+      "tile_width": 8,
+      "memory": {
+        "activation": 35236576,
+        "weights": 1842193408,
+        "kv": 805306368,
+        "image": 176160768,
+        "total": 2858897120
+      },
+      "prompt": 5432,
+      "image_tokens": 5376,
+      "logit_sha256": "c2fb0111451f89e6d10c1846504a61e27fc1ffe9856fcbd76740cd34e3d6cece",
+      "ended": true,
+      "modules": {
+        "docling": {
+          "source": "71cf76aafb7eaef3af143fd4f4a038c91dce3990df998a78ac3305d4e3ef5b5f",
+          "module": "329f2c282864a01c9626835033d1926cf9cefe85ee84cfad4d7a11b8e37bf60c"
+        }
+      },
+      "output_tokens": 53,
+      "text": "STOCK REPORT Item Code Count Apples HUB-541 80 Oranges Limes SVT-320 34"
+    },
+    "stage-paper-a": {
+      "model": "893a0b601f59a2d0415f683236c02b69f99fd8c5",
+      "image_sha256": "141650a85ea6612b94e21df921700c2a430cd61fd55293560d5b37986cad5d90",
+      "features_sha256": "53d17e6a1a14bbe153ccefab6a761b92ef1952e94ca849874c57a18e662fff5d",
+      "tile_width": 8,
+      "memory": {
+        "activation": 35236576,
+        "weights": 1842193408,
+        "kv": 805306368,
+        "image": 262144,
+        "total": 2682998496
+      },
+      "prompt": 268,
+      "image_tokens": 256,
+      "logit_sha256": "44d288c464a7b39d25135e0c95bb07501a11b33e1b36ef0163f56d8cf6de447f",
+      "ended": true,
+      "modules": {
+        "docling": {
+          "source": "71cf76aafb7eaef3af143fd4f4a038c91dce3990df998a78ac3305d4e3ef5b5f",
+          "module": "329f2c282864a01c9626835033d1926cf9cefe85ee84cfad4d7a11b8e37bf60c"
+        }
+      },
+      "output_tokens": 50,
+      "text": "RECEIPT Order 7139 Paper Pencils TOTAL $46.75"
+    },
+    "stage-paper-b": {
+      "model": "893a0b601f59a2d0415f683236c02b69f99fd8c5",
+      "image_sha256": "d3860ff02e61afe702057f8e651c5b25bbcb28e60f3ecd238db6f161bed486ae",
+      "features_sha256": "461e4ba659ae9a2621acf12ec548e36d5bb456b79cf16daea0fa469c5a64a5ea",
+      "tile_width": 8,
+      "memory": {
+        "activation": 35236576,
+        "weights": 1842193408,
+        "kv": 805306368,
+        "image": 262144,
+        "total": 2682998496
+      },
+      "prompt": 268,
+      "image_tokens": 256,
+      "logit_sha256": "08c812ba18a1df0bed46f055afe130a0bc5235e9f9ae6bcec77a987e5d9f62fd",
+      "ended": true,
+      "modules": {
+        "docling": {
+          "source": "71cf76aafb7eaef3af143fd4f4a038c91dce3990df998a78ac3305d4e3ef5b5f",
+          "module": "329f2c282864a01c9626835033d1926cf9cefe85ee84cfad4d7a11b8e37bf60c"
+        }
+      },
+      "output_tokens": 50,
+      "text": "RECEIPT Order 2856 Paper Pencils TOTAL $93.20"
+    },
+    "stage-paper-c": {
+      "model": "893a0b601f59a2d0415f683236c02b69f99fd8c5",
+      "image_sha256": "7dc250d6eaf98b4ceb34412e3995d62ac2f508002b1e9658af2dd08889d68ef8",
+      "features_sha256": "65331ca5e1f93bd23f25048f266a9ce533f3b1944d08c2ad60be2ba2e0056134",
+      "tile_width": 8,
+      "memory": {
+        "activation": 35236576,
+        "weights": 1842193408,
+        "kv": 805306368,
+        "image": 262144,
+        "total": 2682998496
+      },
+      "prompt": 268,
+      "image_tokens": 256,
+      "logit_sha256": "1b44c793896b6162ef88d5d8c92708c90409698df56938e05718a0e9991cb290",
+      "ended": true,
+      "modules": {
+        "docling": {
+          "source": "71cf76aafb7eaef3af143fd4f4a038c91dce3990df998a78ac3305d4e3ef5b5f",
+          "module": "329f2c282864a01c9626835033d1926cf9cefe85ee84cfad4d7a11b8e37bf60c"
+        }
+      },
+      "output_tokens": 56,
+      "text": "RECEIPT Order 6074 Paper Pencils TOTAL $18.60"
+    }
+  },
+  "attention": {
+    "console_qualified": false,
+    "seed": 20261228,
+    "cases": [
+      {
+        "model": "vision",
+        "first": 0,
+        "count": 1,
+        "max_abs": 0.0
+      },
+      {
+        "model": "vision",
+        "first": 0,
+        "count": 8,
+        "max_abs": 3.2515042125425e-07
+      },
+      {
+        "model": "vision",
+        "first": 63,
+        "count": 8,
+        "max_abs": 1.9521934091493165e-07
+      },
+      {
+        "model": "vision",
+        "first": 126,
+        "count": 3,
+        "max_abs": 8.024846198662061e-08
+      },
+      {
+        "model": "vision",
+        "first": 16376,
+        "count": 8,
+        "max_abs": 2.914687732141763e-08
+      },
+      {
+        "model": "docling",
+        "first": 0,
+        "count": 1,
+        "max_abs": 0.0
+      },
+      {
+        "model": "docling",
+        "first": 0,
+        "count": 8,
+        "max_abs": 2.2601499760632748e-07
+      },
+      {
+        "model": "docling",
+        "first": 63,
+        "count": 8,
+        "max_abs": 1.4089874184053386e-07
+      },
+      {
+        "model": "docling",
+        "first": 126,
+        "count": 3,
+        "max_abs": 7.531997073262353e-08
+      },
+      {
+        "model": "docling",
+        "first": 16376,
+        "count": 8,
+        "max_abs": 2.077019428323168e-08
+      }
+    ]
+  }
+}

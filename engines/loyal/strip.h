@@ -24,6 +24,11 @@ enum loyal_strip_status {
 struct loyal_strip *loyal_strip_create(const struct loyal_mapping *parts, size_t count,
                                         void *host, size_t bytes, loyal_read_fn read_slot,
                                         loyal_many_fn many, void *ctx);
+/* Optional. Call once after creation, before beginning any work. The
+ * first tile of 3..256 prompt rows uses rank and recency to place the
+ * unchanged expert set. A shorter first tile keeps ordinary admission.
+ * No generated tokens or later tiles contribute to that decision. */
+int loyal_strip_enable_tail(struct loyal_strip *);
 /* Layer 0..39 in order. Supply all already-routed IDs (rows*8, rows 1..256)
  * in token order. Keep the same rows through layer 39. Input copied. */
 int loyal_strip_begin(struct loyal_strip *, unsigned layer, unsigned rows, const uint32_t *ids);

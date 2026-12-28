@@ -90,3 +90,12 @@ def check_local_tree(root):
 def check_pups(root):
     for directory in ("source", "bank", "pages"):
         check_local_tree(root / directory)
+
+
+def check_directory(path):
+    """Check a trusted stable parent before creating local working files."""
+    fd = os.open(path, os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        return check_mount(fd)
+    finally:
+        os.close(fd)
